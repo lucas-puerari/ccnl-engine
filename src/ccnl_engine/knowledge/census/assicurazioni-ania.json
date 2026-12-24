@@ -670,12 +670,14 @@
         "document_id": "ania-tabelle-stipendiali-2026",
         "section": "Allegato 2/F"
       },
-      "discriminant": "quadro_6",
+      "discriminant": "quadro",
       "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[1].fixed_allowances",
       "calculation": "fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_quadri_of_a_shared_level_text.py::test_the_ania_quadro_of_the_sixth_level"
+      ],
+      "remediation": "Recheck the amount against Allegato 2/F at the next table."
     },
     {
       "id": "fourteenth_month_june_pro_rata",
@@ -1016,11 +1018,13 @@
         "section": "Art. 110"
       },
       "discriminant": "emergency_overtime_45_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.overtime_bands[1]",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.overtime_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ania_overtime_text.py::test_overtime_by_kind_of_day[night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "on_call_allowance_ced_structural_or_occasional_company_agreement",
@@ -1121,11 +1125,14 @@
         "section": "Art. 110"
       },
       "discriminant": "ordinary_25_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.overtime_bands[0]",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ania_overtime_text.py::test_overtime_by_kind_of_day[level-L7]",
+        "tests/knowledge/ccnl_engine/working_time/test_ania_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_abolished_holidays_and_semiholidays",
@@ -1905,9 +1912,11 @@
       "discriminant": "holiday_not_rest_30_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_holiday_hour_of_ania_is_a_twelfth_of_the_year[holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sunday_holiday_rome_peter_paul_holiday",
@@ -1935,9 +1944,11 @@
       "discriminant": "weekly_rest_30_percent_and_recovery",
       "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_holiday_hour_of_ania_is_a_twelfth_of_the_year[rest-day]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "supplementary_pension_alternative_lump_sum",

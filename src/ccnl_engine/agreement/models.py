@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from itertools import product
+from itertools import chain, product
 from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -18,6 +18,7 @@ from ccnl_engine.agreement.validators import (
     _assert_unique,
     _check_category_level_codes,
     _check_flat_level_codes,
+    _check_passages,
     _check_salary_ordering_at_date,
     _check_tier_level_codes,
     _collect_transition_dates,
@@ -86,6 +87,7 @@ class CCNL(BaseModel):
         self._assert_unique_orders()
         self._assert_unique_codes()
         self._assert_level_transitions()
+        _check_passages(list(self.levels))
         self._assert_seniority_level_codes()
         self._assert_salary_order_non_decreasing()
         self._assert_apprenticeship_tracks()
@@ -154,20 +156,20 @@ class CCNL(BaseModel):
         """Reject dangling or backwards entry-level transitions.
 
         Raises:
-            ValueError: If a transition is incomplete or targets a level
-                that is not above its source.
+            ValueError: If one has no target or its target is not above it.
         """
         levels = {level.code: level for level in self.levels}
         for level in self.levels:
             target = levels.get(level.transition_to) if level.transition_to else None
             if level.transition_to is None:
-                if (
-                    level.transition_by is not None
-                    or level.transition_after_months is not None
-                    or level.transition_hire_bands
-                    or level.transition_apprentice_months is not None
-                    or level.transition_service_months is not None
-                ):
+                if any((
+                    level.transition_by,
+                    level.transition_after_months,
+                    level.transition_hire_bands,
+                    level.transition_apprentice_months,
+                    level.transition_service_months,
+                    level.transition_category_months,
+                )):
                     msg = f"level {level.code} has a transition without a target"
                     raise ValueError(msg)
             elif target is None or target.order <= level.order:
@@ -199,7 +201,9 @@ class CCNL(BaseModel):
         if len(names) != len(set(names)):
             msg = f"apprenticeship track names must be unique, got: {names}"
             raise ValueError(msg)
-        for track in self.apprenticeship:
+        cohorts = () if self.work_rules is None else self.work_rules.hire_cohorts
+        kept = (track for cohort in cohorts for track in cohort.apprenticeship)
+        for track in chain(self.apprenticeship, kept):
             self._assert_single_track(track)
 
     def _assert_single_track(self, track: ApprenticeshipTrack) -> None:

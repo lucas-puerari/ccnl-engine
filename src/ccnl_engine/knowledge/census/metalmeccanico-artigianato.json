@@ -579,6 +579,37 @@
       "remediation": "Track 230 annual overtime hours and 20% unpaid compensatory rest; test."
     },
     {
+      "id": "overtime_funzioni_direttive_exempt",
+      "institute": "overtime",
+      "variant": "funzioni_direttive_exempt",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-2026",
+        "section": "Art. 22"
+      },
+      "discriminant": "funzioni_direttive_exempt",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[quadro-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[quadro-saturday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[quadro-rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[quadro-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[quadro-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[quadro-night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-saturday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_level_one_without_the_duties_keeps_its_overtime",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_level_one_is_paid_while_the_duties_are_not_stated[weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_level_one_is_paid_while_the_duties_are_not_stated[rest-day]"
+      ],
+      "remediation": "Ricontrollare il test al prossimo rinnovo."
+    },
+    {
       "id": "overtime_night_55",
       "institute": "overtime",
       "variant": "night_55",
@@ -1072,12 +1103,14 @@
         "document_id": "ccnl-area-meccanica-artigianato-ebna",
         "section": "Art. 60"
       },
-      "discriminant": "after_promotion",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify already accrued steps recalculate against new category minimum; test."
+      "discriminant": "Employment.seniority and level_code",
+      "rule": "parameters.seniority_increments.on_promotion",
+      "calculation": "compensation.entry.transition",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sixth_level_text.py::test_the_matured_scatti_take_the_amount_of_the_fifth[after]"
+      ],
+      "remediation": "Recheck arts. 57 and 64 (the matured scatti take the amount of the new level) at the next renewal."
     },
     {
       "id": "seniority_apprentice",
@@ -2194,12 +2227,16 @@
         "document_id": "ccnl-area-meccanica-artigianato-ebna",
         "section": "Art. 17"
       },
-      "discriminant": "sixth_to_fifth",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement level-6 to level-5 conversion after 12 months for ex-impiegati and after 24 for ex-operai; test each boundary."
+      "discriminant": "Employment.level_code, category, level_started_on and employment_period",
+      "rule": "levels[code=6].transition_category_months",
+      "calculation": "compensation.entry.transition",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sixth_level_text.py::test_the_fifth_level_comes_by_the_months[impiegato-twelve-months]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sixth_level_text.py::test_the_fifth_level_comes_by_the_months[operaio-twenty-four-months]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sixth_level_text.py::test_an_unknown_category_blocks_only_while_it_decides_the_pay[twelve]"
+      ],
+      "remediation": "Recheck the 12 and 24 months of art. 17 A at the next renewal. Orafi (p. 75), Odontotecnica (p. 91) and Restauro (p. 103) have months of their own and no pay table here."
     },
     {
       "id": "workplace_injury_impiegati",
@@ -2210,11 +2247,13 @@
         "section": "Art. 73"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement impiegati workplace-injury/professional-disease continuation and non-cumulation; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_metal_crafts_impiegati"
+      ],
+      "remediation": "Recheck arts. 58 and 65 at the next renewal"
     },
     {
       "id": "workplace_injury_operai_100",
@@ -2225,11 +2264,13 @@
         "section": "Art. 61"
       },
       "discriminant": "operai_100",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confermare le condizioni con un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_metal_crafts_operai"
+      ],
+      "remediation": "Recheck arts. 58 and 65 at the next renewal"
     },
     {
       "id": "workplace_injury_operai_comporto",
@@ -2240,11 +2281,13 @@
         "section": "Art. 61"
       },
       "discriminant": "operai_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify job preservation to certified clinical recovery for workplace injury; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_metal_crafts_past_150_days"
+      ],
+      "remediation": "Recheck arts. 58 and 65 at the next renewal"
     }
   ]
 }

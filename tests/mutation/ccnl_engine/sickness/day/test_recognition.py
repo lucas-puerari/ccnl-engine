@@ -16,6 +16,7 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.sickness.day.annual import InpsDays
 from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.day.recognition import (
@@ -24,6 +25,7 @@ from ccnl_engine.sickness.day.recognition import (
     unrecognised,
 )
 from ccnl_engine.sickness.day.rules import SickDayKind, _Day, classify_days
+from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
@@ -266,6 +268,22 @@ def test_the_first_day_is_paid_where_the_ccnl_sets_no_length_for_it() -> None:
     ]
 
 
+def test_the_waiting_days_can_need_the_recognition_too() -> None:
+    """Turismo Confesercenti art. 412 c. 2: a denial leaves the employer nothing."""
+    rules = _CONDITIONAL.model_copy(
+        update={
+            "carenza_first_day_min_days": None,
+            "waiting_days_follow_indemnity": True,
+        }
+    )
+    assert _rates(False, rules) == [
+        (SickDayKind.CARENZA, _ZERO, _ZERO),
+        (SickDayKind.INDEMNIFIED, _ZERO, _ZERO),
+    ]
+    assert _rates(True, rules)[0] == (SickDayKind.CARENZA, _ZERO, _ONE)
+    assert SicknessRules.model_fields["waiting_days_follow_indemnity"].default is False
+
+
 @pytest.mark.parametrize(
     ("index", "holiday", "treated", "worker"),
     [
@@ -306,6 +324,41 @@ def test_a_ccnl_without_the_clause_keeps_the_employer_part() -> None:
     day = _Day(SickDayKind.INDEMNIFIED, _HALF, _ONE)
     assert denied_day(day, 1, _WEDNESDAY, rules) == unrecognised(day)
     assert SicknessRules.model_fields["integration_follows_indemnity"].default is False
+
+
+_MISSING = RuleProvenance(status=ProvenanceStatus.MISSING)
+_PLAIN_HOLIDAY = SicknessHoliday(rate=_ONE, provenance=_MISSING)
+_WHOLE_HOLIDAY = SicknessHoliday(rate=_ONE, when_denied="whole", provenance=_MISSING)
+
+
+@pytest.mark.parametrize(
+    ("target", "holiday", "treated", "worker"),
+    [
+        (_WHOLE_HOLIDAY, True, (_HALF, _ONE), _ONE),
+        (_WHOLE_HOLIDAY, False, (_HALF, _ONE), _HALF),
+        (_PLAIN_HOLIDAY, True, (_HALF, _ONE), _HALF),
+        (_WHOLE_HOLIDAY, True, (_HALF, _HALF), _ZERO),
+    ],
+    ids=["whole", "ordinary-day", "unmarked-clause", "beyond-comporto"],
+)
+def test_a_holiday_clause_can_owe_the_whole_day_of_a_denied_illness(
+    target: SicknessHoliday,
+    *,
+    holiday: bool,
+    treated: tuple[Decimal, Decimal],
+    worker: Decimal,
+) -> None:
+    """FIPE art. 131 c. 4: a day of pay on the holiday, the rest as before."""
+    ccnl = _FULL.model_copy(update={"holiday": target})
+    rules = replace(
+        _rules(ccnl),
+        holidays=frozenset({_WEDNESDAY} if holiday else ()),
+        inps_denied=True,
+    )
+    day = _Day(SickDayKind.INDEMNIFIED, *treated, True, _SHARE)
+    assert denied_day(day, 4, _WEDNESDAY, rules) == _Day(
+        SickDayKind.INDEMNIFIED, _ZERO, worker, False, _SHARE
+    )
 
 
 def test_a_denial_leaves_no_rate_below_the_indemnity() -> None:

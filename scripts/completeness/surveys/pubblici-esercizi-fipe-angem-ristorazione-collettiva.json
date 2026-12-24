@@ -429,6 +429,28 @@
       ]
     },
     {
+      "id": "fixed_term",
+      "variant": "seasonal",
+      "clause": "Articolo 95",
+      "text": 0,
+      "page": 87,
+      "quote": "Articolo 95 - Maggiorazione contratti a termine in aziende di stagione\n\n(1) Ferme restando le condizioni di miglior favore in atto per effetto de",
+      "requirement_ids": [
+        "fixed_term_seasonal"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "seasonal_caution_withholding",
+      "clause": "Articolo 97",
+      "text": 0,
+      "page": 88,
+      "quote": "una trattenuta sulla retribuzione",
+      "requirement_ids": [
+        "fixed_term_seasonal_caution_withholding"
+      ]
+    },
+    {
       "id": "fourteenth_month",
       "variant": "excludes_seniority",
       "clause": "Articolo 184",

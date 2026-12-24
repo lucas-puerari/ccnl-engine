@@ -83,7 +83,7 @@
       },
       {
         "kind": "info",
-        "text": "Indennità economica 6° livello quadro (Allegato 2/F) — modelled as fixed_allowance IND_QUADRO_6 on L6 with role 'quadro_6'. Amount: €74.09/mese dal 01/01/2026. Set Employment.roles=quadro_6 to include it (review of 2026-10-30)."
+        "text": "Indennità economica 6° livello quadro (Allegato 2/F): fixed_allowance IND_QUADRO_6 on L6, 74.09 a month from 1 January 2026, for a worker stated as quadro (Employment.category, or the role quadro). The impiegati of the Area professionale B, posizione organizzativa 3, are on the same pay level and have none: state the category."
       },
       {
         "kind": "simplification",
@@ -3943,7 +3943,7 @@
     {
       "code": "L6",
       "order": 6,
-      "description": "6° livello — Quadro",
+      "description": "6° livello — Quadro; Area professionale B, posizione organizzativa 3",
       "base_salary": {
         "periods": [
           {
@@ -4041,7 +4041,7 @@
       "fixed_allowances": [
         {
           "code": "IND_QUADRO_6",
-          "description": "Indennità economica 6° livello quadro (Allegato 2/F) — per lavoratori quadro di 6° livello",
+          "description": "Indennità economica 6° livello quadro (Allegato 2/F)",
           "monthly": {
             "periods": [
               {
@@ -4076,28 +4076,36 @@
               }
             ]
           },
-          "role": "quadro_6",
+          "role": "quadro",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "assicurazioni-ania",
-                "title": "assicurazioni-ania",
-                "kind": "tabella_retributiva",
-                "url": "https://www.first-cisl.it/"
+                "document_id": "assicurazioni-ania-testo-2017",
+                "title": "CCNL ANIA per la disciplina dei rapporti fra le imprese di assicurazione e il personale dipendente non dirigente, testo coordinato 15 dicembre 2017 (First CISL)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2017/12/2017-12-15-ANIA-ccnl-testo-coordinato.pdf",
+                "sha256": "8ece938521408684e42e603a94c334b9e9d2c62e0517cc7eef18e5fc6e9cf5be"
               },
-              "section": "Tabella retributiva"
+              "page": "104-106",
+              "section": "Art. 92, Area professionale Quadri; Area professionale B, posizione organizzativa 3",
+              "quote": "L’inserimento nel 6° livello Quadro deve risultare da apposita lettera rilasciata dall’impresa al lavoratore. Per i lavoratori appartenenti al 6° livello Quadro è prevista un’indennità economica che seguirà le dinamiche desumibili dalla tabella di riferimento riportata nell’All. 2F. [...] Posizione organizzativa 3 - 6° livello retributivo"
             },
+            "transformation": "The 6th pay level holds two groups: the quadri of the Area Quadri ('Quadro – 6° livello'), named by a letter of the firm, and the impiegati of the Area professionale B, posizione organizzativa 3 (capi ufficio, specialists), '6° livello retributivo'. The clause gives the indennità to the first. The worker is one of them by the category 'quadro' of the employment, or by the role 'quadro'.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:23:56Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:23:56Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-assicurazioni-ania-level-6"
             }
           }
         }
       ],
-      "category": "quadro",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -19506,7 +19514,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
     "verification_status": "unverified",
-    "source_hash": "31f7f08d4567c57e078fd715adc9066fbfaecb712233ba581fc32a79dc9c5188",
+    "source_hash": "d335ea1b91091045047c9da7f3cfc94736d29dcc115c5595237fac8efac0775c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -19516,7 +19524,7 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario diurno feriale",
+          "description": "Straordinario feriale diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -19532,27 +19540,44 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "assicurazioni-ania",
-                "title": "CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/assicurazioni---personale-amministrativo"
+                "document_id": "ania-224217.pdf",
+                "title": "Art. 112",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
               },
-              "section": "Straordinario — 25% diurno feriale"
+              "page": "78",
+              "section": "Art. 104 c. 1",
+              "quote": "Il lavoro straordinario compiuto in un giorno feriale deve essere retribuito con la corresponsione di un compenso pari alla paga oraria aumentata del 25%, salvo quanto disposto dall’art. 109."
             },
+            "transformation": "Weekday overtime by day: 25%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "exception": "the first 50 hours of the year, given back as time off without a premium (banca ore, art. 109)",
+          "levels": [
+            "L6",
+            "L5",
+            "L4",
+            "L3",
+            "L2",
+            "L1"
+          ]
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno",
+          "description": "Straordinario notturno, dalle 22 alle 6",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -19568,27 +19593,43 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "assicurazioni-ania",
-                "title": "CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/assicurazioni---personale-amministrativo"
+                "document_id": "ania-224217.pdf",
+                "title": "Art. 112",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
               },
-              "section": "Straordinario — 45% notturno"
+              "page": "78",
+              "section": "Art. 104 c. 3",
+              "quote": "Qualora per necessità urgenti e improrogabili venga compiuto lavoro straordinario notturno, cioè dalle ore 22 alle ore 6, l’aumento percentuale di cui al primo comma viene elevato al 45%."
             },
+            "transformation": "Overtime at night: 45%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "levels": [
+            "L6",
+            "L5",
+            "L4",
+            "L3",
+            "L2",
+            "L1"
+          ]
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Lavoro in giorno festivo non destinato a riposo settimanale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -19604,23 +19645,250 @@
             "holiday"
           ],
           "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-224217.pdf",
+                "title": "Art. 112",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+              },
+              "page": "78",
+              "section": "Art. 105",
+              "quote": "Il lavoro compiuto in giorno festivo, non destinato a riposo settimanale, deve essere retribuito con un compenso pari alla paga oraria, calcolata come indicato nel precedente articolo, aumentata del 30%."
+            },
+            "transformation": "Overtime on a holiday: 30%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "levels": [
+            "L6",
+            "L5",
+            "L4",
+            "L3",
+            "L2",
+            "L1"
+          ]
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno in giorno festivo o di domenica",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "assicurazioni-ania",
-                "title": "CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/assicurazioni---personale-amministrativo"
+                "document_id": "ania-224217.pdf",
+                "title": "Art. 112",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
               },
-              "section": "Straordinario — 30% festivo"
+              "page": "78",
+              "section": "Artt. 104 c. 3 e 105",
+              "quote": "l’aumento percentuale di cui al primo comma viene elevato al 45%."
             },
+            "transformation": "45%, the higher of the night and the holiday. The other reading keeps art. 104 to the working days: 30%. It had no rate and was refused.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "hour_paid": true,
+          "levels": [
+            "L6",
+            "L5",
+            "L4",
+            "L3",
+            "L2",
+            "L1"
+          ]
+        },
+        {
+          "code": "OT_RIPOSO",
+          "description": "Lavoro nel giorno di riposo: 30% della paga oraria e riposo compensativo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "rest_day"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-224217.pdf",
+                "title": "Art. 112",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+              },
+              "page": "78",
+              "section": "Art. 106",
+              "quote": "Il lavoro compiuto di domenica o in altra giornata destinata al riposo settimanale, dà diritto ad un compenso pari al 30% della paga oraria, calcolata come indicato nell’art. 104 nonché al riposo compensativo in un altro giorno lavorativo della settimana."
+            },
+            "transformation": "30% of the hour, and the hour itself comes back as the rest on another day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": false,
+          "exception": "hours whose rest on another day is not given",
+          "levels": [
+            "L6",
+            "L5",
+            "L4",
+            "L3",
+            "L2",
+            "L1"
+          ]
+        },
+        {
+          "code": "OT_DOMENICA",
+          "description": "Straordinario di domenica con il riposo in altro giorno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ania-224217.pdf",
+                "title": "Art. 112",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+              },
+              "page": "78",
+              "section": "Artt. 104 e 106",
+              "quote": "Il lavoro compiuto di domenica o in altra giornata destinata al riposo settimanale, dà diritto ad un compenso pari al 30% della paga oraria, calcolata come indicato nell’art. 104 nonché al riposo compensativo in un altro giorno lavorativo della settimana."
+            },
+            "transformation": "The hours past the normal time of a Sunday of work: the hour of the overtime and the 30% of the Sunday. The other reading is a working day, 25%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true,
+          "levels": [
+            "L6",
+            "L5",
+            "L4",
+            "L3",
+            "L2",
+            "L1"
+          ]
+        },
+        {
+          "code": "OT_FUNZIONARI",
+          "description": "Funzionari: nessun compenso per il lavoro straordinario",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday",
+            "night",
+            "holiday",
+            "night_holiday",
+            "rest_day",
+            "sunday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-224217.pdf",
+                "title": "Art. 112",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+              },
+              "page": "78",
+              "section": "Art. 103, nota a verbale; art. 122 (p. 84)",
+              "quote": "la disciplina sul lavoro straordinario si estende al personale dell’Area professionale B – della posizione organizzativa 3 – 6° livello retributivo."
+            },
+            "transformation": "The rules of the overtime stop at the 6th level. The section of the Funzionari has none: 'Per l’orario di lavoro, i Funzionari si uniformeranno alle disposizioni in materia attuate dall’impresa'. A better treatment in place is the multiplier of the event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": false,
+          "levels": [
+            "L7"
+          ]
         }
       ],
       "supplement_bands": [
@@ -19638,6 +19906,7 @@
             ]
           },
           "hours_paid_apart": true,
+          "on_overtime_hour": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -19652,16 +19921,16 @@
               "section": "Art. 105 c. 1",
               "quote": "Il lavoro compiuto in giorno festivo, non destinato a riposo settimanale, deve essere retribuito con un compenso pari alla paga oraria, calcolata come indicato nel precedente articolo, aumentata del 30%."
             },
-            "transformation": "Lavoro ordinario in giorno festivo non destinato a riposo settimanale; ai contact center l'art. 164 applica l'art. 105 solo se il lavoro è straordinario.",
+            "transformation": "Lavoro ordinario in giorno festivo non destinato a riposo settimanale; ai contact center l'art. 164 applica l'art. 105 solo se il lavoro è straordinario. The hour is that of the overtime.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-05T00:00:00Z",
               "effective_from": "2017-02-22",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-05T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:55:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-assicurazioni-ania-time-supplements"
+              "review_id": "2026-12-24-ai-ania-hour-of-holiday-work"
             }
           }
         },
@@ -19679,6 +19948,7 @@
             ]
           },
           "hours_paid_apart": false,
+          "on_overtime_hour": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -19693,16 +19963,16 @@
               "section": "Art. 106 c. 1",
               "quote": "Il lavoro compiuto di domenica o in altra giornata destinata al riposo settimanale, dà diritto ad un compenso pari al 30% della paga oraria, calcolata come indicato nell’art. 104 nonché al riposo compensativo in un altro giorno lavorativo della setti- mana."
             },
-            "transformation": "Domenica destinata al riposo settimanale, con riposo compensativo in altro giorno lavorativo.",
+            "transformation": "Domenica destinata al riposo settimanale, con riposo compensativo in altro giorno lavorativo. The hour is that of the overtime.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-05T00:00:00Z",
               "effective_from": "2017-02-22",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-05T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:55:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-assicurazioni-ania-time-supplements"
+              "review_id": "2026-12-24-ai-ania-hour-of-holiday-work"
             }
           }
         },
@@ -19720,6 +19990,7 @@
             ]
           },
           "hours_paid_apart": false,
+          "on_overtime_hour": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -19734,16 +20005,16 @@
               "section": "Art. 106 c. 1",
               "quote": "Il lavoro compiuto di domenica o in altra giornata destinata al riposo settimanale, dà diritto ad un compenso pari al 30% della paga oraria, calcolata come indicato nell’art. 104 nonché al riposo compensativo in un altro giorno lavorativo della setti- mana."
             },
-            "transformation": "Altra giornata destinata al riposo settimanale, con riposo compensativo.",
+            "transformation": "Altra giornata destinata al riposo settimanale, con riposo compensativo. The hour is that of the overtime.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-05T00:00:00Z",
               "effective_from": "2017-02-22",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-05T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:55:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-assicurazioni-ania-time-supplements"
+              "review_id": "2026-12-24-ai-ania-hour-of-holiday-work"
             }
           }
         }
@@ -19762,7 +20033,7 @@
           "section": "Art. 104 c. 2",
           "quote": "La paga oraria viene calcolata dividendo un dodicesimo della retribuzione annua con-\n         trattuale per i seguenti divisori:\n         a) personale con orario di lavoro di 37.00 ore settimanali: 160;"
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The hour is a twelfth of the yearly pay over 160: the pay comes in 14 months (p. 80), so 14 yearly payments. Arts. 105 and 106 use the same hour for the ordinary hours of a holiday, a Sunday or a rest day.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -19773,7 +20044,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-05-ai-assicurazioni-ania-time-supplements"
         }
-      }
+      },
+      "hourly_base_yearly_payments": 14
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -19942,7 +20214,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 727940302d11c5ae4f54817580f0b0d12971b5d176d030bdfba7cbac3c5320bb)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.fisac-cgil.it/wp-content/uploads/CCNL-ANIA_compressed.pdf, sha256 b93a0549d28901da9a9c4d5d50b5a76e659cdead9e8d89313fa240b194f202ae; https://www.fisac-cgil.it/wp-content/uploads/CCNL_ANIA_20221116-0_Ipotesi_di_intesa.pdf, sha256 3f601994154be25d912eed73cf644cf885a0647cce7d17d0daded71ff815badd; https://www.fisac-cgil.it/wp-content/uploads/2017/12/testo-coordinato-firmato-15.12.-2017.pdf, sha256 8ece938521408684e42e603a94c334b9e9d2c62e0517cc7eef18e5fc6e9cf5be; https://www.fnaitalia.org/files/Tabelle-ANIA-e-ASSISTENZA-definitive.pdf, sha256 727940302d11c5ae4f54817580f0b0d12971b5d176d030bdfba7cbac3c5320bb)."
       }
     },
     "capability_basis": {
@@ -20415,6 +20687,78 @@
         ],
         "findings": [
           "6 or 9 months (7 or 10 for Funzionari) by 25 years of service for every dismissal but just cause; one month for a resignation; the 2022 renewal leaves them unchanged."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: arts. 103 to 107, PDF p. 78 (page image); art. 109, p. 79, art. 122, p. 84, and the 14 months (text layer); renewal of 2026 (OCR).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+            "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+          }
+        ],
+        "findings": [
+          "The hour was a fourteenth of the yearly pay: art. 104 c. 2 takes a twelfth.",
+          "Level 7 (Funzionari) was paid every hour of overtime: the rules stop at the 6th level.",
+          "On the rest day the hour was paid too: art. 106 gives 30% and the rest on another day.",
+          "Overtime on a Sunday was that of a working day: 30%.",
+          "Overtime on a holiday at night had no rate and was refused: 45%.",
+          "25%, 45% and 30% match.",
+          "Not modelled: the banca ore of the first 50 hours of the year (art. 109), a notice."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-assicurazioni-ania-level-6",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Who sits on the 6th level, art. 92, read on the page images of the text of 2017 (PDF pp. 104-106).",
+        "independence": "same_process",
+        "checked": [
+          "levels[L6].category",
+          "levels[L6].fixed_allowances[IND_QUADRO_6]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.firstcisl.it/wp-content/uploads/2017/12/2017-12-15-ANIA-ccnl-testo-coordinato.pdf",
+            "sha256": "8ece938521408684e42e603a94c334b9e9d2c62e0517cc7eef18e5fc6e9cf5be"
+          }
+        ],
+        "findings": [
+          "The level was reserved to the category quadro: a clerk of the Area professionale B, posizione organizzativa 3, was refused or paid as a quadro. It now admits both.",
+          "The 74.09 asked for the role 'quadro_6' beside the category: a quadro stated by the category alone was not paid it. The role 'quadro_6' is replaced by the category.",
+          "OPEN: the nota a verbale of art. 109 (PDF p. 128) extends the overtime rules to the impiegati of the Area professionale B, posizione organizzativa 3. The text does not say here whether the quadri of the 6th level have them: the bundle pays both, as before."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-ania-hour-of-holiday-work",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 104, 105 and 106, p. 78: the hour of the ordinary work on a holiday, a Sunday and a rest day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+            "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+          }
+        ],
+        "findings": [
+          "The ordinary hours of a holiday, a Sunday and a rest day were on a month over 160: arts. 105 and 106 name the hour of art. 104, a twelfth of the yearly pay over 160."
         ]
       }
     ]

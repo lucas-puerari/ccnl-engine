@@ -15,6 +15,7 @@
 Injury of Wednesday 4 March 2026, recovered on the 13th. The day of the
 injury is worked pay. 5, 6 and 7 March are the three waiting days, the other
 five of the 26ths, to the 13th, are INAIL's: six calendar days at 60%.
+The INAIL daily pay includes x 13 / 12 for the 13th; it is not rounded.
 """
 
 from __future__ import annotations
@@ -88,50 +89,65 @@ def _injury(
 
 @pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 def test_gomma() -> None:
-    """2,035.06 a month: 3 days 234.82; 5 days 391.36, less 282.32 of INAIL.
+    """2,035.06 a month: 3 days 234.82; 5 days 391.36.
 
-    INAIL: 2,035.06 / 173 x 40 / 6 = 78.42 a day, x 60% x 6 = 282.32, which
-    stands for 282.32 / 0.9051 = 311.92 gross: 391.36 - 311.92 = 79.44.
+    INAIL: 2,035.06 / 173 x 40 / 6, with the extra month, x 60% x 6 =
+    305.85. It stands for 305.85 / 0.9051 gross: the top-up is 53.44.
     """
     paid = _injury(_GOMMA, "F", _MARCH)
     assert (paid["deduction"], paid["carenza"]) == ("626.17", "234.82")
-    assert (paid["indemnity"], paid["integration"]) == ("282.32", "79.44")
+    assert (paid["indemnity"], paid["integration"]) == ("305.85", "53.44")
     assert paid["indemnity_advanced"] == "yes"
 
 
 @pytest.mark.census("lavanderie-industriali-assosistema")
 def test_lavanderie() -> None:
-    """1,914.51 a month: 3 days 220.91; 5 days 368.17 less 265.60 / 0.9051."""
+    """1,914.51 a month: 3 days 220.91; 5 days 50.27.
+
+    368.17 less 287.73 / 0.9051, the twelfth of the 13th in the INAIL day.
+    """
     paid = _injury(_LAVANDERIE, "B1", _MARCH)
     assert (paid["deduction"], paid["carenza"]) == ("589.08", "220.91")
-    assert (paid["indemnity"], paid["integration"]) == ("265.60", "74.72")
+    assert (paid["indemnity"], paid["integration"]) == ("287.73", "50.27")
     assert paid["indemnity_advanced"] == "no"
 
 
 @pytest.mark.census("calzaturiero-assocalzaturifici")
 def test_calzaturiero() -> None:
-    """1,851.93 a month: 3 days 213.68; 5 days 356.14 less 263.00 / 0.9051."""
+    """1,851.93 a month: 3 days 213.68; 5 days 49.23.
+
+    356.14 less 277.79 / 0.9051.  INAIL: 1,851.93 / 169 x 39 / 6 x 13 / 12 x
+    60% x 6 = 277.79; 169 is the divisor of the 39-hour week of art. 29 (p. 83).
+    """
     paid = _injury(_CALZATURIERO, "3", _MARCH)
     assert (paid["deduction"], paid["carenza"]) == ("569.83", "213.68")
-    assert (paid["indemnity"], paid["integration"]) == ("263.00", "65.57")
+    assert (paid["indemnity"], paid["integration"]) == ("277.79", "49.23")
     assert paid["indemnity_advanced"] == "no"
 
 
 def test_the_waiting_days_of_a_short_injury() -> None:
-    """2 to 6 February, a Monday: 3 to 5 in full, the 6th topped up."""
+    """2 to 6 February: 3 to 5 in full, the 6th topped up.
+
+    INAIL pays 2,035.06 / 173 x 40 / 6 x 13 / 12 x 60% = 50.97; the top-up is
+    78.28 - 50.97 / 0.9051 = 21.97.
+    """
     paid = _injury(_GOMMA, "F", WorkInjuryEvent(date(2026, 2, 2), date(2026, 2, 6)))
-    assert (paid["carenza"], paid["indemnity"]) == ("234.82", "47.05")
-    assert paid["integration"] == "26.30"
+    assert (paid["carenza"], paid["indemnity"]) == ("234.82", "50.97")
+    assert paid["integration"] == "21.97"
 
 
 @pytest.mark.parametrize(
     ("hired", "topped_up"),
-    [(date(2024, 1, 1), False), (date(2022, 1, 1), True)],
+    [(date(2024, 1, 1), False), (date(2022, 1, 1), False)],
 )
 def test_the_months_of_gomma_grow_with_the_seniority(
     hired: date, topped_up: bool
 ) -> None:
-    """An injury of 25 February: the fourth month, from 26 May, over three years."""
+    """Injury of 25 February: the fourth month starts on 26 May.
+
+    Even with longer service, INAIL at 75% covers over a week
+    75% x 7 / 6 with the extra month, divided by 0.9051: over 100%.
+    """
     june = WorkInjuryEvent(date(2026, 2, 25), date(2026, 6, 19))
     assert (Decimal(_injury(_GOMMA, "F", june, hired)["integration"]) > 0) is topped_up
 

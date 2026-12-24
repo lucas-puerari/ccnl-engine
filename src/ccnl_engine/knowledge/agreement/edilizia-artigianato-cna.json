@@ -500,7 +500,6 @@
       "minimum_days_in_month": 15,
       "extra_months": true,
       "part_time_proportional": true,
-      "minimum_fixed_term_months": 3,
       "provenance": {
         "status": "derived",
         "location": {
@@ -513,7 +512,7 @@
           "section": "Contribuzione, nota 1), tabella CCNL EDILI - ARTIGIANATO, Impiegati - contributo contrattuale mensile; Operai - contributo contrattuale orario",
           "quote": "Il contributo contrattuale è un versamento mensile al Fondo Prevedi a carico del datore di lavoro, che varia da 10 a 20 euro per ogni mese intero di lavoro a seconda della qualifica e del livello di inquadramento del lavoratore edile (applicato anche per 13° e 14° mensilità). Contributo contrattuale in vigore dal 1 marzo 2020: 7 20,50; 6 18,00; 5 15,00; 4 13,90; 3 13,00; 2 11,50; 1 10,00; Apprendisti 10,00; Operai - contributo contrattuale orario: a) Operai di produzione Operaio di quinto livello 0,1027; Operaio di quarto livello 0,0952; Operaio specializzato 0,0890; Operaio qualificato 0,0788; Operaio comune 0,0685; c) Apprendisti 0,0700. * Il contributo complessivo di ciascun operaio è dato dal contributo orario moltiplicato per il numero di ore lavorate nel mese e viene arrotondato all'euro."
         },
-        "transformation": "The monthly amounts of the impiegati by level and of the apprentices. Rules of the CNCE vademecum (Comunicazione 559, Allegato 1): for the impiegati 'il contributo contrattuale è versato per quattordici mensilità', 'riconosciuto in relazione ai ratei maturati per l'erogazione della 13° e della 14° mensilità', 'per intero se nel mese abbiano lavorato per almeno 15 giorni di calendario' (sickness, cassa integrazione and aspettativa non retribuita not counted), 'riproporzionato in relazione al ridotto orario di lavoro' for part time. Accordo of 4 July 2025: from October 2025 owed only when the employment lasts more than three months, unless the worker pays voluntary contributions. The operai pay the hourly amount of their level times the ordinary hours actually worked in the month (PeriodFacts.ordinary_hours_worked; the vademecum leaves out sickness, cassa integrazione and the other hours not worked), rounded to the euro, and nothing on the extra months; the custodi and the operai discontinui of the table are not levels of the bundle.",
+        "transformation": "The monthly amounts of the impiegati by level and of the apprentices. Rules of the CNCE vademecum (Comunicazione 559, Allegato 1): for the impiegati 'il contributo contrattuale è versato per quattordici mensilità', 'riconosciuto in relazione ai ratei maturati per l'erogazione della 13° e della 14° mensilità', 'per intero se nel mese abbiano lavorato per almeno 15 giorni di calendario' (sickness, cassa integrazione and aspettativa non retribuita not counted), 'riproporzionato in relazione al ridotto orario di lavoro' for part time. The start of a new hire: see deferral. The operai pay the hourly amount of their level times the ordinary hours actually worked in the month (PeriodFacts.ordinary_hours_worked; the vademecum leaves out sickness, cassa integrazione and the other hours not worked), rounded to the euro, and nothing on the extra months; the custodi and the operai discontinui of the table are not levels of the bundle.",
         "note": "Read from the PDFs the urls serve, text layer: Scheda sha256 195f6e83abef137bc3ad9ad832af61b633e1c923f202623d6bc16fdef2900de6; vademecum https://ance.it/wp-content/uploads/archive/19415-Cnce_com.559_Vademecum.pdf sha256 712a4a9c469f7e9790d96a59373f90366e87bd2082f84ce2eee7015603257a02; accordo https://prevedi.it/public/php_normative/documenti/2192_Accordo_del_4_luglio_2025_con_indicazioni_operative_CNCE-Prevedi.pdf sha256 1032c48b677856db1393189f84c855e0cda4bf5514e3af5b3a6792fed55fd257. No human review recorded."
       },
       "hourly_by_level": {
@@ -574,6 +573,56 @@
             "value": "0.0700"
           }
         ]
+      },
+      "deferral": {
+        "hired_from": "2025-10-01",
+        "months": 3,
+        "month_minimum_days": 15,
+        "end_sum_monthly": {
+          "1": "8.00",
+          "2": "9.20",
+          "3": "10.40",
+          "4": "11.12",
+          "5": "12.00",
+          "6": "14.40",
+          "7": "16.40",
+          "7Q": "16.40"
+        },
+        "end_sum_hourly": {
+          "1": "0.052060",
+          "2": "0.059888",
+          "3": "0.067640",
+          "4": "0.072352",
+          "5": "0.078052"
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "accordo-prevedi-2025-07-04",
+              "title": "Accordo nazionale 4 luglio 2025 sul contributo contrattuale al Fondo Prevedi, con le tabelle A e B (ANCE)",
+              "kind": "associazione",
+              "url": "https://ance.it/wp-content/uploads/allegati/20250704_Accordo_Prevedi.pdf",
+              "published_on": "2025-07-04",
+              "sha256": "4326671b3a3c713fd7b7663b4652b6aa0b31fabd492c5070ca459f32d52a057c"
+            },
+            "page": "1-4",
+            "section": "Punti 1, 2, 3 e 4; tabelle A e B",
+            "quote": "Il contributo contrattuale al Fondo Prevedi [...] è dovuto solo per i rapporti di lavoro che abbiano una durata superiore a tre mesi, fatto salvo quanto previsto al successivo punto 4. Per il calcolo della predetta durata, nel caso di inizio e/o cessazione del rapporto nel corso del mese, la frazione di mese inferiore a 15 giorni non va considerata, mentre si considera come mese intero la frazione uguale o superiore a 15 giorni. [...] a decorrere dal quarto mese successivo all’assunzione (da intendersi quale mese di competenza), fermo restando che l’importo versato per il suddetto quarto mese ricomprenderà anche quello relativo ai primi tre mesi [...] Per gli impiegati il cui rapporto di lavoro abbia durata inferiore a tre mesi, al momento della cessazione del rapporto stesso sarà riconosciuto dall’azienda, con le competenze di fine rapporto, un importo lordo calcolato secondo i criteri indicati nella tabella A [...] Per gli operai [...] secondo i criteri indicati nella tabella B [...] Tale importo sarà versato dall’azienda, al netto delle ritenute di legge, alla competente Cassa Edile/Edilcassa, in un apposito Fondo. [...] l’importo qui previsto non ha incidenza su alcun istituto retributivo, ivi compreso il trattamento di fine rapporto."
+          },
+          "transformation": "The months counted from the hire: none owed up to the third, the fourth pays four; from the first when the worker already paid the TFR or a percentage into Prevedi in an earlier employment (point 4). At the end of an employment of up to three months, table A times the months (impiegati) or table B times the ordinary hours, to the euro (operai); pay with contributions and IRPEF, out of the TFR.",
+          "note": "Addendum of 15 July 2025 (testo coordinato ANCE of 24 March 2026, allegato 48, PDF p. 329, sha256 22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08): 'la nuova disciplina del contributo contrattuale prevista nel suddetto accordo troverà applicazione per i lavoratori assunti a partire dal 1° ottobre 2025'; point 3 'si applica anche nel caso di durata del rapporto di lavoro pari a 3 mesi'. Signed by ANCE, ANAEPA Confartigianato, CNA Costruzioni, FIAE Casartigiani and CLAAI Edilizia with FENEAL, FILCA and FILLEA: neither the cooperatives (Previdenza Cooperativa) nor Confapi Aniem (Fondapi) are parties. DECLARED READINGS: the fourth month pays the ratei of a tredicesima or premio annuo paid in the first three as well, the contribution being due on fourteen months; the sum of table A is not reduced for part time, on which the accord is silent; an earlier month with sickness counts whole, the run seeing only its own days; the accord prints no value for an apprentice, whose sum is left out with an issue.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:02:38Z",
+            "effective_from": "2025-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:02:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-artigianato-cna-prevedi"
+          }
+        }
       }
     },
     "accrual_rule": {
@@ -1042,7 +1091,156 @@
           }
         }
       ]
-    }
+    },
+    "health_funds": [
+      {
+        "code": "sanedil",
+        "description": "Sanedil, fondo nazionale di assistenza sanitaria integrativa del settore edile: operai (testo del 20 maggio 2025)",
+        "categories": [
+          "operaio"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "its"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-01-01",
+                "valid_until": null,
+                "value": "0.0060"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.10",
+        "default_paid": true,
+        "minimum_hours": "120",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "146",
+            "section": "Fondo sanitario Sanedil",
+            "quote": "Il Fondo è alimentato da un contributo a carico del datore di lavoro a favore degli operai iscritti alle Casse Edili e alle Edilcasse pari allo 0,60%, da versare su un minimo di 120 ore, con decorrenza dal 1° gennaio 2019 sulle seguenti voci retributive: Minimo; Contingenza; E.d.r.; Its."
+          },
+          "transformation": "Employer share 0.60% of the minimo, the ex contingenza and the EDR of the hours paid, on at least 120 hours a month, part time included. No worker share. INPS solidarity 10% on the employer share (L. 166/1991 art. 9-bis). Paid by default with a non-blocking notice, and left out when the employer states EmployerProfile.contractual_funds without it.",
+          "note": "The provincial element of the base (indennità territoriale di settore) enters it when the employer states it as a second-level element with the code its: no provincial table of this CCNL is in the bundle, and without it the contribution is on the national elements alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:02:38Z",
+            "effective_from": "2019-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:02:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-artigianato-cna-sanedil"
+          }
+        }
+      },
+      {
+        "code": "sanedil",
+        "description": "Sanedil, fondo nazionale di assistenza sanitaria integrativa del settore edile: impiegati (testo del 20 maggio 2025)",
+        "categories": [
+          "impiegato",
+          "quadro"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "premio_produzione"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-01-01",
+                "valid_until": null,
+                "value": "0.0026"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "solidarity_rate": "0.10",
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "146",
+            "section": "Fondo sanitario Sanedil",
+            "quote": "Per gli impiegati, la contribuzione, da versarsi dal 1° gennaio 2019, è fissata nello 0,26% sulle seguenti voci retributive: Minimo; Contingenza; Edr; Premio di produzione."
+          },
+          "transformation": "Employer share 0.26% of the minimo, the ex contingenza and the EDR of the run, on the tredicesima and the premio annuo too: the clause names the elements and no number of payments, the reading of the same clause of Edilizia ANCE. No worker share. INPS solidarity 10% on the employer share (L. 166/1991 art. 9-bis). Paid by default with a non-blocking notice, and left out when the employer states EmployerProfile.contractual_funds without it.",
+          "note": "The provincial element of the base (premio di produzione) enters it when the employer states it as a second-level element with the code premio_produzione: no provincial table of this CCNL is in the bundle, and without it the contribution is on the national elements alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:02:38Z",
+            "effective_from": "2019-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:02:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-artigianato-cna-sanedil"
+          }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2025-05-20",
+        "tables_from": "2025-05-01",
+        "source": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "156",
+          "section": "Allegato A, Aumenti and Nuovi minimi, column 01/05/2025",
+          "quote": "4° 139 247,42 104,25 48,65 48,65 45,87 1.485,23 1.533,88 1.582,53 1.628,40"
+        },
+        "minimum_before": {
+          "1": "987.30",
+          "2": "1153.65",
+          "3": "1283.72",
+          "4": "1380.98",
+          "5": "1481.04",
+          "6": "1777.08",
+          "7": "1993.46",
+          "7Q": "1993.46"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "156",
+          "section": "Allegato A, the Nuovi minimi of 01/05/2025 less the Aumenti of the same day (level 4: 1,485.23 - 104.25)",
+          "quote": "4° 139 247,42 104,25 48,65 48,65 45,87 1.485,23 1.533,88 1.582,53 1.628,40"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -2989,7 +3187,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "f1a25d27e83ac01294a9935c32ef21086e8ff9a1661ab51220bc52b8edfe241d",
+    "source_hash": "481af73cd75ee75000b86f851b0c7925e7056c1593af750b86b43f09a8e8958d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3813,32 +4011,31 @@
     },
     "leave_rules": {
       "default_annual_days": "20",
-      "entitlement_tiers": [
-        {
-          "service_months_min": 0,
-          "annual_days": "20"
-        },
-        {
-          "service_months_min": 60,
-          "annual_days": "22"
-        }
-      ],
+      "entitlement_tiers": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-artigianato",
-            "title": "CCNL Edilizia - Artigianato (CNA / Confartigianato)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.ilccnl.it/ccnl-edilizia-artigianato/"
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
           },
-          "section": "Art. ferie — 20 giorni (4 settimane); 22 giorni dopo 5 anni di anzianità"
+          "page": "40",
+          "section": "Art. 18 - Ferie",
+          "quote": "La durata annua delle ferie è stabilita in quattro settimane di calendario (pari a 160 ore di orario normale per gli operai di produzione)"
         },
+        "transformation": "160 hours, 20 days of 8, whatever the seniority. Paid through the Cassa Edile (art. 21).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T06:19:37Z",
+          "effective_from": "2025-05-20",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T06:19:37Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
         }
       }
     },
@@ -3942,18 +4139,27 @@
           "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
           "quote": "1) per anzianità di servizio fino a due anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi; 2) per anzianità di servizio fino a sei anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a sei anni compiuti: conservazione del posto per mesi dodici e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi tre mesi e del 50% per i restanti mesi. In caso di ricaduta, ai soli fini del trattamento economico, il periodo di assenza per ricaduta si somma a quello precedente. [...] a) mesi nove in un periodo di 12 mesi per gli aventi anzianità di cui al punto 1); b) mesi dodici in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi quindici in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3). Per i tre mesi aggiuntivi di cui alle lettere a), b) e c) del comma precedente, l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il primo mese e del 50% per i mesi restanti."
         },
-        "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78). A run of level 6, which holds both categories, that states no category takes the rule of the impiegati. The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%. The three extra months are the days of the comporto count of the window past the comporto of one illness ('i tre mesi aggiuntivi di cui alle lettere a), b) e c)'): they take the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the bands count months of 30.4 to 31 days (183, 274, 365). 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
+        "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78). A run of level 6, which holds both categories, that states no category takes the rule of the impiegati. The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%. The three extra months are the days of the comporto count of the window past the comporto of one illness ('i tre mesi aggiuntivi di cui alle lettere a), b) e c)'): they take the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the bands count months of 30.4 to 31 days (183, 274, 365). 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 66 measures it on nn. 1 to 8 of art. 48: out of it are the indennità sostitutiva di mensa (n. 10) and the trasporto, one of the 'altre indennità aventi carattere specifico' (n. 12), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 84-85, 93, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 66). A missed medical check (art. 87, PDF p. 132) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-07T15:00:00Z",
           "effective_from": "2025-05-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T20:00:12Z",
+          "verified_at": "2026-12-24T09:58:38Z",
           "verification_status": "verified",
-          "review_id": "2026-12-22-ai-edilizia-artigianato-cna-seniority-threshold"
+          "review_id": "2026-12-24-ai-edilizia-artigianato-cna-clerks-injury"
         }
-      }
+      },
+      "owed": {
+        "excluded": [
+          "mensa",
+          "trasporto"
+        ],
+        "missed_check_days": 10,
+        "missed_check_share": "0.5"
+      },
+      "after_probation": true
     },
     "sickness_rules_by_category": {
       "operaio": {
@@ -4149,18 +4355,27 @@
             "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
             "quote": "1) per anzianità di servizio fino a due anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi; 2) per anzianità di servizio fino a sei anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a sei anni compiuti: conservazione del posto per mesi dodici e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi tre mesi e del 50% per i restanti mesi. In caso di ricaduta, ai soli fini del trattamento economico, il periodo di assenza per ricaduta si somma a quello precedente. [...] a) mesi nove in un periodo di 12 mesi per gli aventi anzianità di cui al punto 1); b) mesi dodici in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi quindici in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3). Per i tre mesi aggiuntivi di cui alle lettere a), b) e c) del comma precedente, l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il primo mese e del 50% per i mesi restanti."
           },
-          "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%. The three extra months are the days of the comporto count of the window past the comporto of one illness ('i tre mesi aggiuntivi di cui alle lettere a), b) e c)'): they take the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the bands count months of 30.4 to 31 days (183, 274, 365). 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
+          "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%. The three extra months are the days of the comporto count of the window past the comporto of one illness ('i tre mesi aggiuntivi di cui alle lettere a), b) e c)'): they take the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the bands count months of 30.4 to 31 days (183, 274, 365). 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 66 measures it on nn. 1 to 8 of art. 48: out of it are the indennità sostitutiva di mensa (n. 10) and the trasporto, one of the 'altre indennità aventi carattere specifico' (n. 12), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 84-85, 93, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 66). A missed medical check (art. 87, PDF p. 132) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-12-07T15:00:00Z",
             "effective_from": "2025-05-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T20:00:12Z",
+            "verified_at": "2026-12-24T09:58:38Z",
             "verification_status": "verified",
-            "review_id": "2026-12-22-ai-edilizia-artigianato-cna-seniority-threshold"
+            "review_id": "2026-12-24-ai-edilizia-artigianato-cna-clerks-injury"
           }
-        }
+        },
+        "owed": {
+          "excluded": [
+            "mensa",
+            "trasporto"
+          ],
+          "missed_check_days": 10,
+          "missed_check_share": "0.5"
+        },
+        "after_probation": true
       },
       "quadro": {
         "carenza_integration_rate": "1",
@@ -4262,18 +4477,27 @@
             "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
             "quote": "1) per anzianità di servizio fino a due anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi; 2) per anzianità di servizio fino a sei anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a sei anni compiuti: conservazione del posto per mesi dodici e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi tre mesi e del 50% per i restanti mesi. In caso di ricaduta, ai soli fini del trattamento economico, il periodo di assenza per ricaduta si somma a quello precedente. [...] a) mesi nove in un periodo di 12 mesi per gli aventi anzianità di cui al punto 1); b) mesi dodici in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi quindici in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3). Per i tre mesi aggiuntivi di cui alle lettere a), b) e c) del comma precedente, l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il primo mese e del 50% per i mesi restanti."
           },
-          "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%. The three extra months are the days of the comporto count of the window past the comporto of one illness ('i tre mesi aggiuntivi di cui alle lettere a), b) e c)'): they take the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the bands count months of 30.4 to 31 days (183, 274, 365). 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
+          "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%. The three extra months are the days of the comporto count of the window past the comporto of one illness ('i tre mesi aggiuntivi di cui alle lettere a), b) e c)'): they take the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the bands count months of 30.4 to 31 days (183, 274, 365). 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 66 measures it on nn. 1 to 8 of art. 48: out of it are the indennità sostitutiva di mensa (n. 10) and the trasporto, one of the 'altre indennità aventi carattere specifico' (n. 12), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 84-85, 93, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 66). A missed medical check (art. 87, PDF p. 132) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-12-07T15:00:00Z",
             "effective_from": "2025-05-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T20:00:12Z",
+            "verified_at": "2026-12-24T09:58:38Z",
             "verification_status": "verified",
-            "review_id": "2026-12-22-ai-edilizia-artigianato-cna-seniority-threshold"
+            "review_id": "2026-12-24-ai-edilizia-artigianato-cna-clerks-injury"
           }
-        }
+        },
+        "owed": {
+          "excluded": [
+            "mensa",
+            "trasporto"
+          ],
+          "missed_check_days": 10,
+          "missed_check_share": "0.5"
+        },
+        "after_probation": true
       }
     },
     "parental_hourly": {
@@ -4292,7 +4516,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 df6317b0b0054363ea554d724fb49a291b8079128f83bd8ca5904434d1b3d664)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf, sha256 0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94; https://www.filcacisl.it/sindacato/wp-content/uploads/2026/01/20251222_CCNL_web.pdf, sha256 df6317b0b0054363ea554d724fb49a291b8079128f83bd8ca5904434d1b3d664)."
       }
     },
     "sunday_holidays": {
@@ -4449,6 +4673,38 @@
       }
     },
     "insured_absence": {
+      "maternity": {
+        "integration_rate": "1",
+        "integration_whole_leave": true,
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "122",
+            "section": "Art. 81 - Diritti, Tutela della maternità e paternità",
+            "quote": "La misura dell’indennità per il periodo di congedo di maternità di cui all’Art. 22, primo comma, del decreto legislativo 26 marzo 2001, n. 151, è pari al 100% della retribuzione."
+          },
+          "note": "The clause names the maternity leave only. A father who takes it in place of the mother (D.Lgs. 151/2001 art. 28) is topped up as she is: a reading, by the general criterion. The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:18:57Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:18:57Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-edilizia-artigianato-cna-maternity"
+          },
+          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. The clause names the leave of art. 22 c. 1, with no length of its own. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. net_basis false: the clause measures the retribuzione without saying netta."
+        }
+      },
       "injury": {
         "hourly_integration": {
           "base_allowances": [
@@ -4482,7 +4738,7 @@
             "section": "Art. 28 Trattamento in caso di infortunio sul lavoro o malattia professionale",
             "quote": "Durante l’assenza dal lavoro per infortunio o malattia professionale, l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sotto indicate della retribuzione costituita dal minimo di paga base, dalla indennità territoriale di settore e dall’indennità di contingenza, per il numero di ore corrispondente alla divisione per sette dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per infortunio o malattia professionale. A partire dal 1° novembre 2004 è introdotta una prestazione collaterale, integrativa di quanto dovuto per legge dal datore di lavoro. [...] a) dal 1° giorno successivo al giorno di infortunio o dalla data di inizio della malattia professionale e fino al 90° giorno di assenza: 0,2538 b) dal 91° giorno in poi: 0,0574 [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per tutte le giornate indennizzate dall’I.N. A.I.L. comprese le domeniche. In caso di contratto di lavoro a tempo parziale, il trattamento economico giornaliero si ottiene moltiplicando le quote orarie di cui al settimo comma per il numero delle ore di lavoro giornaliere risultanti dalla divisione per sette dell’orario settimanale convenuto."
           },
-          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial and the bundle holds no table of it for this CCNL: the base takes the minimo and the contingenza. The impiegati take no such treatment: an injury run of an impiegato stays on the statutory amounts.",
+          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial and the bundle holds no table of it for this CCNL: the base takes the minimo and the contingenza. The impiegati and the quadri have their own treatment (injury_rules_by_category).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -4806,6 +5062,540 @@
           "verified_at": "2026-12-16T22:30:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-edilizia-cna-notice"
+        }
+      }
+    },
+    "leave_rules_by_category": {
+      "impiegato": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [],
+        "week_days_annual_days": [
+          {
+            "days": 6,
+            "annual_days": "24",
+            "ferie_divisor": "25.95",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "page": "91",
+                "section": "Art. 62 - Ferie",
+                "quote": "In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale è distribuito su cinque giorni, ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+              },
+              "transformation": "Four weeks of six working days are 24 days, each of 40 / 6 hours: 173 x 6 / 40 = 25.95.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T06:19:37Z",
+                "effective_from": "2025-05-20",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T06:19:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+              }
+            }
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "91",
+            "section": "Art. 62 - Ferie",
+            "quote": "L’impiegato ha diritto per ogni anno di servizio ad un periodo di riposo feriale pari a quattro settimane di calendario, escludendo dal computo i giorni festivi di cui alle lettere b) e c) dell’articolo 61. In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale è distribuito su cinque giorni, ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+          },
+          "transformation": "Four weeks of five working days: 20 days.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:19:37Z",
+            "effective_from": "2025-05-20",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:19:37Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+          }
+        },
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "91",
+              "section": "Art. 62 - Ferie",
+              "quote": "l’impiegato ha diritto, trascorso il periodo di prova, a tanti dodicesimi di ferie quanti sono i mesi compiuti di servizio prestato. La frazione di mese superiore ai 15 giorni sarà considerata come mese intero."
+            },
+            "transformation": "A twelfth for each month; a month served for more than 15 days counts whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2025-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "88"
+              }
+            ],
+            "includes_ex_festivita": true,
+            "month_credit": "calendar_days",
+            "absences_by_day": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "page": "84",
+                "section": "Art. 47 B - Permessi individuali",
+                "quote": "L’impiegato ha diritto ad usufruire in un anno di permessi individuali retribuiti pari a 88 ore. I permessi individuali maturano in misura di un’ora ogni 20 di lavoro effettivamente prestato. Agli effetti di cui sopra si computano le ore di assenza per malattia e infortunio, debitamente certificate, nonché per congedo matrimoniale e per assenza obbligatoria per gravidanza e puerperio. [...] La presente regolamentazione assorbe la disciplina relativa alle festività soppresse"
+              },
+              "transformation": "88 hours a year, a twelfth a month, in one pool with the abolished festivities. The month of a hire or of an end counts for its days, and an absence without pay takes off its share of the working days: the clause counts the hours worked.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T06:19:37Z",
+                "effective_from": "2025-05-20",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T06:19:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+              },
+              "note": "DECLARED READING: one hour every 20 worked is counted by the month, 7.33 hours, because the 88 hours are those of a whole year; in one month the count by the hour differs, within an hour."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "21.625",
+          "permits_hourly": true,
+          "ferie_in_tfr": false,
+          "permits_in_tfr": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "85, 91 and 96",
+              "section": "Art. 48, ultimo comma; art. 62; art. 47 B; art. 70",
+              "quote": "Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173. [...] La risoluzione del rapporto per qualsiasi motivo non pregiudica il diritto alle ferie maturate. [...] la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi"
+            },
+            "transformation": "An hour is the monthly pay over 173 and a day of ferie of the week on five days is 8 hours: 173 / 8 = 21.625. Art. 70 takes 'esclusivamente' the elements it lists for the TFR, and neither the indemnity of the ferie nor that of the permits is one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2025-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+            }
+          }
+        },
+        "permit_deadline": {
+          "carry_until_month": 6,
+          "buckets": [
+            "rol"
+          ],
+          "carry_fixed": true,
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "84",
+              "section": "Art. 47 B - Permessi individuali",
+              "quote": "I permessi maturati entro il 31 dicembre di ciascun anno solare non possono essere goduti oltre il 30 giugno dell’anno successivo. Nel caso di mancato godimento dei permessi, all’impiegato è dovuto il trattamento economico sostitutivo, calcolato a norma dell’ultimo comma dell’Art. 48."
+            },
+            "transformation": "The hours of a year still left at the end of June of the next year are paid with the June pay, at the monthly pay over 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2025-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+            }
+          }
+        }
+      },
+      "quadro": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [],
+        "week_days_annual_days": [
+          {
+            "days": 6,
+            "annual_days": "24",
+            "ferie_divisor": "25.95",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "page": "91",
+                "section": "Art. 62 - Ferie",
+                "quote": "In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale è distribuito su cinque giorni, ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+              },
+              "transformation": "Four weeks of six working days are 24 days, each of 40 / 6 hours: 173 x 6 / 40 = 25.95.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T06:19:37Z",
+                "effective_from": "2025-05-20",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T06:19:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+              }
+            }
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "91",
+            "section": "Art. 62 - Ferie",
+            "quote": "L’impiegato ha diritto per ogni anno di servizio ad un periodo di riposo feriale pari a quattro settimane di calendario, escludendo dal computo i giorni festivi di cui alle lettere b) e c) dell’articolo 61. In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale è distribuito su cinque giorni, ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+          },
+          "transformation": "Four weeks of five working days: 20 days.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:19:37Z",
+            "effective_from": "2025-05-20",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:19:37Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+          }
+        },
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "91",
+              "section": "Art. 62 - Ferie",
+              "quote": "l’impiegato ha diritto, trascorso il periodo di prova, a tanti dodicesimi di ferie quanti sono i mesi compiuti di servizio prestato. La frazione di mese superiore ai 15 giorni sarà considerata come mese intero."
+            },
+            "transformation": "A twelfth for each month; a month served for more than 15 days counts whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2025-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "88"
+              }
+            ],
+            "includes_ex_festivita": true,
+            "month_credit": "calendar_days",
+            "absences_by_day": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "page": "84",
+                "section": "Art. 47 B - Permessi individuali",
+                "quote": "L’impiegato ha diritto ad usufruire in un anno di permessi individuali retribuiti pari a 88 ore. I permessi individuali maturano in misura di un’ora ogni 20 di lavoro effettivamente prestato. Agli effetti di cui sopra si computano le ore di assenza per malattia e infortunio, debitamente certificate, nonché per congedo matrimoniale e per assenza obbligatoria per gravidanza e puerperio. [...] La presente regolamentazione assorbe la disciplina relativa alle festività soppresse"
+              },
+              "transformation": "88 hours a year, a twelfth a month, in one pool with the abolished festivities. The month of a hire or of an end counts for its days, and an absence without pay takes off its share of the working days: the clause counts the hours worked.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T06:19:37Z",
+                "effective_from": "2025-05-20",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T06:19:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+              },
+              "note": "DECLARED READING: one hour every 20 worked is counted by the month, 7.33 hours, because the 88 hours are those of a whole year; in one month the count by the hour differs, within an hour."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "21.625",
+          "permits_hourly": true,
+          "ferie_in_tfr": false,
+          "permits_in_tfr": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "85, 91 and 96",
+              "section": "Art. 48, ultimo comma; art. 62; art. 47 B; art. 70",
+              "quote": "Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173. [...] La risoluzione del rapporto per qualsiasi motivo non pregiudica il diritto alle ferie maturate. [...] la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi"
+            },
+            "transformation": "An hour is the monthly pay over 173 and a day of ferie of the week on five days is 8 hours: 173 / 8 = 21.625. Art. 70 takes 'esclusivamente' the elements it lists for the TFR, and neither the indemnity of the ferie nor that of the permits is one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2025-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+            }
+          }
+        },
+        "permit_deadline": {
+          "carry_until_month": 6,
+          "buckets": [
+            "rol"
+          ],
+          "carry_fixed": true,
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "84",
+              "section": "Art. 47 B - Permessi individuali",
+              "quote": "I permessi maturati entro il 31 dicembre di ciascun anno solare non possono essere goduti oltre il 30 giugno dell’anno successivo. Nel caso di mancato godimento dei permessi, all’impiegato è dovuto il trattamento economico sostitutivo, calcolato a norma dell’ultimo comma dell’Art. 48."
+            },
+            "transformation": "The hours of a year still left at the end of June of the next year are paid with the June pay, at the monthly pay over 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2025-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+            }
+          }
+        }
+      }
+    },
+    "injury_rules_by_category": {
+      "impiegato": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.5"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.75"
+              },
+              {
+                "month_from": 9,
+                "rate": "0.5"
+              }
+            ]
+          }
+        ],
+        "excluded": [
+          "mensa",
+          "trasporto"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "94-95",
+            "section": "Art. 67, Trattamento in caso di infortunio o di malattia professionale; art. 66 (pp. 93-94)",
+            "quote": "l’impiegato fruisce dello stesso trattamento previsto in caso di malattia di cui all’Art. 66 [...] oltre i limiti previsti dall’Art. 66, l’impresa è tenuta a corrispondere all’impiegato il 50% del trattamento economico stabilito nell’articolo stesso per l’ulteriore maggiore tempo di degenza"
+          },
+          "transformation": "Art. 66: the whole pay for six months; over six years of seniority 75% for the next three months, 50% for the rest. Past the months of art. 66, art. 67 keeps 50% to the recovery, so the two lower seniority bands give one rule. 'Superiore a sei anni compiuti' from 72 completed months, as the sickness. Art. 66 is for the 'impiegato non in prova'. The pay is gross, on nn. 1 to 8 of art. 48: the elements the sick pay leaves out are left out here too. When INAIL pays the worker the firm owes 'la differenza': the payslip holds the top-up alone, and INAIL pays the worker. The quadri take the rules of the impiegati; the operai have their own treatment by the hour (insured_absence.injury).",
+          "note": "DECLARED READINGS: 'il 50% del trattamento economico stabilito nell’articolo stesso' past the months of art. 66 is half of the whole pay; the clause does not exclude half of the reduced pay of the last months, which is less for the worker. The clause does not say who advances the INAIL indemnity: an advance would put it on the payslip and change who pays it, not what the worker gets.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T09:58:38Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T09:58:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-artigianato-cna-clerks-injury"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.5"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.75"
+              },
+              {
+                "month_from": 9,
+                "rate": "0.5"
+              }
+            ]
+          }
+        ],
+        "excluded": [
+          "mensa",
+          "trasporto"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "94-95",
+            "section": "Art. 67, Trattamento in caso di infortunio o di malattia professionale; art. 66 (pp. 93-94)",
+            "quote": "l’impiegato fruisce dello stesso trattamento previsto in caso di malattia di cui all’Art. 66 [...] oltre i limiti previsti dall’Art. 66, l’impresa è tenuta a corrispondere all’impiegato il 50% del trattamento economico stabilito nell’articolo stesso per l’ulteriore maggiore tempo di degenza"
+          },
+          "transformation": "Art. 66: the whole pay for six months; over six years of seniority 75% for the next three months, 50% for the rest. Past the months of art. 66, art. 67 keeps 50% to the recovery, so the two lower seniority bands give one rule. 'Superiore a sei anni compiuti' from 72 completed months, as the sickness. Art. 66 is for the 'impiegato non in prova'. The pay is gross, on nn. 1 to 8 of art. 48: the elements the sick pay leaves out are left out here too. When INAIL pays the worker the firm owes 'la differenza': the payslip holds the top-up alone, and INAIL pays the worker. The quadri take the rules of the impiegati; the operai have their own treatment by the hour (insured_absence.injury).",
+          "note": "DECLARED READINGS: 'il 50% del trattamento economico stabilito nell’articolo stesso' past the months of art. 66 is half of the whole pay; the clause does not exclude half of the reduced pay of the last months, which is less for the worker. The clause does not say who advances the INAIL indemnity: an advance would put it on the payslip and change who pays it, not what the worker gets.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T09:58:38Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T09:58:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-artigianato-cna-clerks-injury"
+          }
         }
       }
     }
@@ -5701,6 +6491,169 @@
         ],
         "findings": [
           "4 October searched on 23 December 2026: the print of December 2025 (PDF p. 41, sha256 df6317b0...) has a closed list of holidays without it. Art. 20 pays the operaio the holidays 'a norma di legge': the caller counts 4 October among PeriodFacts.paid_holiday_days."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-edilizia-artigianato-cna-maternity",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The maternity top-up: Art. 81 - Diritti, Tutela della maternità e paternità, PDF p. 122 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-artigianato-cna-prevedi",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The accord of 4 July 2025 on the Prevedi contribution, tables A and B on the page images, and the addendum of 15 July 2025.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.contractual_fund_contribution"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250704_Accordo_Prevedi.pdf",
+            "sha256": "4326671b3a3c713fd7b7663b4652b6aa0b31fabd492c5070ca459f32d52a057c"
+          }
+        ],
+        "findings": [
+          "The accord starts from the hires of 1 October 2025; a fixed term of up to three months of a worker hired before owed the contribution and paid none.",
+          "A permanent hire paid the contribution from the first month instead of the fourth, and the sum at the end of an employment of up to three months was not paid."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-artigianato-cna-sanedil",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Sanedil: rate, base, minimum hours and start for operai and impiegati.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-artigianato-cna-leave",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Ferie, permits and TFR of the impiegati and quadri, read on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules_by_category",
+          "work_rules.leave_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end, and the permits left on 30 June, was not paid.",
+          "The 22 days of ferie after five years came from a website: art. 18 and art. 62 give four weeks to all."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-artigianato-cna-renewal",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 20 May 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the image of PDF p. 156.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.",
+          "DERIVED: the minimo before is the new minimo of 1 May 2025 less the increase of the same day, both printed in Allegato A (level 4: 1,485.23 - 104.25 = 1,380.98). The table of the earlier agreement was not read.",
+          "The renewal does not touch the 140.00 of the quadri, in force since 2008.",
+          "DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-artigianato-cna-sick-pay-elements",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The elements the sick pay of the impiegati and quadri is made of, read on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "Art. 66 measures it on nn. 1 to 8 of art. 48: the sick pay also held the mensa and the trasporto of a second-level agreement, which the clause leaves out.",
+          "DECLARED READING: the EDR is not in the list of the elements of pay nor in the one of what is left out; the sick pay keeps it, as the clause owes the 'intero trattamento economico'. The other reading takes 10.33 a month away.",
+          "OPEN, not encoded: no sick pay in probation, and its loss after a missed medical check (whole for ten days, half after), which this text also provides."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-artigianato-cna-clerks-injury",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Injury of the impiegati (art. 67), sickness in the probation (art. 66) and after a missed medical check (art. 87), read on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.injury_rules_by_category",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The injury of an impiegato was paid at the statutory amounts alone: 60% of the waiting days and no top-up of the INAIL indemnity. Art. 67 gives the pay of the sickness.",
+          "A sickness in the probation was paid: art. 66 leaves it out.",
+          "A missed medical check stopped the run: art. 87 says what is lost.",
+          "OPEN, not encoded: art. 87 is for the operai too, for the pay of the firm and of the fund of the sector. Their sick pay is by hourly coefficients, on which the loss is not computed: a missed check of an operaio still stops the run."
         ]
       }
     ]

@@ -45,6 +45,7 @@ from ccnl_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FixedTerm,
+    IndividualElement,
     NoPensionFund,
     Permanent,
     SeniorityFact,
@@ -218,6 +219,23 @@ def test_a_transfer_pays_a_month_or_half(
     assert item.amount == Decimal(amount)
     assert abs(item.exempt_amount - Decimal(amount) / 2) <= Decimal("0.01")
     assert _tfr(result) <= _tfr(_run(_worker()))
+
+
+@pytest.mark.census("aziende-termali-federterme")
+@pytest.mark.parametrize(
+    ("dependants", "amount"), [(0, "832.06"), (1, "1664.11")], ids=["alone", "spouse"]
+)
+def test_the_month_of_a_transfer_has_the_superminimo(
+    dependants: int, amount: str
+) -> None:
+    """Art. 24 XII: "minimo tabellare, eventuale superminimo": 200 a month."""
+    event = TravelAllowanceEvent(
+        _DAY, 1, True, "none", relocation=True, dependants=dependants
+    )
+    agreed = (IndividualElement("superminimo", Decimal(200)),)
+    worker = replace(_worker(), individual_elements=agreed)
+
+    assert _item(_run(worker, event)).amount == Decimal(amount)
 
 
 def _season(level: str, category: WorkerCategory, *, seasonal: bool) -> PeriodResult:

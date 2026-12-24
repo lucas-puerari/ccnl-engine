@@ -716,11 +716,13 @@
         "section": "Art. 42"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.hourly_base_method",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare values of base_salary/hourly_divisor to text, correct differences, collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: workplace_injury, overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_uneba"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "base_salary_promotion_ad_personam",
@@ -1485,9 +1487,11 @@
       "discriminant": "day",
       "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare values of overtime/day to text, correct differences, collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_holiday",
@@ -1500,9 +1504,11 @@
       "discriminant": "holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare values of overtime/holiday to text, correct differences, collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_night",
@@ -1515,9 +1521,11 @@
       "discriminant": "night",
       "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare values of overtime/night to text, correct differences, collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_night_holiday",
@@ -1530,9 +1538,11 @@
       "discriminant": "night_holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare values of overtime/night_holiday to text, correct differences, collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "parental_leave_30pct",
@@ -2068,11 +2078,13 @@
         "section": "Art. 69"
       },
       "discriminant": "days_18_plus",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules.full_pay_integration_rate",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the rate and 18th-day boundary and collect an exact uneba-uneba sickness payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_uneba_sickness_text.py::test_the_eighteenth_day_reaches_the_whole_pay"
+      ],
+      "remediation": "Recheck art. 69 at the next renewal"
     },
     {
       "id": "sickness_days_1_17",
@@ -2083,11 +2095,13 @@
         "section": "Art. 69"
       },
       "discriminant": "days_1_17",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Correct bundle sickness_rules: 90% days 1–17, 100% from day 18; current carenza/full rates 100% throughout; add engine test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_uneba_sickness_text.py::test_days_one_to_seventeen_reach_ninety_per_cent"
+      ],
+      "remediation": "Recheck art. 69 at the next renewal"
     },
     {
       "id": "study_leave_annual",
@@ -2848,11 +2862,13 @@
         "section": "Art. 50"
       },
       "discriminant": "weekly_38",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
-      "calculation": "working_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare values of working_time/weekly_38 to text, correct differences, collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_uneba"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "workplace_injury_first_180_days",
@@ -2863,11 +2879,13 @@
         "section": "Art. 69"
       },
       "discriminant": "first_180_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Correct or confirm workplace_injury/first_180_days bundle values and collect text test."
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_advance_share_text.py::test_uneba"
+      ],
+      "remediation": "Recheck art. 69 at the next renewal"
     },
     {
       "id": "workplace_injury_inail_advance",
@@ -2878,11 +2896,13 @@
         "section": "Art. 69"
       },
       "discriminant": "inail_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Correct or confirm workplace_injury/inail_advance bundle values and collect text test."
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_advance_share_text.py::test_uneba"
+      ],
+      "remediation": "Recheck art. 69 at the next renewal"
     }
   ]
 }

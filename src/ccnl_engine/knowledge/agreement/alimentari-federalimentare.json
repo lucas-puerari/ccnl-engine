@@ -708,6 +708,48 @@
         },
         "group": "bilateralita"
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-03-01",
+        "tables_from": "2023-12-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-industria-alimentare-2024-03-01",
+            "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "published_on": "2024-03-01",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          },
+          "page": "116",
+          "section": "Art. 51 lett. A, 'Nuovi minimi dal 01/12/2023', row 3A; signed 'Roma, 1° marzo 2024' (p. 1)",
+          "quote": "3A 145 1561,62 226,50 21,17 1582,79"
+        },
+        "minimum_before": {
+          "6": "1077.00",
+          "5": "1184.70",
+          "4": "1292.37",
+          "3": "1400.10",
+          "3A": "1561.62",
+          "2": "1777.03",
+          "1": "2153.93",
+          "1S": "2477.05"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "ccnl-industria-alimentare-2024-03-01",
+            "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "published_on": "2024-03-01",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          },
+          "page": "116",
+          "section": "Art. 51 lett. A, column 'Vecchi minimi al 30/11/2023'",
+          "quote": "3A 145 1561,62"
+        }
+      }
     ]
   },
   "levels": [
@@ -4458,7 +4500,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "41ec74ebee78fc533c2166acda6c55f4a81751ee6fd2f1b889aa5ac1cfac58e9",
+    "source_hash": "73af9f67a3d53dc54c5c2d3fd782ea9b24dcce0306ba875581f2d4138a6a265e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15569,7 +15611,7 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_months": 5,
         "net_basis": true,
         "provenance": {
           "status": "verified",
@@ -15582,20 +15624,20 @@
               "published_on": "2024-03-01",
               "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
             },
-            "page": "106",
+            "page": "107",
             "section": "Art. 46 - Tutela delle lavoratrici madri",
             "quote": "A far data dal 1° gennaio 1992, la lavoratrice riceverà inoltre un trattamento di assistenza, ad integrazione di quello di legge, fino a raggiungere il 100% della retribuzione mensile di fatto netta per i primi cinque mesi di assenza obbligatoria."
           },
-          "transformation": "Employer supplementation of statutory maternity benefit to 100% of actual net monthly pay for first five months of compulsory maternity leave; 150 days is a model conversion of five months, not a day count stated in the contract.",
+          "transformation": "Employer supplementation of statutory maternity benefit to 100% of actual net monthly pay for first five months of compulsory maternity leave. integration_months 5: five months of the calendar from the first day of the leave, as the clause counts them.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T08:42:01Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T08:42:01Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-alimentari-federalimentare-insured-absence"
+            "review_id": "2026-12-24-ai-alimentari-federalimentare-maternity-months"
           }
         }
       },
@@ -17027,6 +17069,50 @@
         "findings": [
           "The review of 1 November 2026 read the start of 1 January 2027 for the whole table and left December 2023 to December 2026 without the element. The text of 2020 pays 50.37 (1S) to 21.90 (6) from 1 January 2023, the column 'fino al 31/12/2026' of 2024 prints them again, and the signed agreement of 2024 ties the date of 2027 to the new amounts only: they are now paid.",
           "The element has no effect on the other institutes: absence_relevant and indemnity_relevant are now false. The clause does not name the absences, and the other reading is declared."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-alimentari-federalimentare-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The first tranche runs from 1 December 2023, before the signature: the minimo before the renewal is the column of 30 November 2023. The rise of the IAR (p. 118), paid in the extra months and the TFR, is not part of the measured increment."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-alimentari-federalimentare-maternity-months",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: Art. 46 - Tutela delle lavoratrici madri, p. 107.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          }
+        ],
+        "findings": [
+          "The clause says five months and the file counted 150 days: the top-up ended up to three days early.",
+          "The page of the clause is PDF p. 107: the file gave the printed one, 106."
         ]
       }
     ],

@@ -43,8 +43,17 @@ def _stays(episode: SicknessEpisode, first: date, last: date) -> set[date]:
     Returns:
         The days from ``first`` to ``last`` within its stated stays.
     """
+    return _within(episode.hospital_stays or (), first, last)
+
+
+def _within(spans: tuple[tuple[date, date], ...], first: date, last: date) -> set[date]:
+    """Return the days of ``spans`` from ``first`` to ``last``.
+
+    Returns:
+        Each day once.
+    """
     days: set[date] = set()
-    for start, end in episode.hospital_stays or ():
+    for start, end in spans:
         low, high = max(start, first), min(end, last)
         days.update(low + timedelta(days=n) for n in range((high - low).days + 1))
     return days
@@ -63,13 +72,35 @@ def _therapy(episode: SicknessEpisode, first: date, last: date) -> set[date]:
     return {day for day in therapy if first <= day <= last}
 
 
+def _whole_cases(
+    window: ComportoWindow, episode: SicknessEpisode, first: date, last: date
+) -> set[date]:
+    """Return the days ``window`` leaves out with their case.
+
+    Returns:
+        Every day in the span of a serious illness; else the hospital stays,
+        the first days of the convalescences and the stated days.
+    """
+    cases = window.cases_left_out
+    if cases is None:
+        return set()
+    if episode.serious_illness:
+        return _within(((episode.started_on, episode.ended_on),), first, last)
+    reach = timedelta(days=cases.convalescence_max_days - 1)
+    rest = tuple(
+        (start, min(end, start + reach)) for start, end in episode.convalescence or ()
+    )
+    stated = {d for d in episode.excluded_comporto_days or () if first <= d <= last}
+    return stated | _within((*(episode.hospital_stays or ()), *rest), first, last)
+
+
 def excluded_days(
     window: ComportoWindow,
     episodes: Iterable[SicknessEpisode],
     first: date,
     last: date,
 ) -> int:
-    """Return the days the capped exclusions of ``window`` leave out.
+    """Return the days the cases or capped exclusions of ``window`` leave out.
 
     The days of an illness that is not serious count against
     ``hospital_max_days``, those of a serious illness against
@@ -82,7 +113,7 @@ def excluded_days(
     """
     caps = window.exclusions
     if caps is None:
-        return 0
+        return sum(len(_whole_cases(window, e, first, last)) for e in episodes)
     ordinary = serious = 0
     for episode in episodes:
         stays = _stays(episode, first, last)

@@ -497,11 +497,13 @@
         "section": "Art. 51"
       },
       "discriminant": "supplement_100_net",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.parental_hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement employer maternity top-up to 100% net over five months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_maternity_top_up_six_texts.py::test_the_top_up_lasts_five_months[legno-lapidei-artigianato-confartigianato]"
+      ],
+      "remediation": "100% for five months of the calendar from the first day of the leave."
     },
     {
       "id": "night_work_stone_nonshift",
@@ -1341,11 +1343,13 @@
         "section": "Art. 49"
       },
       "discriminant": "wood_and_stone",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement INAIL-offset integration to 100% net from first day until clinical recovery."
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_legno_and_lapidei"
+      ],
+      "remediation": "Recheck art. 49 at the next renewal"
     }
   ]
 }

@@ -35,6 +35,7 @@ from ccnl_engine.event.facade import (
     ArrearsEvent,
     BilateralFundEvent,
     BonusEvent,
+    CallBackEvent,
     FringeEvent,
     HolidayWorkEvent,
     NightShiftEvent,
@@ -48,6 +49,7 @@ from ccnl_engine.event.facade import (
 )
 from ccnl_engine.event.types import WORK_EVENT_TYPES
 from ccnl_engine.events import (
+    AbsentTeammateEvent,
     BoardLodgingEvent,
     BoardTakenEvent,
     DisabilityPermitEvent,
@@ -62,10 +64,12 @@ from ccnl_engine.events import (
     MaternityLeaveEvent,
     MealIndennityEvent,
     MilitaryRecallEvent,
+    MonthlyRateiEvent,
     NoticeIndemnityEvent,
     NursingRestEvent,
     ParentalLeaveEvent,
     PaternityLeaveEvent,
+    PieceworkEvent,
     PollingDutyEvent,
     PresenceWorkEvent,
     SicknessEpisode,
@@ -393,6 +397,7 @@ def test_report_leaves_out_declared_amounts() -> None:
 #: fact, one it cannot compute an engine limitation).  A fringe benefit
 #: records its own decision.
 _FACTS_ONLY = frozenset({
+    CallBackEvent,
     StandbyEvent,
     IntermittentAvailabilityEvent,
     SicknessEpisode,
@@ -400,6 +405,7 @@ _FACTS_ONLY = frozenset({
     PaternityLeaveEvent,
     GenderViolenceLeaveEvent,
     MilitaryRecallEvent,
+    MonthlyRateiEvent,
     ParentalLeaveEvent,
     DisabilityPermitEvent,
     NursingRestEvent,
@@ -419,6 +425,8 @@ _FACTS_ONLY = frozenset({
     DisciplinaryFineEvent,
     TfrAdvanceEvent,
     PresenceWorkEvent,
+    PieceworkEvent,
+    AbsentTeammateEvent,
 })
 
 

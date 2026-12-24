@@ -32,6 +32,7 @@ from ccnl_engine.limitation.models import (
     MonetaryImpact,
     NoteLimitation,
 )
+from ccnl_engine.personal_withholding.damage.models import DamageCharge
 from ccnl_engine.personal_withholding.fine.absence.models import (
     AbsenceFineCap,
 )
@@ -39,6 +40,8 @@ from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.personal_withholding.union.models import UnionDues
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.severance.advance.models import TfrAdvanceRule
+from ccnl_engine.severance.settlement.interest.models import LateTfrInterest
+from ccnl_engine.sickness.cure.models import ThermalCure
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.variable_pay.commission.models import (
@@ -46,7 +49,10 @@ from ccnl_engine.variable_pay.commission.models import (
     CommissionLevels,
     CommissionPay,
 )
+from ccnl_engine.variable_pay.crew.models import CrewCover
+from ccnl_engine.variable_pay.piecework.models import PieceworkRules
 from ccnl_engine.working_time.availability.models import IntermittentAvailability
+from ccnl_engine.working_time.call_back.models import CallBack
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.presence.models import PresenceWork
 from ccnl_engine.working_time.standby.models import StandbyRules
@@ -144,7 +150,9 @@ class CCNLWorkRules(BaseModel):
     ``apprentice_sickness_rules`` hold the sickness rules of the workers a
     CCNL treats apart (Tabacco art. 34: the impiegati; Commercio, operatori
     di vendita art. 12: levels OV1 and OV2; Alimentari art. 21: the
-    apprentices), in place of ``sickness_rules``; ``injury_rules_by_level`` and
+    apprentices), in place of ``sickness_rules``; ``injury_rules_by_category``
+    the injury rules of a category (Metalmeccanica artigianato art. 65: the
+    impiegati); ``injury_rules_by_level`` and
     ``leave_rules_by_level`` the injury and leave rules of a level (the same
     protocol, arts. 12 and 6); ``leave_rules_by_category`` the leave rules of
     a category (Pelli art. 94: the impiegati's fifth week).
@@ -163,16 +171,22 @@ class CCNLWorkRules(BaseModel):
     of the pay the board of a live-in worker is valued at (Commercio art.
     233); ``fine_caps`` the caps of the disciplinary fines of some levels,
     ``absence_fine_cap`` that of the fine for an unjustified absence by its days;
+    ``damage_charge`` what the worker is charged for a damage;
+    ``thermal_cure`` the sick pay of a cycle of thermal cures;
+    ``monthly_extra_months`` the clause on the 13th and 14th paid by the month;
     ``union_dues`` the share of the base salary withheld on a signed
     delegation; ``hire_cohorts`` the rules the workers hired by a day keep
     (Commercio, agenzie di scommesse protocol arts. 5, 6 and 9);
     ``paid_training`` the training outside the shift paid out of the working
-    time; ``probation_exit`` the pay past the last day of an employment ended in
+    time; ``call_back`` the hours a sudden call after the working time adds;
+    ``probation_exit`` the pay past the last day of an employment ended in
     probation; ``fixed_term_probation`` the longest probation of a fixed term;
     ``study_permits`` the hours of the paid study permits (Commercio
     arts. 169, 174 and 95); ``tfr_advance`` the advance on the TFR a worker
     may ask for (Lavoro domestico art. 41 c. 2);
-    ``presence_work`` the work asked for in a night of presence (art. 11 c. 2).
+    ``presence_work`` the work asked for in a night of presence (art. 11 c. 2);
+    ``piecework`` the profit guaranteed to a worker paid by piecework;
+    ``crew_cover`` the pay of an absent member shared by the crew.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -189,6 +203,9 @@ class CCNLWorkRules(BaseModel):
         default_factory=dict
     )
     sickness_rules_by_level: Mapping[str, SicknessRules] = Field(default_factory=dict)
+    injury_rules_by_category: Mapping[WorkerCategory, InjuryRules] = Field(
+        default_factory=dict
+    )
     injury_rules_by_level: Mapping[str, InjuryRules] = Field(default_factory=dict)
     apprentice_sickness_rules: SicknessRules | None = None
     legacy_section_sickness_rules: SicknessRules | None = None
@@ -200,6 +217,7 @@ class CCNLWorkRules(BaseModel):
     supplement_tfr: SupplementTfrRule | None = None
     travel_allowance: CcnlTravelAllowance | None = None
     notice: NoticeRules | None = None
+    late_tfr_interest: LateTfrInterest | None = None
     sunday_holidays: SundayHolidayPay | None = None
     parental_hourly: ParentalHourlyClause | None = None
     legacy_holiday_payment: LegacyHolidayPayment | None = None
@@ -212,13 +230,19 @@ class CCNLWorkRules(BaseModel):
     live_in_board: LiveInBoardShares | None = None
     fine_caps: tuple[FineCap, ...] = ()
     absence_fine_cap: AbsenceFineCap | None = None
+    damage_charge: DamageCharge | None = None
+    thermal_cure: ThermalCure | None = None
+    monthly_extra_months: RuleProvenance | None = None
     union_dues: UnionDues | None = None
     paid_training: PaidTraining | None = None
+    call_back: CallBack | None = None
     study_permits: StudyPermits | None = None
     probation_exit: ProbationExitPay | None = None
     fixed_term_probation: FixedTermProbation | None = None
     tfr_advance: TfrAdvanceRule | None = None
     presence_work: PresenceWork | None = None
+    piecework: PieceworkRules | None = None
+    crew_cover: CrewCover | None = None
 
 
 class CCNLCoverage(BaseModel):

@@ -31,103 +31,47 @@
             "employer_contributions",
             "employer_cost"
           ]
-        }
-      ],
-      "covered": [
-        "tax",
-        "net",
-        "tfr"
-      ],
-      "uncovered": [
-        "base_salary",
-        "gross",
-        "employee_contributions",
-        "employer_contributions",
-        "employer_cost"
-      ]
-    },
-    "commercio-confcommercio": {
-      "scenarios": [
+        },
         {
           "scenario": "ordinary_month",
           "level": "4",
           "period": "2026-03",
-          "provider": "PagheOpen 02.80.34",
-          "matched": [
-            "gross",
-            "tfr"
-          ],
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [],
           "explained": [
-            "tax",
-            "net"
-          ],
-          "not_compared": [
             "base_salary",
+            "gross",
             "employee_contributions",
             "employer_contributions",
+            "tfr",
             "employer_cost"
+          ],
+          "not_compared": [
+            "tax",
+            "net"
           ]
         }
       ],
       "covered": [
         "base_salary",
         "gross",
-        "tax",
-        "net",
-        "tfr"
-      ],
-      "uncovered": [
         "employee_contributions",
         "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
         "employer_cost"
-      ]
+      ],
+      "uncovered": []
     },
-    "cooperative-sociali": {
+    "aziende-termali-federterme": {
       "scenarios": [
         {
           "scenario": "ordinary_month",
-          "level": "C1",
+          "level": "3",
           "period": "2026-03",
-          "provider": "PagheOpen 02.80.34",
-          "matched": [
-            "gross",
-            "tfr"
-          ],
-          "explained": [
-            "tax",
-            "net"
-          ],
-          "not_compared": [
-            "base_salary",
-            "employee_contributions",
-            "employer_contributions",
-            "employer_cost"
-          ]
-        }
-      ],
-      "covered": [
-        "base_salary",
-        "gross",
-        "tax",
-        "net",
-        "tfr"
-      ],
-      "uncovered": [
-        "employee_contributions",
-        "employer_contributions",
-        "employer_cost"
-      ]
-    },
-    "edilizia-ance-impiegati": {
-      "scenarios": [
-        {
-          "scenario": "ordinary_month",
-          "level": "4",
-          "period": "2026-03",
-          "provider": "PagheOpen 02.80.34",
-          "matched": [
-            "gross"
-          ],
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [],
           "explained": [
             "tax",
             "net",
@@ -135,24 +79,146 @@
           ],
           "not_compared": [
             "base_salary",
+            "gross",
             "employee_contributions",
             "employer_contributions",
             "employer_cost"
+          ]
+        },
+        {
+          "scenario": "ordinary_month",
+          "level": "1",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [],
+          "explained": [
+            "base_salary",
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": [
+            "tax",
+            "net"
           ]
         }
       ],
       "covered": [
         "base_salary",
         "gross",
-        "tax",
-        "net",
-        "tfr"
-      ],
-      "uncovered": [
         "employee_contributions",
         "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
         "employer_cost"
-      ]
+      ],
+      "uncovered": []
+    },
+    "commercio-confcommercio": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "gross",
+            "tfr"
+          ],
+          "explained": [
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "employer_cost"
+          ],
+          "not_compared": [
+            "base_salary"
+          ]
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "cooperative-sociali": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "C1",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
+            "tfr"
+          ],
+          "explained": [
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "edilizia-ance-impiegati": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross"
+          ],
+          "explained": [
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
     },
     "edilizia-ance": {
       "scenarios": [],
@@ -199,15 +265,115 @@
         "employer_cost"
       ]
     },
-    "logistica-trasporto-confetra": {
+    "lavoro-domestico-convivente-orario-ridotto": {
       "scenarios": [
         {
           "scenario": "ordinary_month",
-          "level": "3S",
+          "level": "BS",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net"
+          ],
+          "explained": [
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "lavoro-domestico-convivente": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "CS",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net"
+          ],
+          "explained": [
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "lavoro-domestico-non-convivente": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "BS",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "tfr",
+            "employer_cost"
+          ],
+          "explained": [],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "logistica-trasporto-confetra-viaggiante": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "C3",
           "period": "2026-03",
           "provider": "PagheOpen 02.80.34",
           "matched": [
-            "gross",
             "employee_contributions"
           ],
           "explained": [
@@ -218,7 +384,83 @@
             "employer_cost"
           ],
           "not_compared": [
+            "base_salary",
+            "gross"
+          ]
+        },
+        {
+          "scenario": "ordinary_month",
+          "level": "C3",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
             "base_salary"
+          ],
+          "explained": [
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": [
+            "tax",
+            "net"
+          ]
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "logistica-trasporto-confetra": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "3S",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34",
+          "matched": [
+            "employee_contributions"
+          ],
+          "explained": [
+            "employer_contributions",
+            "tax",
+            "net",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": [
+            "base_salary",
+            "gross"
+          ]
+        },
+        {
+          "scenario": "ordinary_month",
+          "level": "3",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary"
+          ],
+          "explained": [
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": [
+            "tax",
+            "net"
           ]
         }
       ],
@@ -266,13 +508,119 @@
           "explained": [
             "gross",
             "employee_contributions",
+            "employer_contributions",
             "tax",
             "net",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "pubblici-esercizi-fipe-angem-ristorazione-collettiva": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
             "tfr"
           ],
-          "not_compared": [
+          "explained": [
+            "employee_contributions",
             "employer_contributions",
+            "tax",
+            "net",
             "employer_cost"
+          ],
+          "not_compared": []
+        },
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-10",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary"
+          ],
+          "explained": [
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "pubblici-esercizi-fipe-angem": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "5",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "tfr"
+          ],
+          "explained": [
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "employer_cost"
+          ],
+          "not_compared": [
+            "base_salary",
+            "gross"
+          ]
+        },
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [],
+          "explained": [
+            "base_salary",
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": [
+            "tax",
+            "net"
           ]
         }
       ],
@@ -280,42 +628,47 @@
         "base_salary",
         "gross",
         "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "terziario-confesercenti": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "IV",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "tfr"
+          ],
+          "explained": [
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net"
+          ],
+          "not_compared": [
+            "base_salary",
+            "gross",
+            "employer_cost"
+          ]
+        }
+      ],
+      "covered": [
+        "employee_contributions",
+        "employer_contributions",
         "tax",
         "net",
         "tfr"
       ],
       "uncovered": [
-        "employer_contributions",
-        "employer_cost"
-      ]
-    },
-    "pubblici-esercizi-fipe-angem-ristorazione-collettiva": {
-      "scenarios": [],
-      "covered": [
-        "base_salary"
-      ],
-      "uncovered": [
+        "base_salary",
         "gross",
-        "employee_contributions",
-        "employer_contributions",
-        "tax",
-        "net",
-        "tfr",
-        "employer_cost"
-      ]
-    },
-    "pubblici-esercizi-fipe-angem": {
-      "scenarios": [],
-      "covered": [
-        "base_salary"
-      ],
-      "uncovered": [
-        "gross",
-        "employee_contributions",
-        "employer_contributions",
-        "tax",
-        "net",
-        "tfr",
         "employer_cost"
       ]
     },

@@ -81,6 +81,29 @@
         "kind": "info",
         "capability": "sickness",
         "text": "SICKNESS PAY BANDS (art. 21 c. 5): 100% for 183 days and 75% for 182 more (213 and 213 above 10 years of seniority), counted with the comporto over the 547 days before each last illness (sickness_rules.cumulation, bands with window_days 547)."
+      },
+      {
+        "kind": "simplification",
+        "text": "SECTIONS 2 TO 5: only the una tantum of July 2026 follows the sezione speciale of the employer. The minimi, the seniority increments, the overtime, holiday and night percentages, the ferie, the extra months and the ASTRI fund of this file are those of sezione 1. At level C sezione 2 the minimo and the contingenza are 1,448.92 (renewal of 26 June 2026, p. 23), while the engine pays 2,593.63 of gross in July 2026 before the una tantum. Tables: renewal pp. 23-24 and 47-48; clauses: stesura of 5 July 2024 pp. 178-197.",
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "sections_two_to_five_paid_as_section_one",
+          "applies_when": {
+            "trigger": "owed",
+            "subsectors": [
+              "sezione_2",
+              "sezione_3",
+              "sezione_4",
+              "sezione_5"
+            ]
+          },
+          "remediation": "Model the minimi and the clauses of sections 2 to 5, by EmployerProfile.subsector."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "HOUR OF THE WORKERS ON SHIFTS (art. 35 c. 1): the hour is over 170 when the event states in_periodic_shift, over 167 when it does not. The companies of ACAP follow the protocol of 19 June 1976, not read: their hour is not modelled."
       }
     ]
   },
@@ -5402,7 +5425,191 @@
           "review_id": "2026-11-16-ai-accrual-rule"
         }
       }
-    }
+    },
+    "una_tantum": [
+      {
+        "code": "UT_2026",
+        "covers_from": "2025-07-01",
+        "covers_until": "2026-06-30",
+        "month_min_days": 16,
+        "in_service_on": "2026-06-26",
+        "permanent_only": true,
+        "part_time_shares": {
+          "share": "0.60",
+          "above_monthly_hours": "80",
+          "above_share": "0.70"
+        },
+        "paid_on_exit": true,
+        "period_reductions": true,
+        "installments": [
+          {
+            "paid_in": "2026-07-01",
+            "subsector_amounts": {
+              "sezione_1": {
+                "D": "472.97",
+                "C1": "638.51",
+                "C": "700.00",
+                "C+": "733.11",
+                "B1": "799.32",
+                "B1+": "832.43",
+                "B": "875.00",
+                "B+": "908.11",
+                "A1": "993.24",
+                "A": "1111.49",
+                "AQ": "1111.49"
+              },
+              "sezione_2": {
+                "D": "289.18",
+                "C1": "313.05",
+                "C": "339.58",
+                "C+": "350.19",
+                "B1": "371.41",
+                "B1+": "410.86",
+                "B": "461.61",
+                "B+": "481.67",
+                "A1": "533.24",
+                "A": "583.65",
+                "AQ": "583.65"
+              },
+              "sezione_3": {
+                "D": "351.41",
+                "C1": "391.41",
+                "C": "433.24",
+                "C+": "455.80",
+                "B1": "500.92",
+                "B1+": "538.16",
+                "B": "586.07",
+                "B+": "611.68",
+                "A1": "677.53",
+                "A": "752.25",
+                "AQ": "752.25"
+              },
+              "sezione_4": {
+                "D": "388.62",
+                "C1": "450.69",
+                "C": "477.68",
+                "C+": "493.07",
+                "B1": "523.84",
+                "B1+": "545.92",
+                "B": "574.33",
+                "B+": "589.59",
+                "A1": "628.82",
+                "A": "723.03",
+                "AQ": "723.03"
+              },
+              "sezione_5": {
+                "B1": "533.52",
+                "B1+": "550.19",
+                "B": "571.63",
+                "B+": "603.65",
+                "A1": "685.95",
+                "A": "762.18",
+                "AQ": "762.18"
+              }
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "autostrade-trafori-rinnovo-2026-06-26",
+              "title": "Accordo di rinnovo del CCNL della filiera autostradale, 26 giugno 2026",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+              "published_on": "2026-06-26",
+              "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+            },
+            "page": "49-50",
+            "section": "Una tantum 26 giugno 2026",
+            "quote": "Ai lavoratori a tempo indeterminato in forza al 26 giugno 2026 verrà corrisposto a integrale copertura del periodo 1/7/2025-30/6/2026 un importo forfettario lordo pro-capite nelle misure e modalità di seguito riportate. Tali importi, che saranno corrisposti unitamente alla retribuzione del mese di luglio 2026"
+          },
+          "transformation": "One table for each of the five sezioni speciali, by EmployerProfile.subsector: sezione_1 the concessionaires, sezione_2 the support to the person, sezione_3 the service to the users, sezione_4 the plants, sezione_5 the engineering (stesura of 5 July 2024, p. 3). While the section is not stated the run pays none and asks for it: at level C the five would be 700.00, 339.58, 433.24, 477.68 and none. Sezione 5 has a dash for levels C+, C, C1 and D: none is due. The tables have no row for the quadri AQ: they take the row of level A, parameter 235, whose minimo they share. The other pay of this file, minimi included, is that of sezione 1 whatever the section stated. An apprentice takes the whole amount: art. 10 c. 1 (stesura of 5 July 2024, p. 20) makes the apprenticeship 'un contratto di lavoro a tempo indeterminato', and c. 8 (p. 21) gives the apprentices, beyond the 80, 85 and 95% of the pay of art. 32, 'ogni altro istituto economico-normativo [...] per i lavoratori a tempo indeterminato'. A worker in force on 26 June who leaves by 30 June takes it with the last pay, 'in forza al 26 giugno 2026' being the only condition of service; the other reading, the payment with the pay of July alone, pays that worker nothing in the engine (level C: 700.00).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T23:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T23:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-autostrade-una-tantum-sections",
+            "effective_from": "2026-07-01"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autostrade-trafori-rinnovo-2026-06-26",
+                "title": "Accordo di rinnovo del CCNL della filiera autostradale, 26 giugno 2026",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+                "published_on": "2026-06-26",
+                "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+              },
+              "page": "49",
+              "section": "Una tantum 26 giugno 2026",
+              "quote": "verranno proporzionalmente determinati in funzione dei mesi di applicazione del presente c.c.n.l. e di effettivo servizio prestati nel periodo 1/7/2025-30/6/2026. La frazione di mese superiore a 15 giorni viene computata come mese intero. [...] Le giornate di assenza dal lavoro per malattia, infortunio, gravidanza, puerperio e congedo matrimoniale, intervenute nel periodo 1/7/2025-30/6/2026, che hanno dato luogo al pagamento di indennità a carico dell'istituto competente e/o di integrazione a carico delle aziende, saranno considerate utili"
+            },
+            "transformation": "Twelfths of the months from July 2025 to June 2026; 16 days make a month. The absences named count as service. The months lost to the others (unpaid leave, suspensions) and those under another contract are stated by the caller (Employment.una_tantum_reduced_months, zero none), without the part time, which has its own share; while they are not stated the run pays none and its decision is incomplete."
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autostrade-trafori-rinnovo-2026-06-26",
+                "title": "Accordo di rinnovo del CCNL della filiera autostradale, 26 giugno 2026",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+                "published_on": "2026-06-26",
+                "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+              },
+              "page": "49",
+              "section": "Una tantum 26 giugno 2026",
+              "quote": "Per il personale a tempo parziale tali importi verranno erogati nella misura del 60%. Tale misura è elevata al 70% quando la durata mensile, o rapportata al mese in caso di prestazione su base annua, risulti superiore ad 80 ore."
+            },
+            "transformation": "A flat 60% of the amount, 70% above 80 hours a month, whatever the exact hours: the weekly hours of the run times 52 over 12, so 70% above 18.46 hours a week."
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autostrade-trafori-rinnovo-2026-06-26",
+                "title": "Accordo di rinnovo del CCNL della filiera autostradale, 26 giugno 2026",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+                "published_on": "2026-06-26",
+                "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+              },
+              "page": "49",
+              "section": "Una tantum 26 giugno 2026",
+              "quote": "a integrale copertura del periodo 1/7/2025-30/6/2026 [...] Gli importi forfettari di cui sopra non saranno considerati utili ai fini dei vari istituti contrattuali e di legge, né ai fini della determinazione del trattamento di fine rapporto."
+            },
+            "transformation": "Six of the twelve months are of 2025: their share is arrears of an earlier year, taxed apart (art. 17 c. 1 lett. b TUIR); the months of 2026 are taxed with the run. The months lost reduce both shares alike, whatever their year. The 5% of L. 199/2025 art. 1 c. 7 does not apply: the circolare 2/E of 24 February 2026, pp. 5-6 (https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9, sha256 5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1) leaves out 'le somme che, seppur disposte dal rinnovo contrattuale, sono erogate una tantum al fine di dare integrale copertura al periodo di carenza contrattuale'. The whole is in the INPS base and out of the TFR base."
+          }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2026-06-26",
+        "tables_from": "2026-08-01",
+        "source": {
+          "source_document": {
+            "document_id": "autostrade-trafori-rinnovo-2026-06-26",
+            "title": "Accordo di rinnovo del CCNL Autostrade e Trafori 18 luglio 2023, 26 giugno 2026 (scansione firmata, FILT-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+            "published_on": "2026-06-26",
+            "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+          },
+          "page": "47",
+          "section": "Parte economica; signed 'Addì 26 giugno 2026' (p. 1)",
+          "quote": "Le Parti convengono un aumento dei minimi tabellari con riferimento al livello C della Sezione 1 in misura pari a € 250,00 con le seguenti decorrenze: € 65,00 con la retribuzione del mese di agosto 2026"
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -5479,7 +5686,7 @@
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
     "verification_status": "unverified",
-    "source_hash": "407d234fd84e433dcf5a4fb4d528f083606ed1537fa5e91e4ed9bc8178459390",
+    "source_hash": "7d4f595abeb835e0b35b16da0c1e48064eb94eae1bda1d570acab8a24040573a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5505,27 +5712,35 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autostrade-trafori",
-                "title": "CCNL Autostrade e Trafori Concessionari",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/autostrade-e-trafori"
+                "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
               },
-              "section": "Straordinario — 30% diurno feriale"
+              "page": "133",
+              "section": "Art. 68 c. 7 a",
+              "quote": "a) diurno feriale 30%;"
             },
+            "transformation": "Weekday overtime by day: 30%. Art. 67 c. 2 (p. 132): a Sunday with the rest on another day 'viene ad essere considerata giorno lavorativo', 30%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-07-18"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2023-07-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno feriale",
+          "description": "Straordinario notturno feriale, dalle 22 alle 6",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -5541,27 +5756,35 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autostrade-trafori",
-                "title": "CCNL Autostrade e Trafori Concessionari",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/autostrade-e-trafori"
+                "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
               },
-              "section": "Straordinario — 50% notturno feriale"
+              "page": "133",
+              "section": "Art. 68 c. 7 b",
+              "quote": "b) notturno feriale 50%;"
             },
+            "transformation": "Weekday overtime at night: 50%. Art. 67 c. 2 (p. 132): a Sunday with the rest on another day 'viene ad essere considerata giorno lavorativo', 50% at night.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-07-18"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2023-07-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo diurno",
+          "description": "Straordinario diurno festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -5577,21 +5800,29 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autostrade-trafori",
-                "title": "CCNL Autostrade e Trafori Concessionari",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/autostrade-e-trafori"
+                "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
               },
-              "section": "Straordinario — 65% festivo diurno"
+              "page": "133",
+              "section": "Art. 68 c. 7 c",
+              "quote": "c) diurno festivo 65%;"
             },
+            "transformation": "Overtime by day on a holiday, and on the rest day by c. 5: 65%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-07-18"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2023-07-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
@@ -5613,21 +5844,29 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autostrade-trafori",
-                "title": "CCNL Autostrade e Trafori Concessionari",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/autostrade-e-trafori"
+                "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
               },
-              "section": "Straordinario — 85% notturno festivo"
+              "page": "133",
+              "section": "Art. 68 c. 7 d",
+              "quote": "d) notturno festivo 85%."
             },
+            "transformation": "Overtime at night on a holiday or on the rest day: 85%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-07-18"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2023-07-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         }
@@ -5646,7 +5885,7 @@
           "section": "Art. 35, comma 1; artt. 32, 66 comma 1, 68 commi 7-10, 74 comma 1 (base ordinaria); art. 35 comma 2 (straordinario)",
           "quote": "Per determinare la retribuzione oraria si divide quella mensile per 167; per il personale turnista il divisore orario è fissato in 170."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The overtime hour holds 1/12 of the 13th and 1/12 of the premio annuo (art. 35 c. 2): 14 yearly payments. The E.D.R. of 1992 and the I.D.R. are out of the monthly pay: art. 74 c. 1 (p. 155) lists stipendio, contingenza and the element of 18 April 1997, and art. 75 (p. 156) leaves the I.D.R. without 'riflessi sugli altri istituti contrattuali'. Left out: 1/12 of the 10.33 of the E.D.R., which art. 77 puts in the 13th. The hours of the workers on shifts and of the part-time staff are in hourly_variants.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -5864,7 +6103,71 @@
             }
           }
         }
-      ]
+      ],
+      "hourly_base_yearly_payments": 14,
+      "hourly_base_excluded": [
+        "EDR_1991",
+        "IDR_2021"
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+              "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+              "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+            },
+            "page": "155",
+            "section": "Art. 74 c. 1 a",
+            "quote": "a) stipendio (minimo tabellare, eventuale superminimo e “ad personam”, aumenti di anzianità);"
+          },
+          "transformation": "The retribuzione of art. 74 c. 1, on which the hour is computed, holds the superminimo and the ad personam.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:11:15Z",
+            "effective_from": "2023-07-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:11:15Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-overtime-rates"
+          }
+        }
+      },
+      "hourly_variants": {
+        "shift_divisor": "170",
+        "part_time_monthly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+              "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+              "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+            },
+            "page": "63",
+            "section": "Art. 35 cc. 1, 2 e 5",
+            "quote": "Per determinare la retribuzione oraria ai fini del pagamento della prestazione fornita (nonché ai fini del corrispettivo per lavoro straordinario) si divide la retribuzione mensile, prevista per il personale ordinario per 167, ovvero 170 per il personale applicato ad attività lavorative in turni."
+          },
+          "transformation": "170 for a worker the event states on shifts, 167 for the others and when the event is silent. C. 5 gives the part-time staff the monthly pay alone in the hour of overtime, where c. 2 gives the others 1/12 of the 13th and of the premio annuo too: applied as written. Whether the lower hour of a part-time worker stands with the equal treatment of D.Lgs. 81/2015 art. 7 is not settled here.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:55:00Z",
+            "effective_from": "2023-07-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-autostrade-hour-of-shifts-and-part-time"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -5993,7 +6296,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 f0a5e2394bc27904da4b9d1d55076e76eae21ecd4d4913d3d2581b6e64b754cc)."
+        "transformation": "Art. 23 A c. 6 (p. 43) allows the leave by the hour 'ove il servizio lo consenta [...] secondo quanto previsto dalle vigenti disposizioni di legge'. It does not say how many hours make a day of leave, so the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_AUTOSTRADE_stesura_5luglio2024_firmato.pdf, sha256 a15133d6a3db6a0dbc9d8b48934d607ec4f3fe56c96f2c8aaf207d3f7212c2d5)."
       }
     },
     "travel_allowance": {
@@ -6536,6 +6839,127 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.notice"
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autostrade-trafori-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+            "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The tables of 2024 and 2025 are tranches of the CCNL of 18 July 2023, signed before the window: no 5% tax before August 2026."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autostrade-una-tantum",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The una tantum of the renewal of 26 June 2026, pp. 49-50, read on the page images, and art. 10 of the stesura of 5 July 2024, pp. 20-21.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.una_tantum"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+            "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+          },
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_AUTOSTRADE_stesura_5luglio2024_firmato.pdf",
+            "sha256": "a15133d6a3db6a0dbc9d8b48934d607ec4f3fe56c96f2c8aaf207d3f7212c2d5"
+          }
+        ],
+        "findings": [
+          "The one-off of July 2026 was missing: 700.00 at level C for the months from July 2025 to June 2026, 60 or 70% to a part time.",
+          "Not a share of the hours: a part time of 20 hours takes 70%, one of 10 hours 60%."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 35, PDF p. 63, and art. 68, p. 133 (page images); artt. 67, 74, 75, 77 and 78, p. 132 and 155 to 159 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+            "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+          }
+        ],
+        "findings": [
+          "The overtime hour left out 1/12 of the 13th and of the premio annuo (art. 35 c. 2).",
+          "The hour held the E.D.R. of 1992 and the I.D.R., which art. 74 c. 1 and art. 75 leave out.",
+          "No rule said that the superminimo enters the hour, and a worker with one was refused.",
+          "30%, 50%, 65% and 85% match the text."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-autostrade-una-tantum-sections",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The una tantum of 26 June 2026 of the five sezioni speciali, pp. 49-50, read on the page images, and the names of the sections, p. 3 of the stesura of 5 July 2024.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.una_tantum"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+            "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+          },
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_AUTOSTRADE_stesura_5luglio2024_firmato.pdf",
+            "sha256": "a15133d6a3db6a0dbc9d8b48934d607ec4f3fe56c96f2c8aaf207d3f7212c2d5"
+          }
+        ],
+        "findings": [
+          "Every worker was paid the table of sezione 1: at level C 700.00 against 339.58 in sezione 2, 433.24 in sezione 3, 477.68 in sezione 4 and none in sezione 5.",
+          "Sections 2 to 5 have their own minimi and clauses too (pp. 23-24 and 47-48 of the renewal, pp. 178-197 of the stesura): not read into this file, so a run of those sections is not payable."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-autostrade-hour-of-shifts-and-part-time",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The hour of the workers on shifts and of the part-time staff, art. 35 cc. 1, 2 and 5, p. 63, page image.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.hourly_variants",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+            "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+          }
+        ],
+        "findings": [
+          "Overtime of a worker on shifts was over 167 and not 170, and that of a part-time worker held 1/12 of the 13th and of the premio annuo, which c. 5 leaves out: a notice said so, the amount was wrong.",
+          "The note to art. 35 puts cc. 1, 2, 3 and 5 aside for the companies of ACAP."
         ]
       }
     ]

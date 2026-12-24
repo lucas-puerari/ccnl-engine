@@ -2,10 +2,11 @@
 
 The hours accrue in the year of the overtime to the bucket the CCNL names
 (:class:`~ccnl_engine.leave.bank.models.OvertimeBank`).  Those of an own
-account are paid with the December pay of their year.  A run takes the events
-of its own month alone, so hours worked after the December pay was prepared are
-stated by calculating December again from the same opening state.  Hours of an
-earlier year in the opening balances are paid by the first run: none is lost.
+account are paid with the December pay of their year, or the month of a later
+year the CCNL names.  A run takes the events of its own month alone, so hours
+worked after the last pay was prepared are stated by calculating that month again
+from the same opening state.  Hours past that month in the opening balances are
+paid by the first run: none is lost.
 """
 
 from __future__ import annotations
@@ -35,14 +36,14 @@ __all__ = ["BANKED_OVERTIME_LATE", "accrue_banked", "bank_payout"]
 
 _TWELVE = Decimal(12)
 
-#: Notice of a run that pays hours the December of their year left open.
+#: Notice of a run that pays hours their month of payment left open.
 BANKED_OVERTIME_LATE = CalculationIssue(
     code="banked_overtime_paid_late",
     message=(
-        "banked overtime of an earlier year was still open: the CCNL pays it with "
-        "the December pay of its year; it is paid now, with the tax and the "
-        "contributions of this run. To pay it in its year, calculate that December "
-        "again with the hours and use its closing state"
+        "banked overtime was still open after the month the CCNL pays it with (the "
+        "December of its year when it names no other); it is paid now, with the "
+        "tax and the contributions of this run. To pay it on time, calculate that "
+        "month again with the hours and use its closing state"
     ),
     status=CalculationStatus.PROVISIONAL,
     capability=PERMIT_DEADLINE,
@@ -78,21 +79,22 @@ def accrue_banked(
 def bank_payout(
     account: LeaveAccount, terms: SettlementTerms, period: PeriodId
 ) -> LeaveSettlement | None:
-    """Pay the banked hours left at the end of their year.
+    """Pay the banked hours left at the month the CCNL pays them with.
 
     Returns:
-        The payment, by a December run, of the hours of its year and, by any
-        run, of those of an earlier year, with a notice; ``None`` without an
-        own account or without hours left.
+        The payment, by the run of that month, of the hours it is of and, by
+        any run, of those it left open, with a notice; ``None`` without an own
+        account or without hours left.
     """
     rules = terms.leave.rules
     bank = None if rules is None else rules.banked_overtime
     deadline = None if bank is None else bank.deadline
     if bank is None or deadline is None:
         return None
-    last = (
-        period.year if period.month == deadline.carry_until_month else period.year - 1
-    )
+    on_time = period.month == deadline.carry_until_month
+    last = period.year - deadline.carry_years
+    if period.month < deadline.carry_until_month:
+        last -= 1
     due = tuple(
         b
         for b in account.unsettled()
@@ -103,7 +105,7 @@ def bank_payout(
     settlement = settle_leave(
         LeaveAccount(due, account.known), replace(terms, deadline=deadline)
     )
-    late = settlement.items and any(b.year < period.year for b in due)
+    late = settlement.items and (not on_time or any(b.year < last for b in due))
     return replace(
         settlement,
         account=account.with_balances(*settlement.account.balances),

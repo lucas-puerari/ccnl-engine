@@ -38,6 +38,7 @@ from ccnl_engine.pay_item.treatment.models import EventTreatment
 from ccnl_engine.regime.handlers import (
     apply_preferential_regime,
 )
+from ccnl_engine.variable_pay.tfr.rules import bonus_tfr
 from ccnl_engine.working_time.category.services import resolve_worked_event
 from ccnl_engine.working_time.tfr.rules import TfrShare
 from ccnl_engine.working_time.tourism.services import special_supplement_lines
@@ -122,7 +123,9 @@ def _premium(event: object) -> bool:
     }
 
 
-def _tfr_delta(event: object, change: Decimal, ctx: _EventHandlerCtx) -> Decimal:
+def _tfr_delta(
+    event: object, change: Decimal, ctx: _EventHandlerCtx
+) -> tuple[Decimal, tuple[CalculationIssue, ...]]:
     """Return the change of the TFR base for the pay and the board of ``event``.
 
     Autoscuole art. 23 A c. 11 (p. 23): past the leave the employment "rimane
@@ -131,9 +134,12 @@ def _tfr_delta(event: object, change: Decimal, ctx: _EventHandlerCtx) -> Decimal
     in the base.
 
     Returns:
-        ``change``, zero for a leave whose months count for the TFR.
+        ``change``, zero for a leave whose months count for the TFR, what
+        the agreement or the CCNL says for a bonus with its notice.
     """
-    return _ZERO if tfr_goes_on(ctx.hourly.ccnl, event) else change
+    if isinstance(event, BonusEvent) and not ctx.hourly.tfs:
+        return bonus_tfr(ctx.hourly.ccnl, event, event.amount, change)
+    return (_ZERO if tfr_goes_on(ctx.hourly.ccnl, event) else change), ()
 
 
 def _handle_standard(
@@ -163,8 +169,8 @@ def _handle_standard(
         resolved = resolve_worked_event(event, ctx.overtime_bands, ctx.hourly)
         decisions.extend(resolved.decisions)
         issues.extend(resolved.issues)
-        limitations = resolved.limitations
-        apart = resolved.apart
+        limitations, apart = resolved.limitations, resolved.apart
+        ctx = replace(ctx, work_time_regime=None) if resolved.ordinary_tax else ctx
         share = TfrShare() if ctx.hourly.tfs else resolved.tfr
         if isinstance(event, AbsenceEvent) and isinstance(resolved.event, AbsenceEvent):
             beside = tfr_beside_deduction(event, resolved.event, ctx.hourly)
@@ -187,14 +193,14 @@ def _handle_standard(
     ]
     substitute_delta = _ZERO
 
-    cap_used = _ZERO
+    cap_used = renewal_taxed = _ZERO
     regime = apply_preferential_regime(
         event, kind, treatment.substitute, ctx, gross, resolution.policy_id
     )
     if regime is not None:
         intents.extend(regime.intents)
         dirpef = regime.ordinary_amount
-        cap_used = regime.cap_used
+        cap_used, renewal_taxed = regime.cap_used, regime.renewal_taxed
         decisions.append(regime.decision)
         if regime.issue is not None:
             issues.append(regime.issue)
@@ -202,21 +208,22 @@ def _handle_standard(
         substitute_delta = gross
     special = special_supplement_lines(event, gross, decisions, ctx)
     decisions.extend(special.decisions)
-    issues.extend(special.issues)
     hours = _hours_apart(event, apart, ctx, treatment)
+    tfr, notices = _tfr_delta(event, dt - beside, ctx)
 
     return EventEffect(
         items=[item, *special.items, *hours.items],
         intents=[*intents, *special.intents, *hours.intents],
         inps_delta=di + hours.inps_delta,
-        tfr_delta=share.included + _tfr_delta(event, dt - beside, ctx),
+        tfr_delta=share.included + tfr,
         work_tfr=share,
         irpef_delta=dirpef + hours.irpef_delta,
         separate_irpef_delta=dirpef if _premium(event) else _ZERO,
         substitute_delta=substitute_delta,
         regime_cap_used=cap_used,
+        renewal_taxed=renewal_taxed,
         decisions=decisions,
-        issues=issues,
+        issues=[*issues, *special.issues, *notices],
         limitations=limitations,
     )
 

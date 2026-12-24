@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.working_time.hourly.models import HourlyVariants
 from ccnl_engine.working_time.overlap import rules as overlap
 from ccnl_engine.working_time.overtime.day.rules import DailyCount
 from ccnl_engine.working_time.overtime.elastic.models import ElasticAllowance
@@ -24,6 +25,7 @@ from ccnl_engine.working_time.supplement.models import (
 )
 from ccnl_engine.working_time.tfr.models import SupplementTfr
 from ccnl_engine.working_time.week.divisor import WeekDivisor, overlapping
+from ccnl_engine.working_time.week.normal.models import NormalWeek
 
 
 class TimeSupplementKind(StrEnum):
@@ -40,8 +42,7 @@ class WorkKind(StrEnum):
     ``NIGHT_HOLIDAY`` represents hours worked at night *on* a public holiday
     (lavoro straordinario festivo-notturno).  The caller must declare these
     hours separately in :attr:`OvertimeHours.night_holiday_hours`; they do not overlap
-    with ``night_hours`` or ``holiday_hours``.  ``REST_DAY`` and ``NIGHT_SUNDAY`` are
-    paid apart where the CCNL has a band for them.
+    with the other hours.  ``REST_DAY`` and ``NIGHT_SUNDAY`` need a band of their own.
     """
 
     WEEKDAY = "weekday"
@@ -67,6 +68,7 @@ class WorkKind(StrEnum):
     INSEGNAMENTO_AGGIUNTIVO = "insegnamento_aggiuntivo"
     NON_INSEGNAMENTO_AGGIUNTIVO = "non_insegnamento_aggiuntivo"
     ASSEMBLEA = "assemblea"
+    FORMAZIONE = "formazione"
 
 
 class OvertimeBand(BaseModel):
@@ -156,7 +158,7 @@ class TimeSupplements(BaseModel):
     states the rate.  ``hourly_divisor_weekly_hours``, when set, is the
     full-time week of the divisor: another full-time week is not derived,
     unless ``week_divisors`` holds its divisor; unset, the divisor holds for
-    every week but those (Grafica: 156 on the night-shift week).
+    every week but those, ``normal_week`` being the contractual one.
     ``individual_elements`` says whether the worker's individual elements
     enter the base (:class:`IndividualElementsRule`).
     ``hourly_minimum_by_level`` holds direct hourly floors selected from a
@@ -166,8 +168,8 @@ class TimeSupplements(BaseModel):
     istituto contrattuale"; ``seniority``: Edilizia artigianato art. 57).
     ``hourly_base_yearly_payments`` adds to the base of the overtime hour
     the rateo of the further monthly payments, the monthly elements times
-    the payments over 12 (Sanità art. 47 c. 7); the maggiorazioni of night,
-    holiday and shift work stay on the monthly elements.
+    the payments over 12 (Sanità art. 47 c. 7), and to a supplement band that
+    says so; ``hourly_variants`` are the hours of shifts and part-time staff.
     ``overtime_bank_share`` is the fraction of the ordinary overtime premium
     paid immediately when the worker elects rest instead of payment; it does
     not value the deferred base hours or track a rest balance. Its provenance
@@ -195,9 +197,11 @@ class TimeSupplements(BaseModel):
     hourly_minimum_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
     hourly_divisor_weekly_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     week_divisors: tuple[WeekDivisor, ...] = Field(default=())
+    normal_week: NormalWeek | None = None
     individual_elements: IndividualElementsRule | None = None
     hourly_base_excluded: tuple[str, ...] = Field(default=())
     hourly_base_yearly_payments: int | None = Field(default=None, ge=13, le=16)
+    hourly_variants: HourlyVariants | None = None
     overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     long_week_overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     overtime_bank_share: Decimal | None = Field(
@@ -221,9 +225,8 @@ class TimeSupplements(BaseModel):
             The validated instance.
 
         Raises:
-            ValueError: When ``week_divisors`` names
-                ``hourly_divisor_weekly_hours`` or a week twice for the same
-                worker.
+            ValueError: When ``week_divisors`` names a week twice for the same
+                worker, or ``hourly_divisor_weekly_hours``.
         """
         weeks = [w.weekly_hours for w in self.week_divisors]
         if not weeks:
@@ -280,8 +283,7 @@ class TimeSupplements(BaseModel):
             The validated bands unchanged.
 
         Raises:
-            ValueError: When two bands of one work, role and service share
-                a level.
+            ValueError: When two bands of one work, role and service share one.
         """
         groups: dict[tuple[object, ...], list[SupplementBand]] = {}
         for band in bands:

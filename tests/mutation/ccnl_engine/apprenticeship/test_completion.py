@@ -66,11 +66,11 @@ def test_other_tracks_keep_their_open_ended_progression() -> None:
 
 
 def test_a_stated_end_closes_a_track_of_no_set_length() -> None:
-    """Confesercenti sets no length: the stated end converts the apprentice."""
-    ccnl = load_ccnl("terziario-confesercenti")
+    """DMO sets no length: the stated end converts the apprentice."""
+    ccnl = load_ccnl("dmo-federdistribuzione")
     level = ccnl.level_by_code("IV")
-    stated = Apprentice(36, track="standard", training_ends_on=date(2025, 12, 31))
-    unstated = Apprentice(36, track="standard")
+    stated = Apprentice(36, track="standard_II_V", training_ends_on=date(2025, 12, 31))
+    unstated = Apprentice(36, track="standard_II_V")
 
     assert isinstance(
         completed_contract(ccnl, level, stated, _JANUARY, _START), Permanent
@@ -106,6 +106,64 @@ def test_a_suspension_extension_needs_the_training_months() -> None:
     )
     data = track.model_dump()
     data["training_months"] = None
+
+    with pytest.raises(ValueError, match="requires training_months"):
+        type(track).model_validate(data)
+
+
+_STUDI = load_ccnl("studi-professionali-confprofessioni")
+
+
+def _studi(apprentice: Apprentice, month: date, level: str = "4") -> object:
+    return completed_contract(
+        _STUDI, _STUDI.level_by_code(level), apprentice, month, _START
+    )
+
+
+@pytest.mark.parametrize(
+    ("months", "suspensions", "month", "qualified"),
+    [
+        (35, None, date(2025, 12, 1), False),
+        (36, (), _JANUARY, True),
+        (36, (30,), _JANUARY, True),
+        (36, (31,), _JANUARY, False),
+        (37, (31,), date(2026, 2, 1), True),
+    ],
+)
+def test_a_percentage_track_of_a_set_length_ends(
+    months: int, suspensions: tuple[int, ...] | None, month: date, *, qualified: bool
+) -> None:
+    """Studi arts. 28 and 30: 93% to the end of the 36 months, then the level."""
+    apprentice = Apprentice(months, suspension_days=suspensions)
+
+    found = _studi(apprentice, month)
+
+    assert isinstance(found, Permanent) is qualified
+    assert qualified or found is apprentice
+
+
+def test_the_end_of_a_percentage_track_may_be_stated_or_unknown() -> None:
+    """The stated day wins; without it nor the suspensions the run stops."""
+    stated = Apprentice(36, training_ends_on=date(2026, 1, 31))
+    assert _studi(stated, _JANUARY) is stated
+    assert isinstance(_studi(stated, date(2026, 2, 1)), Permanent)
+    with pytest.raises(MissingRequiredFactError, match="training end"):
+        _studi(Apprentice(36), _JANUARY)
+
+
+def test_a_percentage_track_of_no_set_length_ignores_a_stated_end() -> None:
+    """The university track of Studi lasts as the course: the share stays."""
+    stated = Apprentice(
+        36, track="alta_formazione_ricerca", training_ends_on=date(2025, 12, 31)
+    )
+
+    assert _studi(stated, _JANUARY, "2") is stated
+
+
+def test_a_percentage_track_needs_the_months_of_its_extension() -> None:
+    """The same check as the tracks of a lower level."""
+    track = next(t for t in _STUDI.apprenticeship if t.training_months == 36)
+    data = track.model_dump() | {"training_months": None}
 
     with pytest.raises(ValueError, match="requires training_months"):
         type(track).model_validate(data)

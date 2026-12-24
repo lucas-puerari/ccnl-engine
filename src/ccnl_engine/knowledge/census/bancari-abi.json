@@ -1268,6 +1268,46 @@
       "remediation": "Pay area-staff on-call intervention at overtime rate with EUR 18.42 floor; test."
     },
     {
+      "id": "overtime_quadri_self_managed",
+      "institute": "overtime",
+      "variant": "quadri_self_managed",
+      "source": {
+        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
+        "section": "Art. 96"
+      },
+      "discriminant": "quadri_self_managed",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD1-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD1-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD1-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD1-night-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD2-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD2-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD2-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD2-night-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD3-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD3-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD3-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD3-night-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD4-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD4-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD4-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD4-night-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_a_free_day_not_given_back_is_the_plain_hour[saturday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_a_free_day_not_given_back_is_the_plain_hour[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_a_free_day_not_given_back_is_the_plain_hour[rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_a_free_day_not_given_back_is_the_plain_hour[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_ordinary_hours_on_a_free_day_take_no_premium[rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_ordinary_hours_on_a_free_day_take_no_premium[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_ordinary_hours_on_a_free_day_take_no_premium[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_quadri_overtime_text.py::test_the_aree_professionali_keep_their_overtime"
+      ],
+      "remediation": "Recheck at the next renewal."
+    },
+    {
       "id": "overtime_saturday_30",
       "institute": "overtime",
       "variant": "saturday_30",
@@ -3350,11 +3390,13 @@
         "section": "Art. 66 comma 10"
       },
       "discriminant": "inail_offset",
-      "rule": "ccnl/bancari-abi:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add explicit INAIL deduction for occupational injury pay; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_abi"
+      ],
+      "remediation": "Recheck art. 62 at the next renewal"
     }
   ]
 }

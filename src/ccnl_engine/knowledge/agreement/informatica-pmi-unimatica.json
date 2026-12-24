@@ -1687,7 +1687,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "8372fff47be76bb00cef68aa3359dfa01c330c1a45c0cc34b164684dcc290d7d",
+    "source_hash": "4ee70c3d825f99ce0910e63913eba50765c6ba9651c0bbbdbbecc7d1fc3f2c3c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2310,7 +2310,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 19545d57e08de55f9db0e2232acb9c86a0f910a4a375a321c808f621970cec41)."
+        "transformation": "A note to the article on maternity (p. 101) only commits the parties to set the ways of the leave by the hour, its hourly base and the hours of a day: 'le Parti si impegnano nell’ambito dell’Osservatorio'. The renewal of 8 April 2025 sets none, so the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf, sha256 6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21; https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350, sha256 e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d)."
       }
     },
     "travel_allowance": {

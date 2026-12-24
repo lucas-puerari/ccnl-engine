@@ -10,7 +10,8 @@ Statutory measures (bundle ``absence/insured``):
   the waiting-period rate (60% by law), from the fourth day the INAIL
   indemnity, 60% of the daily base to the ninetieth day and 75% after it;
   the daily base is the monthly pay over the CCNL monthly hours times the
-  weekly hours over six.
+  weekly hours over six, x 14 / 12 for turismo's 13th and 14th, or
+  x 13 / 12 for chimica's 13th. Do not round the daily base.
 
 CCNL treatment:
 
@@ -155,21 +156,21 @@ class TestMaternity:
         }
 
     def test_chimica_tops_up_only_the_first_five_months(self) -> None:
-        """July: 150 days from 1 March end on 28 July, so 28 of 31 days.
+        """July: five months from 1 March end on 31 July.
 
         2420.26 deducted; INPS (2420.26 / 30 + 2420.26 / 360) * 0.80 * 31
-        = 2167.48; top-up (2420.26 - 2167.48) * 28 / 31 = 228.32.
+        = 2167.48; top-up 2420.26 - 2167.48 = 252.78.
         """
         result = _run(_CHIMICA, _LEAVE, 7)
 
         assert _lines(result) == {
             "abs": (Decimal("2420.26"), Decimal(175)),
             "inps": (Decimal("2167.48"), Decimal(31)),
-            "intg": (Decimal("228.32"), Decimal(31)),
+            "intg": (Decimal("252.78"), Decimal(31)),
         }
 
     def test_chimica_pays_no_top_up_after_five_months(self) -> None:
-        """August, past 28 July: INPS alone, 2167.48 as in July.
+        """August, past 31 July: INPS alone, 2167.48 as in July.
 
         The whole month is away: 2420.26 is deducted in full, though its 21
         working days hold 168 of the 175 monthly hours.
@@ -193,7 +194,8 @@ class TestWorkInjury:
         26-day month (Sundays out): 1660.69 * 18 / 26 = 1149.71 deducted.
         Waiting period 11-13 March: 1660.69 * 3 / 26 * 0.60 = 114.97.
         INAIL from 14 March, 18 calendar days: daily base 1660.69 / 172 *
-        40 / 6 = 64.3678; 18 * 0.60 * 64.3678 = 695.17, advanced.  The base
+        40 / 6 x 14 / 12 = 75.0958; 18 x 0.60 x the unrounded base = 811.03,
+        advanced.  The base
         of the month is not fully indemnified: its minimum is undetermined.
         """
         result = _run(
@@ -203,7 +205,7 @@ class TestWorkInjury:
         assert _lines(result) == {
             "abs": (Decimal("1149.71"), Decimal(18)),
             "crnz": (Decimal("114.97"), Decimal(3)),
-            "inail": (Decimal("695.17"), Decimal(18)),
+            "inail": (Decimal("811.03"), Decimal(18)),
         }
         assert _minimum_reason(result) == "absence_in_month"
 
@@ -213,48 +215,48 @@ class TestWorkInjury:
         The month is deducted in full, 1695.69, and nothing is posted for
         INAIL; the INAIL measure is still recorded in the decision.  2 June is
         a holiday of art. 127, paid whole in an injury: 65.22 less the 60% of
-        INAIL, 39.43, leaves 25.79 to the firm.
+        INAIL x 14 / 12, 46.01, leaves 19.21 to the firm.
         """
         injury = WorkInjuryEvent(date(2026, 3, 10), date(2026, 6, 30))
         result = _run(_TURISMO, injury, 6, FixedTerm())
 
         assert _lines(result) == {
             "abs": (Decimal("1695.69"), Decimal(26)),
-            "intg": (Decimal("25.79"), Decimal(30)),
+            "intg": (Decimal("19.21"), Decimal(30)),
         }
         decision = next(
             d for d in result.decisions if d.capability == "workplace_injury"
         )
         assert decision.inputs["indemnity_advanced"] == "no"
-        assert decision.amount == Decimal("25.79")
+        assert decision.amount == Decimal("19.21")
         assert _minimum_reason(result) == "indemnified_month"
 
     def test_chimica_tops_inail_up_to_the_net_pay(self) -> None:
         """April, days 22-51 after the injury of 10 March.
 
-        Daily base 2360.26 / 175 * 40 / 6 = 89.9147; 30 * 0.60 * 89.9147 =
-        1618.46.  The net top-up reaches 2360.26: 2360.26 - 1618.46 / (1 -
-        0.0949) = 2360.26 - 1788.16 = 572.10.
+        Daily base 2360.26 / 175 x 40 / 6 x 13 / 12 = 97.4076;
+        30 x 0.60 x the unrounded base = 1753.34. The net top-up is
+        2360.26 - 1753.34 / (1 - 0.0949) = 423.08.
         """
         injury = WorkInjuryEvent(date(2026, 3, 10), date(2026, 6, 30))
         result = _run(_CHIMICA, injury, 4)
 
         assert _lines(result) == {
             "abs": (Decimal("2360.26"), Decimal(175)),
-            "inail": (Decimal("1618.46"), Decimal(30)),
-            "intg": (Decimal("572.10"), Decimal(30)),
+            "inail": (Decimal("1753.34"), Decimal(30)),
+            "intg": (Decimal("423.08"), Decimal(30)),
         }
 
     def test_the_inail_rate_rises_after_the_ninetieth_day(self) -> None:
         """June, days 83-112: 8 days at 60% and 22 at 75%.
 
-        Daily base 2360.26 / 175 * 40 / 6 = 89.9147; (8 * 0.60 + 22 *
-        0.75) * 89.9147 = 21.3 * 89.9147 = 1915.18.
+        Daily base 2360.26 / 175 x 40 / 6 x 13 / 12 = 97.4076;
+        (8 x 0.60 + 22 x 0.75) x the unrounded base = 2074.78.
         """
         injury = WorkInjuryEvent(date(2026, 3, 10), date(2026, 6, 30))
         result = _run(_CHIMICA, injury, 6)
 
-        assert _lines(result)["inail"] == (Decimal("1915.18"), Decimal(30))
+        assert _lines(result)["inail"] == (Decimal("2074.78"), Decimal(30))
 
     def test_the_injury_day_alone_deducts_nothing(self) -> None:
         """The employer pays the injury day: no line is posted."""

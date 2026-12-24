@@ -8,11 +8,20 @@ normale che l'operaio avrebbe percepito".  Level 5 with four increments,
 
 - waiting day of the third event of the year, at 66%: 34% more, 23.68;
 - past the sixth month from 8 September 2025 INPS pays 66.66% of the day in the
-  180 days of the new year, 46.45, worth 46.45 / 0.9024 = 51.47 gross, and
-  the employer the other 18.21;
+  180 days of the new year, 46.45, and the employer the other 23.23 (18.21 on
+  the net pay, where the 46.45 are worth 46.45 / 0.9024 = 51.47 gross);
 - maternity: INPS pays 80% of the day with the ratei of the 13th and 14th,
   46.96, and the employer the other 22.72;
-- within six months the sickness is already whole: nothing.
+- within six months the sickness is whole on the net pay ("retribuzione netta",
+  art. 44): 69.68 less the INPS 34.84 is 34.84, where the top-up on the net
+  gives 31.08: 3.76 more, the clause saying "retribuzione normale";
+- injury of 2 March, INAIL at 60% with x 14 / 12 for the 13th and 14th:
+  34.84 x 14 / 12 is about 40.65 a day. The extra over the net top-up is
+  about 40.65 / 0.9024 - 40.65 = 4.40;
+- injury of November to 27 March, INAIL at 75%: the day alone has
+  69.68 - 43.55 x 14 / 12 = 18.87 of the employer. The 27 days of INAIL
+  cover the net of the other days even without the clause, leaving 18.87 more;
+- injury of 23 March: the 24th is a waiting day, paid in full: nothing.
 """
 
 from __future__ import annotations
@@ -33,7 +42,7 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.events import MaternityLeaveEvent
+from ccnl_engine.events import MaternityLeaveEvent, WorkInjuryEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -53,7 +62,7 @@ _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 _CODE = "absence_holiday_category_unknown"
 _HIRED = date(2018, 1, 1)
 
-type _Absence = tuple[SicknessEpisode | MaternityLeaveEvent, ...]
+type _Absence = tuple[SicknessEpisode | MaternityLeaveEvent | WorkInjuryEvent, ...]
 
 
 def _sick(name: str, first: date, last: date) -> SicknessEpisode:
@@ -68,6 +77,10 @@ _THIRD: _Absence = (
 _LONG: _Absence = (_sick("long", date(2025, 9, 8), date(2026, 3, 27)),)
 _WHOLE: _Absence = (_sick("whole", date(2026, 3, 16), date(2026, 3, 27)),)
 _LEAVE: _Absence = (MaternityLeaveEvent(date(2026, 2, 2), date(2026, 7, 2)),)
+
+_INJURY: _Absence = (WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 31)),)
+_INJURY_OLD: _Absence = (WorkInjuryEvent(date(2025, 11, 2), date(2026, 3, 27)),)
+_INJURY_WAITING: _Absence = (WorkInjuryEvent(date(2026, 3, 23), date(2026, 3, 31)),)
 
 
 def _run(
@@ -99,11 +112,22 @@ def _run(
     ("events", "added"),
     [
         (_THIRD, "23.68"),
-        (_LONG, "18.21"),
+        (_LONG, "23.23"),
         (_LEAVE, "22.72"),
-        (_WHOLE, "0.00"),
+        (_WHOLE, "3.76"),
+        (_INJURY, "4.40"),
+        (_INJURY_OLD, "18.87"),
+        (_INJURY_WAITING, "0.00"),
     ],
-    ids=["waiting-day", "month-7", "maternity", "already-whole"],
+    ids=[
+        "waiting-day",
+        "month-7",
+        "maternity",
+        "already-whole",
+        "injury",
+        "injury-in-its-fifth-month",
+        "injury-waiting-day",
+    ],
 )
 def test_the_day_of_an_operaio_reaches_the_normal_pay(
     events: _Absence, added: str
@@ -116,8 +140,8 @@ def test_the_day_of_an_operaio_reaches_the_normal_pay(
 
 @pytest.mark.parametrize(
     "events",
-    [_THIRD, _LONG, _LEAVE, _WHOLE],
-    ids=["waiting-day", "month-7", "maternity", "already-whole"],
+    [_THIRD, _LONG, _LEAVE, _WHOLE, _INJURY],
+    ids=["waiting-day", "month-7", "maternity", "already-whole", "injury"],
 )
 def test_an_impiegato_has_no_top_up(events: _Absence) -> None:
     """The clause names the operaio."""
@@ -129,8 +153,13 @@ def test_an_impiegato_has_no_top_up(events: _Absence) -> None:
 
 @pytest.mark.parametrize(
     ("events", "capability"),
-    [(_THIRD, "sickness"), (_LONG, "sickness"), (_LEAVE, "maternity_leave")],
-    ids=["waiting-day", "month-7", "maternity"],
+    [
+        (_THIRD, "sickness"),
+        (_LONG, "sickness"),
+        (_LEAVE, "maternity_leave"),
+        (_INJURY, "workplace_injury"),
+    ],
+    ids=["waiting-day", "month-7", "maternity", "injury"],
 )
 def test_the_category_is_asked_when_the_day_depends_on_it(
     events: _Absence, capability: str
@@ -154,6 +183,9 @@ def test_the_category_is_asked_when_the_day_depends_on_it(
         (_LEAVE, None),
         (_LEAVE, "09-19"),
         ((), "03-24"),
+        (_INJURY, "09-19"),
+        (_INJURY, "03-01"),
+        (_INJURY_WAITING, "03-24"),
     ],
 )
 def test_the_category_is_not_asked_when_the_day_is_the_same(

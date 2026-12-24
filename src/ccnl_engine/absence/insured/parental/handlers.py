@@ -17,19 +17,15 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base, run_daily_base
-from ccnl_engine.absence.insured.handlers import (
-    _decision,
-    _no_quota,
-    _not_modelled,
-    _span,
-)
+from ccnl_engine.absence.insured.handlers import _decision, _span
+from ccnl_engine.absence.insured.issue.rules import no_quota, not_modelled
 from ccnl_engine.absence.insured.parental.holiday import (
     covered_parental_holidays,
     parental_holiday_extra,
     parental_holiday_units,
     parental_target,
 )
-from ccnl_engine.absence.insured.parental.income import income_check
+from ccnl_engine.absence.insured.parental.income import further_days_check
 from ccnl_engine.absence.insured.parental.rules import allocate, indemnity
 from ccnl_engine.absence.insured.parental.top_up import (
     sixth_month_days,
@@ -108,7 +104,7 @@ def _top_up_days(
     Returns:
         Days within the run's span that remain under the cap.
     """
-    if rules is None or event.topped_up_days_before is None:
+    if rules is None or event.topped_up_days_before is None or event.prolonged:
         return []
     if rules.only_standard_rate and event.single_parent:
         return []
@@ -135,7 +131,7 @@ def _handle_parental_leave(
     terms = ctx.insured
     span = _span(event, terms, PARENTAL)
     if terms is None or terms.pay is None:
-        return _no_quota(PARENTAL)
+        return no_quota(PARENTAL)
     if terms.rules is not None and terms.rules.parental_unpaid is not None:
         return post_unpaid_leave(PARENTAL, terms, terms.pay, span, ctx)
     rates = terms.rates.parental
@@ -160,7 +156,8 @@ def _handle_parental_leave(
         maternity if maternity is not None and maternity.parental_sixth_month else None
     )
     sixth_days, missing_sixth_end = sixth_month_days(event, in_span, sixth)
-    missing_counter = rules is not None and event.topped_up_days_before is None
+    counted = event.topped_up_days_before is not None or event.prolonged is True
+    missing_counter = rules is not None and not counted
     eligible = _top_up_days(event, days, span, rules, rates.indemnity_rate)
     integration = top_up_integration(eligible, days.rates, daily, rules, terms.pay)
     integration += sixth_month_integration(
@@ -222,16 +219,14 @@ def _handle_parental_leave(
         )
     ]
     effect.issues = [
-        *([] if has_rule else [_not_modelled(PARENTAL)]),
+        *([] if has_rule else [not_modelled(PARENTAL)]),
         *base.issues,
         *terms.payer(PARENTAL),
     ]
     effect.issues.extend(
         _fact_issues(missing_counter, missing_sixth_end, days.cohort_unknown)
     )
-    limitations, income = _parental_limitations(
-        base.limitations, days, in_span, event.individual_income
-    )
+    limitations, income = _parental_limitations(base.limitations, days, in_span, event)
     effect.limitations = limitations
     effect.issues.extend(income)
     return effect
@@ -241,18 +236,18 @@ def _parental_limitations(
     base: tuple[str, ...],
     days: ParentalDays,
     in_span: list[date],
-    income: Decimal | None,
+    event: ParentalLeaveEvent,
 ) -> tuple[tuple[str, ...], list[CalculationIssue]]:
     """Keep the base and parental leave limitations on the covered days.
 
     Returns:
-        Limitations of the days, and the missing income past the paid months.
+        Limitations of the days, and the missing facts past the paid months.
     """
     limitations = [*base]
-    issue, unpublished = income_check(days.rates, in_span, income, PARENTAL)
+    issues, unpublished = further_days_check(event, days.rates, in_span, PARENTAL)
     if unpublished:
         limitations.append(PARENTAL_INCOME_LIMITATION)
-    return tuple(limitations), [] if issue is None else [issue]
+    return tuple(limitations), issues
 
 
 def _fact_issues(

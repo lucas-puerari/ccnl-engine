@@ -5277,7 +5277,7 @@
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
     "verification_status": "unverified",
-    "source_hash": "5e6821a50031846850b9a255869ea284c3a45928e29d47dc6b1adead4c5e8306",
+    "source_hash": "2d2171fbcd26f5b45ac5efb9659673efc9f27ab6a4f8bd68490478192f0dfc78",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5287,13 +5287,13 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2012-01-01",
-                "value": 0.15,
+                "value": "0.15",
                 "provenance": null,
                 "valid_until": "2026-12-11"
               },
@@ -5313,19 +5313,19 @@
                       "published_on": "2026-12-10"
                     },
                     "page": "38",
-                    "section": "Art. 57 - Lavoro supplementare e straordinario",
-                    "quote": "Il lavoro straordinario diurno sarà compensato da una quota oraria della retribuzione in atto, come da art. 51, con una maggiorazione del 20%."
+                    "section": "Art. 57",
+                    "quote": "Il lavoro straordinario diurno sarà compensato da una quota oraria della retribuzione in atto, come da art.51, con una maggiorazione del 20%."
                   },
-                  "transformation": "Weekday daytime overtime: 20% from the effects of the CCNL (art. 4: the day after the signature), 15% before.",
+                  "transformation": "Overtime by day: 20% from the CCNL of 10 December 2026.",
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-12-16T17:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T15:11:15Z",
                     "effective_from": "2026-12-11",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-12-16T17:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T15:11:15Z",
                     "verification_status": "verified",
-                    "review_id": "2026-12-16-ai-rsa-aiop-2026-rules"
+                    "review_id": "2026-12-23-ai-overtime-rates"
                   }
                 }
               }
@@ -5335,33 +5335,41 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-rsa-aiop-2012",
-                "title": "CCNL RSA – AIOP 2012",
-                "kind": "tabella_retributiva",
-                "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf"
+                "document_id": "ccnl-rsa-aiop-2012.pdf",
+                "title": "Articolo 54",
+                "kind": "associazione",
+                "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "26",
+              "section": "Art. 52",
+              "quote": "Il lavoro straordinario diurno sarà compensato da una quota oraria della retribuzione in atto, con una maggiorazione del 15%."
             },
+            "transformation": "Overtime past 40 hours a week, by day: 15%, and 20% from 11 December 2026. A Sunday is not festivo here: 'si considera lavoro in orario festivo quello eseguito nelle festività di cui all'art. 13 o nelle giornate programmate come riposo settimanale', so 15% with the rest on another day.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2012-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2012-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno",
+          "description": "Straordinario notturno, dalle 22 alle 6",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2012-01-01",
-                "value": 0.3,
+                "value": "0.30",
                 "provenance": null,
                 "valid_until": null
               }
@@ -5371,33 +5379,41 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-rsa-aiop-2012",
-                "title": "CCNL RSA – AIOP 2012",
-                "kind": "tabella_retributiva",
-                "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf"
+                "document_id": "ccnl-rsa-aiop-2012.pdf",
+                "title": "Articolo 54",
+                "kind": "associazione",
+                "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "26",
+              "section": "Art. 52",
+              "quote": "Per il lavoro straordinario prestato in orario notturno o nei giorni considerati festivi (diurno) per legge, la quota di retribuzione oraria è maggiorata del 30%."
             },
+            "transformation": "Overtime at night: 30%. The CCNL of 10 December 2026 has the same rate (art. 57, p. 38).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2012-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2012-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Straordinario festivo diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2012-01-01",
-                "value": 0.3,
+                "value": "0.30",
                 "provenance": null,
                 "valid_until": null
               }
@@ -5407,33 +5423,41 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-rsa-aiop-2012",
-                "title": "CCNL RSA – AIOP 2012",
-                "kind": "tabella_retributiva",
-                "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf"
+                "document_id": "ccnl-rsa-aiop-2012.pdf",
+                "title": "Articolo 54",
+                "kind": "associazione",
+                "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "26",
+              "section": "Art. 52",
+              "quote": "Per il lavoro straordinario prestato in orario notturno o nei giorni considerati festivi (diurno) per legge, la quota di retribuzione oraria è maggiorata del 30%."
             },
+            "transformation": "Overtime by day on a holiday or on the rest day: 30%: 'si considera lavoro in orario festivo quello eseguito nelle festività di cui all'art. 13 o nelle giornate programmate come riposo settimanale'. The CCNL of 10 December 2026 has the same rate (art. 57, p. 38).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2012-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2012-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo",
+          "description": "Straordinario festivo notturno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2012-01-01",
-                "value": 0.5,
+                "value": "0.50",
                 "provenance": null,
                 "valid_until": null
               }
@@ -5443,21 +5467,29 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-rsa-aiop-2012",
-                "title": "CCNL RSA – AIOP 2012",
-                "kind": "tabella_retributiva",
-                "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf"
+                "document_id": "ccnl-rsa-aiop-2012.pdf",
+                "title": "Articolo 54",
+                "kind": "associazione",
+                "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "26",
+              "section": "Art. 52",
+              "quote": "Per il lavoro straordinario prestato in orario notturno nei giorni considerati festivi per legge, la maggiorazione è del 50%."
             },
+            "transformation": "Overtime at night on a holiday: 50%. The CCNL of 10 December 2026 has the same rate (art. 57, p. 38).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2012-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2012-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         }
@@ -5760,6 +5792,43 @@
           "verification_status": "verified",
           "review_id": "2026-12-04-ai-rsa-aiop-time-supplements"
         }
+      },
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2026-12-11",
+              "valid_until": null,
+              "value": "38"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+              "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+              "kind": "associazione",
+              "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+              "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+              "published_on": "2026-12-10"
+            },
+            "page": "8",
+            "section": "Art. 11",
+            "quote": "L'orario di lavoro ordinario settimanale è fissato in 38 ore da articolare di norma su 6 giorni e, laddove l'organizzazione aziendale lo consenta, anche su 5 giorni."
+          },
+          "transformation": "The contractual week, for the INAIL daily base of a run that states none. Since 11 December 2026, with the divisor of 165 (art. 56, p. 37). The text of 2012 had 38 hours too, on a divisor of 173, which is of 40: before that day the week is left unset, and the INAIL base stays on 40 hours. The CCNL prints one divisor for everybody: a run that states another full-time week keeps it, for the overtime hour as before, and takes that week for the INAIL base.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T00:03:22Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T00:03:22Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-rsa-aiop-contract-week"
+          }
+        }
       }
     },
     "absence_rules": {
@@ -5946,7 +6015,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 5369af742968cdbf536ec3535b8da42bf73a52104390fc9c029e11a7e96635f2; https://a, sha256 a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.aiop.it/Portals/0/documenti/CCNL/ccnl_AiopRSA_v1_0.pdf, sha256 278e7c71b2b22f866dedd0aa4b89357df908966b3ce80d7c39fa58dc39744e4e; https://www.aiop.it/Portals/0/documenti/CCNL/Accordo%20ponte%20RSA%202021-2023.pdf, sha256 8c4bc6f957e9c122714cd1ebe77300d97ec31d4da25d62be241d0bb22db73214; https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf, sha256 a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919; https://www.frgeditore.it/images/cop/pdf/titolo-6/ccnl/rsa/63_accordo_3-10-2023_aiop.pdf, sha256 5369af742968cdbf536ec3535b8da42bf73a52104390fc9c029e11a7e96635f2)."
       }
     },
     "capability_basis": {
@@ -6777,6 +6846,49 @@
           "Art. 39 a of 2012: 100% of the net pay up to the 180th day, where the bundle had 50% and 75% from an unverified record.",
           "Art. 43 of 2026: the net cap makes days 18-180 100% of the net pay; the 90% bands stay gross.",
           "Arts. 39 b and 43: the injury top-up to 100% of the net pay up to the 180th day was not encoded."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 52 of the CCNL of 2012, PDF p. 26, and art. 57 of that of 10 December 2026, p. 38 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+          }
+        ],
+        "findings": [
+          "15%, then 20% from 11 December 2026, 30% and 50% match the texts; the source had no page."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-rsa-aiop-contract-week",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The working week and the hourly divisor, PDF pages 8 and 37, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.normal_week",
+          "parameters.hourly_divisor"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
+          }
+        ],
+        "findings": [
+          "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours."
         ]
       }
     ]

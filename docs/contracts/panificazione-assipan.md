@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 39 verified / 14 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 39 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-26 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-09-01 |
 
 ## Review history
@@ -72,6 +72,9 @@ E.D.R., eventuali elementi derivanti dalla contrattazione di secondo livello: |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 54 notice against the full 2025 agreement and its level classifications | confirmed | Art. 54 sets calendar days, with distinct clerical and other personnel durations; no service threshold or special start is stated. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The start of the seven national production premiums, art. 50 bis (PDF pp. 64-65). | corrected | The seven amounts were a gap from 1 January 2023 to 31 January 2024; the table dates them from 1 August 1995 in lire and 28 February 2002 in euro: 35.20, 32.54, 30.09, 28.04, 23.55, 20.79 and 17.60 a month apply from the first day of the file. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The notice of art. 54 (PDF p. 66) against the job examples of art. 23 (PDF pp. 38-39). | corrected | The 30 days were kept to levels I and II: an impiegato of IIIA to VI had no notice band. The clause goes by category at every level: 30 calendar days for the impiegati, 15 for the others.<br>The levels IIIB, IV and V were operaio only and the engine refused an impiegato there: art. 23 lists clerical and manual jobs at each, so their category is left to the caller. IIIA (capo squadra) and VI (manovalanza) stay operaio, I and II impiegato.<br>No clause sets the day the notice starts from: day_after stays, as a general rule on terms. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The tranche of February 2024 was agreed on 31 January 2024 as 'tranche di aumento sul futuro rinnovo' and taken into the renewal of 18 July 2024: both dates are inside the window. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 44 and 45 (PDF p. 57, page image), on the pay of a work injury. | confirmed | Art. 45 sends the economic treatment of a work injury to the law: no top-up of the CCNL.<br>The advance of the INAIL indemnity depends on an agreement with INAIL, a fact the request does not hold. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: arts. 33 to 36, PDF p. 53, 54 and 55 (page images). | corrected | Overtime at night was 50%: with the 30% of the overtime it reaches the cap of 55%.<br>Overtime on a holiday was 55%: 30% and 20% make 50%.<br>Overtime on a Sunday was 30%, and on the rest day 55%: 75% for bread, 55% for the other products.<br>Overtime on a holiday at night had no rate and was refused: 55%. |
 
 ## Salary table
 
@@ -124,7 +127,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
@@ -312,6 +315,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     HOURLY RATE: Art. 50 bis defines the official quota oraria as minimo_tabellare/173 (base only). work_rules.time_supplements.hourly_base_method is minimo_tabellare, so a derived hourly base leaves PREMIO_PROD out; while the hourly base provenance is not verified the engine derives none and overtime and absences take the caller's hourly rate. Monthly and annual figures are unaffected. (review of 2026-10-30)
     
     TERMINATION NOTICE: art. 54 goes by category. The levels IIIB, IV and V hold clerical and manual jobs (art. 23), so they fix no category: state Employment.category; without it the notice is not computed.
+    
+    WORK INJURY (arts. 44-45, PDF p. 57): 'le parti fanno riferimento alle norme di legge e alle disposizioni applicative dell’Istituto interessato': the CCNL adds nothing to the 60% of the law for the waiting days and to the INAIL indemnity. The company advances the indemnity only 'previa convenzione con l’Istituto' and when it is free of contributions and its refund is guaranteed: without a stated agreement INAIL pays the worker, declared; an advance would change who pays, not what the worker gets.
     
 
 ## Raw data

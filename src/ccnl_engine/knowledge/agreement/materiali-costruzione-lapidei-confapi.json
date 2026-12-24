@@ -39,7 +39,7 @@
         "review_id": "2026-11-09-ai-cigo-activity"
       }
     },
-    "agreement_date": "2025-09-09",
+    "agreement_date": "2026-11-25",
     "signatories": [
       "CONFAPI ANIEM",
       "FILLEA-CGIL",
@@ -54,6 +54,22 @@
         "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
         "pages": [],
         "published_on": "2025-09-09"
+      },
+      {
+        "document_id": "fenealuil-f020-ipotesi-economica-2026-10-23",
+        "title": "Ipotesi di accordo sulla parte economica del CCNL Materiali da costruzione PMI, 23 ottobre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA)",
+        "kind": "associazione",
+        "url": "https://www.fenealuil.it/wp-content/uploads/2026/10/VERBALE-DI-ACCORDO-rinnovo-ccnl-Materiali-14.10.26.pdf",
+        "published_on": "2026-10-23",
+        "sha256": "f081803d19686054ff4820d0a9a643df4f4430bd21c53dc6baf9f7e37b34dd21"
+      },
+      {
+        "document_id": "fillea-f020-rinnovo-2026-11-25",
+        "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+        "kind": "associazione",
+        "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+        "published_on": "2026-11-25",
+        "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
       }
     ],
     "extraction": {
@@ -77,7 +93,7 @@
       },
       {
         "kind": "info",
-        "text": "SALARY HISTORY: 6 tranches from Allegato V (accordo 25.1.2024) and Art. 25 Lapidei dal 1.1.2025. Periods: 1.4.2019, 1.9.2020, 1.2.2021, 1.1.2022, 1.1.2024, 1.1.2025 (open). Source: CCNL testo completo FENEAL-UIL."
+        "text": "SALARY HISTORY: Allegato V (accordo 25.1.2024) and art. 25 Lapidei: 1.4.2019, 1.9.2020, 1.2.2021, 1.1.2022, 1.1.2024, 1.1.2025. Renewal of 23 October and 25 November 2026: 1.10.2026, 1.3.2027, 1.10.2027. Its tables print the minimo with contingenza, EDR and (level 8) the superminimo collettivo: 1,631.22 on 30 September 2026 is the 1,613.14 of January 2025 plus 10.33 plus 7.75, no other increase."
       },
       {
         "kind": "info",
@@ -93,7 +109,7 @@
       },
       {
         "kind": "info",
-        "text": "SIGNATORIES: CONFAPI ANIEM + FILLEA-CGIL + FENEAL-UIL + FILCA-CISL. Testo definitivo signed 9 settembre 2025. Contract period 1.7.2022-30.6.2025."
+        "text": "SIGNATORIES: CONFAPI ANIEM + FILLEA-CGIL + FENEAL-UIL + FILCA-CISL. Testo definitivo of 9 September 2025 (1.7.2022-30.6.2025); renewal of 25 November 2026, 1.7.2025-30.6.2028 (art. 89), which contains the economic part of 23 October 2026. Both texts are titled 'ipotesi di accordo'; no ratification is asked for in them."
       },
       {
         "kind": "simplification",
@@ -134,6 +150,15 @@
         "kind": "info",
         "text": "TERMINATION NOTICE: art. 69, Disciplina Lapidei. Operai 7 calendar days; intermedi (Employment.roles intermedio, asked at levels 3 to 6) by level and service, from the middle or the end of the month, halved on resignation; impiegati and quadri by level and service, for either cause. The levels hold every category, so Employment.category is asked. Service before the intermedio qualification counts 50%: state the seniority start that weighting gives. The impiegato may ask to halve a resignation notice: the engine keeps the full term.",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "source",
+        "capability": "parental_leave",
+        "text": "RENEWAL OF 2026, PARENTAL TOP-UP (art. 52, p. 12): 'A far data dal 01/01/2027 [...] l'indennità prevista dalla legge è integrata fino al 100% della retribuzione stessa per un periodo non superiore a sei mesi'. The file holds one top-up clause, the 50% for three months: a parental leave of 2027 is topped up too little until the engine takes a second clause by date."
+      },
+      {
+        "kind": "source",
+        "text": "RENEWAL OF 2026, NOT MODELLED (sha256 fd12fd85...): welfare of 100.00 in April 2027 and April 2028 for who is in force that month, whole for part-timers, no sum of the payslip (p. 21); 100.00 of the employer to Fondapi for a first hiring or a first enrolment in 2027 (p. 22); from 1 January 2028 the new amounts of the scatti, for those matured from then, and Fondapi at 2.50% (pp. 6-7, 10); the hours of flexibility not compensated within 12 months of the end of the year, paid with the overtime premium less the one already paid (art. 17, p. 4); the meeting of May 2027 on the IPCA-NEI (p. 22). The minimo of October 2026 may be paid with the pay of November 'in caso di difficoltà operative', with every item it moves (p. 21): the engine pays it in October."
       }
     ]
   },
@@ -488,6 +513,38 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-materiali-confapi-renewal-2026",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 25 November 2026 (22 pages, read on the page images) and its economic part of 23 October 2026 (4 pages): minimi of the lapidei, holidays, scatti, funds, parental leave, duration.",
+        "independence": "same_process",
+        "checked": [
+          "base_salary",
+          "sunday_holidays",
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+            "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+          },
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/10/VERBALE-DI-ACCORDO-rinnovo-ccnl-Materiali-14.10.26.pdf",
+            "sha256": "f081803d19686054ff4820d0a9a643df4f4430bd21c53dc6baf9f7e37b34dd21"
+          }
+        ],
+        "findings": [
+          "The minimi stopped at January 2025: October 2026, March 2027 and October 2027 are added. Level 5 was paid 120.00 a month too little from October 2026.",
+          "No step between January 2025 and September 2026 is missing: the printed 1,631.22 of level 8 holds EDR and superminimo.",
+          "The text of 23 October heads the March column '1/03/2027' for the increase and '1/3/2026' for the minimo; the text of 25 November prints 1/3/2027 for both.",
+          "Level 8 in March 2027 is printed 1,785.63, one cent less than the sum: kept as printed.",
+          "4 October joins the holidays of art. 21.",
+          "The increases since January 2024 are measured for the 5% tax of L. 199/2025 art. 1 c. 7."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-materiali-confapi-hours-of-absence",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -839,6 +896,42 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-01-25",
+        "tables_from": "2024-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "materiali-costruzione-lapidei-confapi-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori della piccola e media industria del settore materiali da costruzione: lapidei, laterizi, cemento (codice contratto F020) 25 gennaio 2024",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "published_on": "2024-01-25",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          },
+          "page": "219",
+          "section": "Allegato V, minimi tabellari allegati al 'Verbale di accordo del 25.1.2024', Lapidei, row 4",
+          "quote": "4 146 1.974,54 92,43 39,61 132,04 2.106,58"
+        }
+      },
+      {
+        "signed_on": "2026-10-23",
+        "tables_from": "2026-10-01",
+        "source": {
+          "source_document": {
+            "document_id": "fillea-f020-rinnovo-2026-11-25",
+            "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+            "published_on": "2026-11-25",
+            "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+          },
+          "page": "20",
+          "section": "Lapidei; 'accordo raggiunto in data 23 ottobre 2026'",
+          "quote": "4 146 2.106,58 128,82 2.235,40 96,62 2.332,02 32,21 2.364,23 257,65"
+        }
+      }
     ]
   },
   "levels": [
@@ -998,7 +1091,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2026-10-01",
             "value": "1613.14",
             "provenance": {
               "status": "verified",
@@ -1023,6 +1116,102 @@
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-17T10:39:18Z",
                 "review_id": "2026-10-17-ai-lapidei"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": "2027-03-01",
+            "value": "1701.38",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2026', row 8",
+                "quote": "8 100 1.631,22 88,24 1.719,46 66,18 1.785,63 22,06 1.807,69 176,47"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 1719.46 less 10.33 of EDR and 7.75 of superminimo collettivo, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-10-01",
+            "value": "1767.55",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/3/2027', row 8",
+                "quote": "8 100 1.631,22 88,24 1.719,46 66,18 1.785,63 22,06 1.807,69 176,47"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 1785.63 less 10.33 of EDR and 7.75 of superminimo collettivo, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-10-01",
+            "valid_until": null,
+            "value": "1789.61",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2027', row 8",
+                "quote": "8 100 1.631,22 88,24 1.719,46 66,18 1.785,63 22,06 1.807,69 176,47"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 1807.69 less 10.33 of EDR and 7.75 of superminimo collettivo, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
               }
             }
           }
@@ -1286,7 +1475,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2026-10-01",
             "value": "1813.41",
             "provenance": {
               "status": "verified",
@@ -1311,6 +1500,102 @@
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-17T10:39:18Z",
                 "review_id": "2026-10-17-ai-lapidei"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": "2027-03-01",
+            "value": "1917.53",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2026', row 7",
+                "quote": "7 118 1.823,74 104,12 1.927,86 78,09 2.005,95 26,03 2.031,98 208,24"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 1927.86 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-10-01",
+            "value": "1995.62",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/3/2027', row 7",
+                "quote": "7 118 1.823,74 104,12 1.927,86 78,09 2.005,95 26,03 2.031,98 208,24"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2005.95 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-10-01",
+            "valid_until": null,
+            "value": "2021.65",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2027', row 7",
+                "quote": "7 118 1.823,74 104,12 1.927,86 78,09 2.005,95 26,03 2.031,98 208,24"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2031.98 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
               }
             }
           }
@@ -1534,7 +1819,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2026-10-01",
             "value": "1925.43",
             "provenance": {
               "status": "verified",
@@ -1559,6 +1844,102 @@
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-17T10:39:18Z",
                 "review_id": "2026-10-17-ai-lapidei"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": "2027-03-01",
+            "value": "2038.37",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2026', row 6",
+                "quote": "6 128 1.935,76 112,94 2.048,70 84,71 2.133,41 28,24 2.161,64 225,88"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2048.70 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-10-01",
+            "value": "2123.08",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/3/2027', row 6",
+                "quote": "6 128 1.935,76 112,94 2.048,70 84,71 2.133,41 28,24 2.161,64 225,88"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2133.41 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-10-01",
+            "valid_until": null,
+            "value": "2151.31",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2027', row 6",
+                "quote": "6 128 1.935,76 112,94 2.048,70 84,71 2.133,41 28,24 2.161,64 225,88"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2161.64 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
               }
             }
           }
@@ -1782,7 +2163,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2026-10-01",
             "value": "2014.85",
             "provenance": {
               "status": "verified",
@@ -1807,6 +2188,102 @@
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-17T10:39:18Z",
                 "review_id": "2026-10-17-ai-lapidei"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": "2027-03-01",
+            "value": "2134.85",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2026', row 5",
+                "quote": "5 136 2.025,18 120,00 2.145,18 90,00 2.235,18 30,00 2.265,18 240,00"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2145.18 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-10-01",
+            "value": "2224.85",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/3/2027', row 5",
+                "quote": "5 136 2.025,18 120,00 2.145,18 90,00 2.235,18 30,00 2.265,18 240,00"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2235.18 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-10-01",
+            "valid_until": null,
+            "value": "2254.85",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2027', row 5",
+                "quote": "5 136 2.025,18 120,00 2.145,18 90,00 2.235,18 30,00 2.265,18 240,00"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2265.18 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
               }
             }
           }
@@ -2030,7 +2507,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2026-10-01",
             "value": "2096.25",
             "provenance": {
               "status": "verified",
@@ -2055,6 +2532,102 @@
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-17T10:39:18Z",
                 "review_id": "2026-10-17-ai-lapidei"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": "2027-03-01",
+            "value": "2225.07",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2026', row 4",
+                "quote": "4 146 2.106,58 128,82 2.235,40 96,62 2.332,02 32,21 2.364,23 257,65"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2235.40 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-10-01",
+            "value": "2321.69",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/3/2027', row 4",
+                "quote": "4 146 2.106,58 128,82 2.235,40 96,62 2.332,02 32,21 2.364,23 257,65"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2332.02 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-10-01",
+            "valid_until": null,
+            "value": "2353.90",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2027', row 4",
+                "quote": "4 146 2.106,58 128,82 2.235,40 96,62 2.332,02 32,21 2.364,23 257,65"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2364.23 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
               }
             }
           }
@@ -2278,7 +2851,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2026-10-01",
             "value": "2202.40",
             "provenance": {
               "status": "verified",
@@ -2303,6 +2876,102 @@
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-17T10:39:18Z",
                 "review_id": "2026-10-17-ai-lapidei"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": "2027-03-01",
+            "value": "2338.28",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2026', row 3",
+                "quote": "3 154 2.212,73 135,88 2.348,61 101,91 2.450,52 33,97 2.484,49 271,76"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2348.61 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-10-01",
+            "value": "2440.19",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/3/2027', row 3",
+                "quote": "3 154 2.212,73 135,88 2.348,61 101,91 2.450,52 33,97 2.484,49 271,76"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2450.52 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-10-01",
+            "valid_until": null,
+            "value": "2474.16",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2027', row 3",
+                "quote": "3 154 2.212,73 135,88 2.348,61 101,91 2.450,52 33,97 2.484,49 271,76"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2484.49 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
               }
             }
           }
@@ -2526,7 +3195,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2026-10-01",
             "value": "2587.54",
             "provenance": {
               "status": "verified",
@@ -2551,6 +3220,102 @@
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-17T10:39:18Z",
                 "review_id": "2026-10-17-ai-lapidei"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": "2027-03-01",
+            "value": "2754.30",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2026', row 2",
+                "quote": "2 189 2.597,87 166,76 2.764,63 125,07 2.889,71 41,69 2.931,40 333,53"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2764.63 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-10-01",
+            "value": "2879.38",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/3/2027', row 2",
+                "quote": "2 189 2.597,87 166,76 2.764,63 125,07 2.889,71 41,69 2.931,40 333,53"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2889.71 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-10-01",
+            "valid_until": null,
+            "value": "2921.07",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2027', row 2",
+                "quote": "2 189 2.597,87 166,76 2.764,63 125,07 2.889,71 41,69 2.931,40 333,53"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2931.40 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
               }
             }
           }
@@ -2774,7 +3539,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2026-10-01",
             "value": "2795.46",
             "provenance": {
               "status": "verified",
@@ -2799,6 +3564,102 @@
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-10-17T10:39:18Z",
                 "review_id": "2026-10-17-ai-lapidei"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": "2027-03-01",
+            "value": "2980.75",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2026', row 1",
+                "quote": "1 210 2.805,79 185,29 2.991,08 138,97 3.130,05 46,32 3.176,38 370,59"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 2991.08 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-10-01",
+            "value": "3119.72",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/3/2027', row 1",
+                "quote": "1 210 2.805,79 185,29 2.991,08 138,97 3.130,05 46,32 3.176,38 370,59"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 3130.05 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-10-01",
+            "valid_until": null,
+            "value": "3166.05",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fillea-f020-rinnovo-2026-11-25",
+                  "title": "Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf",
+                  "published_on": "2026-11-25",
+                  "sha256": "fd12fd85d2d7884846c9edd8c63f2bedf07672f14d989a5a96d0261d1e13d7e5"
+                },
+                "page": "20",
+                "section": "A) Rinnovi minimi contrattuali (art. 25), Lapidei, column 'Minimo al 1/10/2027', row 1",
+                "quote": "1 210 2.805,79 185,29 2.991,08 138,97 3.130,05 46,32 3.176,38 370,59"
+              },
+              "transformation": "The printed minimo is 'comprensivo di Contingenza, EDR e super minimo collettivo al parametro 100': 3176.38 less 10.33 of EDR, which the file holds apart.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-materiali-confapi-renewal-2026"
               }
             }
           }
@@ -2877,7 +3738,7 @@
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "ceb599af24e86cb0c2a417957569ad692427efdf696bd879796cf37f656a7872"
+    "source_hash": "a9fda6a0d93a5a06c3c54b48776d81afe156738702781e0b383312f2cc7827ef"
   },
   "work_rules": {
     "insured_absence": {
@@ -2947,7 +3808,8 @@
         "12-25",
         "12-26",
         "patron",
-        "11-04"
+        "11-04",
+        "10-04"
       ],
       "divisor": 25,
       "provenance": {
@@ -2964,7 +3826,7 @@
           "section": "art. 21 e nota a verbale",
           "quote": "Nel caso che una delle festività di cui ai punti b) c) e d) coincida con la domenica - oppure con il giorno di riposo compensativo per i lavoratori che, per i casi previsti dalla legge e dal contratto, prestino la loro opera di domenica - verrà corrisposto 1/26 della retribuzione globale di fatto mensile.\n\nNota a verbale\nLa percentuale della retribuzione globale di fatto mensile perla disciplina lapidei è pari a 1/25."
         },
-        "transformation": "I punti b), c) e d) dell'art. 21 (PDF pp. 85–86) individuano le festività elencate, incluso il patrono; la nota a verbale sostituisce per i lapidei 1/26 con 1/25 della retribuzione globale di fatto mensile. L'art. 22 (PDF p. 87) applica il medesimo trattamento al 4 novembre, celebrato nella prima domenica di novembre. Il riposo compensativo menzionato riguarda soltanto i lavoratori che prestano opera di domenica nei casi previsti, non ogni giorno di riposo settimanale.",
+        "transformation": "I punti b), c) e d) dell'art. 21 (PDF pp. 85–86) individuano le festività elencate, incluso il patrono; la nota a verbale sostituisce per i lapidei 1/26 con 1/25 della retribuzione globale di fatto mensile. L'art. 22 (PDF p. 87) applica il medesimo trattamento al 4 novembre, celebrato nella prima domenica di novembre. Il riposo compensativo menzionato riguarda soltanto i lavoratori che prestano opera di domenica nei casi previsti, non ogni giorno di riposo settimanale. The renewal of 25 November 2026 (p. 5, sha256 fd12fd85...) adds '4 ottobre (San Francesco Patrono d'Italia)' to the list of art. 21, in a contract that runs from 1 July 2025 (art. 89, p. 19): 4 October 2026, a Sunday, is paid.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",

@@ -11,12 +11,19 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.average.rules import average_top_up
+from ccnl_engine.absence.insured.inail.earnings.rules import (
+    counted_daily,
+    monthly_daily,
+)
+from ccnl_engine.absence.insured.inail.rules import netted_apart
 from ccnl_engine.absence.insured.injury_integration import (
     holiday_extra,
-    netted_apart,
     part_integration,
 )
+from ccnl_engine.absence.insured.payer.rules import advanced_part
 from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
+from ccnl_engine.absence.insured.waiting.rules import waiting_pay
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -44,6 +51,7 @@ def injury_pay(
     rates: InjuryRates,
     rules: InjuryRules | None,
     holidays: frozenset[date] = frozenset(),
+    stated_ratei: Decimal | None = None,
 ) -> InsuredPay:
     """Return the deduction, the waiting period, the INAIL share and the top-up.
 
@@ -58,6 +66,8 @@ def injury_pay(
         rates: The statutory measures.
         rules: The CCNL treatment, ``None`` for the statutory one.
         holidays: Covered national weekday holidays of the injury episode.
+        stated_ratei: Daily pay of the extra months in the INAIL base;
+            ``None`` for a twelfth of the daily pay for each of them.
 
     Returns:
         The amounts, each rounded to the cent.
@@ -66,13 +76,16 @@ def injury_pay(
     units, deduction = pay.deducted(after, last)
     waiting_end = injury_on + timedelta(days=rates.carenza_days)
     carenza_units, _ = pay.deducted(after, min(last, waiting_end))
-    carenza_rate = rates.carenza_rate
-    if rules is not None and rules.carenza_rate is not None:
-        carenza_rate = max(rules.carenza_rate, carenza_rate)
-    owed_waiting = pay.owed(after, min(last, waiting_end))
-    carenza = money(carenza_rate * owed_waiting)
+    waiting = after, min(last, waiting_end)
+    owed_waiting = pay.owed(*waiting)
+    carenza = money(waiting_pay(rules, rates.carenza_rate, pay, injury_on, waiting))
     indemnified_from = max(after, waiting_end + timedelta(days=1))
-    daily = pay.monthly / hourly_divisor * weekly_hours / Decimal(rates.weekly_days)
+    daily = counted_daily(
+        rules,
+        monthly_daily(pay, hourly_divisor, weekly_hours, rates),
+        pay.extra_months,
+        stated_ratei,
+    )
     days = _days(indemnified_from, last)
     insured = rules is None or rules.inail_indemnity
     shares = {
@@ -83,7 +96,15 @@ def injury_pay(
     indemnity = money(sum(shares.values(), _ZERO))
     integration = _ZERO
     topped_up: frozenset[date] = frozenset()
-    for part in netted_apart(rules, rates) if rules is not None and days else ():
+    rate = rules.integration_rate if rules is not None and rules.average_pay else None
+    if rate is not None:
+        integration, topped_up = average_top_up(rate, daily, shares)
+    parts = (
+        netted_apart(rules, rates, pay, injury_on, last)
+        if rules is not None and days and rate is None
+        else ()
+    )
+    for part in parts:
         amount, reached = part_integration(
             part,
             pay,
@@ -117,4 +138,5 @@ def injury_pay(
         carenza,
         carenza_units,
         topped_up,
+        advanced_part(rules, injury_on, shares),
     )

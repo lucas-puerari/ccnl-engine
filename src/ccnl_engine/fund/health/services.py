@@ -43,13 +43,15 @@ from ccnl_engine.fund.health.default import (
 )
 from ccnl_engine.fund.health.enrolment.rules import enrolment_fee
 from ccnl_engine.fund.health.fixed_term.rules import idle_months
+from ccnl_engine.fund.health.reduced.rules import owes_reduced_shares
 from ccnl_engine.fund.health.rules import (
     cassa_edile_inps_delta,
     fund_rate_base,
     with_opt_ins,
-    yearly_share,
 )
+from ccnl_engine.fund.health.stated.rules import with_stated_rates
 from ccnl_engine.fund.health.suspension.rules import suspend
+from ccnl_engine.fund.health.yearly.rules import yearly_share
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.models import (
     EmployeeWithholdingItem,
@@ -93,8 +95,7 @@ def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOut
     """Return the shares or the elements of the funds of the run.
 
     Returns:
-        The outcome; empty when no fund of the CCNL covers the worker, and
-        without the funds an ``unpaid_leave`` of the whole month suspends.
+        The outcome, without the funds an ``unpaid_leave`` month suspends.
     """
     listed = ctx.contract.ccnl.parameters.health_funds
     covered = tuple(f for f in listed if _covers(ctx, f))
@@ -103,6 +104,7 @@ def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOut
         return FundOutcome(issues=suspension)
     stated = ctx.request.employer.contractual_funds
     funds = by_default(one_per_group(covered, stated), stated)
+    funds, unrated = with_stated_rates(funds, ctx.request.employer)
     chosen = tuple(f for f in funds if a_choice(f))
     if stated is None and chosen:
         owed = tuple(f for f in funds if not a_choice(f))
@@ -119,8 +121,8 @@ def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOut
             f.code for f in funds if not a_choice(f)
         )
         outcome = with_opt_ins(ctx, funds, paid, _post)
-    notice = fund_notices(ctx, funds, stated)
-    return replace(outcome, issues=(*outcome.issues, *notice, *suspension))
+    notice = fund_notices(ctx, funds, stated, outcome.settlement.items)
+    return replace(outcome, issues=(*outcome.issues, *unrated, *notice, *suspension))
 
 
 def _post(
@@ -209,16 +211,16 @@ def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
     if ctx.run_kind in _EXTRA_KINDS and not fund.extra_months:
         return ExtraMonthSettlement()
     share = yearly_share(fund, ctx)
-    reduced = _reduced(ctx, fund)
+    reduced = owes_reduced_shares(fund, ctx.request)
     employer_share = fund.reduced_employer if reduced else None
     employee_share = fund.reduced_employee if reduced else None
     employer = _monthly(ctx, fund, employer_share or fund.employer, share=share)
-    employer += enrolment_fee(fund, ctx)
     employee = _monthly(ctx, fund, employee_share or fund.employee, share=share)
     if ctx.proration.idle:  # owed for the month, no pay to withhold the share
         employee = _ZERO
     if months := idle_months(fund, ctx):  # a fixed term bears the months left whole
         employee += months * (employer + _monthly(ctx, fund, fund.employee))
+    employer += enrolment_fee(fund, ctx)  # of the firm: no month left repeats it
     solidarity = money(employer * fund.solidarity_rate)
     if fund.welfare:
         return _welfare(ctx, fund, employer)
@@ -271,17 +273,6 @@ def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
         inps_base=cassa_edile_inps_delta(employer, employee, fund.inps_base_share),
         irpef_base=-employee if fund.employee_deductible else _ZERO,
     )
-
-
-def _reduced(ctx: RunContext, fund: ContractualFund) -> bool:
-    """Return whether the reduced shares of short part time apply.
-
-    Returns:
-        True when the fund sets ``reduced_up_to_weekly_hours`` and the
-        worker works at most that many hours a week.
-    """
-    limit, hours = fund.reduced_up_to_weekly_hours, ctx.request.weekly_hours
-    return limit is not None and hours is not None and Decimal(hours.value) <= limit
 
 
 def _welfare(

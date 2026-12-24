@@ -69,7 +69,7 @@ class MonthPay:
     Attributes:
         chain: Pay chain of a fully employed month.
         quota: Daily quota of the CCNL the days are deducted with.
-        extra_months: Months paid beyond the twelve (13th, 14th).
+        extra_months: Pays beyond the twelve; half for a half quattordicesima.
         employee_rate: The worker's INPS rate, for a net top-up.
         agreed_share: Monthly pay of the CCNL treatment beyond ``chain``: the
             pay share of an agreed diaria, which no day of the absence is paid
@@ -83,7 +83,7 @@ class MonthPay:
 
     chain: MonthlyPayChain
     quota: DailyQuota
-    extra_months: int
+    extra_months: int | Decimal
     employee_rate: Decimal
     agreed_share: Decimal = _ZERO
     room: Decimal | None = None
@@ -121,7 +121,8 @@ class MonthPay:
             return _ZERO, _ZERO
         divisor = self.quota.divisor
         per_day = self.quota.daily_hours or _ONE
-        days = Decimal(payable_days(self.quota.method, first, last))
+        quota = self.quota
+        days = Decimal(payable_days(quota.method, first, last, quota.rest_day))
         month_end = calendar.monthrange(last.year, last.month)[1]
         whole = first.day == 1 and last.day == month_end and first.month == last.month
         units = divisor if whole else min(days * per_day, divisor)
@@ -174,6 +175,8 @@ class InsuredPay:
         carenza_units: Payable units of the waiting period.
         topped_up: Days of the insurer in the bands with a top-up (injury
             only).
+        advanced_part: Part of ``indemnity`` the CCNL has advanced, if it names one.
+        insurer_ratei: Part of ``indemnity`` withheld with the extra months.
     """
 
     units: Decimal
@@ -184,6 +187,8 @@ class InsuredPay:
     carenza: Decimal = _ZERO
     carenza_units: Decimal = _ZERO
     topped_up: frozenset[date] = frozenset()
+    advanced_part: Decimal | None = None
+    insurer_ratei: Decimal = _ZERO
 
 
 def _days(first: date, last: date) -> int:
@@ -217,6 +222,7 @@ def maternity_pay(
     holidays: frozenset[date] = frozenset(),
     variable_pay: tuple[MaternityVariablePay, ...] = (),
     base_pay: InpsSicknessBase | None = None,
+    withheld: Decimal = _ZERO,
 ) -> InsuredPay:
     """Return the deduction, the INPS indemnity and the top-up of the month.
 
@@ -232,6 +238,7 @@ def maternity_pay(
         holidays: National holidays of the leave month.
         variable_pay: Normally earned monthly variable amounts by kind.
         base_pay: The stated pay of the month before ``rmgg`` is of.
+        withheld: Share of the indemnity the extra months withhold.
 
     Returns:
         The amounts, each rounded to the cent.
@@ -251,9 +258,9 @@ def maternity_pay(
     offset = (
         _ZERO
         if rules is None
-        else maternity_offset(indemnity, rules, pay, base_pay, rmgg)
+        else maternity_offset(indemnity, rules, pay, base_pay, rmgg, withheld)
     )
-    covered = 0
+    covered = topped = 0
     end = leave_started_on - timedelta(days=1)
     first_end = None if rules is None else rules.integration_end(leave_started_on)
     if (
@@ -262,14 +269,12 @@ def maternity_pay(
         and first_end is not None
     ):
         end = first_end
-        covered = _days(first, min(last, end))
+        covered = topped = _days(first, min(last, end))
         integration = _top_up(rules.integration_rate * owed - offset, covered, days)
-        if (
-            rules.next_integration_rate is not None
-            and rules.next_integration_days is not None
-        ):
-            next_end = end + timedelta(days=rules.next_integration_days)
+        if rules.next_integration_rate is not None:
+            next_end = rules.next_integration_end(end)
             next_days = _days(max(first, end + timedelta(days=1)), min(last, next_end))
+            topped += next_days
             integration += _top_up(
                 rules.next_integration_rate * owed - offset, next_days, days
             )
@@ -286,4 +291,7 @@ def maternity_pay(
             end,
             sundays=rules.holiday.includes_sundays,
         )
-    return InsuredPay(units, deduction, indemnity, days, integration)
+    ratei = money(indemnity * withheld * topped / days) if topped else _ZERO
+    return InsuredPay(
+        units, deduction, indemnity, days, integration, insurer_ratei=ratei
+    )

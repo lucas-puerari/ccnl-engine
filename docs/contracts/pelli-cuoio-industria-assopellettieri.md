@@ -31,10 +31,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+| **Core payroll path** | ⚠️ |
+| **Limits of this contract** | base_salary |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -80,6 +80,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 106 point 1 (PDF p. 155, page image): the fixed terms Sanimoda covers. | corrected | A fixed term of exactly 12 months owes nothing: the contribution of art. 106 starts 'dal 13mo mese'. The start from the 13th month of a longer term stays unmodelled. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The note 'Mensilizzazione del salario', letters C, E and F, and art. 56 (PDF pp. 116 and 92-93, page images), on the daily quota of a sick or injured day. | confirmed | Letter F names sickness and injury: the quota of the hours of the month is confirmed for them and stated in the sickness rule. No amount changes. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The minimo of level 1 from 1 December 2024, read on the image of the renewal signed on 26 May 2023 (PDF p. 12), and the blank cells of the definitive text (p. 137). | corrected | The review of 2026-12-05 wrote the two increases of level 1 in the note and not in the data, which stayed at 1,311.66: 1,345.76 from 1 December 2024 and 1,379.86 from 1 December 2025. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Search for the signed text of the renewal of 9 November 2026: the sites of Assopellettieri, Filctem, Femca and Uiltec, and the CNEL archive for D111. | corrected | No signed text found: the renewal is declared as awaited, no amount is written.<br>The minimi are those of December 2025 and are too low from December 2026. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: the rate table of art. 38 (PDF p. 71) and arts. 43 and 44 (PDF p. 76), page images. | corrected | The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50% by day, 70% at night.<br>The ordinary hours of that Sunday were paid a second time on top of the monthly pay: art. 43 gives 'oltre alla paga normale, la maggiorazione' and another day of rest, and the monthly pay is the 'paga normale' of a week worked. |
 
 ## Salary table
@@ -142,6 +143,13 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: ombrelli table as a sub-sector (review of 2026-12-04).
 
+!!! warning "pelli-cuoio-industria-assopellettieri/renewal_2026_2029 · base_salary · impact yes · awaiting_publication"
+    RENEWAL 2026-2029: Assopellettieri, Filctem, Femca and Uiltec signed an ipotesi on 9 November 2026, 1 April 2026 to 31 March 2029, which raises the minimi in three steps, the first in December 2026 (joint press release of the three unions, 10 November 2026, https://uiltec.it/wp-content/uploads/2026/11/com-st-ccnl-pelli-10_11_2026.pdf, sha256 7d18beb3629277dec5fcab02ef99d51174de403231ac42793522535808c83338). The signed text was not published when this ruleset was checked (23 December 2026): the CNEL archive for D111 stops at the CCNL of 26 May 2023, and the pages of the parties hold no copy. The minimi here are those of December 2025, so a pay from December 2026 is too low. Other clauses (leave, permits, time bank, welfare, funds) change too and are not modelled.
+
+    **Applies when:** `base_salary` applies; from 2026-12-01.
+
+    **Remediation:** Read the signed ipotesi of 9 November 2026 when the parties or the CNEL publish it: minimi of pelletteria and ombrelli from December 2026, then every other clause it changes, with page and hash.
+
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
 
@@ -150,7 +158,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 

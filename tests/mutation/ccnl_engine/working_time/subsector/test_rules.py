@@ -42,6 +42,13 @@ def test_the_subsectors_of_the_levels_are_accepted() -> None:
     }
 
 
+def test_the_subsector_of_a_reduced_share_is_accepted() -> None:
+    """Fondo Est names the school canteens for their part time alone."""
+    canteens = load_ccnl("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
+
+    assert subsectors_of(canteens) == {"ristorazione_scolastica"}
+
+
 def test_the_subsectors_of_the_funds_are_accepted() -> None:
     """The funds of one sub-sector and those that leave it out both name it."""
     logistica = load_ccnl("logistica-trasporto-confetra")
@@ -50,7 +57,7 @@ def test_the_subsectors_of_the_funds_are_accepted() -> None:
     left_out = {f.code for f in funds if f.excluded_subsectors}
 
     assert (named, left_out) == ({"ebna", "sanarti"}, {"sanilog", "ebilog"})
-    assert subsectors_of(logistica) == {"artigianato"}
+    assert subsectors_of(logistica) == {"artigianato", "cooperazione_soci"}
     for kept in (named, left_out):
         only = logistica.model_copy(
             update={
@@ -59,7 +66,7 @@ def test_the_subsectors_of_the_funds_are_accepted() -> None:
                 )
             }
         )
-        assert subsectors_of(only) == {"artigianato"}
+        assert subsectors_of(only) == {"artigianato", "cooperazione_soci"}
 
 
 @pytest.mark.parametrize(

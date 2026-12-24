@@ -28,11 +28,15 @@
         "section": "Art. 85"
       },
       "discriminant": "impiegati_four_weeks",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 85 impiegati_four_weeks with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.leave_rules_by_category",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[coop-five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[coop-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_month_of_the_hire[coop]"
+      ],
+      "remediation": "Recheck the linked tests against art. 85 of the renewal of 24 June 2008 when the text changes."
     },
     {
       "id": "annual_leave_impiegati_rol",
@@ -43,11 +47,15 @@
         "section": "Art. 79"
       },
       "discriminant": "impiegati_rol",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 79 impiegati_rol with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.leave_rules_by_category",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[coop-five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[coop-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_month_of_the_hire[coop]"
+      ],
+      "remediation": "Recheck the linked tests against art. 79 of the text of 2000 when the text changes."
     },
     {
       "id": "annual_leave_migrant_rol_timing",
@@ -1126,11 +1134,13 @@
         "section": "Art. 24"
       },
       "discriminant": "control_absence",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 24 control_absence with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules.owed",
+      "calculation": "src/ccnl_engine/sickness/owed/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_a_missed_check_takes_the_pay_away[coop]"
+      ],
+      "remediation": "Impiegati and quadri. OPEN for the operai: the loss of art. 24 is not computed on their hourly coefficients, and a missed check stops their run."
     },
     {
       "id": "sickness_impiegati",
@@ -1190,11 +1200,13 @@
         "section": "Art. 78"
       },
       "discriminant": "probation_impiegati",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 78 probation_impiegati with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_a_sickness_in_the_probation_is_not_paid[coop]"
+      ],
+      "remediation": "Recheck art. 99 at the next renewal."
     },
     {
       "id": "sunday_holiday_impiegati_sunday_coincidence",
@@ -1312,11 +1324,13 @@
         "section": "Art. 36"
       },
       "discriminant": "impiegati_base",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels[*].fixed_allowances[EDR].tfr_relevant",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 36 impiegati_base with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_month_has_no_edr[4]"
+      ],
+      "remediation": "The EDR, which the list does not name, is out. Test the other elements of the list: the special indemnity of art. 82, the mensa and the galleria."
     },
     {
       "id": "termination_tfr_operai_base",
@@ -1327,11 +1341,13 @@
         "section": "Art. 36"
       },
       "discriminant": "operai_base",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels[*].fixed_allowances[EDR].tfr_relevant",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 36 operai_base with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_month_has_no_edr[op]"
+      ],
+      "remediation": "The EDR, which the list does not name, is out. Test the other elements of the list: the elements of the hourly pay."
     },
     {
       "id": "territorial_allowance_frozen",
@@ -1661,11 +1677,14 @@
         "section": "Art. 100"
       },
       "discriminant": "impiegati",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 100 impiegati with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.injury_rules_by_category.impiegato",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_the_injury_is_paid_whole[coop]",
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_past_six_months_the_rate_goes_down[coop]"
+      ],
+      "remediation": "Recheck arts. 99 and 100 at the next renewal."
     },
     {
       "id": "workplace_injury_operai",

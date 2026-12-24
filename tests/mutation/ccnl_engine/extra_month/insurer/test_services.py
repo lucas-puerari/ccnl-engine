@@ -19,7 +19,7 @@ from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.events import SicknessEpisode
 from ccnl_engine.extra_month.insurer.services import (
     RATEI_UNKNOWN,
-    _withholds,
+    _clause,
 )
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.sickness.base.inputs import InpsSicknessBase
@@ -175,7 +175,7 @@ def test_an_unknown_part_stays_unknown() -> None:
         False,
     )
     assert "ImportedRatei.insurer_ratei" in notice.message
-    assert "does not matter without a sickness or an injury" in notice.message
+    assert "without a sickness, an injury or a maternity leave" in notice.message
 
 
 def test_the_end_withholds_the_part_known_and_names_the_other() -> None:
@@ -189,7 +189,7 @@ def test_the_end_withholds_the_part_known_and_names_the_other() -> None:
 
 
 def test_the_clause_of_either_insurer() -> None:
-    """The sickness clause, the injury clause, or none of them."""
+    """The sickness clause, the injury one, the maternity one, or none of them."""
     ccnl = load_ccnl("autoscuole-unasca")
     work = ccnl.work_rules
     assert work is not None
@@ -208,12 +208,24 @@ def test_the_clause_of_either_insurer() -> None:
         rules = work.model_copy(update=changes)
         return ccnl.model_copy(update={"work_rules": rules})
 
-    assert _withholds(of(insured_absence=None))
-    assert _withholds(of(insured_absence=kept))
-    assert _withholds(of(sickness_rules=None))
-    assert _withholds(of(sickness_rules=whole))
-    assert not _withholds(of(sickness_rules=whole, insured_absence=kept))
-    assert not _withholds(of(sickness_rules=None, insured_absence=None))
+    sick = "work_rules.sickness_rules.counted_indemnity"
+    hurt = "work_rules.insured_absence.injury.extra_months_withheld"
+    assert _clause(of(insured_absence=None)) == sick
+    assert _clause(of(insured_absence=kept)) == sick
+    assert _clause(of(sickness_rules=None)) == hurt
+    assert _clause(of(sickness_rules=whole)) == hurt
+    assert _clause(of(sickness_rules=whole, insured_absence=kept)) is None
+    assert _clause(of(sickness_rules=None, insured_absence=None)) is None
     none = work.insured_absence.model_copy(update={"injury": None})
-    assert not _withholds(of(sickness_rules=whole, insured_absence=none))
-    assert not _withholds(ccnl.model_copy(update={"work_rules": None}))
+    assert _clause(of(sickness_rules=whole, insured_absence=none)) is None
+    assert _clause(ccnl.model_copy(update={"work_rules": None})) is None
+    maternity = work.insured_absence.maternity
+    assert maternity is not None
+    leave = none.model_copy(
+        update={
+            "maternity": maternity.model_copy(update={"extra_months_withheld": True})
+        }
+    )
+    assert _clause(of(sickness_rules=whole, insured_absence=leave)) == (
+        "work_rules.insured_absence.maternity.extra_months_withheld"
+    )

@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.proration.rules import SUNDAY
 from ccnl_engine.sickness.models import SicknessHistory
 
 if TYPE_CHECKING:
@@ -18,6 +19,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.sickness.base.models import RegimeDailyBase
+    from ccnl_engine.sickness.cure.models import ThermalCure
     from ccnl_engine.sickness.day.models import SickPayRules
     from ccnl_engine.sickness.short.models import ShortSicknessDeductions
 
@@ -33,11 +35,14 @@ class DailyQuota:
         divisor: Days (``by_26``, ``by_30``, ``by_month_hours``) or hours
             (``by_hourly``) of one monthly pay.
         daily_hours: Hours of one payable day, ``by_hourly`` only.
+        rest_day: ``date.weekday()`` of the weekly rest of the worker, the
+            day of the week without a quota.
     """
 
     method: DailyDivisorMethod
     divisor: Decimal
     daily_hours: Decimal | None = None
+    rest_day: int = SUNDAY
 
 
 @dataclass(frozen=True)
@@ -100,6 +105,7 @@ class SicknessTerms:
             neither the deduction nor the INPS indemnity.
         category_holidays: Holidays some categories are paid in full, when
             the one of the worker is not known.
+        thermal_cure: The clause on the thermal cures, if the CCNL has one.
     """
 
     employed: tuple[date, date] | None = None
@@ -128,3 +134,4 @@ class SicknessTerms:
     reference_wages: dict[int, Decimal] = field(default_factory=dict)
     agreed_share: Decimal = Decimal(0)
     category_holidays: frozenset[date] = frozenset()
+    thermal_cure: ThermalCure | None = None

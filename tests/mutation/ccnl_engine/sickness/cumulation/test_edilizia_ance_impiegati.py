@@ -18,6 +18,8 @@ from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
 from ccnl_engine.sickness.models import SicknessEpisode
 
+pytestmark = pytest.mark.census("edilizia-ance-impiegati")
+
 _START = date(2026, 1, 1)
 
 
@@ -42,17 +44,17 @@ def _day(treatment: CumulativeTreatment, nth: int) -> tuple[bool, Decimal]:
 @pytest.mark.parametrize(
     ("seniority", "nth", "beyond", "rate"),
     [
-        (23, 180, False, "1"),
-        (23, 181, True, "0"),
-        (24, 180, False, "1"),
-        (24, 181, False, "0.5"),
-        (24, 270, False, "0.5"),
-        (24, 271, True, "0"),
-        (72, 181, False, "0.75"),
-        (72, 270, False, "0.75"),
-        (72, 271, False, "0.5"),
-        (72, 360, False, "0.5"),
-        (72, 361, True, "0"),
+        pytest.param(23, 180, False, "1", id="two-years-180"),
+        pytest.param(23, 181, True, "0", id="two-years-181"),
+        pytest.param(24, 180, False, "1", id="from-two-180"),
+        pytest.param(24, 181, False, "0.5", id="from-two-181"),
+        pytest.param(24, 270, False, "0.5", id="from-two-270"),
+        pytest.param(24, 271, True, "0", id="from-two-271"),
+        pytest.param(72, 181, False, "0.75", id="from-six-181"),
+        pytest.param(72, 270, False, "0.75", id="from-six-270"),
+        pytest.param(72, 271, False, "0.5", id="from-six-271"),
+        pytest.param(72, 360, False, "0.5", id="from-six-360"),
+        pytest.param(72, 361, True, "0", id="from-six-361"),
     ],
 )
 def test_one_illness(seniority: int, nth: int, beyond: bool, rate: str) -> None:

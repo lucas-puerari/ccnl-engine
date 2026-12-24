@@ -14,11 +14,12 @@ from ccnl_engine.compensation.accrual_comparison.models import (
 from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.allowance.models import Allowance as Allowance  # noqa: PLC0414
 from ccnl_engine.compensation.cohort.models import ClassTable, CohortSalary
-from ccnl_engine.compensation.entry.models import TransitionHireBand
+from ccnl_engine.compensation.entry.models import LevelPassage, TransitionHireBand
 from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.fixed_term.models import FixedTermPay
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
 from ccnl_engine.compensation.hourly.models import HourlyPay
+from ccnl_engine.compensation.intermittent.models import IntermittentPay
 from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
 from ccnl_engine.compensation.payment_day.models import PaymentDay
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
@@ -73,11 +74,10 @@ class CCNLParameters(BaseModel):
     funds by INPS sector and date the run selects it from; ``raccordo_element``: ERC;
     ``holiday_bonus``: a yearly share of the minimo (Ceramica gratifica feriale);
     ``season_end_bonus``: an amount by month of a season (Terme art. 38);
-    ``enam_levels``: ex ENAM; ``enam_iis_monthly``: the IIS conglobata in the
-    tabellare of a level, which the ENAM stipendio leaves out; ``renewals``:
-    raising the minimo (L. 199/2025);
-    ``health_funds``, with their elemento distinto; ``hourly_pay``,
-    ``fixed_term_pay`` (operai edilizia, OTD); ``loyalty_premium`` (fedeltà);
+    ``enam_levels``: ex ENAM; ``enam_iis_monthly``: the IIS conglobata in the tabellare
+    of a level, which the ENAM stipendio leaves out; ``renewals``: L. 199/2025;
+    ``health_funds``, with their elemento distinto; ``hourly_pay``, ``fixed_term_pay``
+    (operai edilizia, OTD); ``intermittent_pay``; ``loyalty_premium`` (fedeltà);
     ``seasonal_supplement`` (seasonal fixed terms, Pubblici esercizi art. 95).
     ``fpls_discontinuity``: the workers whose fixed term owes the FPLS
     discontinuity regime (D.Lgs. 175/2023 art. 7); ``special_pension_fund``:
@@ -101,9 +101,8 @@ class CCNLParameters(BaseModel):
     only from a day (Turismo art. 161 c. 6).
     ``territorial_conditions``: the conditions of the employer a provincial
     element is owed on, noticed when the employer states no share of it.
-    ``site_meal_codes``: the allowances that are the indennità sostitutiva
-    di mensa of a site worker, exempt up to a daily cap (TUIR art. 51 c. 2
-    lett. c).
+    ``site_meal_codes``: the allowances that are the indennità sostitutiva di
+    mensa of a site worker, exempt up to a daily cap (TUIR art. 51 c. 2 lett. c).
     ``cassa_edile_inps_base_share``: the share of the sums paid to the Cassa
     Edile other than the accrual that enters the INPS base (L. 153/1969
     art. 12 c. 6: 15%), on the provincial fund rates and the caller's
@@ -150,6 +149,7 @@ class CCNLParameters(BaseModel):
     hourly_pay: HourlyPay | None = None
     service_percentage: ServicePercentage | None = None
     fixed_term_pay: FixedTermPay | None = None
+    intermittent_pay: IntermittentPay | None = None
     seasonal_supplement: SeasonalSupplement | None = None
     fpls_discontinuity: FplsDiscontinuousWorkers | None = None
     special_pension_fund: SpecialPensionFund | None = None
@@ -211,10 +211,8 @@ class Level(BaseModel):
 
     The ``base_salary`` series records the contractual minimum, not the
     worker's complete ordinary remuneration. An individual element may
-    supplement it without changing the level minimum. Likewise, a
-    role-dependent qualified-worker floor can require a distinct allowance
-    rather than rewriting the minimum shared by every worker in the level.
-    Such pay is represented in the calculated pay chain, not in this table.
+    supplement it without changing the level minimum, and so may the floor of a
+    role. Such pay is in the calculated pay chain, not in this table.
 
     Attributes:
         code, order, description: Code (``"D3"``), rank (1 = lowest), name.
@@ -242,9 +240,11 @@ class Level(BaseModel):
         transition_to, transition_after_months, transition_hire_bands,
             transition_by, transition_apprentice_months: Entry promotion; an
             apprentice's comes after its months of apprenticeship.
+        transition_category_months: Months of the entry promotion by category.
         transition_service_months: Entry promotion after these months of
             effective service from the hire date, pushed later by the days
             not of effective service (:mod:`~ccnl_engine.compensation.entry.service`).
+        passages: Passages to a higher level the run notices and does not apply.
         fixed_allowances, category: Fixed allowances and optional worker category.
         flat_pay_max_weekly_hours: As the CCNL parameter, for this level alone
             (lavoro domestico Tabelle D and E).
@@ -279,6 +279,8 @@ class Level(BaseModel):
     transition_by: date | None = None
     transition_apprentice_months: int | None = Field(default=None, gt=0)
     transition_service_months: int | None = Field(default=None, gt=0)
+    transition_category_months: dict[WorkerCategory, int] = Field(default_factory=dict)
+    passages: tuple[LevelPassage, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

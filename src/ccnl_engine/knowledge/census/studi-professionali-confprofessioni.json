@@ -11,11 +11,15 @@
         "section": "Articolo 98"
       },
       "discriminant": "abolished_festivities_32",
-      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 32 hours annual ex-holiday permits and cash-out at normal daily wage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_of_a_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_left_at_the_end[full]",
+        "tests/mutation/ccnl_engine/leave/test_permit_deadline.py::test_studi_pays_the_ex_festivita_with_the_rol"
+      ],
+      "remediation": "Recheck art. 98 (PDF pp. 94-95) when the text changes. The hours not taken are paid at the pay of the end; at the deadline they follow art. 91 c. 5."
     },
     {
       "id": "annual_leave_days_26_or_22",
@@ -26,11 +30,15 @@
         "section": "Articolo 99"
       },
       "discriminant": "days_26_or_22",
-      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 26 days six-day week / 22 days short week with normal actual pay and termination prorating."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_of_a_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_of_a_year[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_left_at_the_end[full]"
+      ],
+      "remediation": "Recheck arts. 99 and 101 c. 2 (PDF p. 95) when the text changes."
     },
     {
       "id": "annual_leave_flexible_hours_30_60",
@@ -41,11 +49,14 @@
         "section": "Articolo 92"
       },
       "discriminant": "flexible_hours_30_60",
-      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement flexible-week 30-minute extra permit up to 44 hours, 60 minutes 44-48 hours and cash-out at overtime premium."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_a_flexible_week_gives_a_permit[to-44]",
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_a_flexible_week_gives_a_permit[to-48]"
+      ],
+      "remediation": "Recheck art. 92 (PDF p. 91) when the text changes."
     },
     {
       "id": "annual_leave_new_hire_ramp",
@@ -56,11 +67,17 @@
         "section": "Articolo 91"
       },
       "discriminant": "new_hire_ramp",
-      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify new hire 0% initially, 50%, 75%, then 100% permit accrual and reemployment alternative."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_ramp_of_the_new_hired[eleventh-month]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_ramp_of_the_new_hired[twelfth]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_ramp_of_the_new_hired[twenty-fourth]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_ramp_of_the_new_hired[hired-before-the-contract]",
+        "tests/mutation/ccnl_engine/leave/test_studi_reimpiego.py::test_the_reimpiego_accrues_half_from_the_sixth_month[True-20]"
+      ],
+      "remediation": "Recheck art. 91 c. 3 and 4 (PDF p. 90) when the text changes. The ramp is of the permits of c. 2 alone: the 32 hours of art. 98 are whole."
     },
     {
       "id": "annual_leave_paid_permits_five_and_six_days",
@@ -71,11 +88,15 @@
         "section": "Articolo 91"
       },
       "discriminant": "paid_permits_five_and_six_days",
-      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 40 hours annually five-day and 66 hours six-day; pay remaining accrued hours at deadline."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_of_a_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_of_a_year[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_left_at_the_end[full]"
+      ],
+      "remediation": "Recheck art. 91 c. 2 and 5 (PDF p. 90) when the text changes."
     },
     {
       "id": "annual_leave_part_time",
@@ -86,11 +107,14 @@
         "section": "Articolo 49"
       },
       "discriminant": "part_time",
-      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 26 days/22 short week with pay pro-rated against ordinary service."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_of_a_year[half-time]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_left_at_the_end[half]"
+      ],
+      "remediation": "Recheck arts. 48 and 49 (PDF p. 75) when the text changes."
     },
     {
       "id": "annual_leave_prevention_paid_day",
@@ -103,9 +127,9 @@
       "discriminant": "prevention_paid_day",
       "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid prevention day on proof and refund of prevention costs if not enrolled; no cash-out."
+      "remediation": "Art. 16 bis (PDF p. 35): 'un permesso retribuito della durata di una giornata lavorativa per ogni anno di vigenza contrattuale', 'non è indennizzabile in caso di mancata fruizione': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. An employer outside CADIPROF gives back the cost of the prevention: a refund, not pay."
     },
     {
       "id": "annual_leave_recall_reimbursement",
@@ -118,9 +142,9 @@
       "discriminant": "recall_reimbursement",
       "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement documented travel expenses of recall from annual leave and remaining leave days."
+      "remediation": "Art. 101 c. 5 (PDF p. 96): 'il diritto al rimborso delle spese necessarie sia per l'anticipato rientro, sia per tornare': a refund of a cost, not pay, with no amount in the contract: no run posts it. The days of ferie not taken stay in the balance of the worker."
     },
     {
       "id": "apprenticeship_absence_extension",
@@ -131,11 +155,15 @@
         "section": "Articolo 28"
       },
       "discriminant": "absence_extension",
-      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify apprenticeship length extends on qualifying absences exceeding 30 calendar days with a test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_a_long_absence_moves_the_end_of_the_training[none]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_a_long_absence_moves_the_end_of_the_training[60-days]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_a_long_absence_moves_the_end_of_the_training[30-days]"
+      ],
+      "remediation": "Recheck art. 28 I (PDF pp. 63-64) when the text changes."
     },
     {
       "id": "apprenticeship_alta_formazione_40_50_60",
@@ -146,11 +174,15 @@
         "section": "Allegato B tabella 4"
       },
       "discriminant": "alta_formazione_40_50_60",
-      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 40%, 50%, 60% minimum for university/research track."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[2-alta_formazione_ricerca-0-742.60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[2-alta_formazione_ricerca-12-928.25]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[2-alta_formazione_ricerca-24-1113.90]"
+      ],
+      "remediation": "Recheck Annex B table 4 (PDF p. 144) when the text changes."
     },
     {
       "id": "apprenticeship_alta_formazione_eligibility",
@@ -161,11 +193,15 @@
         "section": "Articolo 31"
       },
       "discriminant": "alta_formazione_eligibility",
-      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify eligible grades for higher-education apprenticeship and applicable percentage pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_levels_a_track_leaves_out[3-alta_formazione_ricerca]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_levels_a_track_leaves_out[4-alta_formazione_ricerca]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[2-alta_formazione_ricerca-0-742.60]"
+      ],
+      "remediation": "Recheck art. 31 A (PDF p. 67) when the text changes."
     },
     {
       "id": "apprenticeship_alta_formazione_ricerca",
@@ -176,11 +212,15 @@
         "section": "Articolo 31"
       },
       "discriminant": "alta_formazione_ricerca",
-      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify that the research and higher-education track covers both on-site training and external educational periods."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[2-alta_formazione_ricerca-0-742.60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[2-alta_formazione_ricerca-12-928.25]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[2-alta_formazione_ricerca-24-1113.90]"
+      ],
+      "remediation": "Recheck art. 31 (PDF p. 67) when the text changes. The share is of the whole month, the training at the university included, as the table prints it."
     },
     {
       "id": "apprenticeship_dual_to_professional_conversion",
@@ -193,9 +233,9 @@
       "discriminant": "dual_to_professional_conversion",
       "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify the five-year maximum on conversion of dual apprenticeship to professional apprenticeship."
+      "remediation": "Art. 29 F: the longest total length of the two contracts, five years. It bounds the contract the parties sign: no amount depends on it, and the caller states the track and the months of the contract in force."
     },
     {
       "id": "apprenticeship_part_time_minimum_60",
@@ -206,11 +246,13 @@
         "section": "Articolo 28"
       },
       "discriminant": "part_time_minimum_60",
-      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Validate apprentice part-time rate at least 60%; preserve training time."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_an_apprentice_at_part_time"
+      ],
+      "remediation": "Recheck art. 28 when the text changes. The least share of the full time is a limit of the contract the employer checks; the pay is in proportion."
     },
     {
       "id": "apprenticeship_praticantato",
@@ -221,11 +263,15 @@
         "section": "Articolo 32"
       },
       "discriminant": "praticantato",
-      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify professional-practice apprenticeship duration and percentage pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[2-alta_formazione_ricerca-0-742.60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[2-alta_formazione_ricerca-12-928.25]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[2-alta_formazione_ricerca-24-1113.90]"
+      ],
+      "remediation": "Recheck art. 32 (PDF p. 69) when the text changes. DECLARED READING: the apprenticeship of the praticantato is a kind of the higher training and has the shares of its table."
     },
     {
       "id": "apprenticeship_professionalizzante_30_36",
@@ -236,11 +282,17 @@
         "section": "Articolo 30"
       },
       "discriminant": "professionalizzante_30_36",
-      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify duration and level V exclusion against Annex B with a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[4-professionalizzante_36-24-1483.74]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[1-professionalizzante_30-29-1982.19]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_levels_a_track_leaves_out[5-professionalizzante_36]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_levels_a_track_leaves_out[5-professionalizzante_30]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_a_long_absence_moves_the_end_of_the_training[none]"
+      ],
+      "remediation": "Recheck art. 30 (PDF p. 66) and Annex B when the text changes."
     },
     {
       "id": "apprenticeship_professionalizzante_70_85_93",
@@ -251,11 +303,18 @@
         "section": "Allegato B tabella 3"
       },
       "discriminant": "professionalizzante_70_85_93",
-      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 70%, 85%, 93% monthly minima after 12/24 months, durations 30/36."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[4-professionalizzante_36-11-1116.79]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[4-professionalizzante_36-12-1356.11]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[4-professionalizzante_36-24-1483.74]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[1-professionalizzante_30-11-1491.97]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[1-professionalizzante_30-23-1811.68]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[1-professionalizzante_30-29-1982.19]"
+      ],
+      "remediation": "Recheck Annex B table 3 (PDF p. 144) when the text changes."
     },
     {
       "id": "apprenticeship_proportional_pay",
@@ -266,11 +325,15 @@
         "section": "Articolo 28"
       },
       "discriminant": "proportional_pay",
-      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify banded percentages in Annex B using a collected exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[4-professionalizzante_36-11-1116.79]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[2-alta_formazione_ricerca-0-742.60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[5-qualifica_diploma-0-668.15]"
+      ],
+      "remediation": "Recheck art. 28 and Annex B when the text changes."
     },
     {
       "id": "apprenticeship_qualification_track_45_55_65",
@@ -281,11 +344,15 @@
         "section": "Allegato B tabella 1"
       },
       "discriminant": "qualification_track_45_55_65",
-      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify first-level apprentice 45%, 55%, 65% after 12/24 months against destination level."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[5-qualifica_diploma-0-668.15]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[5-qualifica_diploma-12-816.63]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_share_of_the_minimo[5-qualifica_diploma-24-965.11]"
+      ],
+      "remediation": "Recheck Annex B table 1 (PDF p. 143) when the text changes."
     },
     {
       "id": "base_salary_40_hour_week",
@@ -296,11 +363,13 @@
         "section": "Articolo 90"
       },
       "discriminant": "40_hour_week",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.hourly_divisor",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the ordinary 40-hour workweek for salary and overtime thresholds."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_the_fortieth_hour_is_the_last_ordinary_one"
+      ],
+      "remediation": "Recheck arts. 90 and 91 (PDF p. 89) when the text changes."
     },
     {
       "id": "base_salary_accrual_fraction_15_day",
@@ -311,11 +380,15 @@
         "section": "Articoli 130 e 137"
       },
       "discriminant": "accrual_fraction_15_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.leave_rules.ferie_accrual.month_credit",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.accrual_rule",
       "calculation": "src/ccnl_engine: leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The month of the ferie and of the permits is tested (tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_the_month_counts_from_the_day_the_clause_names); collect a test of the 13th and of the 14th with a month served in part."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_the_month_counts_from_the_day_the_clause_names[studi-professionali-confprofessioni]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[ten-twelfths]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[nine-twelfths]"
+      ],
+      "remediation": "Recheck art. 130 (PDF p. 120) when the text changes."
     },
     {
       "id": "base_salary_agile_equal_pay",
@@ -328,9 +401,11 @@
       "discriminant": "agile_equal_pay",
       "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect test for agile-worker ordinary pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_month_is_the_minimo_alone[3-1706.37-1726.37]"
+      ],
+      "remediation": "Art. 83 (PDF p. 88) gives the agile worker no less than the pay of the contract: the engine has no rule of its own for the mode and pays the tables. Recheck the linked test when the text changes."
     },
     {
       "id": "base_salary_aso_progression",
@@ -341,11 +416,14 @@
         "section": "Articolo 24"
       },
       "discriminant": "aso_progression",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].passages",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement ASO level progression after 24 months relevant duties, with profile history."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_passages_of_the_health_area[4S-hired2-False]",
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_passages_of_the_health_area[4S-hired3-True]"
+      ],
+      "remediation": "Recheck art. 24 D (PDF pp. 54-55) when the text changes. The training, the job and the experience are for the employer to check: the run gives a notice once the months are reached and pays the level stated."
     },
     {
       "id": "base_salary_classification_areas_and_levels",
@@ -356,11 +434,11 @@
         "section": "Articolo 24"
       },
       "discriminant": "classification_areas_and_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Bundle contains eight salary levels; collect a specific test for mappings of all five area profiles to levels."
+      "remediation": "Art. 24 (PDF pp. 41-58): five areas and eight levels: it only says at which level a job is placed, and the employer states the level (Employment.level_code)."
     },
     {
       "id": "base_salary_consolidated_contingency",
@@ -371,11 +449,13 @@
         "section": "Articolo 138"
       },
       "discriminant": "consolidated_contingency",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify included contingency/EDR not paid again."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_month_is_the_minimo_alone[3-1706.37-1726.37]"
+      ],
+      "remediation": "Recheck art. 138 (PDF p. 123) when the text changes. The minimo already holds contingenza and EDR: the month has no element of theirs."
     },
     {
       "id": "base_salary_criminal_case_unpaid_suspension",
@@ -386,11 +466,13 @@
         "section": "Articolo 157"
       },
       "discriminant": "criminal_case_unpaid_suspension",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unpaid criminal-proceeding suspension and exclusion of suspended time from seniority, subject to conviction and reinstatement conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_a_criminal_case_stops_pay_and_seniority"
+      ],
+      "remediation": "Recheck art. 157 (PDF pp. 133-134) when the text changes. The caller states the suspension as an absence with no pay due that suspends the accruals; the pay due after an acquittal is stated by the caller."
     },
     {
       "id": "base_salary_cso_level_iv",
@@ -403,9 +485,9 @@
       "discriminant": "cso_level_iv",
       "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify CSO is classified IV per Art 24 page 55 and applies ordinary level IV minimum; training 90 hours is not extra pay."
+      "remediation": "Annex F and art. 24 D (PDF p. 55): the collaboratore di studio odontoiatrico is of level IV: it only says at which level a job is placed, and the employer states the level (Employment.level_code)."
     },
     {
       "id": "base_salary_divisors_26_170",
@@ -416,11 +498,16 @@
         "section": "Articolo 137"
       },
       "discriminant": "divisors_26_170",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.hourly_divisor",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify daily divisor 26 and hourly divisor 170 on actual pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_an_absence_without_pay[a-day]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_hour_of_a_late_start",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_hour_does_not_change_with_the_week[full]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_superminimo_is_in_the_hour[element1-25.98]"
+      ],
+      "remediation": "Recheck art. 137 (PDF pp. 122-123) when the text changes. DECLARED: the 43 EUR of an employer outside the bilateral system stay out of the quotas (about 0.25 EUR an hour)."
     },
     {
       "id": "base_salary_employer_suspension",
@@ -433,9 +520,9 @@
       "discriminant": "employer_suspension",
       "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement full ordinary salary on employer-caused suspension, excluding force majeure."
+      "remediation": "Art. 128 (PDF p. 119): 'questi ha diritto alla ordinaria retribuzione per tutto il periodo della sospensione': the month's pay runs on unchanged and the ratei accrue, so the run needs no event. In a case of force majeure the caller states the absence without pay."
     },
     {
       "id": "base_salary_fixed_term_pro_rata",
@@ -446,11 +533,14 @@
         "section": "Articolo 52"
       },
       "discriminant": "fixed_term_pro_rata",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify fixed-term employees accrue proportional contractual pay and compatible benefits."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_month_is_the_minimo_alone[3-1706.37-1726.37]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[nine-twelfths]"
+      ],
+      "remediation": "Recheck art. 52 (PDF p. 76) when the text changes. The extra months by twelfths of the months worked."
     },
     {
       "id": "base_salary_fixed_term_probation_half",
@@ -463,9 +553,9 @@
       "discriminant": "fixed_term_probation_half",
       "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify halved probation for first fixed-term employment under six months."
+      "remediation": "Art. 52: the length of the probation of a first contract of less than six months. The probation is paid as the rest of the service (art. 26): its length moves no amount, and the caller states its last day (EmploymentPeriod.probation_until)."
     },
     {
       "id": "base_salary_fourteen_salary_installments",
@@ -476,11 +566,14 @@
         "section": "Articolo 135"
       },
       "discriminant": "fourteen_salary_installments",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.additional_months",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify annual wage basis consists of fourteen monthly installments."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[thirteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[fourteenth]"
+      ],
+      "remediation": "Recheck art. 135 (PDF p. 122) when the text changes."
     },
     {
       "id": "base_salary_higher_duty_and_ad_personam",
@@ -491,11 +584,13 @@
         "section": "Articolo 133"
       },
       "discriminant": "higher_duty_and_ad_personam",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher-level promotion preserving existing excess as non-seniority-absorbable personal allowance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_a_promotion_keeps_the_excess_beside_the_scatti"
+      ],
+      "remediation": "Recheck arts. 132 and 133 (PDF p. 121) when the text changes."
     },
     {
       "id": "base_salary_intermittent_hourly",
@@ -506,11 +601,15 @@
         "section": "Articolo 58"
       },
       "discriminant": "intermittent_hourly",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.intermittent_pay",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify intermittent hourly wage divisor 170 and eligible category."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_intermittent_text.py::test_the_hours_and_the_shares_paid_with_them",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_intermittent_text.py::test_the_permits_go_by_the_seniority[half-in-22-months]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_intermittent_text.py::test_the_thirteenth_is_already_paid"
+      ],
+      "remediation": "Recheck art. 58 (PDF pp. 80-81) when the text changes. DECLARED READING: the ratei, the ferie and the permits, which 'possono essere aggiunti e pagati direttamente nel mese', are paid with the hours at the shares the contract gives to a whole month; the text prints none."
     },
     {
       "id": "base_salary_medical_assistant_progression",
@@ -521,11 +620,14 @@
         "section": "Articolo 24"
       },
       "discriminant": "medical_assistant_progression",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].passages",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement medical assistant progression subject to training and 3 months relevant duties; map to IV super minimum."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_passages_of_the_health_area[4-hired0-False]",
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_passages_of_the_health_area[4-hired1-True]"
+      ],
+      "remediation": "Recheck art. 24 D (PDF p. 55) when the text changes. The training, the job and the experience are for the employer to check: the run gives a notice once the months are reached and pays the level stated."
     },
     {
       "id": "base_salary_normal_wage_components",
@@ -536,11 +638,15 @@
         "section": "Articolo 135"
       },
       "discriminant": "normal_wage_components",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.hourly_divisor",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify recurring wage components and exclusion of expenses, overtime and one-time payments."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_superminimo_is_in_the_hour[None-23.68]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_superminimo_is_in_the_hour[element1-25.98]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_holiday_on_a_sunday_takes_the_superminimo"
+      ],
+      "remediation": "Recheck art. 135 (PDF p. 122) when the text changes."
     },
     {
       "id": "base_salary_part_time_divisors",
@@ -551,11 +657,15 @@
         "section": "Articoli 44-45"
       },
       "discriminant": "part_time_divisors",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.hourly_divisor",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify hourly divisor 170 and daily divisor 26 for part-timers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_hour_does_not_change_with_the_week[full]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_hour_does_not_change_with_the_week[half]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_holidays_on_a_sunday[half]"
+      ],
+      "remediation": "Recheck arts. 44 and 45 (PDF p. 75) when the text changes."
     },
     {
       "id": "base_salary_part_time_headcount",
@@ -568,9 +678,9 @@
       "discriminant": "part_time_headcount",
       "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify part-time proportional headcount where thresholds affect entitlements."
+      "remediation": "Art. 37 (PDF p. 71): 'i lavoratori a tempo parziale sono computati nel numero complessivo dei dipendenti in proporzione all'orario svolto': how the employer counts its staff; the caller states the count (EmployerProfile.headcount)."
     },
     {
       "id": "base_salary_part_time_pro_rata",
@@ -581,11 +691,15 @@
         "section": "Articolo 36"
       },
       "discriminant": "part_time_pro_rata",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify pro-rata ordinary pay test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[half-time]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_of_a_year[half-time]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_hour_does_not_change_with_the_week[half]"
+      ],
+      "remediation": "Recheck arts. 36 and 43 (PDF pp. 71 and 74) when the text changes."
     },
     {
       "id": "base_salary_probation_minimum",
@@ -596,11 +710,13 @@
         "section": "Articolo 26"
       },
       "discriminant": "probation_minimum",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify probation minimum follows ordinary level minima with a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_probation_is_paid_at_the_minimo"
+      ],
+      "remediation": "Recheck art. 26 (PDF p. 60) when the text changes."
     },
     {
       "id": "base_salary_telework_equal_pay",
@@ -613,9 +729,11 @@
       "discriminant": "telework_equal_pay",
       "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect test for teleworker ordinary pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_month_is_the_minimo_alone[3-1706.37-1726.37]"
+      ],
+      "remediation": "Art. 62 (PDF p. 83) pays the teleworker the pay of the contract: the engine has no rule of its own for the mode and pays the tables. Recheck the linked test when the text changes."
     },
     {
       "id": "base_salary_tranche_2024_03",
@@ -626,11 +744,20 @@
         "section": "Articolo 140"
       },
       "discriminant": "tranche_2024_03",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify March 2024 minimum rates by grade and their effective date."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[Q-2133.31-steps0]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[1-1887.84-steps1]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[2-1644.37-steps2]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[3S-1525.23-steps3]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[3-1511.37-steps4]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[4S-1465.62-steps5]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[4-1413.11-steps6]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[5-1315.12-steps7]"
+      ],
+      "remediation": "Recheck art. 140 (PDF pp. 124-127) when the text changes."
     },
     {
       "id": "base_salary_tranche_2024_10",
@@ -641,11 +768,20 @@
         "section": "Articolo 140"
       },
       "discriminant": "tranche_2024_10",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify October 2024 minimum rates by grade and their effective date; printed Confedertecnica totals disagree with sum of parts."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[Q-2133.31-steps0]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[1-1887.84-steps1]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[2-1644.37-steps2]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[3S-1525.23-steps3]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[3-1511.37-steps4]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[4S-1465.62-steps5]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[4-1413.11-steps6]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[5-1315.12-steps7]"
+      ],
+      "remediation": "Recheck art. 140 (PDF pp. 124-127) when the text changes."
     },
     {
       "id": "base_salary_tranche_2025_10",
@@ -656,11 +792,20 @@
         "section": "Articolo 140"
       },
       "discriminant": "tranche_2025_10",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify all eight October 2025 minimum values against /levels/*/base_salary/periods and collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[Q-2133.31-steps0]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[1-1887.84-steps1]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[2-1644.37-steps2]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[3S-1525.23-steps3]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[3-1511.37-steps4]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[4S-1465.62-steps5]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[4-1413.11-steps6]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[5-1315.12-steps7]"
+      ],
+      "remediation": "Recheck art. 140 (PDF pp. 124-127) when the text changes."
     },
     {
       "id": "base_salary_tranche_2026_12",
@@ -671,11 +816,20 @@
         "section": "Articolo 140"
       },
       "discriminant": "tranche_2026_12",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify all eight December 2026 minimum values against /levels/*/base_salary/periods and collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[Q-2133.31-steps0]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[1-1887.84-steps1]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[2-1644.37-steps2]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[3S-1525.23-steps3]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[3-1511.37-steps4]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[4S-1465.62-steps5]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[4-1413.11-steps6]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_four_tranches_of_art_140[5-1315.12-steps7]"
+      ],
+      "remediation": "Recheck art. 140 (PDF pp. 124-127) when the text changes."
     },
     {
       "id": "base_salary_unjustified_absence_deduction",
@@ -686,11 +840,14 @@
         "section": "Articolo 108"
       },
       "discriminant": "unjustified_absence_deduction",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify daily pay deduction per unjustified absence and workdays."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_an_absence_without_pay[a-day]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_no_holiday_in_a_suspension_for_a_fault[unjustified_absence-holidays1]"
+      ],
+      "remediation": "Recheck art. 108 (PDF p. 100) when the text changes."
     },
     {
       "id": "bilateral_funds_cadiprof_enrolment",
@@ -701,11 +858,14 @@
         "section": "Articolo 16"
       },
       "discriminant": "cadiprof_enrolment",
-      "rule": "ccnl/studi-professionali-confprofessioni:bilateral_funds",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.health_funds",
       "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement the one-off EUR 24 employer enrolment on a beneficiary event."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_enrolment_at_cadiprof[month-of-the-hiring]",
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_enrolment_at_cadiprof[month-after]"
+      ],
+      "remediation": "Recheck art. 16 c. 3 (PDF p. 35) when the text changes."
     },
     {
       "id": "bilateral_funds_full_part_time",
@@ -716,11 +876,14 @@
         "section": "Articolo 13"
       },
       "discriminant": "full_part_time",
-      "rule": "ccnl/studi-professionali-confprofessioni:bilateral_funds",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.employer_funds",
       "calculation": "bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify no part-time proration of 29 EUR contributions nor 43 EUR substitute; deduplicate multiple part-time relationships."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/test_studi_funds.py::test_a_part_timer_owes_the_shares_in_full",
+        "tests/mutation/ccnl_engine/fund/test_studi_funds.py::test_an_employer_outside_the_system_owes_one_element[funds0]"
+      ],
+      "remediation": "Recheck art. 13 (PDF pp. 30-31) when the text changes. A worker with two part-time employers: each run is of one employer, which states the bodies it is in."
     },
     {
       "id": "bilateral_funds_monthly_contribution",
@@ -731,11 +894,14 @@
         "section": "Articolo 13"
       },
       "discriminant": "monthly_contribution",
-      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.employer_funds",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 29 EUR monthly, 12 months, employer 27 EUR and worker 2 EUR (CADIPROF 20; EBIPRO 7+2) with a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/test_studi_funds.py::test_an_employer_in_the_bilateral_system_pays_both_funds",
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_enrolment_at_cadiprof[month-after]"
+      ],
+      "remediation": "Recheck art. 13 (PDF pp. 30-31) when the text changes."
     },
     {
       "id": "bilateral_funds_non_adherent_compensation",
@@ -746,11 +912,15 @@
         "section": "Articolo 13"
       },
       "discriminant": "non_adherent_compensation",
-      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].fixed_allowances",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the 43 EUR for 14 months, full amount for part time, inclusion in deferred pay and TFR, and reimbursement of equivalent benefit with collected tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/test_studi_funds.py::test_an_employer_outside_the_system_owes_one_element[funds0]",
+        "tests/mutation/ccnl_engine/fund/test_studi_funds.py::test_an_employer_outside_the_system_owes_one_element[funds1]",
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_element_of_an_employer_outside_is_in_the_tfr"
+      ],
+      "remediation": "Recheck art. 13 (PDF p. 31) when the text changes. DECLARED: out of the quotas of the hour and of the day. The benefits equal to those of the bodies are a cost of the employer outside the payslip."
     },
     {
       "id": "disability_leave_parental_inps_hours_days_and_extension",
@@ -763,9 +933,12 @@
       "discriminant": "parental_inps_hours_days_and_extension",
       "rule": "ccnl/studi-professionali-confprofessioni:disability_leave",
       "calculation": "disability_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement INPS-paid disability caregiving leave: 30% extended parental leave, two (or one) paid hours daily before age three, or three paid days per month thereafter, with eligibility and offset."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_longer_parental_leave_for_a_disabled_child",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_permits_of_the_disabled"
+      ],
+      "remediation": "Recheck art. 104 (PDF p. 98) when the text changes. The clause repeats art. 33 L. 104/1992 and art. 33 D.Lgs. 151/2001: the caller states the days and the hours granted."
     },
     {
       "id": "disability_leave_statutory_allowances",
@@ -778,9 +951,11 @@
       "discriminant": "statutory_allowances",
       "rule": "ccnl/studi-professionali-confprofessioni:disability_leave",
       "calculation": "disability_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify INPS-funded monthly disability-care leave and statutory eligibility including adoptive parents."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_permits_of_the_disabled"
+      ],
+      "remediation": "Recheck art. 104 (PDF p. 98) when the text changes."
     },
     {
       "id": "disciplinary_deduction_late_and_fine",
@@ -793,9 +968,14 @@
       "discriminant": "late_and_fine",
       "rule": "ccnl/studi-professionali-confprofessioni:disciplinary_deduction",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement authorized lateness deduction and discretionary disciplinary fine, subject to procedural validation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_hour_of_a_late_start",
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_fine_stops_at_four_hours[late-hour]",
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_fine_stops_at_four_hours[four-hours]",
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_fine_stops_at_four_hours[above]"
+      ],
+      "remediation": "Recheck arts. 155 and 157 (PDF p. 133) when the text changes. The late start is an absence of its hours and, where the employer applies it, a fine of as much. The procedure of art. 7 L. 300/1970 is for the employer."
     },
     {
       "id": "domestic_violence_leave_employer_extended_90_days",
@@ -806,11 +986,13 @@
         "section": "Articolo 19 ter"
       },
       "discriminant": "employer_extended_90_days",
-      "rule": "ccnl/studi-professionali-confprofessioni:domestic_violence_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.insured_absence.gender_violence",
       "calculation": "domestic_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement extra 90 paid days employer-funded subject to eligibility and request."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_leave_of_the_victims_of_violence[90-more-by-the-employer]"
+      ],
+      "remediation": "Recheck art. 19 ter (PDF pp. 37-38) when the text changes."
     },
     {
       "id": "domestic_violence_leave_statutory_90_days",
@@ -821,11 +1003,13 @@
         "section": "Articolo 19 ter"
       },
       "discriminant": "statutory_90_days",
-      "rule": "ccnl/studi-professionali-confprofessioni:domestic_violence_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.insured_absence.gender_violence",
       "calculation": "domestic_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 90 workdays INPS advance and setoff, accrual of leave extra months and TFR."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_leave_of_the_victims_of_violence[first-90-by-inps]"
+      ],
+      "remediation": "Recheck art. 19 ter (PDF pp. 37-38) when the text changes."
     },
     {
       "id": "entry_pay_reemployment_over_50",
@@ -836,11 +1020,18 @@
         "section": "Articolo 56"
       },
       "discriminant": "reemployment_over_50",
-      "rule": "ccnl/studi-professionali-confprofessioni:entry_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#entry_pay",
       "calculation": "entry_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify eligible age/unemployment and level reduction schedule, level V exclusion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_studi_entry_pay.py::test_two_levels_below_then_one[3-as_of0-4]",
+        "tests/mutation/ccnl_engine/compensation/test_studi_entry_pay.py::test_two_levels_below_then_one[3-as_of1-4S]",
+        "tests/mutation/ccnl_engine/compensation/test_studi_entry_pay.py::test_two_levels_below_then_one[3-as_of3-3]",
+        "tests/mutation/ccnl_engine/compensation/test_studi_entry_pay.py::test_two_levels_below_then_one[4-as_of5-5]",
+        "tests/mutation/ccnl_engine/compensation/test_studi_entry_pay.py::test_an_entry_pay_that_cannot_apply_raises[studi-professionali-confprofessioni-5-hired0-excludes level 5]",
+        "tests/mutation/ccnl_engine/compensation/test_studi_entry_pay.py::test_a_run_pays_the_lower_level"
+      ],
+      "remediation": "Recheck art. 56 (PDF p. 79) when the text changes."
     },
     {
       "id": "fixed_allowance_confedertecnica_legacy",
@@ -851,11 +1042,15 @@
         "section": "Articolo 141"
       },
       "discriminant": "confedertecnica_legacy",
-      "rule": "ccnl/studi-professionali-confprofessioni:fixed_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify allowance for pre-2004 Confedertecnica cohort only, 42.35/102.53/110.40. Printed combined totals for pre-Dec 2026 differ from arithmetic (level 2 +€0.06, 3S +€0.10); resolve the conflict before claiming implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_element_of_the_staff_of_confedertecnica[1-42.35]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_element_of_the_staff_of_confedertecnica[2-102.53]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_element_of_the_staff_of_confedertecnica[3S-110.40]"
+      ],
+      "remediation": "Recheck art. 141 (PDF p. 128) when the text changes. The totals the tables of art. 140 print for levels 2 and 3S differ from the sum of their parts by 0.06 and 0.10 EUR before December 2026: the engine pays the sum of the parts."
     },
     {
       "id": "fourteenth_month_annual",
@@ -866,11 +1061,15 @@
         "section": "Articolo 143"
       },
       "discriminant": "annual",
-      "rule": "ccnl/studi-professionali-confprofessioni:fourteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.additional_months",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify June extra month, twelfths and deduction of prior 14th month."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[fourteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[less-400-already-had]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[six-twelfths]"
+      ],
+      "remediation": "Recheck art. 143 (PDF p. 128) when the text changes."
     },
     {
       "id": "fourteenth_month_part_time",
@@ -881,11 +1080,13 @@
         "section": "Articolo 46"
       },
       "discriminant": "part_time",
-      "rule": "ccnl/studi-professionali-confprofessioni:fourteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.additional_months",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify twelfths on varying part-time schedule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_a_year_of_two_schedules"
+      ],
+      "remediation": "Recheck art. 46 (PDF p. 75) when the text changes. A year with two schedules is paid by twelfths, each at the hours of its month and at the pay of the day of payment."
     },
     {
       "id": "intermittent_availability_cancellation_day",
@@ -896,11 +1097,13 @@
         "section": "Articolo 58"
       },
       "discriminant": "cancellation_day",
-      "rule": "ccnl/studi-professionali-confprofessioni:intermittent_availability",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.intermittent_pay",
       "calculation": "intermittent_availability",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement at least one full day of pay on late cancellation of intermittent shift."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_intermittent_text.py::test_a_call_revoked_too_late_is_paid_as_a_day"
+      ],
+      "remediation": "Recheck art. 58 c) (PDF p. 81) when the text changes. The run does not know of the revocation: the caller states the hours agreed, for a working day at least, among the hours worked, and the contract page says so."
     },
     {
       "id": "intermittent_availability_minimum_30",
@@ -911,11 +1114,14 @@
         "section": "Articolo 58"
       },
       "discriminant": "minimum_30",
-      "rule": "ccnl/studi-professionali-confprofessioni:intermittent_availability",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.intermittent_availability",
       "calculation": "intermittent_availability",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify availability pay 30% of normal wage plus extra-month accruals."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/availability/test_handlers.py::test_half_a_month_of_availability_pays_thirty_percent",
+        "tests/mutation/ccnl_engine/working_time/availability/test_handlers.py::test_the_allowance_is_taxed_but_stays_out_of_the_tfr_base"
+      ],
+      "remediation": "Recheck art. 58 (PDF p. 81) when the text changes."
     },
     {
       "id": "maternity_adoption_equal_treatment",
@@ -928,9 +1134,12 @@
       "discriminant": "adoption_equal_treatment",
       "rule": "ccnl/studi-professionali-confprofessioni:maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify maternity economic entitlement for adoption and fostering."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[31-days]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_parental_leave_of_an_adoption"
+      ],
+      "remediation": "Recheck art. 111 (PDF p. 103) when the text changes. The leave of an adoption is the same event; the parental leave counts from the entry in the family."
     },
     {
       "id": "maternity_holiday_top_up",
@@ -941,11 +1150,15 @@
         "section": "Articolo 110"
       },
       "discriminant": "holiday_top_up",
-      "rule": "ccnl/studi-professionali-confprofessioni:maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.insured_absence.maternity.holiday",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 100% festive daily pay during compulsory maternity/paternity, including superminimi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[30-days-and-two-holidays]",
+        "tests/mutation/ccnl_engine/absence/insured/test_maternity_holidays.py::test_may_day_reaches_daily_pay[studi-professionali-confprofessioni-232.90]",
+        "tests/mutation/ccnl_engine/absence/insured/test_maternity_holidays.py::test_studi_paternity_holiday_offsets_the_full_inps_share"
+      ],
+      "remediation": "Recheck art. 110 c. 8 (PDF p. 102) when the text changes."
     },
     {
       "id": "maternity_paternal_substitute",
@@ -956,11 +1169,14 @@
         "section": "Articolo 113"
       },
       "discriminant": "paternal_substitute",
-      "rule": "ccnl/studi-professionali-confprofessioni:maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify paternal substitute maternity indemnity and employer top-up on maternal death, grave illness, abandonment or sole custody."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[28-days]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[31-days]"
+      ],
+      "remediation": "Recheck art. 113 (PDF p. 105) when the text changes: the father in the place of the mother has 'le stesse modalità e integrazioni sopra previste per la madre'. The leave is the same event."
     },
     {
       "id": "maternity_statutory_80_percent",
@@ -973,9 +1189,12 @@
       "discriminant": "statutory_80_percent",
       "rule": "ccnl/studi-professionali-confprofessioni:maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement INPS 80% statutory advance and contribution offset as component of employer 90% top-up; validate current statutes."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[31-days]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[30-days-and-two-holidays]"
+      ],
+      "remediation": "Recheck art. 113 (PDF pp. 104-106) when the text changes. The top-up to 90% is a row of its own."
     },
     {
       "id": "maternity_top_up_90_percent_2025",
@@ -986,11 +1205,15 @@
         "section": "Articolo 113"
       },
       "discriminant": "top_up_90_percent_2025",
-      "rule": "ccnl/studi-professionali-confprofessioni:maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify employer top-up to 90% gross monthly wage for events from January 2025, subject to INPS greater amount."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[28-days]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[31-days]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[30-days-and-two-holidays]"
+      ],
+      "remediation": "Recheck art. 113 (PDF pp. 104-105) when the text changes. DECLARED READING: the whole INPS indemnity, the ratei of the 13th and 14th included, is set against the 90% (decision of the maintainer of 2026-12-24 for the CCNLs that are silent)."
     },
     {
       "id": "night_work_regular_night_30",
@@ -1001,11 +1224,14 @@
         "section": "Articolo 95"
       },
       "discriminant": "regular_night_30",
-      "rule": "ccnl/studi-professionali-confprofessioni:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.time_supplements.overtime_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 30% night-work rate 22:00-06:00."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_two_hours_of_overtime[night-26.77-29.37]",
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_an_ordinary_shift_at_night_needs_the_amount_of_its_agreement"
+      ],
+      "remediation": "Recheck arts. 93 and 95 (PDF pp. 92-93) when the text changes. The 30% from 22 to 6 is of the overtime: art. 95 is headed 'Maggiorazione del lavoro straordinario festivo e notturno', and art. 93 leaves the ordinary work at night to other agreements, which 'potranno disciplinare, con apposite norme, tematiche, quali' the 'Maggiorazione retributiva'. 'Le ore di lavoro straordinario [...] verranno retribuite' opens the list of the four rates. The run refuses an ordinary shift at night without the amount of its agreement."
     },
     {
       "id": "nursing_break_father_two_hours_inps",
@@ -1018,9 +1244,11 @@
       "discriminant": "father_two_hours_inps",
       "rule": "ccnl/studi-professionali-confprofessioni:nursing_break",
       "calculation": "nursing_break",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement father nursing breaks under qualifying conditions with INPS indemnity and employer advance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_two_hours_of_rest_of_a_parent"
+      ],
+      "remediation": "Recheck art. 113 (PDF pp. 109-110) when the text changes. The rests of the father are the same event."
     },
     {
       "id": "nursing_break_two_hours_inps",
@@ -1033,9 +1261,11 @@
       "discriminant": "two_hours_inps",
       "rule": "ccnl/studi-professionali-confprofessioni:nursing_break",
       "calculation": "nursing_break",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement INPS-funded nursing-break indemnity, employer advance and offset, including multiple births."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_two_hours_of_rest_of_a_parent"
+      ],
+      "remediation": "Recheck art. 113 (PDF pp. 109-110) when the text changes. For a multiple birth the caller states the hours doubled."
     },
     {
       "id": "overtime_festive_night_50",
@@ -1046,11 +1276,13 @@
         "section": "Articolo 95"
       },
       "discriminant": "festive_night_50",
-      "rule": "ccnl/studi-professionali-confprofessioni:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 50% combined festive night overtime, not cumulative."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_two_hours_of_overtime[night_holiday-30.89-33.89]"
+      ],
+      "remediation": "Recheck art. 95 (PDF p. 93) when the text changes."
     },
     {
       "id": "overtime_flexible_hours_cashout",
@@ -1061,11 +1293,14 @@
         "section": "Articolo 92"
       },
       "discriminant": "flexible_hours_cashout",
-      "rule": "ccnl/studi-professionali-confprofessioni:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.leave_rules",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement flex-time unused-permit cash-out with overtime premium within six months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/flexibility/test_services.py::test_the_hours_left_are_paid_in_the_sixth_month_after",
+        "tests/mutation/ccnl_engine/leave/flexibility/test_services.py::test_the_end_of_the_employment_pays_them_with_the_premium"
+      ],
+      "remediation": "Recheck art. 92 (PDF p. 91) when the text changes."
     },
     {
       "id": "overtime_flexible_time_10",
@@ -1076,11 +1311,14 @@
         "section": "Articolo 40"
       },
       "discriminant": "flexible_time_10",
-      "rule": "ccnl/studi-professionali-confprofessioni:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 10% of actual hourly wage on rescheduled elastic-clause hours with collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_four_hours_of_a_part_timer[elastica_collocazione-4.12]",
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_four_hours_of_a_part_timer[elastica_aumento-57.66]"
+      ],
+      "remediation": "Recheck art. 40 c. 6 (PDF p. 73) when the text changes."
     },
     {
       "id": "overtime_holiday_30",
@@ -1091,11 +1329,13 @@
         "section": "Articolo 95"
       },
       "discriminant": "holiday_30",
-      "rule": "ccnl/studi-professionali-confprofessioni:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 30% festive overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_two_hours_of_overtime[holiday-26.77-29.37]"
+      ],
+      "remediation": "Recheck art. 95 (PDF p. 93) when the text changes."
     },
     {
       "id": "overtime_ordinary_15",
@@ -1106,11 +1346,14 @@
         "section": "Articolo 95"
       },
       "discriminant": "ordinary_15",
-      "rule": "ccnl/studi-professionali-confprofessioni:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 15% premium on normal hourly wage including superminimi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_two_hours_of_overtime[weekday-23.68-25.98]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_work_out_of_the_base[overtime]"
+      ],
+      "remediation": "Recheck art. 95 (PDF p. 93) when the text changes."
     },
     {
       "id": "overtime_supplementary_40",
@@ -1121,11 +1364,14 @@
         "section": "Articolo 42"
       },
       "discriminant": "supplementary_40",
-      "rule": "ccnl/studi-professionali-confprofessioni:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 40% actual hourly rate and exclusion from deferred institutes/TFR with collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_four_hours_of_a_part_timer[supplementare-57.66]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_work_out_of_the_base[supplementary]"
+      ],
+      "remediation": "Recheck art. 42 (PDF p. 74) when the text changes."
     },
     {
       "id": "paid_leave_birth_bereavement_3",
@@ -1138,9 +1384,9 @@
       "discriminant": "birth_bereavement_3",
       "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 3 workdays at normal pay for birth or family bereavement."
+      "remediation": "Art. 102 b (PDF p. 96): 'Giorni 3 (tre) lavorativi per natalità e giorni 3 lavorativi per lutti famigliari': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "paid_leave_blood_donation_24h",
@@ -1153,9 +1399,9 @@
       "discriminant": "blood_donation_24h",
       "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 24-hour rest and normal pay on blood donation."
+      "remediation": "Art. 105 (PDF p. 98): 'un riposo di 24 (ventiquattro) ore' and 'per la giornata del salasso, della normale retribuzione': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. What the employer gets back from INPS is not on the payslip."
     },
     {
       "id": "paid_leave_family_illness_3",
@@ -1168,9 +1414,9 @@
       "discriminant": "family_illness_3",
       "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 3 paid workdays yearly for serious family illness with eligibility."
+      "remediation": "Art. 103 (PDF pp. 96-97): 'Giorni 3 (tre) lavorativi all'anno': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "paid_leave_marriage_15",
@@ -1183,9 +1429,9 @@
       "discriminant": "marriage_15",
       "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 15 calendar days paid marriage/civil-union leave."
+      "remediation": "Art. 102 a (PDF p. 96): 'Giorni 15 (quindici) di calendario per contrarre matrimonio e/o unione civile': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. INPS owes a marriage allowance to the operai of industry and craft alone, not to the staff of a studio."
     },
     {
       "id": "paid_leave_medical_training_40",
@@ -1198,9 +1444,9 @@
       "discriminant": "medical_training_40",
       "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 40 paid annual ECM leave hours for qualifying medical staff."
+      "remediation": "Art. 109 par. 3 (PDF p. 101): 'nella misura massima individuale pari a 40 (quaranta) ore annue': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The number of hours is a limit the firm checks."
     },
     {
       "id": "paid_leave_prenatal_visits",
@@ -1213,9 +1459,9 @@
       "discriminant": "prenatal_visits",
       "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid prenatal visits on medical documentation and scheduled work hours."
+      "remediation": "Art. 110 c. 4 (PDF p. 102): 'permessi retribuiti a carico del datore di lavoro per l'effettuazione di esami prenatali': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "paid_leave_rls_training_32_and_refresh",
@@ -1228,9 +1474,9 @@
       "discriminant": "rls_training_32_and_refresh",
       "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid RLS training time 32 hours initial, 4 hours yearly headcount 15-50, 8 hours above 50; separate from RLS activity permits."
+      "remediation": "Annex E par. 4.b (PDF pp. 155-156): 'almeno 32 ore iniziali', then 4 or 8 hours a year, 'mediante permessi retribuiti aggiuntivi': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The number of hours is a limit the firm checks."
     },
     {
       "id": "paid_leave_rsa_hours",
@@ -1243,9 +1489,9 @@
       "discriminant": "rsa_hours",
       "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement RSA paid union leave 12 hours monthly large units or 1.5 hours annually per employee in small units."
+      "remediation": "Annex C art. 3 (PDF p. 146): '12 ore mensili' or 'un'ora e mezza all'anno per ciascun dipendente': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The number of hours is a limit the firm checks."
     },
     {
       "id": "paid_leave_rsu_hours",
@@ -1258,9 +1504,9 @@
       "discriminant": "rsu_hours",
       "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement RSU paid union leave per election/headcount and statutory scope."
+      "remediation": "Annex C arts. 6 and 7 (PDF pp. 148-149): 'i componenti delle R.S.U. hanno diritto, per l'espletamento del loro mandato, a permessi retribuiti': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The number of hours is a limit the firm checks."
     },
     {
       "id": "paid_leave_study_40_and_exams",
@@ -1271,11 +1517,13 @@
         "section": "Articolo 109"
       },
       "discriminant": "study_40_and_exams",
-      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.study_permits",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 40 paid annual study hours and exam day plus two preceding days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_forty_hours_of_study"
+      ],
+      "remediation": "Recheck art. 109 (PDF p. 100) when the text changes. The days of the exams and the two before them are paid days, stated by no event."
     },
     {
       "id": "paid_leave_union_assembly_12",
@@ -1288,9 +1536,9 @@
       "discriminant": "union_assembly_12",
       "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 12 hours per worker annually for assemblies at normal actual wage."
+      "remediation": "Annex C art. 10 (PDF pp. 149-150): 'entro il limite di 12 ore annue pro-capite dipendente, per le quali verrà corrisposta la normale retribuzione di fatto': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The number of hours is a limit the firm checks."
     },
     {
       "id": "paid_leave_union_general_8",
@@ -1303,9 +1551,9 @@
       "discriminant": "union_general_8",
       "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 8 hours annually union activity, of which six subject to regional terms, two for CCNL/union online access."
+      "remediation": "Annex C art. 1 (PDF p. 145): 'permessi retribuiti per un massimo di 8 (otto) ore pro-capite annue': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The number of hours is a limit the firm checks."
     },
     {
       "id": "paid_leave_union_officer_75_130",
@@ -1318,9 +1566,9 @@
       "discriminant": "union_officer_75_130",
       "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid union leader leave 75 hours annually, 130 total if serving multiple committees."
+      "remediation": "Annex C art. 2 (PDF p. 145): 'nella misura massima di 75 ore annue', 130 for a member of more councils: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The number of hours is a limit the firm checks."
     },
     {
       "id": "parental_leave_hourly_divisor_174",
@@ -1331,11 +1579,15 @@
         "section": "Articolo 114"
       },
       "discriminant": "hourly_divisor_174",
-      "rule": "ccnl/studi-professionali-confprofessioni:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify monthly 174-hour divisor for parental hourly leave and half-day minimum."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_parental_hours_text.py::test_the_hours_of_a_month_pay_the_month",
+        "tests/knowledge/ccnl_engine/absence/test_studi_parental_hours_text.py::test_hours_that_make_no_whole_day[four-hours]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_parental_hours_text.py::test_hours_that_make_no_whole_day[forty-hours]"
+      ],
+      "remediation": "Recheck art. 114 (PDF p. 112) when the text changes."
     },
     {
       "id": "parental_leave_single_parent_duration",
@@ -1346,11 +1598,13 @@
         "section": "Articolo 113"
       },
       "discriminant": "single_parent_duration",
-      "rule": "ccnl/studi-professionali-confprofessioni:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.insured_absence.parental_none",
       "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify single-parent duration and paid parental leave entitlement against current statutory law."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_parental_leave[ninth-month-of-one-parent]"
+      ],
+      "remediation": "Recheck art. 113 (PDF pp. 106-108) when the text changes."
     },
     {
       "id": "parental_leave_statutory_bands",
@@ -1361,11 +1615,14 @@
         "section": "Articolo 113"
       },
       "discriminant": "statutory_bands",
-      "rule": "ccnl/studi-professionali-confprofessioni:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.insured_absence.parental_none",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement INPS advance, 30% baseline and statutory enhanced bands applicable to 2026 after checking legislative changes."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_parental_leave[first-month-80]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_parental_leave[fourth-month-30]"
+      ],
+      "remediation": "Recheck art. 113 (PDF pp. 106-108) when the text changes."
     },
     {
       "id": "paternity_leave_adoption_equal_treatment",
@@ -1378,9 +1635,11 @@
       "discriminant": "adoption_equal_treatment",
       "rule": "ccnl/studi-professionali-confprofessioni:paternity_leave",
       "calculation": "paternity_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify mandatory paternity entitlement after adoption or fostering."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_days_of_the_father[ten-days]"
+      ],
+      "remediation": "Recheck art. 111 B (PDF p. 103) when the text changes. The same event, at the same conditions."
     },
     {
       "id": "paternity_leave_mandatory_10_or_20",
@@ -1393,9 +1652,13 @@
       "discriminant": "mandatory_10_or_20",
       "rule": "ccnl/studi-professionali-confprofessioni:paternity_leave",
       "calculation": "paternity_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 10 or 20 days and full INPS reimbursement; quote is table excerpt."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_days_of_the_father[ten-days]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_days_of_the_father[twenty-days]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_eleventh_day_of_the_father_is_refused[10]"
+      ],
+      "remediation": "Recheck arts. 110 c. 2 and 113 (PDF pp. 101-111) when the text changes."
     },
     {
       "id": "safety_fund_not_applicable_with_internal_rls",
@@ -1408,9 +1671,9 @@
       "discriminant": "not_applicable_with_internal_rls",
       "rule": "ccnl/studi-professionali-confprofessioni:safety_fund",
       "calculation": "safety_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement conditional exemption from two-hour-per-worker safety fund on elected internal RLS and equivalent territorial systems."
+      "remediation": "Annex E par. 7 (PDF p. 157): 'nel cui ambito non è eletto l'RLS partecipano al Fondo': a firm with an elected RLS does not owe the two hours. The payment is a yearly one of the firm, apart from the payslips, so the run does not ask who owes it."
     },
     {
       "id": "safety_fund_rlst_2_work_hours_per_year",
@@ -1423,9 +1686,9 @@
       "discriminant": "rlst_2_work_hours_per_year",
       "rule": "ccnl/studi-professionali-confprofessioni:safety_fund",
       "calculation": "safety_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement employer fund contribution equal to two annual working hours per employee when internal RLS not elected, subject to statutory/territorial applicability."
+      "remediation": "Annex E par. 7 (PDF p. 157): the Fund of art. 52 D.Lgs. 81/2008 'è finanziato da un contributo a carico dei datori di lavoro di cui all'articolo 48, terzo comma, del D.lgs. n. 81/2008 in misura pari a 2 ore lavorative annue per ogni lavoratore occupato'. It is due: a yearly payment of the firm for all its workers, apart from the payslips, about 20 EUR a worker at level 3. The cost the run gives for a month does not hold it, and the contract page says so."
     },
     {
       "id": "seniority_apprentice_start",
@@ -1436,11 +1699,14 @@
         "section": "Articolo 129"
       },
       "discriminant": "apprentice_start",
-      "rule": "ccnl/studi-professionali-confprofessioni:seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify apprentice seniority accrues from hiring for triennial raises."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_scatti_of_three_years[3-hired0-22]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_scatti_of_three_years[3-hired1-None]"
+      ],
+      "remediation": "Recheck art. 129 (PDF p. 119) when the text changes."
     },
     {
       "id": "seniority_eight_triennial",
@@ -1451,11 +1717,21 @@
         "section": "Articolo 134"
       },
       "discriminant": "eight_triennial",
-      "rule": "ccnl/studi-professionali-confprofessioni:seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify level amounts Q30 I26 II23 III S22 III22 IV S20 IV20 V20 and 8 increments every 3 years."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_scatti_of_three_years[3-hired0-22]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_scatti_of_three_years[5-hired2-40]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_scatti_of_three_years[4-hired3-40]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_scatti_of_three_years[4S-hired4-40]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_scatti_of_three_years[3S-hired5-44]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_scatti_of_three_years[2-hired6-46]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_scatti_of_three_years[1-hired7-52]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_scatti_of_three_years[3-hired8-176]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_scatti_of_three_years[3-hired9-176]"
+      ],
+      "remediation": "Recheck art. 134 (PDF pp. 121-122) when the text changes."
     },
     {
       "id": "seniority_veteran_credit",
@@ -1466,11 +1742,15 @@
         "section": "Articolo 131"
       },
       "discriminant": "veteran_credit",
-      "rule": "ccnl/studi-professionali-confprofessioni:seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.notice",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement qualifying war-service conventional tenure for termination notice and TFR, up to 36 months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_conventional_seniority[none]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_conventional_seniority[two-titles]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_conventional_seniority[limit-of-36]"
+      ],
+      "remediation": "Recheck art. 131 (PDF p. 120) when the text changes. The caller states the months of the titles; the TFR of a notional time is not computed."
     },
     {
       "id": "sickness_apprentice_equal_treatment",
@@ -1481,11 +1761,14 @@
         "section": "Articolo 28"
       },
       "discriminant": "apprentice_equal_treatment",
-      "rule": "ccnl/studi-professionali-confprofessioni:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify apprentice sick pay and injury equals regular workers using collected tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_illness_of_an_apprentice[apprentice]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_the_illness_of_an_apprentice[qualified]"
+      ],
+      "remediation": "Recheck arts. 28 and 127 (PDF pp. 62 and 119) when the text changes."
     },
     {
       "id": "sickness_bands_100_75_100",
@@ -1496,11 +1779,16 @@
         "section": "Articolo 121"
       },
       "discriminant": "bands_100_75_100",
-      "rule": "ccnl/studi-professionali-confprofessioni:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify salary bands and INPS advance, including trial and no top-up if INPS denies."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_bands_of_the_illness[whole-indemnity]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_bands_of_the_illness[reduced-in-hospital]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_bands_of_the_illness[denied-by-inps]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_illness_in_the_probation"
+      ],
+      "remediation": "Recheck art. 121 (PDF p. 117) when the text changes. DECLARED READING: under a denial of INPS the three waiting days, which INPS never pays, stay due."
     },
     {
       "id": "sickness_holiday_100",
@@ -1511,11 +1799,13 @@
         "section": "Articolo 124"
       },
       "discriminant": "holiday_100",
-      "rule": "ccnl/studi-professionali-confprofessioni:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify holiday falling in sickness reaches full salary."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/holiday/test_models.py::test_the_holiday_of_studi_reaches_one_hundred_percent"
+      ],
+      "remediation": "Recheck art. 124 (PDF p. 118) when the text changes."
     },
     {
       "id": "sickness_interrupts_holiday",
@@ -1528,9 +1818,9 @@
       "discriminant": "interrupts_holiday",
       "rule": "ccnl/studi-professionali-confprofessioni:sickness",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement interruption of booked annual leave upon duly notified and certified sickness, preserving the unused leave days."
+      "remediation": "Art. 99 c. 2 (PDF p. 95): 'Il decorso delle ferie resta interrotto nel caso di sopravvenienza, durante il periodo stesso, di malattia regolarmente denunciata e riconosciuta': the caller states the days of illness as an episode and leaves them out of the ferie taken; the run computes nothing of its own."
     },
     {
       "id": "sickness_rolling_comporto_180_and_270",
@@ -1541,11 +1831,14 @@
         "section": "Articolo 120"
       },
       "discriminant": "rolling_comporto_180_and_270",
-      "rule": "ccnl/studi-professionali-confprofessioni:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 180 rolling-day comporto plus 90 for listed serious illnesses, exclusion of day hospital and life-saving therapy."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[studi-professionali-confprofessioni-12-180]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/year/test_serious_illness.py::test_an_abi_diagnosis_does_not_extend_the_studi_comporto"
+      ],
+      "remediation": "Recheck art. 120 (PDF p. 116) when the text changes."
     },
     {
       "id": "sickness_severe_100_70",
@@ -1556,11 +1849,15 @@
         "section": "Articolo 121"
       },
       "discriminant": "severe_100_70",
-      "rule": "ccnl/studi-professionali-confprofessioni:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify severe disease extra 90 days pay 100% months 7-8 then 70% month 9."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_serious_illness_past_day_180[seventh-and-eighth-month]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_serious_illness_past_day_180[into-the-ninth]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/year/test_serious_illness.py::test_studi_serious_month_nine_vs_ordinary"
+      ],
+      "remediation": "Recheck art. 121 (PDF p. 117) when the text changes."
     },
     {
       "id": "sunday_holiday_holiday_work",
@@ -1571,11 +1868,15 @@
         "section": "Articolo 97"
       },
       "discriminant": "holiday_work",
-      "rule": "ccnl/studi-professionali-confprofessioni:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 30% festive work premium and only premium for compensatory weekly-rest work."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_work_of_a_holiday[holiday]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_work_of_a_holiday[rest-made-up-for]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_work_out_of_the_base[holiday]"
+      ],
+      "remediation": "Recheck art. 97 E and F (PDF p. 94) when the text changes."
     },
     {
       "id": "sunday_holiday_part_time_sunday",
@@ -1586,11 +1887,13 @@
         "section": "Articolo 47"
       },
       "discriminant": "part_time_sunday",
-      "rule": "ccnl/studi-professionali-confprofessioni:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify an additional daily rate for public holiday coinciding with Sunday part-time."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_holidays_on_a_sunday[half]"
+      ],
+      "remediation": "Recheck art. 47 (PDF p. 75) when the text changes."
     },
     {
       "id": "sunday_holiday_sunday_coincidence",
@@ -1601,11 +1904,16 @@
         "section": "Articolo 97"
       },
       "discriminant": "sunday_coincidence",
-      "rule": "ccnl/studi-professionali-confprofessioni:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 1 extra daily pay on holiday falling on Sunday or another holiday, including accessories."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_holidays_on_a_sunday[full]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_holiday_on_a_sunday_takes_the_superminimo",
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_studi.py::test_ognissanti_and_4_november_on_the_first_sunday",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_no_holiday_in_a_suspension_for_a_fault[disciplinary_suspension-holidays0]"
+      ],
+      "remediation": "Recheck art. 97 (PDF pp. 93-94) when the text changes."
     },
     {
       "id": "supplementary_pension_fonte",
@@ -1633,11 +1941,24 @@
         "section": "Articolo 146"
       },
       "discriminant": "dismissal_and_resignation",
-      "rule": "ccnl/studi-professionali-confprofessioni:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify all levels/tenure notice tables, separate resignation and dismissal, effective 1st/16th, pay in lieu includes both extra months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_days_of_notice[Q-dismissal0-resignation0]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_days_of_notice[1-dismissal1-resignation1]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_days_of_notice[2-dismissal2-resignation2]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_days_of_notice[3S-dismissal3-resignation3]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_days_of_notice[3-dismissal4-resignation4]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_days_of_notice[4S-dismissal5-resignation5]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_days_of_notice[4-dismissal6-resignation6]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_days_of_notice[5-dismissal7-resignation7]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_notice_not_given[dismissed-40-days]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_notice_not_given[dismissed-30-days]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_notice_not_given[resigned-35-days]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_a_dismissal_for_a_cause_pays_no_notice"
+      ],
+      "remediation": "Recheck arts. 146 and 147 (PDF pp. 129-130) when the text changes."
     },
     {
       "id": "termination_notice_parental_resignation",
@@ -1665,11 +1986,13 @@
         "section": "Articolo 50"
       },
       "discriminant": "part_time",
-      "rule": "ccnl/studi-professionali-confprofessioni:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify notice full-time calendar days regardless of part-time hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_notice_of_a_part_timer"
+      ],
+      "remediation": "Recheck art. 50 (PDF p. 76) when the text changes."
     },
     {
       "id": "termination_tfr_apprentice_trial",
@@ -1680,11 +2003,13 @@
         "section": "Articolo 28"
       },
       "discriminant": "apprentice_trial",
-      "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify TFR accrual even when apprentice trial ends without notice."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_apprentices_text.py::test_an_end_in_the_probation"
+      ],
+      "remediation": "Recheck art. 28 (PDF p. 62) when the text changes."
     },
     {
       "id": "termination_tfr_included_components",
@@ -1695,11 +2020,17 @@
         "section": "Articolo 148"
       },
       "discriminant": "included_components",
-      "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify TFR base includes level pay, increments, ad personam, superminimi, extra months, recurring allowances; excludes supplementary hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_base_of_the_tfr_at_the_end[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_work_out_of_the_base[overtime]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_work_out_of_the_base[holiday]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_work_out_of_the_base[supplementary]",
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_element_of_an_employer_outside_is_in_the_tfr"
+      ],
+      "remediation": "Recheck art. 148 (PDF p. 130) when the text changes."
     },
     {
       "id": "termination_tfr_military_service_credit",
@@ -1712,9 +2043,9 @@
       "discriminant": "military_service_credit",
       "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Credit ordinary deemed wages during compulsory military service to the TFR base and count qualifying time to workplace closure; exclude excess voluntary service."
+      "remediation": "Art. 148 (PDF pp. 130-131): 'durante il periodo trascorso in servizio militare deve essere computato nella retribuzione utile ai fini del calcolo del trattamento di fine rapporto l'equivalente della normale retribuzione', the volunteer service past 'la durata normale del servizio di leva' left out: the clause is of the compulsory service, suspended since 2005 (L. 226/2004 art. 1), so no run of the periods the file covers holds one."
     },
     {
       "id": "termination_tfr_payment_deadline_interest_and_advance",
@@ -1729,7 +2060,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement 30-day payment deadline and late interest 2 points above discount; advance at most 70% after eight years and eligibility."
+      "remediation": "Open for the advance of art. 150 (PDF p. 131), 70% after eight years: a TfrAdvanceEvent is refused for an employer that withholds tax, its separate taxation (arts. 17 and 19 c. 4 TUIR) being not modelled in any CCNL. The term of 30 days and the interest of art. 149 are done and tested (test_studi_end_text.py)."
     },
     {
       "id": "termination_tfr_probation_accrual",
@@ -1740,11 +2071,13 @@
         "section": "Articolo 26"
       },
       "discriminant": "probation_accrual",
-      "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect test for TFR and accrued extra months/holiday on trial-period termination."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_an_end_in_the_probation"
+      ],
+      "remediation": "Recheck art. 26 (PDF p. 60) when the text changes."
     },
     {
       "id": "termination_tfr_resignation",
@@ -1755,11 +2088,13 @@
         "section": "Articolo 151"
       },
       "discriminant": "resignation",
-      "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify TFR on voluntary resignation as well as employer termination."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_base_of_the_tfr_at_the_end[resignation]"
+      ],
+      "remediation": "Recheck art. 151 (PDF p. 132) when the text changes."
     },
     {
       "id": "thirteenth_month_annual",
@@ -1770,11 +2105,15 @@
         "section": "Articolo 142"
       },
       "discriminant": "annual",
-      "rule": "ccnl/studi-professionali-confprofessioni:thirteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify December extra month, twelfths and leave accrual."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[thirteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[ten-twelfths]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[nine-twelfths]"
+      ],
+      "remediation": "Recheck art. 142 (PDF p. 128) when the text changes."
     },
     {
       "id": "thirteenth_month_part_time",
@@ -1785,11 +2124,14 @@
         "section": "Articolo 46"
       },
       "discriminant": "part_time",
-      "rule": "ccnl/studi-professionali-confprofessioni:thirteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify twelfths on varying part-time schedule and seniority increments."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[half-time]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_a_year_of_two_schedules"
+      ],
+      "remediation": "Recheck art. 46 (PDF p. 75) when the text changes. A year with two schedules is paid by twelfths, each at the hours of its month and at the pay of the day of payment."
     },
     {
       "id": "transfer_allowance_family_and_nonfamily",
@@ -1800,11 +2142,15 @@
         "section": "Articolo 116"
       },
       "discriminant": "family_and_nonfamily",
-      "rule": "ccnl/studi-professionali-confprofessioni:transfer_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.travel_allowance",
       "calculation": "transfer_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement relocation documented expenses, employee and dependent per diems, children 3/5 and max six months rent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_diaria_of_a_transfer[alone]",
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_diaria_of_a_transfer[with-the-spouse]",
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_diaria_of_a_transfer[with-two-children]"
+      ],
+      "remediation": "Recheck art. 116 (PDF p. 114) when the text changes. The travel, the moving and the rent are refunds of documented costs: no run posts them."
     },
     {
       "id": "travel_allowance_diaria_15_30",
@@ -1815,11 +2161,18 @@
         "section": "Articolo 115"
       },
       "discriminant": "diaria_15_30",
-      "rule": "ccnl/studi-professionali-confprofessioni:travel_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify EUR 15/EUR 30 daily allowances, 10% reduction after month and for habitual trips, actual expense reimbursement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[7-1-False-False-0.00]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[8.5-1-False-False-15.00]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[24-1-False-False-15.00]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[25-2-False-False-60.00]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[48-2-True-False-54.00]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[48-2-False-True-54.00]"
+      ],
+      "remediation": "Recheck art. 115 (PDF p. 113) when the text changes."
     },
     {
       "id": "travel_allowance_documented_reimbursement",
@@ -1832,9 +2185,9 @@
       "discriminant": "documented_reimbursement",
       "rule": "ccnl/studi-professionali-confprofessioni:travel_allowance",
       "calculation": "travel_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement documented mission travel, baggage, accommodation and meals expenses and ACI mileage."
+      "remediation": "Art. 115 (PDF p. 113): 'Il rimborso delle spese effettive documentate di viaggio', of the luggage, of the board and lodging, the kilometres on the ACI tables: refunds of a cost, not pay, with no amount in the contract: no run posts them."
     },
     {
       "id": "workplace_injury_holiday_100",
@@ -1845,11 +2198,13 @@
         "section": "Articolo 124"
       },
       "discriminant": "holiday_100",
-      "rule": "ccnl/studi-professionali-confprofessioni:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.insured_absence.injury.holiday",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 100% daily normal pay on a holiday falling in INAIL injury."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/insured/test_injury_holiday.py::test_studi_ordinary_integration_is_netted_on_each_holiday"
+      ],
+      "remediation": "Recheck art. 124 (PDF p. 118) when the text changes."
     },
     {
       "id": "workplace_injury_initial_60_then_75",
@@ -1860,11 +2215,15 @@
         "section": "Articolo 123"
       },
       "discriminant": "initial_60_then_75",
-      "rule": "ccnl/studi-professionali-confprofessioni:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify accident day 100%, 3-day 60%, thereafter top-up to 75% INAIL basis, apprentice eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_injury_text.py::test_the_top_up_reaches_the_average_daily_pay_of_inail[march]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_injury_text.py::test_the_top_up_reaches_the_average_daily_pay_of_inail[april-holidays]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_injury_text.py::test_the_top_up_reaches_the_average_daily_pay_of_inail[june-past-day-90]"
+      ],
+      "remediation": "Recheck art. 123 (PDF p. 118) when the text changes. The day of the injury is paid with the month, whole."
     }
   ]
 }

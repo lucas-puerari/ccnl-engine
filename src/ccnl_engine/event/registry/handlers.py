@@ -34,11 +34,13 @@ from ccnl_engine.compensation.meal.handlers import _handle_meal_indennity
 from ccnl_engine.compensation.polling_duty.handlers import _handle_polling_duty
 from ccnl_engine.event.facade import (
     AbsenceEvent,
+    AbsentTeammateEvent,
     ArrearsEvent,
     BilateralFundEvent,
     BoardLodgingEvent,
     BoardTakenEvent,
     BonusEvent,
+    CallBackEvent,
     DisabilityPermitEvent,
     DisciplinaryFineEvent,
     ExtraordinaryLeaveEvent,
@@ -53,12 +55,14 @@ from ccnl_engine.event.facade import (
     MaternityLeaveEvent,
     MealIndennityEvent,
     MilitaryRecallEvent,
+    MonthlyRateiEvent,
     NightShiftEvent,
     NoticeIndemnityEvent,
     NursingRestEvent,
     OvertimeEvent,
     ParentalLeaveEvent,
     PaternityLeaveEvent,
+    PieceworkEvent,
     PollingDutyEvent,
     PresenceWorkEvent,
     ShiftWorkEvent,
@@ -77,6 +81,7 @@ from ccnl_engine.event.handlers import (
     EventEffect,
     _EventHandlerCtx,
 )
+from ccnl_engine.extra_month.monthly.handlers import _handle_monthly_ratei
 from ccnl_engine.leave.flexibility.handlers import _handle_flexibility_week
 from ccnl_engine.leave.handlers import _handle_leave_taken
 from ccnl_engine.leave.study.handlers import _handle_study_permit
@@ -95,8 +100,11 @@ from ccnl_engine.variable_pay.benefit.handlers import (
     _handle_fringe,
     _handle_welfare,
 )
+from ccnl_engine.variable_pay.crew.handlers import _handle_absent_teammate
+from ccnl_engine.variable_pay.piecework.handlers import _handle_piecework
 from ccnl_engine.variable_pay.travel.handlers import _handle_travel_allowance
 from ccnl_engine.working_time.availability.handlers import _handle_availability
+from ccnl_engine.working_time.call_back.handlers import _handle_call_back
 from ccnl_engine.working_time.handlers import _handle_absence, _handle_standard
 from ccnl_engine.working_time.presence.handlers import _handle_presence_work
 from ccnl_engine.working_time.standby.handlers import _handle_standby
@@ -144,6 +152,10 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     MealIndennityEvent: _handle_meal_indennity,
     HardshipWorkEvent: _handle_hardship_work,
     TrainingHoursEvent: _handle_training_hours,
+    CallBackEvent: _handle_call_back,
     PollingDutyEvent: _handle_polling_duty,
     StudyPermitEvent: _handle_study_permit,
+    PieceworkEvent: _handle_piecework,
+    AbsentTeammateEvent: _handle_absent_teammate,
+    MonthlyRateiEvent: _handle_monthly_ratei,
 }

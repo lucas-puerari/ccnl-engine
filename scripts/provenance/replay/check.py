@@ -78,6 +78,7 @@ INPUT_KEYS: Final = frozenset({
     "contributable_hours",
     "regione",
     "comune_belfiore",
+    "work_province",
     "prior_year_employment_income",
     "tfr_treasury_fund",
     "public_end_of_service",
@@ -93,6 +94,7 @@ INPUT_KEYS: Final = frozenset({
     "provincial_pay_element",
     "tfr_fund",
     "opening",
+    "leave_carried",
 })
 #: Events a record may state, each a line the payslip prints.  A sick pay
 #: override (``SickLeaveEvent``) and a TFR payout (``TerminationTFREvent``)
@@ -239,6 +241,8 @@ def _payable_facts_errors(inputs: Mapping[str, object]) -> Iterator[str]:
         yield "'tfr_fund' states " + ", ".join(sorted(_TFR_FUND_FIELDS))
     if inputs.get("opening", "zero_balances_at_january") != "zero_balances_at_january":
         yield "'opening' is \"zero_balances_at_january\""
+    if inputs.get("leave_carried", "none") != "none":
+        yield "'leave_carried' is \"none\": no leave of the year before is stated"
 
 
 def _events_errors(events: object) -> Iterator[str]:

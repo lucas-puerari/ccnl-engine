@@ -48,6 +48,30 @@ class StandbyBand(BaseModel):
     rates: StandbyRates
 
 
+class StandbyManagers(BaseModel):
+    """The managers a CCNL leaves out of the standby pay.
+
+    Federmeccanica art. 6 (22 November 2025, p. 119): "Il personale direttivo
+    è escluso dall'applicazione della presente normativa"; the declaratoria of
+    level B2 (p. 66) opens with "i lavoratori direttivi" and those of B3 and A1
+    build on it, while the standby table still prices "B1 e superiore".
+
+    Attributes:
+        role: Role (``Employment.roles``) of the worker left out.
+        levels: Levels whose worker may hold it: there the run asks for the
+            roles when they are not stated.
+        identified: Whether the CCNL says that those levels are of managers.
+            ``False`` when it does not (Confapi art. 28, whose table prices
+            every level): the missing roles are a notice that does not block.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    role: str = Field(min_length=1)
+    levels: tuple[str, ...] = Field(min_length=1)
+    identified: bool = True
+
+
 class StandbyRules(BaseModel):
     """CCNL standby pay (reperibilità): rates per band, fee per call.
 
@@ -80,6 +104,11 @@ class StandbyRules(BaseModel):
             standby with the duty to reside in the facility (RSA AIOP art.
             60: 79.47); ``None`` when the CCNL has none.
         residential_provenance: Source of the residential rates.
+        travel_share: Share of the hour paid, without premiums, for the time
+            from a call to the place and back (Federmeccanica art. 6: 85%);
+            ``None`` when the CCNL has no such rule.
+        managers: The managers without standby pay, if any.
+        calls_provenance: Source of :attr:`travel_share` and :attr:`managers`.
         provenance: Source and status of the rules.
     """
 
@@ -99,6 +128,9 @@ class StandbyRules(BaseModel):
     residential_day_rate: TimeSeries | None = None
     residential_month_rate: TimeSeries | None = None
     residential_provenance: RuleProvenance | None = None
+    travel_share: Decimal | None = Field(default=None, gt=0, le=1)
+    managers: StandbyManagers | None = None
+    calls_provenance: RuleProvenance | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

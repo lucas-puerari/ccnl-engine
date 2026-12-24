@@ -4,10 +4,27 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
-__all__ = ["MonthRoom"]
+if TYPE_CHECKING:
+    from datetime import date
+
+__all__ = ["MonthRoom", "StretchQuota"]
 
 _ZERO = Decimal(0)
+
+
+@dataclass(frozen=True)
+class StretchQuota:
+    """The pay of a day on one side of a change of terms.
+
+    Attributes:
+        starts_on: First day of the stretch.
+        quota: The daily quota on it (:func:`~.quota.rules.day_quota`).
+    """
+
+    starts_on: date
+    quota: Decimal
 
 
 @dataclass(frozen=True)

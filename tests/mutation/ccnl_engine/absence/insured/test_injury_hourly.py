@@ -8,7 +8,9 @@ after the injury, ANCPL from day 4.
 
 A chain of 1,730 over 173 hours is 10 an hour; 40 hours over 7 days are
 5.714286 hours a day: 57.142857 a day of base, 14.502857 at 0.2538 and
-3.28 at 0.0574.  Injury on 1 January 2026.
+3.28 at 0.0574.  Injury on 1 January 2026.  These hourly operai
+coefficients do not get the 14 / 12 factor for the 13th and 14th months;
+a monthly paid impiegato does.
 """
 
 from __future__ import annotations
@@ -259,12 +261,16 @@ def test_a_month_of_injury_pays_the_coefficients(ccnl: str, intg: str) -> None:
     assert "insured_absence_ccnl_not_modelled" not in {i.code for i in result.issues}
 
 
-def test_an_impiegato_injury_stays_statutory() -> None:
-    """The coefficients are the operai's: an impiegato (level 7) takes none."""
-    result = _injury(_CNA, WorkerCategory.IMPIEGATO)
+def test_an_impiegato_injury_takes_its_own_clause() -> None:
+    """The coefficients are the operai's: an impiegato (level 7) takes art. 67.
 
-    assert "intg" not in _items(result)
-    assert "insured_absence_ccnl_not_modelled" in {i.code for i in result.issues}
+    The waiting days stay whole (130.12).  The INAIL day of the
+    impiegato is 2,813.76 / 173 x 40 / 6 x 14 / 12 = 126.50, 27 days at 60%
+    2,049.33: 2,732.44 taken off, less 130.12 and 2,049.33, are 552.99.
+    """
+    items = _items(_injury(_CNA, WorkerCategory.IMPIEGATO))
+
+    assert (items["crnz"], items["intg"]) == (Decimal("130.12"), Decimal("552.99"))
 
 
 def test_ance_takes_the_provincial_its_into_the_base() -> None:

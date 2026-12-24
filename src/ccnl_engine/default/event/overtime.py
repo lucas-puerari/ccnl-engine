@@ -24,6 +24,7 @@ FROM_CCNL = (
 
 #: Classification of the yearly facts of an overtime event.
 OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
+    "CallBackEvent.at_night": absence_is_fact("a call answered by day"),
     "OvertimeEvent.hourly_rate": absence_is_fact(FROM_CCNL),
     "OvertimeEvent.non_occasional": absence_is_fact(OCCASIONAL),
     "OvertimeEvent.banked": absence_is_fact(
@@ -69,7 +70,9 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "unknown turnista status: the overtime takes the bands of the non "
         "turnisti; an event in the regime of the quote esenti in a firm up to "
-        "the CCNL headcount has a missing_fact in_periodic_shift",
+        "the CCNL headcount has a missing_fact in_periodic_shift, and overtime "
+        "the CCNL pays at another rate to the turnisti (Telecomunicazioni art. "
+        "30, at night) the issue overtime_shift_status_unknown",
     ),
     "OvertimeEvent.supplementary_hours_before": requires_fact(
         "overtime",

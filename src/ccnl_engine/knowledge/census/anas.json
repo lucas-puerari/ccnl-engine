@@ -658,11 +658,20 @@
         "section": "Art. 101"
       },
       "discriminant": "four_bands",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[level-A1]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[level-A]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_vertical_part_time",
@@ -1258,11 +1267,13 @@
         "section": "Art. 36 c. 2"
       },
       "discriminant": "sunday_substituted_rest",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands[5]",
+      "rule": "src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle adds a 65% Sunday premium where Art. 36 calls Sunday ordinary with substitute rest; correct the conflict. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_the_ordinary_sunday_is_a_working_day"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sunday_holiday_worked_65_85_percent",
@@ -1273,11 +1284,14 @@
         "section": "Art. 102 c. 1"
       },
       "discriminant": "worked_65_85_percent",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands[1:3]",
+      "rule": "src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_holiday_hour_of_anas_holds_the_thirteenth[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_holiday_hour_of_anas_holds_the_thirteenth[night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "supplementary_pension_contractual_1_percent",

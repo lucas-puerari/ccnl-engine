@@ -20,6 +20,7 @@ if TYPE_CHECKING:
 
     from ccnl_engine.balance.models import PeriodState
     from ccnl_engine.calendar.payment.models import PaymentId
+    from ccnl_engine.compensation.change.stretch.models import MonthChains
     from ccnl_engine.compensation.element.types import (
         ApprenticeshipScaling,
         MonthlyPayChain,
@@ -37,6 +38,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.agreement.services import RunContract
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.period.requests import PeriodCalculationRequest
+    from ccnl_engine.regime.room.rules import SubstituteRoom
     from ccnl_engine.variable_pay.models import VariablePayRules
     from ccnl_engine.withholding.schedule.models import (
         WithholdingPosition,
@@ -60,8 +62,7 @@ class RunContext:
         withholding: Position of the payment in the schedule: the slots it
             leaves unpaid and whether it settles the conguaglio.
         worker_category: Canonical category of the worker.
-        chain: Pay chain of the run, adjusted for an extra month or
-            prorated for a partly employed month.
+        chain: Pay chain of the run: an extra month or part of a month.
         apprenticeship: Percentage scaling of a percentage apprenticeship,
             ``None`` for any other contract or track.
         payment: The payment the calculation closes: its run and date.
@@ -76,11 +77,12 @@ class RunContext:
         proration: Payable part of the month of a regular run.
         settlements: Ratei the run liquidates at the termination of the
             employment, paid as extra-month earnings.
-        full_time_chain: Pay chain of a fully employed regular month at full
-            time, which the CCNL hourly base divides by its full-time divisor.
+        full_time_chain: The same at full time, the CCNL hourly base.
+        month_chains: Both, with the chain of each stretch of the month.
         completed_apprentice: The apprentice of a run after the training;
             ``contribution_apprentice`` the one whose rates the run charges.
         funds: Contractual funds, then ``renewal`` regime on the minimo, of the run.
+        substitute_room: Bound of the pay taxed apart, ``None`` when none binds.
     """
 
     request: PeriodCalculationRequest
@@ -103,10 +105,12 @@ class RunContext:
     proration: RunProration
     settlements: tuple[ExtraMonthAccrual, ...]
     full_time_chain: MonthlyPayChain
+    month_chains: MonthChains
     completed_apprentice: Apprentice | None = None
     contribution_apprentice: Apprentice | None = None
     funds: FundOutcome | None = None
     renewal: RenewalMinimumAssessment | None = None
+    substitute_room: SubstituteRoom | None = None
 
     @property
     def fiscal_year(self) -> int:

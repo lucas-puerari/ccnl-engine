@@ -438,6 +438,53 @@
         "findings": [
           "4 October searched on 23 December 2026: the print of July 2025 (PDF p. 29, sha256 97354718...) has a closed list of holidays without it."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-quadri-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 6 (PDF p. 7), 14, 15 (p. 20 to 22) and 19 (p. 25), page images: overtime and function allowance of the quadri, overtime on Sundays.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "levels[*].fixed_allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+            "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+          }
+        ],
+        "findings": [
+          "Art. 15 gives the quadri no pay past the normal hours: the levels 1/2 and 1/3 took the 30% and 50% with the hour. On Sundays and holidays the last paragraph leaves them the premium alone and the rest day.",
+          "Overtime on a Sunday took the weekday 30%: lett. c) counts Sundays as festive, 50%, and 70% at night.",
+          "The last paragraph does not take the hour out of festive overtime with no rest: art. 14 pays the hours worked on a holiday with the premium. The premium alone is paid for the ordinary hours whose event states the rest; the weekly rest moved to another day does not repay overtime hours.",
+          "The 13% of art. 19 waited for the caller to state the role quadro, and could be stated at 1/4 and 1/5: art. 6 has quadri at 1/2 and 1/3 only, so those levels take it always and the others never."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-organizzazioni-allevatori-aia-contract-week",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The working week and the hourly divisor, PDF pages 25 and 31, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.normal_week",
+          "parameters.hourly_divisor"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Allevatori_2023_2026.pdf",
+            "sha256": "9735471887e7c754e169f7e1e4b9d2888d0dd4d099ca8f805569b5a20ca3d705"
+          }
+        ],
+        "findings": [
+          "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours."
+        ]
       }
     ]
   },
@@ -816,7 +863,6 @@
               }
             ]
           },
-          "role": "quadro",
           "percentage_rate": "0.13",
           "percentage_include_seniority": true,
           "provenance": {
@@ -833,16 +879,16 @@
               "section": "Article 19 - Special allowances",
               "quote": "Ai Quadri è riconosciuta una indennità di funzione a partire da un minimo nazionale del 13% della retribuzione mensile per 14 mensilità, che si intende compensativa dell’eventuale maggiore gravosità di orario connessa alla funzione espletata."
             },
-            "transformation": "Minimum 13% of monthly remuneration for each area 1 Quadro, including accrued seniority under Article 16 (p. 22); paid for 14 months under Articles 17 and 19 (pp. 24-25), and included in TFR remuneration under Article 39 (p. 41). Individual amounts above the national minimum are supplied as individual elements. The zero monthly value is a calculation placeholder, not a contractual amount.",
+            "transformation": "Art. 6 (p. 7) gives the qualification of Quadro to the Capi Servizio Centrali (level 2) and the Capi Servizio (level 3) of area 1, and to nobody at the levels 4 and 5 (Collaboratori Esperti, Funzionari): the level says who takes the allowance. Minimum 13% of monthly remuneration for each area 1 Quadro, including accrued seniority under Article 16 (p. 22); paid for 14 months under Articles 17 and 19 (pp. 24-25), and included in TFR remuneration under Article 39 (p. 41). Individual amounts above the national minimum are supplied as individual elements. The zero monthly value is a calculation placeholder, not a contractual amount.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-11-09T23:05:12Z",
               "effective_from": "2025-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-09T23:05:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
               "verification_status": "verified",
-              "review_id": "2026-11-10-ai-quadri-function-allowance"
+              "review_id": "2026-12-23-ai-quadri-overtime"
             }
           }
         }
@@ -980,7 +1026,6 @@
               }
             ]
           },
-          "role": "quadro",
           "percentage_rate": "0.13",
           "percentage_include_seniority": true,
           "provenance": {
@@ -997,16 +1042,16 @@
               "section": "Article 19 - Special allowances",
               "quote": "Ai Quadri è riconosciuta una indennità di funzione a partire da un minimo nazionale del 13% della retribuzione mensile per 14 mensilità, che si intende compensativa dell’eventuale maggiore gravosità di orario connessa alla funzione espletata."
             },
-            "transformation": "Minimum 13% of monthly remuneration for each area 1 Quadro, including accrued seniority under Article 16 (p. 22); paid for 14 months under Articles 17 and 19 (pp. 24-25), and included in TFR remuneration under Article 39 (p. 41). Individual amounts above the national minimum are supplied as individual elements. The zero monthly value is a calculation placeholder, not a contractual amount.",
+            "transformation": "Art. 6 (p. 7) gives the qualification of Quadro to the Capi Servizio Centrali (level 2) and the Capi Servizio (level 3) of area 1, and to nobody at the levels 4 and 5 (Collaboratori Esperti, Funzionari): the level says who takes the allowance. Minimum 13% of monthly remuneration for each area 1 Quadro, including accrued seniority under Article 16 (p. 22); paid for 14 months under Articles 17 and 19 (pp. 24-25), and included in TFR remuneration under Article 39 (p. 41). Individual amounts above the national minimum are supplied as individual elements. The zero monthly value is a calculation placeholder, not a contractual amount.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-11-09T23:05:12Z",
               "effective_from": "2025-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-09T23:05:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
               "verification_status": "verified",
-              "review_id": "2026-11-10-ai-quadri-function-allowance"
+              "review_id": "2026-12-23-ai-quadri-overtime"
             }
           }
         }
@@ -1131,50 +1176,7 @@
           }
         ]
       },
-      "fixed_allowances": [
-        {
-          "code": "QUADRI_FUNCTION",
-          "description": "National minimum function allowance for area 1 Quadri",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2025-01-01",
-                "valid_until": null,
-                "value": "0"
-              }
-            ]
-          },
-          "role": "quadro",
-          "percentage_rate": "0.13",
-          "percentage_include_seniority": true,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "aia-ccnl-2023-accordo-2024",
-                "title": "Collective agreement for livestock breeders’ organisations, 2023-2026",
-                "kind": "associazione",
-                "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
-                "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
-              },
-              "page": "25",
-              "section": "Article 19 - Special allowances",
-              "quote": "Ai Quadri è riconosciuta una indennità di funzione a partire da un minimo nazionale del 13% della retribuzione mensile per 14 mensilità, che si intende compensativa dell’eventuale maggiore gravosità di orario connessa alla funzione espletata."
-            },
-            "transformation": "Minimum 13% of monthly remuneration for each area 1 Quadro, including accrued seniority under Article 16 (p. 22); paid for 14 months under Articles 17 and 19 (pp. 24-25), and included in TFR remuneration under Article 39 (p. 41). Individual amounts above the national minimum are supplied as individual elements. The zero monthly value is a calculation placeholder, not a contractual amount.",
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-09T23:05:12Z",
-              "effective_from": "2025-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-09T23:05:12Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-10-ai-quadri-function-allowance"
-            }
-          }
-        }
-      ],
+      "fixed_allowances": [],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1295,50 +1297,7 @@
           }
         ]
       },
-      "fixed_allowances": [
-        {
-          "code": "QUADRI_FUNCTION",
-          "description": "National minimum function allowance for area 1 Quadri",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2025-01-01",
-                "valid_until": null,
-                "value": "0"
-              }
-            ]
-          },
-          "role": "quadro",
-          "percentage_rate": "0.13",
-          "percentage_include_seniority": true,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "aia-ccnl-2023-accordo-2024",
-                "title": "Collective agreement for livestock breeders’ organisations, 2023-2026",
-                "kind": "associazione",
-                "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
-                "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
-              },
-              "page": "25",
-              "section": "Article 19 - Special allowances",
-              "quote": "Ai Quadri è riconosciuta una indennità di funzione a partire da un minimo nazionale del 13% della retribuzione mensile per 14 mensilità, che si intende compensativa dell’eventuale maggiore gravosità di orario connessa alla funzione espletata."
-            },
-            "transformation": "Minimum 13% of monthly remuneration for each area 1 Quadro, including accrued seniority under Article 16 (p. 22); paid for 14 months under Articles 17 and 19 (pp. 24-25), and included in TFR remuneration under Article 39 (p. 41). Individual amounts above the national minimum are supplied as individual elements. The zero monthly value is a calculation placeholder, not a contractual amount.",
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-09T23:05:12Z",
-              "effective_from": "2025-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-09T23:05:12Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-10-ai-quadri-function-allowance"
-            }
-          }
-        }
-      ],
+      "fixed_allowances": [],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2455,7 +2414,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "b6513ffb15e817dceccfd7b622362416edcd920a61a2bc967f1fa2c8fca8b3b6",
+    "source_hash": "943f947ababc4ca5b27bb397971ce640bf40a0c74fd30a5a5e86968974fd6587",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2504,7 +2463,20 @@
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
             }
-          }
+          },
+          "levels": [
+            "1/4",
+            "1/5",
+            "2/1",
+            "2/2",
+            "2/3",
+            "2/4A",
+            "2/4B",
+            "2/5",
+            "2/6",
+            "3/1",
+            "3/2"
+          ]
         },
         {
           "code": "OT_NOTTURNO",
@@ -2547,7 +2519,20 @@
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
             }
-          }
+          },
+          "levels": [
+            "1/4",
+            "1/5",
+            "2/1",
+            "2/2",
+            "2/3",
+            "2/4A",
+            "2/4B",
+            "2/5",
+            "2/6",
+            "3/1",
+            "3/2"
+          ]
         },
         {
           "code": "OT_FESTIVO",
@@ -2564,7 +2549,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -2589,8 +2575,22 @@
               "verified_at": "2026-12-19T20:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
-            }
-          }
+            },
+            "transformation": " Art. 15 c. 1 lett. c) counts the Sundays as festive, so overtime on a Sunday takes this rate and not the weekday one. The last paragraph gives 'le sole maggiorazioni' with a compensatory rest day: read for the hours that rest is given for, which a HolidayWorkEvent of the kinds SUNDAY and HOLIDAY_COMPENSATORY_REST pays without the hour. The weekly rest on another day of a SUNDAY overtime event is the ordinary rest of the week, not a day given for these hours, which stay past the weekly ones: they keep the hour. Read for every hour on a holiday, it would pay the overtime at the premium alone, a third of the amount for the day hours."
+          },
+          "levels": [
+            "1/4",
+            "1/5",
+            "2/1",
+            "2/2",
+            "2/3",
+            "2/4A",
+            "2/4B",
+            "2/5",
+            "2/6",
+            "3/1",
+            "3/2"
+          ]
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -2607,7 +2607,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -2632,8 +2633,169 @@
               "verified_at": "2026-12-19T20:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
+            },
+            "transformation": " Art. 15 c. 1 lett. c) counts the Sundays as festive, so overtime on a Sunday takes this rate and not the weekday one. The last paragraph gives 'le sole maggiorazioni' with a compensatory rest day: read for the hours that rest is given for, which a HolidayWorkEvent of the kinds SUNDAY and HOLIDAY_COMPENSATORY_REST pays without the hour. The weekly rest on another day of a SUNDAY overtime event is the ordinary rest of the week, not a day given for these hours, which stay past the weekly ones: they keep the hour. Read for every hour on a holiday, it would pay the overtime at the premium alone, a third of the amount for the day hours."
+          },
+          "levels": [
+            "1/4",
+            "1/5",
+            "2/1",
+            "2/2",
+            "2/3",
+            "2/4A",
+            "2/4B",
+            "2/5",
+            "2/6",
+            "3/1",
+            "3/2"
+          ]
+        },
+        {
+          "code": "OT_QUADRI",
+          "description": "Quadri: no pay for overtime on a working day or at night (art. 15)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-11-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday",
+            "night"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aia-ccnl.pdf",
+                "title": "CCNL Organizzazioni degli Allevatori 14 novembre 2023 (AIA)",
+                "kind": "associazione",
+                "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+                "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+              },
+              "page": "22",
+              "section": "Art. 15 - Lavoro straordinario",
+              "quote": "Il lavoro svolto dai Quadri oltre il normale orario di lavoro non dà diritto al compenso per il lavoro straordinario non essendo detto personale strettamente legato all’orario di lavoro."
+            },
+            "transformation": "Art. 6 (p. 7) puts the quadri, the Capi Servizio, at the levels 2 and 3 of area 1 and nobody else there, so the level says it. No pay past the normal hours (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:28:35Z",
+              "effective_from": "2023-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
             }
-          }
+          },
+          "levels": [
+            "1/2",
+            "1/3"
+          ],
+          "hour_paid": false
+        },
+        {
+          "code": "OT_FESTIVO_QUADRI",
+          "description": "Quadri: the 50% alone on Sundays and holidays (art. 15, last paragraph)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-11-01",
+                "valid_until": null,
+                "value": "0.5"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aia-ccnl.pdf",
+                "title": "CCNL Organizzazioni degli Allevatori 14 novembre 2023 (AIA)",
+                "kind": "associazione",
+                "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+                "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+              },
+              "page": "21, 22",
+              "section": "Art. 15 - Lavoro straordinario",
+              "quote": "I dipendenti che prestano la propria opera nei giorni festivi sia in sede che in trasferta avranno diritto alle sole maggiorazioni di cui al 5° comma e al giorno di riposo compensativo."
+            },
+            "transformation": "The paragraph speaks of every employee, so the quadri keep the festive premiums, without the hour, which the paragraph before excludes, and with the rest day, which the engine does not keep.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:28:35Z",
+              "effective_from": "2023-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "1/2",
+            "1/3"
+          ],
+          "hour_paid": false
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_QUADRI",
+          "description": "Quadri: the 70% alone at night on Sundays and holidays (art. 15, last paragraph)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-11-01",
+                "valid_until": null,
+                "value": "0.7"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aia-ccnl.pdf",
+                "title": "CCNL Organizzazioni degli Allevatori 14 novembre 2023 (AIA)",
+                "kind": "associazione",
+                "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+                "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+              },
+              "page": "21, 22",
+              "section": "Art. 15 - Lavoro straordinario",
+              "quote": "I dipendenti che prestano la propria opera nei giorni festivi sia in sede che in trasferta avranno diritto alle sole maggiorazioni di cui al 5° comma e al giorno di riposo compensativo."
+            },
+            "transformation": "The paragraph speaks of every employee, so the quadri keep the festive premiums, without the hour, which the paragraph before excludes, and with the rest day, which the engine does not keep.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:28:35Z",
+              "effective_from": "2023-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "1/2",
+            "1/3"
+          ],
+          "hour_paid": false
         }
       ],
       "hourly_base_provenance": {
@@ -2786,7 +2948,43 @@
             }
           }
         }
-      ]
+      ],
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "38"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "filctem-ccnl-elettrico-2025",
+              "title": "CCNL Elettrico 11 febbraio 2025, testo integrale",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Allevatori_2023_2026.pdf",
+              "sha256": "9735471887e7c754e169f7e1e4b9d2888d0dd4d099ca8f805569b5a20ca3d705"
+            },
+            "page": "25",
+            "section": "Art. 11",
+            "quote": "L'orario di lavoro è di 38 ore settimanali."
+          },
+          "transformation": "The contractual week, for the INAIL daily base of a run that states none. The hour is the month over \"il numero medio di ore di lavoro che il dipendente è tenuto ad eseguire mensilmente\" (p. 31): 38 x 52 / 12 = 164.67. For the Tecnici di gestione aziendale the text adds that the hours follow the discontinuous work (p. 26) and gives no other number. The CCNL prints one divisor for everybody: a run that states another full-time week keeps it, for the overtime hour as before, and takes that week for the INAIL base.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T00:03:22Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T00:03:22Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-organizzazioni-allevatori-aia-contract-week"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -3042,7 +3240,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 fb04d8d5574ccf022d9c2e21eceb822a3d1ac31d4afed27bece2e423f5da06f2)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.aia.it/download/ccnl/?wpdmdl=1787, sha256 0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528)."
       }
     },
     "capability_basis": {

@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
 from ccnl_engine.employer.inputs import EmployerProfile
+from ccnl_engine.employment.category.models import roles_with_category
 from ccnl_engine.employment.fact.inputs import (
     ContributableHours,
     PublicEndOfService,
@@ -98,13 +99,12 @@ class PeriodCalculationRequest:
             a domestic CCNL, the part time below ``full_time_weekly_hours``.
         contributable_hours: Hours worked and paid subject to INPS
             contributions (domestic CCNLs).  ``ordinary_hours_worked``: the
-            ordinary hours worked, for a CCNL with ``hourly_pay`` and Prevedi;
-            ``paid_holiday_days`` separately counts eligible paid holidays.
+            ordinary hours worked, for ``hourly_pay`` and Prevedi, by month in
+            ``earlier_ordinary_hours``; ``paid_holiday_days`` the paid holidays.
         full_time_weekly_hours: Full-time weekly hours, at least ``weekly_hours``;
             ``full_time_week_days`` its days, 5 or 6; ``rota`` a guard's rota.
-        qualifying_shifts: Worker in a rotation of at least 15 weekly shifts
-            including nights and/or weekends; ``None`` when unknown;
-            ``weekly_shifts`` the number of its weekly shifts.
+        qualifying_shifts: Worker in a rotation of at least 15 ``weekly_shifts``
+            including nights and/or weekends; ``None`` when unknown.
         work_pattern: Vertical or mixed part time: weekday hours summing to
             ``weekly_hours`` and the months worked.  A regular or termination run of a
             month not worked posts no monthly pay, and the months not worked accrue no
@@ -116,17 +116,16 @@ class PeriodCalculationRequest:
             unknown, a ``missing_fact`` blocker when the level pays on seniority.
         roles: Role codes of allowances and former-worker pay; ``None`` unknown.
         fund_opt_ins: Funds whose optional worker share the worker pays, or
-            that it joins; ``funds_joined_before`` those it was in before hiring.
+            it joins; ``funds_joined_before``, ``paid_into_fund_before``: Employment.
         presence_days: Days present at work in the month, ``site_presence_days``
             those at the work site; ``None`` means the count is missing, not zero.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
-        hourly_pay_elements: Additional hourly remuneration elements (permits,
-            a territorial extra rate), not monthly pay; ``None`` is unknown.
+        hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
         commission: Fixed part and averages of a worker paid by commission;
-            ``agreed_diaria_*``, ``service_percentage_*``: PeriodFacts.
+            ``agreed_diaria_*``, ``service_percentage_*``, ``holidays_as_permit``:
+            PeriodFacts.
         category: Worker category declared on the employment.  ``None``
-            takes the category fixed by the level, if any.  Must match the
-            level's category when the level fixes one, and is required when
+            takes the one the level fixes, which it must match; required when
             seniority increments for the level differ by category.
         withholding_schedule: Withholding slots of the tax year, one per
             payment, used by the IRPEF projection and conguaglio.  A year
@@ -159,14 +158,13 @@ class PeriodCalculationRequest:
             and the closing state keeps them in ``PeriodState.uncomputed_runs``.
         tfr_fund: TFR fund on 31 December before; ``tfr_treasury_fund``: to Tesoreria.
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
-        una_tantum_reduced_months: Full-time months of an una tantum period
-            lost to absences, part time and reduced hours; ``None`` unknown.
+        una_tantum_reduced_months: Full-time months of an una tantum period lost.
         elastic_clause_allowance: Yearly allowance in place of clause premiums.
         prior_extra_month_amount: Extra monthly pay already received beyond
             the thirteenth at entry, merit bonuses out; zero none, ``None`` unknown.
         erc_amount: Annual ERC of the CCNL grafici editoriali, if known;
             ``public_end_of_service`` the regime of a public employee.
-        union_dues_from: First month of the signed union delegation.
+        union_dues_from: First month of the union delegation, of ``union_dues_amount``.
         tax_returns: The 730-4 statements the payslips settle; the exemptions
             of the contributions and the other employment facts as on
             :class:`~ccnl_engine.employment.inputs.Employment`.
@@ -189,6 +187,7 @@ class PeriodCalculationRequest:
     weekly_hours: WeeklyHours | None = None
     contributable_hours: ContributableHours | None = None
     ordinary_hours_worked: ContributableHours | None = None
+    earlier_ordinary_hours: tuple[Decimal, ...] | None = None
     paid_holiday_days: PaidHolidayDays | None = None
     hourly_pay_elements: Decimal | None = None
     commission: CommissionFacts | None = None
@@ -208,8 +207,10 @@ class PeriodCalculationRequest:
     roles: frozenset[str] | None = None
     fund_opt_ins: frozenset[str] | None = None
     funds_joined_before: frozenset[str] | None = None
+    paid_into_fund_before: bool | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
+    holidays_as_permit: tuple[str, ...] = ()
     meal_benefit_days: int | None = None
     individual_elements: tuple[IndividualElement, ...] = ()
     category: WorkerCategory | None = None
@@ -234,6 +235,7 @@ class PeriodCalculationRequest:
     public_end_of_service: PublicEndOfService | None = None
     personal_withholdings: tuple[PersonalWithholding, ...] = ()
     union_dues_from: date | None = None
+    union_dues_amount: Decimal | None = None
     tax_returns: tuple[Form730Settlement, ...] = ()
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None
@@ -259,6 +261,7 @@ class PeriodCalculationRequest:
             "holiday_company_offset",
             "una_tantum_reduced_months",
             "elastic_clause_allowance",
+            "union_dues_amount",
         ):
             require_decimal(
                 getattr(self, name),
@@ -286,15 +289,11 @@ class PeriodCalculationRequest:
             self.opening_state,
             self.withholding_schedule,
         )
-        object.__setattr__(self, "opening_state", self._stated_opening())
+        object.__setattr__(self, "opening_state", stated_opening(self))
 
-    def _stated_opening(self) -> PeriodState:
-        """Return the opening state with the stated base of other employers.
-
-        Returns:
-            ``opening_state``, with the INPS base of other employments of
-            ``current_year`` when it is of the competence year.
-        """
-        return stated_opening(self)
+    @property
+    def held_roles(self) -> frozenset[str]:
+        """The roles stated, with the one the stated category stands for."""
+        return roles_with_category(self.roles, self.category)
 
     _field_specs = period_field_specs

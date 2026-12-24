@@ -31,6 +31,14 @@ with its provenance:
   that deducts unworked hours in proportion to the working hours of the
   month. Sick days use the same divisor.
 
+These weeks end with a Sunday of rest. When `Employment.weekly_rest_day` is
+another day the week ends with that day: with the rest on Monday, Monday to
+Saturday becomes Tuesday to Sunday, and Monday to Friday becomes Tuesday to
+Saturday. No CCNL text names the second free day of such a week; the engine
+takes the day before the rest. The same days count in a hire, a termination, a
+promotion inside the month, a sickness, an injury and the leaves an insurer
+pays.
+
 Each pay component is prorated and rounded on its own, after the part-time
 ratio, and never above one monthly pay (2 March 2026, a Monday after a
 Sunday 1st, pays the whole of March). The `base_salary` decision has reason
@@ -53,6 +61,23 @@ part time (`Employment.work_pattern`) posts no monthly pay either: reason
 `vertical_part_time_month_not_worked`, amount 0.00 and input
 `month_worked=false`.
 Extra-month runs follow the accrual rule below.
+
+A month whose hours or level change on a day other than the first pays each
+stretch for its payable days. What is due at the end of the employment (the
+leave left, the notice) takes the pay of the last stretch, and a holiday on a
+Sunday the pay in force on its day, never the mean of the month. Two
+exceptions for the ferie: those left after a lower pay keep the mean, unless
+the CCNL values them at the hours they matured at (Logistica art. 56), and
+those taken beyond the accrual are withheld at the lowest pay of the month.
+
+A sickness, a work injury and a leave are deducted and paid at the pay of
+their days: the two sides of one that crosses the change are paid apart, like
+one that crosses two months, and the items of the later side name its first
+day (`_from_16`). Overtime, night work, an unpaid absence, a day of electoral
+duty and a trip take the pay of their day. The bound on what the leaves without
+employer pay take off counts each day left at the pay of its side. A month
+without a day worked keeps the mean, so that nothing of it is left, with the
+notice `month_of_a_change_at_mean_pay`.
 
 A CCNL whose data define no daily quota (no `absence_rules`, or `by_hourly`
 without `daily_hours` or an hourly divisor in force) never pays the month in
@@ -126,6 +151,9 @@ employment dates and never from the runs already closed:
   - with no history (the zero state, or a state without windows) the run
     counts from the employment dates only: the absences and hours of the
     earlier months are not known;
+- the days of a sickness past the months the post is kept for accrue no extra
+  month where the CCNL says so (`SicknessCumulation.extra_months_within_comporto`;
+  Commercio, operatori di vendita, protocol art. 17);
 - when the employment ends before an extra month's payment month, the ratei
   accrued up to the termination are paid on the last regular run as
   `extra_month_earning` items (ordinary IRPEF, INPS and TFR base). A

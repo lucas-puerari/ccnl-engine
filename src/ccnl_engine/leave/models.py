@@ -4,8 +4,7 @@ The ferie days of a year (:class:`LeaveRules`) are read by every CCNL file.
 A CCNL whose text was read for the accrual also states how the days accrue
 month by month (:class:`FerieAccrual`), the hours of each permit bucket
 (:class:`PermitRules`) and the basis of the indemnity for the leave left
-at the end of the employment (:class:`LeaveTermination`); a CCNL without
-them accrues nothing and pays no residual leave (fail closed).
+at the end (:class:`LeaveTermination`); without them nothing accrues nor is paid.
 """
 
 from __future__ import annotations
@@ -20,6 +19,7 @@ from ccnl_engine.employment.rota.inputs import Rota  # noqa: TC001
 from ccnl_engine.leave.bank.models import OvertimeBank  # noqa: TC001
 from ccnl_engine.leave.deadline.models import PermitDeadline  # noqa: TC001
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits  # noqa: TC001
+from ccnl_engine.leave.hours.models import PeriodHours  # noqa: TC001
 from ccnl_engine.leave.permit.models import PermitRules  # noqa: TC001
 from ccnl_engine.leave.types import LeaveBucket, MonthCredit
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
@@ -42,13 +42,13 @@ class LeaveEntitlementTier(BaseModel):
     """One seniority-gated leave entitlement tier.
 
     When ``service_months_min`` months of service have elapsed, the worker
-    is entitled to ``annual_days`` paid leave days per year. Tiers are
-    evaluated in descending order of ``service_months_min``; the first
-    matching tier wins. Use :class:`LeaveRules.default_annual_days` as
-    the fallback when no tier matches or seniority is unknown.
+    is entitled to ``annual_days`` paid leave days per year; the highest tier
+    reached wins, else :attr:`LeaveRules.default_annual_days`.
     ``valid_from`` and ``valid_until`` (exclusive) bound the dates a tier is
     in force (Funzioni Centrali: the 26 days of the first three years end
     on 31 December 2026); ``None`` leaves that side open.
+    A ``role`` keeps a tier for its holders, before the others (Metalmeccanica,
+    first-level annex art. 7: "30 giorni lavorativi fino a 16 anni compiuti").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -57,6 +57,7 @@ class LeaveEntitlementTier(BaseModel):
     annual_days: Decimal = Field(gt=Decimal(0))
     valid_from: date | None = None
     valid_until: date | None = None
+    role: str | None = None
 
     def in_force(self, day: date) -> bool:
         """Return whether the tier applies on ``day``.
@@ -102,9 +103,10 @@ class LeaveTermination(BaseModel):
             over the hourly divisor of the CCNL).  ``False`` when the text
             read gives no basis for them: they are not paid.
         ferie_in_tfr: Whether the indemnity of the ferie enters the TFR base
-            by the CCNL (Commercio art. 253 leaves out the "indennità
-            sostitutiva di ferie", not that of the permits); ``None``
-            follows the policy of the pay item.
+            by the CCNL (Commercio art. 253 leaves it out, not the permits);
+            ``None`` follows the policy of the pay item.
+        permits_in_tfr: The same for the permits left, past a deadline too (ANCE
+            impiegati art. 72); a bank of hours follows its own ``in_tfr``.
         provenance: Source of the basis.
         excess_recovery: The clause that lets the employer withhold the ferie
             taken beyond the accrual at the end (Autoscuole art. 22 c. 7:
@@ -116,6 +118,7 @@ class LeaveTermination(BaseModel):
     ferie_divisor: Decimal | None = Field(default=None, gt=_ZERO)
     permits_hourly: bool
     ferie_in_tfr: bool | None = None
+    permits_in_tfr: bool | None = None
     provenance: RuleProvenance | None = None
     excess_recovery: RuleProvenance | None = None
 
@@ -179,21 +182,19 @@ class RotaLeave(BaseModel):
 class LeaveRules(BaseModel):
     """Layer 3 rules for paid leave (ferie and permessi).
 
-    ``default_annual_days`` is the contractual entitlement when no
-    seniority-gated tier matches or when seniority is unknown.
-    ``entitlement_tiers`` (optional) list tiers in any order; the engine
-    selects the one with the highest ``service_months_min`` that the
-    worker has satisfied.  ``week_days_annual_days`` replace
-    ``default_annual_days`` for the working days of the full-time week
-    (``Employment.full_time_week_days``), and their tiers the CCNL's.
-    ``ferie_accrual``, ``permits`` and
-    ``termination`` are stated for a CCNL whose accrual was read; a CCNL
-    without them accrues no leave.  ``permit_deadline`` pays the permits
-    of a year not taken by its deadline.  ``rota_annual_days`` replace
-    ``default_annual_days`` for the rota of a guard (``Employment.rota``).
-    ``flexibility`` sets the permits a flexible week earns.
-    ``banked_overtime`` is the account of the banked overtime hours
-    (``OvertimeEvent.banked``); ``None`` keeps them out of the leave.
+    ``default_annual_days`` is the entitlement when no seniority tier matches or
+    the seniority is unknown.  ``entitlement_tiers`` list tiers in any order: the
+    one with the highest ``service_months_min`` the worker has satisfied counts.
+    ``week_days_annual_days`` replace ``default_annual_days`` for the working
+    days of the full-time week (``Employment.full_time_week_days``), and their
+    tiers the CCNL's.  ``ferie_accrual``, ``permits`` and ``termination`` are
+    stated for a CCNL whose accrual was read; one without them accrues no leave.
+    ``permit_deadline`` pays the permits of a year not taken by its deadline.
+    ``rota_annual_days`` replace ``default_annual_days`` for the rota of a guard
+    (``Employment.rota``).  ``flexibility`` sets the permits a flexible week
+    earns.  ``banked_overtime`` is the account of the banked overtime hours
+    (``OvertimeEvent.banked``); ``None`` keeps them out.  ``period_hours`` pays
+    the days at the hours of the months they matured in.
 
     ``provenance`` links this rule to its CCNL article.
     """
@@ -211,6 +212,7 @@ class LeaveRules(BaseModel):
     rota_annual_days: tuple[RotaLeave, ...] = ()
     flexibility: FlexibilityPermits | None = None
     banked_overtime: OvertimeBank | None = None
+    period_hours: PeriodHours | None = None
 
     @model_validator(mode="after")
     def _distinct_buckets(self) -> Self:
@@ -245,21 +247,28 @@ class LeaveRules(BaseModel):
         bank = set() if self.banked_overtime is None else {self.banked_overtime.bucket}
         return frozenset(ferie | flex | bank | {p.bucket for p in self.permits})
 
-    def annual_days(self, service_months: int | None, day: date) -> Decimal:
+    def annual_days(
+        self,
+        service_months: int | None,
+        day: date,
+        roles: frozenset[str] | None = None,
+    ) -> Decimal:
         """Return the leave days of a year for a worker on ``day``.
 
         Returns:
-            The days of the tier in force on ``day`` with the highest
+            The days of the tier of a role among ``roles``, else those of
+            the tier in force on ``day`` with the highest
             ``service_months_min`` the worker reached, else
             ``default_annual_days``.
         """
+        current = [t for t in self.entitlement_tiers if t.in_force(day)]
+        held = [t.annual_days for t in current if roles and t.role in roles]
+        if held:
+            return max(held)
         if service_months is None:
             return self.default_annual_days
-        tiers = [
-            t
-            for t in self.entitlement_tiers
-            if t.in_force(day) and t.service_months_min <= service_months
-        ]
+        general = [t for t in current if t.role is None]
+        tiers = [t for t in general if t.service_months_min <= service_months]
         if not tiers:
             return self.default_annual_days
         return max(tiers, key=lambda t: t.service_months_min).annual_days
@@ -271,20 +280,20 @@ class LeaveRules(BaseModel):
             ``True`` when two tiers in force, or a tier and the default,
             grant different days.
         """
-        days = {t.annual_days for t in self.entitlement_tiers if t.in_force(day)}
+        tiers = [t for t in self.entitlement_tiers if t.role is None]
+        days = {t.annual_days for t in tiers if t.in_force(day)}
         return len(days | {self.default_annual_days}) > 1
 
     def settlement_in_tfr(self, bucket: LeaveBucket, *, policy: bool) -> bool:
         """Return whether the indemnity for what is left of ``bucket`` is in the TFR.
 
         Returns:
-            The rule of :attr:`termination` for the ferie, of
-            :attr:`banked_overtime` for its bucket, when the CCNL states one,
-            else ``policy``, the treatment of the pay item.
+            The CCNL rule, else ``policy``, the treatment of the pay item.
         """
-        rule = None
-        if bucket is LeaveBucket.FERIE and self.termination is not None:
-            rule = self.termination.ferie_in_tfr
+        rule, end = None, self.termination
+        if end is not None:
+            permit = bucket is not LeaveBucket.FERIE
+            rule = end.permits_in_tfr if permit else end.ferie_in_tfr
         bank = self.banked_overtime
         if bank is not None and bucket is bank.bucket:
             rule = bank.in_tfr

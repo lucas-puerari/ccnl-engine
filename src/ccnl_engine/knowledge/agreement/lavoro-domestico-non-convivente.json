@@ -84,7 +84,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SINGLE PERIOD 2026-01-01. Pre-2026 tranches out of scope. Post-2026 CCNL 2025-2028 tranches not yet modelled: +30 on BS from Jan 2027, +15 from Jan 2028, +15 from Sep 2028 (other levels proportional — exact amounts require official ASSINDATCOLF/DOMINA table for those periods).",
+        "text": "SINGLE PERIOD 2026-01-01. Pre-2026 tranches out of scope. Post-2026 CCNL 2025-2028 tranches not yet modelled: art. 55 c. 1 gives an amount to live-in BS only, +30 from Jan 2027, +15 from Jan 2028, +15 from Sep 2028 (BS of this file and every other level in proportion — exact amounts require official ASSINDATCOLF/DOMINA table for those periods).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -144,7 +144,7 @@
       },
       {
         "kind": "info",
-        "text": "SICKNESS (Art. 27): INPS pays no indemnity to domestic workers; the employer pays 50% of the retribuzione globale di fatto up to the third day and 100% from the fourth, for at most 8, 10 or 15 days in the 365 days that end on the sick day, within a comporto of 10, 45 or 180 days, for up to 6 months of seniority, up to 2 years and over 2 years. A sick day is a thirtieth of the monthly pay (chiarimento a verbale 2)."
+        "text": "SICKNESS (Art. 27): INPS pays no indemnity to domestic workers; the employer pays 50% of the retribuzione globale di fatto up to the third day and 100% from the fourth, for at most 8, 10 or 15 days in the 365 days that end on the sick day, within a comporto of 10, 45 or 180 days, for up to 6 months of seniority, up to 2 years and over 2 years. A sick day is a thirtieth of the monthly pay (chiarimento a verbale 2). The tredicesima accrues only within that comporto (Art. 39 c. 3: 'nei limiti del periodo di conservazione del posto'), as in an injury."
       },
       {
         "kind": "simplification",
@@ -189,11 +189,11 @@
       },
       {
         "kind": "info",
-        "text": "Art. 34 cc. 3, 4 and 7: the caller states the baby-sitter-under-six, multiple non-self-sufficient persons and valid UNI 11766:2019 certification roles. Hourly allowances use paid hours stated by the caller; certification is EUR 30.27 monthly, without hourly conversion. Individual superminimi or other better treatment must be stated net of any absorption."
+        "text": "Art. 34 cc. 3, 4 and 7: the caller states the baby-sitter-under-six, multiple non-self-sufficient persons and valid UNI 11766:2019 certification roles. Hourly allowances use paid hours stated by the caller; certification is EUR 30.27 monthly, without hourly conversion. Individual superminimi or other better treatment must be stated net of any absorption. The baby-sitter allowance is paid once, the hourly amount of Tabella H, whatever the number of children: c. 3 speaks of 'ciascun bambino assistito', and the other reading pays it twice for two children under six."
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. The terms of c. 1 double for a dismissal before the 31st day after the maternity leave (c. 2, NoticeIndemnityEvent.maternity_leave_ended_on). A worker housed with the family in an independent dwelling of the employer (Employment.service_lodging) has 30 days up to one year and 60 beyond (c. 3). A worker first hired from another region (role first_hire_other_region) has 3 days within the probation (art. 12 c. 4). A resignation in the protected period owes no notice either way (art. 25 c. 5). The service counts a fraction of a month of 15 days or more as a whole month and drops a shorter one (chiarimento a verbale 4): 60 months and 10 days is 5 years, 60 months and 20 days is beyond.",
+        "text": "TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. The terms of c. 1 double for a dismissal before the 31st day after the maternity leave (c. 2, NoticeIndemnityEvent.maternity_leave_ended_on). A worker housed with the family in an independent dwelling of the employer (Employment.service_lodging) has 30 days up to one year and 60 beyond (c. 3). A worker first hired from another region (role first_hire_other_region) has 3 days within the probation (art. 12 c. 4). A resignation in the protected period owes no notice (art. 25 c. 5) and has the notice indemnity of a dismissal, for the father after a paternity leave alone (D.Lgs. 151/2001 art. 55 cc. 1 and 2): a reading, since art. 25 c. 1 applies the law 'con le limitazioni ivi indicate' and art. 62 of the decree does not name art. 55. By the other nothing is owed; the run names both amounts. The service counts a fraction of a month of 15 days or more as a whole month and drops a shorter one (chiarimento a verbale 4): 60 months and 10 days is 5 years, 60 months and 20 days is beyond. The indemnity holds the rateo of the tredicesima, which Art. 40 does not name: 15 days at level B super on 40 hours are 699.47, against 645.67 without it, 53.80 less.",
         "capability": "termination_notice"
       },
       {
@@ -210,23 +210,23 @@
       },
       {
         "kind": "info",
-        "text": "TREDICESIMA IN MATERNITY AND INJURY (Art. 39 c. 3): it is due 'per la parte non liquidata dagli enti preposti'. The part in the INPS and INAIL indemnities is not known to the family, so the engine pays the tredicesima whole: an upper bound of what is owed. In maternity the INPS indemnity rests on the conventional hourly pay, which holds its share of the tredicesima (D.P.R. 1403/1971 arts. 4 and 5): 6.20 above 24 weekly hours (INPS circ. 47/2026, point 4 of part A, p. 3), below the pay of most levels, so the part left to the family is not a fixed 20%."
+        "text": "TREDICESIMA IN MATERNITY AND INJURY (Art. 39 c. 3): it accrues whole and the family pays it whole (maintainer decision of 23 December 2026 for the maternity: the clause sets no deduction, and the reading favours the worker). The other reading takes off the part in the INPS indemnity, since the tredicesima is due 'per la parte non liquidata dagli enti preposti': five months of leave of level B super on 40 hours are 538.05 as here, 207.39 by the other. That amount is an estimate: INPS pays 80% of a sixth of the weekly conventional pay (D.P.R. 1403/1971 art. 4), 6.20 an hour above 24 weekly hours (INPS circ. 47/2026, point 4 of part A, p. 3), which holds 'la quota della tredicesima mensilità' (art. 5), taken as one thirteenth of it on 26 days a month: no text gives the share. The same reading holds for an injury, whose INAIL part is not known to the family: no amount is given for the other."
       },
       {
         "kind": "info",
-        "text": "TRANSFER (Art. 32): TravelAllowanceEvent with relocation pays 20% of the global pay of the first 15 calendar days, once for the whole transfer. The refund of the travel and transport costs is not computed."
+        "text": "TRANSFER (Art. 32): TravelAllowanceEvent with relocation pays 20% of the global pay of the first 15 calendar days, once for the whole transfer. The refund of the travel and transport costs is not computed. The 15 days are thirtieths of the month (chiarimento a verbale 2): level B super on 30 hours, 96.85. The other reading counts days of 1/26, 15 days being 111.75, 14.90 more: c. 2 does not say how the day is found."
       },
       {
         "kind": "info",
-        "text": "NIGHT CARE AND RELIEF (Arts. 10, 11, 14 c. 9; Tabelle D, E, G): levels BS_NOTTE, CS_NOTTE and DS_NOTTE (night assistance, 20-8), PRESENZA_NOTTE (night presence, 21-8) and CS_RIPOSI, DS_RIPOSI (cover of the rests of the full-time carers, paid by the hour). The night levels have monthly values: state the conventional weekly hours, 48 and 30 (eight and five a day on six days); the 20% of night work does not apply to them (Art. 14 c. 6)."
+        "text": "NIGHT CARE AND RELIEF (Arts. 10, 11, 14 c. 9; Tabelle D, E, G): levels BS_NOTTE, CS_NOTTE and DS_NOTTE (night assistance, 20-8), PRESENZA_NOTTE (night presence, 21-8) and CS_RIPOSI, DS_RIPOSI (cover of the rests of the full-time carers, paid by the hour). The night levels have monthly values: state the conventional weekly hours, 48 and 30 (eight and five a day on six days); the 20% of night work does not apply to them (Art. 14 c. 6). A reading: arts. 10 c. 3 and 11 c. 3 give eight and five hours a day, for the contributions alone, and no weekly figure; the 48 and 30 hours rest on six days a week."
       },
       {
         "kind": "info",
-        "text": "HOLIDAYS OF THE HOURLY WORKER (Art. 16 c. 2): a holiday from Monday to Saturday on a day without hours pays 1/26 of the monthly pay on top of the month, for every level but the night ones; the days are read from Employment.work_pattern, and a notice says when it is missing. The month is paid at the hourly pay x the weekly hours x 52 / 12, the 'retribuzione mensile' of chiarimento a verbale 1 (PDF p. 48), which already holds the holidays on the days worked: paying them on top would count them twice. A reading: the clauses do not say that the pay by the hour is levelled over the year. By the hours of each month, with a holiday at a sixth of the week, a BS of 30 hours on five days is owed 968.50 in January 2026 (20 days of 6 hours and two holidays of 5), as here, 983.40 in March and 894.00 in February against 968.50, and 11,800.80 in the year against 11,808.25 (tredicesima and patron saint apart)."
+        "text": "HOLIDAYS OF THE HOURLY WORKER (Art. 16 c. 2): a holiday from Monday to Saturday on a day without hours pays 1/26 of the monthly pay on top of the month, for every level but the night ones; the days are read from Employment.work_pattern, and a notice says when it is missing. The month is paid at the hourly pay x the weekly hours x 52 / 12, the 'retribuzione mensile' of chiarimento a verbale 1 (PDF p. 48), which already holds the holidays on the days worked: paying them on top would count them twice. A reading: the clauses do not say that the pay by the hour is levelled over the year. By the hours of each month, with a holiday at a sixth of the week, a BS of 30 hours on five days is owed 968.50 in January 2026 (20 days of 6 hours and two holidays of 5), as here, 983.40 in March and 894.00 in February against 968.50, and 11,800.80 in the year against 11,808.25 (tredicesima and patron saint apart). A holiday on a Sunday pays 1/26 once (c. 4): 37.25 for a BS of 30 hours. The other reading adds the 1/26 of c. 2 to that of c. 4, 74.50."
       },
       {
         "kind": "info",
-        "text": "UNPAID ABSENCE (Art. 19 c. 6): AbsenceEvent with working_days deducts 1/26 of the cash pay a day, and the value of board and lodging in kind at the night levels leaves the TFR base for those days."
+        "text": "UNPAID ABSENCE (Art. 19 c. 6): AbsenceEvent with working_days deducts 1/26 of the cash pay a day, and the value of board and lodging in kind at the night levels leaves the TFR base for those days. A reading: the clause does not say whether the family still gives board and lodging. If it does, two days leave the TFR of the month 1.14 higher (199.80 x 2 / 26 / 13.5)."
       },
       {
         "kind": "info",
@@ -242,7 +242,7 @@
       },
       {
         "kind": "info",
-        "text": "PENSION FUND (Art. 52): a worker who joins Laborfonds, the fund of those who work in Trentino-Alto Adige, pays at least 0.55% of the TFR pay and the employer 1%, from the month after the enrolment, plus 2.58 EUR each once. The employer also owes the 10% solidarity contribution on its part (D.Lgs. 252/2005 art. 16 c. 1). Two limits: the fund covers that region alone, and the act that admits the domestic workers was not found (the note of the fund, filed with COVIP on 30 October 2026, cites the CCNL of 20 February 2014, not the one in force). No fund was found for the workers of the other regions, so a run that does not state the enrolment takes the worker as not enrolled."
+        "text": "PENSION FUND (Art. 52): a worker who joins Laborfonds, the fund of those who work in Trentino-Alto Adige, pays at least 0.55% of the TFR pay and the employer 1%, from the month after the enrolment, plus 2.58 EUR each once. The employer also owes the 10% solidarity contribution on its part (D.Lgs. 252/2005 art. 16 c. 1). Two limits: the fund covers that region alone, and the act that admits the domestic workers was not found (the note of the fund, filed with COVIP on 30 October 2026, cites the CCNL of 20 February 2014, not the one in force). No fund was found for the workers of the other regions, so a run that does not state the enrolment takes the worker as not enrolled. The 2.58 from January to October 2026 is inferred from the equal amounts of the sheets of July 2025 and November 2026; nothing is due for the contractual contribution alone, which this CCNL does not have. The 10% is taken on the 2.58 of the employer too: 1.70 in the month of the fee for level C super on 40 hours who joins in March 2026. A reading: art. 16 c. 1 does not name a fee, and by the other the month has 1.44."
       }
     ]
   },
@@ -654,7 +654,7 @@
           },
           "timing": "next_month",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "laborfonds-nota-costi-2026-11",
@@ -670,15 +670,15 @@
             },
             "extraction": {
               "method": "ai",
-              "extraction_timestamp": "2026-12-23T16:17:21Z",
+              "extraction_timestamp": "2026-12-23T18:15:39Z",
               "effective_from": "2026-01-01",
               "model": "claude-opus-5-6",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:17:21Z",
-              "review_id": "2026-12-23-ai-domestic-open-rows"
+              "verified_at": "2026-12-23T18:15:39Z",
+              "review_id": "2026-12-23-ai-domestic-recheck-fixes"
             },
-            "note": "The first contribution is that of the month after the enrolment ('a decorrere dal primo mese successivo all'adesione', scheda 'I destinatari e i contributi', p. 71). The sheet is in force from 1 November 2026."
+            "transformation": "January to October 2026 is inferred from equal amounts before and after: no sheet of those months was found. The sheet in force from 1 July 2025 (https://web.archive.org/web/20250717092613id_/https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf, sha256 e5f285762886dc9db2994fac1d3539848e44589af4d4e05ed719644bc86536e2, p. 1) and the accounts of 2025 (https://www.laborfonds.it/images/pdf/bilanci/IT_Bilancio2025.pdf, sha256 22a1f91953633c3a39b1c5d89e05166da69c31ed9680b65846ef9d3eabd11909, PDF p. 62) have the same 5.16, 2.58 each, as the sheet in force from 1 November 2026. The first contribution is that of the month after the enrolment ('a decorrere dal primo mese successivo all'adesione', scheda 'I destinatari e i contributi', p. 71). All three except the 'adesione determinata dal solo versamento di contributi contrattuali': art. 52 has no such contribution, so a domestic worker who joins owes the fee."
           }
         }
       }
@@ -3050,7 +3050,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "47fd1b0751f42b1e1cb0fb0061516ad3015f77caf6bd85ae321caf9798764c25",
+    "source_hash": "accd0aca215628e536d983c26843d69dfa81188111e082107a26d7d3984385fc",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -3680,7 +3680,8 @@
             "comporto_days": 180,
             "serious_comporto_days": 270
           }
-        ]
+        ],
+        "extra_months_within_comporto": true
       },
       "daily_divisor_method": "by_30",
       "provenance": {
@@ -3694,21 +3695,21 @@
             "published_on": "2025-10-28",
             "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
           },
-          "page": "37",
-          "section": "Art. 27 cc. 4-7 (Malattia)",
+          "page": "37-38, 45, 56",
+          "section": "Art. 27 cc. 4-7 (malattia); art. 39 c. 3 (tredicesima); chiarimento a verbale 2 (giorni di calendario in trentesimi)",
           "quote": "per un massimo di 8, 10, 15 giorni complessivi nell'anno [...] fino al 3° giorno consecutivo, il 50% della retribuzione globale di fatto; dal 4° giorno in poi, il 100%"
         },
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-15T12:28:35Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T18:15:39Z",
           "verification_status": "verified",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-15T12:28:35Z",
           "review_id": "2026-10-15-ai-texts-domestic"
         },
-        "transformation": "Job kept 10, 45 and 180 calendar days by seniority up to 6 months, up to 2 years and above (c. 4), counted on the 365 days from the event (c. 5); paid 8, 10 and 15 days in the year, 50% up to the third day and 100% after (c. 7). An oncological illness documented by the ASL (c. 6, SicknessEpisode.serious_illness) keeps the post 50% longer: 15, 68 and 270 days (45 x 1.5 = 67.5, the 68th day still in part within the period); the paid days of c. 7 do not change."
+        "transformation": "Job kept 10, 45 and 180 calendar days by seniority up to 6 months, up to 2 years and above (c. 4), counted on the 365 days from the event (c. 5); paid 8, 10 and 15 days in the year, 50% up to the third day and 100% after (c. 7). An oncological illness documented by the ASL (c. 6, SicknessEpisode.serious_illness) keeps the post 50% longer: 15, 68 and 270 days (45 x 1.5 = 67.5, the 68th day still in part within the period); the paid days of c. 7 do not change. Art. 39 c. 3 (PDF p. 45): 'La tredicesima mensilità matura anche durante le assenze per malattia, infortunio sul lavoro, malattia professionale e maternità, nei limiti del periodo di conservazione del posto': the sick days past the 10, 45 or 180 days, longer for an oncological illness, accrue none (extra_months_within_comporto)."
       }
     },
     "parental_hourly": {
@@ -3727,7 +3728,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://l, sha256 122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf, sha256 122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf)."
       }
     },
     "capability_basis": {
@@ -4014,20 +4015,19 @@
           "section": "Art. 40 - Risoluzione del rapporto di lavoro e preavviso",
           "quote": "per i rapporti non inferiori a 25 ore settimanali: – fino a 5 anni di anzianità presso lo stesso datore di lavoro: 15 giorni di calendario; – oltre i 5 anni di anzianità presso lo stesso datore di lavoro: 30 giorni di calendario. I suddetti termini saranno ridotti del 50% nel caso di dimissioni da parte del lavoratore. Per i rapporti inferiori alle 25 ore settimanali: – fino a 2 anni di anzianità presso lo stesso datore di lavoro: 8 giorni di calendario; – oltre i 2 anni di anzianità presso lo stesso datore di lavoro: 15 giorni di calendario."
         },
-        "transformation": "Art. 40 c. 1 by the contractual weekly hours (Employment.weekly_hours, already required for these CCNLs): from 25 hours, 15 calendar days up to 60 months of service and 30 beyond on a dismissal; the resignation halves them, 7.5 days rounded down to 7 (maintainer decision of 13 December 2026) and 15. Below 25 hours, 8 days up to 24 months and 15 beyond, for either cause. Open reading: the halving follows the table of 25 hours and more and is limited to it. A day is a thirtieth of the month (chiarimento a verbale 2: 'giorni di calendario' are thirtieths). Art. 27 c. 10 and art. 29 c. 8: sickness, work injury and occupational disease suspend the notice (suspended_by). No start day is set: the day after the act. Art. 41 does not say whether the indemnity is in the TFR base. Chiarimento a verbale 4 (PDF p. 56): 'le frazioni di mese, quando raggiungono o superano i 15 giorni di calendario, si computano a mese intero', so the service counts a part month of 15 days or more as a whole month and drops a shorter one (part_month_from_days 15). C. 2 (PDF p. 46): a dismissal received 'prima del trentunesimo giorno successivo al termine del congedo per maternità' (NoticeIndemnityEvent.maternity_leave_ended_on) has twice the terms of c. 1. C. 3: 'Per i portieri privati, custodi di villa ed altri dipendenti che usufruiscono con la famiglia di alloggio indipendente di proprietà del datore di lavoro' (Employment.service_lodging states the dwelling), 30 calendar days up to one year of service and 60 beyond, for either cause. Open readings: any dwelling stated as service_lodging counts as the independent one shared with the family; the terms hold for a resignation too and are not halved, since c. 3 sets them for both parties and the 50% closes the table of 25 hours of c. 1 (the run that withholds them names the amount of the halved terms); a dismissal just after the maternity leave does not double them, since c. 2 doubles 'i termini di preavviso di cui al comma precedente', those of c. 1. Art. 12 c. 4 (PDF p. 23): a worker hired 'come prima provenienza da altra Regione, senza avere trasferito la propria residenza', the role first_hire_other_region, dismissed in the probation without just cause has 'un preavviso di 3 giorni o, in difetto, la retribuzione corrispondente'. Resignation in the protected period: no notice by the worker (art. 25 c. 5, PDF p. 36) and no indemnity by the family. Open reading: art. 55 D.Lgs. 151/2001 gives the indemnities of a dismissal, and art. 62 c. 1 does not list it among the articles that apply to domestic work, an inference from the list; a resignation for just cause keeps the indemnity of art. 40 c. 6.",
+        "transformation": "Art. 40 c. 1 by the contractual weekly hours (Employment.weekly_hours, already required for these CCNLs): from 25 hours, 15 calendar days up to 60 months of service and 30 beyond on a dismissal; the resignation halves them, 7.5 days rounded down to 7 (maintainer decision of 13 December 2026) and 15. Below 25 hours, 8 days up to 24 months and 15 beyond, for either cause. Open reading: the halving follows the table of 25 hours and more and is limited to it. A day is a thirtieth of the month (chiarimento a verbale 2: 'giorni di calendario' are thirtieths). Art. 27 c. 10 and art. 29 c. 8: sickness, work injury and occupational disease suspend the notice (suspended_by). No start day is set: the day after the act. Art. 41 does not say whether the indemnity is in the TFR base. Chiarimento a verbale 4 (PDF p. 56): 'le frazioni di mese, quando raggiungono o superano i 15 giorni di calendario, si computano a mese intero', so the service counts a part month of 15 days or more as a whole month and drops a shorter one (part_month_from_days 15). C. 2 (PDF p. 46): a dismissal received 'prima del trentunesimo giorno successivo al termine del congedo per maternità' (NoticeIndemnityEvent.maternity_leave_ended_on) has twice the terms of c. 1. C. 3: 'Per i portieri privati, custodi di villa ed altri dipendenti che usufruiscono con la famiglia di alloggio indipendente di proprietà del datore di lavoro' (Employment.service_lodging states the dwelling), 30 calendar days up to one year of service and 60 beyond, for either cause. Open readings: any dwelling stated as service_lodging counts as the independent one shared with the family; the terms hold for a resignation too and are not halved, since c. 3 sets them for both parties and the 50% closes the table of 25 hours of c. 1 (the run that withholds them names the amount of the halved terms); a dismissal just after the maternity leave does not double them, since c. 2 doubles 'i termini di preavviso di cui al comma precedente', those of c. 1. Art. 12 c. 4 (PDF p. 23): a worker hired 'come prima provenienza da altra Regione, senza avere trasferito la propria residenza', the role first_hire_other_region, dismissed in the probation without just cause has 'un preavviso di 3 giorni o, in difetto, la retribuzione corrispondente'. Resignation in the protected period: no notice by the worker (art. 25 c. 5, PDF p. 36) and the indemnity of a dismissal by the family, not doubled. Open reading, the one favourable to the worker: art. 25 c. 1 (PDF p. 35) applies 'le norme di legge in materia di tutela e sostegno della maternità' and art. 55 c. 1 D.Lgs. 151/2001 gives 'le indennità previste da disposizioni di legge e contrattuali per il caso di licenziamento'; c. 2 extends it to 'il padre lavoratore che ha fruito del congedo di paternità', no other father. The other reading owes nothing: art. 25 c. 1 applies them 'con le limitazioni ivi indicate, salvo quanto previsto ai commi successivi', and c. 5 speaks of the notice of the worker alone; art. 62 c. 1 of the decree, which names the articles that apply to domestic work, lists 6 c. 3, 16, 17 and 22 cc. 3 and 6, not 55. The run says it on the payslip, with both amounts (notice_protected_resignation_reading). The difference is the whole indemnity: 699.47 up to five years of service at level B super on 40 hours.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-22T22:31:48Z",
+          "extraction_timestamp": "2026-12-23T18:15:39Z",
           "effective_from": "2025-11-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T04:24:01Z",
+          "verified_at": "2026-12-23T18:15:39Z",
           "verification_status": "verified",
-          "review_id": "2026-12-23-ai-domestic-recheck"
+          "review_id": "2026-12-23-ai-domestic-recheck-fixes"
         }
       },
       "part_month_from_days": 15,
-      "protected_resignation_indemnity": false,
       "doubled_after_maternity_days": 30,
       "probation_notice": {
         "role": "first_hire_other_region",
@@ -4081,7 +4081,8 @@
           ],
           "days": 60
         }
-      ]
+      ],
+      "protected_resignation_is_reading": true
     },
     "insured_absence": {
       "injury": {
@@ -4391,9 +4392,10 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "owner": "maintainer",
     "verified_cases": 0,
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-09-18-human",
@@ -5017,6 +5019,172 @@
           "work_rules.time_supplements.overtime_bands",
           "parameters.employer_funds",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-domestic-recheck-fixes",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The points a separate reading of the signed CCNL of 28 October 2025 left open: the tredicesima in a long sickness, a shared job, the resignation in the protected period and the readings not yet declared.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          {
+            "url": "https://web.archive.org/web/20250717092613id_/https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf",
+            "sha256": "e5f285762886dc9db2994fac1d3539848e44589af4d4e05ed719644bc86536e2"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf",
+            "sha256": "7d1db1f68c0d6ca97988cd260a71c3dddd5ff473df76d2cc498286cc15ad99d9"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/bilanci/IT_Bilancio2025.pdf",
+            "sha256": "22a1f91953633c3a39b1c5d89e05166da69c31ed9680b65846ef9d3eabd11909"
+          }
+        ],
+        "findings": [
+          "Art. 39 c. 3 ends the tredicesima with the job protection in a sickness as in an injury: the sick days past the comporto accrued it.",
+          "Art. 25 c. 1 with D.Lgs. 151/2001 art. 55 c. 1 gives the resignation in the protected period the notice indemnity; by the other reading, applied until now, art. 62 c. 1 does not list art. 55 and nothing is owed.",
+          "Readings declared with both amounts: the days of a transfer, the rateo in the notice indemnity, board and lodging, the allowances of art. 34.",
+          "The fee of Laborfonds, 2.58 each, rested on the sheet in force from 1 November 2026: the sheet in force from 1 July 2025 (p. 1, an Internet Archive copy) and the accounts of 2025 (PDF p. 62), read as page images, have the same amount. The months between are inferred.",
+          "Pages 22, 32, 36, 38, 40, 41, 45, 46 and 56 of the CCNL read as page images, the others from its text; arts. 55 and 62 of the decree on Normattiva, text in force (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-03-26;151~art55).",
+          "The 30.00 of January 2027 is the increase of live-in level BS alone (art. 55 c. 1): the note gave it to the BS of this file too."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.notice",
+          "parameters.employer_funds",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-domestic-blind-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model in eleven parts, each with its pages of the CCNL and the laws, and no value of this file: hours; night and special work; holidays and leave; absences; end of the job; pay and allowances; contributions; pension fund and 2027; sickness and notice; other readings; the sum on joining the fund. Each difference was then read on the page image by the process that keeps this file.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "levels",
+          "parameters.employer_funds",
+          "parameters.seniority_increments",
+          "work_rules.absence_rules",
+          "work_rules.insured_absence",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.presence_work",
+          "work_rules.sickness_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.tfr_advance",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.travel_allowance"
+        ],
+        "outcome": "corrected",
+        "rechecks": [
+          "2026-12-16-ai-domestic-notice",
+          "2026-12-22-ai-domestic-rest-injury-leave",
+          "2026-12-22-ai-domestic-direct-benefits",
+          "2026-12-23-ai-domestic-night-tables",
+          "2026-12-23-ai-domestic-recheck",
+          "2026-12-23-ai-domestic-tfr-tax",
+          "2026-12-23-ai-domestic-tfr-advance",
+          "2026-12-23-ai-domestic-presence-work",
+          "2026-12-23-ai-domestic-supplement-tfr",
+          "2026-12-23-ai-domestic-open-rows",
+          "2026-12-23-ai-domestic-recheck-fixes"
+        ],
+        "sources": [
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabella-lavoro-domestico-2026",
+            "sha256": "c986d5942940883dec0858242d501eba7192ea6a3fe0abf103757d436170ae91"
+          },
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/lavoro-domestico-accordo-minimi",
+            "sha256": "2169c01856ad19f5d6c130d4d36c993e6916e1e76d480c78cc0fbe6f102f1f0d"
+          },
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_03ParteI_InfoChiaveAderente_DestinatariEContributi.pdf",
+            "sha256": "b7fa402283e2ffb032ac9362eba967a249027fe33103ee8a4601d7a1e46a40dd"
+          },
+          {
+            "url": "https://web.archive.org/web/20250717092613id_/https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf",
+            "sha256": "e5f285762886dc9db2994fac1d3539848e44589af4d4e05ed719644bc86536e2"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf",
+            "sha256": "7d1db1f68c0d6ca97988cd260a71c3dddd5ff473df76d2cc498286cc15ad99d9"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/bilanci/IT_Bilancio2025.pdf",
+            "sha256": "22a1f91953633c3a39b1c5d89e05166da69c31ed9680b65846ef9d3eabd11909"
+          }
+        ],
+        "findings": [
+          "The first eight parts found the tredicesima of a sickness past the job protection, and the source of the fund fee, in force only from November 2026: corrected in 2026-12-23-ai-domestic-recheck-fixes. The last three read those points again and give the same amounts.",
+          "Same amounts: pay tables (Tabella B, level B: 702,35 on the printed CCNL, settled at 702,25 by the table signed on 11 February 2026), overtime and night bands, leave, sickness, injury, notice, TFR and its advance, INPS and Cassacolf contributions, 1% and 0.55% to the fund, 2.58 each on joining.",
+          "The reader prefers, on a text that leaves it open: no 10% on the fee of the employer; days of 1/26 for the transfer; the baby-sitter allowance once for each child; two payments for a holiday on a Sunday of an hourly worker, which its first reading paid once. The notes declare them with their amounts. Fifteen days of transfer at 1/26 are more than the pay of the period, of which art. 32 c. 2 takes the 20%; for the Sunday of the hourly worker the signatory Assindatcolf (21 September 2026) states the sixth of the week alone.",
+          "A protected resignation: the reader chooses the indemnity, 15 days and not doubled, and names the reading by which nothing is owed."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-domestic-maternity-thirteenth",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The tredicesima of a maternity leave, paid whole: the choice, the other reading and its amount.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Art. 39 c. 3 (PDF p. 45) accrues the tredicesima in the maternity 'per la parte non liquidata dagli enti preposti' and gives no rule to take a part off. The maintainer chose the whole amount on 23 December 2026; the amounts do not change.",
+          "D.P.R. 1403/1971 arts. 4 and 5 read on Normattiva, text in force (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1971-12-31;1403~art4 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1971-12-31;1403~art5)."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-domestic-maternity-thirteenth",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The tredicesima in a compulsory maternity leave and in an injury, read by a separate model on the pages of the CCNL and the laws, with no value of this file.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-domestic-maternity-thirteenth"
+        ],
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Same reading of the accrual: five months of maternity leave are five twelfths, also when the contract ends in the leave or after it.",
+          "The reader has the household pay what the public body has not paid as tredicesima, and takes nothing off without proof of such an amount: no text it was given separates it, and D.P.R. 1403/1971 art. 5 says only that the conventional pay holds a share. The file pays the whole, as the maintainer chose, and declares the other reading.",
+          "The estimate of the INPS share is the same as here (one thirteenth, 26 days a month): 446.40 at 54 weekly hours, 330.67 at 40, 248.00 at 30. The reader calls it a hypothesis and not a rule.",
+          "An injury: the same words, up to the end of the job protection; the part of INAIL is not quantified."
         ]
       }
     ],

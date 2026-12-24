@@ -395,9 +395,13 @@
       "calculation": "function_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_1_2.py::TestLoadOrganizzazioniAllevatoriAia::test_organizzazioni_allevatori_aia_quadro_month"
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_1_2.py::TestLoadOrganizzazioniAllevatoriAia::test_organizzazioni_allevatori_aia_quadro_month",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/2]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/3]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/4]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/5]"
       ],
-      "remediation": "Recheck the linked test and bundle against Art. 19 at renewal."
+      "remediation": "Art. 6: the levels 1/2 and 1/3 are always quadri, 1/4 and 1/5 never. Recheck at renewal."
     },
     {
       "id": "health_fund_fida_formula_2023",
@@ -519,11 +523,20 @@
         "section": "Art. 15"
       },
       "discriminant": "quadri_exempt",
-      "rule": "ccnl/organizzazioni-allevatori-aia:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/quadri_exempt for this CCNL with dated facts and a collected text-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[level-three-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[level-four-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[level-four-night-sunday]"
+      ],
+      "remediation": "Arts. 6 and 15: levels 1/2 and 1/3. The rest day of the last paragraph is not kept by the engine."
     },
     {
       "id": "paid_leave_bereavement_three_days",
@@ -1179,11 +1192,13 @@
         "section": "Art. 11"
       },
       "discriminant": "weekly_38",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.hourly_divisor",
-      "calculation": "working_hours",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.hourly_divisor has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_allevatori"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "workplace_injury_apprentice",

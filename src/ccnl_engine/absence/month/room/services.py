@@ -15,7 +15,8 @@ from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.models import MonthDeduction
 from ccnl_engine.absence.month.policies import hours_left
-from ccnl_engine.absence.month.room.models import MonthRoom
+from ccnl_engine.absence.month.room.models import MonthRoom, StretchQuota
+from ccnl_engine.absence.month.room.quota.rules import changed_limit, day_quota
 from ccnl_engine.absence.month.room.rules import (
     UNPAID_LEAVES,
     absence_method,
@@ -39,9 +40,9 @@ from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.types import present
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from datetime import date
 
-    from ccnl_engine.absence.insured.rules import MonthPay
     from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
@@ -63,20 +64,11 @@ def _derived(events: tuple[object, ...]) -> dict[int, AbsenceEvent]:
     }
 
 
-def _day_quota(pay: MonthPay, terms: HourlyTerms) -> Decimal:
-    """Return the pay of a day worked.
-
-    Returns:
-        The daily quota, the hours of a day for a CCNL that deducts by the hour;
-        0 there for a part-time worker, whose day has other hours.
-    """
-    if pay.quota.daily_hours is not None and terms.part_time:
-        return _ZERO
-    return pay.monthly / pay.quota.divisor * (pay.quota.daily_hours or 1)
-
-
 def month_room(
-    events: tuple[object, ...], terms: HourlyTerms, insured: InsuredTerms | None
+    events: tuple[object, ...],
+    terms: HourlyTerms,
+    insured: InsuredTerms | None,
+    stretches: tuple[StretchQuota, ...] = (),
 ) -> MonthRoom | None:
     """Return what the leaves without employer pay may deduct in the month.
 
@@ -84,6 +76,8 @@ def month_room(
         events: The events of the run.
         terms: The hourly terms of the run, with the employed span.
         insured: What the suspensions of the run are paid with.
+        stretches: The quota of a day on each stretch of a month whose terms
+            change, in day order; empty for a month of one pay.
 
     Returns:
         The room, before any event is posted; ``None`` for a run without a
@@ -108,14 +102,20 @@ def month_room(
     absent = {
         day for e in events if isinstance(e, AbsenceEvent) for day in held_days(e)
     }
+    taken: set[date] = set()
     left: Decimal | int = payable(month - held - absent, quota.method, week)
     if quota.method is DailyDivisorMethod.BY_HOURLY:
-        others = absent - {day for e in derived.values() for day in e.days}
-        days = payable(month - held - others, quota.method, week)
-        left = hours_left(days, derived.values(), present(quota.daily_hours))
+        taken = {day for e in derived.values() for day in e.days}
+        full = payable(month - held - (absent - taken), quota.method, week)
+        left = hours_left(full, derived.values(), present(quota.daily_hours))
     of_month = payable(month, quota.method, week)
     paid = paid_quotas(left, per_day=quota_per_absent_day(terms))
-    limit = deduction_limit(pay, _day_quota(insured.pay, terms), paid, of_month)
+    limit = deduction_limit(pay, day_quota(insured.pay, terms), paid, of_month)
+    if stretches:
+        days = [day for day in month if payable((day,), quota.method, week)]
+        gone = tuple(day for day in days if day in held | absent | taken)
+        there = tuple(day for day in days if day not in held | absent)
+        limit = changed_limit(pay, stretches, gone, there, paid)
     leaves = {i: e for i, e in enumerate(events) if isinstance(e, UNPAID_LEAVES)}
     of_absence = absence_method(terms) if derived else None
     whole = month_method(of_absence or quota.method, week)
@@ -152,13 +152,22 @@ def insured_in_room(
 
 
 def rest_deductions(
-    events: tuple[object, ...], terms: HourlyTerms, room: MonthRoom
+    events: tuple[object, ...],
+    terms: HourlyTerms,
+    room: MonthRoom,
+    on_its_days: Callable[[AbsenceEvent], HourlyTerms],
 ) -> dict[int, MonthDeduction]:
     """Return what the unpaid absences deduct after the other suspensions.
 
     A covered month needs no quota: the absences share the rest by their days.
     Otherwise each deducts its quota, all of them no more than the room.  The
     allowances no quota counts stay, as in a month wholly in one suspension.
+
+    Args:
+        events: The events of the run.
+        terms: The hourly terms of the run.
+        room: What the other suspensions left.
+        on_its_days: The terms of the days of an absence, whose quota it is.
 
     Returns:
         The deductions by position in ``events``; empty when the quotas hold.
@@ -170,8 +179,8 @@ def rest_deductions(
         weights = tuple(Decimal(len(event.days)) for event in derived.values())
     else:
         weights = tuple(
-            money(resolve_absence(e, terms).amount * (1 - paid_share_of(e, terms)))
-            for e in derived.values()
+            money(resolve_absence(e, own).amount * (1 - paid_share_of(e, own)))
+            for e, own in ((e, on_its_days(e)) for e in derived.values())
         )
         if sum(weights, _ZERO) <= room.left:
             return {}

@@ -272,11 +272,13 @@
         "section": "Art. 38(1)"
       },
       "discriminant": "weekly_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific text-value pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_anaste"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "bereavement_leave_three_days",
@@ -561,9 +563,16 @@
       "discriminant": "day_night_holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific text-value pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[night-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_dressing_time_required",
@@ -1266,11 +1275,13 @@
         "section": "Art. 65(3)"
       },
       "discriminant": "first_three_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific text-value pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_anaste"
+      ],
+      "remediation": "Recheck arts. 65-67 at the next renewal"
     },
     {
       "id": "workplace_injury_inail_topup",
@@ -1281,11 +1292,13 @@
         "section": "Art. 65(3-4)"
       },
       "discriminant": "inail_topup",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific text-value pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_anaste"
+      ],
+      "remediation": "Recheck arts. 65-67 at the next renewal"
     }
   ]
 }

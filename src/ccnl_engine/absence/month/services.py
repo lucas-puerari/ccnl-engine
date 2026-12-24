@@ -1,9 +1,8 @@
 """The unpaid absences of a run, deducted against the pay of the month.
 
 :func:`month_deductions` reads all of them before the first is posted, and
-:func:`priced_absence` returns each as deducted.  Only the absences without
-the caller's ``hourly_rate`` are considered: an amount the caller states is
-posted as stated, and rejected when it exceeds the pay.
+:func:`priced_absence` returns each as deducted.  An amount the caller states
+(``hourly_rate``) is posted as stated, and rejected when it exceeds the pay.
 """
 
 from __future__ import annotations
@@ -14,16 +13,15 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted, touched
 from ccnl_engine.absence.month.models import MonthDeduction
 from ccnl_engine.absence.month.policies import day_quota, five_day_notice, hours_left
 from ccnl_engine.absence.month.room.rules import held_days
 from ccnl_engine.absence.month.rules import (
-    deduction_limit,
     month_in_kind,
     month_method,
     month_pay,
     outside_tfr,
-    paid_quotas,
     payable,
     shares,
     span_days,
@@ -131,8 +129,7 @@ def _by_quota(
     """Return the deductions the quotas of the CCNL do not settle alone.
 
     Returns:
-        Every absence, with its amount when together they exceed the
-        :func:`deduction_limit`; empty when the quotas hold without a notice.
+        Every absence, with its amount above the limit; empty when none.
     """
     first = next(iter(derived.values())).event_date
     quotas = {i: resolve_absence(event, terms) for i, event in derived.items()}
@@ -142,27 +139,34 @@ def _by_quota(
     method = rules.daily_divisor_method
     week = terms.full_time_week_days
     left: Decimal | int = payable(set(month) - absent, method, week)
-    if method is DailyDivisorMethod.BY_HOURLY:
-        others = absent - {day for event in derived.values() for day in event.days}
-        days = payable(set(month) - others, method, week)
-        left = hours_left(days, derived.values(), present(rules.daily_hours))
-    of_month = payable(month, method, week)
+    worked: Decimal | int = payable(
+        set(month) - touched(derived.values(), absent, month), method, week
+    )
     one = next(iter(quotas.values()))
     divided = _quota_pay(one, terms)
-    day = day_quota(one, rules, terms, first)
-    per_day = rules.quota_per_absent_day
-
-    def limit_with(more: int) -> Decimal:
-        paid = paid_quotas(left - more, per_day=per_day)
-        return min(money(deduction_limit(divided, day, paid, of_month)), pay)
-
-    limit = limit_with(0)
     amounts = tuple(
         money(q.amount * (1 - paid_share_of(derived[i], terms)))
         for i, q in quotas.items()
     )
+    hours = hours_deducted(derived.values(), amounts)
+    if method is DailyDivisorMethod.BY_HOURLY:
+        others = absent - {day for event in derived.values() for day in event.days}
+        full = payable(set(month) - others, method, week)
+        left = worked = hours_left(full, derived.values(), present(rules.daily_hours))
+        hours = _ZERO
+    most = MonthLimit(
+        pay=divided,
+        quota=day_quota(one, rules, terms, first),
+        month=payable(month, method, week),
+        left=left,
+        worked=worked,
+        hours=hours,
+        per_day=rules.quota_per_absent_day,
+        cap=pay,
+    )
+    limit = most.amount()
     over = sum(amounts, _ZERO) > limit
-    notices = five_day_notice(derived, quotas, limit_with, month[-1])
+    notices = five_day_notice(derived, quotas, most.amount, month[-1])
     if not over and not notices:
         return {}
     if not over:

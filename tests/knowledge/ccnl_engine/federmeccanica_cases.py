@@ -1,4 +1,4 @@
-"""Full payroll runs for the Federmeccanica text cases, level C3."""
+"""Full payroll runs for the Federmeccanica text cases, level C3 by default."""
 
 from __future__ import annotations
 
@@ -21,18 +21,24 @@ from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
+    EmploymentSector,
     FixedTerm,
     NoPensionFund,
+    PensionFundEnrolment,
     Permanent,
+    PersonalWithholding,
+    PriorYearTaxFacts,
     SeniorityFact,
     SenioritySource,
     TerminationCause,
     WeeklyHours,
     WorkerCategory,
 )
+from ccnl_engine.leave.balance.models import LeaveAccount
 
 if TYPE_CHECKING:
     from ccnl_engine.events import SicknessEpisode, WorkEvent
+    from ccnl_engine.leave.balance.models import LeaveBalance
 
 #: The categories whose statutory pay in sickness differs.
 OPERAIO = WorkerCategory.OPERAIO
@@ -52,47 +58,78 @@ def run(
     earlier: tuple[SicknessEpisode, ...] = (),
     week: tuple[int, int] | None = None,
     thirteenth: bool = False,
+    roles: frozenset[str] | None = None,
+    level: str = "C3",
+    year: int = 2026,
+    leave: tuple[LeaveBalance, ...] = (),
+    fund: PensionFundEnrolment | None = None,
     company_premium: bool | None = None,
+    subsector: str | None = None,
+    qualifying_shifts: bool | None = None,
+    seniority: SeniorityFact | None = None,
+    withholdings: tuple[PersonalWithholding, ...] = (),
+    income: Decimal | None = None,
+    dues_from: date | None = None,
+    ccnl: str = "metalmeccanico-federmeccanica",
 ) -> PeriodResult:
-    """Calculate a run of 2026 of a firm of 60 employees.
+    """Calculate a run of a firm of 60 employees, of 2026 unless ``year`` says.
 
-    ``week`` is the weekly hours of the worker and of the full time.
+    ``week`` is the weekly hours of the worker and of the full time,
+    ``income`` the employment income of the year before, ``dues_from``
+    the first month of a union delegation and ``ccnl`` the CCNL.
 
     Returns:
         The payroll result with the events, after the ``earlier`` sickness
-        episodes.
+        episodes and with the ``leave`` balances, no other hourly
+        element in their value.
     """
     zero = PeriodState.zero()
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=PayrollRun.thirteenth(2026, month)
+            run=PayrollRun.thirteenth(year, month)
             if thirteenth
-            else PayrollRun.regular(2026, month),
-            payment_date=date(2026, month, 27),
+            else PayrollRun.regular(year, month),
+            payment_date=date(year, month, 27),
             employment=Employment(
-                ccnl_id="metalmeccanico-federmeccanica",
-                level_code="C3",
+                ccnl_id=ccnl,
+                level_code=level,
                 contract_type=apprentice or fixed_term or Permanent(),
                 category=category,
+                roles=roles,
+                qualifying_shifts=qualifying_shifts,
                 employment_period=EmploymentPeriod(
                     hired,
                     ended,
                     ended_by if ended else None,
-                    just_cause=False if ended else None,
+                    just_cause=None
+                    if ended is None or ended_by is TerminationCause.DEATH
+                    else False,
                     probation_until=probation_until,
                 ),
-                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
-                pension_fund=NoPensionFund(),
+                seniority=seniority
+                or SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=fund or NoPensionFund(),
                 tfr_treasury_fund=False,
+                personal_withholdings=withholdings,
+                union_dues_from=dues_from,
+                sector=None if income is None else EmploymentSector.PRIVATE,
                 weekly_hours=WeeklyHours(Decimal(week[0])) if week else None,
                 full_time_weekly_hours=WeeklyHours(Decimal(week[1])) if week else None,
             ),
             employer=EmployerProfile(
-                headcount=Headcount(60), second_level_premium=company_premium
+                headcount=Headcount(60),
+                second_level_premium=company_premium,
+                subsector=subsector,
             ),
-            facts=PeriodFacts(events=events),
+            prior_year=PriorYearTaxFacts(employment_income=income),
+            facts=PeriodFacts(
+                events=events, hourly_pay_elements=Decimal(0) if leave else None
+            ),
             opening_state=replace(
-                zero, accrual=replace(zero.accrual, sickness_episodes=earlier)
+                zero,
+                accrual=replace(
+                    zero.accrual, sickness_episodes=earlier, leave=LeaveAccount(leave)
+                ),
             ),
         )
     )

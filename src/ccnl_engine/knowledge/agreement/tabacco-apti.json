@@ -399,6 +399,30 @@
         "findings": [
           "The apprentices counted A and B of categories 4 and 3 as two levels. The scale has seven categories and the table of art. 6 has one row for level 4 and one for level 3."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-tabacco-apti-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The overtime bands and the hourly base: arts. 16 and 17 (PDF pp. 35-37) and 24 and 25 (PDF p. 39) of the text 2025-2028, page images of pp. 36 and 39; arts. 16 and 23 (pp. 27 and 29) of the text 2017-2020.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.hourly_base_provenance"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+            "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
+          }
+        ],
+        "findings": [
+          "The hourly base left out the contingenza: art. 24 lists it with the minimo and the seniority.",
+          "The four rates are confirmed: 30%, 45%, 50% and 55%."
+        ]
       }
     ]
   },
@@ -3215,7 +3239,7 @@
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "fde4f245d9a8892f860d8f42d11b6de06a8965f4a350a85284a23e3126693823"
+    "source_hash": "69d9aed7f52ac906a786721cf1ef93b935a4deb05ab87206fa59599200dc0c32"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -3498,35 +3522,35 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 8e1bf94e59348560f8e0fbd4974a5287b78cf019d0a66bcda3de636f9c8df1d3)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf, sha256 b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650; https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf, sha256 8e1bf94e59348560f8e0fbd4974a5287b78cf019d0a66bcda3de636f9c8df1d3)."
       }
     },
     "time_supplements": {
-      "hourly_base_method": "minimo_e_anzianita",
+      "hourly_base_method": "minimo_anzianita_e_contingenza",
       "hourly_base_provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "razione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto-pdf",
-            "title": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+            "document_id": "flai-ccnl-tabacco-2025-2028",
+            "title": "CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto, 2025-2028 (FLAI-CGIL)",
             "kind": "associazione",
-            "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
-            "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+            "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
           },
-          "page": "29",
-          "section": "Art. 23",
-          "quote": "Gli elementi costitutivi della retribuzione sono: a)     minimo contrattuale; b)     quote di indennità di contingenza; c)     aumenti periodici di anzianità."
+          "page": "39",
+          "section": "Art. 24 - Elementi della retribuzione; art. 25 - Quota oraria e giornaliera",
+          "quote": "Gli elementi costitutivi della retribuzione sono: a) minimo contrattuale; b) quote di indennità di contingenza; c) aumenti periodici di anzianità. [...] Per la determinazione della retribuzione oraria si divide la retribuzione mensile per 173."
         },
-        "transformation": "The supplements are measured on minimo_e_anzianita over the hourly divisor of the CCNL.",
+        "transformation": "Minimo, contingenza and seniority over 173. The E.D.R. is out: the list of art. 24 does not name it. With it the hour would hold 10.33 / 173 = 0.06 euro more.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:57:39Z",
           "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:57:39Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-tabacco-apti-time-supplements"
+          "review_id": "2026-12-23-ai-tabacco-apti-overtime"
         }
       },
       "supplement_bands": [
@@ -3754,31 +3778,35 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tabacco-50503713",
-                "title": "CCNL tabacco sciolto 2017-2020",
+                "document_id": "flai-ccnl-tabacco-2025-2028",
+                "title": "CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto, 2025-2028 (FLAI-CGIL)",
                 "kind": "associazione",
-                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
-                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+                "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
               },
-              "page": "27",
-              "section": "Art. 16 - Lavoro straordinario notturno e festivo",
-              "quote": "Il lavoro straordinario e festivo viene compensato con le seguenti percentuali di maggiorazioni della retribuzione oraria: lavoro straordinario feriale diurno 30% lavoro straordinario festivo diurno 50% lavoro straordinario feriale notturno 45% lavoro straordinario festivo notturno 55%"
+              "page": "36",
+              "section": "Art. 17 - Lavoro straordinario notturno e festivo",
+              "quote": "Il lavoro straordinario e festivo viene compensato con le seguenti percentuali di maggiorazioni della retribuzione oraria: lavoro straordinario feriale diurno 30%"
             },
+            "transformation": "Supplement of art. 17 over the retribuzione oraria of arts. 24 and 25. Art. 16 of the CCNL 2017-2020 (p. 27) has the same rates.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:57:39Z",
               "effective_from": "2017-01-01",
-              "verification_status": "unverified"
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:57:39Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-tabacco-apti-overtime"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo diurno",
+          "description": "Straordinario festivo diurno: festività e giorno di riposo settimanale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -3790,28 +3818,34 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "rest_day"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tabacco-50503713",
-                "title": "CCNL tabacco sciolto 2017-2020",
+                "document_id": "flai-ccnl-tabacco-2025-2028",
+                "title": "CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto, 2025-2028 (FLAI-CGIL)",
                 "kind": "associazione",
-                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
-                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+                "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
               },
-              "page": "27",
-              "section": "Art. 16 - Lavoro straordinario notturno e festivo",
-              "quote": "Il lavoro straordinario e festivo viene compensato con le seguenti percentuali di maggiorazioni della retribuzione oraria: lavoro straordinario feriale diurno 30% lavoro straordinario festivo diurno 50% lavoro straordinario feriale notturno 45% lavoro straordinario festivo notturno 55%"
+              "page": "35-36",
+              "section": "Art. 17 - Lavoro straordinario notturno e festivo; art. 16 (giorni festivi)",
+              "quote": "[Art. 16] Ad ogni effetto di legge sono considerati giorni festivi, oltre le domeniche, anche i seguenti [...] [Art. 17] Per lavoro festivo s’intende quello effettuato nei giorni indicati all’articolo 16. [...] Non si considera festivo il lavoro prestato nei giorni di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana a norma di legge. [...] Il lavoro straordinario e festivo viene compensato con le seguenti percentuali di maggiorazioni della retribuzione oraria: [...] lavoro straordinario festivo diurno 50%"
             },
+            "transformation": "Supplement of art. 17 over the retribuzione oraria of arts. 24 and 25. Art. 16 of the CCNL 2017-2020 (p. 27) has the same rates.",
+            "note": "Work on a holiday, and on the weekly rest day, usually the Sunday (rest_day). The Sunday of who rests on another day (sunday) is a working day by the text and takes the weekday band.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:57:39Z",
               "effective_from": "2017-01-01",
-              "verification_status": "unverified"
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:57:39Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-tabacco-apti-overtime"
             }
           }
         },
@@ -3832,31 +3866,35 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tabacco-50503713",
-                "title": "CCNL tabacco sciolto 2017-2020",
+                "document_id": "flai-ccnl-tabacco-2025-2028",
+                "title": "CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto, 2025-2028 (FLAI-CGIL)",
                 "kind": "associazione",
-                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
-                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+                "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
               },
-              "page": "27",
-              "section": "Art. 16 - Lavoro straordinario notturno e festivo",
-              "quote": "Il lavoro straordinario e festivo viene compensato con le seguenti percentuali di maggiorazioni della retribuzione oraria: lavoro straordinario feriale diurno 30% lavoro straordinario festivo diurno 50% lavoro straordinario feriale notturno 45% lavoro straordinario festivo notturno 55%"
+              "page": "36",
+              "section": "Art. 17 - Lavoro straordinario notturno e festivo",
+              "quote": "Il lavoro straordinario e festivo viene compensato con le seguenti percentuali di maggiorazioni della retribuzione oraria: [...] lavoro straordinario feriale notturno 45%"
             },
+            "transformation": "Supplement of art. 17 over the retribuzione oraria of arts. 24 and 25. Art. 16 of the CCNL 2017-2020 (p. 27) has the same rates.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:57:39Z",
               "effective_from": "2017-01-01",
-              "verification_status": "unverified"
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:57:39Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-tabacco-apti-overtime"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario festivo notturno",
+          "description": "Straordinario notturno festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -3871,25 +3909,30 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tabacco-50503713",
-                "title": "CCNL tabacco sciolto 2017-2020",
+                "document_id": "flai-ccnl-tabacco-2025-2028",
+                "title": "CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto, 2025-2028 (FLAI-CGIL)",
                 "kind": "associazione",
-                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
-                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+                "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
               },
-              "page": "27",
-              "section": "Art. 16 - Lavoro straordinario notturno e festivo",
-              "quote": "Il lavoro straordinario e festivo viene compensato con le seguenti percentuali di maggiorazioni della retribuzione oraria: lavoro straordinario feriale diurno 30% lavoro straordinario festivo diurno 50% lavoro straordinario feriale notturno 45% lavoro straordinario festivo notturno 55%"
+              "page": "35-36",
+              "section": "Art. 17 - Lavoro straordinario notturno e festivo; art. 16 (giorni festivi)",
+              "quote": "[Art. 16] Ad ogni effetto di legge sono considerati giorni festivi, oltre le domeniche, anche i seguenti [...] [Art. 17] Per lavoro festivo s’intende quello effettuato nei giorni indicati all’articolo 16. [...] Non si considera festivo il lavoro prestato nei giorni di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana a norma di legge. [...] Il lavoro straordinario e festivo viene compensato con le seguenti percentuali di maggiorazioni della retribuzione oraria: [...] lavoro straordinario festivo notturno 55%"
             },
+            "transformation": "Supplement of art. 17 over the retribuzione oraria of arts. 24 and 25. Art. 16 of the CCNL 2017-2020 (p. 27) has the same rates.",
+            "note": "Night work on a holiday, and on the weekly rest day, usually the Sunday. The Sunday of who rests on another day (night_sunday) is a working day by the text and takes the night band.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:57:39Z",
               "effective_from": "2017-01-01",
-              "verification_status": "unverified"
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:57:39Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-tabacco-apti-overtime"
             }
           }
         }

@@ -29,6 +29,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Protocol
 
 from ccnl_engine.leave.permit.models import PermitHours
+from ccnl_engine.working_time.week.divisor import divisor_for
 from ccnl_engine.working_time.week.long.models import LONG_WEEK_RATE
 from ccnl_engine.working_time.week.long.rules import long_week_bands, with_role_rate
 from ccnl_engine.working_time.week.proportion.rules import (
@@ -44,7 +45,8 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.fact.inputs import WeeklyHours
-    from ccnl_engine.leave.models import LeaveRules, WeekDaysLeave
+    from ccnl_engine.leave.models import LeaveRules
+    from ccnl_engine.working_time.models import TimeSupplements
 
 __all__ = ["with_level_divisor", "with_week_days", "with_week_divisor"]
 
@@ -56,36 +58,46 @@ class _OfDays(Protocol):
     def days(self) -> int: ...
 
 
+def _level_week(supplements: TimeSupplements, code: str | None) -> Decimal | None:
+    """Return the week the CCNL sets for the level ``code`` apart.
+
+    Returns:
+        The hours, ``None`` for a level on the week of the CCNL.
+    """
+    normal = supplements.normal_week
+    return None if normal is None or code is None else normal.level_hours.get(code)
+
+
 def with_week_divisor(
-    ccnl: CCNL, full_time: WeeklyHours | None, category: WorkerCategory | None = None
+    ccnl: CCNL,
+    full_time: WeeklyHours | None,
+    category: WorkerCategory | None = None,
+    level_code: str | None = None,
 ) -> CCNL:
-    """Return ``ccnl`` with the hourly divisor of the full-time week stated.
+    """Return ``ccnl`` with the hourly divisor of the full-time week.
 
     Args:
         ccnl: The CCNL of the run.
         full_time: ``Employment.full_time_weekly_hours``, the normal week of
             the employment; ``None`` when not stated.
         category: The worker's category, for a divisor of some categories.
+        level_code: The worker's level, whose own week
+            (``NormalWeek.level_hours``) holds when none is stated.
 
     Returns:
         ``ccnl`` whose ``parameters.hourly_divisor`` is, in every period
         with a divisor, the one the CCNL sets for that week, and whose
         ``hourly_divisor_weekly_hours`` is that week; ``ccnl`` unchanged
-        without a stated week or a divisor of the CCNL for it.
+        without a week, stated or of the level, or a divisor for it.
     """
     rules = ccnl.work_rules
     supplements = None if rules is None else rules.time_supplements
-    if rules is None or supplements is None or full_time is None:
+    if rules is None or supplements is None:
         return ccnl
-    week = next(
-        (
-            w
-            for w in supplements.week_divisors
-            if w.weekly_hours == full_time.value
-            and (w.categories is None or category in w.categories)
-        ),
-        None,
-    )
+    hours = _level_week(supplements, level_code)
+    if full_time is not None:
+        hours = full_time.value
+    week = divisor_for(supplements.week_divisors, hours, category)
     if week is None:
         return ccnl
     params = ccnl.parameters
@@ -180,8 +192,8 @@ def _week_days_update(rules: CCNLWorkRules, days: int) -> dict[str, object]:
     """Return the work rules ``days`` replaces, by field name.
 
     Returns:
-        The absence rules, holiday clause and leave rules with the values
-        the CCNL sets for ``days``; only those it sets.
+        The absence rules, holiday clause and leave rules, those by category
+        and by level too, as the CCNL sets them for ``days``; only those it sets.
     """
     update: dict[str, object] = {}
     absence = rules.absence_rules
@@ -204,23 +216,29 @@ def _week_days_update(rules: CCNLWorkRules, days: int) -> dict[str, object]:
             update={"divisor": divisor.divisor}
         )
     leave = rules.leave_rules
-    if (
-        leave is not None
-        and (ferie := _of_days(leave.week_days_annual_days, days)) is not None
-    ):
-        update["leave_rules"] = _leave_of_days(leave, ferie)
+    if leave is not None and (week := _leave_of_days(leave, days)) is not leave:
+        update["leave_rules"] = week
+    for field in ("leave_rules_by_category", "leave_rules_by_level"):
+        kinds = getattr(rules, field)
+        weeks = {k: _leave_of_days(kind, days) for k, kind in kinds.items()}
+        if weeks != kinds:
+            update[field] = weeks
     return update
 
 
-def _leave_of_days(leave: LeaveRules, ferie: WeekDaysLeave) -> LeaveRules:
-    """Return ``leave`` with the ferie days, divisor and permits of ``ferie``.
+def _leave_of_days(leave: LeaveRules, days: int) -> LeaveRules:
+    """Return ``leave`` with the ferie days, divisor and permits of a week.
 
     Returns:
         ``leave`` whose ``default_annual_days`` and seniority tiers are those
         of the week, whose
         termination divisor is the week's when ``ferie`` sets one, and whose
-        permit buckets named by ``ferie`` take the hours of the week.
+        permit buckets named by ``ferie`` take the hours of the week;
+        ``leave`` itself when it sets nothing for ``days``.
     """
+    ferie = _of_days(leave.week_days_annual_days, days)
+    if ferie is None:
+        return leave
     termination = leave.termination
     if termination is not None and ferie.ferie_divisor is not None:
         termination = termination.model_copy(

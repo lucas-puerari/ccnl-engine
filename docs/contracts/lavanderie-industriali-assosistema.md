@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Previmoda: arts. 71, 102, 104 and Protocollo n. 3 of the 2023 text (PDF pp. 105, 125-127, 277), arts. 102 and 104 of the renewal of 19 May 2026 (pp. 10-11, OCR), with the enrolment fee of the fund's nota informativa in force from 1 July 2026 (p. 8). | corrected | The fund was not modelled: employer 2.24% insurance included, worker 2.00%, and the one-off fee of 2.58 EUR of the worker. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 73 and 105 of the CCNL of 28 March 2023 (PDF pp. 106 and 127, page image of p. 106), with the articles the renewal of 19 May 2026 amends, on the deduction of an unpaid absence; Arts. 85, 112 and 122 (PDF pp. 116, 132 and 139, page images), on the daily quota of a sick or injured day. | corrected | The file held 1/26 without a source and no clause of the CCNL states it: an unpaid absence was refused.<br>Art. 73 divides the monthly pay by the working hours of the month, weekday holidays included.<br>The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.<br>Art. 85 tops the INAIL indemnity up to the whole net pay from the first day: the file has no injury rule yet. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 85, Infortunio sul lavoro e malattie professionali (PDF pp. 116-117), on the page images: the pay of a work injury. | corrected | The top-up of the INAIL indemnity to the whole net pay was not in the file: a work injury was paid the measures of the law alone. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 45 of the text of 28 March 2023 (PDF pp. 63-64) with the conversion table (p. 88), and of the renewal of 19 May 2026 (pp. 1, 3, 6-7), read on the images of the pages; art. 54 (p. 79) read on the text layer. | corrected | The apprentice for A2 passed to A2 after 12 months. The renewal of 2026 sets 20, and 12 only for who is found fit, for who is hired from 1 January 2026; the text of 2023 has no first period for A2, so who was hired before is at A2 from the hire; the note said that the renewal left the rules of 2023 unchanged. |
 
 ## Salary table
 
@@ -113,7 +114,10 @@ Latest effective values per level (monthly gross, EUR).
 Destination levels: `A3`, `B1`, `B2`, `B3`, `C1`, `C2`
 
 **professionalizzante_24** (type: `under_classification`)  
-Destination levels: `A2`, `C3`, `D2`
+Destination levels: `C3`, `D2`
+
+**professionalizzante_A2** (type: `under_classification`)  
+Destination levels: `A2`
 
 ## Known simplifications
 
@@ -134,7 +138,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
@@ -310,7 +314,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     INPS: uses 2026-industria.json (industria sector, Assosistema Confindustria). Bilateral funds FASIIL (health) and PREVIMODA (pension) are supplementary to INPS, not substituting. Employer INPS rate unaffected.
     
-    APPRENTICESHIP: under_classification professionalizzante only. Two tracks per previdenza-professionisti.it (Assosistema D0L1, 2023 rules assumed unchanged in 2026 renewal): 36-month track (destinations A3..C2, periods: 0-12 at 2 levels below, 12-24 at 1 level below, 24+ at destination); 24-month track (destinations A2, C3, D2, periods: 0-12 at 1 level below, 12+ at destination). A1 excluded (no destination below it). Alta formazione and qualifica/diploma apprenticeship not modelled.
+    APPRENTICESHIP (art. 45 of the text of 28 March 2023, PDF pp. 63-64; renewal of 19 May 2026, PDF pp. 6-7): to A3, B1, B2, B3, C1 and C2 12 months two levels below, 12 one below, 12 at the destination; to C3 and D2 12 months one below, 12 at the destination. To A2 the renewal of 2026 sets, from 1 January 2026, 20 months at A1 and 4 at A2, and the passage at 12 months for who is found fit: stated in Apprentice.valuation_passed; unstated, the 20 months are paid and a notice gives the two amounts from the 13th month. The 20 months are of 'effettivo lavoro': the caller leaves the months of absence out of months_elapsed. Who was hired before 2026 keeps the periods of 2023, which put A2 at its own level from the hire (work_rules.hire_cohorts); without the hire date the run applies the 20 months and says so. Alta formazione and qualifica/diploma apprenticeship not modelled.
     
     DERIVED TRANCHE: Dec 2026 amounts derived from B1+20 using level coefficients (A1=0.7936, A2=0.9126, A3=0.9762, B1=1.0000, B2=1.0794, B3=1.2540, C1=1.2778, C2=1.5396, C3=D2=1.9762). Coefficients verified as identical across all 4 historical tranches of the 2023-2025 agreement, confirming a stable parametric scale. Not independently confirmed from a published Dec 2026 official table (that table has not been released as of 2026-09-09).
     

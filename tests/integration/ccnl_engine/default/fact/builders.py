@@ -19,11 +19,13 @@ from ccnl_engine import (
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.events import (
     BoardTakenEvent,
+    DisabilityPermitEvent,
     DisciplinaryFineEvent,
     ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
     InpsSicknessBase,
+    InsuredPermitKind,
     LeaveHours,
     LeaveTakenEvent,
     MaternityLeaveEvent,
@@ -35,6 +37,9 @@ from ccnl_engine.events import (
     PaternityLeaveEvent,
     PollingDutyEvent,
     SicknessEpisode,
+    StandbyEvent,
+    StandbyKind,
+    TerminationTFREvent,
 )
 from ccnl_engine.inputs import (
     CommissionFacts,
@@ -817,6 +822,23 @@ def _violence(base: InpsSicknessBase | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=(leave,)))
 
 
+def _medical_permit(base: InpsSicknessBase | None) -> PeriodInput:
+    """Return four hours of medical permit in March of an impiegata.
+
+    Returns:
+        The March run; the indemnity needs the pay of the month before.
+    """
+    permit = DisabilityPermitEvent(
+        (),
+        (LeaveHours(date(2026, 3, 3), Decimal(4)),),
+        kind=InsuredPermitKind.MEDICAL,
+        permit_base_pay=base,
+    )
+    run = _march(PeriodState.zero())
+    employment = replace(_EMPLOYMENT, category=WorkerCategory.IMPIEGATO)
+    return replace(run, employment=employment, facts=PeriodFacts(events=(permit,)))
+
+
 def _recall(military_pay: Decimal | None) -> PeriodInput:
     """Return March, the third month of a Commercio operaio's recall.
 
@@ -940,6 +962,36 @@ def _notice(
     return replace(run, employment=employment, facts=PeriodFacts(events=(act,)))
 
 
+def _late_tfr(rate: str | None) -> PeriodInput:
+    """Return the March run of a Commercio level 4 paying the TFR in June.
+
+    Returns:
+        The run, with the official rate of the interest given.
+    """
+    run = _march(PeriodState.zero())
+    period = EmploymentPeriod(date(2025, 1, 1), date(2026, 3, 31))
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        category=None,
+        roles=frozenset(),
+        employment_period=period,
+    )
+    paid = TerminationTFREvent(
+        date(2026, 3, 31),
+        amount=Decimal(1500),
+        separate_tax_rate=Decimal("0.23"),
+        official_rate=None if rate is None else Decimal(rate),
+    )
+    return replace(
+        run,
+        payment_date=date(2026, 6, 14),
+        employment=employment,
+        facts=PeriodFacts(events=(paid,)),
+    )
+
+
 def _live_in(charged: bool | None) -> PeriodInput:
     """Return the March run of a Commercio level 4 lodged by the employer.
 
@@ -1024,6 +1076,23 @@ def _by_commission(
         december = PayrollRun.thirteenth(2026, 12)
         return replace(run, run=december, payment_date=date(2026, 12, 20))
     return run
+
+
+def _called(travel_hours: Decimal | None) -> PeriodInput:
+    """Return the June run of a worker called on a day of standby.
+
+    Returns:
+        The run, the hours of travel of the call given.
+    """
+    day = StandbyEvent(
+        date(2026, 6, 9), StandbyKind.WORKED_DAY, Decimal(1), 1, travel_hours
+    )
+    return replace(
+        _march(PeriodState.zero()),
+        run=PayrollRun.regular(2026, 6),
+        payment_date=date(2026, 6, 26),
+        facts=PeriodFacts(events=(day,)),
+    )
 
 
 def _fined(absence: bool | None) -> PeriodInput:
@@ -1340,6 +1409,13 @@ def sickness_cases[C](
                 "maternity_base_pay",
             ),
         ),
+        "DisabilityPermitEvent.permit_base_pay": (
+            case(
+                _medical_permit(InpsSicknessBase(Decimal("2158.26"), Decimal(0))),
+                _medical_permit(None),
+                "permit_base_pay",
+            ),
+        ),
         "PaternityLeaveEvent.paternity_base_pay": (
             case(
                 _paternity(InpsSicknessBase(Decimal("2158.26"), Decimal(0))),
@@ -1413,12 +1489,18 @@ def sickness_cases[C](
                 "ended_by",
             ),
         ),
+        "TerminationTFREvent.official_rate": (
+            case(_late_tfr("0.02"), _late_tfr(None)),
+        ),
         "NoticeIndemnityEvent.withheld_from_worker": (
             case(
                 _notice(TerminationCause.RESIGNATION, False, True),
                 _notice(TerminationCause.RESIGNATION, False, None),
                 "withheld_from_worker",
             ),
+        ),
+        "StandbyEvent.travel_hours": (
+            case(_called(Decimal(1)), _called(None), "travel_hours"),
         ),
         "DisciplinaryFineEvent.unjustified_absence": (
             case(_fined(True), _fined(None)),

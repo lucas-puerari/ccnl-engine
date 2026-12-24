@@ -66,6 +66,9 @@ class HourlyPercentage(BaseModel):
             the base: the salario integrativo of a contratto aziendale or
             consortile (Cooperative agricole OTD, art. 60: "Sul salario
             integrativo si applica il terzo elemento").
+        whole_pay: Whether its base is the whole cash pay of the hours, the
+            seniority and every cash allowance included (Studi art. 58: the
+            ratei of the pay itself); the other base fields are then unused.
         settlement: Who it is paid to.
         net_rate: Share of the base withheld from the pay and accrued with
             the Cassa Edile; set for ``cassa_edile`` alone.
@@ -101,6 +104,7 @@ class HourlyPercentage(BaseModel):
     include_individual: bool = False
     include_territorial: bool = False
     include_company: bool = False
+    whole_pay: bool = False
     settlement: PercentageSettlement
     net_rate: TimeSeries | None = None
     tfr_relevant: bool = True
@@ -184,6 +188,9 @@ class HourlyPay(BaseModel):
 
     Attributes:
         categories: Worker categories paid by the hour without a stated role.
+        every_worker: Whether the pay is by the hour whatever the category:
+            the CCNL of an intermittent worker
+            (:mod:`~ccnl_engine.compensation.intermittent.rules`).
         rates: Hourly rates selected by caller-stated role and level. These
             take precedence over category-based monthly pay divided by hours.
         subsector_rise: Rise of ``rates`` in some sub-sectors, if any.
@@ -216,6 +223,7 @@ class HourlyPay(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     categories: tuple[WorkerCategory, ...] = ()
+    every_worker: bool = False
     rates: tuple[HourlyRate, ...] = ()
     subsector_rise: SubsectorRise | None = None
     percentages: tuple[HourlyPercentage, ...] = ()
@@ -247,8 +255,8 @@ class HourlyPay(BaseModel):
         if self.subsector_rise is not None and not self.rates:
             msg = "a sub-sector rise needs rates to raise"
             raise ValueError(msg)
-        if not self.categories and not self.rates:
-            msg = "hourly_pay needs categories or rates"
+        if not (self.categories or self.every_worker or self.rates):
+            msg = "hourly_pay needs categories, every_worker or rates"
             raise ValueError(msg)
         keys = [(r.role, r.level) for r in self.rates]
         if len(set(keys)) != len(keys):

@@ -8,6 +8,10 @@ indemnity: 1,530.99 - 1,277.72 = 253.27 for Federmeccanica.  A top-up on the
 net pay (Legno, Igiene ambientale) sets the indemnity against the pay over 1
 less the worker's INPS rate: 1,396.14 / (1 - 9.49%) = 1,542.53, so 1,672.89 -
 1,542.53 = 130.36.  A top-up of 150 days would end on 8 June.
+
+The INPS day holds the ratei of the extra months (D.Lgs. 151/2001 art. 23 c. 2):
+the Cooperative sociali pay half a month in June (CCNL 2023-2025 art. 79 bis),
+so 1,637.57 x 13.5 / 12 / 30 x 80% x 20 = 982.54.
 """
 
 from __future__ import annotations
@@ -28,7 +32,7 @@ _LEAVE = MaternityLeaveEvent(date(2026, 1, 10), date(2026, 6, 20))
     [
         ("metalmeccanico-federmeccanica", "C3", "1530.99", "1277.72", "253.27"),
         ("metalmeccanico-confapi", "4", "1458.63", "1217.33", "241.30"),
-        ("cooperative-sociali", "C3", "1133.70", "946.15", "187.55"),
+        ("cooperative-sociali", "C3", "1133.70", "982.54", "151.16"),
         ("elettrico-elettricita-futura", "BS", "1806.72", "1623.82", "182.90"),
         ("energia-petrolio-confindustria", "3-2", "2158.52", "1940.01", "218.51"),
         ("igiene-ambientale-utilitalia", "D1", "1292.92", "1162.02", "10.24"),

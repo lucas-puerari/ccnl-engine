@@ -28,7 +28,7 @@ from ccnl_engine.working_time.hourly.policies import HourlyTerms
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 from ccnl_engine.working_time.services import resolve_work_event
 from ccnl_engine.working_time.tfr.models import SupplementTfr, SupplementTfrRule
-from ccnl_engine.working_time.tfr.policies import stated_band_tfr
+from ccnl_engine.working_time.tfr.policies import stated_band
 from ccnl_engine.working_time.tfr.rules import (
     SUPPLEMENT_REGULARITY_UNSTATED,
     SUPPLEMENT_TFR_NOT_READ,
@@ -101,7 +101,13 @@ def test_the_hours_within_the_normal_week_follow_the_premiums(
     kind: OvertimeKind,
 ) -> None:
     """Supplementary, elastic, multi-week and union hours are not overtime."""
-    normal = ("supplementare", "elastica", "plurisettimanale", "assemblea")
+    normal = (
+        "supplementare",
+        "elastica",
+        "plurisettimanale",
+        "assemblea",
+        "formazione",
+    )
     within = kind.value.startswith(normal)
     found = tfr_share(_ccnl(_EXCLUDED, _INCLUDED), _overtime(kind), _100, None)
     assert found == (_IN if within else _OUT)
@@ -181,11 +187,14 @@ def test_the_band_of_an_amount_the_caller_states() -> None:
     staff = HourlyTerms(ccnl=ccnl, roles=frozenset({"qualifica_notturna"}))
     other = HourlyTerms(ccnl=ccnl, roles=frozenset())
 
-    assert stated_band_tfr(_night(), staff) is _INCLUDED
-    assert stated_band_tfr(_night(), other) is None
-    assert stated_band_tfr(_night(), HourlyTerms(ccnl=ccnl)) is None
-    assert stated_band_tfr(ShiftWorkEvent(_DAY, _100), staff) is None
+    named, general = stated_band(_night(), staff), stated_band(_night(), other)
+    assert named is not None
+    assert named.tfr is _INCLUDED
+    assert general is not None
+    assert general.tfr is None
+    assert stated_band(_night(), HourlyTerms(ccnl=ccnl)) is None
+    assert stated_band(ShiftWorkEvent(_DAY, _100), staff) is None
     day_shift = ShiftWorkEvent(_DAY, _100, kind=ShiftKind.DAY)
-    assert stated_band_tfr(day_shift, staff) is None
+    assert stated_band(day_shift, staff) is None
     found = resolve_work_event(_night(), CCNLOvertimeBands(), staff)
     assert found.tfr == _IN

@@ -77,6 +77,7 @@ from ccnl_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
+from ccnl_engine.fund.health.stated.inputs import FundRate, FundRateBase
 from ccnl_engine.interchange.request.serializers import (
     request_from_json,
     request_to_json,
@@ -102,6 +103,10 @@ from ccnl_engine.pension_fund.inputs import (
     PensionFundEnrolment,
 )
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
+from ccnl_engine.personal_withholding.damage.inputs import (
+    DamageClaim,
+    DamagedThing,
+)
 from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
@@ -144,6 +149,8 @@ __all__ = [
     "ContributionExemption",
     "ContributionHistory",
     "CurrentYearTaxFacts",
+    "DamageClaim",
+    "DamagedThing",
     "DeferredShortfall",
     "Dependent",
     "DependentRelationship",
@@ -161,6 +168,8 @@ __all__ = [
     "FamilyComposition",
     "FixedTerm",
     "ForeignTaxPaid",
+    "FundRate",
+    "FundRateBase",
     "ImpatriatiRegime",
     "ImportedRatei",
     "InailCoverage",

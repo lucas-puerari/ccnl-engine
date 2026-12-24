@@ -238,13 +238,13 @@ class TestLoadOrganizzazioniAllevatoriAia:
         assert val == Decimal("164.67")
 
     def test_organizzazioni_allevatori_aia_no_fixed_allowances(self) -> None:
-        """The conglobated model has only a role-gated percentage in area 1."""
+        """The only allowance is the percentage of the quadri, by level."""
         ccnl = load_ccnl("organizzazioni-allevatori-aia")
         for lv in ccnl.levels:
-            if lv.code.startswith("1/"):
+            if lv.code in {"1/2", "1/3"}:
                 assert len(lv.fixed_allowances) == 1
                 allowance = lv.fixed_allowances[0]
-                assert allowance.role == "quadro"
+                assert allowance.role is None
                 assert allowance.percentage_rate == Decimal("0.13")
                 assert allowance.percentage_include_seniority
             else:
@@ -261,7 +261,7 @@ class TestLoadOrganizzazioniAllevatoriAia:
             ccnl,
             level,
             1,
-            frozenset({"quadro"}),
+            frozenset(),
             date(2025, 1, 1),
             is_apprentice=False,
         )
@@ -428,7 +428,7 @@ class TestLoadAlimentariPmiUnionalimentari:
 @pytest.mark.parametrize(
     ("slug", "base", "contingenza"),
     [
-        ("terziario-confesercenti", ("1750.08", "1548.81"), None),
+        ("terziario-confesercenti", ("1220.04", "1022.70"), ("530.04", "526.11")),
         ("dmo-federdistribuzione", ("1220.04", "1022.70"), ("530.04", "526.11")),
         ("commercio-confcommercio", ("1220.04", "1022.70"), ("530.04", "526.11")),
     ],

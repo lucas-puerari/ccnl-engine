@@ -20,6 +20,16 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "of the building CCNLs are left out, with a missing_fact "
         "ordinary_hours_worked blocker; other CCNLs do not read it",
     ),
+    "PeriodFacts.earlier_ordinary_hours": requires_fact(
+        "pension_fund_contribution",
+        "facts.earlier_ordinary_hours",
+        _PERIOD_REPORTED,
+        "unknown hours of the earlier months of an operaio of the building "
+        "CCNLs hired from 1 October 2025: the Prevedi contribution of the first "
+        "four months, or the sum paid in its place at the end of an employment "
+        "of up to three, is left out with a missing_fact earlier_ordinary_hours "
+        "blocker; no other run reads them",
+    ),
     "ContributableHours.services": requires_fact(
         "base_salary",
         "facts.ordinary_hours_worked.services",
@@ -168,6 +178,9 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "unknown work-site presence days: only a worker qualifying for a "
         "site-based daily allowance has a missing_fact site_presence_days "
         "blocker; zero states no days at the site",
+    ),
+    "PeriodFacts.holidays_as_permit": absence_is_fact(
+        "no holiday taken as a permit: each is paid"
     ),
     "PeriodFacts.events": absence_is_fact("no work event in the period"),
     "PeriodFacts.meal_benefit_days": requires_fact(

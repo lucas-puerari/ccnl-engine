@@ -4,7 +4,8 @@ A worker who signed a delegation (``Employment.union_dues_from``) pays, on
 each payment the CCNL names
 (:class:`~ccnl_engine.personal_withholding.union.models.UnionDues`), its
 share of the base salary the run pays, valued at the reference date of the
-CCNL: the monthly payslip, and the tredicesima and quattordicesima runs
+CCNL, or the amount the delegation sets (``Employment.union_dues_amount``),
+which comes first: the monthly payslip, and the tredicesima and quattordicesima runs
 when the CCNL counts 13 or 14 payments.  A run before the first month of
 the delegation, an adjustment run, the extra months a termination settles
 and a CCNL that sets no dues withhold nothing.  The run takes the dues
@@ -14,29 +15,39 @@ leave (:mod:`~ccnl_engine.personal_withholding.net.services`).
 
 from __future__ import annotations
 
-from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from ccnl_engine.decision.models import (
+    CalculationDecision,
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from ccnl_engine.pay_item.models import BaseSalaryEarning, FixedAllowanceEarning
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.personal_withholding.net.services import (
     NetDeduction,
     withhold_from_net,
 )
-from ccnl_engine.personal_withholding.union.models import UnionDuesReference
 from ccnl_engine.run.types import RunKind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+    from datetime import date
 
-    from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.ledger.models import LedgerEntry
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.personal_withholding.union.models import UnionDues
 
-__all__ = ["FEATURE", "UnionDuesPostings", "post_union_dues", "union_dues_due"]
+__all__ = [
+    "AMOUNT_UNKNOWN",
+    "FEATURE",
+    "UnionDuesPostings",
+    "post_union_dues",
+    "union_dues_due",
+]
 
 #: Capability the dues are decided and posted under.
 FEATURE = "union_dues"
@@ -44,6 +55,8 @@ FEATURE = "union_dues"
 _ZERO = Decimal(0)
 #: Reason of the decision that withholds the dues.
 UNION_DUES = "union_dues_withheld"
+#: Issue of a delegation whose amount only the caller knows.
+AMOUNT_UNKNOWN = "union_dues_amount_unknown"
 _DEDUCTION = NetDeduction(
     FEATURE, "union_dues", "union_dues_residual", "the union dues"
 )
@@ -54,6 +67,18 @@ _PAYMENTS_OF: dict[RunKind, int] = {
     RunKind.THIRTEENTH: 13,
     RunKind.FOURTEENTH: 14,
 }
+
+_AMOUNT_ISSUE = CalculationIssue(
+    code=AMOUNT_UNKNOWN,
+    capability=FEATURE,
+    message=(
+        "a union delegation is in force and the CCNL leaves the amount to the "
+        "delegation: nothing is withheld; state Employment.union_dues_amount"
+    ),
+    status=CalculationStatus.INCOMPLETE,
+    cause=IssueCause.FACT,
+    fact="union_dues_amount",
+)
 
 type UnionDuesPostings = tuple[
     tuple[PayItem, ...],
@@ -68,38 +93,49 @@ def _table(ctx: RunContext, day: date) -> Decimal:
     return _ZERO if period is None or period.value is None else Decimal(period.value)
 
 
-def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal:
-    """Return the union dues the run withholds.
+def _in_force(ctx: RunContext) -> UnionDues | None:
+    """Return the dues rule the run applies.
 
     Returns:
-        The rate of the CCNL times the base salary the run pays, valued at
-        the reference date, and the allowances the rule names, or times the
-        whole monthly pay, rounded to
-        the cent; zero without a delegation
-        in force, a rule of the CCNL or a payment that bears the dues.
+        The rule of the CCNL when a delegation is in force and the payment
+        bears the dues; ``None`` otherwise.
     """
     rules = ctx.contract.ccnl.work_rules
     dues = None if rules is None else rules.union_dues
-    start = ctx.request.union_dues_from
-    day = ctx.contract.tctx.competence
-    if (
-        dues is None
-        or start is None
-        or (day.year, day.month)
-        < (
-            start.year,
-            start.month,
-        )
-    ):
-        return _ZERO
+    start, day = ctx.request.union_dues_from, ctx.contract.tctx.competence
     needed = _PAYMENTS_OF.get(ctx.run_kind)
+    if dues is None or needed is None or needed > dues.payments:
+        return None
+    if start is None:
+        return None if ctx.request.union_dues_amount is None else dues
+    return dues if (day.year, day.month) >= (start.year, start.month) else None
+
+
+def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal | None:
+    """Return the union dues the run withholds.
+
+    Returns:
+        The amount the delegation sets, or the rate of the CCNL times the
+        base salary the run pays, valued at the reference date, and the
+        allowances the rule names, or times the whole monthly pay, rounded to
+        the cent; zero without a delegation in force, a rule of the CCNL or
+        a payment that bears the dues; ``None`` when the CCNL leaves the
+        amount to the delegation and the request does not state it.
+    """
+    dues, stated = _in_force(ctx), ctx.request.union_dues_amount
+    if dues is None:
+        return _ZERO
+    if stated is not None:
+        return money(stated)
+    if dues.rate is None:
+        return None
+    day = ctx.contract.tctx.competence
     rate = dues.rate.period_at(day)
-    if needed is None or needed > dues.payments or rate is None or rate.value is None:
+    if rate is None or rate.value is None:
         return _ZERO
     if dues.whole_pay:
         return money(Decimal(rate.value) * ctx.monthly_gross)
     now = _table(ctx, day)
-    on = date(day.year, 1, 1) if dues.reference is UnionDuesReference.JANUARY else day
     paid = sum((i.amount for i in items if isinstance(i, BaseSalaryEarning)), _ZERO)
     extra = sum(
         (
@@ -110,7 +146,7 @@ def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal:
         ),
         _ZERO,
     )
-    base = (paid * _table(ctx, on) / now if now else _ZERO) + extra
+    base = (paid * _table(ctx, dues.reference.on(day)) / now if now else _ZERO) + extra
     return money(Decimal(rate.value) * base)
 
 
@@ -121,9 +157,12 @@ def post_union_dues(
 
     Returns:
         The withholding line, its entry, the issue of what the net does not
-        cover and the decision of the dues; all empty when none is due.
+        cover and the decision of the dues; all empty when none is due, and
+        the issue alone when the amount of the delegation is not stated.
     """
     due = union_dues_due(ctx, items)
+    if due is None:
+        return (), (), (_AMOUNT_ISSUE,), ()
     if not due:
         return (), (), (), ()
     lines, posted, issues = withhold_from_net(ctx, entries, due, _DEDUCTION)

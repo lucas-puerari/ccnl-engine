@@ -375,7 +375,7 @@
         "sources": [
           {
             "url": "https://www.gazzettaufficiale.it/eli/gu/2025/10/10/236/sg/pdf",
-            "sha256": "8a28793ab75e1c7aa626cb0e1240fc91bf87c78821c7b7d6c41d3f6661ec28b59a335b9"
+            "sha256": "8a28793ab75e1c7aa626cb0e1240fc91bf87c78821c7b7d6c41d3f7f2da5107a"
           }
         ],
         "findings": [
@@ -405,6 +405,98 @@
         ],
         "findings": [
           "The 2026 signed text supersedes the older source."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 77 of the CCNL 2026-2028, PDF p. 67, and art. 77 of the CCNL 2023-2025, PDF p. 58 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          },
+          {
+            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+          }
+        ],
+        "findings": [
+          "Night overtime on a holiday was 60%, cited to a text that does not have it: 50%, the larger of the two premiums that art. 77 c. 6 does not add up.",
+          "Overtime on a Sunday with the weekly rest on another day took the 25% of a weekday: art. 77 c. 5 c) names the Sunday, 50%, by day and at night.",
+          "25%, 40% and 50% match the text."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-istituzioni-servizi-socio-assistenziali-anaste-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The later agreement of 16 September 2026 is also in the window: its tranches are measured on the minimo before the first of the two."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-istituzioni-servizi-socio-assistenziali-anaste-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 65 cc. 3-4, 66 and 67, PDF pp. 62, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          }
+        ],
+        "findings": [
+          "Art. 65 c. 3 brings the pay of a work injury to 100% and art. 66 has the employer advance the INAIL indemnity: neither was in the file, and a work injury was paid the measures of the law alone. The CCNL of 2023-2025 has the same words."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-istituzioni-servizi-socio-assistenziali-anaste-contract-week",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The working week and the hourly divisor, PDF pages 44 and 63, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.normal_week",
+          "parameters.hourly_divisor"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          }
+        ],
+        "findings": [
+          "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours."
         ]
       }
     ]
@@ -607,7 +699,26 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-07-23",
+        "tables_from": "2025-08-01",
+        "source": {
+          "source_document": {
+            "document_id": "istituzioni-servizi-socio-assistenziali-anaste-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro ANASTE per il personale dipendente delle strutture territoriali 1° gennaio 2023 - 31 dicembre 2025 (Testo ufficiale, 3 novembre 2025, versione consolidata al verbale di accordo del 23 luglio 2025)",
+            "kind": "associazione",
+            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+            "published_on": "2025-11-03",
+            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+          },
+          "page": "55",
+          "section": "Art. 69, tabellare aggiornato, row 5; signed on 23 July 2025 (p. 3)",
+          "quote": "5 1.547,98 € 89,08 € 1.637,06 €"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3004,7 +3115,7 @@
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
     "verification_status": "verified",
-    "source_hash": "a0dd6d54a87802b710feb222f4d715ede9a2e96b27ec82ccfdb817f837d273b8",
+    "source_hash": "ef352b684dc6201fee122b23ce014906e67b6e252fab906d1178eda6bdbf2e1c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3014,7 +3125,7 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario diurno feriale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -3030,27 +3141,35 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-anaste-2025",
-                "title": "CCNL Istituzioni e Servizi Socio-Assistenziali (ANASTE) 2025",
-                "kind": "tabella_retributiva",
-                "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+                "document_id": "anaste-ccnl-2026-2028",
+                "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
               },
-              "section": "Art. straordinario — maggiorazione 25%"
+              "page": "67",
+              "section": "Art. 77, cc. 5 e 6",
+              "quote": "a) lavoro straordinario diurno 25%"
             },
+            "transformation": "Daytime overtime: 25%. The CCNL 2023-2025 has the same words (art. 77 c. 5, p. 58 of https://snalv.it/docs/anaste25/pdf6.pdf), so the rate holds before the 2026 text too.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "description": "Straordinario notturno, dalle 22 alle 6",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -3066,27 +3185,35 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-anaste-2025",
-                "title": "CCNL Istituzioni e Servizi Socio-Assistenziali (ANASTE) 2025",
-                "kind": "tabella_retributiva",
-                "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+                "document_id": "anaste-ccnl-2026-2028",
+                "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
               },
-              "section": "Art. straordinario — maggiorazione notturno 40%"
+              "page": "67",
+              "section": "Art. 77, cc. 5 e 6",
+              "quote": "b) lavoro straordinario notturno 40%"
             },
+            "transformation": "Overtime at night: 40%. The CCNL 2023-2025 has the same words (art. 77 c. 5, p. 58 of https://snalv.it/docs/anaste25/pdf6.pdf), so the rate holds before the 2026 text too.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Straordinario domenicale o festivo, di giorno",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -3099,60 +3226,78 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-anaste-2025",
-                "title": "CCNL Istituzioni e Servizi Socio-Assistenziali (ANASTE) 2025",
-                "kind": "tabella_retributiva",
-                "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+                "document_id": "anaste-ccnl-2026-2028",
+                "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
               },
-              "section": "Art. straordinario — maggiorazione festivo 50%"
+              "page": "67",
+              "section": "Art. 77, cc. 5 e 6",
+              "quote": "c) lavoro straordinario domenicale e/o festivo 50%"
             },
+            "transformation": "Overtime on a Sunday or on a holiday: 50%. The Sunday is named, so it holds also when the weekly rest falls on another day. The CCNL 2023-2025 has the same words (art. 77 c. 5, p. 58 of https://snalv.it/docs/anaste25/pdf6.pdf), so the rate holds before the 2026 text too.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo",
+          "description": "Straordinario notturno di domenica o in un giorno festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2025-01-01",
-                "value": 0.6,
+                "value": "0.50",
                 "provenance": null,
                 "valid_until": null
               }
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-anaste-2025",
-                "title": "CCNL Istituzioni e Servizi Socio-Assistenziali (ANASTE) 2025",
-                "kind": "tabella_retributiva",
-                "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+                "document_id": "anaste-ccnl-2026-2028",
+                "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
               },
-              "section": "Art. straordinario — notturno festivo 60%"
+              "page": "67",
+              "section": "Art. 77, cc. 5 e 6",
+              "quote": "c) lavoro straordinario domenicale e/o festivo 50%. 6. Le diverse maggiorazioni non sono cumulabili fra loro."
             },
+            "transformation": "The article prints no rate for night overtime on a Sunday or a holiday, and its premiums are not added up: the larger one, 50%. The 60% held before is in neither text. The CCNL 2023-2025 has the same words (art. 77 c. 5, p. 58 of https://snalv.it/docs/anaste25/pdf6.pdf), so the rate holds before the 2026 text too.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         }
@@ -3430,7 +3575,43 @@
             }
           }
         }
-      ]
+      ],
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2023-01-01",
+              "valid_until": null,
+              "value": "38"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-anaste-com-download-wpdmdl-11171",
+              "title": "?wpdmdl=11171",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+            },
+            "page": "44",
+            "section": "Art. 38 c. 1",
+            "quote": "L'orario normale di lavoro è pari a 38 ore settimanali distribuite su cinque o sei giornate lavorative."
+          },
+          "transformation": "The contractual week, for the INAIL daily base of a run that states none. Art. 68 c. 3 (p. 63) divides the month by 164, 38 x 52 / 12 = 164.67. The CCNL prints one divisor for everybody: a run that states another full-time week keeps it, for the overtime hour as before, and takes that week for the INAIL base.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T00:03:22Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T00:03:22Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-istituzioni-servizi-socio-assistenziali-anaste-contract-week"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -3573,6 +3754,38 @@
           },
           "includes_patron_saint": true
         }
+      },
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "advanced": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "anaste-ccnl-2026-2028",
+              "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "published_on": "2026-10-09",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+            },
+            "page": "62",
+            "section": "Arts. 65 cc. 3-4, 66 and 67",
+            "quote": "Nei casi di assenza per infortunio, causato da ragioni lavorative, il datore di lavoro corrisponderà al lavoratore, assente per inabilità temporanea ed assoluta: - con riferimento alla giornata in cui l'evento si è verificato, il 100% della retribuzione giornaliera; - per il periodo decorrente dal giorno successivo a quello dell'infortunio e sino al 3° giorno successivo all'infortunio, il 100% della retribuzione giornaliera; - dal 4° giorno in poi, un'integrazione dell'indennità corrisposta dall'INAIL sino al raggiungimento del 100% della retribuzione giornaliera. [...] Le indennità dovute dagli Istituti previdenziali, INPS ed INAIL, saranno anticipate dal datore di lavoro, alle normali scadenze dei periodi di corresponsione della retribuzione"
+          },
+          "transformation": "The injury day, the three days after it and, with INAIL, the days from the fourth reach the whole pay. The clause states no end (\"dal 4° giorno in poi\"): the top-up goes on to the recovery. The employer advances the INAIL indemnity (art. 66). The base is the \"retribuzione di fatto\" of art. 67, gross. Nothing is due when INAIL does not recognise the injury (c. 4): the run takes it as recognised.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-istituzioni-servizi-socio-assistenziali-anaste-work-injury-pay"
+          }
+        }
       }
     },
     "parental_hourly": {
@@ -3591,7 +3804,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381; https://s, sha256 0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.anaste.com/download/?wpdmdl=11171, sha256 e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381; https://snalv.it/docs/anaste25/pdf6.pdf, sha256 0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98)."
       }
     },
     "sunday_holidays": {

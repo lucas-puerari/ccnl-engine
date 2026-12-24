@@ -85,7 +85,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: under_classification, Art. 9 Apprendistato professionalizzante from 12/02/2020 CCNL organic text (lawinsider.com/it/contracts/euRWxUzbye9). Checked 2022 renewal (modified articles: 13, 14, 21, 31, 33, 35bis, 35ter, 52 — Art. 9 absent) and 2025 renewal (modified articles: 3, 4, 9bis, 13, 21, 32, 33, 35bis, 35ter, 53, 55, 66 — Art. 9 absent). Art. 9 unchanged in both renewals; 2020 text governs."
+        "text": "APPRENTICESHIP: under_classification, Art. 9 Apprendistato professionalizzante from 12/02/2020 CCNL organic text (lawinsider.com/it/contracts/euRWxUzbye9). Checked 2022 renewal (modified articles: 13, 14, 21, 31, 33, 35bis, 35ter, 52 — Art. 9 absent) and 2025 renewal (modified articles: 3, 4, 9bis, 13, 21, 32, 33, 35bis, 35ter, 53, 55, 66 — Art. 9 absent). Art. 9 unchanged in both renewals; 2020 text governs. The levels below are counted on the 8 levels of art. 5 (PDF p. 16): CS is one of them, ASQ is AS with the allowance of the quadri and is not."
       },
       {
         "kind": "info",
@@ -581,6 +581,27 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-laterizi-quadro-apprentice",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 5 (PDF p. 16), 7 (p. 17) and 9 (pp. 24-25) of the CCNL of 12 February 2020, read on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "The apprentice for quadro counted ASQ as a level above AS: the second period paid the whole minimum of the destination."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-laterizi-industria-f021-maternity-length",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -600,6 +621,28 @@
         "findings": [
           "The file counted 150 days of leave, which the clause does not say: The clause sets no length: its title, \"Maternità Obbligatoria\", is the only words that say which leave it is for, and the part above the sentence is an \"Omissis\". The whole compulsory leave is our reading. The text of 12 February 2020 (PDF pp. 54-55) has no top-up.",
           "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-laterizi-industria-f021-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+            "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The table of February 2025 precedes this agreement and is part of the minimo before the renewal."
         ]
       }
     ]
@@ -970,14 +1013,80 @@
         "solidarity_rate": "0.10",
         "employee_deductible": true
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2025-10-31",
+        "tables_from": "2025-10-01",
+        "source": {
+          "source_document": {
+            "document_id": "laterizi-ipotesi-rinnovo-2025",
+            "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+            "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
+          },
+          "page": "9",
+          "section": "Tabella dei minimi mensili contrattuali; signed 'Roma, 31 ottobre 2025' (p. 1)",
+          "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 136: 90,00 55,00 55,00 5,00 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
+        }
+      }
     ]
   },
   "apprenticeship": [
     {
       "type": "under_classification",
+      "name": "professionalizzante_36_quadri",
+      "destination_levels": [
+        "ASQ"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 3
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 2
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-laterizi-industria-2020",
+            "title": "CCNL laterizi e manufatti industria, 12 febbraio 2020",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          },
+          "page": "25",
+          "section": "Art. 9; arts. 5 and 7",
+          "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destinazione finale [...]; nel secondo periodo: un livello sotto quello di destinazione finale [p. 24, tabella: AS-ASQ 36 12 12 12] [p. 16] un’unica scala classificatoria composta dalle categorie indicate all’ottavo comma del presente articolo alle quali corrispondono 8 livelli retributivi"
+        },
+        "transformation": "The 8 levels are AS, A, B, CS, C, D, E and F (art. 5): a quadro has the category AS and an allowance (art. 7), and the table has one row for AS and ASQ. So category B, then A, as to AS. The other reading, ASQ a level above AS, pays A and then AS: 377.91 then 389.07 more a month (March 2026).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T13:54:33Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T13:54:33Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-laterizi-quadro-apprentice"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
       "name": "professionalizzante_36",
       "destination_levels": [
-        "ASQ",
         "AS",
         "A",
         "B"
@@ -4571,7 +4680,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "e42f0a443f52bee80dae9789d0c9f8aa6e5d93ea4a194be44da2d6af8914a306",
+    "source_hash": "cd81110024a1cc6916a790f1aa6d62299411e3311527821d2405720936d49365",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

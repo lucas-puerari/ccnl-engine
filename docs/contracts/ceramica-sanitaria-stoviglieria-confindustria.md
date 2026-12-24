@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-22 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Capitolo VII art. 65 of the CCNL of 28 July 2014 (PDF p. 123): the EAR of the quadri; the renewals of 2020 and 2024 checked for changes. | corrected | The bundle had no EAR for the quadri: 172 EUR a month added on level A, every worker of which is a quadro (p. 112). |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 37 of the CCNL of 28 July 2014 (PDF pp. 60-61), the sick pay by seniority, its prolongation by the hospital stays and its restart; the renewals of 2016, 2020 and 2024 checked for changes. | corrected | The bundle paid 100% of the gross pay for 180 days and nothing after: art. 37 pays the net pay in full, then 66% and 50% up to the comporto by seniority (3/3/2, 4/3/3, 7/5 months).<br>The comporto and its exclusions move from comporto_windows to the cumulation, which also restarts the pay after two months of work and prolongs the 50% by the hospital stays.<br>The therapy days of letter b) keep the job, not the pay: new engine flag therapy_unpaid. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: cap. VII, art. 34, PDF p. 102. | corrected | Page image: art. 34 letter c) lists the 'S. Patrono della località dove ha sede lo stabilimento o l'azienda' and pays 'una festività di cui alle lettere b) e c)' on a Sunday a day of pay; the turnisti of the semicontinuous shifts are left out, not told apart.<br>The divisor (L. 90/1954 and the CCNL absences) was not read again. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The top-up of the compulsory maternity leave: Art. 39 - Trattamento in caso di maternità/paternità, PDF p. 62 (page image). | corrected | The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled. |
 
 ## Salary table
 
@@ -138,7 +139,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 

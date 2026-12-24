@@ -594,6 +594,48 @@
         "findings": [
           "The notice was not encoded; the levels that hold operai and impiegati now take the ladder of the worker's category."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-legno-lapidei-artigianato-confartigianato-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 49, Trattamento di malattia ed infortunio, B) Trattamento economico (Legno, arredamento e mobili; Lapidei), PDF pp. 48-49, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+            "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+          }
+        ],
+        "findings": [
+          "Art. 49 pays a work injury in full to the recovery: it was not in the file, and a work injury was paid the measures of the law alone."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-legno-lapidei-artigianato-confartigianato-maternity-top-up",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The top-up of the compulsory maternity leave: Art. 51 - Trattamento in caso di gravidanza e puerperio, PDF p. 50 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled."
+        ]
       }
     ]
   },
@@ -4034,7 +4076,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "78949ed006c9547e65a61d10fb59c29500eab4009a87564e359e573fd5c873eb",
+    "source_hash": "8187a706b6bce36306126a177016dd2a34458120d0450cd572e7d7976c8fe583",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4687,7 +4729,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 c6d21685d3bce74e78cf571d5ce7b9701447ed8bdd5cd27a8c814d7a9c7d9489)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.fenealuil.it/wp-content/uploads/2024/03/CCNL-Area-Legno-Lapidei-2024.pdf, sha256 47e5af9d4e667cc0dca393b1b4357d5443aebd2a57f0d59f32ccda03734a683d; https://www.fenealuil.it/wp-content/uploads/2014/10/CCNL-Legno-Lapidei-Artigiani-25.03.14.pdf, sha256 6e40ca166cb3acb734bc103bf1692e60c4ca97344138d20dba07d66d59b3de30; https://www.cna.it/wp-content/uploads/2024/03/Verbale-accordo-integrativo-CCNL-Area-Legno-Lapidei-Tabelle-retributive-15-marzo-2024.pdf, sha256 105debf56f97b3227e580a42254f6bd179ab19c155107a28e3050794453e53e5; https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf, sha256 522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462; https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/182848, sha256 823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46; https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126, sha256 e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88)."
       }
     },
     "sunday_holidays": {
@@ -5332,6 +5374,71 @@
           "verified_at": "2026-12-16T22:10:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-legno-lapidei-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "maternity": {
+        "integration_rate": "1",
+        "integration_months": 5,
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-f060-83",
+              "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+              "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+            },
+            "page": "50",
+            "section": "Art. 51 - Trattamento in caso di gravidanza e puerperio",
+            "quote": "Nel periodo di congedo di maternità (cinque mesi) alla lavoratrice sarà corrisposta una integrazione del trattamento corrisposto dall'Istituto assicuratore fino a garantire il 100% della retribuzione di fatto netta."
+          },
+          "transformation": "Top-up of the INPS indemnity to 100% of the net pay, in the legno and in the lapidei. integration_months 5: five months of the calendar from the first day of the leave. The days of an extension or of a late birth past the five months have the INPS indemnity alone. The whole INPS indemnity is set against the top-up, the quotas of the extra months included.",
+          "note": "The renewal of 5 March 2024 (p. 4) adds to art. 51 a paragraph on the length of service and leaves the clause.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T09:23:31Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T09:23:31Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-legno-lapidei-artigianato-confartigianato-maternity-top-up"
+          }
+        }
+      },
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+              "title": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+              "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+            },
+            "page": "48-49",
+            "section": "Art. 49, Trattamento di malattia ed infortunio, B) Trattamento economico (Legno, arredamento e mobili; Lapidei)",
+            "quote": "In caso di malattia professionale o di infortunio, le imprese garantiranno ai lavoratori assenti una integrazione della indennità percepita dall'istituto assicuratore, fino al 100% della retribuzione netta dal 1º giorno e sino a guarigione clinica."
+          },
+          "transformation": "The whole net pay from the first day to the recovery, operai and impiegati, in the legno and in the lapidei (p. 49, same words), waiting days included. The clause does not say who pays the INAIL part month by month, so INAIL pays the worker and the payslip holds the top-up alone. Nota 2: for the operai the ratei of the gratifica natalizia INAIL pays count in the 100%, and the gratifica is then paid whole: the whole INAIL indemnity is set against the top-up and the thirteenth accrues in full. The probation is suspended and does not take the top-up away. The renewals of 3 May 2022 (\"omissis\"), 5 March 2024 and 17 February 2025 leave the paragraph.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-legno-lapidei-artigianato-confartigianato-work-injury-pay"
+          }
         }
       }
     }

@@ -8,6 +8,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
+from ccnl_engine.absence.insured.maternity_holiday import holiday_quota
 from ccnl_engine.absence.insured.models import MaternityHoliday
 from ccnl_engine.absence.insured.paternity.rules import paternity_pay
 from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay, maternity_pay
@@ -15,6 +16,7 @@ from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.sickness.term.rules import DailyQuota
 
 
@@ -44,18 +46,22 @@ def _pay(ccnl_id: str, year: int = 2026) -> InsuredPay:
 
 
 @pytest.mark.parametrize(
-    "ccnl_id",
+    ("ccnl_id", "extra"),
     [
-        "studi-professionali-confprofessioni",
-        "ced-assoced",
-        "istituzioni-servizi-socio-assistenziali-anaste",
+        ("studi-professionali-confprofessioni", "232.90"),
+        ("ced-assoced", "20.00"),
+        ("istituzioni-servizi-socio-assistenziali-anaste", "20.00"),
     ],
 )
-def test_may_day_reaches_daily_pay(ccnl_id: str) -> None:
-    """May: daily 3000/30 = 100, minus INPS 80 = 20 extra."""
+def test_may_day_reaches_daily_pay(ccnl_id: str, extra: str) -> None:
+    """May: daily 3000/30 = 100, minus INPS 80 = 20 extra.
+
+    Studi art. 113 first tops 2480 up to 90% of the month, 2700: 220, 7.10 a
+    day; the holiday takes the rest, 100 - 80 - 7.10 = 12.90.
+    """
     result = _pay(ccnl_id)
     assert result.indemnity == Decimal(2480)
-    assert result.integration == Decimal("20.00")
+    assert result.integration == Decimal(extra)
 
 
 def test_a_sunday_may_day_is_topped_up_once() -> None:
@@ -96,6 +102,7 @@ def test_existing_integration_is_credited_before_holiday_top_up() -> None:
     assert result.integration == Decimal("523.23")
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_studi_paternity_holiday_offsets_the_full_inps_share() -> None:
     """1 May: 3000/26 = 115.38, minus INPS 3000/30 = 100: 15.38."""
     rules = load_ccnl("studi-professionali-confprofessioni").work_rules
@@ -198,7 +205,7 @@ def _october(ccnl_id: str) -> InsuredPay:
 @pytest.mark.parametrize(
     ("ccnl_id", "extra"),
     [
-        ("studi-professionali-confprofessioni", "35.38"),
+        ("studi-professionali-confprofessioni", "248.28"),
         ("ced-assoced", "35.38"),
         ("istituzioni-servizi-socio-assistenziali-anaste", "0"),
     ],
@@ -209,7 +216,34 @@ def test_a_sunday_holiday_is_topped_up_only_where_the_clause_says_so(
     """4 October 2026, a holiday by law, falls on a Sunday.
 
     Studi art. 110 c. 8 tops up "le festività", Sundays too: one daily quota
-    3000/26 = 115.38, less the INPS 80 = 35.38.  CED art. 157 covers "le
-    festività" of the leave as well.  A clause without Sundays: nothing.
+    3000/26 = 115.38, less the INPS 80 and the 7.10 of the 220 of art. 113
+    = 28.28, 248.28 in all.  CED art. 157 covers "le festività" of the leave as
+    well: 115.38 - 80 = 35.38.  A clause without Sundays: nothing.
     """
     assert _october(ccnl_id).integration == Decimal(extra)
+
+
+@pytest.mark.parametrize(
+    ("day", "rest", "quota"),
+    [
+        (date(2026, 4, 6), 6, "115.38"),
+        (date(2026, 4, 6), 0, "115.38"),
+        (date(2026, 4, 5), 0, "115.38"),
+        (date(2026, 5, 2), 6, "0.00"),
+        (date(2026, 5, 2), 5, "115.38"),
+    ],
+    ids=["easter-monday", "rest-on-it", "sunday", "free-saturday", "rest-saturday"],
+)
+def test_the_quota_of_a_holiday_on_the_day_of_rest(
+    day: date, rest: int, quota: str
+) -> None:
+    """3000 / 26 on a day without a quota of its own; by 22 on Saturday none."""
+    saturday = day.weekday() == 5
+    method = DailyDivisorMethod.BY_22 if saturday else DailyDivisorMethod.BY_26
+    pay = MonthPay(
+        MonthlyPayChain(Decimal(3000), Decimal(0), ()),
+        DailyQuota(method, Decimal(26), rest_day=rest),
+        0,
+        Decimal(0),
+    )
+    assert money(holiday_quota(pay, day)) == Decimal(quota)

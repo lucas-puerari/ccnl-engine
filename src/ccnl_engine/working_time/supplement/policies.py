@@ -11,15 +11,12 @@ band reserved to a role and the request does not state the roles, the band
 cannot be chosen.
 
 The engine posts the supplement (the maggiorazione) only.  A band whose
-CCNL also pays the hours themselves on top of the monthly pay, or whose text
-does not settle it, makes the run provisional with issue
-``supplement_hours_not_posted``: those hours are ordinary pay, with TFR, the
-engine does not post.
+CCNL pays the hours too on top of the monthly pay, or does not settle it, makes
+the run provisional with issue ``supplement_hours_not_posted``.
 
-A CCNL without a band of the work is not derived: the caller states the
-amount.  The bundle leaves out a band when its rate depends on facts the
-request does not carry (a night window the company fixes) or when the text
-is unconfirmed; the coverage notes of the CCNL say which.
+A CCNL without a band of the work is not derived: the caller states the amount.
+The bundle leaves out a band whose rate depends on facts the request does not
+carry or whose text is unconfirmed; the coverage notes of the CCNL say which.
 """
 
 from __future__ import annotations
@@ -40,10 +37,11 @@ from ccnl_engine.event.facade import (
     ShiftWorkEvent,
 )
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.hourly.policies import BASE_PATH
+from ccnl_engine.working_time.hourly.policies import BASE_PATH, PIECEWORK
 from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
 from ccnl_engine.working_time.inputs import ShiftKind
 from ccnl_engine.working_time.supplement.bands import band_for
+from ccnl_engine.working_time.supplement.base.rules import band_base
 from ccnl_engine.working_time.supplement.daily import day_pay
 from ccnl_engine.working_time.supplement.models import SupplementWork
 from ccnl_engine.working_time.supplement.turn import shift_pay
@@ -129,10 +127,10 @@ class SupplementPay:
 
     @property
     def apart(self) -> Decimal:
-        """Hours paid on top of the monthly pay at the base; zero otherwise."""
+        """Hours paid on top of the monthly pay, without a piecework minimum."""
         if not self.band.paid_apart or self.base is None:
             return Decimal(0)
-        return money(self.base.hour_rate * self.hours)
+        return money(self.base.without({PIECEWORK}).hour_rate * self.hours)
 
     @property
     def posted(self) -> bool:
@@ -141,22 +139,6 @@ class SupplementPay:
             return True
         unresolved = self.band.excludes_periodic_shift and self.rate == 0
         return bool(self.apart) and not unresolved
-
-
-def _band_base(
-    day: dt.date, field: str, feature: str, band: SupplementBand, terms: HourlyTerms
-) -> HourlyBase | None:
-    """Return the hourly base ``band`` measures its rate on.
-
-    Returns:
-        ``None`` for a fixed amount an hour; the retribuzione di fatto holds
-        the average of the commissions.
-    """
-    if band.fixed_per_hour:
-        return None
-    actual = band.premium_on_actual_pay
-    base = terms.base(day, field, feature, band.base, supplement=not actual)
-    return base.plus("commission_average", terms.commission) if actual else base
 
 
 def _day_rate(band: SupplementBand, rate: Decimal, day: dt.date) -> Decimal:
@@ -204,7 +186,7 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
         amount, daily = day_pay(event, band, rate, terms, (field, feature))
         hours = event.hours or Decimal(0)
         return SupplementPay(amount, band, rate, hours, None, daily)
-    base = _band_base(day, field, feature, band, terms)
+    base = band_base(event, field, feature, band, terms)
     # The event validation requires the hours when the amount is not stated.
     hours = event.hours or Decimal(0)
     return SupplementPay(

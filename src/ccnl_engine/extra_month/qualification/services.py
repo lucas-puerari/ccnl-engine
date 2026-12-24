@@ -27,6 +27,8 @@ from ccnl_engine.extra_month.models import (
     ExtraMonthAccrual,
     MonthAccrualRule,
 )
+from ccnl_engine.extra_month.schedule.rules import due_at_the_end
+from ccnl_engine.extra_month.sickness.rules import late_sickness_days
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.run.models import PayrollRun
 
@@ -43,7 +45,9 @@ if TYPE_CHECKING:
     from ccnl_engine.event.facade import WorkEvent
     from ccnl_engine.extra_month.parental.services import KindDays
     from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
+    from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.seniority.inputs import SeniorityFact
+    from ccnl_engine.sickness.models import SicknessEpisode
 
 
 __all__ = [
@@ -51,6 +55,7 @@ __all__ = [
     "accrual_rule_id",
     "month_accrual_rule",
     "non_accruing_days",
+    "run_non_accruing_days",
     "termination_settlements",
     "unknown_accrual_days",
     "worker_accrual_rule",
@@ -61,27 +66,45 @@ def non_accruing_days(
     events: Iterable[WorkEvent],
     ccnl: CCNL | None = None,
     seniority: SeniorityFact | None = None,
+    recorded: Iterable[SicknessEpisode] = (),
 ) -> frozenset[date]:
     """Return the days of the year's absences that suspend accrual.
 
     Args:
         events: Every event of the year, of any run.
         ccnl: The contract, whose clauses may end the accrual of a long
-            injury and suspend it in an unpaid parental leave.
-        seniority: The recognised seniority, for an injury clause that ends
-            the accrual by seniority.
+            injury or sickness and suspend it in an unpaid parental leave.
+        seniority: The recognised seniority, for a clause that ends the
+            accrual by seniority.
+        recorded: The sickness episodes the opening state records.
 
     Returns:
         Every calendar day of an :class:`AbsenceEvent` with
         ``suspends_accrual`` set, of an extraordinary leave and a recall to
-        arms, which accrue no 13th (``unaccrued_days``), and of a work
-        injury past the days its clause sets (``late_injury_days``).
+        arms, which accrue no 13th (``unaccrued_days``), of a work injury
+        past the days its clause sets (``late_injury_days``) and of a
+        sickness past the comporto (``late_sickness_days``).
     """
+    events = tuple(events)
     return (
         _absence_days(events, suspends=True)
         | unaccrued_days(events, ccnl)
         | late_injury_days(events, ccnl, seniority)
+        | late_sickness_days(events, recorded, ccnl, seniority)
     )
+
+
+def run_non_accruing_days(
+    request: PeriodCalculationRequest, ccnl: CCNL
+) -> frozenset[date]:
+    """Return the days of the absences one run knows that suspend accrual.
+
+    Returns:
+        :func:`non_accruing_days` of its events, its seniority and the
+        sickness its opening state records.
+    """
+    recorded = request.opening_state.accrual.sickness_episodes
+    return non_accruing_days(request.events, ccnl, request.seniority, recorded)
 
 
 def unknown_accrual_days(events: Iterable[WorkEvent]) -> frozenset[date]:
@@ -133,7 +156,8 @@ def termination_settlements(
     ``rule``; the days of ``unknown_days`` count as accruing and mark
     an accrual they change as undetermined, the months ``pattern``
     does not work accrue nothing, and the days of ``kind_days`` accrue
-    nothing of their extra month only.
+    nothing of their extra month only.  An end in the probation pays no
+    quattordicesima when ``rule`` says so.
 
     Returns:
         The accruals keyed by the ``run_id`` of the termination month's
@@ -159,7 +183,7 @@ def termination_settlements(
         )
 
     accruals: list[ExtraMonthAccrual] = []
-    for extra in calendar.extra_months:
+    for extra in due_at_the_end(calendar, employment_period, ended_on, rule):
         paid_after = dates.get(extra.kind.value, ended_on) > ended_on
         if extra.payment_month < ended_on.month:
             if paid_after:
@@ -258,4 +282,5 @@ def _month_rule(
         valid_from=stored.valid_from,
         previous=None if previous is None else _month_rule(ccnl, previous, rule),
         fourteenth=None if fourteenth is None else _month_rule(ccnl, fourteenth, rule),
+        fourteenth_after_probation=stored.fourteenth_after_probation,
     )

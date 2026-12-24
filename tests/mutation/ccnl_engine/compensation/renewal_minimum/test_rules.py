@@ -28,7 +28,7 @@ from ccnl_engine.compensation.renewal_minimum.rules import (
     RenewalMinimum,
     assess_renewal_minimum,
     pre_renewal_minimum,
-    qualifying_starts,
+    qualifying_renewals,
     renewal_table_from,
 )
 from ccnl_engine.decision.models import CalculationStatus
@@ -238,7 +238,7 @@ def test_the_minimo_before_the_earliest_qualifying_renewal() -> None:
     assert pre_renewal_minimum(
         _SERIES, renewals, _RINNOVO, date(2026, 1, 1), "D1"
     ) == Decimal(1500)
-    assert qualifying_starts(renewals, _RINNOVO, date(2024, 6, 1)) == ()
+    assert qualifying_renewals(renewals, _RINNOVO, date(2024, 6, 1)) == ()
 
 
 def test_no_table_before_the_renewal_leaves_it_unmeasured() -> None:
@@ -269,10 +269,54 @@ def test_a_stated_minimum_before_replaces_the_table() -> None:
     )
 
 
+def test_a_sub_sector_has_its_own_stated_minimum_before() -> None:
+    """The sub-sector's value first, the general one for what it omits."""
+    plain = _renewal(date(2024, 7, 5), date(2024, 7, 1))
+    stated = plain.model_copy(
+        update={
+            "minimum_before": {"D1": Decimal(1520), "C3": Decimal(1700)},
+            "minimum_before_by_subsector": {"fibre": {"D1": Decimal(1490)}},
+            "minimum_before_source": plain.source,
+        }
+    )
+
+    def before(level: str, subsector: str | None) -> Decimal | None:
+        return pre_renewal_minimum(
+            _SERIES, (stated,), _RINNOVO, date(2026, 1, 1), level, subsector
+        )
+
+    assert before("D1", "fibre") == Decimal(1490)
+    assert before("C3", "fibre") == Decimal(1700)
+    assert before("D1", "abrasivi") == Decimal(1520)
+    assert before("D1", None) == Decimal(1520)
+    assert before("E1", "fibre") is None
+
+
+def test_a_minimum_before_of_a_sub_sector_alone_replaces_the_table() -> None:
+    """The levels outside the sub-sector are unmeasured."""
+    plain = _renewal(date(2024, 7, 5), date(2024, 7, 1))
+    stated = RenewalAgreement.model_validate({
+        **plain.model_dump(),
+        "minimum_before_by_subsector": {"fibre": {"D1": Decimal(1490)}},
+        "minimum_before_source": plain.source.model_dump(),
+    })
+
+    assert stated.stated_minimum_before("D1", "fibre") == Decimal(1490)
+    assert (
+        pre_renewal_minimum(_SERIES, (stated,), _RINNOVO, date(2026, 1, 1), "D1")
+        is None
+    )
+
+
 @pytest.mark.parametrize(
     "fields",
     [
         {"minimum_before": {"D1": Decimal(1520)}},
+        {"minimum_before_by_subsector": {"fibre": {"D1": Decimal(1490)}}},
+        {
+            "minimum_before_by_subsector": {"fibre": {"D1": Decimal(0)}},
+            "minimum_before_source": "source",
+        },
         {"minimum_before": {"D1": Decimal(0)}, "minimum_before_source": "source"},
     ],
 )
@@ -288,6 +332,37 @@ def test_a_minimum_before_needs_its_source_and_a_value(
         RenewalAgreement.model_validate(data)
 
 
+@pytest.mark.parametrize(
+    ("signed_on", "covered"),
+    [
+        (date(2023, 12, 31), False),
+        (date(2024, 1, 1), True),
+        (date(2026, 12, 31), True),
+        (date(2027, 1, 1), False),
+    ],
+)
+def test_the_signing_window_includes_its_first_and_last_day(
+    signed_on: date, covered: bool
+) -> None:
+    """Signed "dal 1° gennaio 2024 al 31 dicembre 2026", both days included."""
+    start = date(2026, 1, 1)
+
+    renewals = (_renewal(signed_on, start),)
+
+    found = qualifying_renewals(renewals, _RINNOVO, start)
+    assert found == (renewals if covered else ())
+
+
+@pytest.mark.parametrize("bound", ["agreements_signed_from", "agreements_signed_until"])
+def test_a_window_open_on_one_side_covers_no_renewal(bound: str) -> None:
+    """A regime that states one bound only has no window to test."""
+    regime = _RINNOVO.model_copy(update={bound: None})
+    renewals = (_renewal(date(2024, 7, 5), date(2024, 7, 1)),)
+
+    assert qualifying_renewals(renewals, regime, date(2026, 1, 1)) == ()
+    assert renewal_table_from(_TABLES, regime, date(2026, 6, 15)) is None
+
+
 def test_a_regime_without_a_signing_window_has_no_renewal() -> None:
     """Without a window no renewal qualifies."""
     regime = _RINNOVO.model_copy(
@@ -295,7 +370,7 @@ def test_a_regime_without_a_signing_window_has_no_renewal() -> None:
     )
     renewals = (_renewal(date(2024, 7, 5), date(2024, 7, 1)),)
 
-    assert qualifying_starts(renewals, regime, date(2026, 1, 1)) == ()
+    assert qualifying_renewals(renewals, regime, date(2026, 1, 1)) == ()
 
 
 def test_a_renewal_quotes_its_first_tranche() -> None:

@@ -26,6 +26,7 @@ from ccnl_engine.employment.full_time.rules import with_contract_full_time
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.employment.lodging.rules import lodging_fringe
 from ccnl_engine.extra_month.liquidation.services import run_settlements
+from ccnl_engine.extra_month.monthly.services import paid_days
 from ccnl_engine.extra_month.offset.services import offset_fourteenth
 from ccnl_engine.extra_month.qualification.services import month_accrual_rule
 from ccnl_engine.extra_month.services import run_accrual, run_fraction
@@ -157,9 +158,10 @@ def build_context(
     payment = resolve_payment(request)
     kind = payment.run_id.kind
     change = month_change(request, contract.ccnl, kind)
-    chain, full_time = month_chains(
+    month = month_chains(
         request, contract, worker_category, (change, kind), (chain, full_time)
     )
+    chain, full_time = month.month, month.full_time
     ratei = month_pay(
         ratei_chain(request, contract, worker_category, change, (chain, settlements)),
         contract.ccnl,
@@ -181,6 +183,7 @@ def build_context(
         request.work_pattern,
         contract.ccnl.parameters.fourteenth_prior_extra_offset,
         request.prior_extra_month_amount,
+        paid_days(request),
     )
     accrual = run_accrual(request, contract.ccnl, competence)
     regular_chain = chain
@@ -220,7 +223,7 @@ def build_context(
             absence_pay(chain, contract.ccnl, request, competence),
             contract.ccnl.parameters.daily_presence_allowances,
             competence,
-            request.roles or frozenset(),
+            request.held_roles,
             request.presence_days,
             request.site_presence_days,
             ferie_days_taken(request.events),
@@ -258,6 +261,7 @@ def build_context(
                 proration=proration,
                 settlements=settlements,
                 full_time_chain=full_time,
+                month_chains=month,
             ),
             completed,
         )

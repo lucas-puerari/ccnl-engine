@@ -655,6 +655,72 @@
           "The notice was not encoded: the operai days change for acts from 1 February 2026, now a band window of the act date.",
           "Levels 3 and 4 hold impiegati d'ordine and operai (2025 art. 15: 'lavoratori con mansioni impiegatizie inquadrati al 3° e 4° livello'): their category is now left to the worker."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-pulizia-artigianato-confartigianato-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The tables of 2024 are tranches of the renewal of 27 October 2022 and are part of the minimo before the renewal."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pulizia-una-tantum",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The una tantum of the renewal of 17 December 2025, pp. 6-7, read on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.una_tantum"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          }
+        ],
+        "findings": [
+          "The one-off of 2026 was missing: 52.00 in February and 52.00 in June, 36.40 to an apprentice, and the installments left with the last pay of a worker who leaves."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pulizia-artigianato-confartigianato-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[CASH_HANDLING]",
+          "levels[*].fixed_allowances[COLLECTION]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          }
+        ],
+        "findings": [
+          "Art. 62 (p. 36): handling cash, and collecting bills and invoices. The job lists (pp. 8-9) name no cashier and no collector, at any level.",
+          "At the levels 1, 2, 3S, 3, 4, 5, 6 a run without the roles has a notice in place of a block. No amount changes."
+        ]
       }
     ]
   },
@@ -1240,7 +1306,144 @@
           "review_id": "2026-11-08-ai-pulizia-artigianato-confartigianato-fsba"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-12-17",
+        "tables_from": "2026-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "k521-ipotesi-rinnovo-2025-12-17",
+            "title": "Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese artigiane dei servizi di pulizia, 17 dicembre 2025 (scansione firmata, copia informaimpresa.it)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "published_on": "2025-12-17",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          },
+          "page": "7",
+          "section": "Tabelle retributive, column 'tabellare dal 1° gennaio 2026', row 5; ipotesi signed on 17 December 2025 (p. 1)",
+          "quote": "5 1.304,97"
+        }
+      }
+    ],
+    "una_tantum": [
+      {
+        "code": "UT_2026",
+        "covers_from": "2025-01-01",
+        "covers_until": "2025-12-31",
+        "month_min_days": 16,
+        "in_service_on": "2025-12-17",
+        "apprentice_share": "0.70",
+        "paid_on_exit": true,
+        "period_reductions": true,
+        "installments": [
+          {
+            "paid_in": "2026-02-01",
+            "amounts": {
+              "1": "52.00",
+              "2": "52.00",
+              "3S": "52.00",
+              "3": "52.00",
+              "4": "52.00",
+              "5": "52.00",
+              "6": "52.00"
+            }
+          },
+          {
+            "paid_in": "2026-06-01",
+            "amounts": {
+              "1": "52.00",
+              "2": "52.00",
+              "3S": "52.00",
+              "3": "52.00",
+              "4": "52.00",
+              "5": "52.00",
+              "6": "52.00"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "pulizia-artigianato-rinnovo-2025",
+              "title": "Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese artigiane dei servizi di pulizia, 17 dicembre 2025",
+              "kind": "associazione",
+              "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+              "published_on": "2025-12-17",
+              "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+            },
+            "page": "6-7",
+            "section": "Art. 35, Una Tantum",
+            "quote": "ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" [...] pari a 104,00 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni: la prima pari a 52,00 euro con la retribuzione del mese di febbraio 2026, la seconda pari a 52,00 euro con la retribuzione del mese di giugno 2026. Agli apprendisti in forza alla data di sottoscrizione del presente accordo sarà erogato a titolo di \"una tantum\" l'importo di cui sopra nella misura del 70% con le medesime decorrenze sopra stabilite. [...] L'importo di una tantum verrà riconosciuto al lavoratore anche in caso di dimissioni o licenziamento."
+          },
+          "transformation": "The same 104.00 at every level: the clause sets no scale. An apprentice takes 70%, 36.40 an installment, whatever the percentage of the pay; the engine reads the contract of the run, so an apprentice on 17 December 2025 confirmed before the payment is paid 52.00 and the difference is the caller's. A worker who leaves takes the installments left with the last pay ('anche in caso di dimissioni o licenziamento', p. 7). The sums already paid as advances of future increases may be deducted 'fino a concorrenza' (p. 7): the engine does not deduct them.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T23:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T23:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-pulizia-una-tantum",
+            "effective_from": "2026-02-01"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "pulizia-artigianato-rinnovo-2025",
+                "title": "Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese artigiane dei servizi di pulizia, 17 dicembre 2025",
+                "kind": "associazione",
+                "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+                "published_on": "2025-12-17",
+                "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+              },
+              "page": "6",
+              "section": "Art. 35, Una Tantum",
+              "quote": "Ad integrale copertura del periodo di carenza contrattuale (dal 1° gennaio 2025 al 31 dicembre 2025) [...] suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato"
+            },
+            "transformation": "Twelfths of the months of the employment in 2025, on its duration and not on the service. A month counts with 16 days, the rule of art. 38 of the CCNL of 18 September 2014 (p. 22: 'Le frazioni di mese non superiori ai 15 giorni non saranno calcolate'); the other reading of 'o frazioni', by days, moves a hire within a month by at most 4.33 an installment."
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "pulizia-artigianato-rinnovo-2025",
+                "title": "Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese artigiane dei servizi di pulizia, 17 dicembre 2025",
+                "kind": "associazione",
+                "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+                "published_on": "2025-12-17",
+                "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+              },
+              "page": "6",
+              "section": "Art. 35, Una Tantum",
+              "quote": "L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per i casi di servizio militare, part-time, sospensioni per mancanza di lavoro concordate."
+            },
+            "transformation": "The three cases are of the covered period: the caller states them as full-time months lost (Employment.una_tantum_reduced_months; a year at half time is 6, zero none), and the hours of the run do not reduce it. While they are not stated the run pays none and its decision is incomplete. The clause names no other absence."
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "pulizia-artigianato-rinnovo-2025",
+                "title": "Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese artigiane dei servizi di pulizia, 17 dicembre 2025",
+                "kind": "associazione",
+                "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+                "published_on": "2025-12-17",
+                "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+              },
+              "page": "6",
+              "section": "Art. 35, Una Tantum",
+              "quote": "L'importo dell'\"una tantum\" è stato quantificato considerando in esso anche i riflessi sugli istituti di retribuzione diretta ed indiretta, di origine legale o contrattuale, ed è quindi comprensivo degli stessi. L'una tantum è esclusa dalla base di calcolo del t.f.r."
+            },
+            "transformation": "Every month covered is of 2025: paid in 2026 it is arrears of an earlier year under a collective agreement, taxed apart (art. 17 c. 1 lett. b TUIR); paid at an exit in December 2025, with the run. The other reading, a payment the parties set in 2026 when they signed, taxed with the run, moves the tax alone. The 5% of L. 199/2025 art. 1 c. 7 does not apply: the circolare 2/E of 24 February 2026, pp. 5-6 (https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9, sha256 5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1) leaves out 'le somme che, seppur disposte dal rinnovo contrattuale, sono erogate una tantum al fine di dare integrale copertura al periodo di carenza contrattuale'. It is in the INPS base and out of the TFR base."
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -1903,6 +2106,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -1946,6 +2150,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -2495,6 +2700,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -2538,6 +2744,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -3087,6 +3294,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -3130,6 +3338,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -3679,6 +3888,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -3722,6 +3932,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -4271,6 +4482,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -4314,6 +4526,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -4863,6 +5076,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -4906,6 +5120,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -5455,6 +5670,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -5498,6 +5714,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -5568,7 +5785,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "8f15a5488802da47278706a20a01aef1a1815912138b873c3e85035121f51af6",
+    "source_hash": "358cd974b092c278e41ded89666b7f47b19f4fe2352e51bf91712bdca93bf112",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

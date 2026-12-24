@@ -579,9 +579,9 @@
       "discriminant": "after_expiry",
       "rule": "ccnl/dmo-federdistribuzione:contractual_vacancy",
       "calculation": "contractual_vacancy",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 30% of current IPCA excluding imported energy applied to minimum plus contingenza; starts after six months without renewal (not before October 2027)."
+      "remediation": "Art. 4 (PDF p. 11) owes the indennità di vacanza contrattuale only from 1 October 2027 (six months after the expiry of 31 March 2027) and only without a renewal: no run before that day owes it. The limitation vacancy_allowance_2027 marks the runs from 1 October 2027; past 30 September 2027 it is open work again and the census takes a row for it."
     },
     {
       "id": "disability_leave_accrual",
@@ -759,9 +759,13 @@
       "discriminant": "reduced_workweek",
       "rule": "ccnl/dmo-federdistribuzione:leave_permits",
       "calculation": "leave_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Deduct 36 or 72 annual paid-permit hours for elected 39/38-hour schedules; apply sales-format 38-hour schedule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[38-hours]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[39-hours]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[large-shops]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 118 and 119 when the text changes."
     },
     {
       "id": "leave_permits_sales_operators",
@@ -908,12 +912,26 @@
         "document_id": "ccnl-dmo-testo-unico-2025-09-29",
         "section": "Art. 129"
       },
-      "discriminant": "director_exception",
-      "rule": "ccnl/dmo-federdistribuzione:overtime",
+      "discriminant": "Employment.roles preposto_direzione",
+      "rule": "ccnl/dmo-federdistribuzione:work_rules.time_supplements.overtime_bands[OT_DIURNO_PREPOSTI]",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude ordinary director extra hours, retaining Sunday/night/holiday special premiums."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[level-four-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[level-four-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[past-48-dmo]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[saturday-dmo]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[sunday-dmo]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[weekday-dmo]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_overtime_of_a_manager[dmo-II]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_overtime_of_a_manager[dmo-I]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_third_level_has_no_manager[dmo]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 99 and 129 when the text changes. The bands are at the levels where the classification places the gerenti, the capi ufficio and the capi reparto; at a lower level a manager keeps the ordinary overtime."
     },
     {
       "id": "overtime_discontinuous_45h",
@@ -1001,9 +1019,12 @@
       "discriminant": "reduced_workweek",
       "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Apply overtime premium to hours above contractual 38/39 until normal 40-hour threshold."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-38]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]"
+      ],
+      "remediation": "Recheck the linked tests against art. 120 when the text changes."
     },
     {
       "id": "overtime_sunday_holiday",
@@ -1247,9 +1268,13 @@
       "discriminant": "comporto",
       "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test ordinary sickness job-protection 180 days per calendar year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_year_text.py::test_the_year_of_art_169[january]",
+        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_year_text.py::test_the_year_of_art_169[february]",
+        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_year_text.py::test_the_year_of_art_169[march]"
+      ],
+      "remediation": "Recheck the linked tests against art. 169 when the text changes."
     },
     {
       "id": "sickness_ordinary",
@@ -1626,14 +1651,16 @@
       "variant": "payment_delay",
       "source": {
         "document_id": "ccnl-dmo-testo-unico-2025-09-29",
-        "section": "Art. 235"
+        "section": "Art. 235 (p. 126)"
       },
-      "discriminant": "payment_delay",
-      "rule": "ccnl/dmo-federdistribuzione:termination_tfr",
+      "discriminant": "TerminationTFREvent.official_rate, payment date",
+      "rule": "ccnl/dmo-federdistribuzione:work_rules.late_tfr_interest",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement interest on TFR more than 45 days late, official discount rate plus 2 percentage points."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_terziario_end_of_employment_text.py::test_the_interest_of_a_tfr_paid_late[dmo]"
+      ],
+      "remediation": "Recheck the linked test when the text changes. The caller states the official rate: the act that names it after 2003 (D.Lgs. 213/1998 art. 2) was not read."
     },
     {
       "id": "termination_tfr_pre_1982",
@@ -1885,12 +1912,15 @@
         "document_id": "ccnl-dmo-testo-unico-2025-09-29",
         "section": "Art. 31"
       },
-      "discriminant": "voluntary",
-      "rule": "ccnl/dmo-federdistribuzione:union_dues",
+      "discriminant": "Employment.union_dues_from, union_dues_amount",
+      "rule": "ccnl/dmo-federdistribuzione:work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Support employee-authorized deduction and union-specific amount."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_delegated_union_dues_text.py::test_the_amount_not_stated[dmo]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_delegated_union_dues_text.py::test_the_amount_of_the_delegation[dmo]"
+      ],
+      "remediation": "Recheck the linked tests when the text changes. The clause does not say on how many payments: the twelve monthly payslips are a declared reading."
     },
     {
       "id": "union_paid_leave_assembly",

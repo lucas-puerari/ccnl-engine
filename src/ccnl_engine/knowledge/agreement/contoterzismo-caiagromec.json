@@ -337,6 +337,51 @@
           "PREMIO_CONTINUITA_10YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 12.50. The document is a scan: its clause on unpaid leave was not looked for.",
           "PREMIO_CONTINUITA_15YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 15.00. The document is a scan: its clause on unpaid leave was not looked for."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: arts. 11, 12 and 13, PDF p. 17 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+          }
+        ],
+        "findings": [
+          "Overtime by day was 20%: 29%.",
+          "Overtime on a Sunday was that of a working day: 50%, as art. 13 counts every Sunday among the holidays.",
+          "Overtime on a holiday at night had no rate and was refused: 60%.",
+          "40% and 50% match."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-contoterzismo-caiagromec-maternity-top-up",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The top-up of the compulsory maternity leave: Art. 32 - Tutela della maternità, PDF p. 30 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+          }
+        ],
+        "findings": [
+          "The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled."
+        ]
       }
     ]
   },
@@ -2596,7 +2641,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
     "verification_status": "unverified",
-    "source_hash": "39585f062b8a54590b3ad53e4c7d1e8e612ecfca0395b14c6916c897cf4c7645",
+    "source_hash": "49310c1cb08a29ea47ea8c6ba34347102333876b20fa964c036b35290e01db35",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2606,13 +2651,13 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario diurno feriale",
+          "description": "Straordinario diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-06-19",
-                "value": "0.20",
+                "value": "0.29",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2622,27 +2667,36 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "contoterzismo-caiagromec",
-                "title": "CCNL Contoterzismo in Agricoltura (CAIAgromec)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/agricoltura---contoterzisti"
+                "document_id": "contoterzismo-caiagromec-ccnl-testo",
+                "title": "CONTRATTO COLLETTIVO NAZIONALE DI LAVORO per i lavoratori dipendenti dalle imprese che esercitano attività agromeccaniche (contoterzismo in agricoltura) 1° gennaio 2024 31 dicembre 2027",
+                "kind": "associazione",
+                "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+                "published_on": "2024-06-19",
+                "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
               },
-              "section": "Straordinario diurno feriale (settore agromeccanico)"
+              "page": "17",
+              "section": "Art. 11 a",
+              "quote": "a) lavoro straordinario 29%"
             },
+            "transformation": "Overtime by day: 29%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-06-19"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2024-06-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno",
+          "description": "Straordinario notturno, dalle 22 alle 6",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -2661,18 +2715,27 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "contoterzismo-caiagromec",
-                "title": "CCNL Contoterzismo in Agricoltura (CAIAgromec)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/agricoltura---contoterzisti"
+                "document_id": "contoterzismo-caiagromec-ccnl-testo",
+                "title": "CONTRATTO COLLETTIVO NAZIONALE DI LAVORO per i lavoratori dipendenti dalle imprese che esercitano attività agromeccaniche (contoterzismo in agricoltura) 1° gennaio 2024 31 dicembre 2027",
+                "kind": "associazione",
+                "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+                "published_on": "2024-06-19",
+                "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
               },
-              "section": "Straordinario notturno"
+              "page": "17",
+              "section": "Art. 11 b",
+              "quote": "b) lavoro notturno 40%"
             },
+            "transformation": "Overtime at night: 40%, the higher of the two. The table has no row for it. Adding 29% and 40% is the other reading (69%), but where the table joins two cases it pays less than the sum: 50% for the overtime of a holiday, 60% for its night.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-06-19"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2024-06-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
@@ -2691,26 +2754,82 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "contoterzismo-caiagromec",
-                "title": "CCNL Contoterzismo in Agricoltura (CAIAgromec)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/agricoltura---contoterzisti"
+                "document_id": "contoterzismo-caiagromec-ccnl-testo",
+                "title": "CONTRATTO COLLETTIVO NAZIONALE DI LAVORO per i lavoratori dipendenti dalle imprese che esercitano attività agromeccaniche (contoterzismo in agricoltura) 1° gennaio 2024 31 dicembre 2027",
+                "kind": "associazione",
+                "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+                "published_on": "2024-06-19",
+                "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
               },
-              "section": "Straordinario festivo"
+              "page": "17",
+              "section": "Art. 11 d",
+              "quote": "d) lavoro straordinario festivo 50%"
             },
+            "transformation": "Overtime on a holiday: 50%. By art. 13 (p. 17) 'sono considerati giorni festivi tutte le domeniche', and art. 12 has the rest of who works on them on another day: a Sunday takes it too.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-06-19"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2024-06-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario festivo notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-19",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "contoterzismo-caiagromec-ccnl-testo",
+                "title": "CONTRATTO COLLETTIVO NAZIONALE DI LAVORO per i lavoratori dipendenti dalle imprese che esercitano attività agromeccaniche (contoterzismo in agricoltura) 1° gennaio 2024 31 dicembre 2027",
+                "kind": "associazione",
+                "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+                "published_on": "2024-06-19",
+                "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+              },
+              "page": "17",
+              "section": "Art. 11 e",
+              "quote": "e) lavoro notturno festivo 60%"
+            },
+            "transformation": "Night on a holiday or a Sunday: 60%. It had no rate and was refused.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2024-06-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true
         }
       ],
       "hourly_base_provenance": {
@@ -3008,7 +3127,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf, sha256 5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022)."
       }
     },
     "capability_basis": {
@@ -3562,6 +3681,41 @@
           "verified_at": "2026-12-16T15:40:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-contoterzismo-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "maternity": {
+        "integration_rate": "1",
+        "integration_months": 5,
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "contoterzismo-caiagromec-ccnl-testo",
+              "title": "CONTRATTO COLLETTIVO NAZIONALE DI LAVORO per i lavoratori dipendenti dalle imprese che esercitano attività agromeccaniche (contoterzismo in agricoltura) 1° gennaio 2024 31 dicembre 2027",
+              "kind": "associazione",
+              "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+              "published_on": "2024-06-19",
+              "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+            },
+            "page": "30",
+            "section": "Art. 32 - Tutela della maternità",
+            "quote": "Il datore di lavoro garantirà e anticiperà il 100 % della retribuzione in caso di maternità per i 5 mesi da usufruire prima e dopo il parto previsti dal congedo parentale (ex astensione obbligatoria)"
+          },
+          "transformation": "100% of the pay, the INPS indemnity advanced by the employer. integration_months 5: five months of the calendar from the first day of the leave. net_basis false: the clause measures the retribuzione without saying netta. The whole INPS indemnity is set against the top-up, the quotas of the extra months included.",
+          "note": "Not modelled: the month of parental leave the same article tops up to 100% (PDF p. 31).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T09:23:31Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T09:23:31Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-contoterzismo-caiagromec-maternity-top-up"
+          }
         }
       }
     }

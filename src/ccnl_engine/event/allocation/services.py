@@ -17,8 +17,6 @@ from ccnl_engine.absence.month.room.rules import (
 )
 from ccnl_engine.absence.month.room.services import (
     insured_in_room,
-    month_room,
-    rest_deductions,
 )
 from ccnl_engine.absence.month.room.validators import check_days_held_once
 from ccnl_engine.absence.month.services import month_deductions
@@ -26,6 +24,13 @@ from ccnl_engine.balance.cash.account.models import RegimeCapAccount
 from ccnl_engine.employment.context.models import EffectiveDateContext
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.allocation.rules import processing_order
+from ccnl_engine.event.allocation.stretch.services import (
+    by_stretch,
+    changed_rest,
+    changed_room,
+    on_its_days,
+    stretch_issues,
+)
 from ccnl_engine.event.facade import (
     AbsenceEvent,
     ArrearsEvent,
@@ -60,10 +65,12 @@ if TYPE_CHECKING:
 
     from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.compensation.polling_duty.rules import PollingDutyTerms
+    from ccnl_engine.event.allocation.stretch.services import StretchTerms
     from ccnl_engine.event.handlers import FringeThreshold
     from ccnl_engine.leave.handlers import LeaveTerms
     from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
     from ccnl_engine.regime.models import PreferentialTaxRegime
+    from ccnl_engine.regime.room.rules import SubstituteRoom
     from ccnl_engine.termination.notice.services import NoticeTerms
     from ccnl_engine.variable_pay.models import TravelAllowanceRules
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
@@ -148,11 +155,8 @@ def _run_handlers(
     """Run the handler of each event, then check the sick days of the month.
 
     Each handler sees the fringe totals, the work-time cap and the sickness
-    episodes and units the earlier events recorded.  An unpaid absence on a
-    sick day is rejected before any handler runs.  Beside a sickness or
-    another suspension the leaves the employer does not pay and the unpaid
-    absences deduct what is left of the month
-    (:mod:`~ccnl_engine.absence.month.room.services`).
+    episodes and units of the earlier events.  An unpaid absence on a sick day is
+    rejected first; the leaves without employer pay take what is left of the month.
     """
     tag, date_ctx = run
     terms = base_ctx.sickness
@@ -163,12 +167,12 @@ def _run_handlers(
     check_days_held_once(events, terms.employed)
     hourly = base_ctx.hourly
     mixed = any(isinstance(e, (*PAID_SUSPENSIONS, SicknessEpisode)) for e in events)
-    room = month_room(events, hourly, base_ctx.insured) if mixed else None
+    room = changed_room(events, base_ctx) if mixed else None
     deductions = {} if mixed else month_deductions(events, hourly)
-    for i, event in order:
+    for i, event, part in by_stretch(order, base_ctx, room):
         absence = isinstance(event, AbsenceEvent)
         if absence and room is not None:
-            deductions = rest_deductions(events, hourly, room)
+            deductions = changed_rest(events, base_ctx, room)
         ctx = replace(
             base_ctx,
             evt_id=f"{tag}_evt{i}",
@@ -176,8 +180,10 @@ def _run_handlers(
             cumulative_fringe=acc.cumulative_fringe,
             cumulative_taxed=acc.cumulative_taxed,
             work_time_cap=acc.work_time_cap,
+            substitute_room=acc.room_left(base_ctx.substitute_room),
             sickness=replace(terms, history=acc.sickness, counted=acc.counted_units),
         )
+        ctx = on_its_days(ctx, event, part)
         if isinstance(event, UNPAID_LEAVES):
             ctx = replace(ctx, insured=insured_in_room(ctx.insured, room, i))
         effect = _handler_of(event)(event, ctx)
@@ -185,6 +191,7 @@ def _run_handlers(
             hours = isinstance(event, HOURLY_SUSPENSIONS)
             room = room.after(effect.deducted, hours=hours)
         acc.add(event, effect)
+    acc.issues = stretch_issues(base_ctx, events, room, acc.issues)
     quota = None if terms.quota is None else terms.quota.method
     acc.issues.extend(
         month_issues(
@@ -228,21 +235,22 @@ def _process_events(
     notice: NoticeTerms | None = None,
     polling_duty: PollingDutyTerms | None = None,
     cassa_edile_share: Decimal = _ZERO,
+    substitute_room: SubstituteRoom | None = None,
+    stretched: StretchTerms | None = None,
 ) -> tuple[_EventTotals, tuple[PayItem, ...], tuple[LedgerEntry, ...]]:
     """Translate variable work events into accounting entries and aggregated totals.
 
     The work-time regime cap starts from ``opening_work_time_cap`` and grows
     after each eligible supplement, so later events of the run only get the
-    substitute rate on what is left of the annual cap.  ``overtime_bands``
-    are the CCNL bands an overtime event without a multiplier is paid with;
-    without them such an event is rejected.  ``hourly`` holds what a
-    work-time event without the caller's rate or amount is derived from;
-    without it such an event is rejected.  ``sickness`` holds the rules
-    and recorded episodes a sickness episode is paid with; each episode and
-    its deducted units are recorded before the next event.  ``leave`` holds
-    the leave rules a leave taken is decided with, ``polling_duty`` what a
-    day of electoral duty is paid on.  ``cassa_edile_share``
-    is the share of a bilateral fund contribution the INPS base takes.
+    substitute rate on what is left of the annual cap.  Without
+    ``overtime_bands`` an overtime event without a multiplier is rejected,
+    without ``hourly`` a work-time event without the caller's rate or amount.
+    ``sickness`` holds the rules and recorded episodes a sickness episode is
+    paid with; each episode and its deducted units are recorded before the
+    next event.  ``leave`` and ``polling_duty`` decide a leave and a day of
+    electoral duty.  ``cassa_edile_share`` is the share of a bilateral fund
+    contribution the INPS base takes, ``substitute_room`` the most the events
+    tax apart, ``stretched`` the pay of the days of a month that changes terms.
 
     Returns:
         Tuple of ``(_EventTotals, pay_items, ledger_entries)``.
@@ -281,6 +289,8 @@ def _process_events(
         notice=notice,
         polling_duty=polling_duty,
         cassa_edile_share=cassa_edile_share,
+        substitute_room=substitute_room,
+        stretched=stretched,
     )
     _run_handlers(events, base_ctx, (tag, date_ctx), acc)
     return (

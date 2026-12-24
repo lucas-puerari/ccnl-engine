@@ -10,12 +10,9 @@ from ccnl_engine.catalog.level.rules import level_in_force
 from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.compensation.category_months.rules import with_category_months
 from ccnl_engine.compensation.entry.absences import known_absences
+from ccnl_engine.compensation.entry.step.rules import category_step
 from ccnl_engine.compensation.entry.transition import require_effective_salary
-from ccnl_engine.compensation.fixed_term.rules import (
-    with_fixed_term_pay,
-    with_fixed_term_tfr,
-)
-from ccnl_engine.compensation.service_percentage.rules import with_role_pay
+from ccnl_engine.compensation.fixed_term.rules import with_fixed_term_tfr
 from ccnl_engine.contribution.cigo.activity import with_activity_cigo
 from ccnl_engine.contribution.fpls.rules import with_fpls_discontinuity
 from ccnl_engine.contribution.rate.rules import with_employer_facts
@@ -32,6 +29,7 @@ from ccnl_engine.fund.solidarity.models import (
 from ccnl_engine.period.context.agreement.elements import with_pay_elements
 from ccnl_engine.period.context.agreement.hire_day import from_the_hire_day
 from ccnl_engine.period.context.agreement.sector import with_employer_sector
+from ccnl_engine.period.context.agreement.worker.rules import with_worker_pay
 from ccnl_engine.sickness.counting.rules import with_window_counting
 from ccnl_engine.sickness.variant import rules as sickness_variant
 from ccnl_engine.types import present
@@ -135,6 +133,7 @@ def load_contract(
                 flat_pay_divisor(base, request.weekly_hours, request.level_code),
                 request.full_time_weekly_hours,
                 _category(base, request),
+                request.level_code,
             ),
             request.full_time_week_days,
         ),
@@ -159,11 +158,7 @@ def load_contract(
     )
     ccnl = with_category_months(ccnl, _category(ccnl, request))
     ccnl = with_cohorts(ccnl, request, period_id)
-    ccnl = with_role_pay(
-        with_fixed_term_pay(ccnl, _category(ccnl, request), request.contract_type),
-        request.roles,
-        request.level_code,
-    )
+    ccnl = with_worker_pay(ccnl, request, _category(ccnl, request))
     try:
         selected_level = ccnl.level_by_code(request.level_code)
     except ValueError:
@@ -191,7 +186,7 @@ def load_contract(
         () if family is None else repo.load_territorial_tables(family),
         _category(ccnl, request),
     )
-    ccnl = elements.ccnl
+    ccnl = category_step(elements.ccnl, _category(ccnl, request), request.contract_type)
     ccnl = select_solidarity_fund(ccnl, tctx.competence)
     ccnl = outside_cigo(ccnl, request.employer.activity)
     ccnl = with_solidarity_headcount(ccnl, request.employer.headcount.value)

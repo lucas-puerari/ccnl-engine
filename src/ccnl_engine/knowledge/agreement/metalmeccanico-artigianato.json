@@ -298,6 +298,35 @@
             "value": "10.00"
           }
         ]
+      },
+      "on_promotion": {
+        "at_next_increment": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "CCNL Area Meccanica artigianato, testo EBNA 2026 del CCNL 19 novembre 2024",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "186, 195",
+            "section": "Artt. 57 (ex operai) e 64 (ex impiegati), Aumenti periodici di anzianità, Settore Metalmeccanica ed Installazione di Impianti",
+            "quote": "In caso di passaggio del lavoratore a categoria superiore il valore degli scatti già maturati sarà rivalutato sul minimo tabellare della nuova categoria di appartenenza."
+          },
+          "transformation": "Read on the page images. The matured scatti take the amount of the new level from the passage. The same for the operaio who takes the pay of the fifth and stays in the sixth category: the text gives him the 'livello retributivo', read with its scatti, the reading more favourable to the worker; on the other one each scatto stays at 18.40, 1.84 a month less. Art. 64 has the same sentence for the former impiegati.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T17:59:26Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T17:59:26Z",
+            "verification_status": "verified",
+            "effective_from": "2022-01-01",
+            "review_id": "2026-12-23-ai-metalmeccanico-artigianato-sixth-to-fifth"
+          }
+        }
       }
     },
     "accrual_rule": {
@@ -482,7 +511,26 @@
           "review_id": "2026-11-08-ai-metalmeccanico-artigianato-fsba"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2024-11-19",
+        "tables_from": "2024-12-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-area-meccanica-artigianato-2024",
+            "title": "Accordo di rinnovo del CCNL Area Meccanica artigianato 19 novembre 2024 e verbale integrativo 25 novembre 2024 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf",
+            "published_on": "2024-11-25",
+            "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1"
+          },
+          "page": "27",
+          "section": "Settore Metalmeccanica ed Installazione di Impianti, 'Retribuzione tabellare dal 1° dicembre 2024', row 2 bis; signed on 19 November 2024 (p. 1)",
+          "quote": "2 bis 1773,08"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -762,22 +810,35 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-artigianato-metalmeccanico-2021-pdf",
-            "title": "ccnl-artigianato-metalmeccanico-2021-pdf",
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "CCNL Area Meccanica artigianato, testo EBNA 2026 del CCNL 19 novembre 2024",
             "kind": "associazione",
-            "url": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf"
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
           },
-          "section": "Livelli contrattuali"
+          "page": "48-49",
+          "section": "Art. 17, lettera A) Settore Metalmeccanica ed Installazione di Impianti, Sesto livello",
+          "quote": "dopo un periodo di permanenza nella stessa di 12 mesi comprensivi del periodo di prova, passeranno automaticamente al 5º livello professionale [...] dopo 24 mesi di permanenza nella stessa acquisiranno il livello retributivo della quinta categoria"
         },
+        "transformation": "Read on the page images. The former impiegati 'di primo impiego' pass to the fifth level after 12 months, the trial included; the former operai take the pay of the fifth after 24 and stay in the sixth category. Months counted from the start at the level, or from the hire: no level leads to the sixth. The month in which they are completed is paid whole at the fifth, the reading more favourable to the worker; on the other one, from the day, a passage on 16 November 2026 pays 15 of 30 days of the 74.96 less, 37.48. An apprentice does not pass: his pay is a percentage of the level of destination. Metalmeccanica ed Installazione alone: Orafi (p. 75), Odontotecnica (p. 91) and Restauro (p. 103) have months of their own and no table here.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T17:59:26Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T17:59:26Z",
+          "verification_status": "verified",
+          "effective_from": "2022-01-01",
+          "review_id": "2026-12-23-ai-metalmeccanico-artigianato-sixth-to-fifth"
         }
+      },
+      "transition_to": "5",
+      "transition_category_months": {
+        "impiegato": 12,
+        "operaio": 24
       }
     },
     {
@@ -3070,7 +3131,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "12d48a0e578d675bf68c581284ba0b40fc4da2848346e295df6adf60e96b16bf",
+    "source_hash": "0dd6bc67732f2b02e8eec067cd5e0af409b9bf59b68959294628698d7fb60097",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3119,7 +3180,16 @@
               "verified_at": "2026-10-15T11:24:45Z",
               "review_id": "2026-10-15-ai-texts-overtime"
             }
-          }
+          },
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1"
+          ]
         },
         {
           "code": "OT_NOTTURNO",
@@ -3162,7 +3232,16 @@
               "verified_at": "2026-10-15T11:24:45Z",
               "review_id": "2026-10-15-ai-texts-overtime"
             }
-          }
+          },
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1"
+          ]
         },
         {
           "code": "OT_FESTIVO",
@@ -3205,7 +3284,16 @@
               "verified_at": "2026-10-15T11:24:45Z",
               "review_id": "2026-10-15-ai-texts-overtime"
             }
-          }
+          },
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1"
+          ]
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -3248,7 +3336,16 @@
               "verified_at": "2026-10-15T11:24:45Z",
               "review_id": "2026-10-15-ai-texts-overtime"
             }
-          }
+          },
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1"
+          ]
         },
         {
           "code": "OT_SABATO",
@@ -3290,7 +3387,16 @@
               "verification_status": "verified",
               "review_id": "2026-11-08-ai-metalmeccanico-artigianato-saturday-overtime"
             }
-          }
+          },
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1"
+          ]
         },
         {
           "code": "OT_SABATO_OLTRE_3_ORE",
@@ -3334,6 +3440,405 @@
             },
             "transformation": "The three hours are those of one Saturday. The hours before an event are the overtime hours of the earlier events of its day, of every kind (day, night, Saturday, holiday)."
           },
+          "hour_threshold_per_day": 3,
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "code": "OT_QUADRI",
+          "description": "Quadri: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday",
+            "night",
+            "holiday",
+            "night_holiday",
+            "saturday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "The allowance is for 'tali lavoratori', those left out of the article, and p. 149 gives EUR 70 to every worker of the level 1Q: the level says it. No pay for any overtime (rate 0, hour not paid). The other reading, for a quadro whose hours are measured, is the overtime of the other levels: 62.17 for four weekday hours of March 2026.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1Q"
+          ],
+          "hour_paid": false
+        },
+        {
+          "code": "OT_DIRETTIVI_DIURNO",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive"
+        },
+        {
+          "code": "OT_DIRETTIVI_NOTTURNO",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive"
+        },
+        {
+          "code": "OT_DIRETTIVI_FESTIVO",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive"
+        },
+        {
+          "code": "OT_DIRETTIVI_RIPOSO",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "rest_day",
+            "sunday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive"
+        },
+        {
+          "code": "OT_DIRETTIVI_NOTTURNO_FESTIVO",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive"
+        },
+        {
+          "code": "OT_DIRETTIVI_SABATO",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive"
+        },
+        {
+          "code": "OT_DIRETTIVI_SABATO_OLTRE_3_ORE",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive",
           "hour_threshold_per_day": 3
         }
       ],
@@ -3785,7 +4290,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://c, sha256 6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1; https://w, sha256 d186f0321098fc171e06272da7f2acc7ef36eb5c0b12fb9715665ec44b13b472)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf, sha256 6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1; https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf, sha256 f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151; https://www.uilmnazionale.it/wp-content/uploads/2021/12/20230126-CCNL-Artigiani-Area-Meccanica-2019-2022-Roma-17-dicembre-2021.pdf, sha256 d186f0321098fc171e06272da7f2acc7ef36eb5c0b12fb9715665ec44b13b472)."
       }
     },
     "sunday_holidays": {
@@ -4272,6 +4777,181 @@
           "verified_at": "2026-12-22T21:45:01Z",
           "verification_status": "verified",
           "review_id": "2026-12-22-ai-metalmeccanico-artigianato-notice-tfr"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "day_from": 151,
+            "rate": "1",
+            "open_point": "The text sets no limit for the sector Metalmeccanica ed installazione di impianti (art. 58: \"fino alla guarigione clinica\") and 150 days for orafi, argentieri and for odontotecnica (arts. 71 and 86). The bundle does not hold those sectors: the top-up goes on; for them it ends on the 150th day."
+          }
+        ],
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-meccanica-artigianato-ebna-2026",
+              "title": "CCNL Area Meccanica artigianato, EBNA print of 2026 of the CCNL renewed on 19 November 2024",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "189-190",
+            "section": "Art. 58, Trattamento in caso di malattia e infortunio (operai, Metalmeccanica ed installazione di impianti); arts. 71 and 86 (pp. 210, 230); art. 50 (p. 178)",
+            "quote": "le imprese artigiane dovranno garantire ai lavoratori dipendenti l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione di fatto netta. Tale integrazione verrà corrisposta, a partire dal quarto giorno compreso, e fino alla guarigione clinica [...] per le giornate di carenza rientranti nel normale orario di lavoro aziendale, l'impresa garantirà l'integrazione economica di quanto previsto dalle norme di legge vigenti fino al 100% della retribuzione che il lavoratore avrebbe percepito se avesse lavorato. [...] L'integrazione di cui sopra sarà corrisposta per la durata massima di 150 giorni."
+          },
+          "transformation": "The whole net pay from the first day after the injury to the recovery. The 150 days follow the sentence on the sickness and the injury has its own end, \"fino alla guarigione clinica\": no limit in this sector. Orafi and odontotecnica print \"Le integrazioni di cui sopra\" and no recovery: 150 days for the injury too. The bundle does not hold those sectors, so a run past the 150th day says it. Art. 50 only commits the parties to ask INAIL whether the firm may advance its indemnity: INAIL pays the worker. A worker in the probation is not left out: \"non in prova\" is said of the job retention in a sickness alone. The same words are arts. 61 and 73 of the CCNL of 17 December 2021.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-metalmeccanico-artigianato-work-injury-pay"
+          }
+        }
+      }
+    },
+    "injury_rules_by_category": {
+      "impiegato": {
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 2,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 6,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 8,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-meccanica-artigianato-ebna-2026",
+              "title": "CCNL Area Meccanica artigianato, EBNA print of 2026 of the CCNL renewed on 19 November 2024",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "198-200",
+            "section": "Art. 65, Trattamento di malattia ed infortunio (impiegati)",
+            "quote": "Per le anzianità di cui al punto a): intera retribuzione globale per i primi 2 mesi, metà per i 4 mesi successivi; per le anzianità di cui al punto b): intera retribuzione globale per i primi 3 mesi, metà retribuzione globale per i 5 mesi successivi. [...] L'impiegato soggetto all'assicurazione obbligatoria per gli infortuni sul lavoro e malattie professionali, fermo restando il trattamento economico sopra indicato, avrà diritto alla conservazione del posto [...] Per l'eventuale periodo di infortunio e di malattia professionale eccedente quelli di cui ai punti a) e b) l'impiegato percepirà il normale trattamento assicurativo. [...] non si farà luogo al cumulo tra il trattamento previsto dal presente contratto e quello assicurativo, riconoscendo in ogni caso all'impiegato il trattamento più favorevole."
+          },
+          "transformation": "The pay of the sickness holds for the injury (\"fermo restando il trattamento economico sopra indicato\"): whole for two months up to five years of service and three beyond, half for four and five more, then INAIL alone. The two are not added up, so the firm pays the difference; half the pay is below INAIL's 60% and 75% and adds nothing. \"Non in prova\" is said of the job retention in a sickness: the pay is due in the probation too; on the other reading the law alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-metalmeccanico-artigianato-work-injury-pay"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 2,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 6,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 8,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-meccanica-artigianato-ebna-2026",
+              "title": "CCNL Area Meccanica artigianato, EBNA print of 2026 of the CCNL renewed on 19 November 2024",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "198-200",
+            "section": "Art. 65, Trattamento di malattia ed infortunio (impiegati)",
+            "quote": "Per le anzianità di cui al punto a): intera retribuzione globale per i primi 2 mesi, metà per i 4 mesi successivi; per le anzianità di cui al punto b): intera retribuzione globale per i primi 3 mesi, metà retribuzione globale per i 5 mesi successivi. [...] L'impiegato soggetto all'assicurazione obbligatoria per gli infortuni sul lavoro e malattie professionali, fermo restando il trattamento economico sopra indicato, avrà diritto alla conservazione del posto [...] Per l'eventuale periodo di infortunio e di malattia professionale eccedente quelli di cui ai punti a) e b) l'impiegato percepirà il normale trattamento assicurativo. [...] non si farà luogo al cumulo tra il trattamento previsto dal presente contratto e quello assicurativo, riconoscendo in ogni caso all'impiegato il trattamento più favorevole."
+          },
+          "transformation": "The pay of the sickness holds for the injury (\"fermo restando il trattamento economico sopra indicato\"): whole for two months up to five years of service and three beyond, half for four and five more, then INAIL alone. The two are not added up, so the firm pays the difference; half the pay is below INAIL's 60% and 75% and adds nothing. \"Non in prova\" is said of the job retention in a sickness: the pay is due in the probation too; on the other reading the law alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-metalmeccanico-artigianato-work-injury-pay"
+          }
         }
       }
     }
@@ -4916,6 +5596,95 @@
         "findings": [
           "Art. 67 counts the notice paid in lieu in the service for the TFR and art. 62 does not: the indemnity of the impiegati and quadri enters the TFR base, that of the operai stays out.",
           "Art. 68 leaves the TFR to art. 2120 c.c. and excludes the overtime alone: nothing in it keeps the indemnity out."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-artigianato-sixth-to-fifth",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The passage from the sixth level to the fifth (art. 17 A, PDF pp. 48-49) and the scatti after a passage (arts. 57 and 64, pp. 186, 195), page images of the EBNA print of 2026, with a search for later agreements.",
+        "independence": "same_process",
+        "checked": [
+          "levels",
+          "parameters.seniority_increments"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          }
+        ],
+        "findings": [
+          "A worker of the sixth level past 12 months (impiegato) or 24 (operaio) was still paid at the sixth."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-funzioni-direttive-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime of the workers with funzioni direttive: art. 22, PDF p. 118 to 120 (page images of p. 119 and 120), and the note to the tables, p. 149 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          }
+        ],
+        "findings": [
+          "The level 1Q and the level 1 with funzioni direttive took the overtime with its premium: art. 22 leaves them out and gives them the monthly allowance of EUR 70 and 50 in its place. P. 149 gives the 70 to every worker of level 1Q, so the text treats the whole level as left out.",
+          "Reading: art. 22 names the workers whose hours 'non è misurabile o predeterminabile'. Were the hours of a 1Q measured, four hours of March 2026 on a weekday would be 62.17 and not 0.00.",
+          "Open: the exclusion is from 'dette norme', which are also the premiums of the ordinary night and holiday hours. They are left as they were, the reading that favours the worker: eight ordinary hours on a holiday stay 144.22 at 1Q, with the hours and the 45%."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-artigianato-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf",
+            "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The table of April 2024 holds the AFAC 'riconosciuti con accordo del 21 dicembre 2023', signed before the window: they are part of the minimo before the renewal."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-artigianato-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 58, Trattamento in caso di malattia e infortunio (operai, Metalmeccanica ed installazione di impianti); arts. 71 and 86 (pp. 210, 230); art. 50 (p. 178), PDF pp. 189-190; 198-200, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.injury_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          }
+        ],
+        "findings": [
+          "Art. 58 pays the operai the whole net pay of a work injury to the recovery and art. 65 the impiegati the whole pay for two or three months: neither was in the file, and a work injury was paid the measures of the law alone."
         ]
       }
     ],

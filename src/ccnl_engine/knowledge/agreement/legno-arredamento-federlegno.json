@@ -580,6 +580,31 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-legno-arredamento-federlegno-categories",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Tabella 1 and the job descriptions of AC3 to AD2 (PDF pp. 47, 53 and 54) and art. 15 of the renewal of 3 September 2026 (pp. 17-18), on the page images: the category of AC5, AD1 and AD2.",
+        "independence": "same_process",
+        "checked": [
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+            "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          }
+        ],
+        "findings": [
+          "AC5, AD1 and AD2 were reserved to the quadri: an impiegato was refused. No amount changes."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-legno-arredamento-federlegno-maternity-length",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -599,6 +624,28 @@
         "findings": [
           "The file counted 150 days of leave, which the clause does not say: \"Per il periodo di astensione obbligatoria\": the compulsory leave, with no length of its own.",
           "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-legno-arredamento-federlegno-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The tables of 2024 and 2025 are the yearly adjustments of the CCNL signed in 2023 (the verbale of 27 January 2025 is headed 'Adeguamento minimi'), not a renewal: no 5% tax before September 2026."
         ]
       },
       {
@@ -1204,6 +1251,25 @@
             },
             "transformation": "The months of January - August 2026, paid in December 2026: the same tax year, no arrears of earlier years; out of the TFR base."
           }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2026-09-03",
+        "tables_from": "2026-09-01",
+        "source": {
+          "source_document": {
+            "document_id": "legno-ipotesi-2026-09-03",
+            "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "published_on": "2026-09-03",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          },
+          "page": "53",
+          "section": "Trattamento economico, 'Minimi dal 01-09-2026', row AE4; ipotesi signed on 3 September 2026 (p. 1)",
+          "quote": "AE4 [...] AUMENTO DAL 01-09-2026 95,00 Paga base 1728,95"
         }
       }
     ]
@@ -4702,7 +4768,7 @@
     {
       "code": "AC5",
       "order": 13,
-      "description": "Competency Area — Level 5 (quadri)",
+      "description": "Competency Area — Level 5",
       "base_salary": {
         "periods": [
           {
@@ -4972,7 +5038,7 @@
           }
         }
       ],
-      "category": "quadro",
+      "category": "impiegato",
       "provenance": {
         "status": "derived",
         "location": {
@@ -4989,7 +5055,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: Tabella 1 of the CCNL (Filca CISL text, sha256 591296ab, PDF p. 47) 'AC 5 = ex 6^ categoria: solo impiegati'; the job description (pp. 53-54) names impiegati alone. Quadri are AD3 alone. Art. 15 of the renewal of 3 September 2026 (pp. 17-18) rewrites AE1 and AE2 only."
       }
     },
     {
@@ -5265,7 +5332,7 @@
           }
         }
       ],
-      "category": "quadro",
+      "category": "impiegato",
       "provenance": {
         "status": "derived",
         "location": {
@@ -5282,7 +5349,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: Tabella 1 of the CCNL (Filca CISL text, sha256 591296ab, PDF p. 47) 'AD 1 = nuova categoria 6 + impiegati'; the job description (p. 54) names impiegati alone. Quadri are AD3 alone. Art. 15 of the renewal of 3 September 2026 (pp. 17-18) rewrites AE1 and AE2 only."
       }
     },
     {
@@ -5558,7 +5626,7 @@
           }
         }
       ],
-      "category": "quadro",
+      "category": "impiegato",
       "provenance": {
         "status": "derived",
         "location": {
@@ -5575,7 +5643,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: Tabella 1 of the CCNL (Filca CISL text, sha256 591296ab, PDF p. 47) 'AD 2 = ex 7^ categoria: solo impiegati'; the job description (p. 54) names impiegati alone. Quadri are AD3 alone. Art. 15 of the renewal of 3 September 2026 (pp. 17-18) rewrites AE1 and AE2 only."
       }
     },
     {
@@ -6258,7 +6327,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "3d02fd9976e96fe40d733727183657bfa15952ed25e9d93a8eb4f58922f801c7",
+    "source_hash": "4da40a73645c6a4b7d1966d524f97726a5f72510ccb3ee76ab3a5fc7cd51d363",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6961,7 +7030,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf, sha256 3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68; https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LEGNO/rinnovo_contratto_collettivo_legno_industria_20_giugno_23.pdf, sha256 69cbcd0c3d83609bab90d5c9578dd262d7c6b4092144bac06e45989688f5e3a7; https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf, sha256 7fa0a5f88dd6a883f20166eecb9e31974651d9686dccf1438b4d153843b1bc55; https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LEGNO/CCNLlegno_0ttobre2020.pdf, sha256 6ff2f20ad2973bbe3fc514809ddc2f34ab6ee9f39e506b94cfb2a6508ea65f84; https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Arredo-Industria-2016.pdf, sha256 7208f8f6d2dd59c2d32956a3a58f28e26e1ba6e51c341a313ba82ad78c63a8ff; https://www.filleacgil.net/images/MORELLO/CCNLlegnoIndustria2010.pdf, sha256 591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf)."
       }
     },
     "travel_allowance": {

@@ -512,6 +512,17 @@
     },
     {
       "id": "overtime",
+      "variant": "legacy_warehouse_shifts",
+      "clause": "Art. 70",
+      "text": 0,
+      "page": 93,
+      "quote": "oltre la 40a saranno retribuite con la maggiorazione del 17%",
+      "requirement_ids": [
+        "overtime_legacy_warehouse_shifts"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "normal_bands",
       "clause": "Art. 13",
       "text": 0,
@@ -1037,6 +1048,237 @@
       "requirement_ids": [
         "severance_overtime_and_premiums_in_base"
       ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "weekly_39",
+      "clause": "Art. 9 c. 1",
+      "text": 0,
+      "page": 27,
+      "quote": "La durata dell'orario di lavoro è di norma 39 ore settimanali da calcolarsi su un arco temporale di 4 mesi al netto delle giornate non lavorate ma retribuite.",
+      "requirement_ids": [
+        "working_hours_weekly_39"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "extended_break",
+      "clause": "Art. 9 c. 8",
+      "text": 0,
+      "page": 28,
+      "quote": "una maggiorazione pari al 10% della retribuzione oraria per il periodo di maggior estensione della",
+      "requirement_ids": [
+        "fixed_allowance_extended_break"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "interruption",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 45,
+      "quote": "per le ore perdute, ma passate a disposizione dell'azienda,",
+      "requirement_ids": [
+        "base_salary_interruption"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "late_interest",
+      "clause": "Art. 43 c. 7",
+      "text": 0,
+      "page": 60,
+      "quote": "decorreranno di diritto gli interessi nella misura pari al tasso ufficiale di sconto maggiorato di due punti.",
+      "requirement_ids": [
+        "termination_tfr_late_interest"
+      ]
+    },
+    {
+      "id": "wage_guarantee",
+      "variant": "delayed_renewal",
+      "clause": "Premessa - copertura economica",
+      "text": 0,
+      "page": 8,
+      "quote": "in caso di ritardato rinnovo del CCNL, dalla data di scadenza del contratto precedente, sarà erogata una copertura economica che le parti individuano essere pari al 40% dell’inflazione, riferita all’anno precedente",
+      "requirement_ids": [
+        "wage_guarantee_delayed_renewal"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_pro_rata",
+      "clause": "Art. 55 c. 15",
+      "text": 0,
+      "page": 69,
+      "quote": "rapportato in funzione della durata del rapporto di lavoro",
+      "requirement_ids": [
+        "sickness_fixed_term_pro_rata"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "time_bank",
+      "clause": "Art. 13 Banca ore",
+      "text": 0,
+      "page": 39,
+      "quote": "Le ore che confluiranno nella banca ore saranno compensate, con la retribuzione del mese successivo a quello di effettuazione, con la sola maggiorazione per lavoro straordinario.",
+      "requirement_ids": [
+        "paid_leave_time_bank"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "artisan_monthly",
+      "clause": "Artigiana Art. 8",
+      "text": 0,
+      "page": 111,
+      "quote": "potranno erogare mensilmente i ratei relativi alle predette mensilità supplementari.",
+      "requirement_ids": [
+        "thirteenth_month_artisan_monthly"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "artisan_monthly",
+      "clause": "Artigiana Art. 8",
+      "text": 0,
+      "page": 111,
+      "quote": "potranno erogare mensilmente i ratei relativi alle predette mensilità supplementari.",
+      "requirement_ids": [
+        "fourteenth_month_artisan_monthly"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "cooperative_hourly_accrual",
+      "clause": "Sezione III Art. 61",
+      "text": 0,
+      "page": 98,
+      "quote": "le ferie e gli istituti differiti relativi a permessi, ROL, ex festività retribuite, 13ª mensilità, 14ª mensilità, TFR, matureranno per ogni ora comunque giustificata",
+      "requirement_ids": [
+        "paid_leave_cooperative_hourly_accrual"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "notice_job_search",
+      "clause": "Art. 36 c. 6",
+      "text": 0,
+      "page": 54,
+      "quote": "Durante la decorrenza del preavviso il lavoratore ha diritto di ottenere permessi (retribuiti nel caso di licenziamento) in ragione di 2 ore giornaliere o di 12 ore settimanali per la ricerca di altra occupazione.",
+      "requirement_ids": [
+        "paid_leave_notice_job_search"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "training_outside_hours",
+      "clause": "Art. 13 c. 13",
+      "text": 0,
+      "page": 39,
+      "quote": "verrà riconosciuta esclusivamente la retribuzione oraria ordinaria.",
+      "requirement_ids": [
+        "overtime_training_outside_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "commission_worker_base",
+      "clause": "Art. 13 c. 8",
+      "text": 0,
+      "page": 39,
+      "quote": "si prenderà per base la parte fissa, col minimo in ogni caso della retribuzione",
+      "requirement_ids": [
+        "overtime_commission_worker_base"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "garment_half_price",
+      "clause": "Art. 35 c. 2",
+      "text": 0,
+      "page": 53,
+      "quote": "previo rimborso del 50% del prezzo di acquisto.",
+      "requirement_ids": [
+        "reimbursement_garment_half_price"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "local_zones",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 47,
+      "quote": "Indennità di alta montagna",
+      "requirement_ids": [
+        "fixed_allowance_local_zones"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "late_payment_interest",
+      "clause": "Art. 61 c. 5",
+      "text": 0,
+      "page": 86,
+      "quote": "decorreranno di",
+      "requirement_ids": [
+        "base_salary_late_payment_interest"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "leave_recall",
+      "clause": "Art. 24 c. 9",
+      "text": 0,
+      "page": 45,
+      "quote": "derivatigli dall'interruzione o dallo spostamento.",
+      "requirement_ids": [
+        "reimbursement_leave_recall"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "own_vehicle",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 47,
+      "quote": "una indennità mensile o, in alternativa, il",
+      "requirement_ids": [
+        "reimbursement_own_vehicle"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "weapon_licence",
+      "clause": "Art. 80",
+      "text": 0,
+      "page": 96,
+      "quote": "le spese di rinnovo del porto",
+      "requirement_ids": [
+        "reimbursement_weapon_licence"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "five_per_cent_kept",
+      "clause": "Art. 15 dichiarazione a verbale",
+      "text": 0,
+      "page": 40,
+      "quote": "indennizzo verrà mantenuto e corrisposto",
+      "requirement_ids": [
+        "cash_handling_five_per_cent_kept"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "cooperative_hours_bank",
+      "clause": "Accordo cooperative 30 maggio 2019",
+      "text": 0,
+      "page": 120,
+      "quote": "Trimestralmente le imprese retribuiranno la sola maggiorazione oraria, pari al 10%",
+      "requirement_ids": [
+        "overtime_cooperative_hours_bank"
+      ]
     }
   ],
   "exclusions": [
@@ -1143,14 +1385,6 @@
       "text": 0,
       "page": 22,
       "quote": "Profili esemplificativi"
-    },
-    {
-      "institute": "late_renewal_coverage",
-      "clause": "Premessa, copertura economica in caso di ritardato rinnovo",
-      "reason": "Conditional payment only after expiry of the current contract on 31 December 2027; not owed in 2026–2027.",
-      "text": 0,
-      "page": 8,
-      "quote": "in caso di ritardato rinnovo del\nCCNL, dalla data di scadenza del contratto precedente, sarà erogata una copertura economica che le parti"
     },
     {
       "institute": "legacy_1980_fund_contributions",

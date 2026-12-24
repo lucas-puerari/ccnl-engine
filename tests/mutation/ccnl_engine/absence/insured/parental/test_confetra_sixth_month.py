@@ -43,9 +43,9 @@ def _confetra(leave: ParentalLeaveEvent) -> PeriodResult:
 
 
 def test_first_day_at_standard_inps_rate() -> None:
-    """Jan 1-30: 30 * 11.269120 = 338.07; Jan 31 adds zero."""
+    """The sixth month is January: 31 * 11.269120 = 349.34."""
     result = _confetra(_leave(1, ParentalLeaveTaken(0, 90, 0)))
-    assert _amounts(result)["absence_integration_item"] == ("intg", Decimal("338.07"))
+    assert _amounts(result)["absence_integration_item"] == ("intg", Decimal("349.34"))
     assert _amounts(result)["maternity_item"] == ("inps", Decimal("868.00"))
     assert "insured_absence_ccnl_not_modelled" not in {i.code for i in result.issues}
 
@@ -58,10 +58,10 @@ def test_first_day_at_enhanced_inps_rate() -> None:
 
 
 def test_later_start_and_unknown_end() -> None:
-    """Jan 11-30: 20 * 11.269120 = 225.38; unknown end pays zero."""
+    """Jan 11-31: 21 * 11.269120 = 236.65; unknown end pays zero."""
     leave = _leave(11, ParentalLeaveTaken(0, 90, 0))
     result = _confetra(leave)
-    assert _amounts(result)["absence_integration_item"] == ("intg", Decimal("225.38"))
+    assert _amounts(result)["absence_integration_item"] == ("intg", Decimal("236.65"))
     unknown = _confetra(_leave(11, ParentalLeaveTaken(0, 90, 0), end=None))
     assert "absence_integration_item" not in _amounts(unknown)
     assert ("parental_sixth_month_end_unknown", "protection_ended_on") in {
@@ -70,7 +70,7 @@ def test_later_start_and_unknown_end() -> None:
 
 
 def test_unknown_end_outside_possible_window() -> None:
-    """A leave a year after birth cannot be in the thirty-day sixth-month window."""
+    """A leave a year after birth cannot be in the sixth-month window."""
     leave = ParentalLeaveEvent(
         date(2026, 9, 1),
         date(2026, 9, 10),

@@ -15,19 +15,24 @@ from ccnl_engine.pay_item.facade import TravelAllowanceItem
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
 from ccnl_engine.variable_pay.travel.agreed.rules import paid_share
+from ccnl_engine.variable_pay.travel.hours.rules import (
+    travel_hours_pay,
+    travel_wage,
+    unstated_hours,
+)
 from ccnl_engine.variable_pay.travel.relocation.rules import (
     RelocationAssessment,
     relocated,
     relocation_assessment,
 )
+from ccnl_engine.variable_pay.travel.replaced.rules import replaced_pay
 from ccnl_engine.variable_pay.travel.rules import (
     capped,
+    discounted_daily,
     divided_band,
     tfr_part,
-    travel_hours_pay,
-    travel_wage,
 )
-from ccnl_engine.working_time.travel.night.rules import night_amount
+from ccnl_engine.variable_pay.travel.trip.rules import trip_overtime
 from ccnl_engine.working_time.travel.quotas import (
     band_hours,
     band_series,
@@ -40,7 +45,6 @@ if TYPE_CHECKING:
     from ccnl_engine.variable_pay.models import TravelAllowanceRules
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
-    from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = ["TravelAllowanceAssessment", "_handle_travel_allowance"]
 
@@ -180,7 +184,7 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     if rules.daily_share is not None:
         share = rules.daily_share
         monthly = terms.monthly(share.base, share.excluded, share.included)
-        return _discounted_daily(event, rules, share_amount(event, share, monthly))
+        return discounted_daily(event, rules, share_amount(event, share, monthly))
     hours = band_hours(event, rules)
     band = rules.band_of(hours)
     if (
@@ -201,23 +205,7 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     if rules.bands_divisor is not None:
         monthly = terms.monthly("pay", rules.bands_excluded)
         daily = divided_band(event, rules, daily, monthly)
-    return _discounted_daily(event, rules, daily)
-
-
-def _discounted_daily(
-    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, daily: Decimal
-) -> Decimal:
-    """Apply the larger applicable discount once.
-
-    Returns:
-        The rounded reduced rate, or the unchanged rate without a discount.
-    """
-    discount = max(
-        rules.habitual_discount if event.habitual_travel else _ZERO,
-        rules.long_mission_discount if event.mission_over_month else _ZERO,
-        rules.two_month_mission_discount if event.mission_over_two_months else _ZERO,
-    )
-    return money(daily * (Decimal(1) - discount)) if discount else daily
+    return discounted_daily(event, rules, daily)
 
 
 def _tax(ctx: _EventHandlerCtx) -> tuple[TravelAllowanceRules, int]:
@@ -251,6 +239,10 @@ def _handle_travel_allowance(
     event = relocated(event, ctx.ccnl_travel)
     paid, daily = capped(event, ctx.ccnl_travel, _daily_amount(event, ctx.ccnl_travel))
     hours_pay = travel_hours_pay(event, ctx.ccnl_travel, daily)
+    issues = [
+        *unstated_hours(event, ctx.ccnl_travel, daily),
+        *replaced_pay(event, ctx.ccnl_travel),
+    ]
     wage = travel_wage(event, ctx.ccnl_travel, hours_pay)
     daily += _ZERO if wage else hours_pay
     daily *= paid_share(event, ctx.ccnl_travel)
@@ -261,9 +253,8 @@ def _handle_travel_allowance(
     )
     gross, taxable = assessment.gross, assessment.taxable
     tfr_base, tfr = tfr_part(event, ctx.ccnl_travel, gross, taxable)
-    terms, night = ctx.ccnl_travel, _ZERO
-    if terms is not None and terms.rules is not None:
-        night = night_amount(event, terms.rules, terms.ruleset)
+    night = _ZERO if ctx.ccnl_travel is None else ctx.ccnl_travel.night(event)
+    wage += trip_overtime(event, ctx.ccnl_travel, gross)
     gross, taxable = gross + night + wage, taxable + night + wage
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     item = TravelAllowanceItem(
@@ -297,4 +288,5 @@ def _handle_travel_allowance(
         irpef_delta=taxable,
         tfr_delta=tfr + night,
         decisions=[decision],
+        issues=issues,
     )

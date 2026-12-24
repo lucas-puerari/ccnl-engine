@@ -142,6 +142,7 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown income of the two years before: arrears of an earlier year "
         "without a caller rate have no separate tax, with a blocker",
     ),
+    "BonusEvent.tfr_relevant": absence_is_fact("left to the CCNL, or out"),
     "BonusEvent.kind": absence_is_fact(
         "an ordinary bonus taxed as income; a preferential kind is declared"
     ),
@@ -165,6 +166,14 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     "SicknessEpisode.relapse_of": absence_is_fact("a new episode, not a relapse"),
     "StandbyEvent.calls": absence_is_fact(
         "no call followed by an intervention; each is a fact of the standby log"
+    ),
+    "StandbyEvent.travel_hours": requires_fact(
+        "standby",
+        "event.travel_hours",
+        FactEnforcement.REPORTED,
+        "calls without their hours of travel, for a CCNL that pays them "
+        "(Federmeccanica art. 6: 85% of the hour): the run has a missing_fact "
+        "travel_hours blocker; other CCNLs do not read them",
     ),
     "TerminationTFREvent.amount": absence_is_fact(
         "the engine computes the TFR due: the fund, the quotas of the year and "

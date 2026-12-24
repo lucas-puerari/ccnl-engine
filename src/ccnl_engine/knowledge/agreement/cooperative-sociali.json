@@ -80,11 +80,11 @@
       },
       {
         "kind": "info",
-        "text": "QUADRO LEVELS: levels E2Q, F1Q, F2Q are modelled as separate levels with fixed_allowances (function allowance EUR 77.47, EUR 154.94, EUR 232.41/month respectively). The base_salary is identical to the corresponding non-Q level; the allowance is fixed and unchanged across tranches. Seniority increments for Q levels carry the same amount as the corresponding base level."
+        "text": "QUADRO LEVELS: levels E2Q, F1Q, F2Q are modelled as separate levels with fixed_allowances (function allowance EUR 77.47, EUR 154.94, EUR 232.41/month respectively). The base_salary is identical to the corresponding non-Q level; the allowance is fixed and unchanged across tranches. The qualifica of quadro is not automatic for a position (Art. 47 E): a worker of E2, F1 or F2 stated as quadro by the category, or by the role 'quadro', is paid the same allowance, and the levels E2Q, F1Q and F2Q state him by the level. Seniority increments for Q levels carry the same amount as the corresponding base level."
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13 until 31 December 2024 (thirteenth month only). From 1 January 2025: 13.5 (thirteenth month + fourteenth month equal to 50% of one monthly salary, paid in June, introduced by the 26 January 2024 renewal)."
+        "text": "ADDITIONAL MONTHS: 13 until 31 December 2024 (thirteenth month only). From 1 January 2025: 13.5 (thirteenth month + fourteenth month equal to 50% of one monthly salary, paid in June, introduced by the 26 January 2024 renewal, Art. 79 bis). The 5% tax of L. 199/2025 art. 1 c. 7 is on the increase of the minimo inside the fourteenth, not on the whole of it: AdE circ. 2/E/2026 p. 5 speaks of the 'soli incrementi retributivi' that go into the monthly pays, and says nothing of an extra month that is itself new. Declared reading: a withheld tax relief is not applied beyond the text, and the worker can claim it in the yearly return. C1 in June 2026: 60.00 at 5%; the wide reading would put the whole 772.61, and the half of the scatti, at 5%, about 95 euro a year more net. No twelfth of the 14th accrues in an unpaid leave: the paragraph is in the signed agreement of 26 January 2024 (deposit CNEL T151 179967, PDF p. 22) and missing from the edition of 2025. An end in the probation pays its twelfths (declared reading)."
       },
       {
         "kind": "info",
@@ -96,7 +96,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY INCREMENTS: one scatto per biennio, at most 5 (Art. 80, pp. 110-111). C3 is printed 20,63 in Art. 80 but 20.66 in the D.D. 30/2024 and CNEL cost tables and in the D1 row: 20.66 kept as derived. Apprentices accrue none (Art. 28 I.5, apprentice_amount 0); the recognised seniority of a qualified ex-apprentice starts at the end of the apprenticeship (caller's SeniorityFact)."
+        "text": "SENIORITY INCREMENTS: one scatto per biennio, at most 5 (Art. 80, pp. 110-111). C3 is printed 20,63 in Art. 80 but 20.66 in art. 80 of the CCNL of 2019, in the tables signed on 5 March 2024 (three scatti 61,98), in D.D. 30/2024 and in the D1 row: 20.66 is paid, since C3 and D1 'hanno uguale parametro e retribuzione' (nota esplicativa of Art. 47, PDF p. 84); declared reading, the more favourable one. Apprentices accrue none (Art. 28 I.5, apprentice_amount 0); the recognised seniority of a qualified ex-apprentice starts at the end of the apprenticeship (caller's SeniorityFact)."
       },
       {
         "kind": "info",
@@ -112,7 +112,7 @@
       },
       {
         "kind": "source",
-        "text": "EVENTS, LEAVE AND SECOND-LEVEL ITEMS (2026-12-07). Art. 54 night work: EUR 12.39 a night beyond four hours up to eight, EUR 6.20 beyond two up to four, nothing up to two (NightShiftEvent with shifts and service 'oltre_4_ore' or 'da_2_a_4_ore'); the night-only custody staff not on shifts take 10% of the gross hourly pay for each hour instead (service 'custodia_notturna'); not due with the Art. 56 shift allowance (ShiftWorkEvent). Art. 55: 15% of the minimi on Sunday and holiday hours (supplement bands). Art. 56: 10% of the quota oraria lorda on every shift hour, on the hourly quota of the whole monthly pay, owed only in services on rotating shifts over the 24 hours with at least 5 nights a month for the worker ('comprensivi di almeno 5 notti al mese', p. 93): the caller states ShiftWorkEvent only then. Art. 57: EUR 77.47 a month by role (residential services where the worker is on standby staying in the structure on a schedule, p. 93), EUR 20 a night with 7 hours of standby 00-07 (StandbyEvent kind 'night'). Art. 58: pronta disponibilità EUR 1.55 an hour on turns of 4 to 12 hours (StandbyEvent hours), the calls as overtime of Art. 53. Art. 59: the 1/26 of a holiday on the rest day and the 4 November (sunday_holidays). Art. 60: ferie of 26 days by twelfths (a fraction above 15 days counts whole), paid at 1/26 at the end of the employment, and the 4 days of ex festività (giornate_permesso). Art. 54.2: the 26 hours a year of the night workers (ROL of the role 'lavoratore_notturno'). Art. 71 and Art. 28 M: no integration during the prova (EmploymentPeriod.probation_until), comporto of 12 months in 36 with the life-saving therapy days left out. Art. 28 N.2: the educatore professionale with the specific title on D2 takes the 24-month track (Apprentice.track 'professionalizzante_educatore_titolato_24m'). No national amount, closed by maintainer decision of 2026-12-07 (general criteria): the PTR of Art. 10 is set by the territorial agreement and stated by the caller as a BonusEvent, outside the TFR as the clause wants ('non è utile ai fini del calcolo di alcun istituto di legge o contrattuale'); the salari di primo ingresso of Art. 2 B.4 have no national rate, so the minimum is paid (worker-favourable reading); the territorial gradualità of Art. 77 can only delay a tranche, so the national dates apply (worker-favourable reading; the February 2024 tranche is excluded from any slip); the EUR 10 quota d'iscrizione of Previdenza Cooperativa (Art. 86) is a one-off employer fee to the fund, neither pay nor a contribution on pay, left out (rare case)."
+        "text": "EVENTS, LEAVE AND SECOND-LEVEL ITEMS (2026-12-07). Art. 54 night work: EUR 12.39 a night beyond four hours up to eight, EUR 6.20 beyond two up to four, nothing up to two (NightShiftEvent with shifts and service 'oltre_4_ore' or 'da_2_a_4_ore'); the night-only custody staff not on shifts take 10% of the gross hourly pay for each hour instead (service 'custodia_notturna'); not due with the Art. 56 shift allowance (ShiftWorkEvent). Art. 55: 15% of the minimi on Sunday and holiday hours (supplement bands). Art. 56: 10% of the quota oraria lorda on every shift hour, on the hourly quota of the whole monthly pay, owed only in services on rotating shifts over the 24 hours with at least 5 nights a month for the worker ('comprensivi di almeno 5 notti al mese', p. 93): the caller states ShiftWorkEvent only then. Art. 57: EUR 77.47 a month by role (residential services where the worker is on standby staying in the structure on a schedule, p. 93), EUR 20 a night with 7 hours of standby 00-07 (StandbyEvent kind 'night'). Art. 58: pronta disponibilità EUR 1.55 an hour on turns of 4 to 12 hours (StandbyEvent hours), the calls as overtime of Art. 53. Art. 53: the hour at the whole pay over 165 and 15%, 30%, 30% or 50% of the minimo over 165; the clause is silent on the hour. Art. 26: supplementary hours of a part time at 27% of the whole hourly pay, out of the TFR; 2% on the hours moved (OvertimeKind elastic placement: all the hours the contract sets for the days moved, or for the month when they pass 30% of it) and on the hours added by an elastic clause. Art. 41: an unpaid absence stated in hours costs 1/165 an hour, in working days 1/26 a day. Art. 59: the 1/26 of a holiday on the rest day and the 4 November (sunday_holidays), not in an unpaid absence the worker chose or caused (AbsenceEvent.reason). Art. 60: ferie of 26 days by twelfths (a fraction above 15 days counts whole), paid at 1/26 at the end of the employment, and the 4 days of ex festività (giornate_permesso). Art. 54.2: the 26 hours a year of the night workers (ROL of the role 'lavoratore_notturno'). Art. 71 and Art. 28 M: no integration during the prova (EmploymentPeriod.probation_until), comporto of 12 months in 36 with the life-saving therapy days left out. Art. 28 N.2: the educatore professionale with the specific title on D2 takes the 24-month track (Apprentice.track 'professionalizzante_educatore_titolato_24m'). No national amount, closed by maintainer decision of 2026-12-07 (general criteria): the PTR of Art. 10 is set by the territorial agreement and stated by the caller as a BonusEvent, outside the TFR as the clause wants ('non è utile ai fini del calcolo di alcun istituto di legge o contrattuale'); the salari di primo ingresso of Art. 2 B.4 have no national rate, so the minimum is paid (worker-favourable reading); the territorial gradualità of Art. 77 can only delay a tranche, so the national dates apply (worker-favourable reading; the February 2024 tranche is excluded from any slip); the EUR 10 quota d'iscrizione of Previdenza Cooperativa (Art. 86) is a one-off employer fee to the fund, neither pay nor a contribution on pay, left out (rare case)."
       },
       {
         "kind": "source",
@@ -198,27 +198,27 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
-                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
-                "kind": "associazione",
-                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
-                "published_on": "2025-11-20",
-                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                "document_id": "cnel-t151-179967",
+                "title": "CNEL T151: verbale di accordo per il rinnovo del CCNL Cooperative sociali, 26 gennaio 2024",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/179967",
+                "published_on": "2024-01-26",
+                "sha256": "581327dcc248cfdf74045244a3512e643ec7022f098cceb078d9338cbf3348dd"
               },
-              "page": "110",
+              "page": "22",
               "section": "Art. 79bis - Quattordicesima mensilità",
-              "quote": "A partire dal 1° gennaio 2025 i lavoratori in forza matureranno la quattordicesi- [...] di ogni anno, per un importo pari alla metà di una retribuzione mensile in vigo-"
+              "quote": "A partire dal 1° gennaio 2025 i lavoratori in forza matureranno la quattordicesima mensilità che verrà corrisposta con le spettanze relative al mese di giugno di ogni anno, per un importo pari alla metà di una retribuzione mensile in vigore nel mese di corresponsione. Nel caso di inizio o cessazione del rapporto di lavoro nel corso dell'anno, sempre a far data dal 1° gennaio 2025, dovranno essere corrisposti tanti dodicesimi dell'ammontare dell'importo di cui al precedente paragrafo, per quanti sono i mesi di servizio prestati presso la cooperativa. [...] L'importo di cui al primo paragrafo non spetta per il periodo trascorso in aspettativa non retribuita per motivi di famiglia o in altra posizione di stato che comporti la sospensione dello stipendio."
             },
-            "transformation": "13 + half a monthly pay paid in June, from 1 January 2025.",
+            "transformation": "13 + half a monthly pay paid in June, from 1 January 2025. The run taxes at 5% the increase of the minimo inside the fourteenth alone (coverage note ADDITIONAL MONTHS). Read on the page image of the signed agreement. Its paragraph on the periods without pay is missing from the edition of 2025 (PDF p. 110), which prints all the others: the signed text prevails, and an unpaid leave accrues no twelfth, as for the 13th of art. 79. An end in the probation: art. 32 (edition of 2025, PDF p. 67) names 'i ratei di ferie, di 13a e di trattamento di fine rapporto' and not the 14th. The sentence is the same in the CCNL of 2019, when no 14th existed, and art. 79 bis pays the twelfths at every 'cessazione': they are paid, declared reading, the more favourable one.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-13T07:21:20Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T15:20:24Z",
               "effective_from": "2025-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:21:20Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T15:20:24Z",
               "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "review_id": "2026-12-24-ai-cooperative-sociali-signed-deposits"
             }
           }
         }
@@ -280,7 +280,7 @@
               "valid_until": null,
               "value": "20.66",
               "provenance": {
-                "status": "derived",
+                "status": "verified",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
@@ -290,17 +290,20 @@
                     "published_on": "2025-11-20",
                     "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
                   },
-                  "page": "111",
-                  "section": "Art. 80 - Scatti di anzianità, row C3",
-                  "quote": "C3 € 20,63"
+                  "page": "84, 111",
+                  "section": "Art. 47 - nota esplicativa; Art. 80 - Scatti di anzianità, rows C3 and D1",
+                  "quote": "Le posizioni C3 e D1 hanno uguale parametro e retribuzione [...] C3 € 20,63 [...] D1 € 20,66"
                 },
-                "note": "Conflict: the signed Art. 80 table prints 20,63 for C3; the Ministry D.D. 30/2024 cost tables agreed by the parties (p. 186: three scatti C3/D1 743,76 / 36 = 20.66) and the parties' cost tables deposited at CNEL with the verbale of 5 March 2024 (id 183378) use 20.66, and C3 shares the minimo of D1 (20,66). 20.66 kept until a signed text settles it.",
+                "transformation": "The table prints 20,63 for C3 and 20,66 for D1, which the contract gives the same pay. 20.66 is paid: declared reading, the more favourable one, and the amount of the cost tables of D.D. 30/2024 (p. 186: three scatti C3/D1 743,76 / 36). Two texts of the parties say the same: the signed tables of 5 March 2024 (deposit CNEL T151 183378, PDF pp. 2-7) print three scatti of C3/D1 at 61,98, 20.66 each, and art. 80 of the CCNL of 2019 prints 20,66 for C3. 20,63 is a misprint of the edition of 2025.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-10-13T07:21:20Z",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T12:35:03Z",
                   "effective_from": "2024-02-01",
-                  "verification_status": "unverified"
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T12:35:03Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
                 }
               }
             }
@@ -542,6 +545,53 @@
             "verification_status": "verified",
             "review_id": "2026-10-13-ai-production"
           }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "10.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "113",
+              "section": "Art. 86 - Fondo previdenza complementare, Quota d'iscrizione",
+              "quote": "All’atto del primo versamento contributivo successivo all’adesione, sia in forma esplicita che tacita, del lavoratore a Previdenza Cooperativa, l’azienda versa a titolo di quota d’iscrizione, a proprio carico, l’importo di €10 per ciascun nuovo iscritto."
+            },
+            "transformation": "10 euro of the employer alone, once, in the month the worker joins (PensionFundEnrolment.enrolled_on): the contributions run 'dal mese di presentazione della domanda d’adesione all’azienda', so the first of them is of that month. A worker who comes from another cooperative with the enrolment in force owes none ('senza obbligo di versamento della quota d’iscrizione', PDF p. 114): the day of the enrolment, before the hiring, says so.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:57:19Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:57:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+            }
+          }
         }
       }
     ],
@@ -595,6 +645,193 @@
           }
         },
         "apprentices_permanent": true
+      },
+      {
+        "code": "servizio_contrattuale",
+        "description": "Contributo di servizio contrattuale, cooperativa non associata, Disposizione finale",
+        "rate_base": "monthly_pay",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "on_statement": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "116",
+            "section": "Disposizione finale - Contributi di servizio contrattuale, Regolamento",
+            "quote": "Il contributo di servizio contrattuale di cui alla disposizione finale del presente CCNL viene fissato nella misura dello 0,1%, sull’ammontare annuo delle retribuzioni lorde e sono tenute a corrisponderlo le cooperative"
+          },
+          "transformation": "Share of the gross pay owed by the cooperative to its association, posted on each run only when the employer names the fund (EmployerProfile.contractual_funds): which of the three rates it owes depends on the association it belongs to, a fact of the employer. The text has it paid once, by December, on the pay of the year: the runs post it as it accrues. The share of the workers who are not members of a union is not withheld: it is due 'su base volontaria' and 'Le modalità di raccolta del contributo di servizio richiesto ai lavoratori non associati saranno in sede di successivo accordo tra le parti'.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:57:19Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:57:19Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          },
+          "note": "The rate is read on the monthly pay (rate_base monthly_pay), which leaves out the overtime, while the text speaks of the 'ammontare annuo delle retribuzioni lorde': 0.10 euro less on ten hours of C1 at 0.1%."
+        }
+      },
+      {
+        "code": "servizio_contrattuale_federsolidarieta",
+        "description": "Contributo di servizio contrattuale, aderenti a Federsolidarietà Confcooperative, Disposizione finale",
+        "rate_base": "monthly_pay",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0.00015"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "on_statement": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "116",
+            "section": "Disposizione finale - Contributi di servizio contrattuale, Regolamento",
+            "quote": "Il contributo a carico delle cooperative aderenti a FEDERSOLIDARIETÀ/ COFCOOPERATIVE sarà̀ pari allo 0,015% dello stesso ammontare di cui al comma precedente"
+          },
+          "transformation": "Share of the gross pay owed by the cooperative to its association, posted on each run only when the employer names the fund (EmployerProfile.contractual_funds): which of the three rates it owes depends on the association it belongs to, a fact of the employer. The text has it paid once, by December, on the pay of the year: the runs post it as it accrues. The share of the workers who are not members of a union is not withheld: it is due 'su base volontaria' and 'Le modalità di raccolta del contributo di servizio richiesto ai lavoratori non associati saranno in sede di successivo accordo tra le parti'.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:57:19Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:57:19Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          },
+          "note": "The rate is read on the monthly pay (rate_base monthly_pay), which leaves out the overtime, while the text speaks of the 'ammontare annuo delle retribuzioni lorde': 0.10 euro less on ten hours of C1 at 0.1%."
+        }
+      },
+      {
+        "code": "servizio_contrattuale_legacoop_agci",
+        "description": "Contributo di servizio contrattuale, aderenti a Legacoopsociali e ad AGCI Solidarietà, Disposizione finale",
+        "rate_base": "monthly_pay",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0.0002"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "on_statement": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "116",
+            "section": "Disposizione finale - Contributi di servizio contrattuale, Regolamento",
+            "quote": "ed il contributo a carico delle cooperative aderenti a LEGACOOPSOCIALI e ad AGCI-SOLIDARIETÀ sarà pari allo 0,02% dello stesso ammontare di cui al comma precedente"
+          },
+          "transformation": "Share of the gross pay owed by the cooperative to its association, posted on each run only when the employer names the fund (EmployerProfile.contractual_funds): which of the three rates it owes depends on the association it belongs to, a fact of the employer. The text has it paid once, by December, on the pay of the year: the runs post it as it accrues. The share of the workers who are not members of a union is not withheld: it is due 'su base volontaria' and 'Le modalità di raccolta del contributo di servizio richiesto ai lavoratori non associati saranno in sede di successivo accordo tra le parti'.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:57:19Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:57:19Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          },
+          "note": "The rate is read on the monthly pay (rate_base monthly_pay), which leaves out the overtime, while the text speaks of the 'ammontare annuo delle retribuzioni lorde': 0.10 euro less on ten hours of C1 at 0.1%."
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-01-26",
+        "tables_from": "2024-02-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          "page": "106",
+          "section": "Art. 76 - Minimi contrattuali conglobati mensili, column 02/2024",
+          "quote": "C1 € 60,00 € 1.485,21 € 30,00 € 1.515,21 € 30,00 € 1.545,21 € 120,00"
+        },
+        "minimum_before": {
+          "A1": "1254.62",
+          "A2": "1266.21",
+          "B": "1325.20",
+          "C1": "1425.21",
+          "C2": "1467.90",
+          "C3": "1511.24",
+          "D1": "1511.24",
+          "D2": "1594.15",
+          "D3": "1697.06",
+          "E1": "1697.06",
+          "E2": "1831.71",
+          "E2Q": "1831.71",
+          "F1": "2023.07",
+          "F1Q": "2023.07",
+          "F2": "2310.42",
+          "F2Q": "2310.42"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2017-2019-legacoop",
+            "title": "CCNL Cooperative sociali 2017-2019, sottoscritto il 21 maggio 2019 (edizione Legacoopsociali)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/LibroCCNL_2017-2019.pdf",
+            "sha256": "b2bd187016dda40e8dc7b1afbeb238da1f140bee18ad509fa63cfe1e7576c561"
+          },
+          "page": "85",
+          "section": "Art. 76 - Minimi contrattuali conglobati mensili, column 01/09/2020",
+          "quote": "C1 € 1.345,21 € 35,00 € 1.380,21 € 25,00 € 1.405,21 € 20,00 € 1.425,21 € 80,00"
+        }
       }
     ]
   },
@@ -633,7 +870,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -664,7 +902,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -695,7 +934,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -807,6 +1047,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -964,7 +1205,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -995,7 +1237,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -1026,7 +1269,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -1138,6 +1382,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1295,7 +1540,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -1326,7 +1572,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -1357,7 +1604,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -1469,6 +1717,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1627,7 +1876,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -1658,7 +1908,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -1689,7 +1940,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -1801,6 +2053,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1958,7 +2211,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -1989,7 +2243,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -2020,7 +2275,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -2132,6 +2388,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2289,7 +2546,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -2320,7 +2578,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -2351,7 +2610,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -2463,6 +2723,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2621,7 +2882,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -2652,7 +2914,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -2683,7 +2946,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -2970,6 +3234,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3128,7 +3393,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -3159,7 +3425,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -3190,7 +3457,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -3436,6 +3704,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3593,7 +3862,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -3624,7 +3894,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -3655,7 +3926,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -3767,6 +4039,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3925,7 +4198,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -3956,7 +4230,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -3987,7 +4262,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -4099,6 +4375,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4257,7 +4534,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -4288,7 +4566,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -4319,12 +4598,55 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
       },
       "fixed_allowances": [
+        {
+          "code": "IND_FUN",
+          "description": "Quadro E2 function allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "77.47"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "86",
+              "section": "Art. 47, Quadri, E) Retribuzione",
+              "quote": "da una indennità di funzione, con decorrenza dalla data di riconoscimento della qualifica di quadro. L’indennità sarà mensile minima e articolata nelle seguenti fasce: Posizione E2 - € 77,47 Posizione F1 - € 154,94 Posizione F2 - € 232,41"
+            },
+            "transformation": "The area quadri is drawn from the positions E2, F1 and F2, 'non vi è coincidenza automatica': who has the qualifica of quadro is told by the category of the employment, or by the role 'quadro'. The levels E2Q, F1Q and F2Q state the same worker by the level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:28:29Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+            }
+          },
+          "apprenticeship_pct_relevant": false,
+          "role": "quadro"
+        },
         {
           "code": "IND_PROF_MEDICO",
           "description": "Indennità professionale, medico (art. 78)",
@@ -4498,6 +4820,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4655,7 +4978,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -4686,7 +5010,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -4717,7 +5042,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -4937,6 +5263,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5096,7 +5423,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -5127,7 +5455,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -5158,12 +5487,55 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
       },
       "fixed_allowances": [
+        {
+          "code": "IND_FUN",
+          "description": "Quadro F1 function allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "154.94"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "86",
+              "section": "Art. 47, Quadri, E) Retribuzione",
+              "quote": "da una indennità di funzione, con decorrenza dalla data di riconoscimento della qualifica di quadro. L’indennità sarà mensile minima e articolata nelle seguenti fasce: Posizione E2 - € 77,47 Posizione F1 - € 154,94 Posizione F2 - € 232,41"
+            },
+            "transformation": "The area quadri is drawn from the positions E2, F1 and F2, 'non vi è coincidenza automatica': who has the qualifica of quadro is told by the category of the employment, or by the role 'quadro'. The levels E2Q, F1Q and F2Q state the same worker by the level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:28:29Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+            }
+          },
+          "apprenticeship_pct_relevant": false,
+          "role": "quadro"
+        },
         {
           "code": "IND_PROF_MEDICO",
           "description": "Indennità professionale, medico (5 anni nel settore cooperativo) (art. 78)",
@@ -5337,6 +5709,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5494,7 +5867,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -5525,7 +5899,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -5556,7 +5931,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -5776,6 +6152,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5935,7 +6312,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -5966,7 +6344,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -5997,12 +6376,55 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
       },
       "fixed_allowances": [
+        {
+          "code": "IND_FUN",
+          "description": "Quadro F2 function allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "232.41"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "86",
+              "section": "Art. 47, Quadri, E) Retribuzione",
+              "quote": "da una indennità di funzione, con decorrenza dalla data di riconoscimento della qualifica di quadro. L’indennità sarà mensile minima e articolata nelle seguenti fasce: Posizione E2 - € 77,47 Posizione F1 - € 154,94 Posizione F2 - € 232,41"
+            },
+            "transformation": "The area quadri is drawn from the positions E2, F1 and F2, 'non vi è coincidenza automatica': who has the qualifica of quadro is told by the category of the employment, or by the role 'quadro'. The levels E2Q, F1Q and F2Q state the same worker by the level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:28:29Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+            }
+          },
+          "apprenticeship_pct_relevant": false,
+          "role": "quadro"
+        },
         {
           "code": "IND_PROF_DIRETTORE",
           "description": "Indennità professionale, direttrice e direttore aziendale (art. 78)",
@@ -6176,6 +6598,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6333,7 +6756,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -6364,7 +6788,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -6395,7 +6820,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -6615,6 +7041,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6961,13 +7388,13 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "64fb8b38f40eb1b4c5e1e930dec9210c4eb47baf5776e4ba7a35a1676ad96174",
+    "source_hash": "b3f6523227e96cd6d16a1140ffb42cbe7b869121e8c425d5fb89b4dc4b5477e7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -7001,18 +7428,19 @@
               "section": "Art. 53 - Lavoro straordinario",
               "quote": "sottoindicate riferite ai minimi contrattuali conglobati: [...] a) lavoro diurno straordinario 15%"
             },
-            "transformation": "Premium on the hourly minimo conglobato (minimo / 165); night 22:00-06:00, festivo the holidays of Art. 59 or the scheduled rest day.",
+            "transformation": "The hour at the retribuzione globale over 165 (art. 75) and the maggiorazione on the minimo conglobato over 165 (art. 53). Night 22:00-06:00; festivo the holidays of art. 59 or the scheduled rest day.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-13T07:21:20Z",
               "effective_from": "2024-02-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:21:20Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
               "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
             }
-          }
+          },
+          "premium_base": "minimo_tabellare"
         },
         {
           "code": "OT_NOTTURNO",
@@ -7046,18 +7474,19 @@
               "section": "Art. 53 - Lavoro straordinario",
               "quote": "sottoindicate riferite ai minimi contrattuali conglobati: [...] b) lavoro notturno straordinario 30%"
             },
-            "transformation": "Premium on the hourly minimo conglobato (minimo / 165); night 22:00-06:00, festivo the holidays of Art. 59 or the scheduled rest day.",
+            "transformation": "The hour at the retribuzione globale over 165 (art. 75) and the maggiorazione on the minimo conglobato over 165 (art. 53). Night 22:00-06:00; festivo the holidays of art. 59 or the scheduled rest day.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-13T07:21:20Z",
               "effective_from": "2024-02-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:21:20Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
               "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
             }
-          }
+          },
+          "premium_base": "minimo_tabellare"
         },
         {
           "code": "OT_FESTIVO",
@@ -7091,18 +7520,19 @@
               "section": "Art. 53 - Lavoro straordinario",
               "quote": "sottoindicate riferite ai minimi contrattuali conglobati: [...] c) lavoro festivo diurno straordinario 30%"
             },
-            "transformation": "Premium on the hourly minimo conglobato (minimo / 165); night 22:00-06:00, festivo the holidays of Art. 59 or the scheduled rest day.",
+            "transformation": "The hour at the retribuzione globale over 165 (art. 75) and the maggiorazione on the minimo conglobato over 165 (art. 53). Night 22:00-06:00; festivo the holidays of art. 59 or the scheduled rest day.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-13T07:21:20Z",
               "effective_from": "2024-02-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:21:20Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
               "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
             }
-          }
+          },
+          "premium_base": "minimo_tabellare"
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -7136,16 +7566,151 @@
               "section": "Art. 53 - Lavoro straordinario",
               "quote": "sottoindicate riferite ai minimi contrattuali conglobati: [...] d) lavoro festivo notturno straordinario 50%"
             },
-            "transformation": "Premium on the hourly minimo conglobato (minimo / 165); night 22:00-06:00, festivo the holidays of Art. 59 or the scheduled rest day.",
+            "transformation": "The hour at the retribuzione globale over 165 (art. 75) and the maggiorazione on the minimo conglobato over 165 (art. 53). Night 22:00-06:00; festivo the holidays of art. 59 or the scheduled rest day.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-13T07:21:20Z",
               "effective_from": "2024-02-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:21:20Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
               "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+            }
+          },
+          "premium_base": "minimo_tabellare"
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del part-time, maggiorazione del 27%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0.27"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "tfr": "excluded",
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "53",
+              "section": "Art. 26 C) - Lavoro supplementare",
+              "quote": "Le ore supplementari, escluse quelle recuperate, saranno retribuite con una maggiorazione determinata convenzionalmente [...] e quindi comprensiva di tutti gli effetti sugli altri istituti di legge e contrattuali, pari al 27% della retribuzione oraria globale dovuta di cui all’art. 75."
+            },
+            "transformation": "The hour and 27% of it, both on the retribuzione globale over 165. The 27% already pays the effects on every other institute of the law and of the contract: the hours are out of the TFR. Up to 50% of the hours may be made up within six months instead: those are not stated.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:28:29Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_COLLOCAZIONE",
+          "description": "Part time: working time moved under an elastic clause, 2% of the hours of the individual contract",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0.02"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "53",
+              "section": "Art. 26 D) - Clausole elastiche",
+              "quote": "un orario complessivo superiore al 30% dell’orario mensile derivante dal contratto individuale, si applicherà una maggiorazione del 2% sulla retribuzione mensile derivante dal contratto individuale di cui sopra. Laddove tale percentuale sia inferiore o uguale al 30% si procederà ad una maggiorazione del 2% per le sole giornate"
+            },
+            "transformation": "2% alone, on the retribuzione globale. The hours to state are all those the contract sets for the days moved ('vanno considerate tutte le ore previste dal contratto individuale per ogni giornata interessata'); when they pass 30% of the hours of the month, all the contract hours of the month: the 2% is then of the monthly pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:28:29Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_AUMENTO",
+          "description": "Part time of part of the year: work in days or periods added under an elastic clause, 2%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0.02"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "54",
+              "section": "Art. 26 E) - Clausole elastiche in aumento",
+              "quote": "si procederà ad una maggiorazione del 2% per le sole giornate nelle quali si sia effettuata la prestazione lavorativa con variazione"
+            },
+            "transformation": "The hours added, paid as worked, and 2% of them. When they pass 30% of the hours of the month the 2% is of the whole monthly pay of the contract: the contract hours of the month are stated beside them as hours moved.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:28:29Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
             }
           }
         }
@@ -7154,26 +7719,27 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ociali-it-wp-content-uploads-low-legacoop-contratto-collettivo-2025-completo-pdf",
-            "title": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
             "kind": "associazione",
             "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
             "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
           },
-          "page": "92",
-          "section": "Art. 53 c. 4",
-          "quote": "sottoindicate riferite ai minimi contrattuali conglobati: a) lavoro diurno straordinario 15%"
+          "page": "106",
+          "section": "Art. 75 - Elementi della retribuzione mensile",
+          "quote": "Per determinare la paga oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 165"
         },
-        "transformation": "The supplements are measured on minimo_tabellare over the hourly divisor of the CCNL.",
+        "transformation": "An hour of work is the retribuzione globale, minimo, scatti and every other element of the month, over 165. Art. 53 (PDF p. 92) and art. 55 (p. 93) put their maggiorazioni, and only these, on the minimi contrattuali conglobati: 'valgono le maggiorazioni sottoindicate riferite ai minimi contrattuali conglobati'. They are silent on the hour itself, which takes the normal pay: declared reading, the more favourable one. The PTR of the list is out: art. 10 B (p. 39) calls it 'non [...] utile ai fini del calcolo di alcun istituto di legge o contrattuale'.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-05T00:00:00Z",
-          "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-05T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T12:28:29Z",
+          "effective_from": "2024-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T12:28:29Z",
           "verification_status": "verified",
-          "review_id": "2026-12-05-ai-cooperative-sociali-time-supplements"
+          "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
         }
       },
       "supplement_bands": [
@@ -7300,7 +7866,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-16-ai-cooperative-sociali-time-supplements"
             }
-          }
+          },
+          "base": "minimo_tabellare"
         },
         {
           "code": "U_SUNDAY_4",
@@ -7341,7 +7908,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-16-ai-cooperative-sociali-time-supplements"
             }
-          }
+          },
+          "base": "minimo_tabellare"
         },
         {
           "code": "U_NIGHT_OVER_4H",
@@ -7475,13 +8043,79 @@
             }
           }
         }
-      ]
+      ],
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2024-02-01",
+              "valid_until": null,
+              "value": "38"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ociali-it-wp-content-uploads-low-legacoop-contratto-collettivo-2025-completo-pdf",
+              "title": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "90",
+            "section": "Art. 51",
+            "quote": "L'orario settimanale ordinario di lavoro è stabilito in 38 ore settimanali."
+          },
+          "transformation": "The contractual week, for the INAIL daily base of a run that states none. Art. 75 (p. 106) divides by \"165 per un orario contrattuale di lavoro di 38 ore settimanali\". Who had a shorter week on 1 January 1992 keeps the difference as paid permits, which do not touch \"il relativo divisore connesso all'orario contrattuale di 38 ore settimanali (165)\" (p. 91). The CCNL prints one divisor for everybody: a run that states another full-time week keeps it, for the overtime hour as before, and takes that week for the INAIL base.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T00:03:22Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T00:03:22Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-contract-week"
+          }
+        }
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "106",
+            "section": "Art. 75 - Elementi della retribuzione mensile",
+            "quote": "- ogni altro elemento retributivo corrisposto alla lavoratrice o al lavoratore."
+          },
+          "transformation": "The individual elements are elements of the retribuzione globale: they are in the hour of work and out of the maggiorazioni on the minimi.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:28:29Z",
+            "effective_from": "2024-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:28:29Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
@@ -7491,19 +8125,23 @@
             "published_on": "2025-11-20",
             "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
           },
-          "page": "74",
-          "section": "Art. 41 - Ritardi e assenze",
-          "quote": "comportano la perdita dell’importo della retribuzione corrispondente alla non [...] effettuazione delle ore lavorabili."
+          "page": "74, 96, 106",
+          "section": "Art. 41 - Ritardi e assenze; Art. 59 - Festività; Art. 75",
+          "quote": "i ritardi e le assenze comportano la perdita dell’importo della retribuzione corrispondente alla non effettuazione delle ore lavorabili. [...] un ulteriore importo pari alla retribuzione normale di fatto giornaliera (1/26). [...] si divide l’importo mensile degli elementi stessi per 165"
         },
-        "note": "The CCNL deducts the pay of the working hours not worked, at 1/165 of the monthly pay (Art. 75); by_26 approximates it on the six-day week of Art. 60 (165 / 26 = 6.35 hours a day). The CCNL states no fixed daily hours for by_hourly.",
+        "transformation": "An absence costs the pay of its hours, each at 1/165 of the retribuzione globale: AbsenceEvent.hours. The day of the contract is a 26th of the month (art. 59, and the ferie of art. 60 on a week of six days): it is the quota of a day of illness, of a month begun or ended in part and of an absence stated in working days. The 26 count six days a week: a week is 6 / 26 = 0.2308 of the month, 38 / 165 = 0.2303 by the hour.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-13T07:21:20Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T12:28:29Z",
           "effective_from": "2024-02-01",
-          "verification_status": "unverified"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T12:28:29Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
         }
-      }
+      },
+      "hours_at_hourly_quota": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -7940,15 +8578,15 @@
           },
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T17:48:00Z",
             "effective_from": null,
-            "verified_by": "gpt-6-sol",
-            "verified_at": "2026-11-08T09:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T17:48:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-cooperative-sociali-injury-top-up"
+            "review_id": "2026-12-23-ai-cooperative-sociali-injury-last-day"
           },
-          "transformation": "Art. 72: top-up to 100% from the 1st to the 180th day of absence; the INAIL indemnity alone after."
+          "transformation": "Art. 72: top-up to 100% from the 1st to the 180th day of absence, the INAIL indemnity alone after. The day of the injury is paid as worked, so the first day of absence is the day after it and the 180th is still topped up, declared; counting the day of the injury too would end the top-up one day earlier."
         },
         "integration_bands": [
           {
@@ -7956,10 +8594,39 @@
             "rate": "1"
           },
           {
-            "day_from": 180,
+            "day_from": 181,
             "rate": "0"
           }
         ]
+      },
+      "military_recall": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "99",
+            "section": "Art. 64 - Servizio militare, servizi assimilati e richiamo alle armi",
+            "quote": "Per tutto il periodo di richiamo alle armi, al lavoratore viene anticipata un’indennità pari alla sua ordinaria retribuzione a carico dell’Inps."
+          },
+          "transformation": "The indemnity is that of L. 653/1940, borne by INPS: the clause has the employer advance it ('viene anticipata'), to every category, so no category is paid by INPS directly. DECLARED READING: the recall days accrue no ferie and no extra months and stay in the TFR base. The clause says it of the leva, 'con decorrenza dell’anzianità di servizio, (ai soli fini del TFR e degli scatti d’anzianità)', and gives the recalled workers the keeping of the post without another word on the service; the indemnity holds a share of the extra months already.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T13:09:04Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T13:09:04Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          }
+        }
       }
     },
     "sunday_holidays": {
@@ -7984,29 +8651,56 @@
       "on_coincident_holiday": false,
       "exclude_compensatory_rest_day": false,
       "fourth_november_on_sunday": true,
+      "permit_on_request": [
+        "11-04"
+      ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-cooperative-sociali-2023-2025",
-            "title": "CCNL Cooperative sociali 2023–2025",
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
             "kind": "associazione",
             "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
             "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
           },
-          "page": "PDF pp. 96–97",
-          "section": "artt. 59–60",
-          "quote": "Tutte le lavoratrici e i lavoratori devono fruire di 1 giorno di riposo in occasione di ciascuna delle seguenti festività:\n1) Capodanno;\n2) Epifania;\n3) Anniversario della Liberazione;\n4) Lunedì di Pasqua;\n5) Festa del Lavoro;\n6) 2 giugno (Festa della Repubblica)\n7) Assunzione della Madonna;\n8) Ognissanti;\n9) Immacolata Concezione;\n10) S. Natale;\n11) S. Stefano;\n12) S. Patrono (a Roma tale festività ricorre il 29 giugno).\n\nIn occasione delle suddette festività decorre a favore della lavoratrice e del lavoratore la normale retribuzione. Nel caso in cui una delle festività sopra indicate cada nel giorno di riposo settimanale, in aggiunta alla normale retribuzione viene corrisposto un ulteriore importo pari alla retribuzione normale di fatto giornaliera (1/26).\n\nPer la festività nazionale del 4 novembre, la cui celebrazione è stata spostata alla 1a domenica del mese, si provvederà a una retribuzione giornaliera suppletiva secondo la regola delle festività cadenti di domenica. Su richiesta anticipata del lavoratore e compatibilmente con le esigenze di servizio la direzione aziendale potrà concedere in sostituzione della retribuzione aggiuntiva di cui al presente comma il corrispondente permesso retribuito."
+          "page": "96, 97",
+          "section": "Art. 59 - Festività; Art. 60 - Ferie",
+          "quote": "Nel caso in cui una delle festività sopra indicate cada nel giorno di riposo settimanale, in aggiunta alla normale retribuzione viene corrisposto un ulteriore importo pari alla retribuzione normale di fatto giornaliera (1/26). [...] Per la festività nazionale del 4 novembre, la cui celebrazione è stata spostata alla 1a domenica del mese, si provvederà a una retribuzione giornaliera suppletiva secondo la regola delle festività cadenti di domenica."
         },
-        "transformation": "Le dodici festività dell'art. 59 sono codificate nel calendario nazionale; l'importo aggiuntivo spetta quando coincidono con il riposo settimanale e la quota espressa è 1/26. L'art. 60 aggiunge il 4 novembre, celebrato la prima domenica del mese, con retribuzione suppletiva secondo la regola delle festività domenicali; può essere sostituita da un permesso retribuito su richiesta e alle condizioni indicate.",
+        "transformation": "A 26th of the month for a holiday on the weekly rest day and for the 4 November. It comes 'in aggiunta alla normale retribuzione': in an absence the worker chose or caused (an unpaid leave of art. 67, a disciplinary suspension, an unjustified absence) there is none, and L. 90/1954 art. 2 lett. c keeps the holiday pay only in the suspensions 'indipendente dalla volontà del lavoratore'. Declared reading; an absence without a reason is paid with a notice. The patron saint is 29 June in Rome. Art. 60 lets the firm grant, on the worker's request made beforehand, 'in sostituzione della retribuzione aggiuntiva di cui al presente comma il corrispondente permesso retribuito': 4 November only.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-14T00:00:00Z",
-          "effective_from": "2024-01-26",
-          "verification_status": "unverified"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T12:28:29Z",
+          "effective_from": "2024-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T12:28:29Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
         }
-      }
+      },
+      "unpaid_in_suspension": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "11-04",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "unpaid_reasons": [
+        "disciplinary_suspension",
+        "unjustified_absence",
+        "imputable_to_worker"
+      ]
     },
     "parental_hourly": {
       "provenance": {
@@ -8024,7 +8718,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf, sha256 3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440)."
       }
     },
     "capability_basis": {
@@ -8134,11 +8828,191 @@
           "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
         }
       }
+    },
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          "page": "69",
+          "section": "Art. 35 - Trattamento di fine rapporto",
+          "quote": "Il trattamento di fine rapporto è regolato dalle norme della legge n. 297/82."
+        },
+        "transformation": "The CCNL leaves the base to the law: what is paid 'a titolo non occasionale' is in (art. 2120 c. 2 c.c.). A shift is regular by its rota; a night, a Sunday, a holiday or an overtime is in when the event states that the work is regular.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T12:28:29Z",
+          "effective_from": "2024-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T12:28:29Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+        }
+      }
+    },
+    "absence_fine_cap": {
+      "bands": [
+        {
+          "days_to": 1,
+          "share": "0.05"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          "page": "76",
+          "section": "Art. 42 C, Provvedimenti disciplinari - Multa",
+          "quote": "assenza non giustificata non superiore a 1 giorno; per tale caso la multa sarà pari al 5% della paga globale corrispondente alle ore non lavorate"
+        },
+        "transformation": "The fine of an unjustified absence of one day at most is 5% of the pay the absence loses. Any other fine stops at the four hours of the retribuzione (fine_caps). A longer absence is punished with the suspension (art. 42 D) or the dismissal (E), not with a fine.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T12:57:19Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T12:57:19Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "A1",
+          "A2",
+          "B",
+          "C1",
+          "C2",
+          "C3",
+          "D1",
+          "D2",
+          "D3",
+          "E1",
+          "E2",
+          "E2Q",
+          "F1",
+          "F1Q",
+          "F2",
+          "F2Q"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "74",
+            "section": "Art. 42 - Provvedimenti disciplinari",
+            "quote": "multa non superiore all’importo di 4 ore della retribuzione;"
+          },
+          "transformation": "Four hours of the monthly pay over 165 (art. 75), the scatti included: the same limit as art. 7 c. 4 L. 300/1970.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:57:19Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:57:19Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          }
+        }
+      }
+    ],
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          "page": "43-44",
+          "section": "Art. 22 - Contributi sindacali",
+          "quote": "per la riscossione di una quota mensile dello stipendio, paga o retribuzione per il pagamento dei contributi sindacali nella misura stabilita dai competenti organi statutari. La delega ha validità dal 1° giorno del mese successivo a quello del rilascio"
+        },
+        "transformation": "The CCNL sets no share: the union sets it, and the caller gives the monthly amount (Employment.union_dues_amount) from the first month of the delegation (union_dues_from), the one after the signature; without the amount the run asks for it. The clause speaks of a 'quota mensile' and of 'trattenute mensili': the twelve monthly payslips withhold it, the tredicesima and the quattordicesima do not.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T12:57:19Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T12:57:19Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+        }
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 1,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "102",
+            "section": "Art. 69 - Diritto allo studio, point 2",
+            "quote": "Il limite massimo di tempo per il diritto allo studio è di 150 ore annue individuali retribuite."
+          },
+          "transformation": "150 paid hours a calendar year for each worker; the caller states the hours (StudyPermitEvent, right_to_study) and those taken before. DECLARED READING: the clause has no proportion for a part-time worker, who keeps the 150 hours, the reading more favourable to the worker; in proportion they would be 79 at 20 of 38 hours. The paid permits for the exams (point 1) have no number of hours: they are in the pay of the month and need no event. The 100 hours of art. 70 are not added to these ('non sono cumulabili', PDF p. 103).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:57:19Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:57:19Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          }
+        }
+      }
     }
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "owner": "maintainer",
     "verified_cases": 2,
     "reviews": [
@@ -8661,6 +9535,277 @@
         "findings": [
           "The file counted 150 days of leave, which the clause does not say: \"Limitatamente al periodo di astensione obbligatoria\": the compulsory leave, with no length of its own.",
           "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-cooperative-sociali-injury-last-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 72 (PDF p. 105, page image), on the last day of the injury top-up.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "The top-up ended on the 179th day after the injury: 'dal 1° giorno di assenza e fino al 180° giorno' covers the 180th.",
+          "RSA Aiop, with the same words, ends after the 180th day too."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-cooperative-sociali-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "Art. 81 (p. 111): who 'effettua normalmente maneggio di denaro con onere per errori'. The job lists of art. 47 name no cashier and no job that takes money, at any category.",
+          "At the levels A1, A2, B, C1, C2, C3, D1, D2, D3, E1, E2, E2Q, F1, F1Q, F2, F2Q a run without the roles has a notice in place of a block. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-cooperative-sociali-contract-week",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The working week and the hourly divisor, PDF pages 90, 91 and 106, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.normal_week",
+          "parameters.hourly_divisor"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-cooperative-sociali-pay-clauses",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses of the hour of work, of the part time, of the absences, of the quadri and the tables of the two last renewals, on the page images of the text of 2025 (PDF pp. 39, 53, 54, 69, 74, 86, 92, 93, 96, 97, 106) and of 2019 (p. 85).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals",
+          "levels[E2,F1,F2].fixed_allowances[IND_FUN]",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.absence_rules",
+          "work_rules.supplement_tfr",
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/LibroCCNL_2017-2019.pdf",
+            "sha256": "b2bd187016dda40e8dc7b1afbeb238da1f140bee18ad509fa63cfe1e7576c561"
+          }
+        ],
+        "findings": [
+          "The renewal of 26 January 2024 was not recorded: the increases paid in 2026 were left under the ordinary IRPEF instead of the 5% of L. 199/2025 art. 1 c. 7.",
+          "A quadro of E2, F1 or F2 stated by the category was not paid the indennità di funzione.",
+          "The hour of overtime was paid on the minimo alone; the clause puts only the maggiorazione on it.",
+          "The supplementary hours at 27% and the elastic clauses at 2% had no band: the run stopped.",
+          "An unpaid absence stopped the run unless its rate was stated: the hours are at 1/165.",
+          "Nothing was said of the premiums in the TFR, and the run left them out: the law puts the regular ones in.",
+          "The 26th of a holiday was paid in an unpaid leave too: no ordinary pay is there to add it to."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Fines, union dues, study hours, recall to arms, enrolment fee of the pension fund and contributo di servizio contrattuale, read on the page images of the signed text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.fine_caps",
+          "work_rules.absence_fine_cap",
+          "work_rules.union_dues",
+          "work_rules.study_permits",
+          "work_rules.insured_absence.military_recall",
+          "parameters.employer_funds",
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "Seven clauses of the text had no data: they are encoded with the quote of each article."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-cooperative-sociali-signed-deposits",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The two deposits of the CNEL signed by the parties, the renewal of 26 January 2024 (24 pages) and the end of the reserve of 5 March 2024 with the cost tables (7 pages), read whole on the page images and compared with the file and with the edition of 2025; then the articles the renewal does not touch, compared by a script between the editions of 2025 and of 2019.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].base_salary",
+          "parameters.additional_months",
+          "parameters.seniority_increments"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/179967",
+            "sha256": "581327dcc248cfdf74045244a3512e643ec7022f098cceb078d9338cbf3348dd"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183378",
+            "sha256": "0f2a3a4135eaa39f9c6376f35dfe305c5fd26e4650b12032ab17635a713861ac"
+          },
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/LibroCCNL_2017-2019.pdf",
+            "sha256": "b2bd187016dda40e8dc7b1afbeb238da1f140bee18ad509fa63cfe1e7576c561"
+          }
+        ],
+        "findings": [
+          "The minimi of the three signed tables are those of the file at every level: 48 amounts of 48. The scatti, a third of the three the tables print, are those of the file too.",
+          "The amounts and the dates of arts. 47 (temporary element 41 and 41), 57, 63, 79 bis, 85 and 87 are the same in the signed agreement, in the edition of 2025 and in the file.",
+          "The edition of 2025 leaves out a paragraph of the signed art. 79 bis: no 14th for the periods of unpaid leave. The run already accrued none; the quote is now that of the signed page.",
+          "C3 has a scatto of 20.66 in the signed tables and in the CCNL of 2019: the 20,63 of the edition of 2025 is a misprint.",
+          "In the signed tables the professional allowances enter the 13th and the 14th: a nurse of D2 has 12.91 and 6.45 more. The run pays the same.",
+          "LIMIT: the renewal deposits only the articles it changes. These articles that carry an amount, a rate or a number of days are known from the editions of 2019 and of 2025, not from a signed deposit: 26, 28, 33, 41, 42, 48, 50, 52, 53, 54, 55, 56, 58, 59, 60, 61, 62, 64, 69, 70, 71, 72, 75 (divisor 165), 79, 81 and 86, the 50 euro of art. 78, and the final provision on the contributo di servizio. The signed tables confirm the other allowances of art. 78, those of the quadri (art. 47 E) and the scatti (art. 80). No difference of amounts was found between the two editions, but the C3."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-cooperative-sociali-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Fifty questions in four blind parts, without the data nor our answers. Three on the text of the edition of 2025 (its text layer): pay, scatti, hours, extra months and allowances; ferie, absences, sickness, injury, maternity, permits and discipline; apprenticeship, probation, notice, change of level, funds, travel and TFR. The fourth on extracts of the editions of 2025 and 2019 and of circ. 2/E/2026: the renewal and its 5%, the base of the hour, the TFR, the holidays. The process that keeps this file then compared each answer with the file.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances",
+          "parameters.additional_months",
+          "parameters.accrual_rule",
+          "parameters.seniority_increments",
+          "parameters.renewals",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "work_rules.time_supplements",
+          "work_rules.leave_rules",
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence",
+          "work_rules.notice",
+          "work_rules.sunday_holidays",
+          "work_rules.standby_rules",
+          "work_rules.study_permits",
+          "work_rules.fine_caps",
+          "work_rules.absence_fine_cap",
+          "work_rules.union_dues",
+          "levels[E2,F1,F2].fixed_allowances[IND_FUN]",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.absence_rules",
+          "work_rules.supplement_tfr",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.injury",
+          "work_rules.time_supplements.normal_week",
+          "parameters.hourly_divisor"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-cooperative-sociali-pay-clauses",
+          "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall",
+          "2026-12-23-ai-cooperative-sociali-maternity-length",
+          "2026-12-23-ai-cooperative-sociali-injury-last-day",
+          "2026-12-24-ai-cooperative-sociali-contract-week",
+          "2026-12-24-ai-cooperative-sociali-signed-deposits"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/LibroCCNL_2017-2019.pdf",
+            "sha256": "b2bd187016dda40e8dc7b1afbeb238da1f140bee18ad509fa63cfe1e7576c561"
+          },
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          }
+        ],
+        "findings": [
+          "The minimi, the scatti but C3, the divisors, the percentages and their base, the night and standby amounts, the part time, the days of ferie and of permit, the 180 days, the maternity, the notice (1,801.10 for a C1 with three scatti), the apprentices, the funds, the fines and the allowances agree with the file.",
+          "Among them: the maternity top-up is 'limitatamente al periodo di astensione obbligatoria', with no number of days; the injury one runs from the first day to the 180th; the hour is a month over 165 for a week of 38 hours.",
+          "The renewal: the minimi before it are those of the file at every level, 120.00 of a C1 take the 5%, 6.00 a month, and the scatti never do. In six rows the increases printed do not add up to the minimo printed, by 3 cents at most: the file takes the minimi, which are also those of the signed tables.",
+          "C3: it reads the 20,63 printed in the edition of 2025. The file keeps 20.66, of the signed tables.",
+          "It leaves these as doubts of the text, and the file declares its reading: the 14th at an end in the probation, paid; the 13th inside the notice indemnity, included; the scatti at a change of level, those of the new level (D1 1,658.23 and not 1,656.16); the day of the higher duties, a 26th; the 150 hours of study of a part-time worker, whole; the union dues, twelve a year.",
+          "ANSWERED, the recall to arms: silent on ferie, 13th and seniority; accruing them would favour the worker. The file accrues no ferie: art. 64 counts the like period of the leva 'ai soli fini del TFR e degli scatti d'anzianità'. The twelfths of the extra months are paid inside the indemnity.",
+          "ANSWERED, the new 14th: the circular does not settle whether it takes the 5% whole or on its increase alone (60.00 of a C1, 3.00 of tax). The file takes the increase alone: L. 199/2025 art. 1 c. 7 taxes the increases of pay of the renewal.",
+          "ANSWERED, a holiday on the rest day in a week of unpaid leave: the clause is silent, and a payment would favour the worker. The file pays none: L. 90/1954 art. 2 lists the absences that keep the pay of the holiday, among the suspensions only the one 'indipendente dalla volontà del lavoratore', and a leave the worker asks for is not one.",
+          "OPEN, the premiums of overtime and of Sunday work in the TFR: art. 35 refers to the law. The file puts the regular ones in.",
+          "OPEN, the first three days of an illness: no exclusion in the text, but for longer illnesses the treatment depends on the insurer paying. The file pays them whole.",
+          "A slip of its arithmetic: ten hours of overtime are 108.82 by its own factors, not 108.70."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-cooperative-sociali-cash-role-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Five blind questions on the text layer of arts. 47 (job lists) and 81 (cash allowance) of the edition of 2025, without the data nor our answers.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-cooperative-sociali-cash-role"
+        ],
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "No job of art. 47 is said to handle money or to work at a cash desk.",
+          "Art. 81: 30.99 a month to who 'effettua normalmente maneggio di denaro con onere per errori'. Neither the level nor the job decides it: it takes the fact of the single worker, as the notice of the run says.",
+          "It infers that some office jobs (A1, B1, C1, D1, D2, E1) might handle money in practice: the text does not say so."
         ]
       }
     ],

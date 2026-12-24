@@ -45,6 +45,7 @@ from ccnl_engine.period.step.input.terms import (
     event_hourly_terms,
     presence_terms,
     standby_terms,
+    stretch_terms,
     travel_terms,
 )
 from ccnl_engine.regime.requirement.rules import worker_facts_of
@@ -79,8 +80,7 @@ def variable_events(
     Returns:
         The event totals, and the items and entries of the events.
     """
-    request, opening = ctx.request, ctx.opening
-    var_pay = ctx.var_pay_rules
+    request, opening, var_pay = ctx.request, ctx.opening, ctx.var_pay_rules
     return _process_events(
         (*request.events, *meal_benefit(ctx)),
         ctx.cp,
@@ -117,23 +117,22 @@ def variable_events(
         notice=notice_terms(ctx),
         polling_duty=polling_duty_terms(ctx),
         cassa_edile_share=event_cassa_share(ctx),
+        substitute_room=ctx.substitute_room,
+        stretched=stretch_terms(ctx),
     )
 
 
 def _children_within_limit(ctx: RunContext) -> bool | None:
     """Return whether a child of the family is within the limit of art. 12 c. 2.
 
-    Only a fringe benefit reads it: a run without one does not load the
-    art. 12 rules for it.
+    Only a run with a fringe benefit loads the art. 12 rules.
 
     Returns:
-        ``None`` without a fringe benefit in the run, without a family
-        composition, or with a child whose own income is unknown and none
-        within the limit; ``False`` without a child.
+        ``None`` without a fringe benefit or a family composition, or with a
+        child of unknown income and none within the limit; ``False`` without one.
     """
-    request = ctx.request
-    family = request.family_composition
-    if family is None or not any(isinstance(e, FringeEvent) for e in request.events):
+    family, events = ctx.request.family_composition, ctx.request.events
+    if family is None or not any(isinstance(e, FringeEvent) for e in events):
         return None
     children = [
         d for d in family.dependents if d.relationship is DependentRelationship.CHILD
@@ -221,6 +220,7 @@ def amounts_input(
     return _AmountsInput(
         upcoming_elements=upcoming_elements,
         upcoming_substitute=upcoming_substitute,
+        substitute_pay=totals.renewal_taxed + totals.work_time_cap_used,
         monthly_gross=ctx.monthly_gross,
         in_kind=ctx.chain.in_kind_total,
         tfr_excluded=inclusive_tfr_excluded(ctx.chain, ctx.proration),

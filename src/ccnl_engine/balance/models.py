@@ -76,7 +76,7 @@ class PeriodState:
             run of :attr:`uncomputed_runs` is closed in :attr:`accrual`.
     """
 
-    SCHEMA_VERSION: ClassVar[int] = 27
+    SCHEMA_VERSION: ClassVar[int] = 29
 
     accrual: EmploymentAccrualState = field(default_factory=EmploymentAccrualState)
     cash: TaxCashState = field(default_factory=TaxCashState)

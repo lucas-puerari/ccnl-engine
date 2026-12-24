@@ -406,7 +406,6 @@
       "minimum_days_in_month": 15,
       "extra_months": false,
       "part_time_proportional": true,
-      "minimum_fixed_term_months": 3,
       "provenance": {
         "status": "derived",
         "location": {
@@ -422,7 +421,7 @@
           "quote": "Il contributo contrattuale è un versamento mensile al Fondo Prevedi a carico del datore di lavoro, che varia da 10 a 20 euro per ogni mese intero di lavoro a seconda della qualifica e del livello di inquadramento del lavoratore edile (applicato anche per 13° e 14° mensilità). Contributo contrattuale in vigore dal 1 ottobre 2019: 7 20,00; 6 18,00; 5 15,00; 4 14,00; 3 13,00; 2 11,70; 1 10,00; Apprendisti 10,00; Operai - contributo contrattuale orario: a) Operai di produzione Operaio di quarto livello 0,0959; Operaio specializzato 0,0890; Operaio qualificato 0,0801; Operaio comune 0,0685; c) Apprendisti 0,0700. * Il contributo complessivo di ciascun operaio è dato dal contributo orario moltiplicato per il numero di ore lavorate nel mese e viene arrotondato all'euro.",
           "page": "2"
         },
-        "transformation": "The operai pay the hourly amount of their level times the ordinary hours actually worked in the month (PeriodFacts.ordinary_hours_worked; the CNCE vademecum leaves out sickness, cassa integrazione and the other hours not worked), rounded to the euro, and nothing on extra months; apprentices 0.0700 per hour. Accordo of 4 July 2025: from October 2025 owed only when the employment lasts more than three months. The discontinuous rows D1 and D2 take the 0.0570 of the row 'b) Custodi, guardiani, portinai, fattorini, uscieri e inservienti' (p. 2): the table has no row of its own for the custodi with lodging (art. 6 table c), who are custodi.",
+        "transformation": "The operai pay the hourly amount of their level times the ordinary hours actually worked in the month (PeriodFacts.ordinary_hours_worked; the CNCE vademecum leaves out sickness, cassa integrazione and the other hours not worked), rounded to the euro, and nothing on extra months; apprentices 0.0700 per hour. The start of a new hire: see deferral. The discontinuous rows D1 and D2 take the 0.0570 of the row 'b) Custodi, guardiani, portinai, fattorini, uscieri e inservienti' (p. 2): the table has no row of its own for the custodi with lodging (art. 6 table c), who are custodi.",
         "note": "Derived: the hourly amounts and the apprentice amounts are printed only in the Prevedi Scheda (a fund document, not a signatory text). The monthly amounts are the 8 EUR a month at parameter 100 of the verbale of 1 July 2014 (CNEL F012 deposit 92945, scan, p. 20) plus the 2 EUR at parameter 100 from 1 October 2019 of the verbale of 18 July 2018 (CNEL deposit 92946, scan, p. 25), times the Art. 77 parameters (100/117/130/140/150/180/200): every monthly amount matches. The CNCE vademecum of 2015 (Comunicazione 559, sha256 712a4a9c469f7e9790d96a59373f90366e87bd2082f84ce2eee7015603257a02) predates the 2019 increase (apprentice operai 0,05 per hour then). Accordo of 4 July 2025 (sha256 1032c48b677856db1393189f84c855e0cda4bf5514e3af5b3a6792fed55fd257): owed only for employments longer than three months from October 2025.",
         "extraction": {
           "method": "ai",
@@ -499,6 +498,47 @@
             "value": "0.0700"
           }
         ]
+      },
+      "deferral": {
+        "hired_from": "2025-10-01",
+        "months": 3,
+        "month_minimum_days": 15,
+        "end_sum_hourly": {
+          "1": "0.052060",
+          "2": "0.060876",
+          "3": "0.067640",
+          "4": "0.072884",
+          "D1": "0.04332",
+          "D2": "0.04332"
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "accordo-prevedi-2025-07-04",
+              "title": "Accordo nazionale 4 luglio 2025 sul contributo contrattuale al Fondo Prevedi, con le tabelle A e B (ANCE)",
+              "kind": "associazione",
+              "url": "https://ance.it/wp-content/uploads/allegati/20250704_Accordo_Prevedi.pdf",
+              "published_on": "2025-07-04",
+              "sha256": "4326671b3a3c713fd7b7663b4652b6aa0b31fabd492c5070ca459f32d52a057c"
+            },
+            "page": "1-4",
+            "section": "Punti 1, 2, 3 e 4; tabelle A e B",
+            "quote": "Il contributo contrattuale al Fondo Prevedi [...] è dovuto solo per i rapporti di lavoro che abbiano una durata superiore a tre mesi, fatto salvo quanto previsto al successivo punto 4. Per il calcolo della predetta durata, nel caso di inizio e/o cessazione del rapporto nel corso del mese, la frazione di mese inferiore a 15 giorni non va considerata, mentre si considera come mese intero la frazione uguale o superiore a 15 giorni. [...] a decorrere dal quarto mese successivo all’assunzione (da intendersi quale mese di competenza), fermo restando che l’importo versato per il suddetto quarto mese ricomprenderà anche quello relativo ai primi tre mesi [...] Per gli impiegati il cui rapporto di lavoro abbia durata inferiore a tre mesi, al momento della cessazione del rapporto stesso sarà riconosciuto dall’azienda, con le competenze di fine rapporto, un importo lordo calcolato secondo i criteri indicati nella tabella A [...] Per gli operai [...] secondo i criteri indicati nella tabella B [...] Tale importo sarà versato dall’azienda, al netto delle ritenute di legge, alla competente Cassa Edile/Edilcassa, in un apposito Fondo. [...] l’importo qui previsto non ha incidenza su alcun istituto retributivo, ivi compreso il trattamento di fine rapporto."
+          },
+          "transformation": "The months counted from the hire: none owed up to the third, the fourth pays four; from the first when the worker already paid the TFR or a percentage into Prevedi in an earlier employment (point 4). At the end of an employment of up to three months, table A times the months (impiegati) or table B times the ordinary hours, to the euro (operai); pay with contributions and IRPEF, out of the TFR.",
+          "note": "Addendum of 15 July 2025 (testo coordinato ANCE of 24 March 2026, allegato 48, PDF p. 329, sha256 22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08): 'la nuova disciplina del contributo contrattuale prevista nel suddetto accordo troverà applicazione per i lavoratori assunti a partire dal 1° ottobre 2025'; point 3 'si applica anche nel caso di durata del rapporto di lavoro pari a 3 mesi'. Signed by ANCE, ANAEPA Confartigianato, CNA Costruzioni, FIAE Casartigiani and CLAAI Edilizia with FENEAL, FILCA and FILLEA: neither the cooperatives (Previdenza Cooperativa) nor Confapi Aniem (Fondapi) are parties. DECLARED READINGS: the fourth month pays the ratei of a tredicesima or premio annuo paid in the first three as well, the contribution being due on fourteen months; the sum of table A is not reduced for part time, on which the accord is silent; an earlier month with sickness counts whole, the run seeing only its own days; the accord prints no value for an apprentice, whose sum is left out with an issue.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:02:38Z",
+            "effective_from": "2025-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:02:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-ance-prevedi"
+          }
+        }
       }
     },
     "health_funds": [
@@ -1322,7 +1362,64 @@
           }
         }
       ]
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-02-21",
+        "tables_from": "2025-02-01",
+        "source": {
+          "source_document": {
+            "document_id": "ance-verbale-rinnovo-2025-02-21",
+            "title": "Verbale di accordo 21 febbraio 2025 di rinnovo del CCNL edilizia industria e cooperative, copia firmata (ANCE)",
+            "kind": "associazione",
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "published_on": "2025-02-21",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          "page": "31",
+          "section": "Allegato 10 - Aumenti retributivi e minimi di paga base e di stipendio, Industria, column 01/02/2025",
+          "quote": "IV 140 252,00 112,00 70,00 70,00 1.494,31 1.564,31 1.634,31"
+        },
+        "minimum_before": {
+          "1": "987.36",
+          "2": "1155.21",
+          "3": "1283.56",
+          "4": "1382.31"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "fillea-verbale-rinnovo-2022-03-03",
+            "title": "Verbale di accordo 3 marzo 2022 di rinnovo del CCNL edilizia industria e cooperative, copia firmata (FILLEA CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "published_on": "2022-03-03",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          "page": "24",
+          "section": "Allegato 17 - Aumenti retributivi e minimi di paga base e di stipendio, Industria, column 01/07/2023",
+          "quote": "IV 140 128,80 72,80 56,00 1.326,31 1.382,31"
+        },
+        "allowances": [
+          {
+            "code": "CAPOSQUADRA",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                "kind": "associazione",
+                "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                "published_on": "2026-04-01",
+                "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+              },
+              "page": "68",
+              "section": "Art. 77 - Caposquadra",
+              "quote": "è riconosciuta, per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del 10% da computarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24"
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level 4 from March 2026 18.20 a month (10% of 182.00) would not be taxed at 5%."
+          }
+        ]
+      }
+    ]
   },
   "levels": [
     {
@@ -3109,7 +3206,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "b45cee4f1510a7870add57ee73cd872be51c0b5368628f295556d8047364b9cf",
+    "source_hash": "db92f20a4f34a26dd89d2ea1ab83ef5335ceb62933a73195aaebf4acb880406b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4150,16 +4247,16 @@
             "section": "Art. 81 — Occupazione femminile e tutela della maternità",
             "quote": "La misura dell’indennità per il periodo di congedo di maternità di cui all’art. 22, primo comma, del D.Lgs. n. 151/2001, è pari al 100% della retribuzione. Lo stesso trattamento viene riconosciuto in caso di congedo di paternità."
           },
-          "note": "The coordinated text adds the same treatment for a paternity leave, not modelled: the text of 2010 (PDF p. 107) does not have it. The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause.",
+          "note": "The text of 2010 (PDF p. 107) does not name the paternity leave. The clause gives the same to a paternity leave. A father who takes the leave in place of the mother (D.Lgs. 151/2001 art. 28) is stated with the same event. The ten days of art. 27-bis are at 100% by the law (art. 29 c. 1). The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T13:43:42Z",
+            "extraction_timestamp": "2026-12-23T15:18:57Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T13:43:42Z",
+            "verified_at": "2026-12-23T15:18:57Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-edilizia-ance-maternity-length"
+            "review_id": "2026-12-23-ai-edilizia-ance-paternity"
           },
           "transformation": "integration_whole_leave: the top-up lasts as long as the leave. The clause names the leave of art. 22 c. 1, with no length of its own. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. net_basis false: the clause measures the retribuzione without saying netta."
         }
@@ -4229,7 +4326,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5; https://a, sha256 d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf, sha256 ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b; https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2014_ACCORDO_DI_RINNOVO.pdf, sha256 3d459447db7117d381084ddb5e5e832eedb25d06ae98125bd1d5dade1cab9563; https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf, sha256 ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df; https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf, sha256 8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5; https://ance.it/wp-content/uploads/allegati/20250221_Verbale_rinnovo_ccnl.pdf, sha256 f7288f24fc18e459f57d2c857635af323036d818c7f0a64b39d84c6678423eaf; https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf, sha256 d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710)."
       }
     },
     "sunday_holidays": {
@@ -6093,6 +6190,86 @@
         "findings": [
           "The file counted 150 days of leave, which the clause does not say: The clause names the leave of art. 22 c. 1, with no length of its own.",
           "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-edilizia-ance-paternity",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The paternity leave in the maternity clause: Art. 81, PDF p. 70.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The note said the paternity leave was not modelled. The father in place of the mother is stated with the maternity event and is already topped up; the ten days of art. 27-bis are at 100% by the law."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-prevedi",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The accord of 4 July 2025 on the Prevedi contribution, tables A and B on the page images, and the addendum of 15 July 2025.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.contractual_fund_contribution"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250704_Accordo_Prevedi.pdf",
+            "sha256": "4326671b3a3c713fd7b7663b4652b6aa0b31fabd492c5070ca459f32d52a057c"
+          }
+        ],
+        "findings": [
+          "The accord starts from the hires of 1 October 2025; a fixed term of up to three months of a worker hired before owed the contribution and paid none.",
+          "A permanent hire paid the contribution from the first month instead of the fourth, and the sum at the end of an employment of up to three months was not paid."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-renewal",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 21 February 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the page images of the two signed agreements.",
+        "independence": "same_process",
+        "checked": [
+          "renewals",
+          "parameters.renewals[*].allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          }
+        ],
+        "findings": [
+          "The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.",
+          "The minimo before is that of 1 July 2023. At each of the four levels it adds up with the tranche of 1 February 2025 to the table in force from that day (level 4: 1,382.31 + 112.00 = 1,494.31).",
+          "OPEN: the hourly minimo of the custodi and guardiani (levels D1 and D2) on 1 July 2023 is in neither signed agreement: the two levels are left out and their result stays provisional.",
+          "DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid."
         ]
       }
     ],

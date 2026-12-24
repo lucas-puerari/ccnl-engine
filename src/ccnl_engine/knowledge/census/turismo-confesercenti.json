@@ -41,11 +41,13 @@
         "section": "Allegato Z3 2024 agencies"
       },
       "discriminant": "agency_general_september_2026",
-      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/agency_general_september_2026 per Allegato Z3 2024 agencies, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_confesercenti_small_firms_text.py::test_each_firm_pays_its_table[agency-september]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "base_salary_agency_small_2026_table",
@@ -56,11 +58,13 @@
         "section": "Artt. 404-405"
       },
       "discriminant": "agency_small_2026_table",
-      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/agency_small_2026_table per Artt. 404-405, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_confesercenti_small_firms_text.py::test_each_firm_pays_its_table[small-agency-august]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "base_salary_agency_small_reduction",
@@ -71,11 +75,14 @@
         "section": "Artt. 401-403"
       },
       "discriminant": "agency_small_reduction",
-      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/agency_small_reduction per Artt. 401-403, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_confesercenti_small_firms_text.py::test_each_firm_pays_its_table[small-agency-august]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_confesercenti_small_firms_text.py::test_the_quadri_of_a_small_agency_have_the_table_of_the_agencies"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "base_salary_agency_small_september_2026",
@@ -86,11 +93,13 @@
         "section": "Allegato Z3 2024 small agencies"
       },
       "discriminant": "agency_small_september_2026",
-      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/agency_small_september_2026 per Allegato Z3 2024 small agencies, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_confesercenti_small_firms_text.py::test_each_firm_pays_its_table[small-agency-september]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "base_salary_alberghi_camper_levels_2026_2027",
@@ -148,11 +157,13 @@
         "section": "Artt. 361-363"
       },
       "discriminant": "beach_third_fourth_class_reduction",
-      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/beach_third_fourth_class_reduction per Artt. 361-363, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_confesercenti_days_text.py::test_a_third_category_beach_pays_the_lower_table"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "base_salary_bingo_non_absorbable_allowance",
@@ -178,11 +189,13 @@
         "section": "Art. 275"
       },
       "discriminant": "camping_small_reduction",
-      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/camping_small_reduction per Art. 275, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_confesercenti_small_firms_text.py::test_the_small_hotels_have_the_reduction_of_the_article[4]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "base_salary_catering_2027_tranches",
@@ -300,9 +313,11 @@
       "discriminant": "daily_divisor_twenty_six",
       "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.absence_rules.daily_divisor_method and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_confesercenti_days_text.py::test_a_day_of_unpaid_absence_is_a_twenty_sixth"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "base_salary_extra_balneari_twenty_percent",
@@ -418,11 +433,14 @@
         "section": "Artt. 228-229"
       },
       "discriminant": "hotel_one_two_star_reductions",
-      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/hotel_one_two_star_reductions per Artt. 228-229, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_confesercenti_small_firms_text.py::test_each_firm_pays_its_table[small-hotel-may]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_confesercenti_small_firms_text.py::test_the_small_hotels_have_the_reduction_of_the_article[QA]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "base_salary_hotel_outsourced_existing_worker_guarantee",
@@ -1080,11 +1098,14 @@
         "section": "Art. 159"
       },
       "discriminant": "travel_agencies_levels_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.agenzie_viaggio",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching provision but no collected variant-specific test establishes the quoted values; add one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_confesercenti_small_firms_text.py::test_each_firm_pays_its_table[agency-august]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_confesercenti_small_firms_text.py::test_the_agencies_reach_the_hotels_in_december_2027"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "base_salary_y18_apprentice_percentages",
@@ -1907,9 +1928,14 @@
       "discriminant": "aster_2026_2027_employer_monthly",
       "rule": "ccnl/turismo-confesercenti:health_fund",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/aster_2026_2027_employer_monthly per Art. 163, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_contribution_of_art_169[2026]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_contribution_of_art_169[2027]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_fee_at_the_hiring[full-time]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_fee_at_the_hiring[part-time]"
+      ],
+      "remediation": "Recheck the linked tests against art. 169 (CNEL 246905, pp. 123-125) when the text changes."
     },
     {
       "id": "health_fund_aster_monthly_2027",
@@ -1922,9 +1948,11 @@
       "discriminant": "aster_monthly_2027",
       "rule": "ccnl/turismo-confesercenti:health_fund",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/aster_monthly_2027 per Art. 169, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_contribution_of_art_169[2027]"
+      ],
+      "remediation": "Recheck the linked tests against art. 169 (CNEL 246905, pp. 123-125) when the text changes."
     },
     {
       "id": "health_fund_aster_unpaid_sixteen_fourteen_months",
@@ -1937,9 +1965,12 @@
       "discriminant": "aster_unpaid_sixteen_fourteen_months",
       "rule": "ccnl/turismo-confesercenti:health_fund",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/aster_unpaid_sixteen_fourteen_months per Art. 163, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_element_of_an_employer_that_does_not_pay",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_element_is_paid_with_the_thirteenth"
+      ],
+      "remediation": "Recheck the linked tests against art. 169 (CNEL 246905, pp. 123-125) when the text changes."
     },
     {
       "id": "health_fund_quadri_2026",
@@ -2222,9 +2253,11 @@
       "discriminant": "agency_day_thirty_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.overtime_bands and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[agency-day]"
+      ],
+      "remediation": "Recheck art. 394 when the text changes."
     },
     {
       "id": "overtime_hotel_day_thirty_night_sixty",
@@ -2237,9 +2270,12 @@
       "discriminant": "hotel_day_thirty_night_sixty",
       "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.overtime_bands and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
+      ],
+      "remediation": "Recheck art. 226 when the text changes."
     },
     {
       "id": "overtime_seasonal_compensatory_rest",
@@ -2852,9 +2888,11 @@
       "discriminant": "maternity_employer_net_top_up",
       "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity",
       "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_confesercenti_days_text.py::test_the_maternity_is_topped_up_for_five_months"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "parental_leave_maternity_inps_eighty_percent",
@@ -2927,9 +2965,11 @@
       "discriminant": "renewal_maternity_employer_top_up",
       "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity",
       "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_confesercenti_days_text.py::test_the_maternity_is_topped_up_for_five_months"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "parental_leave_y18_childcare_breaks_inps_full_pay",
@@ -3347,11 +3387,14 @@
         "section": "Artt. 412-414"
       },
       "discriminant": "agency_first_three_full_then_seventy_five",
-      "rule": "ccnl/turismo-confesercenti:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.subsector_rules.agenzie_viaggio.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/agency_first_three_full_then_seventy_five per Artt. 412-414, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_confesercenti_sickness_text.py::test_each_section_pays_its_own_sickness[agency]",
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_confesercenti_sickness_text.py::test_a_sickness_inps_denies[agency]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "sickness_beach_twenty_eight_percent_top_up",
@@ -3362,11 +3405,14 @@
         "section": "Artt. 366-368"
       },
       "discriminant": "beach_twenty_eight_percent_top_up",
-      "rule": "ccnl/turismo-confesercenti:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.subsector_rules.stabilimenti_balneari.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/beach_twenty_eight_percent_top_up per Artt. 366-368, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_confesercenti_sickness_text.py::test_each_section_pays_its_own_sickness[beach]",
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_confesercenti_sickness_text.py::test_a_sickness_inps_denies[beach]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "sickness_calendar_year_180_day_comporto",
@@ -3379,9 +3425,11 @@
       "discriminant": "calendar_year_180_day_comporto",
       "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sickness_rules and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_the_comporto_of_the_calendar_year[turismo-confesercenti]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "sickness_camping_waiting_and_net_top_up",
@@ -3392,11 +3440,14 @@
         "section": "Artt. 280-281"
       },
       "discriminant": "camping_waiting_and_net_top_up",
-      "rule": "ccnl/turismo-confesercenti:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/camping_waiting_and_net_top_up per Artt. 280-281, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_confesercenti_sickness_text.py::test_each_section_pays_its_own_sickness[hotels]",
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_confesercenti_sickness_text.py::test_a_sickness_inps_denies[hotels]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "sickness_hotel_waiting_and_net_top_up",
@@ -3407,11 +3458,14 @@
         "section": "Art. 236"
       },
       "discriminant": "hotel_waiting_and_net_top_up",
-      "rule": "ccnl/turismo-confesercenti:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/hotel_waiting_and_net_top_up per Art. 236, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_confesercenti_sickness_text.py::test_each_section_pays_its_own_sickness[hotels]",
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_confesercenti_sickness_text.py::test_the_waiting_days_by_length[hotels-3]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "sickness_public_establishments_first_three_if_over_five",
@@ -3422,11 +3476,14 @@
         "section": "Artt. 322-323"
       },
       "discriminant": "public_establishments_first_three_if_over_five",
-      "rule": "ccnl/turismo-confesercenti:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.subsector_rules.pubblici_esercizi.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/public_establishments_first_three_if_over_five per Artt. 322-323, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_confesercenti_sickness_text.py::test_the_waiting_days_by_length[public-5]",
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_confesercenti_sickness_text.py::test_the_waiting_days_by_length[public-6]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "sickness_tuberculosis_service_credit",
@@ -3456,7 +3513,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_turismo_confesercenti_comparti.py::test_the_agenzie_bands_replace_the_general_ones[agenzie_viaggio-0.40-0.50-0.40]"
+        "tests/mutation/ccnl_engine/compensation/test_turismo_confesercenti_comparti.py::test_the_agenzie_bands_replace_the_general_ones[agenzie_viaggio-0.40-0.50-0.50-0.40-0.40]"
       ],
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
@@ -3501,9 +3558,11 @@
       "discriminant": "november_fourth",
       "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sunday_holidays.holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sunday_holidays.holidays and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_confesercenti_days_text.py::test_the_fourth_of_november_on_the_rest_day_pays_a_day"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "sunday_holiday_paid_public_holidays",
@@ -3516,9 +3575,12 @@
       "discriminant": "paid_public_holidays",
       "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sunday_holidays.holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sunday_holidays.holidays and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[turismo-confesercenti]",
+        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[turismo-confesercenti]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "sunday_holiday_service_percentage_holiday_work",
@@ -4135,11 +4197,13 @@
         "section": "Artt. 356-360"
       },
       "discriminant": "beach_operai_forty_four_hours",
-      "rule": "ccnl/turismo-confesercenti:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.subsector_rules.stabilimenti_balneari.hourly_divisor_by_category",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement working_time/beach_operai_forty_four_hours per Artt. 356-360, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_confesercenti_sickness_text.py::test_a_beach_worker_is_paid_the_hour_over_190"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "workplace_injury_camping_uninsured_disability_death",
@@ -4165,11 +4229,13 @@
         "section": "Artt. 387-388"
       },
       "discriminant": "day_hotel_full_wage_top_up",
-      "rule": "ccnl/turismo-confesercenti:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.subsector_rules.alberghi_diurni.injury_rules",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/day_hotel_full_wage_top_up per Artt. 387-388, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_confesercenti_injury_text.py::test_each_section_pays_its_own_injury[day-hotel]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "workplace_injury_first_day_and_three_day_waiting",
@@ -4182,9 +4248,12 @@
       "discriminant": "first_day_and_three_day_waiting",
       "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.injury and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_confesercenti_injury_text.py::test_each_section_pays_its_own_injury[hotels]",
+        "tests/knowledge/ccnl_engine/absence/test_turismo_confesercenti_injury_text.py::test_each_section_pays_its_own_injury[agency]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "workplace_injury_hotel_uninsured_disability_death",

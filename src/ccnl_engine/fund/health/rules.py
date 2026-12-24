@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -11,8 +10,8 @@ from ccnl_engine.compensation.hourly.base import hourly_elements
 from ccnl_engine.compensation.hourly.services import run_percentages
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.causes import TerminationCause
 from ccnl_engine.fund.health.models import cassa_edile_share
+from ccnl_engine.fund.health.probation.rules import arrears_months
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -22,20 +21,13 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
 __all__ = [
-    "PARTIAL_YEAR_VARIANT",
     "cassa_edile_inps_delta",
     "event_cassa_share",
     "fund_rate_base",
-    "partial_year_paths",
     "with_opt_ins",
-    "yearly_share",
 ]
 
 _FACT = "fund_opt_ins"
-#: Day of January after which an enrolment owes twelfths (FIA reg. art. 6).
-_ENROLMENT_DAY = 10
-#: Variant of the CCNL limitation on a yearly fund in a year served in part.
-PARTIAL_YEAR_VARIANT = "health_fund_partial_year"
 _Funds = tuple["ContractualFund", ...]
 
 
@@ -93,7 +85,10 @@ def fund_rate_base(ctx: RunContext, fund: ContractualFund, *, ratei: bool) -> De
     seniority, every cash allowance and the percentages a worker paid by
     the hour earns on the hours (Operai agricoli art. 7: EBAN on the
     "retribuzione imponibile ai fini previdenziali", which holds the terzo
-    elemento of the OTD).
+    elemento of the OTD).  ``listed_pay``: the monthly pay a clause lists,
+    seniority and every cash allowance but the ``unlisted_allowances``, with
+    the ratei of the extra months a termination settles and the months of a
+    probation the fund goes back over (Logistica art. 66, FASC).
 
     Returns:
         The base, not rounded.
@@ -102,19 +97,44 @@ def fund_rate_base(ctx: RunContext, fund: ContractualFund, *, ratei: bool) -> De
     if fund.rate_base == "monthly_pay":
         hourly = sum((p.amount for p in run_percentages(ctx)), Decimal(0))
         return chain.base + chain.seniority + chain.allowances_total + hourly
+    if fund.rate_base == "listed_pay":
+        return _listed_pay(ctx, fund)
     named = (v for a, v in chain.allowances if a.code in fund.rate_allowances)
     base = chain.base + sum(named, Decimal(0))
-    if ratei and fund.extra_months and ctx.settlements:
-        # The ratei of the extra months settled at termination bear the rate
-        # as the extra-month runs of the same ratei would.
-        shares = (s.max_fraction * s.months * s.scale for s in ctx.settlements)
-        base += base * sum(shares, Decimal(0)) / 12
+    if ratei and fund.extra_months:
+        base += base * _settled_ratei(ctx)
     floor, basis = fund.minimum_hours, ctx.proration.hourly
     if floor is None or basis is None or basis.hours is None:
         return base
     if basis.hours + (basis.holiday_hours or Decimal(0)) >= floor:
         return base
     return _hourly_base(ctx, fund) * floor
+
+
+def _settled_ratei(ctx: RunContext) -> Decimal:
+    """Return the extra months settled at termination, as a share of one month.
+
+    They bear the rate as the extra-month runs of the same ratei would.
+
+    Returns:
+        The twelfths of every extra month settled on the run.
+    """
+    shares = (s.max_fraction * s.months * s.scale for s in ctx.settlements)
+    return sum(shares, Decimal(0)) / 12
+
+
+def _listed_pay(ctx: RunContext, fund: ContractualFund) -> Decimal:
+    """Return the monthly pay of the run, less the unlisted allowances.
+
+    Returns:
+        The pay of the run, with that of the ratei of the extra months and
+        of the months of the probation the run charges.
+    """
+    chain, out = ctx.chain, fund.unlisted_allowances
+    left_out = sum((v for a, v in chain.allowances if a.code in out), Decimal(0))
+    pay = chain.base + chain.seniority + chain.allowances_total - left_out
+    ratei = _settled_ratei(ctx) if fund.extra_months else Decimal(0)
+    return pay * (1 + ratei + arrears_months(ctx, fund))
 
 
 def _hourly_base(ctx: RunContext, fund: ContractualFund) -> Decimal:
@@ -186,61 +206,3 @@ def with_opt_ins(
         capability="contractual_funds",
     )
     return replace(outcome, issues=(*outcome.issues, issue))
-
-
-def partial_year_paths(ctx: RunContext) -> frozenset[str]:
-    """Return the limitation path of a yearly fund in a year served in part.
-
-    A fund charged whole in named months (``charged_in_month`` or
-    ``charged_in_months``) is exact for a year served whole; the run of a
-    worker hired after 1 January or leaving within the year of the run
-    traverses ``<ccnl id>/health_fund_partial_year`` (a limitation only
-    the CCNLs that declare it report).  A fund with ``enrolment_twelfths``
-    settles the hiring and the dismissal: only another end in the year
-    traverses it.
-
-    Returns:
-        The path, or nothing.
-    """
-    period = ctx.request.employment_period
-    funds = ctx.contract.ccnl.parameters.health_funds
-    if period is None or not any(f.charged_yearly for f in funds):
-        return frozenset()
-    year = ctx.contract.tctx.competence.year
-    ended = period.ended_on
-    leaves = ended is not None and ended.year == year
-    if all(f.enrolment_twelfths for f in funds if f.charged_yearly):
-        open_end = leaves and period.ended_by is not TerminationCause.DISMISSAL
-    else:
-        open_end = leaves or period.started_on > date(year, 1, 1)
-    if not open_end:
-        return frozenset()
-    return frozenset({f"{ctx.contract.ccnl.meta.ccnl_id}/{PARTIAL_YEAR_VARIANT}"})
-
-
-def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
-    """Return the share of the yearly amounts the run is charged.
-
-    Returns:
-        ``None`` for a fund charged a twelfth every month; otherwise the
-        share of the month (zero in a month not charged), after the hiring
-        and the dismissal of a fund with ``enrolment_twelfths``.
-    """
-    day = ctx.contract.tctx.competence
-    charged = fund.charged_on(day)
-    if charged is None:
-        return None
-    parts = fund.yearly_parts
-    share = Decimal(1) / parts if charged else Decimal(0)
-    period = ctx.request.employment_period
-    if not fund.enrolment_twelfths or period is None:
-        return share
-    start, end = period.started_on, period.ended_on
-    if start.year == day.year and start > date(day.year, 1, _ENROLMENT_DAY):
-        months_left = Decimal(12 - start.month)
-        return months_left / 12 if day.month == start.month else Decimal(0)
-    dismissed = period.ended_by is TerminationCause.DISMISSAL
-    if end is not None and dismissed and (end.year, end.month) == (day.year, day.month):
-        later = sum(1 for month in fund.charged_in_months if month > day.month)
-        return share + Decimal(later) / parts
-    return share

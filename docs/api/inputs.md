@@ -58,6 +58,10 @@ state types.
 
 ::: ccnl_engine.inputs.RateUnit
 
+::: ccnl_engine.inputs.FundRate
+
+::: ccnl_engine.inputs.FundRateBase
+
 ::: ccnl_engine.inputs.SeniorityFact
 
 ::: ccnl_engine.inputs.SeniorityPromotion
@@ -134,6 +138,10 @@ assignments](../engine/payroll-state-next-year.md#garnishments-and-salary-assign
 ::: ccnl_engine.inputs.PersonalWithholding
 
 ::: ccnl_engine.inputs.PersonalWithholdingKind
+
+::: ccnl_engine.inputs.DamageClaim
+
+::: ccnl_engine.inputs.DamagedThing
 
 ## Calendar and engine mode
 

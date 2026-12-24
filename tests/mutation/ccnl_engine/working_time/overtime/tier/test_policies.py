@@ -15,6 +15,7 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind, ShiftWorkEvent
 from ccnl_engine.working_time.event_kinds import ShiftKind
+from ccnl_engine.working_time.models import WorkKind
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
 from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
 from ccnl_engine.working_time.overtime.tier.policies import exception_notices
@@ -63,6 +64,28 @@ def test_no_notice_without_the_tier() -> None:
     """Two hours stay at 25%; a caller multiplier is the caller's."""
     assert _notices(replace(_EVENT, hours=Decimal(2))) == ()
     assert _notices(replace(_EVENT, multiplier=Decimal("1.30"))) == ()
+
+
+_AGIDAE = CCNLOvertimeBands.of(load_ccnl("scuole-private-agidae"), 2026)
+
+
+def test_a_band_without_tiers_names_the_case_left_out() -> None:
+    """AGIDAE art. 52 c. 7: three hours at 35%, not those of a teacher."""
+    event = replace(_EVENT, kind=OvertimeKind.WEEKDAY)
+    (notice,) = _notices(event, _AGIDAE)
+    assert notice.message == (
+        "overtime on 2026-03-07: 3h paid at 1.35 (OT_DIURNO), which the clause "
+        "does not pay to: a docente, whose extra hours follow art. 49; pass an "
+        "explicit multiplier in that case"
+    )
+    assert _notices(replace(event, multiplier=Decimal("1.35")), _AGIDAE) == ()
+
+
+def test_a_band_in_eur_per_hour_has_no_premium_to_name() -> None:
+    """Without a percentage there is no rate to except from."""
+    event = replace(_EVENT, kind=OvertimeKind.WEEKDAY)
+    rate = replace(resolve_overtime_rate(event, _AGIDAE), supplement=None)
+    assert exception_notices(event, rate, _AGIDAE) == ()
 
 
 def test_the_notice_does_not_block_the_run() -> None:
@@ -202,3 +225,57 @@ def test_an_event_past_the_first_hour_asks_nothing() -> None:
     one, two = _extra(date(2026, 7, 1)), _extra(date(2026, 7, 2))
     bands = _PART_TIME.placing((one, two), Weekday.SUNDAY)
     assert _notices(two, bands) == ()
+
+
+_QUADRI = CCNLOvertimeBands.of(load_ccnl("energia-petrolio-confindustria"), 2026, "1-3")
+_WEEKDAY = OvertimeEvent(date(2026, 3, 12), Decimal(4), Decimal(10))
+
+
+def test_hours_paid_nothing_off_shifts_ask_for_the_shift_status() -> None:
+    """Energia arts. 28 and 55: nothing to a quadro not on shifts."""
+    (band,) = (b for b in _QUADRI.bands if b.code == "OT_DIURNO_QUADRI")
+    assert band.provenance is not None
+    assert _notices(_WEEKDAY, _QUADRI) == (
+        CalculationIssue(
+            "overtime_shift_status_unknown",
+            "overtime on 2026-03-12 paid at 0 (OT_DIURNO_QUADRI), the rate of a "
+            "worker not on shifts: the CCNL has another one for a worker on "
+            "shifts; state OvertimeEvent.in_periodic_shift",
+            CalculationStatus.PROVISIONAL,
+            source=band.provenance.location,
+            fact="in_periodic_shift",
+            capability="overtime",
+            blocks=False,
+        ),
+    )
+    bare = tuple(b.model_copy(update={"provenance": None}) for b in _QUADRI.bands)
+    (notice,) = _notices(_WEEKDAY, replace(_QUADRI, bands=bare))
+    assert notice.source is None
+
+
+def test_a_night_paid_at_the_column_off_shifts_asks_for_the_status() -> None:
+    """Telecomunicazioni art. 30: 50% at night, 40% to a worker on shifts."""
+    tlc = CCNLOvertimeBands.of(load_ccnl("telecomunicazioni-asstel"), 2026, "C2")
+    night = replace(_WEEKDAY, kind=OvertimeKind.NIGHT)
+    (notice,) = _notices(night, tlc)
+    assert notice.code == "overtime_shift_status_unknown"
+    assert "paid at 1.50 (OT_NOTTURNO)" in notice.message
+    assert _notices(_WEEKDAY, tlc) == ()
+
+
+def test_a_stated_status_or_one_rate_for_all_asks_nothing() -> None:
+    """The status, a multiplier, a band for all, no other rate on shifts."""
+    assert _notices(replace(_WEEKDAY, in_periodic_shift=False), _QUADRI) == ()
+    assert _notices(replace(_WEEKDAY, in_periodic_shift=True), _QUADRI) == ()
+    assert _notices(replace(_WEEKDAY, multiplier=Decimal(0)), _QUADRI) == ()
+    (own,) = (b for b in _QUADRI.bands if b.code == "OT_DIURNO_QUADRI")
+    (shifts,) = (b for b in _QUADRI.bands if b.code == "OT_DIURNO_QUADRI_TURNO")
+    everyone = own.model_copy(update={"shift_workers": None})
+    assert _notices(_WEEKDAY, replace(_QUADRI, bands=(everyone, shifts))) == ()
+    alike = shifts.model_copy(update={"rate": own.rate})
+    assert _notices(_WEEKDAY, replace(_QUADRI, bands=(own, alike))) == ()
+    elsewhere = shifts.model_copy(update={"applies_to_kinds": (WorkKind.NIGHT,)})
+    assert _notices(_WEEKDAY, replace(_QUADRI, bands=(own, elsewhere))) == ()
+    unstated = shifts.model_copy(update={"shift_workers": None})
+    assert _notices(_WEEKDAY, replace(_QUADRI, bands=(own, unstated))) == ()
+    assert len(_notices(_WEEKDAY, replace(_QUADRI, bands=(own, shifts)))) == 1

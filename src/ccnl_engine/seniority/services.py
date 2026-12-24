@@ -176,7 +176,8 @@ class RunSeniority:
                     "state its completed duration, or zero when there was no "
                     "preceding apprenticeship"
                 ),
-                status=CalculationStatus.INCOMPLETE,
+                status=CalculationStatus.PROVISIONAL,
+                blocks=False,
                 source=self.source,
                 fact="apprenticeship_months",
             )
@@ -223,8 +224,7 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
         months=credited,
         increments=increments,
         gated=tuple(
-            a.code
-            for a in service_gated_allowances(level, request.roles or frozenset())
+            a.code for a in service_gated_allowances(level, request.held_roles)
         ),
         amount=ctx.chain.seniority,
         source=None if rules.provenance is None else rules.provenance.location,
@@ -256,7 +256,8 @@ def seniority_decision(ctx: RunContext, run: RunSeniority) -> CalculationDecisio
 
     A run without its required seniority is provisional, as the amount it
     shows may change once the fact is supplied; the decision carries no
-    amount and the issue names the fact.
+    amount and the issue names the fact.  An unstated apprenticeship leaves
+    the decision final on the service alone: a notice names it.
 
     Returns:
         A decision with one of the :data:`REASONS` and, unless the fact is
@@ -282,7 +283,7 @@ def seniority_decision(ctx: RunContext, run: RunSeniority) -> CalculationDecisio
         capability=CAPABILITY,
         status=(
             CalculationStatus.PROVISIONAL
-            if run.reason == REQUIRED_FACT_MISSING or run.apprenticeship_missing
+            if run.reason == REQUIRED_FACT_MISSING
             else CalculationStatus.FINAL
         ),
         reason_code=run.reason,

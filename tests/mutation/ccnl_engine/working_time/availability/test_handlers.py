@@ -39,6 +39,7 @@ def _account(result: object, account: AccountKind) -> Decimal:
     return sum((e.amount for e in entries if e.account == account), Decimal(0))
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_half_a_month_of_availability_pays_thirty_percent() -> None:
     """30% of the normale retribuzione with the ratei, for half the month."""
     result = _run(_HALF, ccnl=_STUDI)
@@ -59,6 +60,7 @@ def test_half_a_month_of_availability_pays_thirty_percent() -> None:
     assert (item.amount, item.quantity) == (Decimal("279.20"), Decimal("0.5"))
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_the_allowance_is_taxed_but_stays_out_of_the_tfr_base() -> None:
     """Cash and contributions grow; the TFR only nets the 0.50% on it."""
     without, paid = _run(ccnl=_STUDI), _run(_HALF, ccnl=_STUDI)

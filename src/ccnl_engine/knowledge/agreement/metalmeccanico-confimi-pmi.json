@@ -370,6 +370,31 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-metalmeccanico-confimi-pmi-level-passages",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The passages from the second to the third category by the months at it (art. 10 B, points II and III, PDF p. 112), and the agreement of 6 August 2026 for a change of them.",
+        "independence": "same_process",
+        "checked": [
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          },
+          {
+            "url": "https://www.confimimeccanica.it/images/CCNL%202026/Ipotesi_di_rinnovo_CIM_FIM_060826-.pdf",
+            "sha256": "535d20c7d4793628a536f87664e3f5805e6b7c0ad31ae23bfe3242a87d4c8ab6"
+          }
+        ],
+        "findings": [
+          "A worker past the months of a passage was paid at the level before with no word on it."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-metalmeccanico-confimi-pmi-sunday-rest",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -390,6 +415,27 @@
         "findings": [
           "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days, and the table has rows of its own for the festive overtime with a compensatory rest: 35% by day, 55% at night, 50% at night in shifts.",
           "The ordinary hours of that Sunday had no rate and stopped the run: row d) pays them 10%."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-confimi-pmi-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 47, Infortuni sul lavoro e malattie professionali; art. 48, Trattamento economico, PDF pp. 170-171, 173-175, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          }
+        ],
+        "findings": [
+          "Art. 47 brings the pay of a work injury to the whole net pay and has the firm advance the INAIL indemnity: neither was in the file, and a work injury was paid the measures of the law alone."
         ]
       }
     ]
@@ -743,7 +789,73 @@
           }
         ]
       },
-      "fixed_allowances": []
+      "fixed_allowances": [],
+      "passages": [
+        {
+          "to": "3",
+          "category": "operaio",
+          "after_months": 36,
+          "condition": "of the assembly lines for all of those months, who did the whole of the tasks given to them with normal skill",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "112",
+              "section": "Art. 10, lettera B, punto II",
+              "quote": "si darà luogo al passaggio alla categoria superiore dopo 36 mesi di prestazione in linee di montaggio"
+            },
+            "transformation": "Read on the page image. The work on the lines is a fact the run does not know, so it gives a notice and the level stays the caller's fact. The months of 'prestazione in linee di montaggio' are counted by the calendar: an absence may move the day on. The other passages of an operaio have no notice: 3 months from the hire with the certificate of a vocational school, 18 or 9 after vocational courses, 20 for the jobs over more levels and 36 for the others, these two after a month of trial, the last one with a check and a year more: facts the run does not know, and no right by the months alone. The agreement of 6 August 2026 (PDF pp. 14 and 59-62), signed under reserve of the vote of the workers, has a new classification with 42 and 24 months from 1 January 2029 only.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T17:51:48Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:51:48Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-07",
+              "review_id": "2026-12-23-ai-metalmeccanico-confimi-pmi-level-passages"
+            }
+          }
+        },
+        {
+          "to": "3",
+          "category": "impiegato",
+          "after_months": 18,
+          "condition": "of the second paragraph of the declaration of the category, the administrative work",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "112",
+              "section": "Art. 10, lettera B, punto III c)",
+              "quote": "i lavoratori inquadrati nella 2ª categoria di cui al 2° alinea della relativa declaratoria dopo 18 mesi di ininterrotta permanenza passeranno alla 3ª categoria."
+            },
+            "transformation": "Read on the page image. The second paragraph of the declaration (PDF p. 86) is 'attività amministrative'; the run does not know the paragraph the worker is in, so it gives a notice and the level stays the caller's fact. The text names no category: administrative work is read as that of an impiegato. The agreement of 6 August 2026 (PDF pp. 14 and 59-62), signed under reserve of the vote of the workers, has a new classification with 42 and 24 months from 1 January 2029 only.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T17:51:48Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:51:48Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-07",
+              "review_id": "2026-12-23-ai-metalmeccanico-confimi-pmi-level-passages"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "3",
@@ -2393,7 +2505,7 @@
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
     "verification_status": "unverified",
-    "source_hash": "4ff78038f28a6d88b2f9a0619674e52a7ab2dc684f181d26b155eb3d560a0ba9",
+    "source_hash": "4cf1afd36cfe019d1107ebc853a9e8e149b805b7fcb65be912cf8187cbda52c8",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3899,6 +4011,98 @@
           "verified_at": "2026-12-16T20:10:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-confimi-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "advanced": true,
+        "net_basis": true,
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 123,
+                "rate": "1",
+                "open_point": "From this day art. 48 pays the sickness at 80%. Art. 47 fixes the level of the injury itself (\"fino al raggiungimento del normale trattamento economico complessivo netto\") and takes from art. 48 the period alone, so the run stays at 100% of the net pay; on the other reading the top-up is up to 80%."
+              },
+              {
+                "day_from": 184,
+                "rate": "0",
+                "open_point": "The top-up ends with the shorter job retention of art. 48 (183, 274 or 365 days). With the prolonged one (274, 411 or 548 days, one unbroken absence among its cases) it goes on."
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 154,
+                "rate": "1",
+                "open_point": "From this day art. 48 pays the sickness at 80%. Art. 47 fixes the level of the injury itself (\"fino al raggiungimento del normale trattamento economico complessivo netto\") and takes from art. 48 the period alone, so the run stays at 100% of the net pay; on the other reading the top-up is up to 80%."
+              },
+              {
+                "day_from": 275,
+                "rate": "0",
+                "open_point": "The top-up ends with the shorter job retention of art. 48 (183, 274 or 365 days). With the prolonged one (274, 411 or 548 days, one unbroken absence among its cases) it goes on."
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 215,
+                "rate": "1",
+                "open_point": "From this day art. 48 pays the sickness at 80%. Art. 47 fixes the level of the injury itself (\"fino al raggiungimento del normale trattamento economico complessivo netto\") and takes from art. 48 the period alone, so the run stays at 100% of the net pay; on the other reading the top-up is up to 80%."
+              },
+              {
+                "day_from": 366,
+                "rate": "0",
+                "open_point": "The top-up ends with the shorter job retention of art. 48 (183, 274 or 365 days). With the prolonged one (274, 411 or 548 days, one unbroken absence among its cases) it goes on."
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "metalmeccanico-confimi-pmi-tables-53af5610",
+              "title": "metalmeccanico-confimi-pmi: tabelle retributive (ccnl-2021.pdf)",
+              "kind": "associazione",
+              "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+              "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+            },
+            "page": "170-171, 173-175",
+            "section": "Art. 47, Infortuni sul lavoro e malattie professionali; art. 48, Trattamento economico",
+            "quote": "Il lavoratore infortunato ha diritto all'intera retribuzione per la prima giornata nella quale abbandona il lavoro. Inoltre, le aziende corrisponderanno al lavoratore assente per infortunio o malattia professionale una integrazione di quanto egli percepisce, in forza di disposizioni legislative e/o di altre norme, fino al raggiungimento del normale trattamento economico complessivo netto che il lavoratore, se avesse lavorato per un periodo pari a quanto previsto ai fini del trattamento economico dall'art. 48 [...] al lavoratore assente per infortunio sul lavoro sarà garantita l'erogazione delle spettanze come avviene per le assenze per malattia. A compensazione delle anticipazioni così effettuate, gli importi delle prestazioni di competenza dell'ente assicurativo vengono liquidati direttamente all'azienda. [art. 48] A tal fine il lavoratore non in prova avrà diritto, nei limiti massimi di conservazione del posto di lavoro [...] alla intera retribuzione globale per i primi 122 giorni di calendario e all'80% della retribuzione globale per i giorni residui, per anzianità di servizio fino a tre anni compiuti; [...] 153 giorni [...] 214 giorni"
+          },
+          "transformation": "The whole net pay for the period art. 48 pays a sickness, to 183, 274 or 365 days by seniority, then INAIL alone. Art. 47 fixes the level itself, the \"normale trattamento economico complessivo netto\", and takes from art. 48 the \"periodo\" alone: the 80% art. 48 pays a sickness after 122, 153 or 214 days is not the injury's. On the other reading the top-up is up to 80% on those days; the run tells it. The firm advances the INAIL indemnity, which INAIL pays to it. Probation: the treatment is of the \"lavoratore assente per infortunio\", with no exception; \"non in prova\" is in the sentence of art. 48 on the sickness. On the other reading a worker in the probation has the law alone. The renewal hypothesis of 6 August 2026 changes the job retention of the disabled from 2027 and leaves both articles' pay (\"omissis\").",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-metalmeccanico-confimi-pmi-work-injury-pay"
+          }
         }
       }
     }

@@ -20,13 +20,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base, run_daily_base
-from ccnl_engine.absence.insured.handlers import (
-    _decision,
-    _no_quota,
-    _not_modelled,
-    _span,
-)
+from ccnl_engine.absence.insured.handlers import _decision, _span
 from ccnl_engine.absence.insured.hours.rules import hours_pay
+from ccnl_engine.absence.insured.issue.rules import no_quota, not_modelled
 from ccnl_engine.absence.insured.parental.handlers import (
     PARENTAL,
     PARENTAL_BASE_LIMITATION,
@@ -80,9 +76,15 @@ def _handle_hourly_parental(
     terms = ctx.insured
     span = _span(event, terms, PARENTAL)
     if terms is None or terms.pay is None:
-        return _no_quota(PARENTAL)
+        return no_quota(PARENTAL)
     rates = terms.rates.parental
-    days, unknown = allocate_hours(event, rates, _day_hours(event, terms))
+    clause = terms.hourly_clause
+    days, unknown = allocate_hours(
+        event,
+        rates,
+        _day_hours(event, terms),
+        whole=clause is None or clause.month_hours is None,
+    )
     base = leave_base(
         event.parental_base_pay,
         terms,
@@ -101,7 +103,7 @@ def _handle_hourly_parental(
     rule = None if terms.rules is None else terms.rules.parental
     stated = _stated(terms, rule)
     issues: list[CalculationIssue] = [
-        *([] if stated else [_not_modelled(PARENTAL)]),
+        *([] if stated else [not_modelled(PARENTAL)]),
         *base.issues,
         *terms.payer(PARENTAL),
     ]
@@ -201,12 +203,15 @@ def _day_hours(event: HourlyParentalLeaveEvent, terms: InsuredTerms) -> Decimal 
     clause = terms.hourly_clause
     if clause is None or clause.criterion_on(event.hours[0].day):
         return None
-    if clause.day_hours is None:
+    day_hours = clause.day_hours
+    if clause.month_hours is not None:
+        day_hours = clause.month_hours / terms.rates.parental.month_days
+    if day_hours is None:
         return event.average_daily_hours
     ratio = terms.part_time
     if not clause.part_time_scaled or ratio is None:
-        return clause.day_hours
-    return clause.day_hours * ratio
+        return day_hours
+    return day_hours * ratio
 
 
 def _deduction(

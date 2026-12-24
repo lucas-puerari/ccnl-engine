@@ -15,7 +15,7 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.fund.health.models import ContractualFund
-from ccnl_engine.fund.health.rules import partial_year_paths, yearly_share
+from ccnl_engine.fund.health.yearly.rules import partial_year_paths, yearly_share
 
 
 def _fia() -> ContractualFund:
@@ -70,6 +70,14 @@ def test_enrolment_twelfths_need_instalment_months() -> None:
     """The regulation of the FIA reads instalments; a monthly fund has none."""
     data = _fia().model_dump() | {"charged_in_months": frozenset()}
     with pytest.raises(ValueError, match="enrolment_twelfths needs"):
+        ContractualFund.model_validate(data)
+
+
+def test_an_element_of_the_pay_needs_the_element() -> None:
+    """Without an ``alternative`` there is nothing to put in the pay."""
+    data = _fia().model_dump() | {"alternative_in_pay": True}
+    assert data["alternative"] is None
+    with pytest.raises(ValueError, match="fia_sanitario: alternative_in_pay needs an"):
         ContractualFund.model_validate(data)
 
 

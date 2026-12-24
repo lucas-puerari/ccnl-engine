@@ -371,11 +371,13 @@
         "section": "Art. 27"
       },
       "discriminant": "shift_weekly_hours",
-      "rule": "not yet compared with bundle",
-      "calculation": "not yet verified",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use 40 hours for turnists and semiturnists."
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_elettrico_shift_week"
+      ],
+      "remediation": "The caller states the 40 hours of a turnista; the divisor stays 168.60."
     },
     {
       "id": "base_salary_weekly_hours_nonshift",
@@ -386,11 +388,13 @@
         "section": "Art. 27"
       },
       "discriminant": "weekly_hours_nonshift",
-      "rule": "not yet compared with bundle",
-      "calculation": "not yet verified",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply 38-hour non-shift schedule."
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_elettrico"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "bilingual_allowance_bolzano",

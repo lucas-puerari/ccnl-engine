@@ -54,6 +54,8 @@ Limits:
   days off would leave nothing for the one worked.  The clauses price the hours
   lost and do not say the hours worked are unpaid; the letter of the clause
   alone, the other reading, leaves what the hours lost do not take;
+- the hours a daily divisor deducts at the hourly quota (Logistica art. 61
+  c. 3) come on top of the days (:mod:`~ccnl_engine.absence.month.limit.rules`);
 - a part-time worker has only the pay as limit: the day is another.
 """
 
