@@ -193,9 +193,16 @@
       "discriminant": "hourly_divisors",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Only the 38-hour divisor 165 is present; implement schedule selection for printed 156, 147, 139, 104 and 78 (and resolve the unprinted 21-hour divisor), then test every schedule for this CCNL."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[38-hours]",
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[36-hours]",
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[34-hours]",
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[32-hours]",
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[24-hours]",
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[18-hours]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "base_salary_levels_2026",
@@ -615,9 +622,11 @@
       "discriminant": "holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected CCNL-specific payroll/entitlement test for overtime/holiday covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_overtime_of_art_38[holiday]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "overtime_night_ferial",
@@ -630,9 +639,11 @@
       "discriminant": "night_ferial",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected CCNL-specific payroll/entitlement test for overtime/night_ferial covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_overtime_of_art_38[night]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "overtime_night_holiday",
@@ -645,9 +656,11 @@
       "discriminant": "night_holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected CCNL-specific payroll/entitlement test for overtime/night_holiday covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_overtime_of_art_38[night-holiday]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "overtime_ordinary_ferial",
@@ -660,9 +673,11 @@
       "discriminant": "ordinary_ferial",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected CCNL-specific payroll/entitlement test for overtime/ordinary_ferial covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_overtime_of_art_38[weekday]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "overtime_solidarity_excess",
@@ -1790,11 +1805,13 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "ata_directors_38",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/ccnl_engine: working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle has 165 as the hourly divisor for a 38-hour schedule but does not assign the 38-hour weekly schedule to ATA/directors. Add schedule-by-role selection and a CCNL-specific weekly/annual-hours test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[38-hours]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
     {
       "id": "working_hours_courses_23",
@@ -1805,11 +1822,13 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "courses_23",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/ccnl_engine: working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/courses_23 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[23-hours]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
     {
       "id": "working_hours_educators_36",
@@ -1820,11 +1839,13 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "educators_36",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/ccnl_engine: working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/educators_36 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[36-hours]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
     {
       "id": "working_hours_kindergarten_34",
@@ -1835,11 +1856,13 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "kindergarten_34",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/ccnl_engine: working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/kindergarten_34 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[34-hours]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
     {
       "id": "working_hours_level_7_21",
@@ -1850,11 +1873,13 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "level_7_21",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/ccnl_engine: working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/level_7_21 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[21-hours]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "working_hours_models_32",
@@ -1865,11 +1890,13 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "models_32",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/ccnl_engine: working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/models_32 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[32-hours]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
     {
       "id": "working_hours_primary_24",
@@ -1880,11 +1907,13 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "primary_24",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/ccnl_engine: working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/primary_24 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_pay_follows_the_week_of_the_teacher[whole]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
     {
       "id": "working_hours_secondary_18",
@@ -1895,11 +1924,13 @@
         "section": "Parte II, Art. 33"
       },
       "discriminant": "secondary_18",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/ccnl_engine: working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/secondary_18 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aninsei_hourly_divisor_text.py::test_the_divisor_of_the_week[18-hours]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "working_hours_tutor_34",

@@ -26,7 +26,7 @@ full-time month), are not derived either.  Every refusal names its reason.
 
 A benefit in kind of the global pay is not cash the run paid: the deduction
 leaves it out, and the days without pay take its value off the TFR base
-(:func:`in_kind_unpaid`).
+(:mod:`~ccnl_engine.absence.tfr.rules`).
 """
 
 from __future__ import annotations
@@ -58,7 +58,6 @@ __all__ = [
     "RULE_PATH",
     "AbsenceQuota",
     "absence_decision",
-    "in_kind_unpaid",
     "paid_share_of",
     "resolve_absence",
     "unpaid_part",
@@ -168,33 +167,6 @@ def _units(
     return Decimal(event.working_days), days
 
 
-def in_kind_unpaid(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
-    """Return the value in kind the days of an unpaid absence do not mature.
-
-    Lavoro domestico art. 19 c. 6: "In caso di permesso non retribuito, non è
-    dovuta l'indennità sostitutiva del vitto e dell'alloggio"; the TFR of
-    art. 41 c. 1 counts that value among the pay received.  An absence of
-    hours (``working_days`` not stated) leaves the board and lodging of its
-    day where they are.
-
-    Returns:
-        The working days at the daily quota of the benefits in kind of the
-        global pay, rounded, at most their monthly value; 0 without them,
-        without whole days or when the CCNL divides the month otherwise.
-        The part of the month (``HourlyTerms.deduction``) when the month
-        settles the deduction: its whole value for a month without pay.
-    """
-    found = terms.deduction
-    if found is not None and found.amount is not None:
-        return found.in_kind
-    rules = _rules(terms)
-    divisor = None if rules is None else DAILY_DIVISORS.get(rules.daily_divisor_method)
-    if divisor is None or event.working_days is None:
-        return Decimal(0)
-    value = sum(in_kind(terms.pay_chain).values(), Decimal(0))
-    return money(value * min(event.working_days / divisor, Decimal(1)))
-
-
 def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     """Return the CCNL deduction of an absence without ``hourly_rate``.
 
@@ -266,11 +238,11 @@ def paid_share_of(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
     """Return the share of the pay of ``event`` the CCNL makes the employer pay.
 
     Returns:
-        The share of its reason (``AbsenceRules.paid_reasons``), zero for an
+        The share of its reason (``AbsenceRules.reasons``), zero for an
         absence the CCNL does not pay.
     """
     rules = _rules(terms)
-    paid = () if rules is None else rules.paid_reasons
+    paid = () if rules is None else rules.reasons
     return paid_share(paid, event.reason, event.event_date)
 
 
@@ -279,7 +251,7 @@ def unpaid_part(event: AbsenceEvent, terms: HourlyTerms, rate: Decimal) -> Absen
 
     Returns:
         The event with its hourly deduction at ``rate`` times one less the
-        share of its reason (``AbsenceRules.paid_reasons``), ``rate`` itself
+        share of its reason (``AbsenceRules.reasons``), ``rate`` itself
         for an absence the CCNL does not pay.
     """
     return replace(event, hourly_rate=rate * (1 - paid_share_of(event, terms)))

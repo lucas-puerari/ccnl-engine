@@ -8,6 +8,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
+from ccnl_engine.absence.insured.maternity_holiday import holiday_quota
 from ccnl_engine.absence.insured.models import MaternityHoliday
 from ccnl_engine.absence.insured.paternity.rules import paternity_pay
 from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay, maternity_pay
@@ -15,6 +16,7 @@ from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.sickness.term.rules import DailyQuota
 
 
@@ -213,3 +215,29 @@ def test_a_sunday_holiday_is_topped_up_only_where_the_clause_says_so(
     festività" of the leave as well.  A clause without Sundays: nothing.
     """
     assert _october(ccnl_id).integration == Decimal(extra)
+
+
+@pytest.mark.parametrize(
+    ("day", "rest", "quota"),
+    [
+        (date(2026, 4, 6), 6, "115.38"),
+        (date(2026, 4, 6), 0, "115.38"),
+        (date(2026, 4, 5), 0, "115.38"),
+        (date(2026, 5, 2), 6, "0.00"),
+        (date(2026, 5, 2), 5, "115.38"),
+    ],
+    ids=["easter-monday", "rest-on-it", "sunday", "free-saturday", "rest-saturday"],
+)
+def test_the_quota_of_a_holiday_on_the_day_of_rest(
+    day: date, rest: int, quota: str
+) -> None:
+    """3000 / 26 on a day without a quota of its own; by 22 on Saturday none."""
+    saturday = day.weekday() == 5
+    method = DailyDivisorMethod.BY_22 if saturday else DailyDivisorMethod.BY_26
+    pay = MonthPay(
+        MonthlyPayChain(Decimal(3000), Decimal(0), ()),
+        DailyQuota(method, Decimal(26), rest_day=rest),
+        0,
+        Decimal(0),
+    )
+    assert money(holiday_quota(pay, day)) == Decimal(quota)

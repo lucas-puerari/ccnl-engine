@@ -379,11 +379,13 @@
         "section": "arts 9-11"
       },
       "discriminant": "weekly_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
+      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_rsa_aiop"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "board_lodging_lodging",
@@ -726,9 +728,11 @@
       "discriminant": "night_holiday_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect test for 50% night-holiday overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[night-holiday-2026]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_night_or_holiday_2026",
@@ -741,9 +745,13 @@
       "discriminant": "night_or_holiday_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect test for 30% night or holiday overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[holiday-2026]",
+        "tests/knowledge/ccnl_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[night-2026]",
+        "tests/knowledge/ccnl_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[rest-day-2026]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_part_time_supplementary",
@@ -786,9 +794,11 @@
       "discriminant": "weekday_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect 2026 weekday-overtime test for the bundle 20% rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[weekday-2026]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_bereavement",

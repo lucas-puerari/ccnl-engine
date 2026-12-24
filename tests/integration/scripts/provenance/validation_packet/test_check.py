@@ -208,6 +208,14 @@ def test_only_independent_matched_outputs_are_covered(tmp_path: Path) -> None:
         ("commercio-confcommercio", "net", "provider output"),
         ("metalmeccanico-federmeccanica", "net", "hand oracle"),
     }
+    explained = _packet()
+    explained["outputs"][0]["result"] = "explained_difference"
+    explained["outputs"][0]["explanation"] = "Rates of another year."
+    (tmp_path / "a.json").write_text(json.dumps(explained), encoding="utf-8")
+    assert len(coverage(tmp_path)) == 2
+    assert coverage(tmp_path, matched_only=True) == {
+        ("metalmeccanico-federmeccanica", "net", "hand oracle")
+    }
     assert check_all(tmp_path) == [
         "d.json: review missing",
         "e.json: not a JSON object",

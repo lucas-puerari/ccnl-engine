@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.event.facade import WorkEvent
+    from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
     from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
     from ccnl_engine.extra_month.schedule.models import (
         ExtraMonthKind,
@@ -19,7 +20,7 @@ if TYPE_CHECKING:
     )
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["KindDays", "kind_non_accruing", "own_days"]
+__all__ = ["KindDays", "kind_non_accruing", "own_days", "with_recorded"]
 
 #: Days that accrue no rateo of one extra month only, by extra month.
 type KindDays = Mapping[ExtraMonthKind, frozenset[date]]
@@ -49,6 +50,20 @@ def kind_non_accruing(
     if not days:
         return {}
     return dict.fromkeys(clause.kinds, days)
+
+
+def with_recorded(days: KindDays, windows: Iterable[ExtraMonthWindow]) -> KindDays:
+    """Return ``days`` with those the windows of the months before record.
+
+    Returns:
+        The days of each extra month, of the run and of the earlier ones: a
+        rule that sums the fractions of month needs them together.
+    """
+    merged = dict(days)
+    for window in windows:
+        before = merged.get(window.kind, frozenset())
+        merged[window.kind] = before | frozenset(window.kind_non_accruing_days)
+    return merged
 
 
 def own_days(ctx: RunContext, extra: ExtraMonthSchedule) -> frozenset[date]:

@@ -491,8 +491,9 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_the_fine_of_an_absence_is_a_share_of_its_pay[turismo-federalberghi-1-3.19]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_the_fine_of_an_absence_is_a_share_of_its_pay[turismo-federalberghi-5-31.94]"
+        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_no_absence_passes_the_three_hours[5-turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_no_absence_passes_the_three_hours[6-turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_the_fine_of_an_absence_is_a_share_of_its_pay[turismo-federalberghi-1-3.19]"
       ],
       "remediation": "Recheck the linked tests against art. 139 c. 2 (2010 text, p. 131) when the text changes"
     },
@@ -615,6 +616,9 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-ordinary]",
+        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-seasonal-by-agreement]",
+        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-seasonal]",
         "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_november_2027_equalisation_follows_level_table"
       ],
       "remediation": "Recheck the linked test against Art. 13 commi 5–14 when the text changes"
@@ -1074,7 +1078,8 @@
       "calculation": "insured_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_five_months_maternity_reaches_full_net_pay"
+        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_five_months_maternity_reaches_full_net_pay",
+        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_the_last_days_of_the_fifth_month_are_topped_up[turismo-federalberghi-199.49]"
       ],
       "remediation": "Recheck the linked test against Art. 179 when the text changes"
     },
@@ -1512,7 +1517,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_day_and_night_overtime_carry_30_and_60_percent"
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_day_and_night_overtime_carry_30_and_60_percent",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-fourth-november]",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-night]"
       ],
       "remediation": "Recheck the linked test against Art. 219 when the text changes"
     },

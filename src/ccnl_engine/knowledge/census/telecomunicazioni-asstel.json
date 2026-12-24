@@ -1006,10 +1006,12 @@
       },
       "discriminant": "full_pay_net_inps",
       "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.maternity",
-      "calculation": "src/ccnl_engine: maternity_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[telecomunicazioni-asstel]"
+      ],
+      "remediation": "100% for the whole compulsory leave, a late birth included."
     },
     {
       "id": "night_work_night_22_to_07",
@@ -2651,9 +2653,11 @@
       "discriminant": "sick_pay_schedule",
       "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_sickness_measure_text.py::test_telecomunicazioni"
+      ],
+      "remediation": "Recheck arts. 36 and 37 at the next renewal"
     }
   ]
 }

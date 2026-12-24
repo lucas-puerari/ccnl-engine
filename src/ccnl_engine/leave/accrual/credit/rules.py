@@ -31,13 +31,16 @@ def month_credit(
         the fractions of the year and credit the rateos the sum newly
         reaches (:func:`~ccnl_engine.extra_month.cumulated.rules.cumulated_rateos`);
         under the twenty-sixths rule it credits the working days served over
-        26, at most one month; under the rule of the higher of the two, the
+        26, at most one month; under the calendar one the days served over
+        those of the month; under the rule of the higher of the two, the
         higher of the two credits, its days summed.
     """
     if service.whole:
         return Decimal(1), service.known, before
     if rule is None:
         return Decimal(0), False, before
+    if rule is MonthCredit.CALENDAR_DAYS:
+        return Decimal(service.served) / service.days, service.known, before
     share = Decimal(min(service.working, TWENTY_SIX)) / TWENTY_SIX
     if rule is MonthCredit.TWENTY_SIXTHS:
         return share, service.known, before

@@ -6,6 +6,7 @@ pari al 20% della retribuzione globale di fatto": 1500 x 20% / 30 = 10 a day.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -80,3 +81,49 @@ def test_an_allowance_needs_one_clause() -> None:
     assert CcnlTravelAllowance.model_validate({"relocation_share": share})
     with pytest.raises(ValidationError, match="exactly one"):
         CcnlTravelAllowance.model_validate({"tfr_base": "whole"})
+
+
+_LOGISTICA = "logistica-trasporto-confetra-viaggiante"
+
+
+def _moved(**changes: object) -> tuple[object, ...]:
+    pay = (("BASE", Decimal(1500)), ("EDR_2021", Decimal(100)))
+    terms = replace(_terms(_LOGISTICA), monthly_pay=Decimal(1600), pay_parts=pay)
+    moved = relocated(_trip(relocation=True, tfr_base=None, **changes), terms)
+    family = (moved.dependants, moved.dependent_children)
+    return moved.days, moved.daily_amount, moved.tfr_base, family
+
+
+@pytest.mark.parametrize(
+    ("changes", "daily"),
+    [
+        ({}, "1500"),
+        ({"dependants": 1}, "1875"),
+        ({"dependants": 1, "dependent_children": 2}, "2625"),
+    ],
+    ids=["alone", "one", "three"],
+)
+def test_the_family_adds_its_share(changes: dict[str, object], daily: str) -> None:
+    """Logistica art. 33 c. 4: a month once, a quarter each, the EDR left out."""
+    assert _moved(**changes) == (1, Decimal(daily), "none", (0, 0))
+
+
+def test_a_stated_amount_takes_the_tfr_rule_of_the_transfer() -> None:
+    """The amount, the days and the family of the event stay."""
+    stated = _moved(daily_amount=Decimal(50), dependants=1)
+
+    assert stated == (2, Decimal(50), "none", (1, 0))
+
+
+def test_a_stated_tfr_rule_wins() -> None:
+    """The event says what enters the TFR base."""
+    event = _trip(relocation=True, tfr_base="whole")
+
+    assert relocated(event, _terms(_LOGISTICA)).tfr_base == "whole"
+
+
+def test_a_trasferta_paid_by_bands_goes_on() -> None:
+    """A CCNL with bands and a transfer prices the trasferta by the bands."""
+    trip = _trip()
+
+    assert relocated(trip, _terms(_LOGISTICA)) is trip

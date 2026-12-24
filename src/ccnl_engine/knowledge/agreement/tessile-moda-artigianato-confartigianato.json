@@ -616,6 +616,56 @@
           "The days of every table agree with the second reading.",
           "The provenance now says that the indemnity in the TFR base is a worker-favourable reading: the sentence names the period of notice alone."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 110, Malattia professionale e infortunio sul lavoro (operai, Area Tessile-Moda), PDF pp. 127; 132; 117; 118-119, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.injury_rules_by_category",
+          "work_rules.subsector_rules.occhialeria.injury_rules_by_category",
+          "work_rules.subsector_rules.chimica.injury_rules_by_category",
+          "work_rules.subsector_rules.vetro.injury_rules_by_category",
+          "work_rules.subsector_rules.ceramica.injury_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+          }
+        ],
+        "findings": [
+          "Arts. 98, 110 and 118 pay a work injury in full, by sector and category: none of it was in the file, and a work injury was paid the measures of the law alone."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-chemical-ceramics-sickness",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 98, PDF pp. 116-118, on the page images: the sickness pay of the chemical, glass and ceramics sectors.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.chimica.sickness_rules",
+          "work_rules.subsector_rules.vetro.sickness_rules",
+          "work_rules.subsector_rules.ceramica.sickness_rules",
+          "work_rules.subsector_rules.ceramica.sickness_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+          }
+        ],
+        "findings": [
+          "The three sectors were paid as the operai of the textile area (art. 109): short illnesses too little, the first three days of the ceramics operai too much (80% for 65%), the impiegati of ceramics out of the law."
+        ]
       }
     ]
   },
@@ -9791,7 +9841,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
     "verification_status": "unverified",
-    "source_hash": "4cd3d807717bc813e193a3d11c10bbf733c52c27fc63d80341fd010af96d800a",
+    "source_hash": "79b1b955bd89ab7fb0a1cd49ce18f63594f0d85d01272e2b7980ddd7b3d5e57b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11167,7 +11217,7 @@
           "quote": "Per il Settore Tessile, Abbigliamento, Calzaturiero: - l'80% della retribuzione normale di fatto dal 1° al 7° giorno d'assenza. Tale trattamento non verrà corrisposto nei primi 3 giorni d'assenza per malattia di durata inferiore a 8 giorni di calendario; - il 100% della retribuzione normale di fatto netta dall'8° al 180° giorno d'assenza. Tale trattamento verrà corrisposto dal 1° giorno d'assenza qualora la malattia superi i 21 giorni di calendario. [...] Al lavoratore ammalato, non in prova, sarà conservato il posto, con decorrenza dell'anzianità a tutti gli effetti contrattuali, per un periodo di 12 (dodici) mesi."
         },
         "transformation": "Art. 109, operai of Tessile, Abbigliamento, Calzaturiero: 80% for days 1-7 (the carenza days 1-3 at 80% only when the illness lasts 8 days or more: carenza_min_days 7), 100% of the net pay for days 8-180 (net_basis), no integration from day 181; Art. 97: the job is kept for 12 months of one illness (365 days, months of 365/12 days). The file had a flat 80% and no carenza. Read on 2026-10-31 on the OCR of the signed scan, checked on the page images.",
-        "note": "Not modelled: 'Tale trattamento verrà corrisposto dal 1° giorno d'assenza qualora la malattia superi i 21 giorni di calendario': an illness of more than 21 days is paid 100% net from day 1, the engine pays days 1-7 at 80% (underpaid); the 80% of days 1-7 is of the gross 'retribuzione normale di fatto', the engine takes every rate on the net basis, so the INPS share of days 4-7 is grossed up. Art. 97 sums several illnesses over a window: 'ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie' (sickness_rules.comporto_windows: 365 days over 21 months, review of 2026-11-28 and the SICKNESS WINDOW note); the pay bands of arts. 109 and 118 name no window across episodes and are counted on the episode and its relapses. The bundle holds one rule: the impiegati, intermedi and quadri of Art. 118 (the whole pay for 3 months and half for 3 more up to 10 years of seniority, 4 and 6 above; Occhialeria 100% for days 1-180), the operai of Pulitintolavanderia (80% days 1-8, 100% net days 9-180) and Occhialeria (80% days 1-20, 100% net days 21-180, from day 1 past 28 days) and the Area Chimica/Ceramica (Art. 98) are paid as the operai of Tessile, Abbigliamento, Calzaturiero. The 12 more months of an oncological illness or grave infermità in 24 months and the 90 more days of a disability certified under L. 68/1999.",
+        "note": "Not modelled: 'Tale trattamento verrà corrisposto dal 1° giorno d'assenza qualora la malattia superi i 21 giorni di calendario': an illness of more than 21 days is paid 100% net from day 1, the engine pays days 1-7 at 80% (underpaid); the 80% of days 1-7 is of the gross 'retribuzione normale di fatto', the engine takes every rate on the net basis, so the INPS share of days 4-7 is grossed up. Art. 97 sums several illnesses over a window: 'ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie' (sickness_rules.comporto_windows: 365 days over 21 months, review of 2026-11-28 and the SICKNESS WINDOW note); the pay bands of arts. 109 and 118 name no window across episodes and are counted on the episode and its relapses. The bundle holds one rule: the impiegati, intermedi and quadri of Art. 118 (the whole pay for 3 months and half for 3 more up to 10 years of seniority, 4 and 6 above; Occhialeria 100% for days 1-180) and the operai of Pulitintolavanderia (80% days 1-8, 100% net days 9-180) and Occhialeria (80% days 1-20, 100% net days 21-180, from day 1 past 28 days) are paid as the operai of Tessile, Abbigliamento, Calzaturiero. The 12 more months of an oncological illness or grave infermità in 24 months and the 90 more days of a disability certified under L. 68/1999.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -11608,9 +11658,140 @@
               "review_id": "2026-12-22-ai-moda-artigianato-notice"
             }
           }
+        },
+        "injury_rules_by_category": {
+          "impiegato": {
+            "carenza_rate": "1",
+            "integration_rate": "1",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "132",
+                "section": "Art. 118, Settore Occhialeria (impiegati)",
+                "quote": "Le imprese artigiane garantiranno in caso di malattia o infortunio i seguenti trattamenti economici: [...] - Infortunio: dal 1° giorno e sino a guarigione clinica il 100% della retribuzione detratto quanto di competenza dell'Istituto."
+              },
+              "transformation": "The whole pay from the first day to the recovery, less what is due from INAIL, which pays the worker.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T18:08:00Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T18:08:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+              }
+            }
+          },
+          "quadro": {
+            "carenza_rate": "1",
+            "integration_rate": "1",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "132",
+                "section": "Art. 118, Settore Occhialeria (impiegati)",
+                "quote": "Le imprese artigiane garantiranno in caso di malattia o infortunio i seguenti trattamenti economici: [...] - Infortunio: dal 1° giorno e sino a guarigione clinica il 100% della retribuzione detratto quanto di competenza dell'Istituto."
+              },
+              "transformation": "The whole pay from the first day to the recovery, less what is due from INAIL, which pays the worker.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T18:08:00Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T18:08:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+              }
+            }
+          }
         }
       },
       "chimica": {
+        "sickness_rules": {
+          "carenza_integration_rate": "1",
+          "full_pay_integration_rate": "1",
+          "carenza_min_days": 6,
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 181,
+              "integration_rate": "1"
+            },
+            {
+              "day_from": 181,
+              "day_until": null,
+              "integration_rate": "0"
+            }
+          ],
+          "net_basis": true,
+          "comporto_bands": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 60,
+              "comporto_days": 365
+            }
+          ],
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "window_months": 24,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 60,
+              "window_months": 24,
+              "comporto_days": 365
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "116-117",
+              "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+              "quote": "calcolato sulla normale retribuzione di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente i seguenti importi: in caso di malattia o infortunio non sul lavoro superiore a 6 giorni, le aziende garantiranno ai lavoratori un'integrazione economica fino al raggiungimento del 100% a partire dal 1° giorno e fino al 180° giorno; in caso di malattia di durata inferiore o pari a 6 giorni viene riconosciuta al lavoratore un'integrazione economica a carico dell'azienda fino al raggiungimento del 100% della retribuzione a partire dal 4° giorno e fino al 180°."
+            },
+            "transformation": "Settore Chimica, Gomma Plastica, Vetro: the whole net pay from the first day when the illness lasts more than 6 days, from the fourth when it does not, to the 180th. For every worker: the text makes no exception for the impiegati. The job is kept 9 months up to 5 years of service, 12 beyond (274 and 365 days), for one illness and for several over 24 months. Not modelled, no pay depends on it: the hospital stay that lengthens the job by 30 days at most. The probation is not left out: \"non in prova\" is in the sentence on the job, not in the one on the pay; on the other reading a worker in the probation has the INPS indemnity alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:09:04Z",
+              "effective_from": "2024-07-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:09:04Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-chemical-ceramics-sickness"
+            }
+          }
+        },
         "notice": {
           "bands": [
             {
@@ -11898,11 +12079,144 @@
               "verified_at": "2026-12-22T21:45:01Z",
               "verification_status": "verified",
               "review_id": "2026-12-22-ai-moda-artigianato-notice"
+            }
+          }
+        },
+        "injury_rules_by_category": {
+          "impiegato": {
+            "carenza_rate": "1",
+            "integration_rate": "1",
+            "net_basis": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "117",
+                "section": "Art. 98, Settore Chimica, Gomma Plastica, Vetro",
+                "quote": "Inoltre, durante l'interruzione di servizio causata da infortunio sul lavoro o malattia professionale ad integrazione di quanto percepito dal lavoratore da parte dell'INAIL e fino alla guarigione clinica verrà assicurato al lavoratore stesso un trattamento integrativo a carico dell'azienda, calcolato sulla retribuzione normale di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente un importo pari al 100% della retribuzione."
+              },
+              "transformation": "The pay reaches the whole net pay to the recovery for every worker of the sector, impiegati included. The clause covers the whole interruption, so the waiting days are paid in full too; on the other reading, the top-up being on what INAIL pays, they stay at the 60% of the law. The clause does not say who pays the INAIL part month by month, so INAIL pays the worker and the payslip holds the top-up alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T18:08:00Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T18:08:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+              }
+            }
+          },
+          "quadro": {
+            "carenza_rate": "1",
+            "integration_rate": "1",
+            "net_basis": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "117",
+                "section": "Art. 98, Settore Chimica, Gomma Plastica, Vetro",
+                "quote": "Inoltre, durante l'interruzione di servizio causata da infortunio sul lavoro o malattia professionale ad integrazione di quanto percepito dal lavoratore da parte dell'INAIL e fino alla guarigione clinica verrà assicurato al lavoratore stesso un trattamento integrativo a carico dell'azienda, calcolato sulla retribuzione normale di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente un importo pari al 100% della retribuzione."
+              },
+              "transformation": "The pay reaches the whole net pay to the recovery for every worker of the sector, impiegati included. The clause covers the whole interruption, so the waiting days are paid in full too; on the other reading, the top-up being on what INAIL pays, they stay at the 60% of the law. The clause does not say who pays the INAIL part month by month, so INAIL pays the worker and the payslip holds the top-up alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T18:08:00Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T18:08:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+              }
             }
           }
         }
       },
       "vetro": {
+        "sickness_rules": {
+          "carenza_integration_rate": "1",
+          "full_pay_integration_rate": "1",
+          "carenza_min_days": 6,
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 181,
+              "integration_rate": "1"
+            },
+            {
+              "day_from": 181,
+              "day_until": null,
+              "integration_rate": "0"
+            }
+          ],
+          "net_basis": true,
+          "comporto_bands": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 60,
+              "comporto_days": 365
+            }
+          ],
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "window_months": 24,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 60,
+              "window_months": 24,
+              "comporto_days": 365
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "116-117",
+              "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+              "quote": "calcolato sulla normale retribuzione di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente i seguenti importi: in caso di malattia o infortunio non sul lavoro superiore a 6 giorni, le aziende garantiranno ai lavoratori un'integrazione economica fino al raggiungimento del 100% a partire dal 1° giorno e fino al 180° giorno; in caso di malattia di durata inferiore o pari a 6 giorni viene riconosciuta al lavoratore un'integrazione economica a carico dell'azienda fino al raggiungimento del 100% della retribuzione a partire dal 4° giorno e fino al 180°."
+            },
+            "transformation": "Settore Chimica, Gomma Plastica, Vetro: the whole net pay from the first day when the illness lasts more than 6 days, from the fourth when it does not, to the 180th. For every worker: the text makes no exception for the impiegati. The job is kept 9 months up to 5 years of service, 12 beyond (274 and 365 days), for one illness and for several over 24 months. Not modelled, no pay depends on it: the hospital stay that lengthens the job by 30 days at most. The probation is not left out: \"non in prova\" is in the sentence on the job, not in the one on the pay; on the other reading a worker in the probation has the INPS indemnity alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:09:04Z",
+              "effective_from": "2024-07-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:09:04Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-chemical-ceramics-sickness"
+            }
+          }
+        },
         "notice": {
           "bands": [
             {
@@ -12192,9 +12506,292 @@
               "review_id": "2026-12-22-ai-moda-artigianato-notice"
             }
           }
+        },
+        "injury_rules_by_category": {
+          "impiegato": {
+            "carenza_rate": "1",
+            "integration_rate": "1",
+            "net_basis": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "117",
+                "section": "Art. 98, Settore Chimica, Gomma Plastica, Vetro",
+                "quote": "Inoltre, durante l'interruzione di servizio causata da infortunio sul lavoro o malattia professionale ad integrazione di quanto percepito dal lavoratore da parte dell'INAIL e fino alla guarigione clinica verrà assicurato al lavoratore stesso un trattamento integrativo a carico dell'azienda, calcolato sulla retribuzione normale di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente un importo pari al 100% della retribuzione."
+              },
+              "transformation": "The pay reaches the whole net pay to the recovery for every worker of the sector, impiegati included. The clause covers the whole interruption, so the waiting days are paid in full too; on the other reading, the top-up being on what INAIL pays, they stay at the 60% of the law. The clause does not say who pays the INAIL part month by month, so INAIL pays the worker and the payslip holds the top-up alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T18:08:00Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T18:08:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+              }
+            }
+          },
+          "quadro": {
+            "carenza_rate": "1",
+            "integration_rate": "1",
+            "net_basis": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "117",
+                "section": "Art. 98, Settore Chimica, Gomma Plastica, Vetro",
+                "quote": "Inoltre, durante l'interruzione di servizio causata da infortunio sul lavoro o malattia professionale ad integrazione di quanto percepito dal lavoratore da parte dell'INAIL e fino alla guarigione clinica verrà assicurato al lavoratore stesso un trattamento integrativo a carico dell'azienda, calcolato sulla retribuzione normale di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente un importo pari al 100% della retribuzione."
+              },
+              "transformation": "The pay reaches the whole net pay to the recovery for every worker of the sector, impiegati included. The clause covers the whole interruption, so the waiting days are paid in full too; on the other reading, the top-up being on what INAIL pays, they stay at the 60% of the law. The clause does not say who pays the INAIL part month by month, so INAIL pays the worker and the payslip holds the top-up alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T18:08:00Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T18:08:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+              }
+            }
+          }
         }
       },
       "ceramica": {
+        "sickness_rules": {
+          "carenza_integration_rate": "0.65",
+          "full_pay_integration_rate": "1",
+          "carenza_min_days": 6,
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 151,
+              "integration_rate": "1"
+            },
+            {
+              "day_from": 151,
+              "day_until": null,
+              "integration_rate": "0"
+            }
+          ],
+          "net_basis": true,
+          "comporto_bands": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 60,
+              "comporto_days": 365
+            }
+          ],
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "window_months": 24,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 60,
+              "window_months": 24,
+              "comporto_days": 365
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "118",
+              "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+              "quote": "calcolato sulla normale retribuzione di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente un importo pari: - in caso di malattia o infortunio non sul lavoro superiore a 6 giorni, le aziende garantiranno ai lavoratori un'integrazione economica fino al raggiungimento del 100% nel periodo compreso tra il 4° e il 150° giorno; in tal caso, viene assicurata al lavoratore un'indennità a carico dell'azienda pari al 65% della retribuzione per i primi tre giorni; - in caso di malattia di durata da un minimo di 4 ad un massimo di 6 giorni, viene riconosciuta al lavoratore un'integrazione salariale a carico dell'azienda, fino al raggiungimento del 100% della retribuzione dal 4° al 6° giorno."
+            },
+            "transformation": "Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle: the whole net pay from the 4th to the 150th day, 65% for the first three days when the illness lasts more than 6 days, nothing for them when it does not. From the 151st day the INPS indemnity alone. The job is kept 9 months up to 5 years of service, 12 beyond (274 and 365 days), for one illness and for several over 24 months. Not modelled, no pay depends on it: the hospital stay that lengthens the job by 30 days at most. The probation is not left out: \"non in prova\" is in the sentence on the job, not in the one on the pay; on the other reading a worker in the probation has the INPS indemnity alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:09:04Z",
+              "effective_from": "2024-07-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:09:04Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-chemical-ceramics-sickness"
+            }
+          }
+        },
+        "sickness_rules_by_category": {
+          "impiegato": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "cumulation": {
+              "window_years": 2,
+              "reset_after_days": 1,
+              "reduced_integration_rate": "0",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "full_pay_days": 30,
+                  "comporto_days": 274,
+                  "steps": [
+                    {
+                      "day_from": 31,
+                      "day_until": 91,
+                      "integration_rate": "0.5"
+                    }
+                  ]
+                },
+                {
+                  "seniority_months_from": 60,
+                  "full_pay_days": 30,
+                  "comporto_days": 365,
+                  "steps": [
+                    {
+                      "day_from": 31,
+                      "day_until": 91,
+                      "integration_rate": "0.5"
+                    }
+                  ]
+                },
+                {
+                  "seniority_months_from": 120,
+                  "full_pay_days": 60,
+                  "comporto_days": 365,
+                  "steps": [
+                    {
+                      "day_from": 61,
+                      "day_until": 181,
+                      "integration_rate": "0.5"
+                    }
+                  ]
+                }
+              ]
+            },
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "118",
+                "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+                "quote": "Per gli impiegati restano ferme le norme per la conservazione del posto e relativamente al trattamento economico si applicano le disposizioni di legge in vigore."
+              },
+              "transformation": "The law is art. 6 of the R.D.L. 13 November 1924 no. 1825 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto.legge:1924-11-13;1825~art6): \"Nel caso di cui alla lettera a) l'impiegato avrà diritto alla intera retribuzione per il primo mese e alla metà di essa per i successivi due mesi; nel caso della lettera b) alla intera retribuzione nei primi due mesi e alla metà di essa per i successivi\", a) up to 10 years of service, b) over them, in 6 months. Each illness has its own months, of 30 days; the pay is gross and from the first day. The quadri are read with the impiegati (L. 190/1985 art. 2 c. 3). The job is kept as for the operai, 9 or 12 months.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T20:09:04Z",
+                "effective_from": "2024-07-16",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T20:09:04Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-chemical-ceramics-sickness"
+              }
+            }
+          },
+          "quadro": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "cumulation": {
+              "window_years": 2,
+              "reset_after_days": 1,
+              "reduced_integration_rate": "0",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "full_pay_days": 30,
+                  "comporto_days": 274,
+                  "steps": [
+                    {
+                      "day_from": 31,
+                      "day_until": 91,
+                      "integration_rate": "0.5"
+                    }
+                  ]
+                },
+                {
+                  "seniority_months_from": 60,
+                  "full_pay_days": 30,
+                  "comporto_days": 365,
+                  "steps": [
+                    {
+                      "day_from": 31,
+                      "day_until": 91,
+                      "integration_rate": "0.5"
+                    }
+                  ]
+                },
+                {
+                  "seniority_months_from": 120,
+                  "full_pay_days": 60,
+                  "comporto_days": 365,
+                  "steps": [
+                    {
+                      "day_from": 61,
+                      "day_until": 181,
+                      "integration_rate": "0.5"
+                    }
+                  ]
+                }
+              ]
+            },
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "118",
+                "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+                "quote": "Per gli impiegati restano ferme le norme per la conservazione del posto e relativamente al trattamento economico si applicano le disposizioni di legge in vigore."
+              },
+              "transformation": "The law is art. 6 of the R.D.L. 13 November 1924 no. 1825 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto.legge:1924-11-13;1825~art6): \"Nel caso di cui alla lettera a) l'impiegato avrà diritto alla intera retribuzione per il primo mese e alla metà di essa per i successivi due mesi; nel caso della lettera b) alla intera retribuzione nei primi due mesi e alla metà di essa per i successivi\", a) up to 10 years of service, b) over them, in 6 months. Each illness has its own months, of 30 days; the pay is gross and from the first day. The quadri are read with the impiegati (L. 190/1985 art. 2 c. 3). The job is kept as for the operai, 9 or 12 months.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T20:09:04Z",
+                "effective_from": "2024-07-16",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T20:09:04Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-chemical-ceramics-sickness"
+              }
+            }
+          }
+        },
         "notice": {
           "bands": [
             {
@@ -12438,6 +13035,72 @@
               "review_id": "2026-12-22-ai-moda-artigianato-notice"
             }
           }
+        },
+        "injury_rules_by_category": {
+          "impiegato": {
+            "carenza_rate": "1",
+            "integration_rate": "1",
+            "net_basis": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "118-119",
+                "section": "Art. 98, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+                "quote": "Inoltre, durante l'interruzione di servizio causata da infortunio sul lavoro o malattia professionale ad integrazione di quanto percepito dal lavoratore da parte dell'INAIL e fino alla guarigione clinica verrà assicurato al lavoratore stesso un trattamento integrativo a carico dell'azienda, calcolato sulla retribuzione normale di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente un importo pari al 100% della retribuzione."
+              },
+              "transformation": "The pay reaches the whole net pay to the recovery for every worker of the sector, impiegati included. The clause covers the whole interruption, so the waiting days are paid in full too; on the other reading, the top-up being on what INAIL pays, they stay at the 60% of the law. The clause does not say who pays the INAIL part month by month, so INAIL pays the worker and the payslip holds the top-up alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T18:08:00Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T18:08:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+              }
+            }
+          },
+          "quadro": {
+            "carenza_rate": "1",
+            "integration_rate": "1",
+            "net_basis": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "118-119",
+                "section": "Art. 98, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+                "quote": "Inoltre, durante l'interruzione di servizio causata da infortunio sul lavoro o malattia professionale ad integrazione di quanto percepito dal lavoratore da parte dell'INAIL e fino alla guarigione clinica verrà assicurato al lavoratore stesso un trattamento integrativo a carico dell'azienda, calcolato sulla retribuzione normale di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente un importo pari al 100% della retribuzione."
+              },
+              "transformation": "The pay reaches the whole net pay to the recovery for every worker of the sector, impiegati included. The clause covers the whole interruption, so the waiting days are paid in full too; on the other reading, the top-up being on what INAIL pays, they stay at the 60% of the law. The clause does not say who pays the INAIL part month by month, so INAIL pays the worker and the payslip holds the top-up alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T18:08:00Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T18:08:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+              }
+            }
+          }
         }
       }
     },
@@ -12561,6 +13224,162 @@
           "verified_at": "2026-12-22T21:45:01Z",
           "verification_status": "verified",
           "review_id": "2026-12-22-ai-moda-artigianato-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "127",
+            "section": "Art. 110, Malattia professionale e infortunio sul lavoro (operai, Area Tessile-Moda)",
+            "quote": "In caso di infortunio o malattia professionale l'operaio avrà diritto ad una integrazione economica, in aggiunta a quella eventualmente corrisposta dall'Istituto assicuratore, che gli consenta di percepire fino al 100% della retribuzione normale di fatto netta dal giorno in cui si verifica l'evento e fino a guarigione clinica. Agli apprendisti verranno corrisposti trattamenti assistenziali ed economici che determinano per l'azienda oneri economici della stessa misura di quelli definiti per gli operai."
+          },
+          "transformation": "The whole net pay from the day of the injury to the recovery, waiting days included, the apprentices like the operai. The clause does not say who pays the INAIL part month by month, so INAIL pays the worker and the payslip holds the top-up alone. The firm may pay it through the mutual funds of the quote di servizio contrattuale: the amount is the same. In the probation the top-up is due: art. 28 (pp. 27-28) keeps it \"esclusivamente per i casi di sospensione del periodo di prova a seguito di infortunio sul lavoro e malattie professionali\".",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+          }
+        }
+      }
+    },
+    "injury_rules_by_category": {
+      "impiegato": {
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0",
+                "open_point": "The top-up ends here for the impiegati of tessile, abbigliamento, calzature and pulitintolavanderia (art. 118). In the occhialeria it goes on to the recovery: state EmployerProfile.subsector \"occhialeria\"."
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 120,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 10,
+                "rate": "0",
+                "open_point": "The top-up ends here for the impiegati of tessile, abbigliamento, calzature and pulitintolavanderia (art. 118). In the occhialeria it goes on to the recovery: state EmployerProfile.subsector \"occhialeria\"."
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "132",
+            "section": "Art. 118, Trattamento economico per malattia ed infortunio (impiegati and intermedi, Tessile, Abbigliamento, Calzaturiero, Pulitintolavanderia)",
+            "quote": "In caso di infortunio riconosciuto dall'Inail, il lavoratore ha diritto alla corresponsione del 100% della retribuzione di fatto per 6 mesi nel caso che lo stesso abbia maturato una anzianità fino a 10 anni; per 10 mesi nel caso che lo stesso abbia maturato una anzianità superiore a 10 anni."
+          },
+          "transformation": "The whole pay for six months, ten over ten years of service, then INAIL alone. The basis is the gross \"retribuzione di fatto\": what INAIL pays is set against it, since the clause adds that the treatment \"non sarà cumulabile con altri trattamenti\". The clause does not say who pays the INAIL part month by month, so INAIL pays the worker and the payslip holds the top-up alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0",
+                "open_point": "The top-up ends here for the impiegati of tessile, abbigliamento, calzature and pulitintolavanderia (art. 118). In the occhialeria it goes on to the recovery: state EmployerProfile.subsector \"occhialeria\"."
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 120,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 10,
+                "rate": "0",
+                "open_point": "The top-up ends here for the impiegati of tessile, abbigliamento, calzature and pulitintolavanderia (art. 118). In the occhialeria it goes on to the recovery: state EmployerProfile.subsector \"occhialeria\"."
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "132",
+            "section": "Art. 118, Trattamento economico per malattia ed infortunio (impiegati and intermedi, Tessile, Abbigliamento, Calzaturiero, Pulitintolavanderia)",
+            "quote": "In caso di infortunio riconosciuto dall'Inail, il lavoratore ha diritto alla corresponsione del 100% della retribuzione di fatto per 6 mesi nel caso che lo stesso abbia maturato una anzianità fino a 10 anni; per 10 mesi nel caso che lo stesso abbia maturato una anzianità superiore a 10 anni."
+          },
+          "transformation": "The whole pay for six months, ten over ten years of service, then INAIL alone. The basis is the gross \"retribuzione di fatto\": what INAIL pays is set against it, since the clause adds that the treatment \"non sarà cumulabile con altri trattamenti\". The clause does not say who pays the INAIL part month by month, so INAIL pays the worker and the payslip holds the top-up alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+          }
         }
       }
     }

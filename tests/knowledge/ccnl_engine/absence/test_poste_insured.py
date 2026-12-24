@@ -131,15 +131,18 @@ def test_maternity_includes_only_unit_productivity_variable_pay() -> None:
 
 
 def test_injury_pays_the_carenza_and_tops_inail_up() -> None:
-    """Three days at 100%, then INAIL integrated to 100%."""
+    """Three days at 100%, then INAIL integrated to 100%.
+
+    INAIL: 1,840.89 / 156 x 36 / 6 x 0.60 x 6 days = 254.89.
+    """
     found = _decision(
         WorkInjuryEvent(date(2026, 1, 12), date(2026, 1, 21)), "workplace_injury"
     )
 
     assert (found["carenza"], found["indemnity"], found["integration"]) == (
         Decimal("212.41"),
-        Decimal("283.22"),
-        Decimal("70.79"),
+        Decimal("254.89"),
+        Decimal("99.12"),
     )
     amounts = {k: Decimal(str(v)) for k, v in found.items() if isinstance(v, Decimal)}
     paid = amounts["carenza"] + amounts["indemnity"] + amounts["integration"]

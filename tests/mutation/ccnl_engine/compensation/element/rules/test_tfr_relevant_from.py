@@ -60,12 +60,16 @@ def test_a_date_needs_the_allowance_to_count_for_the_tfr() -> None:
 
 @pytest.mark.parametrize(
     ("as_of", "excluded"),
-    [(date(2024, 2, 1), Decimal("10.33")), (date(2024, 3, 1), Decimal("0.00"))],
+    [(date(2024, 2, 1), Decimal("32.23")), (date(2024, 3, 1), Decimal("21.90"))],
 )
 def test_federalimentare_edr_enters_the_tfr_base_in_march_2024(
     as_of: date, excluded: Decimal
 ) -> None:
-    """Art. 73: February 2024 keeps the EDR out of the TFR base, March not."""
+    """Art. 73: February 2024 keeps the EDR out of the TFR base, March not.
+
+    Level 6 also has the 21.90 of art. 51 bis, never in the TFR base:
+    21.90 + 10.33 = 32.23 in February, 21.90 in March.
+    """
     ccnl = load_ccnl("alimentari-federalimentare")
     level = ccnl.levels[0]
     chain = _level_chain(ccnl, level, 0, frozenset(), as_of, is_apprentice=False)

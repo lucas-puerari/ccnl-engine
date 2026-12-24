@@ -30,6 +30,9 @@ _CURRENT_YEAR = requires_fact(
     "has a missing_fact current_year blocker; the INPS base of other "
     "employments stays unknown unless the opening state states it",
 )
+_UNION_DUES = requires_fact(
+    "union_dues", "union_dues_amount", _REPORTED, "amount of the delegation not stated"
+)
 _OPENING_STATE = requires_fact(
     "irpef",
     "opening_state",
@@ -114,7 +117,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown full time: with weekly_hours stated the part-time fraction is "
         "undetermined and the run has a missing_fact full_time_weekly_hours "
         "blocker, except on the hourly-paid domestic CCNL, whose 40 hours "
-        "the run takes; without weekly_hours it is not read",
+        "the run takes; without weekly_hours it is read for the INAIL daily "
+        "base alone, on the week of the CCNL, else on 40 hours",
     ),
     "Employment.full_time_week_days": absence_is_fact(
         "the daily divisor of the CCNL absence rule, whatever the week"
@@ -145,6 +149,7 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     "Employment.individual_elements": absence_is_fact("no element above the minimo"),
     "Employment.personal_withholdings": absence_is_fact("no order notified"),
     "Employment.union_dues_from": absence_is_fact("no union delegation signed"),
+    "Employment.union_dues_amount": _UNION_DUES,
     "Employment.tax_returns": absence_is_fact("no 730-4 statement received"),
     "Employment.impatriati": absence_is_fact("no impatriati regime requested"),
     "ImpatriatiRegime.minor_child": requires_fact(
@@ -190,7 +195,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         _REPORTED,
         "no probation: a fund that leaves it out is charged from the hire, a "
         "sickness treatment paid after it is paid (sickness_probation_unknown, "
-        "asked within the six months of D.Lgs. 104/2022 art. 7)",
+        "asked within the six months of D.Lgs. 104/2022 art. 7), and so is "
+        "a work injury (injury_probation_unknown)",
     ),
     "SeniorityFact.career_months": requires_fact(
         "base_salary",
@@ -205,8 +211,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         _REPORTED,
         "unknown past apprenticeship duration: a CCNL that credits a share "
         "towards increments shows the service alone, a lower bound, with a "
-        "missing_fact apprenticeship_months blocker; zero confirms no "
-        "preceding apprenticeship",
+        "notice naming apprenticeship_months that does not block; zero "
+        "confirms no preceding apprenticeship",
     ),
     "Employment.level_started_on": requires_fact(
         "base_salary",

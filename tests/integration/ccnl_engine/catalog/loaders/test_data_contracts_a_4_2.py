@@ -266,16 +266,16 @@ class TestLoadTerziarioConfesercenti:
         assert sales == {"OV1", "OV2"}
 
     def test_terziario_confesercenti_level4_salary_tranche1(self) -> None:
-        """Level IV first tranche (Apr 2023): 1646.68 EUR/month."""
+        """Level IV first tranche (Apr 2023): paga base 1122.46 EUR/month."""
         ccnl = load_ccnl("terziario-confesercenti")
         lv = ccnl.level_by_code("IV")
-        assert lv.base_salary.value_at(date(2023, 4, 1)) == Decimal("1646.68")
+        assert lv.base_salary.value_at(date(2023, 4, 1)) == Decimal("1122.46")
 
     def test_terziario_confesercenti_level4_salary_tranche5(self) -> None:
-        """Level IV fifth tranche (Nov 2026): 1816.68 EUR/month."""
+        """Level IV fifth tranche (Nov 2026): paga base 1292.46 EUR/month."""
         ccnl = load_ccnl("terziario-confesercenti")
         lv = ccnl.level_by_code("IV")
-        assert lv.base_salary.value_at(date(2026, 11, 1)) == Decimal("1816.68")
+        assert lv.base_salary.value_at(date(2026, 11, 1)) == Decimal("1292.46")
 
     def test_terziario_confesercenti_level_ordering(self) -> None:
         """On the ordinary ladder Q has the highest order and VII the lowest."""
@@ -296,11 +296,16 @@ class TestLoadTerziarioConfesercenti:
         ccnl = load_ccnl("terziario-confesercenti")
         assert ccnl.parameters.hourly_divisor.value_at(date(2026, 1, 1)) == Decimal(168)
 
-    def test_terziario_confesercenti_terzo_elemento_only(self) -> None:
-        """Conglobated model: the terzo elemento (Art. 215) and the cassa (Art. 218)."""
+    def test_terziario_confesercenti_elements(self) -> None:
+        """Arts. 210, 219 and 222: contingenza, terzo elemento, cassa; two rows more."""
         ccnl = load_ccnl("terziario-confesercenti")
         for lv in (lv for lv in ccnl.levels if lv.ladder is None):
-            terzo, cassa = lv.fixed_allowances
+            contingenza, *further, terzo, cassa = lv.fixed_allowances
+            assert contingenza.code == "CONTINGENZA_EDR"
+            assert [a.code for a in further] == {
+                "Q": ["IND_FUNZIONE"],
+                "VII": ["ALTRI_ELEMENTI"],
+            }.get(lv.code, [])
             assert terzo.code == "TERZO_ELEMENTO_NAZIONALE"
             assert terzo.replaced_by == "provincial_element"
             assert (cassa.code, cassa.role) == ("IND_CASSA", "cassiere")

@@ -580,7 +580,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_laterizi_maternity_text.py::test_the_top_up_reaches_the_ordinary_pay[march]",
-        "tests/knowledge/ccnl_engine/absence/test_laterizi_maternity_text.py::test_the_top_up_reaches_the_ordinary_pay[july-to-day-150]"
+        "tests/knowledge/ccnl_engine/absence/test_laterizi_maternity_text.py::test_the_top_up_reaches_the_ordinary_pay[july]"
       ],
       "remediation": "Recheck the 100% of art. 35 ter against the signed text when it changes."
     },

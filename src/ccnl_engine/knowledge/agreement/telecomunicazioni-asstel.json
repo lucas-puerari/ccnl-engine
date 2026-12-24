@@ -402,6 +402,49 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-telecomunicazioni-asstel-maternity-length",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: Art. 38, comma 2, PDF p. 99 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+          }
+        ],
+        "findings": [
+          "The file counted 150 days of leave, which the clause does not say: \"Nei periodi di interdizione obbligatoria dal lavoro previsti dalla legge\": every compulsory period of the law, so the days of early interdiction too.",
+          "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-telecomunicazioni-asstel-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 36 c. 10 and 37, PDF pp. 96 and 98, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+          }
+        ],
+        "findings": [
+          "Art. 37 c. 3 pays a work injury the whole pay for 180 days and half for 185, less what INAIL pays: the file held the waiting days alone, never topped up the INAIL indemnity, and gave the waiting days to the fixed-term workers and in the probation too, whom the clause leaves out."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-quadri-overtime",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -2233,7 +2276,7 @@
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
     "verification_status": "unverified",
-    "source_hash": "c0de10a9b5146316aa41f79f806231e0fef4ba6544be0765a02c7b38c86c41c8",
+    "source_hash": "69f25328c516fcf7590cbdde6dc19914c7f751aba5360fbbf6b40e8b735eb09d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3062,7 +3105,7 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_whole_leave": true,
         "net_basis": false,
         "provenance": {
           "status": "verified",
@@ -3078,21 +3121,37 @@
             "section": "Art. 38, comma 2",
             "quote": "2. Nei periodi di interdizione obbligatoria dal lavoro previsti dalla legge, alla lavoratrice verrà\n   corrisposta la normale retribuzione, con deduzione di quanto la stessa abbia diritto di percepire\n   dall’INPS a titolo di indennità di maternità."
           },
-          "transformation": "Normale retribuzione less INPS maternity allowance; 100% of normal pay; the clause does not state gross or net or a fixed number of days. integration_days 150: the compulsory leave of art. 16 D.Lgs. 151/2001 (five months) the clause refers to; net_basis false: the clause measures the retribuzione without saying netta",
+          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. \"Nei periodi di interdizione obbligatoria dal lavoro previsti dalla legge\": every compulsory period of the law, so the days of early interdiction too. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. net_basis false: the clause measures the retribuzione without saying netta.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T13:43:42Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T13:43:42Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-telecomunicazioni-asstel-insured-absence"
+            "review_id": "2026-12-23-ai-telecomunicazioni-asstel-maternity-length"
           }
         }
       },
       "injury": {
         "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "day_from": 181,
+            "rate": "0.5"
+          },
+          {
+            "day_from": 366,
+            "rate": "0"
+          }
+        ],
+        "after_probation": "everyone",
+        "not_fixed_term": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -3103,20 +3162,20 @@
               "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
               "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
             },
-            "page": "98",
-            "section": "Art. 37, comma 3",
-            "quote": "3. Nei casi di infortunio sul lavoro e malattia professionale, il lavoratore non in prova assunto con\n   contratto a tempo indeterminato ha diritto, per l’intero periodo di assenza come sopra\n   determinato, al trattamento economico nelle misure e per i periodi fissati al comma 10 dell’art.\n   36 (Trattamento in caso di malattia e infortunio non sul lavoro), con deduzione di quanto l’Istituto\n   assicuratore dovesse eventualmente corrispondergli direttamente."
+            "page": "96, 98",
+            "section": "Art. 37, comma 3; art. 36, comma 10",
+            "quote": "3. Nei casi di infortunio sul lavoro e malattia professionale, il lavoratore non in prova assunto con contratto a tempo indeterminato ha diritto, per l'intero periodo di assenza come sopra determinato, al trattamento economico nelle misure e per i periodi fissati al comma 10 dell'art. 36 (Trattamento in caso di malattia e infortunio non sul lavoro), con deduzione di quanto l'Istituto assicuratore dovesse eventualmente corrispondergli direttamente. [art. 36 c. 10] 180 giorni di calendario ad intera retribuzione; 185 giorni di calendario al 50% della retribuzione."
           },
-          "transformation": "For non-probationary permanent workers: same treatment as Art. 36(10), 100% for first 180 calendar days and 50% for next 185, less any insurer payment made directly; no distinct contractual carenza schedule. The 1 rate applies only while the 180-day full-pay allowance remains available.",
+          "transformation": "The whole pay for 180 calendar days, half for 185, then INAIL alone. INAIL pays the worker (\"corrispondergli direttamente\") and more than the half, which adds nothing: so the longer period of an unbroken absence (120 days more) changes no amount. The days are those after the injury day and are not added to those of a sickness (art. 36 c. 11 speaks of the \"infortunio non sul lavoro\"). A fixed-term worker and one in the probation have the law alone.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T19:48:42Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T19:48:42Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-telecomunicazioni-asstel-insured-absence"
+            "review_id": "2026-12-23-ai-telecomunicazioni-asstel-work-injury-pay"
           }
         }
       }

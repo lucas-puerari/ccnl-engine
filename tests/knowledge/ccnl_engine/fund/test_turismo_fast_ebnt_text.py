@@ -13,6 +13,8 @@ assorbibile, pari a 14,00 euro lordi" for fourteen months
 (scan, OCR corrected).
 Art. 144, p. 48: QUAS annual employer share for 2026 is 380 EUR
 (scan, OCR corrected).
+Art. 199 c. 1, p. 57 (page image): the renewal "decorre dal 1° luglio 2024"
+where it sets no other date, and arts. 23 c. 3 and 163 c. 10 set none.
 """
 
 from datetime import date
@@ -40,6 +42,7 @@ def test_ebnt_nonpayment_owes_060_percent_edr() -> None:
     if rate is None:
         pytest.fail("missing EBNT alternative rate")
     assert rate.value_at(date(2026, 6, 1)) == Decimal(".006")
+    assert rate.periods[0].valid_from == date(2024, 7, 1)
     assert fund.alternative_extra_months
     assert fund.alternative_tfr
 
@@ -48,8 +51,8 @@ def test_ebnt_nonpayment_owes_060_percent_edr() -> None:
 def test_ebnt_is_split_020_percent_each() -> None:
     """EBNT costs 0.20% of base pay each for employer and employee."""
     fund = _fund("ebnt")
-    if fund.employee is None:
-        pytest.fail("missing EBNT employee share")
+    if fund.employer is None or fund.employee is None:
+        pytest.fail("missing EBNT share")
     employer, employee = fund.employer.rate, fund.employee.rate
     if employer is None or employee is None:
         pytest.fail("missing EBNT rates")
@@ -68,6 +71,7 @@ def test_fast_nonpayment_owes_14_euros_per_month() -> None:
     if monthly is None:
         pytest.fail("missing FAST alternative")
     assert monthly.value_at(date(2026, 6, 1)) == Decimal(14)
+    assert monthly.periods[0].valid_from == date(2024, 7, 1)
     assert fund.alternative_extra_months
     assert fund.alternative_tfr
 
@@ -76,8 +80,8 @@ def test_fast_nonpayment_owes_14_euros_per_month() -> None:
 def test_fast_monthly_shares_and_15_euro_enrolment() -> None:
     """FAST takes 10 + 2 EUR monthly in 2026 and a 15 EUR employer entry fee."""
     fund = _fund("fast")
-    if fund.employee is None:
-        pytest.fail("missing FAST employee share")
+    if fund.employer is None or fund.employee is None:
+        pytest.fail("missing FAST share")
     employer, employee, fee = (
         fund.employer.monthly,
         fund.employee.monthly,
@@ -95,7 +99,8 @@ def test_fast_monthly_shares_and_15_euro_enrolment() -> None:
 @pytest.mark.census("turismo-federalberghi")
 def test_quas_employer_annual_share_is_380_euros() -> None:
     """The quadro QUAS employer share is 380 EUR annually in 2026."""
-    annual = _fund("quas").employer.annual
+    share = _fund("quas").employer
+    annual = None if share is None else share.annual
     if annual is None:
         pytest.fail("missing QUAS annual contribution")
     assert annual.value_at(date(2026, 1, 1)) == Decimal(380)
