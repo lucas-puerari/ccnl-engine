@@ -18,6 +18,7 @@ from ccnl_engine.compensation.una_tantum.models import (
 )
 from ccnl_engine.compensation.una_tantum.policies import (
     due_installments,
+    level_amount,
     worker_share,
 )
 from ccnl_engine.compensation.una_tantum.rules import (
@@ -225,3 +226,39 @@ def test_an_apprentice_has_one_rule() -> None:
     assert _una(apprentice_pay_level=True).apprentice_pay_level is True
     with pytest.raises(ValidationError, match="an apprentice is owed a share or"):
         _una(apprentice_share=share, apprentice_pay_level=True)
+
+
+@pytest.mark.parametrize(
+    "tables",
+    [
+        {},
+        {"amounts": {"A": Decimal(1)}, "subsector_amounts": {"x": {"A": Decimal(1)}}},
+        {"subsector_amounts": {"x": {"A": Decimal(1)}, "y": {}}},
+        {"subsector_amounts": {"x": {"A": Decimal(1), "B": _ZERO}}},
+    ],
+    ids=["none", "both", "empty", "zero"],
+)
+def test_an_installment_has_one_table_or_one_a_sub_sector(tables: Any) -> None:  # noqa: ANN401
+    """Neither none nor both, and an amount above zero for each level."""
+    with pytest.raises(ValidationError):
+        UnaTantumInstallment(paid_in=_MARCH, **tables)
+
+
+def test_a_table_of_the_sub_sector_pays_its_level() -> None:
+    """That of the employer; zero when not stated; none out of the tables."""
+    pays = UnaTantumInstallment(
+        paid_in=_MARCH,
+        subsector_amounts={"x": {"A": Decimal(12)}, "y": {"B": Decimal(5)}},
+    )
+
+    def amount(subsector: str | None, level: str) -> Decimal | None:
+        request = cast(
+            "PeriodCalculationRequest",
+            SimpleNamespace(employer=SimpleNamespace(subsector=subsector)),
+        )
+        return level_amount(request, pays, level)
+
+    assert (amount("x", "A"), amount("y", "B")) == (Decimal(12), Decimal(5))
+    assert amount("y", "A") is None
+    assert amount("z", "A") is None
+    assert (amount(None, "A"), amount(None, "C")) == (_ZERO, None)

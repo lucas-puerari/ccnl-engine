@@ -42,19 +42,28 @@ class UnaTantumInstallment(BaseModel):
         paid_in: First day of the month whose regular run pays it.
         amounts: Gross amount by level code, for a full-time worker who
             meets the condition in full.
+        subsector_amounts: Those amounts by sub-sector
+            (``EmployerProfile.subsector``), in place of :attr:`amounts`,
+            when every sub-sector has a table of its own (Autostrade 26 June
+            2026: the five sections); a level out of a table is owed none.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     paid_in: date
-    amounts: dict[str, Decimal]
+    amounts: dict[str, Decimal] = Field(default_factory=dict)
+    subsector_amounts: dict[str, dict[str, Decimal]] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def _check(self) -> Self:
         if self.paid_in.day != 1:
             msg = "an installment is paid in a month: paid_in is its first day"
             raise ValueError(msg)
-        if not self.amounts or any(v <= 0 for v in self.amounts.values()):
+        if bool(self.amounts) == bool(self.subsector_amounts):
+            msg = "an installment has one table, or one for each sub-sector"
+            raise ValueError(msg)
+        tables = (*self.subsector_amounts.values(),) or (self.amounts,)
+        if not all(t and min(t.values()) > 0 for t in tables):
             msg = "an installment has an amount above zero for each level it pays"
             raise ValueError(msg)
         return self
