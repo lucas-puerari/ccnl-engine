@@ -567,6 +567,28 @@
           "Art. 51 is silent on the quota of a sick or injured day: it stays at 1/26, our reading. The other one is 8/174.",
           "Art. 24 holds for the Disciplina Lapidei only: the Laterizi divide by the hours of the month, the operai of the Cemento by the same with 174/175 (PDF pp. 92 and 95), and this file does not hold them."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-materiali-costruzione-lapidei-confapi-absence-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The pay an unpaid absence divides, apart from the base of the overtime premiums.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          }
+        ],
+        "findings": [
+          "Art. 24 (PDF p. 91, page image) divides \"gli elementi mensilizzati della retribuzione\" by 174. The quota of an absence took the base of the overtime premiums (art. 19, PDF p. 82), which lists its elements and has no EDR. It now holds every monthly element.",
+          "Level 5 with five increments, one day in March 2026: 94.70 before, 95.18 now."
+        ]
       }
     ]
   },
@@ -3738,7 +3760,7 @@
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "a9fda6a0d93a5a06c3c54b48776d81afe156738702781e0b383312f2cc7827ef"
+    "source_hash": "18f3ce4d5f866fd6f3687a5615408e450fdf209e04cc73cb662398e062c5271f"
   },
   "work_rules": {
     "insured_absence": {
@@ -4444,18 +4466,19 @@
           "section": "Art. 24, Disciplina Lapidei; Art. 16 (PDF p. 75); Art. 23 (PDF p. 88)",
           "quote": "Le quote orarie degli elementi mensilizzati della retribuzione si ottengono dividendo gli elementi stessi per 174."
         },
-        "transformation": "An hour not worked is the monthly elements over 174; a day is eight hours, the 40-hour week of art. 16 on five days and the \"8/174 della retribuzione mensile globale di fatto\" of a day of ferie not taken (PDF p. 88). No clause names the absence: extending the quota to it is our reading.",
+        "transformation": "An hour not worked is the monthly elements over 174; a day is eight hours, the 40-hour week of art. 16 on five days and the \"8/174 della retribuzione mensile globale di fatto\" of a day of ferie not taken (PDF p. 88). Art. 24 divides \"gli elementi mensilizzati della retribuzione\", every one of them, so the EDR is in (base_excluded: none); art. 19 (PDF p. 82) leaves it out of the overtime premiums, whose elements it lists. No clause names the absence: extending the quota to it is our reading.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T15:43:07Z",
+          "extraction_timestamp": "2026-12-24T19:32:06Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T15:43:07Z",
+          "verified_at": "2026-12-24T19:32:06Z",
           "verification_status": "verified",
-          "review_id": "2026-12-23-ai-materiali-confapi-hours-of-absence"
+          "review_id": "2026-12-24-ai-materiali-costruzione-lapidei-confapi-absence-base"
         }
-      }
+      },
+      "base_excluded": []
     },
     "travel_allowance": {
       "daily_share": {

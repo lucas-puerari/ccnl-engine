@@ -2,7 +2,8 @@
 
 An absence without ``hourly_rate`` is deducted at the quota the CCNL absence
 rule (``work_rules.absence_rules``) sets, from the monthly pay elements of
-its hourly base (:mod:`~ccnl_engine.working_time.hourly.policies`):
+its hourly base (:mod:`~ccnl_engine.working_time.hourly.policies`), or from
+those its own clause names (``base_excluded``):
 
 - ``by_hourly``: each absent hour at ``monthly / hourly divisor`` (CCNL
   chimica art. 20 punto 3: "in ragione di 1/175 della retribuzione mensile
@@ -45,6 +46,7 @@ from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
 from ccnl_engine.working_time.hourly.components import in_kind
 from ccnl_engine.working_time.hourly.policies import BASE_PATH
 from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
+from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
     from datetime import date
@@ -68,6 +70,8 @@ __all__ = [
 ABSENCE_QUOTA_APPLIED = "ccnl_absence_quota_applied"
 #: Path of the absence rule in a CCNL file.
 RULE_PATH = "work_rules.absence_rules"
+#: Path of the pay an absence divides, when its clause names it.
+_OWN_BASE = f"{RULE_PATH}.base_excluded"
 _FEATURE = "absence"
 _WHOLE_MONTH = (
     "For a month without any work or pay state no_pay_due=True and every calendar "
@@ -128,6 +132,19 @@ def verified_rules(terms: HourlyTerms, day: date) -> AbsenceRules | str:
     return rules
 
 
+def _pay_divided(day: date, terms: HourlyTerms, rules: AbsenceRules) -> HourlyBase:
+    """Return the monthly pay an absence on ``day`` divides.
+
+    Returns:
+        The elements ``AbsenceRules.base_excluded`` leaves, those of the
+        hourly base without it; never the allowances paid in kind.
+    """
+    excluded = rules.base_excluded
+    method = None if excluded is None else HourlyBaseMethod.GROSS_INCL_ALLOWANCES
+    base = terms.base(day, _FIELD, _FEATURE, method, excluded=excluded)
+    return base.without(in_kind(terms.chain))
+
+
 def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     """Return the CCNL deduction of an absence without ``hourly_rate``.
 
@@ -146,7 +163,7 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     if isinstance(units, str | Unstated):
         reject_underived(_FIELD, _FEATURE, day, units, _WHOLE_MONTH)
     count, days = units
-    base = terms.base(day, _FIELD, _FEATURE).without(in_kind(terms.chain))
+    base = _pay_divided(day, terms, rules)
     if days is None:
         return AbsenceQuota(
             money(count * base.rate),
@@ -177,6 +194,7 @@ def absence_decision(
     """
     rules = _rules(terms)
     record = None if rules is None else rules.provenance
+    own_base = rules is not None and rules.base_excluded is not None
     return CalculationDecision(
         capability=_FEATURE,
         status=CalculationStatus.FINAL,
@@ -188,7 +206,7 @@ def absence_decision(
             "quota_divisor": quota.divisor,
             "units": quota.units,
             **quota.base.inputs(),
-            "hourly_base_rule": terms.rule_of(BASE_PATH),
+            "hourly_base_rule": terms.rule_of(_OWN_BASE if own_base else BASE_PATH),
         },
         source=None if record is None else record.location,
         amount=gross,

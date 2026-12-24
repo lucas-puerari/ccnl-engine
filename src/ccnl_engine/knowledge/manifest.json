@@ -116,7 +116,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentari-federalimentare",
       "ruleset_version": "2026.2",
-      "source_hash": "73af9f67a3d53dc54c5c2d3fd782ea9b24dcce0306ba875581f2d4138a6a265e",
+      "source_hash": "25365b4bde8088084d763713cb294bb2b267dc3e48a366b4803660b55b12c900",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/alimentari-federalimentare.json.gz"
@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "0e1faadf241823706b61f3803765615c6875f705c227d7adec967544e668e414",
+      "source_hash": "823d4ecd7068c9c476a0e933125988ba92f19ab6ecf210ef5fc7040cc54dabbf",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -779,7 +779,7 @@
       "valid_to": "2028-09-30",
       "ruleset_id": "ccnl/edilizia-artigianato-cna",
       "ruleset_version": "2026.2",
-      "source_hash": "481af73cd75ee75000b86f851b0c7925e7056c1593af750b86b43f09a8e8958d",
+      "source_hash": "945f3676848d2d3c4ecbd1fc626b778ce4d89cf8814ec03072a4e87578c2ba3f",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-artigianato-cna.json.gz"
@@ -1445,7 +1445,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/materiali-costruzione-lapidei-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "a9fda6a0d93a5a06c3c54b48776d81afe156738702781e0b383312f2cc7827ef",
+      "source_hash": "18f3ce4d5f866fd6f3687a5615408e450fdf209e04cc73cb662398e062c5271f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/materiali-costruzione-lapidei-confapi.json.gz"
@@ -1581,7 +1581,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/noleggio-autobus-conducente-anav",
       "ruleset_version": "1.0.0",
-      "source_hash": "ae9a7e5af0511f3aaa3e254cd4419b9c3fb8426a91b53e5b913f20f22357e950",
+      "source_hash": "c5904a2a8f11cb390d02dc9850271a0b20cc444c7f83ae0fc885eda8150bb53d",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/noleggio-autobus-conducente-anav.json.gz"
@@ -1632,7 +1632,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/operai-agricoli-florovivaisti",
       "ruleset_version": "2026.2",
-      "source_hash": "e1924291f80e42b15716f37f1c3ca4e07f23166babdd0e7c9af3d6dd60ccb2d2",
+      "source_hash": "e969dd197e247e4a1b281c5fdf32e79d4440ed00292dc7609ae84e25130905ba",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/operai-agricoli-florovivaisti.json.gz"
@@ -1683,7 +1683,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/ortofrutticoli-agrumari",
       "ruleset_version": "2024.1",
-      "source_hash": "b440f71f827b8a3ae5ccd409fbb6dfbad504152496ac1fb1a89d71b07ce47087",
+      "source_hash": "d4bcf36fc9f4971a6d452eff2fd9151c7b4f637ebf9572c31c7c1da9433b7b09",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ortofrutticoli-agrumari.json.gz"

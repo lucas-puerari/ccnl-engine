@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-05-28 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2026-06-01 |
 
 ## Review history
@@ -91,6 +91,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.<br>Silent on the indemnity in the TFR base: out of it, as the file has it by default. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: arts. 41 (PDF p. 44), 43 (PDF pp. 47-48) and 44 (PDF p. 49), page images. | corrected | The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 40% for the operai agricoli and 45% at night, 50% and 55% for the florovivaisti. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The table of January 2025 is of the accord of 27 October 2023, signed before the window: no 5% tax before June 2026. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The pay an unpaid absence divides, apart from the base of the overtime premiums. | corrected | Art. 54 of the CCNL of 23 May 2022 (pp. 55-56, page images) makes the increments "frazionabili ad ora e/o a giornata secondo le norme sulla retribuzione". The quota of an absence took the contractual wage alone: the increments are now in.<br>Area 1 with five increments, one day in March 2026: 56.10 before, 58.50 now. |
 
 ## Salary table
 

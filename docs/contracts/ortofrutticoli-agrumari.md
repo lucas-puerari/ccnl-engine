@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-19 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-08-01 |
 
 ## Review history
@@ -80,6 +80,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | confirmed | Confirmed: art. 94 names the ratei of the 13th and the 14th, art. 92 gives the debt of the worker the same amount, art. 95 keeps the indemnity out of the TFR. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The month served in part of the ferie and of the permits: Art. 79, PDF p. 44, and the clause of the permits, PDF 36 (page images). | corrected | Art. 79 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay. | corrected | A month of 2026 wholly in an unpaid leave charged the employer 10.00 EUR and the 10% of solidarity. Nothing is due: the regulation suspends the contribution. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The pay an unpaid absence divides, apart from the base of the overtime premiums. | corrected | Art. 70 (p. 58, page image) divides by 26 a pay of two items, the paga base conglobata and the increments. The quota of an absence took the base of the overtime premiums, the paga base alone: the increments are now in.<br>Level 3 with increments, one day in March 2026: 73.39 before, 77.59 now. |
 
 ## Salary table
 

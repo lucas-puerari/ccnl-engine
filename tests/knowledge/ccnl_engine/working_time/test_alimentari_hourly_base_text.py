@@ -5,10 +5,11 @@ retribuzione ottenuta dividendo per 173 la retribuzione mensile di fatto (e
 cioè minimo tabellare, ex indennità di contingenza, eventuali scatti di
 anzianità, eventuale superminimo, eventuale aumento individuale)".  Art. 51
 lettera A b): the unpaid normal hours "saranno calcolate dividendo per 173
-la retribuzione mensile e da questa detratte".  The E.D.R. and the I.A.R.
-(which "incide esclusivamente su tredicesima, quattordicesima e T.F.R.")
-stay out.  Level 3, March 2026, no step: (1566.16 + 522.32) / 173
-= 12.0721 an hour.
+la retribuzione mensile e da questa detratte": the pay of the month, whose
+E.D.R. (art. 51 A c, p. 116) the premiums do not count.  The I.A.R. ("incide
+esclusivamente su tredicesima, quattordicesima e T.F.R.") stays out of both.
+Level 3, March 2026, no step: (1566.16 + 522.32) / 173 = 12.0721 an hour of
+overtime, with the 10.33 of the E.D.R. 12.1318 an hour not worked.
 """
 
 from datetime import date
@@ -64,7 +65,7 @@ def test_overtime_takes_the_quota_over_173() -> None:
 
 @pytest.mark.census("alimentari-federalimentare")
 def test_unpaid_hours_are_deducted_over_173() -> None:
-    """Three unpaid hours: 3 x 12.0721 = 36.22 deducted."""
+    """Three unpaid hours: 3 x 12.1318 = 36.40 deducted."""
     event = AbsenceEvent(date(2026, 3, 11), hours=Decimal(3))
 
-    assert _event_item(event) == ("absence_deduction", Decimal("36.22"))
+    assert _event_item(event) == ("absence_deduction", Decimal("36.40"))

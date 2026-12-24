@@ -3187,7 +3187,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "481af73cd75ee75000b86f851b0c7925e7056c1593af750b86b43f09a8e8958d",
+    "source_hash": "945f3676848d2d3c4ecbd1fc626b778ce4d89cf8814ec03072a4e87578c2ba3f",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3992,22 +3992,25 @@
             "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
             "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
           },
-          "page": "85, 36",
-          "section": "Art. 48 last comma; Art. 14",
-          "quote": "Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173. [...] A. per gli operai di produzione: a 1/173 della contingenza mensile;"
+          "page": "84-85, 36",
+          "section": "Art. 48 nn. 1-15 and last comma; Art. 14",
+          "quote": "1) stipendio mensile (Art. 49); 2) superminimi; 3) ex indennità di contingenza; 4) premio di produzione territoriale; [...] 6) aumenti periodici di anzianità (v. Art. 56); [...] Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173. [...] A. per gli operai di produzione: a 1/173 della contingenza mensile;"
         },
-        "transformation": "The hourly quota is 1/173 of the monthly elements for the impiegati (Art. 48) and the operai of production (Art. 14); a day is 8 hours of the 40-hour week (Art. 6 and 47).",
+        "transformation": "The hourly quota is 1/173 of the monthly elements for the impiegati (Art. 48) and the operai of production (Art. 14); a day is 8 hours of the 40-hour week (Art. 6 and 47). The increments are n. 6 of the list, so they are in, although art. 57 leaves them out of the overtime premiums. The EDR is not in the list and is left out (base_excluded): the clarification of art. 48 sends it to the protocol of 31 July 1992. Our reading, the other deducts 0.48 more for a day.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T15:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:32:06Z",
           "effective_from": "2025-05-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T15:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:32:06Z",
           "verification_status": "verified",
-          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness"
+          "review_id": "2026-12-24-ai-edilizia-artigianato-cna-absence-base"
         }
-      }
+      },
+      "base_excluded": [
+        "EDR"
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",
@@ -6654,6 +6657,28 @@
           "A sickness in the probation was paid: art. 66 leaves it out.",
           "A missed medical check stopped the run: art. 87 says what is lost.",
           "OPEN, not encoded: art. 87 is for the operai too, for the pay of the firm and of the fund of the sector. Their sick pay is by hourly coefficients, on which the loss is not computed: a missed check of an operaio still stops the run."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-artigianato-cna-absence-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The pay an unpaid absence divides, apart from the base of the overtime premiums.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "Art. 48 (pp. 84-85, page images) lists the seniority increments among the elements it divides by 173 (n. 6); the overtime premiums of art. 57 leave them out. The quota of an absence took the base of the premiums: the increments are now in. The EDR stays out, being in no number of the list.",
+          "Level 5 with increments, one day in March 2026: 100.30 before, 103.20 now."
         ]
       }
     ]

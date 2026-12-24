@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-23 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2026-08-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 47 against the page image. | corrected | The increment ran from the month after the biennium and a promotion repriced the matured increments.<br>SENIORITY (art. 47, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 63, read on the page image): nine biennial increments (c. 1, 4), from the first day of the month after the biennium (c. 2), or of its own month when 'i giorni nel mese in cui si compie il biennio di servizio - oltre il termine di compimento del biennio stesso - siano superiori a 15' (c. 3, seniority_increments.mid_month_days); on a promotion 'il dipendente mantiene l'importo in cifra fissa degli aumenti maturati nel livello di provenienza' and the fraction of biennium in progress counts (c. 5): the engine keeps the matured increments at the amounts of the level of origin (SeniorityFact.promotion) and prices the later ones at the new level (on_promotion.kept_fixed). |
 | 2026-12-11 | claude-opus-5-5 (ai) | Ordinary INPS-recognised sickness, art. 39, signed PDF pp. 52-54; 2025 renewal checked for changes. | confirmed | Independently OCRed the signed scan and checked the extracted text via pdftotext: twelve months in 36, full net pay for six months then half for six for all employees, INPS deducted. Requested post-comporto unpaid leave is not encodable as ordinary pay. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 40, from a proposal by gpt-6-sol on the signed CCNL of 2022 and the renewal of 2025. | confirmed | The four level groups, the halving and the start match the page image of p. 54; the 2025 renewal keeps art. 40. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The pay an unpaid absence divides, apart from the base of the overtime premiums. | corrected | Art. 46 c. 3 (p. 62, page image) divides "gli elementi mensili della retribuzione" by 26; the quota of an absence took the base of the overtime premiums (art. 28, the retribuzione individuale). The EDR of 1992 and the EDR 2025 are now in; the allowance of the quadri stays out for its own clause (p. 60).<br>C2 with increments, one day in March 2026: 69.51 before, 71.45 now. |
 
 ## Salary table
 
