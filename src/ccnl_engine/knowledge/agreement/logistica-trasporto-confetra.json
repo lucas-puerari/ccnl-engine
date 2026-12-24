@@ -9466,7 +9466,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "a8c1a3bbb9ccc8425f622a00914c981ce52ef925aebc82b7919612e5ca218afc",
+    "source_hash": "71d0c0ed4cfabc6d85c4e23e19fe3c2341a78205f871d945e7ca9888ce9f8677",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13944,7 +13944,7 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "owner": "maintainer",
     "verified_cases": 2,
     "reviews": [
@@ -16228,6 +16228,32 @@
           "Art. 20 c. 8 pays the fifteen days of the marriage leave and does not say what INPS owes: that is national data with a source of its own. The two months of the leave for gender violence on the employer are the five of art. 48 c. 5 less the three of the law.",
           "The FASC is confirmed on art. 66 and on six public pages of the fund: who is in and out, the rates, the tax, the INPS treatment, and the solidarity contribution INPS asks for against the Ministry of Labour.",
           "Art. 5 names the impiegato alone for the pay to the half or the end of the month: the quadri are our reading, declared."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-ministry-tables",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The labour cost tables of the Ministry of Labour (DD 135 of 19 December 2025), personale non viaggiante, January 2026, PDF pp. 5 and 9, transcribed from the page images without this file nor its answers; the transcription was then compared with the file.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].base_salary 2026-01-01",
+          "levels[*].fixed_allowances[EPA] 2026-01-01",
+          "levels[*].fixed_allowances[EDR_2021] 2026-01-01",
+          "parameters.seniority_increments.amount_by_level"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/decreto-direttoriale-135-del-19",
+            "sha256": "91858281e9567597b56506c663222e985f2387b607e7e257e5cf23dc60b3b9b5"
+          }
+        ],
+        "findings": [
+          "Base salary, EPA and seniority increment are equal at the nine levels of the two tables, and the EDR of 2021 at eight.",
+          "Level 2: the table has an EDR of 139.20 a year, 11.60 a month. The signed text prints 11.06 (testo unico of 25 September 2025, p. 82), which is also 10.00 x 146 / 132 by the parametri: the file keeps it. The table is 0.54 a month more.",
+          "The table counts the EDR of 2021 in the thirteenth and in the TFR and leaves it out of the fourteenth, as this file does: at every column the thirteenth is the total A over 12, the fourteenth is the same less the EDR, the TFR is A and B over 13.5."
         ]
       }
     ],

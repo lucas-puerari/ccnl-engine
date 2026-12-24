@@ -1029,6 +1029,17 @@
     },
     {
       "id": "workplace_injury",
+      "variant": "inail_above_treatment",
+      "clause": "Art. 63 B c. 9",
+      "text": 0,
+      "page": 89,
+      "quote": "l’intera indennità risulterà acquisita dal lavoratore e da parte dell’azienda non si farà luogo a ritenute",
+      "requirement_ids": [
+        "workplace_injury_inail_above_treatment"
+      ]
+    },
+    {
+      "id": "workplace_injury",
       "variant": "section_one",
       "clause": "Art. 63",
       "text": 0,

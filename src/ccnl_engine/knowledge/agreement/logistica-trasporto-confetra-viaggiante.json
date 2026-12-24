@@ -10675,7 +10675,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "8b0a9660eb7fe1a813616e60d710151ebc74736ee4d8faf542a5b41a4ac2c8f5",
+    "source_hash": "21d516a3a312ca6d341cf0ec22a03f3296e09f1fd99dc8e71f6ad6d6871beac3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13623,9 +13623,9 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "owner": "maintainer",
-    "verified_cases": 0,
+    "verified_cases": 2,
     "reviews": [
       {
         "id": "2026-10-11-ai",
@@ -15431,6 +15431,33 @@
           "Wrong answers, settled on the page image: a holiday of art. 60 c. 2 is worth 1/22 and not 1/26, and art. 71 names the Sunday alone, as two other answers of the model on the same pages say; art. 5 of the craft section is for the workers over 29, 'più di 29 anni', as its last answer says, where two earlier ones had them under it; the incentives of art. 4 bis bring the whole ROL and ex festività from the third year, 'avverranno dal terzo anno dall’assunzione', and not from their start; the E.A.R. of the craft section is out of the TFR, 'escluso il TFR', as another answer says.",
           "Open on the pages, with our reading declared in the data: the base and the period of the 1.5% of art. 38; the payments a year and the TFR of the 9.80% of art. 45; the EDR of 2021 in a month without pay; the days of ferie of an earlier year; the days before the first paid one in the second, third and fourth sickness of a cooperative member; the scale of art. 55 c. 15; the split of the further 0.40% of the FSBA above 15 employees.",
           "Art. 20 c. 8 pays the fifteen days of the marriage leave and does not say what INPS owes: that is national data with a source of its own. The two months of the leave for gender violence on the employer are the five of art. 48 c. 5 less the three of the law."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-viaggiante-ministry-tables",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The labour cost tables of the Ministry of Labour (DD 135 of 19 December 2025), personale viaggiante, January 2026, PDF pp. 13 and 25, transcribed from the page images without this file nor its answers; the transcription was then compared with the file.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].base_salary 2026-01-01",
+          "levels[*].fixed_allowances[EPA] 2026-01-01",
+          "levels[*].fixed_allowances[EDR_2021] 2026-01-01",
+          "parameters.seniority_increments.amount_by_level"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/decreto-direttoriale-135-del-19",
+            "sha256": "91858281e9567597b56506c663222e985f2387b607e7e257e5cf23dc60b3b9b5"
+          }
+        ],
+        "findings": [
+          "Base salary and EDR of 2021 are equal at the thirteen levels. Levels C3 and H1 are the verified reference cases.",
+          "L, parametro 110: the table has an EPA of 120.00 a year, 10.00 a month. The signed text prints 16.67 (testo unico of 25 September 2025, p. 81), and so does the table of the same decree for January 2025 (p. 24): the file keeps it. The table is 6.67 a month less.",
+          "G1: the table has a seniority increment of 23.24. The signed text prints 23.14 (p. 41): the file keeps it. The table is 0.10 a month more for each increment. The columns of the first months of I and L have no increment, so those levels are not compared.",
+          "The table counts the EDR of 2021 in the thirteenth and in the TFR and leaves it out of the fourteenth, as this file does: at every column the thirteenth is the total A over 12, the fourteenth is the same less the EDR, the TFR is A and B over 13.5."
         ]
       }
     ],

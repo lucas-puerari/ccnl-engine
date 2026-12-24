@@ -1,6 +1,7 @@
 """Gate A of the pilot CCNLs: what keeps the base case from being payable.
 
-The base case is a full-time permanent impiegato hired on 1 January 2026,
+The base case is a full-time permanent impiegato (operaio for the drivers of
+the Logistica, who have no impiegati) hired on 1 January 2026,
 middle level of the CCNL, every fact the engine asks for stated, computed as
 a competence year in operational mode.  Four worker profiles cross the two
 facts that decide the cross-cutting blockers:
@@ -74,6 +75,9 @@ _FUNDS_PAID: Final = frozenset({
     "flexible_benefits",
     "cadiprof",
     "ebipro",
+    "sanilog",
+    "ebilog",
+    "fasc",
 })
 
 #: Blockers of a worker eligible to the renewal regime: the increment paid
@@ -139,6 +143,8 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
         "studi-professionali-confprofessioni"
     ),
     "commercio-confcommercio": frozenset(),
+    "logistica-trasporto-confetra": frozenset(),
+    "logistica-trasporto-confetra-viaggiante": frozenset(),
 }
 #: Pilots whose renewal increment cannot be measured at the middle level:
 #: the CCNL does not list its renewal (``parameters.renewals``) or the
@@ -205,6 +211,14 @@ def engine() -> PayrollEngine:
 
 _CHIMICA = "chimica-farmaceutica-federchimica"
 _TERME = "aziende-termali-federterme"
+_STAFF = "logistica-trasporto-confetra"
+_DRIVERS = "logistica-trasporto-confetra-viaggiante"
+#: INPS puts these firms in one sector or another: the employer states it.
+_INPS_SECTOR: Final = {
+    _TERME: TaxSector.TERZIARIO,
+    _STAFF: TaxSector.TERZIARIO,
+    _DRIVERS: TaxSector.INDUSTRIA,
+}
 
 
 def _base_case(
@@ -218,7 +232,11 @@ def _base_case(
                 ccnl_id=ccnl_id,
                 level_code=levels[len(levels) // 2].code,
                 contract_type=Permanent(),
-                category=WorkerCategory.IMPIEGATO,
+                category=(
+                    WorkerCategory.OPERAIO
+                    if ccnl_id == _DRIVERS
+                    else WorkerCategory.IMPIEGATO
+                ),
                 employment_period=EmploymentPeriod(_HIRED, None),
                 seniority=SeniorityFact(
                     months=0,
@@ -238,8 +256,11 @@ def _base_case(
                 # Chimica: the premio di partecipazione in place of the
                 # elemento perequativo (renewal of 2015, p. 9).
                 second_level_premium=True if ccnl_id == _CHIMICA else None,
-                # Terme: INPS puts the spas in the terziario or the industria.
-                inps_sector=TaxSector.TERZIARIO if ccnl_id == _TERME else None,
+                inps_sector=_INPS_SECTOR.get(ccnl_id),
+                # Logistica: not a firm of the Sezione seconda (warehouses).
+                legacy_section_applicable=(
+                    False if ccnl_id in {_STAFF, _DRIVERS} else None
+                ),
                 contractual_funds=_FUNDS_PAID,
                 permit_carryover=False,
             ),
