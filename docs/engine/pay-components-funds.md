@@ -143,6 +143,36 @@ ASTER (Terziario Confesercenti) suspends its 13.00 and 2.00 EUR too: the FAQ
 of the fund says so of its Regolamento, which is not published. Which leaves
 count is the reading of the table above.
 
+### The year of the enrolment in Qu.A.S.
+
+The fund charges a year at once (regulation art. 3), so
+`ContractualFund.first_year_whole_from` changes the year a quadro is enrolled:
+
+| Run | Worker | Employer |
+|---|---|---|
+| the month of the enrolment | the whole yearly share, 56.00 or 50.00 EUR | the months left of the year, the month itself up to its 15th day: hired on 10 March 2026, 390 x 10 / 12 = 325.00 |
+| the other months of that year | nothing | nothing |
+| from the 1 January after it | a twelfth a month | a twelfth a month |
+
+The enrolment is the hiring, or the passage from a level the fund does not
+cover when the plan has the change of level (`SeniorityFact.promotion` for a
+single run). Nothing is given back when the employment ends in the year.
+
+The first employer of the year pays the year, so a later one owes nothing,
+neither the shares nor the fee of the enrolment: name the fund in
+`Employment.funds_paid_this_year`, also for a quadro the same firm hires again
+in the year. Not stated, the run of a worker hired after 1 January charges the
+year, with the non-blocking notice `fund_year_paid_before_unknown`; an empty
+set confirms that nobody paid it.
+
+A month of the enrolment without pay withholds nothing: the whole share stays
+to recover, as the notice `contractual_fund_share_not_withheld` says.
+
+The payslip of the withholding is our reading: no text names it, and the firm
+pays the whole sum to the fund at the enrolment. The rule starts in 2025, the
+first regulation read. It is not in Terziario Confesercenti, whose fund is
+Hygeia and which the regulation of Qu.A.S. does not list.
+
 ### Enrolment fee of a health fund (*quota una tantum*)
 
 Some funds charge the employer a fee once (`ContractualFund.enrolment_fee`).
@@ -177,8 +207,8 @@ has a payslip at zero:
 The element is pay:
 part time, a partial month and the ratei of an extra month scale it, unless
 the CCNL owes it in full (`alternative_scaled: false`). A yearly amount
-(`annual`, e.g. Qu.A.S.) is charged a twelfth a month. Funds that are
-alternative ways to meet one obligation share a `group` (the E.B.M. of
+(`annual`, e.g. Qu.A.S. after the first year) is charged a twelfth a month.
+Funds that are alternative ways to meet one obligation share a `group` (the E.B.M. of
 Confapi: 5 EUR for a firm with an internal RLS, 6 EUR without): the employer
 names the one it pays, and naming none owes the element once. Funds paid
 together with a single element share it through `alternative_in` (CADIPROF and

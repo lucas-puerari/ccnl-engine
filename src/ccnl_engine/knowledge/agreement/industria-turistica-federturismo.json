@@ -611,6 +611,28 @@
           "Permits matured in the absences without pay: art. 71 (p. 98) excludes them, the maternity, paternity and parental leaves apart (renewal, p. 24).",
           "Nothing told that a D2 of the hotels passes to D1 after 24 months (art. 154, p. 151): the run now gives a notice."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-industria-turistica-federturismo-permits-twenty-sixths",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The measure of the paid permits in an absence without pay: art. 71, the two last paragraphs (text of 14 November 2016, PDF p. 98).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+            "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+          }
+        ],
+        "findings": [
+          "The absence was measured on the working days of the month, where the article counts a month worked in part in twenty-sixths: one day of April 2026 left 8.254 hours, now 8.333; five days left 6.603, now 7.000. A whole month still matures nothing, a parental leave the whole twelfth.",
+          "OPEN: the article does not say how the days of a week of five become twenty-sixths; the file takes one for each day absent, as in Turismo."
+        ]
       }
     ]
   },
@@ -13873,7 +13895,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "194339d6b981345896ff13f8534a6fed1cba01d57eda059a9332341750616b21",
+    "source_hash": "480c54612d1b057a1b7a2ecf8fce6a09dc7a7303706d6d9dda4f0305e3e52ae3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15391,7 +15413,7 @@
               "section": "Art. 71 - Riduzione dell'orario",
               "quote": "viene concordata una riduzione dell’orario annuale pari a centoquattro ore, tranne che per gli Stabilimenti balneari, parchi e aziende di intrattenimento in cui la riduzione dell’orario annuale è, invece, pari a centotto ore [...] Tali riduzioni sono comprensive delle trentadue ore relative alle festività religiose abolite [...] I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione"
             },
-            "transformation": "104 hours of paid permits a year, 108 in the beaches, parks and entertainment firms, the 32 of the abolished holidays included. A month worked in part matures 26ths, as the ferie (p. 98). An absence without pay takes off its working days (art. 71, last paragraph); the renewal of 21 December 2024 (p. 24) keeps the maternity, the paternity and the parental leave in.",
+            "transformation": "104 hours of paid permits a year, 108 in the beaches, parks and entertainment firms, the 32 of the abolished holidays included. A month worked in part matures 26ths, as the ferie (p. 98). Each day without pay takes a twenty-sixth off the month (art. 71, last paragraph, unpaid_days_unserved), the measure the article has for a month worked in part; an absence of some hours leaves the day served; the renewal of 21 December 2024 (p. 24) keeps the maternity, the paternity and the parental leave in.",
             "note": "The renewal of 21 December 2024 (p. 24) makes them mature in the maternity, paternity and parental leaves too.",
             "extraction": {
               "method": "ai",
@@ -15401,10 +15423,10 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-24T18:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-24-ai-industria-turistica-federturismo-whole-text"
+              "review_id": "2026-12-24-ai-industria-turistica-federturismo-permits-twenty-sixths"
             }
           },
-          "absences_by_day": true
+          "unpaid_days_unserved": true
         }
       ],
       "termination": {

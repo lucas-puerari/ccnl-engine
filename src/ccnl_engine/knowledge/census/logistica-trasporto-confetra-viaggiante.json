@@ -1316,6 +1316,29 @@
       "remediation": "Recheck art. 41 part II (p. 58): the caller states the hours as an OvertimeEvent of kind assemblea; the run counts neither the eight hours nor the employees."
     },
     {
+      "id": "paid_leave_unpaid_absence",
+      "institute": "paid_leave",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 c. 11"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_days_left_are_paid_without_the_strike",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_days_of_the_drivers_follow_the_unpaid_absences[half]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_days_of_the_drivers_follow_the_unpaid_absences[hour]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_days_of_the_drivers_follow_the_unpaid_absences[month]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_days_of_the_drivers_follow_the_unpaid_absences[parental]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_days_of_the_drivers_follow_the_unpaid_absences[strike]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_days_of_the_drivers_follow_the_unpaid_absences[week]"
+      ],
+      "remediation": "The parental leave is one of the absences the clause names. The hours of a parental leave taken by the hour are not taken off. Recheck art. 11 c. 11 (p. 32) at the next renewal"
+    },
+    {
       "id": "part_time_artisan_exception",
       "institute": "part_time",
       "variant": "artisan_exception",

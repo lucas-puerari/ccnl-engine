@@ -59,6 +59,28 @@
       "remediation": "Recheck art. 22 on a renewal."
     },
     {
+      "id": "annual_leave_permits_month_in_part",
+      "institute": "annual_leave",
+      "variant": "permits_month_in_part",
+      "source": {
+        "document_id": "autoscuole-unasca-ccnl-2023",
+        "section": "Art. 12"
+      },
+      "discriminant": "permits_month_in_part",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_a_suspended_day_leaves_the_month[one-day-autoscuole-unasca]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_a_suspended_day_leaves_the_month[to-the-10th-autoscuole-unasca]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_a_suspended_day_leaves_the_month[to-the-19th-autoscuole-unasca]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_the_month_of_the_hire[10-hours0-autoscuole-unasca]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_the_month_of_the_hire[15-hours1-autoscuole-unasca]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_the_month_of_the_hire[16-hours2-autoscuole-unasca]"
+      ],
+      "remediation": "Our reading: the clause has no rule for a month in part, the 13th, the 14th and the ferie have the more than 15 days. Recheck at the next renewal"
+    },
+    {
       "id": "annual_leave_recall_expenses",
       "institute": "annual_leave",
       "variant": "recall_expenses",

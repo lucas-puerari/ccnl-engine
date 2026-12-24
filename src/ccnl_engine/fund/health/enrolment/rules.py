@@ -12,7 +12,8 @@ not seen and the caller posts the fee.
 A fee owed at the first enrolment only (``EnrolmentFee.first_only``) is not
 charged for a worker an earlier employer enrolled, whom
 ``Employment.funds_joined_before`` states; not stated, the run charges it with
-a notice.
+a notice.  No fee at all is owed for a fund ``Employment.funds_paid_this_year``
+names: the first employer of the year paid it and enrolled the worker.
 
 A fee owed when the firm first joins the fund (``EnrolmentFee.firm_joining``)
 is charged for the staff in the month ``EmployerProfile.funds_joined_on``
@@ -107,6 +108,8 @@ def _due(fund: ContractualFund, ctx: RunContext, joined: date | None) -> Decimal
     if (joined.year, joined.month) != (day.year, day.month):
         return _ZERO
     if fee.first_only and fund.code in (ctx.request.funds_joined_before or ()):
+        return _ZERO
+    if fund.code in (ctx.request.funds_paid_this_year or ()):
         return _ZERO
     weekly, full = ctx.request.weekly_hours, ctx.request.full_time_weekly_hours
     series = fee.employer
