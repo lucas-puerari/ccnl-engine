@@ -1,0 +1,117 @@
+"""Informatica PMI (Unimatica): the fixed pay, the ferie and the flex benefits.
+
+Renewal of 8 April 2025, corrected on 14 April 2025 (CNEL 216350, p. 12): the
+minimi of each level from 1 January 2025, 2026 and 2027.  Contingenza of annex
+24 and the EDR of 10.33 complete the month:
+
+- level 5 in 2026: 1,529.38 + 525.47 + 10.33 = 2,065.18;
+- quadro in 2026: 2,242.26 + 541.65 + 10.33 = 2,794.24.  The 51.65 of the
+  "Norma transitoria per il settore grafico-editoriale" (art. 88) are only of
+  the quadri of that sector "in forza al 16 marzo 1993".
+
+Art. 69 (agreement of 9 July 2018, p. 80): 175 hours and 30 minutes of ferie a
+year, 175.5 / 169 = 27 / 26 of a month.
+Art. 10 bis (renewal of 2025, p. 5): flex benefits of 258 "a partire dal mese
+di febbraio di ogni singolo anno", 300 for 2025, 2026 and 2027, "superato il
+periodo di prova", "non riproporzionabili per i lavoratori part time".
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
+from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+
+_ID = "informatica-pmi-unimatica"
+
+pytestmark = pytest.mark.census("informatica-pmi-unimatica")
+
+#: Level: the minimo signed for 2025, 2026 and 2027, then the contingenza.
+_TABLE = {
+    "Q": ("2154.22", "2242.26", "2286.29", "541.65"),
+    "1": ("2145.64", "2233.33", "2277.18", "539.99"),
+    "2": ("1813.21", "1887.41", "1924.51", "533.19"),
+    "3": ("1692.36", "1761.59", "1796.21", "530.40"),
+    "4": ("1582.75", "1647.36", "1679.67", "528.03"),
+    "5": ("1469.38", "1529.38", "1559.38", "525.47"),
+    "6": ("1354.45", "1407.71", "1434.34", "523.01"),
+    "7": ("1175.24", "1222.46", "1246.07", "519.63"),
+    "8": ("1084.33", "1128.71", "1150.90", "517.35"),
+    "9": ("988.83", "1029.31", "1049.54", "515.40"),
+    "10": ("867.87", "903.38", "921.13", "512.87"),
+}
+
+
+@pytest.mark.parametrize("level", list(_TABLE))
+def test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr(
+    level: str,
+) -> None:
+    """Three dates for each level, no function allowance on any."""
+    *minimi, contingenza = map(Decimal, _TABLE[level])
+    (found,) = (lv for lv in load_ccnl(_ID).levels if lv.code == level)
+
+    assert [
+        found.base_salary.value_at(date(year, 1, 1)) for year in (2025, 2026, 2027)
+    ] == [minimo + contingenza + Decimal("10.33") for minimo in minimi]
+    assert found.fixed_allowances == ()
+
+
+def test_a_quadro_has_no_allowance_of_the_graphic_sector() -> None:
+    """2,794.24 in March 2026, not 2,845.89."""
+    result = commercio_run(ccnl_id=_ID, level_code="Q", category=WorkerCategory.QUADRO)
+
+    amounts = {i.item_id: i.amount for i in result.pay_items}
+    assert amounts["base_salary_2026-03-regular"] == Decimal("2794.24")
+
+
+def test_the_ferie_are_four_weeks_and_a_half() -> None:
+    """175.5 hours of 169: 27 days of the 26 of a month."""
+    work = load_ccnl(_ID).work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+
+    assert work.leave_rules.default_annual_days == Decimal(27)
+    assert Decimal("175.5") / 169 == Decimal(27) / 26
+
+
+@pytest.mark.parametrize(
+    ("month", "worker", "expected"),
+    [
+        pytest.param(2, {}, "300.00", id="february"),
+        pytest.param(3, {}, None, id="not-again-in-march"),
+        pytest.param(
+            2, {"weekly_hours": WeeklyHours(Decimal(20))}, "300.00", id="part-time"
+        ),
+        pytest.param(
+            2,
+            {
+                "employment_period": EmploymentPeriod(
+                    date(2026, 1, 12), probation_until=date(2026, 5, 12)
+                )
+            },
+            None,
+            id="in-probation",
+        ),
+    ],
+)
+def test_the_flex_benefits_of_the_year(
+    month: int, worker: dict[str, object], expected: str | None
+) -> None:
+    """300 whole in February, to who has passed the probation."""
+    result = commercio_run(
+        month=month,
+        ccnl_id=_ID,
+        level_code="5",
+        category=WorkerCategory.IMPIEGATO,
+        full_time_weekly_hours=WeeklyHours(Decimal(39)),
+        **worker,  # type: ignore[arg-type]
+    )
+
+    amounts = {i.item_id: i.amount for i in result.pay_items}
+    paid = amounts.get(f"flexible_benefits_2026-{month:02}-regular_welfare")
+    assert paid == (None if expected is None else Decimal(expected))

@@ -32,9 +32,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 13 verified / 36 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 52 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-14 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Arts. 36, 47 and 105: the renewal of 9 March 2021 (CNEL 133946, pp. 11-12) and the agreement of 9 July 2018 (CNEL 90438, pp. 73, 85), read from the OCR of the scanned PDFs by sha256; the renewal of 8 April 2025 (CNEL 216350) leaves them unchanged. | corrected | Replaced the unsourced overtime rates with the 2022 table; applied night, shift, holiday and travel. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 67 - Riposo settimanale e giorni festivi, PDF p. 110-111. | corrected | Art. 67 letter b) lists the 'giorno del Patrono della località dove ha sede lo stabilimento' and pays a 26th for 'una o più festività di cui alle lettere a) e b)' on a Sunday, unless the day is moved. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Minimi, travel allowance, ferie, overtime of the night-shift staff, premiums of the discontinuous workers, flex benefits, maternity, work injury and notice, read on the signed deposits of 2018, 2021 and 2025 and on the printed edition of 2021. | corrected | Art. 47: the file had the struck rates of the redline, 50/35/20%; the text in force has 30/20/10%. Level 5, March 2026: 23.83 a day instead of 39.72.<br>Art. 69: 175 hours and 30 minutes a year, 27 days of the 26 of a month; the file had 26 without a source.<br>Quadro: the 51.65 of the graphic sector were in the pay: 2,794.24 instead of 2,845.89 in 2026. The other levels match the table signed on 14 April 2025.<br>Art. 36: 61% for the overtime at night and on holidays of the staff of a night shift, 15% for the Sunday and the night of guards, drivers, custodians and porters: the file paid 55% to all.<br>Art. 10 bis: the flex benefits, 300 a year until 2027, were missing.<br>Arts. 53, 71, 74 and 82: the whole pay in the maternity leave and in the work injury and the notice were missing. |
 
 ## Salary table
 
@@ -71,7 +72,7 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `Q` | Quadro — manager, exceptional leadership and innovative thinking (PAR 248 + indennità funzione 51.65) | € 2,889.92 | 2027-01-01 |
+| `Q` | Quadro — manager, exceptional leadership and innovative thinking (PAR 248) | € 2,838.27 | 2027-01-01 |
 | `1` | Livello 1 — top professional, full strategic responsibility (PAR 247) | € 2,827.50 | 2027-01-01 |
 | `2` | Livello 2 — expert professional, strategic solutions, wide autonomy (PAR 209) | € 2,468.03 | 2027-01-01 |
 | `3` | Livello 3 — senior professional, leads in complex environments (PAR 195) | € 2,336.94 | 2027-01-01 |
@@ -305,9 +306,9 @@ Each simplification below is a model limitation of the registry. An open limitat
 ??? note "Coverage notes"
     SCOPE: models the SETTORE INFORMATICO E SERVIZI INNOVATIVI sub-sector of G029 only (levels Q, 1–10). The SETTORE GRAFICO-EDITORIALE and SETTORE CARTARIO-CARTOTECNICO sub-sectors of G029 are NOT modelled here. Applicable to ICT companies covered by Art. 1 of the CCNL.
     
-    SALARY MODEL — CONGLOBATED: base_salary values are the total contractual retribuzione mensile (paga base + contingenza + EDR + indennità di funzione for Q) at each tranche date. Contingenza per level is frozen since 1994 and sourced from Allegato 24 of the G029 CCNL 09/03/2021 PDF. EDR = EUR 10.33 (all levels). Q level includes indennità di funzione = EUR 51.65 introduced from 01/01/2025 (sourced from kitech.it April 2025 tables, component-level breakdown). fixed_allowances is empty for all levels.
+    SALARY MODEL — CONGLOBATED: base_salary values are the total monthly pay at each date: minimo of the table signed on 14 April 2025 (CNEL 216350, p. 12), contingenza of annex 24 of the printed edition of 2021, frozen since 1994, and EDR of EUR 10.33. No level has a function allowance: the EUR 51.65 a month of art. 88 are only of the quadri of the graphic and publishing sector in force on 16 March 1993. fixed_allowances is empty for all levels.
     
-    CONGLOBATED CHECK (non-circular): paga_base values from the April 14 2025 corrected tables (cdltorino.it) plus frozen contingenza (Allegato 24 PDF) plus EDR 10.33 independently sum to the kitech Jan 2026 totals to within EUR 0.01 on all 11 levels. Example at Jan 2026: level 5 paga_base 1529.38 + contingenza 525.47 + EDR 10.33 = 2065.18 (kitech ✓); level 10: 903.38 + 512.87 + 10.33 = 1426.58 (kitech ✓); Q: 2242.26 + 541.65 + 10.33 + 51.65 = 2845.89 (kitech ✓). The kitech values ARE the conglobated total, not paga_base only.
+    CONGLOBATED CHECK: level 5 at 1 January 2026: 1529.38 + 525.47 + 10.33 = 2065.18; level 10: 903.38 + 512.87 + 10.33 = 1426.58; Q: 2242.26 + 541.65 + 10.33 = 2794.24. The table of a private site (kitech, April 2025) agrees on every level but Q, to which it adds the 51.65.
     
     HOURLY DIVISOR = 169. Source: Art. 113 G029 CCNL 2021 PDF ('dal 1° gennaio 2019 si dividerà per 169'). Independent cross-check: contractual weekly hours = 39 h from 01/01/2019 (same Art. text); 39 × 52 / 12 = 169.00 exactly.
     
