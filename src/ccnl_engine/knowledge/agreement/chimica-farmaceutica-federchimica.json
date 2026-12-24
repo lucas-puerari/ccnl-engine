@@ -13019,7 +13019,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "4bf7066b26fbb76e29d9dcd1d301fb18ade6bf44a5ea56a9f7b897cc5f08d37c",
+    "source_hash": "aa32239905767b60a232ece5a2a98d307dafb6945a417c88682d89c9575807da",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14891,7 +14891,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee)."
+        "transformation": "The CCNL names the leave by the hour only among the examples of company projects ('modalità di fruizione oraria dei congedi parentali', text of 2019, p. 150). It sets no rule on it, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf, sha256 00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee; https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf, sha256 614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519)."
       }
     },
     "subsector_rules": {

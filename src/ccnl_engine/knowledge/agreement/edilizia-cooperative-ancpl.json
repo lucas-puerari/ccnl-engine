@@ -3831,7 +3831,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "a260ea81283090533c153c52553958b534a92286b77cadae1312a1dc900e385c",
+    "source_hash": "2ac72984029c9942cd225835cd171d09449e4c7574f514dd99e599407317de2f",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4696,7 +4696,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.filcacisl.it/sindacato/wp-content/uploads/2025/02/20250221_Verbale-accordo-rinnovo-c-1-1.pdf, sha256 f8c32f93abfee56487fc0a7836227c511ff00cd72a5a2ea7f2edc18fa013aa9f; https://www.filcacisl.it/sindacato/wp-content/uploads/2022/03/Rinnovo-VERBALE-DI-ACCORDO-3.03.22.pdf, sha256 991f45388abec08e10c394f6673f0efc364348793bc9de342f6ad1aa75ef561b; https://www.filcacisl.it/sindacato/wp-content/uploads/2018/07/VerbaleAccordoCCNLEdilizia2018.pdf, sha256 303ed5af405a55d9a9fd7ce5d6c6654e4367cc5f5a10ca6708eac2af293ab9e5; https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/Edili.pdf, sha256 b3f8eed4b76596cef5dcec0b76c67d71bb7f278d29c700e533c4f6ebadfa3d32; https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/VERBALE-DI-ACCORDO-CCNL-COOPERATIVE.pdf, sha256 0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748; https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf, sha256 99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a)."
       }
     },
     "sunday_holidays": {

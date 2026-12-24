@@ -4648,7 +4648,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "b860ab6288e69e919cf49d6375196c6cc02df67aca9489c3862b637b8e13636a",
+    "source_hash": "882510afbf9056b78e49eb95ea9558de6dccb52d615bccb2e934a016ced1f601",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6528,7 +6528,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf, sha256 9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf)."
       }
     },
     "travel_allowance": {
