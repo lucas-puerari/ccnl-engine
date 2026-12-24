@@ -28,18 +28,17 @@ from ccnl_engine.absence.month.rules import (
     span_days,
     whole_month_pay,
 )
+from ccnl_engine.absence.part_time.rules import absence_notices
 from ccnl_engine.absence.policies import (
     RULE_PATH,
     absence_decision,
+    day_base,
     paid_share_of,
     resolve_absence,
     unpaid_part,
     verified_rules,
 )
-from ccnl_engine.decision.models import (
-    CalculationDecision,
-    CalculationStatus,
-)
+from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.types import present
 from ccnl_engine.working_time.hourly.components import SENIORITY
@@ -143,8 +142,7 @@ def _by_quota(
     worked: Decimal | int = payable(
         set(month) - touched(derived.values(), absent, month), method, week
     )
-    one = next(iter(quotas.values()))
-    divided = _quota_pay(one, terms)
+    divided = _quota_pay(next(iter(quotas.values())), terms)
     amounts = tuple(
         money(q.amount * (1 - paid_share_of(derived[i], terms)))
         for i, q in quotas.items()
@@ -157,7 +155,13 @@ def _by_quota(
         hours = _ZERO
     most = MonthLimit(
         pay=divided,
-        quota=day_quota(one, rules, terms, first),
+        quota=day_quota(
+            day_base(next(iter(derived.values())), terms, rules),
+            rules,
+            terms,
+            first,
+            in_days=any(e.working_days is not None for e in derived.values()),
+        ),
         month=payable(month, method, week),
         left=left,
         worked=worked,
@@ -276,12 +280,12 @@ def priced_absence(
         terms: The terms of the run, with the ``deduction`` of the event.
 
     Returns:
-        The event, its decision (none for the caller's rate) and its notice.
+        The event, its decision (none for the caller's rate) and its notices.
     """
     if event.hourly_rate is not None:
         return unpaid_part(event, terms, event.hourly_rate), (), ()
     found = terms.deduction
-    notices = () if found is None or found.notice is None else (found.notice,)
+    notices = absence_notices(event, terms)
     if found is not None and found.amount is not None:
         settled = replace(event, hourly_rate=found.amount / event.hours)
         gross = -money(event.hours * present(settled.hourly_rate))

@@ -23,9 +23,11 @@ The engine derives it only when the absence rule is ``verified``: a rule
 taken by analogy (``derived``, the metalmeccanici read the 1/26 of a
 festività falling on a Sunday) leaves the rate to the caller.  Not derived
 either: an absence of hours under another daily rule, unless the rule deducts
-it at the hourly quota (``hours_at_hourly_quota``), and the days of a part-time
-worker, whose day is not a 26th of the full-time month.  Every refusal names
-its reason.
+it at the hourly quota (``hours_at_hourly_quota``), and the days of a vertical
+part time, fewer than those the divisor counts.  Every refusal names its reason.
+
+The day of a horizontal part-timer is the same share of the month, of the pay at
+his hours (:mod:`~ccnl_engine.absence.part_time.rules`).
 
 A benefit in kind of the global pay is not cash the run paid: the deduction
 leaves it out, and the days without pay take its value off the TFR base
@@ -60,6 +62,7 @@ __all__ = [
     "RULE_PATH",
     "AbsenceQuota",
     "absence_decision",
+    "day_base",
     "paid_share_of",
     "resolve_absence",
     "unpaid_part",
@@ -158,6 +161,20 @@ def _pay_divided(
     return base.without(in_kind(terms.chain))
 
 
+def day_base(
+    event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
+) -> HourlyBase:
+    """Return the monthly pay a whole day of ``event`` divides.
+
+    Returns:
+        The pay an absence divides, of a whole month at the hours of the worker
+        for a part-timer.
+    """
+    if terms.part_time:
+        terms = replace(terms, chain=terms.month_chain)
+    return _pay_divided(event, terms, rules)
+
+
 def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     """Return the CCNL deduction of an absence without ``hourly_rate``.
 
@@ -176,7 +193,8 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     if isinstance(units, str | Unstated):
         reject_underived(_FIELD, _FEATURE, day, units, _WHOLE_MONTH)
     count, days = units
-    base = _pay_divided(event, terms, rules)
+    whole = event.working_days is not None and days is not None
+    base = (day_base if whole else _pay_divided)(event, terms, rules)
     if days is None:
         return AbsenceQuota(
             money(count * base.rate),
