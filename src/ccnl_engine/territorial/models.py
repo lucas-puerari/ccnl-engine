@@ -17,8 +17,10 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 
 from ccnl_engine.agreement.validity.rules import TimeSeries  # noqa: TC001
 from ccnl_engine.employment.category.models import WorkerCategory  # noqa: TC001
+from ccnl_engine.fund.health.floor.models import FundFloor  # noqa: TC001
 from ccnl_engine.provenance.source.models import SourceDocument  # noqa: TC001
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+from ccnl_engine.territorial.percentage.models import CountedAllowance  # noqa: TC001
 
 __all__ = ["CallerStated", "ElementKind", "TerritorialElement", "TerritorialTable"]
 
@@ -55,6 +57,9 @@ class TerritorialElement(BaseModel):
             reads besides the base salary (``CONTINGENZA``, ``EDR``, ``its``);
             an hourly allowance counts with the amount the run pays on the
             hours stated.
+        rate_individual: Whether a fund rate reads the individual elements of
+            the worker too, as a base of the "paga base di fatto" does.
+        floor: The least employer share of a fund for each worker and month.
         tfr_relevant: Whether an allowance enters the TFR base.
         percentage_base: Whether an allowance joins the base of the hourly
             percentages of the CCNL that count territorial elements
@@ -95,6 +100,8 @@ class TerritorialElement(BaseModel):
     employer_rate: TimeSeries | None = None
     employee_rate: TimeSeries | None = None
     rate_allowances: frozenset[str] = frozenset()
+    rate_individual: bool = False
+    floor: FundFloor | None = None
     tfr_relevant: bool = True
     percentage_base: bool = False
     extra_months: bool = False
@@ -184,6 +191,8 @@ class TerritorialTable(BaseModel):
         caller_stated: Elements of the province no signed document read
             states an amount of: the employer states them, and a run that
             does not is noticed.
+        counted_allowances: Fixed allowances of the CCNL the province counts in
+            its hourly percentages beyond those the CCNL names.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -195,6 +204,7 @@ class TerritorialTable(BaseModel):
     sources: tuple[SourceDocument, ...] = Field(min_length=1)
     elements: tuple[TerritorialElement, ...] = Field(min_length=1)
     caller_stated: tuple[CallerStated, ...] = ()
+    counted_allowances: tuple[CountedAllowance, ...] = ()
 
     @model_validator(mode="after")
     def _check_table(self) -> Self:
