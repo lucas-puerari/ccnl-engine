@@ -470,6 +470,31 @@
         "findings": [
           "The apprentice for quadro counted the quadro as a level above the 6th: the second period paid the whole minimum of the destination. The table has a row for level 2 and the file had no track for it."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 37, PDF p. 71, and arts. 10 and 11, p. 38; renewal of 2025, p. 17 (page images); art. 39, p. 72 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+          }
+        ],
+        "findings": [
+          "Overtime on a holiday was 50%: 60%.",
+          "Overtime on a Sunday was that of a working day: 60%.",
+          "Overtime on a holiday at night had no rate and was refused: 65%.",
+          "The hour held the indennità di funzione of the quadri, which art. 39 c. 3 does not list.",
+          "30% and 50% match."
+        ]
       }
     ]
   },
@@ -1745,7 +1770,7 @@
     "source": "https://www.lavoro-economia.it/?c=9",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "c0fde1be8d2c340e322ad74af787d20dc10736ddfe4652d7194d8708f480c6e6",
+    "source_hash": "7c13e43629d3e99677cb0094bb47a4785afdad83c9ebac8296d012453510c4ba",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -1754,13 +1779,13 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario diurno feriale",
+          "description": "Straordinario diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2021-01-01",
-                "value": 0.3,
+                "value": "0.30",
                 "provenance": null,
                 "valid_until": null
               }
@@ -1770,33 +1795,42 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "sistemazioni-idraulico-forestali-impiegati",
-                "title": "CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Impiegati)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/?c=9"
+                "document_id": "sistemazioni-idraulico-forestali-impiegati-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "published_on": "2021-12-09",
+                "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
               },
-              "section": "Art. 37 -- Lavoro straordinario, festivo, notturno (a) lavoro straordinario 30%)"
+              "page": "71",
+              "section": "Art. 37 a",
+              "quote": "a) lavoro straordinario 30%"
             },
+            "transformation": "Overtime by day: 30%. The renewal of 2025 goes from art. 36 to art. 38 (p. 17): the article stands.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-11T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Lavoro notturno (22:00-06:00)",
+          "description": "Straordinario notturno, dalle 22 alle 6",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2021-01-01",
-                "value": 0.5,
+                "value": "0.50",
                 "provenance": null,
                 "valid_until": null
               }
@@ -1809,56 +1843,121 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "sistemazioni-idraulico-forestali-impiegati",
-                "title": "CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Impiegati)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/?c=9"
+                "document_id": "sistemazioni-idraulico-forestali-impiegati-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "published_on": "2021-12-09",
+                "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
               },
-              "section": "Art. 37 -- Lavoro straordinario, festivo, notturno (b) lavoro notturno 50%)"
+              "page": "71",
+              "section": "Art. 37 b",
+              "quote": "b) lavoro notturno 50%"
             },
+            "transformation": "Overtime at night: 50%, the higher of the two. The table has no row for it. Adding 30% and 50% is the other reading (80%), but where the table joins two cases it pays less than the sum: 60% for the overtime of a holiday, 65% for its night.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-11T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Lavoro festivo",
+          "description": "Straordinario festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2021-01-01",
-                "value": 0.5,
+                "value": "0.60",
                 "provenance": null,
                 "valid_until": null
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "sistemazioni-idraulico-forestali-impiegati",
-                "title": "CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Impiegati)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/?c=9"
+                "document_id": "sistemazioni-idraulico-forestali-impiegati-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "published_on": "2021-12-09",
+                "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
               },
-              "section": "Art. 37 -- Lavoro straordinario, festivo, notturno (c) lavoro festivo 50%)"
+              "page": "71",
+              "section": "Art. 37 d",
+              "quote": "d) lavoro straordinario festivo 60%"
             },
+            "transformation": "Overtime on a holiday: 60%; the 50% held before is that of the ordinary hours. By art. 11 (p. 38) 'sono considerati giorni festivi tutte le domeniche', also with the rest on another day (art. 10). The renewal of 2025 goes from art. 36 to art. 38 (p. 17): the article stands.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-11T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario festivo notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "sistemazioni-idraulico-forestali-impiegati-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "published_on": "2021-12-09",
+                "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+              },
+              "page": "71",
+              "section": "Art. 37 e",
+              "quote": "e) lavoro festivo notturno 65%"
+            },
+            "transformation": "Night on a holiday or a Sunday: 65%. It had no rate and was refused.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true
         }
       ],
       "supplement_bands": [
@@ -2000,7 +2099,7 @@
           "section": "Art. 39, commi 3-5",
           "quote": "26 e quella oraria per 169."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. Art. 37 takes the elements of the third comma of art. 39 (p. 72): minimo conglobato, stipendio integrativo and aumenti periodici. The indennità di funzione of the quadri is not among them.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -2010,6 +2109,39 @@
           "verified_at": "2026-12-04T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-04-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements"
+        }
+      },
+      "hourly_base_excluded": [
+        "IND_FUNZIONE"
+      ],
+      "individual_elements": {
+        "in_hourly_base": "excluded",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "sistemazioni-idraulico-forestali-impiegati-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+              "published_on": "2021-12-09",
+              "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+            },
+            "page": "72",
+            "section": "Art. 39 c. 3",
+            "quote": "La retribuzione degli impiegati è pertanto così composta: • minimo contrattuale nazionale conglobato; • stipendio integrativo; • aumenti periodici di anzianità."
+          },
+          "transformation": "Art. 37 names these elements alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:27:11Z",
+            "effective_from": "2021-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:27:11Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-overtime-rates"
+          }
         }
       }
     },
