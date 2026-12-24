@@ -635,6 +635,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -650,7 +651,7 @@
             "section": "Art. 18 cc. 1, 3-4 - E.Bi.Di.M.",
             "quote": "Il contributo da destinare in favore di E.Bi.Di.M. è stabilito nella misura dello 0,10% a carico dell’azienda e dello 0,05% a carico del lavoratore su paga base e contingenza, per quattordici mensilità. [...] non assorbibile, di importo pari allo 0,30% di paga base e contingenza. 4. L’importo dell’EDR è corrisposto per 14 mensilità e rientra nella retribuzione di fatto di cui all’art. 191 del CCNL."
           },
-          "transformation": "0.10% from the employer and 0.05% from the worker of paga base and contingenza on 14 months; an employer that does not pay owes the worker an EDR of 0.30% of paga base and contingenza on 14 months, in the retribuzione di fatto (TFR).",
+          "transformation": "0.10% from the employer and 0.05% from the worker of paga base and contingenza on 14 months; an employer that does not pay owes the worker an EDR of 0.30% of paga base and contingenza on 14 months, in the retribuzione di fatto (TFR). The element of an employer that does not pay is of the retribuzione di fatto of art. 191 by the words of the clause: it is an element of the monthly pay (alternative_in_pay), so the daily and hourly quotas, the notice, the extra months and the residual leave hold it.",
           "note": "From the first period of the file (1 April 2023); the TFR relevance of the elements is art. 191 (retribuzione di fatto) with art. 233 c. 3, which leaves out only the contributions of artt. 19, 20 and 95.",
           "extraction": {
             "method": "ai",
@@ -674,7 +675,9 @@
           "IV",
           "V",
           "VI",
-          "VII"
+          "VII",
+          "OV1",
+          "OV2"
         ],
         "permanent_only": true,
         "employer": {
@@ -720,6 +723,8 @@
         "alternative_extra_months": true,
         "alternative_tfr": true,
         "suspended_in_unpaid_leave": true,
+        "alternative_in_pay": true,
+        "apprentices_permanent": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -735,7 +740,7 @@
             "section": "Art. 19 cc. 2-4, 7 - Fondo EST",
             "quote": "assunti a tempo indeterminato con contratto a tempo pieno e a tempo parziale, ad esclusione dei Quadri [...] a) Un contributo obbligatorio a carico dell’azienda pari a 10,00 euro mensili, sia per il personale assunto a tempo pieno sia per quello assunto a tempo parziale; b) Un contributo obbligatorio a carico del lavoratore pari a 2,00 euro mensili. [...] A decorrere dal 1° aprile 2025 [...] incrementato di euro 3,00 mensili, a carico del datore di lavoro. [...] assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all’art. 191 del CCNL."
           },
-          "transformation": "Permanent workers of levels I-VII, full or part time: EUR 10 a month from the employer (13 from 1 April 2025) and 2 from the worker, the 10% INPS solidarity contribution on the employer share; an employer that does not pay owes an element of EUR 16 on 14 months. The one-off EUR 30 of a first enrolment is not modelled. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them.",
+          "transformation": "Permanent workers of levels I-VII, full or part time: EUR 10 a month from the employer (13 from 1 April 2025) and 2 from the worker, the 10% INPS solidarity contribution on the employer share; an employer that does not pay owes an element of EUR 16 on 14 months. The one-off EUR 30 of a first enrolment is not modelled. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. Art. 19 c. 2 leaves out the quadri alone ('ad esclusione dei Quadri'): the operatori di vendita are enrolled, and the apprentices with them (art. 49 c. 1, PDF p. 24: 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo'). The element of an employer that does not pay is of the retribuzione di fatto of art. 191 by the words of the clause: it is an element of the monthly pay (alternative_in_pay), so the daily and hourly quotas, the notice, the extra months and the residual leave hold it.",
           "note": "From the first period of the file (1 April 2023); the TFR relevance of the elements is art. 191 (retribuzione di fatto) with art. 233 c. 3, which leaves out only the contributions of artt. 19, 20 and 95.",
           "extraction": {
             "method": "ai",
@@ -802,6 +807,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -817,7 +823,7 @@
             "section": "Art. 20 cc. 2-5, 7 - Cassa QuAS",
             "quote": "con qualifica di Quadro [...] il contributo obbligatorio è pari a euro 350,00 a carico del datore di lavoro e di euro 56,00 a carico del lavoratore [...] A decorrere dal 1° gennaio 2025 [...] incrementato di euro 20,00 a carico del datore di lavoro [...] A decorrere dal 1° gennaio 2026 [...] incrementato di euro 20,00 [...] assorbibile di importo pari ad euro 37,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto"
           },
-          "transformation": "Quadri: EUR 350 a year from the employer (370 from 2025, 390 from 2026) and 56 from the worker, charged a twelfth a month; an employer that does not pay owes an element of EUR 37 on 14 months. The one-off fee of a first enrolment is not modelled.",
+          "transformation": "Quadri: EUR 350 a year from the employer (370 from 2025, 390 from 2026) and 56 from the worker, charged a twelfth a month; an employer that does not pay owes an element of EUR 37 on 14 months. The one-off fee of a first enrolment is not modelled. The element of an employer that does not pay is of the retribuzione di fatto of art. 191 by the words of the clause: it is an element of the monthly pay (alternative_in_pay), so the daily and hourly quotas, the notice, the extra months and the residual leave hold it.",
           "note": "From the first period of the file (1 April 2023); the TFR relevance of the elements is art. 191 (retribuzione di fatto) with art. 233 c. 3, which leaves out only the contributions of artt. 19, 20 and 95.",
           "extraction": {
             "method": "ai",
@@ -4517,15 +4523,39 @@
         },
         {
           "months_from": 18,
-          "months_until": 36,
-          "levels_below": 1
-        },
-        {
-          "months_from": 36,
           "months_until": null,
-          "levels_below": 0
+          "levels_below": 1
         }
-      ]
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+            "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+            "kind": "associazione",
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "published_on": "2025-09-29",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          "page": "24",
+          "section": "Art. 46 cc. 2-3 - Livelli di inquadramento professionale e trattamento economico",
+          "quote": "2. 2 livelli inferiori a quello in cui è inquadrata la mansione professionale per cui è svolto l’apprendistato per la prima metà del periodo di apprendistato 3. 1 livello inferiore a quello in cui è inquadrata la mansione professionale per cui è svolto l’apprendistato per la seconda metà del periodo di apprendistato."
+        },
+        "transformation": "36 months for the destinations II-V (art. 57, PDF p. 25): two levels below for 18 months, one below for the other 18. Art. 42 c. 2 (PDF p. 23): 'La malattia, l’infortunio o altre cause di sospensione involontaria del rapporto superiore a 30 giorni consecutivi comportano la proroga del termine di scadenza del contratto di apprendistato': each involuntary suspension of more than 30 consecutive days (Apprentice.suspension_days) moves the end of the training by its whole length, and until then the apprentice stays at the last level of the track. The clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (the text does not say; the other reading would delay the higher level).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T17:02:02Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T17:02:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -4536,15 +4566,44 @@
       "periods": [
         {
           "months_from": 0,
-          "months_until": 24,
+          "months_until": 12,
           "levels_below": 1
         },
         {
-          "months_from": 24,
+          "months_from": 12,
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 30,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+            "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+            "kind": "associazione",
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "published_on": "2025-09-29",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          "page": "24",
+          "section": "Art. 46 c. 5 - Livelli di inquadramento professionale e trattamento economico",
+          "quote": "5. Per gli apprendisti assunti per l’acquisizione delle qualifiche e mansioni comprese nel sesto livello di inquadramento, l’inquadramento stesso e il conseguente trattamento economico sono al settimo livello per la prima metà della durata del rapporto di apprendistato."
+        },
+        "transformation": "24 months for the destination VI (art. 57, PDF p. 25): level VII for 12 months, then VI. The clause names the seventh level for the first half alone; the other reading, the general 'un livello inferiore' of c. 3 for the second half too, would pay VII throughout and leave the words 'per la prima metà' without effect. Art. 42 c. 2 (PDF p. 23): 'La malattia, l’infortunio o altre cause di sospensione involontaria del rapporto superiore a 30 giorni consecutivi comportano la proroga del termine di scadenza del contratto di apprendistato': each involuntary suspension of more than 30 consecutive days (Apprentice.suspension_days) moves the end of the training by its whole length, and until then the apprentice stays at the last level of the track. The clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (the text does not say; the other reading would delay the higher level).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T17:02:02Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T17:02:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -4561,15 +4620,12 @@
         },
         {
           "months_from": 24,
-          "months_until": 48,
-          "levels_below": 1
-        },
-        {
-          "months_from": 48,
           "months_until": null,
-          "levels_below": 0
+          "levels_below": 1
         }
       ],
+      "training_months": 48,
+      "suspension_extension_over_days": 30,
       "provenance": {
         "status": "derived",
         "location": {
@@ -4585,7 +4641,7 @@
           "section": "Art. 46, Livelli di inquadramento professionale e trattamento economico; Art. 61, Qualifiche con durata fino a 5 anni, Tabella B",
           "quote": "2 livelli inferiori a quello in cui è inquadrata la mansione professionale per cui è svolto l’apprendistato per la prima metà del periodo di apprendistato [...] 1 livello inferiore [...] per la seconda metà [...] le Parti individuano nella seguente Tabella B le figure professionali per le quali prevedono una durata fino a 48 mesi [...] 48 mesi [...] inquadramento finale al III livello [...] inquadramento finale al II livello"
         },
-        "transformation": "48 months for the Tabella B profiles ending at level II (estimatore nelle aziende di arte e antichità, collaudatore e/o accettatore) and at level III (macellaio specializzato provetto, disegnatore tecnico, figurista, vetrinista, the operai specializzati provetti of maintenance and non-food warehouses, the tecnici riparatori): two levels below the destination for 24 months, one below for 24 more; selected by Apprentice.track.",
+        "transformation": "48 months for the Tabella B profiles ending at level II (estimatore nelle aziende di arte e antichità, collaudatore e/o accettatore) and at level III (macellaio specializzato provetto, disegnatore tecnico, figurista, vetrinista, the operai specializzati provetti of maintenance and non-food warehouses, the tecnici riparatori): two levels below the destination for 24 months, one below for 24 more; selected by Apprentice.track. Art. 42 c. 2 (PDF p. 23): 'La malattia, l’infortunio o altre cause di sospensione involontaria del rapporto superiore a 30 giorni consecutivi comportano la proroga del termine di scadenza del contratto di apprendistato': each involuntary suspension of more than 30 consecutive days (Apprentice.suspension_days) moves the end of the training by its whole length, and until then the apprentice stays at the last level of the track. The clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (the text does not say; the other reading would delay the higher level).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4609,15 +4665,12 @@
         },
         {
           "months_from": 21,
-          "months_until": 42,
-          "levels_below": 1
-        },
-        {
-          "months_from": 42,
           "months_until": null,
-          "levels_below": 0
+          "levels_below": 1
         }
       ],
+      "training_months": 42,
+      "suspension_extension_over_days": 30,
       "provenance": {
         "status": "derived",
         "location": {
@@ -4633,7 +4686,7 @@
           "section": "Art. 46, Livelli di inquadramento professionale e trattamento economico; Art. 61, Qualifiche con durata fino a 5 anni, Tabella B",
           "quote": "2 livelli inferiori a quello in cui è inquadrata la mansione professionale per cui è svolto l’apprendistato per la prima metà del periodo di apprendistato [...] 1 livello inferiore [...] per la seconda metà [...] le Parti individuano nella seguente Tabella B le figure professionali per le quali prevedono una durata fino a 48 mesi [...] specialista di macelleria, gastronomia, salumeria, pescheria, formaggi, pasticceria, anche con funzioni di vendita 42 mesi [...] inquadramento finale al IV livello"
         },
-        "transformation": "42 months for the Tabella B profiles ending at level IV (specialista di macelleria, gastronomia, salumeria, pescheria, formaggi, pasticceria): two levels below the destination for 21 months, one below for 21 more; selected by Apprentice.track.",
+        "transformation": "42 months for the Tabella B profiles ending at level IV (specialista di macelleria, gastronomia, salumeria, pescheria, formaggi, pasticceria): two levels below the destination for 21 months, one below for 21 more; selected by Apprentice.track. Art. 42 c. 2 (PDF p. 23): 'La malattia, l’infortunio o altre cause di sospensione involontaria del rapporto superiore a 30 giorni consecutivi comportano la proroga del termine di scadenza del contratto di apprendistato': each involuntary suspension of more than 30 consecutive days (Apprentice.suspension_days) moves the end of the training by its whole length, and until then the apprentice stays at the last level of the track. The clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (the text does not say; the other reading would delay the higher level).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4651,7 +4704,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "ac7b17c5d6f6c34f5276316c2b5017cf3ad86fb0a093d4c55c5c0f8bb397ba8a",
+    "source_hash": "2d48257fd5f1507d120f2bc589045c3935fea461259ba65a7b2c7f899cb6811a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5443,6 +5496,7 @@
             ]
           },
           "hours_paid_apart": true,
+          "tfr": "excluded",
           "provenance": {
             "status": "verified",
             "location": {
@@ -5585,9 +5639,10 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         },
-        "transformation": "A late arrival, an absence of hours: art. 220 (PDF p. 62), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 194, the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 193, as art. 219 deducts 'tante quote giornaliere della retribuzione di fatto'."
+        "transformation": "A late arrival, an absence of hours: art. 220 (PDF p. 62), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 194, the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 193, as art. 219 deducts 'tante quote giornaliere della retribuzione di fatto'. Each day of absence deducts 1/26 in a month of 27 working days too: art. 193 (PDF p. 58) sets the quota 'in tutti i casi', with 'l’equivalenza di trattamento sia per le trattenute sia per il pagamento delle giornate lavorative' (Chiarimento a verbale). Art. 219 c. 3 (PDF p. 62) deducts 'tante quote giornaliere della retribuzione di fatto di cui all’art. 191 quante sono le giornate di assenza' for the unjustified absences: that it holds for the others is our reading. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.). The other reading deducts 26/26 for 26 days of absence out of 27 and pays nothing for the day worked."
       },
-      "hours_at_hourly_quota": true
+      "hours_at_hourly_quota": true,
+      "quota_per_absent_day": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -5626,6 +5681,7 @@
       "termination": {
         "ferie_divisor": "26",
         "permits_hourly": true,
+        "ferie_in_tfr": false,
         "provenance": {
           "status": "verified",
           "location": {
@@ -5651,7 +5707,7 @@
             "verification_status": "verified",
             "review_id": "2026-10-31-ai-leave-termination"
           },
-          "transformation": "Ferie: residual days x monthly pay / 26, as quoted. Permits: residual hours x monthly pay / 168, the hourly divisor of Art. 194 (p. 58) for a 40-hour week; Art. 141 c.6 (p. 44) pays the permits not taken in the year 'con la retribuzione di fatto di cui all’art. 191 in atto al momento della scadenza', and paying the residual hours at the end of the employment at that hourly pay is the reading adopted, as for Commercio. The ferie and permits it pays accrue under Artt. 141 and 145 (work_rules.leave_rules)."
+          "transformation": "Ferie: residual days x monthly pay / 26, as quoted. Permits: residual hours x monthly pay / 168, the hourly divisor of Art. 194 (p. 58) for a 40-hour week; Art. 141 c.6 (p. 44) pays the permits not taken in the year 'con la retribuzione di fatto di cui all’art. 191 in atto al momento della scadenza', and paying the residual hours at the end of the employment at that hourly pay is the reading adopted, as for Commercio. The ferie and permits it pays accrue under Artt. 141 and 145 (work_rules.leave_rules). The indemnity of the ferie stays out of the TFR base (ferie_in_tfr false): art. 233 c. 3 (PDF p. 64) excludes from the yearly pay of the TFR 'L’indennità sostitutiva di ferie di cui all’art. 142'. That of the permits is not in its list and enters the base."
         }
       },
       "ferie_accrual": {
@@ -5839,34 +5895,6 @@
               "transformation": "Share 0 for the first 24 months, 0.5 from 24 months, 1 from 48 months: the clause grants 50% after two years and 100% after four and nothing before two years. A month accrues at the share in force on its last day. The count from the first hire of an apprenticeship or a fixed term converted to open-ended (c.9) is not modelled: the employment start is the hire."
             }
           },
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
-                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
-                "kind": "associazione",
-                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
-                "published_on": "2025-09-29",
-                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
-              },
-              "page": "44",
-              "section": "Art. 141 cc.3-4 - Permessi retribuiti",
-              "quote": "per complessive 56 ore annuali(4) per le aziende fino a 15 dipendenti. 4. Per le aziende con più di 15 dipendenti i permessi individuali retribuiti sono incrementati di 16 ore(5)."
-            },
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-31T17:00:00Z",
-              "effective_from": "2023-04-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-31T17:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-10-31-ai-leave-accrual"
-            },
-            "note": "56 hours a year up to 15 employees, 72 above (EmployerProfile.headcount). Part time: the hours in proportion to the weekly hours.",
-            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 187 c. 1 (PDF p. 56): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 141 c. 7, PDF p. 45) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the parties read the 13th and the 14th through it (notes 8 and 9, p. 59). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
-          },
           "week_absorption": [
             {
               "weekly_hours": "39",
@@ -5955,7 +5983,39 @@
                 }
               }
             }
-          ]
+          ],
+          "apprentice_shares": [
+            "0",
+            "0.5"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "44",
+              "section": "Art. 141 cc.3-4 - Permessi retribuiti",
+              "quote": "per complessive 56 ore annuali(4) per le aziende fino a 15 dipendenti. 4. Per le aziende con più di 15 dipendenti i permessi individuali retribuiti sono incrementati di 16 ore(5)."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-10-31T17:00:00Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-31T17:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-10-31-ai-leave-accrual"
+            },
+            "note": "56 hours a year up to 15 employees, 72 above (EmployerProfile.headcount). Part time: the hours in proportion to the weekly hours.",
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 187 c. 1 (PDF p. 56): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 141 c. 7, PDF p. 45) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the parties read the 13th and the 14th through it (notes 8 and 9, p. 59). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. An apprentice accrues the ROL of art. 141 cc. 3-4 at 0 in the first half of the apprenticeship and at 50% in the second (art. 45 c. 2, PDF p. 24: 'le ulteriori ore di permesso di cui ai commi terzo e quarto del medesimo art. 141 verranno riconosciute in misura pari al 50% decorso un periodo pari alla metà della durata del contratto e in misura pari al 100% dal termine del periodo di apprendistato'): apprentice_shares, the half read from the under-classification track; the ex festività of c. 1 in full."
+          }
         }
       ],
       "permit_deadline": {
@@ -6008,7 +6068,7 @@
           "section": "Art. 170 c. 1 b), c. 2, c. 6; Art. 169 (p. 51)",
           "quote": "2) 75% (settantacinque per cento) per i giorni dal 4° al 20°; [...] 100% per i primi due eventi di malattia, al 66% per il terzo evento ed al 50% per il quarto evento, [...] il lavoratore non in prova ha diritto alla conservazione del posto per un periodo massimo di 180 giorni in un anno solare"
         },
-        "transformation": "Integration to 100% of the net daily pay for days 1-3, 75% for days 4-20, 100% from day 21; the carenza is paid 100% for the first two events of the calendar year, 66% for the third, 50% for the fourth, 0 after (c. 2; the events exempt under c. 3 are an input, SicknessEpisode.short_absence_exempt); apprentices excluded (c. 6); comporto of 180 days in the 365 days that end on the sick day (Art. 169) as comporto_windows with window_days 365.",
+        "transformation": "Integration to 100% of the net daily pay for days 1-3, 75% for days 4-20, 100% from day 21; the carenza is paid 100% for the first two events of the calendar year, 66% for the third, 50% for the fourth, 0 after (c. 2; the events exempt under c. 3 are an input, SicknessEpisode.short_absence_exempt); apprentices excluded (c. 6); comporto of 180 days in the 365 days that end on the sick day (Art. 169) as comporto_windows with window_days 365. Arts. 175 c. 3 and 176 (PDF p. 53): a worker with a 'patologia grave e continuativa che comporti terapie salvavita' may extend the 180 days with an aspettativa, 'i primi 60 giorni del periodo di cui al comma 1 del medesimo art. 175 saranno indennizzati nella misura prevista al n. 3 lett. b) dell’art. 170', the 100% of the net pay: an episode with serious_illness keeps its job and is paid days 181-240 at 100% (serious_comporto_days 240, serious_day_bands); the rest of the aspettativa is unpaid. The 180 and the 240 days are counted over the same 365 days. Art. 78 c. 3 (PDF p. 30): in a vertical or mixed part time the job is kept for a period 'non superiore alla metà delle giornate lavorative concordate fra le parti in un anno solare' (vertical_agreed_share 0.5): with a work pattern the comporto counts the sick days that fall on the agreed working days of the 365 days that end on the sick day against half of all those of the 365. Art. 170 c. 6 (PDF p. 52), integration_follows_indemnity: 'Le indennità a carico del datore di lavoro non sono dovute se l’INPS non corrisponde per qualsiasi motivo l’indennità di cui alla lettera a) del presente articolo; se l’indennità stessa è corrisposta dall’INPS in misura ridotta, il datore di lavoro non è tenuto ad integrare la parte di indennità non corrisposta dall’Istituto': an illness INPS denies has no top-up from the fourth day, and the part INPS does not pay in a hospital stay of a worker without dependants is not made up.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -6023,8 +6083,8 @@
       },
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
       "net_basis": true,
+      "integration_follows_indemnity": true,
       "apprentices_excluded": true,
       "day_bands": [
         {
@@ -6043,9 +6103,57 @@
           "seniority_months_from": 0,
           "window_months": 12,
           "comporto_days": 180,
+          "serious_comporto_days": 240,
           "window_days": 365
         }
       ],
+      "comporto_bands": [
+        {
+          "seniority_months_from": 0,
+          "comporto_days": 180,
+          "serious_comporto_days": 240,
+          "vertical_agreed_share": "0.5"
+        }
+      ],
+      "serious_day_bands": [
+        {
+          "day_from": 181,
+          "day_until": 241,
+          "integration_rate": "1"
+        }
+      ],
+      "holiday": {
+        "rate": "1",
+        "gross_basis": true,
+        "includes_patron_saint": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "53",
+            "section": "Art. 174 - Festività",
+            "quote": "1. Ai sensi della Legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto a un’indennità integrativa di quella a carico rispettivamente dell’INPS e dell’INAIL, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all’art. 191."
+          },
+          "transformation": "The weekday holidays of art. 137 (PDF p. 44), the patron saint day the employer states and 4 October (dichiarazione a verbale of art. 137, L. 151/2025) included, reach the whole daily quota of the gross pay, where the ordinary top-up of art. 170 stops at the measures of the net pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T17:02:02Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T17:02:02Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
+          }
+        }
+      },
       "carenza_by_event": {
         "from_event": 3,
         "rates": [
@@ -6411,6 +6519,27 @@
         "patron"
       ],
       "divisor": "26",
+      "unpaid_in_suspension": [
+        "04-25",
+        "05-01",
+        "06-02",
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "10-04",
+        "11-04",
+        "patron"
+      ],
+      "unpaid_reasons": [
+        "disciplinary_suspension",
+        "unjustified_absence",
+        "imputable_to_worker"
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -6426,7 +6555,7 @@
           "section": "Art. 137 - Festività; Art. 193 - Quota giornaliera",
           "quote": "4. In caso di coincidenza di una delle festività sopra elencate con una domenica, in aggiunta alla retribuzione mensile sarà corrisposto ai lavoratori un ulteriore importo pari alla quota giornaliera della retribuzione di fatto di cui all'art. 191. 5. Per la festività civile del 4 novembre la cui celebrazione è stata spostata alla prima domenica del mese, ai sensi dell'art. 1, secondo comma, della Legge 5 marzo 1977, n. 54, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica. [Dichiarazione a verbale] Le Parti si danno atto che, in caso di entrata in vigore della Legge istitutiva della festività del 4 ottobre - Festa Nazionale di San Francesco d'Assisi Patrono d'Italia, quest'ultima si intende automaticamente recepita quale festività retribuita. [Art. 193] La quota giornaliera della retribuzione, sia normale che di fatto, si ottiene, in tutti i casi, dividendo l'importo mensile per il divisore convenzionale 26"
         },
-        "transformation": "The holidays of art. 137, 4 October once in force (L. 151/2025, from 2026) by the dichiarazione a verbale, on a Sunday, and 4 November on the first Sunday of November: the retribuzione di fatto of art. 191 (every continuing element of the chain) over 26 (art. 193). The patron saint day of the place of work (item 9) is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
+        "transformation": "The holidays of art. 137, 4 October once in force (L. 151/2025, from 2026) by the dichiarazione a verbale, on a Sunday, and 4 November on the first Sunday of November: the retribuzione di fatto of art. 191 (every continuing element of the chain) over 26 (art. 193). The patron saint day of the place of work (item 9) is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota. C. 3 of the same article (PDF p. 44): 'Nulla è dovuto ad alcun titolo al prestatore d’opera [...] nel caso che la festività ricorra in un periodo di sospensione dalla retribuzione e dal servizio in conseguenza di provvedimenti disciplinari o di assenza ingiustificata e comunque derivante da ogni altra causa imputabile al lavoratore stesso' (unpaid_in_suspension, unpaid_reasons: AbsenceEvent.reason disciplinary_suspension, unjustified_absence, imputable_to_worker). It denies any title and reads on 'la festività' without a limit, so it reaches the holiday on a Sunday (c. 4) and the 4 November (c. 5). An absence with another reason, or with none stated, keeps its holiday, and the run says so in a notice.",
         "note": "A patron saint of 4 October on a Sunday is two festività of the list and pays two quotas (general criterion, the worker-favourable reading; one quota, for the single day, is the other reading).",
         "extraction": {
           "method": "ai",
@@ -6471,6 +6600,70 @@
           },
           "transformation": "integration_months 5: the leave of the first two commas, two months before the expected birth and three after it (or one and four, or five after it), in calendar months; no clause says 150 days.",
           "note": "STILL SHORT: the leave also holds the day of the birth and, when the birth is late, the days between the expected and the actual one (c. 1 b), and c. 9 covers them. The five months leave them out, because c. 9 does not cover the extension to seven months of c. 3 and the event cannot say which days are extension. Level IV, 1,823.00 a month, leave from 10 January to 10 June 2026: in June 2.30 is paid for nine days and 0.26 more is owed for each of those days."
+        },
+        "holiday": {
+          "rate": "1",
+          "includes_patron_saint": true,
+          "includes_sundays": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "56",
+              "section": "Art. 183 c. 12 - Festività nel congedo",
+              "quote": "12. Ai sensi della Legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di assenza obbligatoria e facoltativa, la lavoratrice ha diritto a un’indennità integrativa di quella a carico dell’INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% (cento per cento) della quota giornaliera della retribuzione di fatto di cui all’art. 191."
+            },
+            "transformation": "A holiday of the compulsory leave reaches the whole daily quota of the gross retribuzione di fatto, INPS indemnity and ordinary integration of the day included. The clause names the festività of the leave without leaving out the Sundays, so a holiday on a Sunday is topped up to one daily quota (monthly pay / 26); the further quota of art. 137 c. 4 for a listed holiday on a Sunday is paid apart (general criterion, the reading more favourable to the worker). The stated patron saint day and 4 October are covered.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:02:02Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:02:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
+            }
+          }
+        },
+        "parental_holiday": {
+          "rate": "1",
+          "includes_patron_saint": true,
+          "includes_sundays": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "56",
+              "section": "Art. 183 c. 12 - Festività nel congedo",
+              "quote": "12. Ai sensi della Legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di assenza obbligatoria e facoltativa, la lavoratrice ha diritto a un’indennità integrativa di quella a carico dell’INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% (cento per cento) della quota giornaliera della retribuzione di fatto di cui all’art. 191."
+            },
+            "transformation": "A holiday of the optional leave INPS indemnifies reaches the whole daily quota, the INPS indemnity of the day included. The clause names the festività of the leave without leaving out the Sundays, so a holiday on a Sunday is topped up to one daily quota (monthly pay / 26); the further quota of art. 137 c. 4 for a listed holiday on a Sunday is paid apart (general criterion, the reading more favourable to the worker). The stated patron saint day and 4 October are covered.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:02:02Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:02:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
+            }
+          }
         }
       },
       "injury": {
@@ -6500,7 +6693,7 @@
             "verification_status": "verified",
             "review_id": "2026-11-08-gpt-dmo-federdistribuzione-injury-top-up"
           },
-          "transformation": "Art. 172 c. 2 (testo unico 29/9/2025, p. 53): integration of the INAIL indemnity to 60% for the three carenza days, 90% for days 5-20, 100% from day 21, of the net daily pay; the model holds one rate: 90% (exact for days 5-20, 10 points short from day 21). Art. 172 c. 2: 60% for the three carenza days, 90% from the 5th to the 20th day, 100% from the 21st, of the net daily pay, counting the injury day as the first: bands from day 4 and day 20 after the injury."
+          "transformation": "Art. 172 c. 2: 60% for the three carenza days, 90% from the 5th to the 20th day and 100% from the 21st, of the net daily pay, counting the injury day as the first: bands from day 4 and day 20 after the injury. C. 5: 'Per gli apprendisti le misure previste dai punti 2) e 3) del precedente comma sono fissate rispettivamente nell’80% e nel 90%': apprentice_bands at the same offsets; the carenza stays at 60%. C. 3: 'Per il periodo successivo al 180° giorno resta esclusa la maturazione della retribuzione e di tutti gli istituti contrattuali e di Legge': the top-up ends after the 180th day of the injury, the injury day the first, so a last band from day 180 at 0 for workers and apprentices; the INAIL indemnity goes on. From the 181st day the injury accrues no rateo of the 13th and 14th (extra_months_until 180), contractual institutes; the statutory ones still accrue: the four weeks of ferie (art. 10 D.Lgs. 66/2003) and the TFR (art. 2120 c. 3 c.c.). Not modelled: the ferie of the CCNL beyond four weeks, which the clause also excludes, and the seniority, which counts when the employment goes on (c. 4). C. 6: an injury INAIL denies has no top-up and is not a WorkInjuryEvent."
         },
         "net_basis": true,
         "integration_bands": [
@@ -6511,8 +6704,59 @@
           {
             "day_from": 20,
             "rate": "1"
+          },
+          {
+            "day_from": 180,
+            "rate": "0"
           }
-        ]
+        ],
+        "apprentice_bands": [
+          {
+            "day_from": 4,
+            "rate": "0.80"
+          },
+          {
+            "day_from": 20,
+            "rate": "0.90"
+          },
+          {
+            "day_from": 180,
+            "rate": "0"
+          }
+        ],
+        "extra_months_until": 180,
+        "holiday": {
+          "rate": "1",
+          "gross_basis": true,
+          "includes_patron_saint": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "53",
+              "section": "Art. 174 - Festività",
+              "quote": "1. Ai sensi della Legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto a un’indennità integrativa di quella a carico rispettivamente dell’INPS e dell’INAIL, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all’art. 191."
+            },
+            "transformation": "The weekday holidays of art. 137 (PDF p. 44), the patron saint day the employer states and 4 October (dichiarazione a verbale of art. 137, L. 151/2025) included, reach the whole daily quota of the gross pay, where the ordinary top-up of art. 172 stops at the measures of the net pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:02:02Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:02:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
+            }
+          }
+        }
       }
     },
     "parental_hourly": {
@@ -6623,6 +6867,38 @@
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-dmo-federdistribuzione-commission-guarantee"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+            "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+            "kind": "associazione",
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "published_on": "2025-09-29",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          "page": "64",
+          "section": "Art. 233 c. 3 - Trattamento di fine rapporto",
+          "quote": "sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto le seguenti somme: - I rimborsi spese; - Le somme concesse occasionalmente a titolo di «una tantum» gratificazioni straordinarie non contrattuali e simili; - I compensi per lavoro straordinario e per lavoro festivo;"
+        },
+        "transformation": "Overtime is out. Of the premiums on ordinary hours the list names the 'lavoro festivo' alone, so the holiday band (art. 138) is out by its own value; night work (art. 134), Sunday work (art. 136) and the weekly rest day (art. 139) are not in the list, and art. 2120 c. 2 c.c. puts them in when regular.",
+        "note": "Two readings of 'lavoro festivo': the holidays of art. 137, or the Sundays too. Taken the first, the one more favourable to the worker: the contract rules the ordinary work on a Sunday (art. 136) and the work on a holiday (art. 138) apart, and a list that departs from the law is read narrowly.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T17:02:02Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T17:02:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
         }
       }
     },
@@ -7642,6 +7918,44 @@
           "The maternity top-up stopped at 150 days: art. 180 covers the five months of the leave.",
           "The runs from October 2027 did not say that the indennità di vacanza contrattuale of art. 4 may be due.",
           "OPEN, read and not in the data: art. 170 for an illness INPS denies, art. 174 for the holidays in an illness, art. 176 for the 60 paid days of a serious illness past the 180."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 19, 20, 42, 45, 46, 49, 78, 137, 170, 172, 174-176, 183, 193, 219 and 233 of the Testo Unico of 29 September 2025, on the text layer read column by column (PDF pp. 16, 23, 24, 30, 44, 52, 53, 56, 58, 62 and 64).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence",
+          "work_rules.sunday_holidays",
+          "work_rules.leave_rules",
+          "work_rules.supplement_tfr",
+          "apprenticeship",
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "An apprentice to level VI was paid at level VII for the whole 24 months: art. 46 c. 5 says the first half. From month 13 the pay of 2026 is 1,539.70 and was 1,395.89, 143.81 a month less.",
+          "Permits of an apprentice (art. 45 c. 2): the ROL followed the ramp of a qualified worker, none for 24 months, and not the 50% due from half the training: 18 hours less in 2026 for a hire of 1 January 2025 in a firm of more than 15.",
+          "An unpaid absence of 17 days in July 2026 deducted 16/26 at level IV, 1,121.85: art. 193 gives 17/26, 1,191.96. For 26 days of absence out of 27 nothing was left for the day worked.",
+          "A serious illness past the 180 days was unpaid: art. 176 pays the 100% for 60 days, 1,823.00 in July 2026 for an illness from 1 January.",
+          "The weekday holidays in an illness, an injury or a maternity leave stopped at the measure of the day: arts. 174 and 183 c. 12 bring them to the whole quota (21.32 for Easter Monday in an illness, 13.39 in the compulsory and 48.84 in the optional leave for 2 June).",
+          "An illness INPS denies was topped up from the fourth day, 140.23 for two weeks of March 2026: art. 170 c. 6 owes nothing.",
+          "An injured apprentice had the 90% and 100% of a qualified worker: art. 172 c. 5 gives 80% and 90%. The top-up, the 13th and the 14th went on past the 180th day, which c. 3 excludes: 646.23 of the paga base of the 13th for a whole year of injury.",
+          "Two quotas of November 2026, 142.92, were paid in a disciplinary suspension or an unjustified absence: art. 137 c. 3 owes nothing.",
+          "The ferie paid at the end entered the TFR base (151.92 at level IV in March 2026): art. 233 c. 3 leaves them out.",
+          "The element of an omitted fund was paid but left out of the notice, the extra months, the quotas and the residual leave: 36.82 more for the 16.00 of the Fondo EST at a dismissal of 31 March 2026. The operatori di vendita were not in the Fondo EST.",
+          "Declared readings: the quota for each day of absence holds for every unpaid absence; a holiday on a Sunday in the maternity is topped up beside the quota of art. 137; 'lavoro festivo' in the TFR list is the work of a holiday, not of every Sunday."
         ]
       }
     ],
