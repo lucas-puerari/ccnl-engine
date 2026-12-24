@@ -266,11 +266,13 @@
         "section": "Art. 31"
       },
       "discriminant": "licence_suspension (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_licence_suspension in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_unpaid_month_text.py::test_a_month_of_the_leave_pays_nothing[logistica-trasporto-confetra-viaggiante-C3]"
+      ],
+      "remediation": "Recheck art. 31 c. 1 (p. 49) at the next renewal"
     },
     {
       "id": "base_salary_monthly_composition",
@@ -1038,11 +1040,14 @@
         "section": "Art. 20 c. 3"
       },
       "discriminant": "medical (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 20 cc. 3-6 (pp. 42-43): the paid days and the ten paid hours of medical visits leave the pay of the month whole. Open: the unpaid hours of c. 3, because the CCNL deducts an absence by 1/22 a day and an AbsenceEvent of hours alone is refused without the hourly_rate, while art. 61 c. 3 gives it (1/168)"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_a_driver[False]",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_a_driver[True]"
+      ],
+      "remediation": "Recheck art. 20 cc. 3-6 and art. 61 c. 3 at the next renewal. The paid hours and days leave the pay of the month whole; the unpaid hours are deducted at 1/168"
     },
     {
       "id": "paid_leave_new_hire",
@@ -1068,11 +1073,14 @@
         "section": "Art. 36 c. 6"
       },
       "discriminant": "notice_job_search (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 c. 6 (p. 54): 'permessi (retribuiti nel caso di licenziamento) in ragione di 2 ore giornaliere o di 12 ore settimanali per la ricerca di altra occupazione'. The hours of a dismissal leave the pay of the month whole. Open: the unpaid hours of a resignation, because the CCNL deducts an absence by 1/22 a day and an AbsenceEvent of hours alone is refused without the hourly_rate, while art. 61 c. 3 gives it (1/168)"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_a_driver[False]",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_a_driver[True]"
+      ],
+      "remediation": "Recheck art. 36 c. 6 and art. 61 c. 3 at the next renewal. The hours of a dismissal leave the pay of the month whole; those of a resignation are deducted at 1/168"
     },
     {
       "id": "paid_leave_patron_substitute",
@@ -1152,7 +1160,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 41 part II c. 1 (p. 58), up to fifteen employees: 'otto ore annue retribuite per assemblee da tenersi fuori dell’orario di lavoro'. Hours paid on top of the month, at the hourly pay. Open: it needs an event with the hours of assembly held outside the working time and those already paid in the year; the headcount is EmployerProfile.headcount"
+      "remediation": "Art. 41 part II c. 1 (p. 58), up to fifteen employees: 'otto ore annue retribuite per assemblee da tenersi fuori dell’orario di lavoro'. Hours paid on top of the month, at the hourly pay. Open: it needs an event with the hours of assembly held outside the working time; the headcount is EmployerProfile.headcount and the eight hours a year need the hours already paid in the year"
     },
     {
       "id": "part_time_artisan_exception",
@@ -1955,11 +1963,22 @@
         "section": "Art. 6 Rider"
       },
       "discriminant": "rider_excluded (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 6 (p. 26), riders: 'ai quali non spetta l’indennità di trasferta di cui all’art. 62 del CCNL'. Open: the allowance has no exclusion by level, so a TravelAllowanceEvent of a rider without its own daily_amount is paid the band of art. 62 (23.80 a day from 6 to 12 hours)"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[8-I110]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[8-I116]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[8-L110]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[8-L116]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[8-L119]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[20-I110]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[20-I116]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[20-L110]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[20-L116]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[20-L119]"
+      ],
+      "remediation": "Recheck art. 6 (riders) at the next renewal"
     },
     {
       "id": "travel_allowance_waiting",
@@ -2002,11 +2021,13 @@
         "section": "Art. 54 c. 2"
       },
       "discriminant": "addiction (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for unpaid_leave_addiction in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_unpaid_month_text.py::test_a_month_of_the_leave_pays_nothing[logistica-trasporto-confetra-viaggiante-C3]"
+      ],
+      "remediation": "Recheck art. 54 c. 2 (p. 65) at the next renewal"
     },
     {
       "id": "unpaid_leave_family",
@@ -2017,11 +2038,13 @@
         "section": "Art. 21 c. 4"
       },
       "discriminant": "family (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for unpaid_leave_family in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_unpaid_month_text.py::test_a_month_of_the_leave_pays_nothing[logistica-trasporto-confetra-viaggiante-C3]"
+      ],
+      "remediation": "Recheck art. 21 c. 4 (p. 43) at the next renewal"
     },
     {
       "id": "unpaid_leave_rehab",
@@ -2032,11 +2055,13 @@
         "section": "Art. 26 c. 3"
       },
       "discriminant": "rehab (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for unpaid_leave_rehab in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_unpaid_month_text.py::test_a_month_of_the_leave_pays_nothing[logistica-trasporto-confetra-viaggiante-C3]"
+      ],
+      "remediation": "Recheck art. 26 c. 3 (p. 47) at the next renewal"
     },
     {
       "id": "wage_guarantee_delayed_renewal",
@@ -2168,12 +2193,14 @@
         "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
         "section": "Art. 11 c. 1"
       },
-      "discriminant": "driver_weekly (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 11 c. 1 (p. 30): 'L'orario di lavoro ordinario settimanale dei conducenti è di 39 ore'. It bounds the hours and sets no amount: the caller states the hours past the limit as overtime, paid by art. 13"
+      "discriminant": "driver_weekly",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_logistica_travelling"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "working_hours_gh_discontinuous",

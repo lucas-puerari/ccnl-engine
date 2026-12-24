@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.proration.rules import SUNDAY
 from ccnl_engine.sickness.models import SicknessHistory
 
 if TYPE_CHECKING:
@@ -33,11 +34,14 @@ class DailyQuota:
         divisor: Days (``by_26``, ``by_30``, ``by_month_hours``) or hours
             (``by_hourly``) of one monthly pay.
         daily_hours: Hours of one payable day, ``by_hourly`` only.
+        rest_day: ``date.weekday()`` of the weekly rest of the worker, the
+            day of the week without a quota.
     """
 
     method: DailyDivisorMethod
     divisor: Decimal
     daily_hours: Decimal | None = None
+    rest_day: int = SUNDAY
 
 
 @dataclass(frozen=True)

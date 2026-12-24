@@ -29,6 +29,12 @@ queste non raggiungono metà mese.  Si procede invece alla detrazione dal
 totale della retribuzione mensile delle quote giornaliere corrispondenti
 alle assenze in tutti gli altri casi").
 
+The weeks above end with a Sunday of rest.  For a worker who rests on another
+day (``rest_day``) the week ends with that day: Mondays to Saturdays are the
+six days that are not of rest, and Mondays to Fridays leave out the day before
+it too.  No CCNL text the bundle holds names the second free day of such a
+week: the day before is the reading of the engine.  ``by_30`` counts every day.
+
 The share never exceeds one monthly pay: a month with more payable days
 than the divisor (27 Mondays to Saturdays) pays the full month.
 """
@@ -42,9 +48,12 @@ from decimal import Decimal
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 
-__all__ = ["MonthProration", "month_working_days", "payable_days"]
+__all__ = ["SUNDAY", "MonthProration", "month_working_days", "payable_days"]
 
+#: ``date.weekday()`` of the ordinary day of weekly rest.
+SUNDAY = 6
 _ONE = Decimal(1)
+_WEEK = 7
 _COMMERCIAL_MONTH = 30
 _SATURDAY = 5
 _FRIDAY = 4
@@ -57,15 +66,18 @@ _DIVISORS = {
 _MONDAY_TO_SATURDAY = frozenset({DailyDivisorMethod.BY_25, DailyDivisorMethod.BY_26})
 
 
-def _weekdays(first: date, last: date, last_weekday: int) -> int:
+def _weekdays(first: date, last: date, last_weekday: int, rest_day: int) -> int:
     """Return the days from ``first`` to ``last`` up to ``last_weekday``.
 
     Returns:
-        Days whose ``date.weekday()`` is at most ``last_weekday``.
+        Days whose place in the week that ends with ``rest_day`` is at most
+        ``last_weekday``, the first being 0.
     """
     span = (last - first).days + 1
     return sum(
-        1 for i in range(span) if (first + timedelta(days=i)).weekday() <= last_weekday
+        1
+        for i in range(span)
+        if (first + timedelta(days=i - rest_day - 1)).weekday() <= last_weekday
     )
 
 
@@ -81,32 +93,38 @@ def _commercial_days(first: date, last: date) -> int:
     return end - min(first.day, _COMMERCIAL_MONTH) + 1
 
 
-def month_working_days(day: date) -> Decimal:
+def month_working_days(day: date, rest_day: int = SUNDAY) -> Decimal:
     """Return the Mondays to Fridays of the month of ``day``.
+
+    ``rest_day`` is the weekly rest of the worker (:func:`payable_days`).
 
     Returns:
         The divisor of ``by_month_hours`` for that month.
     """
     month_end = calendar.monthrange(day.year, day.month)[1]
     first, last = day.replace(day=1), day.replace(day=month_end)
-    return Decimal(_weekdays(first, last, _FRIDAY))
+    return Decimal(_weekdays(first, last, _FRIDAY, rest_day))
 
 
-def payable_days(method: DailyDivisorMethod, first: date, last: date) -> int:
+def payable_days(
+    method: DailyDivisorMethod, first: date, last: date, rest_day: int = SUNDAY
+) -> int:
     """Return the payable days of the employed span ``first``-``last``.
 
     Both days are in the same calendar month, ``first`` not after ``last``.
+    ``rest_day`` is the ``date.weekday()`` of the weekly rest.
 
     Returns:
         Mondays to Saturdays for ``by_25`` and ``by_26``, commercial-month
         days for ``by_30``, Mondays to Fridays for ``by_22``, ``by_hourly``
-        and ``by_month_hours``.
+        and ``by_month_hours``; the same days of the week that ends with
+        ``rest_day``.
     """
     if method is DailyDivisorMethod.BY_30:
         return _commercial_days(first, last)
     if method in _MONDAY_TO_SATURDAY:
-        return _weekdays(first, last, _SATURDAY)
-    return _weekdays(first, last, _FRIDAY)
+        return _weekdays(first, last, _SATURDAY, rest_day)
+    return _weekdays(first, last, _FRIDAY, rest_day)
 
 
 @dataclass(frozen=True)
@@ -144,6 +162,7 @@ class MonthProration:
         hourly_divisor: Decimal | None = None,
         daily_hours: Decimal | None = None,
         absent_past_half: bool = False,
+        rest_day: int = SUNDAY,
     ) -> MonthProration | None:
         """Return the proration of ``span`` under ``method``.
 
@@ -154,6 +173,7 @@ class MonthProration:
             daily_hours: Hours of one day, read by ``by_hourly``.
             absent_past_half: Whether a span of half the payable days of
                 the month or more deducts the days it does not cover.
+            rest_day: Weekly rest of the worker (:func:`payable_days`).
 
         Returns:
             The proration, ``None`` for ``by_hourly`` without both hour
@@ -161,15 +181,15 @@ class MonthProration:
         """
         first, last = span
         if method is DailyDivisorMethod.BY_MONTH_HOURS:
-            divisor: Decimal | None = month_working_days(first)
+            divisor: Decimal | None = month_working_days(first, rest_day)
         else:
             divisor = _DIVISORS.get(method, hourly_divisor)
         hourly = method is DailyDivisorMethod.BY_HOURLY
         if divisor is None or (hourly and daily_hours is None):
             return None
-        days = payable_days(method, first, last)
+        days = payable_days(method, first, last, rest_day)
         month_end = first.replace(day=calendar.monthrange(first.year, first.month)[1])
-        month = payable_days(method, first.replace(day=1), month_end)
+        month = payable_days(method, first.replace(day=1), month_end, rest_day)
         absent = month - days if absent_past_half and 2 * days >= month else None
         return cls(
             method=method,

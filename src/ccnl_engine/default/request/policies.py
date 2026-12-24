@@ -114,7 +114,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown full time: with weekly_hours stated the part-time fraction is "
         "undetermined and the run has a missing_fact full_time_weekly_hours "
         "blocker, except on the hourly-paid domestic CCNL, whose 40 hours "
-        "the run takes; without weekly_hours it is not read",
+        "the run takes; without weekly_hours it is read for the INAIL daily "
+        "base alone, on the week of the CCNL, else on 40 hours",
     ),
     "Employment.full_time_week_days": absence_is_fact(
         "the daily divisor of the CCNL absence rule, whatever the week"
@@ -190,7 +191,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         _REPORTED,
         "no probation: a fund that leaves it out is charged from the hire, a "
         "sickness treatment paid after it is paid (sickness_probation_unknown, "
-        "asked within the six months of D.Lgs. 104/2022 art. 7)",
+        "asked within the six months of D.Lgs. 104/2022 art. 7), and so is "
+        "a work injury (injury_probation_unknown)",
     ),
     "SeniorityFact.career_months": requires_fact(
         "base_salary",

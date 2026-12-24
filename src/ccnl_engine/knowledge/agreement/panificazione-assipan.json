@@ -89,6 +89,11 @@
         "kind": "info",
         "capability": "termination_notice",
         "text": "TERMINATION NOTICE: art. 54 goes by category. The levels IIIB, IV and V hold clerical and manual jobs (art. 23), so they fix no category: state Employment.category; without it the notice is not computed."
+      },
+      {
+        "kind": "info",
+        "capability": "workplace_injury",
+        "text": "WORK INJURY (arts. 44-45, PDF p. 57): 'le parti fanno riferimento alle norme di legge e alle disposizioni applicative dell’Istituto interessato': the CCNL adds nothing to the 60% of the law for the waiting days and to the INAIL indemnity. The company advances the indemnity only 'previa convenzione con l’Istituto' and when it is free of contributions and its refund is guaranteed: without a stated agreement INAIL pays the worker, declared; an advance would change who pays, not what the worker gets."
       }
     ]
   },
@@ -309,6 +314,50 @@
           "The levels IIIB, IV and V were operaio only and the engine refused an impiegato there: art. 23 lists clerical and manual jobs at each, so their category is left to the caller. IIIA (capo squadra) and VI (manovalanza) stay operaio, I and II impiegato.",
           "No clause sets the day the notice starts from: day_after stays, as a general rule on terms."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-panificazione-assipan-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The tranche of February 2024 was agreed on 31 January 2024 as 'tranche di aumento sul futuro rinnovo' and taken into the renewal of 18 July 2024: both dates are inside the window."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-panificazione-assipan-injury-law",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 44 and 45 (PDF p. 57, page image), on the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes[11]"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          }
+        ],
+        "findings": [
+          "Art. 45 sends the economic treatment of a work injury to the law: no top-up of the CCNL.",
+          "The advance of the INAIL indemnity depends on an agreement with INAIL, a fact the request does not hold."
+        ]
       }
     ]
   },
@@ -465,7 +514,26 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2024-01-31",
+        "tables_from": "2024-02-01",
+        "source": {
+          "source_document": {
+            "document_id": "panificazione-assipan-ccnl-testo",
+            "title": "CCNL della Panificazione - Testo Unico 26 febbraio 2025",
+            "kind": "associazione",
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "published_on": "2025-02-26",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          },
+          "page": "64",
+          "section": "Art. 50 bis, panifici industriali, prima tranche (dal 01/02/2024), row 3°B; verbale of 31 January 2024 (pp. 79-80), taken into the renewal of 18 July 2024 (p. 2)",
+          "quote": "3°B 157 1766,31 56,00 1822,31"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -2184,7 +2252,7 @@
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
     "verification_status": "unverified",
-    "source_hash": "39e56733fd74fd226b82c586e6d11f35297ac23998bd3c836771f40c7c19411d",
+    "source_hash": "cb42b145dbf27430d2851d80c5f08450ea3ad1353328a9a3de112a66bb982ab1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

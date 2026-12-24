@@ -28,7 +28,7 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.worker import SicknessWorker
     from ccnl_engine.sickness.models import SicknessEpisode
 
-__all__ = ["Probation", "probation_at"]
+__all__ = ["Probation", "probation_at", "within_longest"]
 
 #: Longest probation in months, art. 7 c. 1 of D.Lgs. 104/2022.
 _LONGEST_MONTHS = 6
@@ -54,6 +54,15 @@ class Probation(Enum):
     POSSIBLE = "possible"
     IF_EXTENDED = "if_extended"
     OVER = "over"
+
+
+def within_longest(hired: date, day: date) -> bool:
+    """Return whether ``day`` is within the longest probation from the hire.
+
+    Returns:
+        ``True`` before the same day six months after ``hired``.
+    """
+    return day < months_after(hired, _LONGEST_MONTHS)
 
 
 def _last_day(hired: date, day: date, episodes: Iterable[SicknessEpisode]) -> date:

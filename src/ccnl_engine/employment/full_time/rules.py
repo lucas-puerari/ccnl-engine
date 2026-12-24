@@ -9,8 +9,11 @@ a fact of the household: unstated, the run takes the week of the divisor
 (``time_supplements.hourly_divisor_weekly_hours``), so a worker of 20 hours is
 paid 20 hours of the table without a further input.  The convivente has monthly
 values (table A) and no rule to proportion them, so its CCNL states no such
-week and keeps the fact.  A stated full
-time is kept; contracted hours above the CCNL week keep the missing full time
+week and keeps the fact, but for a job two workers share: each is paid "in
+ragione della prestazione lavorativa effettivamente eseguita" (art. 8 c. 4), the
+share of the monthly value its hours are of those of the job
+(:class:`~ccnl_engine.employment.sharing.inputs.SharedWeeklyHours`).  A stated
+full time is kept; contracted hours above the CCNL week keep the missing full time
 (the excess is overtime or another regime, the caller states which).
 """
 
@@ -21,6 +24,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.fact.inputs import WeeklyHours
+from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.agreement.services import RunContract
@@ -49,9 +53,10 @@ def with_contract_full_time(
 
     Returns:
         ``request`` whose ``full_time_weekly_hours`` is the week of the CCNL
-        divisor, when the CCNL is domestic, the weekly hours are stated and
-        within that week, and the full time is not stated; else ``request``,
-        also for a pay that does not depend on the hours.
+        divisor, or that of a shared job without one, when the CCNL is
+        domestic, the weekly hours are stated and within that week, and the
+        full time is not stated; else ``request``, also for a pay that does
+        not depend on the hours.
     """
     hours = request.weekly_hours
     rules = contract.ccnl.work_rules
@@ -60,6 +65,8 @@ def with_contract_full_time(
     week = (
         None if supplements is None or flat else supplements.hourly_divisor_weekly_hours
     )
+    if week is None and not flat and isinstance(hours, SharedWeeklyHours):
+        week = hours.job_hours
     if (
         hours is None
         or week is None

@@ -41,7 +41,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "RENEWAL: CCNL signed 2024-06-15 by ANINSEI and Assoscuola with UIL Scuola RUA, CONFSAL-SNALS and ANIEF. Validity 01/01/2024-31/12/2027. Economic effects from 01/01/2025."
+        "text": "RENEWAL: CCNL signed 2024-06-15 by ANINSEI and Assoscuola with UIL Scuola RUA, CONFSAL-SNALS and ANIEF. Validity 01/09/2024-31/12/2027 (parte seconda, art. 2, PDF p. 26), normative part included. Economic effects from 01/01/2025."
       },
       {
         "kind": "info",
@@ -53,7 +53,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR (Art. 27): 165 h/month for 38h/week full-time. The contract table lists divisors for reduced weekly hours (36h=156, 34h=147, 32h=139, 24h=104, 21h=91, 18h=78); each is 165 scaled by hours/38, matching part_time_pct equivalents. hourly_divisor=165 is exact — no simplification."
+        "text": "HOURLY DIVISOR (Art. 27, PDF pp. 54-55): 165 for the week of 38 hours, 156 for 36, 147 for 34, 139 for 32, 104 for 24, 78 for 18, by Employment.full_time_weekly_hours; 99.67 and 90.91 for the 23 and 21 conventional hours of the teachers on annual hours (Art. 33 b). Level VI takes 78 and level VII 90.91 without a week stated; for the other levels the run takes 38 hours: state the week of the teachers of levels IV and V and of the educators. Their pay is the whole one of the level (Art. 19 proportions it to the week of Art. 33), so 24 or 18 hours are a full time, not a part time. Another week has no divisor and its hour is refused."
       },
       {
         "kind": "info",
@@ -3698,6 +3698,41 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "hourly_divisor": {
+        "periods": [
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": null,
+            "value": "78",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                  "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                  "kind": "associazione",
+                  "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                  "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+                },
+                "page": "55, 59",
+                "section": "Parte seconda, Art. 27 - Determinazione della quota giornaliera e della quota oraria mensile; Art. 33 - Orario di lavoro",
+                "quote": "La quota oraria mensile viene determinata come segue: [...] per i dipendenti a 18 ore settimanali: retribuzione mensile diviso 78"
+              },
+              "transformation": "Every worker of level VI is a teacher of 18 hours (arts. 5 and 33): the divisor of the level, without a week stated. The table of the minimi is by level alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T21:00:00Z",
+                "effective_from": "2024-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
+              }
+            }
+          }
+        ]
       }
     },
     {
@@ -4268,6 +4303,41 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "hourly_divisor": {
+        "periods": [
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": null,
+            "value": "90.91",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                  "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                  "kind": "associazione",
+                  "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                  "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+                },
+                "page": "59, 62-63",
+                "section": "Parte seconda, Art. 27 - Determinazione della quota giornaliera e della quota oraria mensile; Art. 33 - Orario di lavoro",
+                "quote": "1091 ore annuali pari ad un orario mensile convenzionale di 90,91 ore [...] ai fini della determinazione dei vari istituti contrattuali (ferie, tredicesima, trattamento malattia, T.F.R., ecc.) si considera l'orario mensile convenzionale e l'orario giornaliero convenzionale"
+              },
+              "transformation": "Every worker of level VII is a teacher on 1,091 hours a year, 21 conventional hours a week (art. 33 b): the divisor of the level, without a week stated. Art. 27 names no divisor for this week. Art. 33 gives the conventional month 'ai fini della determinazione dei vari istituti contrattuali': the hour is the month over it.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T21:00:00Z",
+                "effective_from": "2024-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
+              }
+            }
+          }
+        ]
       }
     },
     {
@@ -5457,13 +5527,14 @@
     "effective_until": null,
     "source": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
     "verification_status": "unverified",
-    "source_hash": "2657f2a3c5759f839e7c3feff46e3f5f01a56227d36ec9678b47164930392c62",
+    "source_hash": "6c8c5aaea7eac1a4087b626dcaccee91e1090fce6923da59ec4346845c017ee2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
       "hourly_base_method": "gross_incl_allowances",
+      "hourly_divisor_weekly_hours": 38,
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -5664,6 +5735,218 @@
           "review_id": "2026-12-02-ai-scuole-private-laiche-aninsei-time-supplements"
         }
       },
+      "week_divisors": [
+        {
+          "weekly_hours": 36,
+          "divisor": "156",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+              },
+              "page": "54-55, 58-59",
+              "section": "Parte seconda, Art. 27 - Determinazione della quota giornaliera e della quota oraria mensile; Art. 33 - Orario di lavoro",
+              "quote": "La quota oraria mensile viene determinata come segue: [...] per i dipendenti a 36 ore settimanali: retribuzione mensile diviso 156"
+            },
+            "transformation": "The hourly divisor of an employment whose full-time week (Employment.full_time_weekly_hours) is 36 hours: educators of nidi and convitti, ludoteca, instructors, social workers (art. 33). The table of the minimi is by level alone, so the monthly pay stays the whole one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
+            }
+          }
+        },
+        {
+          "weekly_hours": 34,
+          "divisor": "147",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+              },
+              "page": "54-55, 58-59",
+              "section": "Parte seconda, Art. 27 - Determinazione della quota giornaliera e della quota oraria mensile; Art. 33 - Orario di lavoro",
+              "quote": "La quota oraria mensile viene determinata come segue: [...] per i dipendenti a 34 ore settimanali: retribuzione mensile diviso 147"
+            },
+            "transformation": "The hourly divisor of an employment whose full-time week (Employment.full_time_weekly_hours) is 34 hours: teachers of the scuola dell'infanzia, and the coordinators and tutors on 1,767 hours a year, whose conventional month of 147.25 hours the article rounds (art. 33). The table of the minimi is by level alone, so the monthly pay stays the whole one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
+            }
+          }
+        },
+        {
+          "weekly_hours": 32,
+          "divisor": "139",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+              },
+              "page": "54-55, 58-59",
+              "section": "Parte seconda, Art. 27 - Determinazione della quota giornaliera e della quota oraria mensile; Art. 33 - Orario di lavoro",
+              "quote": "La quota oraria mensile viene determinata come segue: [...] per i dipendenti a 32 ore settimanali: retribuzione mensile diviso 139"
+            },
+            "transformation": "The hourly divisor of an employment whose full-time week (Employment.full_time_weekly_hours) is 32 hours: life models (art. 33). The table of the minimi is by level alone, so the monthly pay stays the whole one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
+            }
+          }
+        },
+        {
+          "weekly_hours": 24,
+          "divisor": "104",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+              },
+              "page": "54-55, 58-59",
+              "section": "Parte seconda, Art. 27 - Determinazione della quota giornaliera e della quota oraria mensile; Art. 33 - Orario di lavoro",
+              "quote": "La quota oraria mensile viene determinata come segue: [...] per i dipendenti a 24 ore settimanali: retribuzione mensile diviso 104"
+            },
+            "transformation": "The hourly divisor of an employment whose full-time week (Employment.full_time_weekly_hours) is 24 hours: teachers of the primary school and mother-tongue readers (art. 33). The table of the minimi is by level alone, so the monthly pay stays the whole one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
+            }
+          }
+        },
+        {
+          "weekly_hours": 18,
+          "divisor": "78",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+              },
+              "page": "54-55, 58-59",
+              "section": "Parte seconda, Art. 27 - Determinazione della quota giornaliera e della quota oraria mensile; Art. 33 - Orario di lavoro",
+              "quote": "La quota oraria mensile viene determinata come segue: [...] per i dipendenti a 18 ore settimanali: retribuzione mensile diviso 78"
+            },
+            "transformation": "The hourly divisor of an employment whose full-time week (Employment.full_time_weekly_hours) is 18 hours: teachers of the secondary schools (art. 33). The table of the minimi is by level alone, so the monthly pay stays the whole one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
+            }
+          }
+        },
+        {
+          "weekly_hours": 23,
+          "divisor": "99.67",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+              },
+              "page": "58-61",
+              "section": "Parte seconda, Art. 27 - Determinazione della quota giornaliera e della quota oraria mensile; Art. 33 - Orario di lavoro",
+              "quote": "1196 ore annuali pari ad un orario mensile convenzionale di 99,67 ore [...] ai fini della determinazione dei vari istituti contrattuali (ferie, tredicesima, trattamento malattia, T.F.R., ecc.) si considera l'orario mensile convenzionale e l'orario giornaliero convenzionale"
+            },
+            "transformation": "The hourly divisor of an employment whose full-time week (Employment.full_time_weekly_hours) is 23 hours: the teachers on 1,196 hours a year (art. 33 b). The table of the minimi is by level alone, so the monthly pay stays the whole one. Art. 27 names no divisor for this week. Art. 33 gives the conventional month 'ai fini della determinazione dei vari istituti contrattuali': the hour is the month over it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
+            }
+          }
+        },
+        {
+          "weekly_hours": 21,
+          "divisor": "90.91",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+              },
+              "page": "59, 62-63",
+              "section": "Parte seconda, Art. 27 - Determinazione della quota giornaliera e della quota oraria mensile; Art. 33 - Orario di lavoro",
+              "quote": "1091 ore annuali pari ad un orario mensile convenzionale di 90,91 ore [...] ai fini della determinazione dei vari istituti contrattuali (ferie, tredicesima, trattamento malattia, T.F.R., ecc.) si considera l'orario mensile convenzionale e l'orario giornaliero convenzionale"
+            },
+            "transformation": "The hourly divisor of an employment whose full-time week (Employment.full_time_weekly_hours) is 21 hours: the teachers of level VII on 1,091 hours a year (art. 33 b). The table of the minimi is by level alone, so the monthly pay stays the whole one. Art. 27 names no divisor for this week. Art. 33 gives the conventional month 'ai fini della determinazione dei vari istituti contrattuali': the hour is the month over it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
+            }
+          }
+        }
+      ],
       "supplement_bands": [
         {
           "code": "U_NIGHT_0",
@@ -6270,6 +6553,29 @@
         "findings": [
           "The clause computes the pay 'ai sensi dell'Art. 2121 CC' and does not name the 13th: its rateo rests on that article, which the model was not given.",
           "Silent on the indemnity in the TFR base: out of it, as the file has it by default."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Parte seconda, arts. 2, 5, 19, 27, 33 and 38 (PDF pp. 26, 32, 50, 54-55, 58-64 and 68): the hourly quota of each week; the pages of arts. 27 and 33 a) on the image.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements",
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+            "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+          }
+        ],
+        "findings": [
+          "The weeks shorter than the one of the general divisor took that divisor with no warning: the hours of overtime, night and holiday work of those workers were underpaid.",
+          "The contract runs from 1 September 2024 (art. 2), not from 1 January 2024 as the coverage note said."
         ]
       }
     ]

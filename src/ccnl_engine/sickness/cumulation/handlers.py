@@ -12,8 +12,8 @@ whenever one of them could change the days the run pays:
 - a day paid at the reduced rate: a hospital stay longer than ten days is
   paid in full on top of the chain (Federmeccanica, Sez. IV Tit. VI
   Art. 2), and the engine does not know the stays;
-- a fixed-term contract: the CCNL scales the full-pay and comporto days of
-  the first band to the length of the contract, which is not modelled.
+- a fixed-term contract: the CCNL scales the full-pay and comporto days to
+  its length (:mod:`~ccnl_engine.sickness.cumulation.contract.rules`).
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.sickness.cumulation.contract.rules import FIXED_TERM, fixed_term_issues
 from ccnl_engine.sickness.cumulation.hospital_issues import (
     HOSPITAL_STAY,
     HOSPITAL_STAY_UNKNOWN,
@@ -71,8 +72,6 @@ DISABILITY_UNKNOWN = "sickness_disability_unknown"
 DISABILITY_ACCRUAL = "sickness_disability_accrual_not_stopped"
 #: Several illnesses under a comporto the CCNL states for one alone.
 UNSUMMED = "sickness_illnesses_not_summed"
-#: The full-pay and comporto days of a fixed-term contract are not scaled.
-FIXED_TERM = "sickness_fixed_term_proportion"
 
 _PROVISIONAL, _RULE = CalculationStatus.PROVISIONAL, IssueCause.RULE
 
@@ -205,21 +204,7 @@ def cumulation_issues(
     hospital = hospital_issue(episode, report, terms)
     if hospital is not None:
         issues.append(hospital)
-    cumulation = None if terms.rules is None else terms.rules.ccnl.cumulation
-    if terms.fixed_term and not (cumulation is not None and cumulation.scales_term):
-        issues.append(
-            CalculationIssue(
-                code=FIXED_TERM,
-                capability="sickness",
-                message=(
-                    f"sickness episode '{episode.episode_id}': the CCNL scales "
-                    "the full-pay and comporto days to the length of a "
-                    "fixed-term contract, which is not modelled"
-                ),
-                status=_PROVISIONAL,
-                cause=IssueCause.RULE,
-            )
-        )
+    issues.extend(fixed_term_issues(episode, report, terms))
     return tuple(issues)
 
 

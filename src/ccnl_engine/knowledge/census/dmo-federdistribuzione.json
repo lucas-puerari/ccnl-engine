@@ -909,11 +909,18 @@
         "section": "Art. 129"
       },
       "discriminant": "director_exception",
-      "rule": "ccnl/dmo-federdistribuzione:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude ordinary director extra hours, retaining Sunday/night/holiday special premiums."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[quadro-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[level-four-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_quadri_overtime_text.py::test_four_overtime_hours[level-four-sunday]"
+      ],
+      "remediation": "Art. 110 applies art. 129 to the quadri, by level. The other staff in charge of the business or of a department, named by duties, keep art. 132: the caller leaves their hours out."
     },
     {
       "id": "overtime_discontinuous_45h",

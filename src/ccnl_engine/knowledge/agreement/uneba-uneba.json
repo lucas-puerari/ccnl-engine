@@ -205,6 +205,70 @@
         "findings": [
           "The later signed 2025 renewal cited in the agreement does not replace art. 73. The older source includes the former seventh level although it is not present in the current agreement level list; the notice table retains the source's row without inventing pay for that level."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-uneba-sickness-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 69, PDF pp. 75-76, on the page images: the sickness pay.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          }
+        ],
+        "findings": [
+          "The file paid 100% from the first day; the text gives 90% to the 17th day and 100% from the 18th."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-uneba-uneba-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 69, Malattia ed infortunio (printed pp. 74-75), PDF pp. 75-76, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          }
+        ],
+        "findings": [
+          "Art. 69 pays a work injury 90% and then 100% of the pay to the 180th day and has 80% of the INAIL indemnity advanced: neither was in the file, and a work injury was paid the measures of the law alone."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-uneba-uneba-contract-week",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The working week and the hourly divisor, PDF pages 52 and 57, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.normal_week",
+          "parameters.hourly_divisor"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          }
+        ],
+        "findings": [
+          "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours."
+        ]
       }
     ]
   },
@@ -1980,7 +2044,7 @@
     "effective_until": null,
     "source": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "16ffd717b23b5026198d5e535f4c44d8c00cd9e29023b8e4a957b70694bc60c3",
+    "source_hash": "cc2c19cc28c322d03d2992eb6498695e44c79027ae391e84e180ed5a01f337bc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2365,7 +2429,43 @@
             }
           }
         }
-      ]
+      ],
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2024-10-01",
+              "valid_until": null,
+              "value": "38"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "57",
+            "section": "Art. 50",
+            "quote": "L'orario settimanale di lavoro normale è di 38 ore."
+          },
+          "transformation": "The contractual week, for the INAIL daily base of a run that states none. Art. 42 (p. 52) divides the month by 164. An Istituzione can agree another average week (p. 58): the caller states it. The CCNL prints one divisor for everybody: a run that states another full-time week keeps it, for the overtime hour as before, and takes that week for the INAIL base.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T00:03:22Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T00:03:22Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-uneba-uneba-contract-week"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -2417,33 +2517,47 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "1",
+      "carenza_integration_rate": "0.9",
       "full_pay_integration_rate": "1",
       "max_duration_days": 180,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-uneba-2025",
-            "title": "CCNL Istituzioni Socio-Assistenziali UNEBA 2025",
-            "kind": "tabella_retributiva",
-            "url": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf"
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "section": "Art. malattia"
+          "page": "75-76",
+          "section": "Art. 69 - Malattia ed infortunio, Malattia, lettere b) e c)",
+          "quote": "c) ad una integrazione dell'indennità a carico dell'INPS da corrispondersi dall'Istituzione, in modo da raggiungere complessivamente le seguenti misure: 1. il 90% della normale retribuzione per i giorni dal 1° al 17°; 2. il 100% della normale retribuzione per i giorni dal 18° in poi;"
         },
+        "transformation": "The waiting days are in the 90%, \"dal 1°\". The days are calendar days of the illness. The top-up ends with the 180 days INPS pays: \"Le indennità a carico delle Istituzioni non sono dovute se l'INPS non corrisponde per qualsiasi motivo le indennità di cui alla lettera b)\". Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 365, on top of the 180 days of one illness. Source: https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf, p. 75 (sha256 5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc): 'un massimo di 365 giorni di calendario continuativi ovvero frazionati nell’arco dell’ultimo triennio a partire dall’evento in corso e comprensivo dello stesso'",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-01-01"
-        },
-        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 365, on top of the 180 days of one illness. Source: https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf, p. 75 (sha256 5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc): 'un massimo di 365 giorni di calendario continuativi ovvero frazionati nell’arco dell’ultimo triennio a partire dall’evento in corso e comprensivo dello stesso'"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T19:53:49Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T19:53:49Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-uneba-sickness-pay"
+        }
       },
       "comporto_windows": [
         {
           "seniority_months_from": 0,
           "window_months": 36,
           "comporto_days": 365
+        }
+      ],
+      "day_bands": [
+        {
+          "day_from": 4,
+          "day_until": 18,
+          "integration_rate": "0.9"
         }
       ]
     },
@@ -2642,6 +2756,58 @@
           "verified_by": "claude-opus-5-5",
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-uneba-uneba-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "0.90",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "0.90"
+          },
+          {
+            "day_from": 17,
+            "rate": "1"
+          },
+          {
+            "day_from": 180,
+            "rate": "0"
+          }
+        ],
+        "advanced": true,
+        "advanced_shares": [
+          {
+            "day_from": 1,
+            "share": "0.80"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "75-76",
+            "section": "Art. 69, Malattia ed infortunio (printed pp. 74-75)",
+            "quote": "Il personale che ha subito infortunio ha diritto al trattamento economico stabilito per la malattia fino al 180° giorno [...] Le indennità dovute dall'Inail saranno anticipate dall'Istituzione alle normali scadenze del periodo di retribuzione nella misura dell'80%. [...] [malattia] in modo da raggiungere complessivamente le seguenti misure: 1. il 90% della normale retribuzione per i giorni dal 1° al 17°; 2. il 100% della normale retribuzione per i giorni dal 18° in poi"
+          },
+          "transformation": "The pay of the sickness: 90% of the normal pay to the 17th day, 100% from the 18th, to the 180th day, then INAIL alone. The days are counted from the injury day, which the law pays whole (art. 73 D.P.R. 1124/1965): the 18th is the 17th day after it. On the other reading they are counted from the day after, one day later each: at level 4 the 18th day is 5.75 less. The measures are of the gross \"normale retribuzione\". The employer advances 80% of the INAIL indemnity and INAIL pays the worker the rest: the decision of the run states both. The advance ends with the treatment, on the 180th day: from the 181st INAIL pays the worker. The sentence on the 80% names no end of its own: on the other reading it goes on to the recovery, 969.21 in place of 242.30 on the payslip of July 2026 for an injury of 9 January at level 4. When INAIL pays the worker the whole, the advance is settled by the employer (\"conguagliare l'anticipo\"), a recovery the caller states. The probation is not left out: \"non in prova\" is said of the job retention in a sickness.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:26:45Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:26:45Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-uneba-uneba-work-injury-pay"
+          }
         }
       }
     }

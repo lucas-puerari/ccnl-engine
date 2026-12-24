@@ -5298,7 +5298,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "52eccb63a2d3a5d84773ee9b5f978d73d52e210ce0f07391bc2d2ef1e053951e",
+    "source_hash": "4e39d9a13dd7ac3b25c2ce6993f90c886d510eb486910326a5b897b5c8b50aae",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5336,7 +5336,7 @@
       "individual_elements": {
         "in_hourly_base": "included",
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "ccnl-turismo-2010",
@@ -5552,7 +5552,7 @@
               "quote": "(1) Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del trenta per cento. (2) Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del sessanta per cento. [...] (4) La maggiorazione per il lavoro straordinario notturno non è cumulabile con la maggiorazione per il lavoro ordinario notturno e la maggiore assorbe la minore. [...] [Art. 220] (1) Al personale che presta la propria opera nelle festività di cui all'articolo 127 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del venti per cento per lavoro festivo."
             },
             "transformation": "The 30% of art. 219 plus the 20% of art. 220 for the overtime of a festività of art. 127: 50%, by the general criterion (worker-favourable reading): c. 4 keeps from adding up only the two premiums for the night. The open-air businesses have the same words (arts. 270 and 271).",
-            "note": "The other reading, the overtime premium alone (30%): ten hours of a level 4 on 15 August 2026 are 128.16 in place of 147.88. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. The reading not taken there: 'senza alcuna maggiorazione' bars the overtime premium too, and ten hours of a level 4 on 4 November 2026 are 98.59 in place of 128.16. On an ordinary Sunday or on the weekly rest day the 20% is not due either: art. 220 names the holidays of art. 127 only, and art. 126 (p. 122) pays 10% for ordinary work alone. That overtime is stated as Sunday or rest-day overtime and takes 30% by day, 60% at night. Read on the page images.",
+            "note": "The other reading, the overtime premium alone (30%): ten hours of a level 4 on 15 August 2026 are 128.16 in place of 147.88. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. The reading not taken there: 'senza alcuna maggiorazione' bars the overtime premium too, and ten hours of a level 4 on 4 November 2026 are 98.59 in place of 128.16. On an ordinary Sunday or on the weekly rest day the 20% is not due either: art. 220 names the holidays of art. 127 only, and art. 126 (p. 122) pays 10% for ordinary work alone. That overtime takes 30% by day, stated as Sunday or rest-day overtime, and 60% at night, stated as night overtime. Read on the page images.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5598,7 +5598,7 @@
               "quote": "(1) Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del trenta per cento. (2) Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del sessanta per cento. [...] (4) La maggiorazione per il lavoro straordinario notturno non è cumulabile con la maggiorazione per il lavoro ordinario notturno e la maggiore assorbe la minore. [...] [Art. 220] (1) Al personale che presta la propria opera nelle festività di cui all'articolo 127 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del venti per cento per lavoro festivo."
             },
             "transformation": "The 60% of art. 219 plus the 20% of art. 220 for the overtime of a festività of art. 127: 80%, by the general criterion (worker-favourable reading): c. 4 keeps from adding up only the two premiums for the night. The open-air businesses have the same words (arts. 270 and 271).",
-            "note": "The other reading, the overtime premium alone (60%): ten hours of a level 4 on 15 August 2026 are 157.74 in place of 177.46. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. The reading not taken there: 'senza alcuna maggiorazione' bars the overtime premium too, and ten night hours of a level 4 on 4 November 2026 are 98.59 in place of 157.74. On an ordinary Sunday or on the weekly rest day the 20% is not due either: art. 220 names the holidays of art. 127 only, and art. 126 (p. 122) pays 10% for ordinary work alone. That overtime is stated as Sunday or rest-day overtime and takes 30% by day, 60% at night. Read on the page images.",
+            "note": "The other reading, the overtime premium alone (60%): ten hours of a level 4 on 15 August 2026 are 157.74 in place of 177.46. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. The reading not taken there: 'senza alcuna maggiorazione' bars the overtime premium too, and ten night hours of a level 4 on 4 November 2026 are 98.59 in place of 157.74. On an ordinary Sunday or on the weekly rest day the 20% is not due either: art. 220 names the holidays of art. 127 only, and art. 126 (p. 122) pays 10% for ordinary work alone. That overtime takes 30% by day, stated as Sunday or rest-day overtime, and 60% at night, stated as night overtime. Read on the page images.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6031,7 +6031,7 @@
           "section": "Art. 150 c.1-2 - Determinazione della retribuzione giornaliera",
           "quote": "(1) La retribuzione giomaliera si ottiene dividendo la retribuzione mensile [...] per venti'iei."
         },
-        "note": "Valid for every contractual purpose, deductions for unpaid absences included (c.2).",
+        "note": "Valid for every contractual purpose, deductions for unpaid absences included (c. 2: 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite'): each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 69.03, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6042,7 +6042,8 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
-      }
+      },
+      "quota_per_absent_day": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -7314,7 +7315,7 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "verified_cases": 1,
     "reviews": [
       {
@@ -8660,6 +8661,108 @@
         "findings": [
           "Art. 220 gives its 20% for the holidays of art. 127 alone, and arts. 124-126 set no premium for overtime on the rest day. Stated as rest-day overtime it took the premium of a holiday: ten hours of a level 4 in August 2026 were 147.88, 128.16 now.",
           "Arts. 148, 150, 151 and 219 do not say whether a superminimo is in the hourly pay: it was left out and now it is in, by the general criterion. Ten hours of overtime of a level 4 with 100 a month, August 2026: 128.16 before, 135.72 now. The deduction of an unpaid day and the cap of a fine rise with it."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-turismo-federalberghi-rest-day-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model of the overtime of the weekly rest day, of a Sunday and of a holiday, of the 10% of a Sunday and of the individual elements in the hourly pay. It read the page images of 2010 (pp. 121-123, 134-135, 181-182), 2014 (p. 18) and 2024 (pp. 42-43, 57) and wrote its answers before it opened the file. It did not read the engine.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "outcome": "flagged",
+        "rechecks": [
+          "2026-12-23-ai-turismo-federalberghi-rest-day-overtime-superminimo"
+        ],
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          }
+        ],
+        "findings": [
+          "MATCH: 30% for overtime by day, on the weekly rest day and on an ordinary Sunday too; 60% at night; the 10% of the ordinary hours of a Sunday, on the paga base alone. The 50% and 80% of a holiday match on the cumulative reading, which the text neither orders nor forbids.",
+          "MISMATCH: overtime at night on a rest day that is not a holiday, if it took the 80% of the night of a holiday: ten hours of a level 4 would be 177.46 in place of 157.74. The engine does not choose that band by itself: it pays the kind the caller states, and night overtime pays 157.74. The words that could lead a caller to the night of a holiday, in the kinds and in the notes of these bands, are now explicit. No value changes.",
+          "UNVERIFIABLE: the individual elements in the hourly pay. Arts. 148, 150 and 151 allow it and do not settle it; the word verified said more than they prove, and the value is now marked as derived. The cap of a fine was not among its pages.",
+          "4 November: that 'senza alcuna maggiorazione' bars the holiday premium alone is arguable, not compelled; ten hours of a level 4 are 98.59 in the other reading, in place of 128.16. The file declares both.",
+          "The end of art. 114 bis is not established by the pages it read. The file declares both readings."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-federalberghi-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 150 c. 1-2 of the 2010 text (page image), on the deduction of an unpaid absence past half of the month; the renewals of 2014 (text) and 5 July 2024 (OCR of the scan) searched for a change of the article.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,104.52 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,173.55 EUR.",
+          "Neither renewal replaces art. 150.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-turismo-federalberghi-quota-per-absent-day-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model of the deduction of an unpaid absence. It read the page images of 2010 (pp. 133-135), 2014 (pp. 1, 17, 21) and 2024 (pp. 1, 42, 43, 57), searched the text of 2014 and an OCR of the 58 pages of 2024, and wrote its answers before it was shown our reading. It did not read the engine or the file.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "flagged",
+        "rechecks": [
+          "2026-12-23-ai-turismo-federalberghi-quota-per-absent-day"
+        ],
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "MATCH: art. 150 c. 1-2 (2010, p. 134) makes a twenty-sixth the measure of every contractual purpose, the deductions for unpaid absences included, with no exception for a month of 27 working days: 17 days deduct 17/26, 1,173.55 EUR of 1,794.84. The article does not say how to round.",
+          "MATCH: neither renewal replaces or amends art. 150; the search of 2024 rests on an OCR of the scan.",
+          "MISMATCH, on the pay kept for the day worked: with 26 days of absence out of 27 the clause deducts 26/26, the whole monthly pay, and it does not prove that a quota is left for the day worked. It does not say either that the day is unpaid. The quota kept, 69.03 EUR, stays as our reading, from art. 36 Cost. and art. 2094 c.c., and the note no longer takes it from the clause."
         ]
       }
     ],

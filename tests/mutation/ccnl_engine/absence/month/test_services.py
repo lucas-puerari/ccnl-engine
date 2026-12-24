@@ -29,7 +29,7 @@ from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.services import month_deductions
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import InvalidInputError, MissingRuleError, OutOfScopeError
+from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.events import AbsenceEvent, SicknessEpisode
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -52,7 +52,17 @@ _COMMERCIO, _LOGISTICA = "commercio-confcommercio", "logistica-trasporto-confetr
 _METAL = "metalmeccanico-federmeccanica"
 _FIPE = "pubblici-esercizi-fipe-angem"
 _COMMERCIO_CCNL = load_ccnl(_COMMERCIO)
-_LEVELS = {_COMMERCIO: "4", _LOGISTICA: "3S", _METAL: "C3", _FIPE: "4"}
+_LEVELS = {
+    _COMMERCIO: "4",
+    _LOGISTICA: "3S",
+    _METAL: "C3",
+    _FIPE: "4",
+    "pubblici-esercizi-fipe-angem-ristorazione-collettiva": "4",
+    "terziario-confesercenti": "IV",
+    "turismo-confesercenti": "4",
+    "turismo-federalberghi": "4",
+    "turismo-federalberghi-alberghi-minori": "4",
+}
 
 
 def _run(
@@ -75,7 +85,9 @@ def _run(
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(hired, ended),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
-                category=WorkerCategory.OPERAIO,
+                category=WorkerCategory.IMPIEGATO
+                if ccnl_id == "terziario-confesercenti"
+                else WorkerCategory.OPERAIO,
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
                 roles=frozenset(),
@@ -135,14 +147,6 @@ def test_a_month_without_pay_deducts_all_of_it(days: int | None) -> None:
     assert dict(decision.inputs) == {"no_pay_due": "true", "month_pay": _D("1843.66")}
     assert decision.source is None
     assert not _notices(result)
-
-
-def test_the_element_absences_do_not_reduce_stays() -> None:
-    """Logistica: the 10.00 of the EDR of 2021 are paid all the same."""
-    result = _run(_LOGISTICA, _off(1, 31, 23, unpaid=True))
-
-    assert _deducted(result) == _D("2124.32")
-    assert result.period_gross - _deducted(result) == _D("10.00")
 
 
 def test_a_whole_month_needs_no_verified_quota() -> None:
@@ -240,6 +244,7 @@ def test_a_share_the_employer_pays_is_not_a_month_without_pay() -> None:
     ("ccnl_id", "event", "expected"),
     [
         (_COMMERCIO, _off(1, 1, 1), "70.91"),
+        (_COMMERCIO, _off(1, 20, 17), "1205.47"),
         (_COMMERCIO, _off(1, 30, 26), "1772.75"),
         (_COMMERCIO, _off(1, 31, 27), "1843.66"),
         (_LOGISTICA, _off(6, 10, 5), "482.80"),
@@ -251,8 +256,54 @@ def test_a_share_the_employer_pays_is_not_a_month_without_pay() -> None:
 def test_a_worked_day_is_paid_its_quota(
     ccnl_id: str, event: AbsenceEvent, expected: str
 ) -> None:
-    """July at 1/26 and 1/22: 1,843.66 - 70.91 and 2,124.32 - 96.56 or 193.12."""
+    """July at 1/22: 2,124.32 less 96.56 or 193.12.
+
+    Commercio deducts a twenty-sixth for each day of absence (art. 214), 17/26,
+    and leaves the day worked its own: 1,843.66 - 70.91.
+    """
     assert _deducted(_run(ccnl_id, event)) == _D(expected)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "seventeen", "one_worked"),
+    [
+        ("turismo-federalberghi", "1173.55", "1725.81"),
+        ("turismo-federalberghi-alberghi-minori", "1169.16", "1719.36"),
+        ("turismo-confesercenti", "1173.55", "1725.81"),
+        ("terziario-confesercenti", "1205.47", "1772.75"),
+        (_FIPE, "1149.98", "1691.14"),
+        (
+            "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
+            "1123.82",
+            "1652.68",
+        ),
+    ],
+)
+def test_the_clause_deducts_one_quota_for_each_day_of_absence(
+    ccnl_id: str, seventeen: str, one_worked: str
+) -> None:
+    """17/26 of the month, and the month less 1/26 with one day worked.
+
+    Pay of July 2026: Turismo 1,794.84 (17 x 69.032 = 1,173.55; less 69.03,
+    1,725.81), small hotels 1,788.13, Confesercenti terziario 1,843.66,
+    Pubblici esercizi 1,758.79, ristorazione collettiva 1,718.79.
+    """
+    assert _deducted(_run(ccnl_id, _off(1, 20, 17))) == _D(seventeen)
+    assert _deducted(_run(ccnl_id, _off(1, 30, 26))) == _D(one_worked)
+
+
+def test_a_day_partly_worked_keeps_the_quota() -> None:
+    """26 days of absence and two hours of the 27th: 1,843.66 - 70.91.
+
+    The day is worked for the rest: with it counted as absent the month paid
+    nothing.  The two hours take nothing off the one quota left.
+    """
+    late = AbsenceEvent(date(2026, 7, 31), _D(2))
+    result = _run(_COMMERCIO, _off(1, 30, 26), late)
+    assert result.unpaid_absence_deduction == _D("1772.75")
+    rated = replace(late, hourly_rate=_D(10))
+    with pytest.raises(InvalidInputError, match="more than the pay of the run"):
+        _run(_COMMERCIO, _off(1, 30, 26), rated)
 
 
 def test_the_limit_is_in_the_decision() -> None:
@@ -293,15 +344,21 @@ def test_a_day_stated_twice_exceeds_the_month() -> None:
         _run(_COMMERCIO, _off(1, 31, 23, unpaid=True), _off(6, 6, 1))
 
 
-def test_beside_a_sickness_the_quotas_stay_as_they_are() -> None:
-    """Sick 1 to 10 July, absent from the 11th: 9 + 18 quotas of 26, refused.
+def test_beside_a_sickness_the_absence_takes_the_rest() -> None:
+    """Sick 1 to 10 July, on strike from the 11th: 9 quotas and what is left.
 
-    With the limit of the month the absence would deduct 17 and the run pass.
+    9/26 are 638.18 and 18/26 would be 1,276.38, over the month: the absence
+    deducts 1,843.66 - 638.18.
     """
     sick = SicknessEpisode("s", date(2026, 7, 1), date(2026, 7, 10))
-    with pytest.raises(OutOfScopeError, match="sick days and unpaid absences"):
-        _run(_COMMERCIO, sick, _off(11, 31, 18))
-    assert _deducted(_run(_COMMERCIO, _off(11, 31, 18))) == _D("1205.47")
+    result = _run(_COMMERCIO, sick, _off(11, 31, 18))
+    assert _deducted(result) == _D("1843.66")
+    (absence,) = [d for d in result.decisions if d.capability == "absence"]
+    assert absence.amount == _D("-1205.48")
+    assert absence.reason_code == "ccnl_absence_quota_applied"
+    assert absence.inputs["month_pay"] == _D("1843.66")
+    assert absence.inputs["days_left"] == _D(0)
+    assert _deducted(_run(_COMMERCIO, _off(11, 31, 18))) == _D("1276.38")
 
 
 @pytest.mark.parametrize(
@@ -325,8 +382,8 @@ def test_a_month_is_whole_when_every_payable_day_is_covered(
 
     A Sunday left out changes nothing; the Saturday does at 1/26 and not at
     1/22; Friday 1 May, a holiday before the absence begins, is payable.
-    Logistica keeps the 10.00 of the EDR of 2021 and the quota of 96.56 of
-    the holiday on Saturday 15 August (art. 60), which pays by itself.
+    Logistica pays the quota of 96.56 of the holiday on Saturday 15 August
+    (art. 60) by itself: the month has pay and keeps the 10.00 of the EDR.
     """
     result = _run(ccnl_id, event, month=event.event_date.month)
     (decision,) = [d for d in result.decisions if d.capability == "absence"]
@@ -496,7 +553,7 @@ def _terms(method: DailyDivisorMethod, *, part_time: bool = False) -> HourlyTerm
     assert ccnl.work_rules is not None
     assert ccnl.work_rules.absence_rules is not None
     rules = ccnl.work_rules.absence_rules.model_copy(
-        update={"daily_divisor_method": method}
+        update={"daily_divisor_method": method, "quota_per_absent_day": False}
     )
     work = ccnl.work_rules.model_copy(update={"absence_rules": rules})
     chain = MonthlyPayChain(base=_D("1680.00"), seniority=_D(0), allowances=())
