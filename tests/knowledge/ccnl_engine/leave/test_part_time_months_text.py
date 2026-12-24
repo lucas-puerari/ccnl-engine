@@ -12,7 +12,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import WorkPattern
+from ccnl_engine.inputs import WeeklyHours, WorkPattern
 from ccnl_engine.leave.types import LeaveBucket
 from tests.knowledge.ccnl_engine.turismo_cases import run
 
@@ -39,3 +39,33 @@ def test_a_month_not_worked_matures_no_leave(
     permits = [b for b in leave.balances if b.bucket is not LeaveBucket.FERIE]
     assert permits
     assert all((b.accrued_twelfths > 0) is (twelfths > 0) for b in permits)
+
+
+@pytest.mark.parametrize(
+    ("hours", "pattern", "day"),
+    [
+        pytest.param(40, _FIRST_HALF, 8, id="hours-of-the-months-worked"),
+        pytest.param(20, None, 4, id="average-of-the-year"),
+    ],
+)
+def test_the_two_ways_to_state_half_a_year_mature_the_same_hours(
+    hours: int, pattern: WorkPattern | None, day: int
+) -> None:
+    """Half of 26 days and of 104 hours of permits a year, cut once.
+
+    40 hours a week from January to June are 13 days of 8 hours; their average,
+    20 hours a week with no months stated, 26 days of 4 hours: 104 both ways.
+    """
+    facts = {
+        "weekly_hours": WeeklyHours(Decimal(hours)),
+        "full_time_weekly_hours": WeeklyHours(Decimal(40)),
+        "work_pattern": pattern,
+    }
+    twelfths = {LeaveBucket.FERIE: Decimal(0), LeaveBucket.ROL: Decimal(0)}
+    for month in range(1, 13):
+        leave = run("regular", month, employment=facts).closing_state.accrual.leave
+        for bucket in twelfths:
+            twelfths[bucket] += leave.balance(bucket, 2026).accrued_twelfths
+
+    assert twelfths[LeaveBucket.FERIE] / 12 * day == Decimal(104)
+    assert twelfths[LeaveBucket.ROL] / 12 == Decimal(52)

@@ -74,7 +74,9 @@ print("Half time:", gross(WeeklyHours(Decimal(20))))
   their sum (4, 4, 4, 4, 4, 0, 0: 20 hours); the months alone state no
   hours.
 - `months`: the calendar months worked, e.g. `frozenset(range(1, 7))` for a
-  vertical part time from January to June.
+  vertical part time from January to June. `weekly_hours` is then the week of
+  the months worked (40 for a full week), never the average of the year: the
+  average with the months cuts the pay and the leave twice.
 
 In a month outside `months` the regular or termination run posts no
 monthly pay: its `base_salary` decision has the reason
