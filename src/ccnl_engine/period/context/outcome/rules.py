@@ -16,7 +16,7 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import DISCIPLINARY_SUSPENSION, AbsenceEvent
+from ccnl_engine.absence.inputs import MISCONDUCT_REASONS, AbsenceEvent
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
@@ -64,12 +64,13 @@ def _leave_days(
     """Return the days of the month ``event`` holds in an unpaid leave.
 
     Returns:
-        The days of an absence no pay is due for, unless a sanction, of a
+        The days of an absence no pay is due for, unless imputable to the
+        worker, of a
         parental leave, and of a sickness past the comporto on all its days
         of the month; none otherwise.
     """
     if isinstance(event, AbsenceEvent):
-        leave = event.no_pay_due is True and event.reason != DISCIPLINARY_SUSPENSION
+        leave = event.no_pay_due is True and event.reason not in MISCONDUCT_REASONS
         return frozenset(event.days) if leave else frozenset()
     if not isinstance(event, (ParentalLeaveEvent, SicknessEpisode)):
         return frozenset()

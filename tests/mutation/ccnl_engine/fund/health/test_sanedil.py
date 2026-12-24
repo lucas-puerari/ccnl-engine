@@ -200,7 +200,9 @@ def _fund(**kwargs: object) -> ContractualFund:
 
 def _amount() -> FundAmount:
     sanedil = bundled_repository().load_ccnl("edilizia-ance").parameters.health_funds
-    return sanedil[0].employer
+    employer = sanedil[0].employer
+    assert employer is not None
+    return employer
 
 
 def test_a_fund_paid_by_default_is_no_choice() -> None:

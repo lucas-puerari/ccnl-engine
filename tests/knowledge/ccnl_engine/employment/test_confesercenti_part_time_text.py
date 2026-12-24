@@ -16,6 +16,9 @@ ten hours are 108.51.
 - added: 108.51 x 1.365 = 148.12, 146.49 with the allowance;
 - the allowance is 155 / 12 = 12.92 a month, whole on a part time; 154 is
   below the least the parties may agree.
+
+Art. 100 (p. 68): the notice of a part-time worker has "la stessa durata",
+"giorni di calendario", and runs "dal primo e dal sedicesimo giorno".
 """
 
 from __future__ import annotations
@@ -26,6 +29,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import OvertimeEvent, OvertimeKind
 from ccnl_engine.inputs import WeeklyHours
@@ -79,3 +83,17 @@ def test_the_allowance_in_place_of_the_premium() -> None:
     assert quota.quantize(Decimal("0.01")) == Decimal("12.92")
     with pytest.raises(InvalidInputError):
         _run(OvertimeKind.ELASTIC_PLACEMENT, "154")
+
+
+@pytest.mark.census("terziario-confesercenti")
+def test_the_notice_of_art_100() -> None:
+    """Calendar days from the 1st or the 16th; no band reads the hours."""
+    work = load_ccnl(_CCNL).work_rules
+    assert work is not None
+    assert work.notice is not None
+
+    assert work.notice.starts == "first_or_sixteenth"
+    assert not any(
+        b.weekly_hours_from or b.weekly_hours_below or b.working_days
+        for b in work.notice.bands
+    )

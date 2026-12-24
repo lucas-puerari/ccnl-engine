@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 83 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 86 verified / 13 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The table of July 2024 is a tranche of the renewal of 7 July 2022, signed before the window: no 5% tax before October 2026. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 32 cc. 6, 7 and 9, Trattamento di malattia o infortunio (PDF p. 25, page image), on the pay of a work injury. | corrected | The file had no injury rule: the run paid the waiting days at the 60% of the law, no top-up and no advance.<br>Art. 32 cc. 6 and 7 top the INAIL indemnity up for twelve months, c. 9 has the company advance it. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The end of the advance of the INAIL indemnity, PDF p. 25, on the page image. | confirmed | The clause advances the indemnity with no end: it does not stop with the top-up. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 22 of the CCNL 2022-2024, PDF p. 21, and of the renewal of 15 September 2026, p. 15 (page images); art. 13, p. 17, and art. 2 of the renewal (OCR). | corrected | Overtime on a holiday at night was 50%, which is not in the text: 40%.<br>Overtime on a holiday stayed at 30%: 40% from 15 September 2026.<br>20% and 40% match. |
 
 ## Salary table
 

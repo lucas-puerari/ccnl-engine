@@ -14,6 +14,7 @@ from ccnl_engine.contribution.inail.types import InailCoverage
 from ccnl_engine.contribution.zone.models import AgriculturalZone
 from ccnl_engine.employer.headcount import Headcount
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.fund.health.stated.inputs import frozen_fund_rates
 from ccnl_engine.regime.models import EmployerActivity
 from ccnl_engine.types import FrozenDict
 from ccnl_engine.validators import (
@@ -212,6 +213,7 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
     _validate_patron_day(profile.patron_saint_day)
     fixed["options"] = _frozen_options(profile.options)
     fixed["funds_joined_on"] = _frozen_joinings(profile.funds_joined_on)
+    fixed["fund_rates"] = frozen_fund_rates(profile.fund_rates)
     fixed["territorial_shares"] = _frozen_shares(profile.territorial_shares)
     fixed["inail_rate"] = _inail_rate(profile.inail_rate)
     require_int(

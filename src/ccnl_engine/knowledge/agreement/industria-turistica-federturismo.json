@@ -331,6 +331,29 @@
         "findings": [
           "Art. 86 (PDF pp. 104-105) and art. 108 (PDF p. 117): the list of the festività holds the 'Patrono della Città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-industria-turistica-federturismo-overtime-bands",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The overtime bands: arts. 175-176 (PDF pp. 158-159), 193 (p. 173), 236-237 (p. 201), 264-265 (p. 225) and 338-339 (pp. 254-255) of the text of 14 November 2016.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+            "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+          }
+        ],
+        "findings": [
+          "The four bands cited a table of a secondary site, without an article: arts. 175 and 176 confirm 30% and 60%.",
+          "Overtime on a festività was paid 30% by day and 60% at night: 50% and 80%, by maintainer decision of 2026-12-23.",
+          "The travel agencies took the general bands: art. 193 gives them 40% on a holiday and 50% at night, which do not add up."
+        ]
       }
     ]
   },
@@ -2117,7 +2140,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "cc07e7db2915c0be8c566dba5c5fd9f24c655227ca26b523a293ef85a24116d6",
+    "source_hash": "76d8849c8d93a8a56bb549b2ed850d769f621cd92718de6b6063036e58e13469",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2143,21 +2166,29 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-industria-turistica-federturismo",
-                "title": "CCNL Industria Turistica (Federturismo Confindustria)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=H05B"
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
               },
-              "section": "Art. straordinario — maggiorazione 30%"
+              "page": "158",
+              "section": "Art. 175 c. 1 - Lavoro straordinario (Titolo X, strutture alberghiere)",
+              "quote": "Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento."
             },
+            "transformation": "The same rates for the beaches (art. 236, PDF p. 201), the public establishments (art. 264, p. 225) and the open-air businesses (art. 338, p. 254). The parks, the marinas and the entertainment businesses have no overtime article of their own, though art. 83 (p. 103) leaves the rates to each comparto: they take those of the others, which is our reading. The renewal of 21 December 2024 changes none of these articles.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-industria-turistica-federturismo-overtime-bands"
             }
           }
         },
@@ -2179,21 +2210,29 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-industria-turistica-federturismo",
-                "title": "CCNL Industria Turistica (Federturismo Confindustria)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=H05B"
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
               },
-              "section": "Art. straordinario — maggiorazione notturno 60%"
+              "page": "158",
+              "section": "Art. 175 cc. 2-3 - Lavoro straordinario (Titolo X, strutture alberghiere)",
+              "quote": "Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del 60 per cento. Per lavoro straordinario notturno si intende quello prestato tra le ore ventiquattro e le ore sei."
             },
+            "transformation": "The same rates for the beaches (art. 236, PDF p. 201), the public establishments (art. 264, p. 225) and the open-air businesses (art. 338, p. 254). The parks, the marinas and the entertainment businesses have no overtime article of their own, though art. 83 (p. 103) leaves the rates to each comparto: they take those of the others, which is our reading. The renewal of 21 December 2024 changes none of these articles.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-industria-turistica-federturismo-overtime-bands"
             }
           }
         },
@@ -2205,7 +2244,7 @@
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "value": 0.3,
+                "value": "0.5",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2218,18 +2257,27 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-industria-turistica-federturismo",
-                "title": "CCNL Industria Turistica (Federturismo Confindustria)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=H05B"
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
               },
-              "section": "Art. straordinario — maggiorazione festivo"
+              "page": "158-159",
+              "section": "Art. 175 cc. 1-2 (straordinario); art. 176 (festività) - strutture alberghiere",
+              "quote": "Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del 60 per cento. [...] [Art. 176] Al personale che presta la propria opera nelle festività di cui all’articolo 86 è dovuta, oltre alla normale retribuzione giornaliera, la retribuzione per le ore di servizio effettivamente prestate, con la maggiorazione del 20 per cento per lavoro festivo."
             },
+            "transformation": "The 30% by day of art. 175 plus the 20% of art. 176 for the overtime of a festività: 50%, by maintainer decision of 2026-12-23. The clause keeps from adding up only the overtime at night and the ordinary work at night. The same words for the beaches (arts. 236 and 237, p. 201), the public establishments (arts. 264 and 265, p. 225) and the open-air businesses (arts. 338 and 339, pp. 254-255). The travel agencies have bands of their own. The renewal of 21 December 2024 changes none of these articles.",
+            "note": "The reading not taken: the overtime premium absorbs the 20%, 30% by day and 60% at night. Ten hours of a level C2 on 15 August 2026 would be 128.99 by day and 158.75 at night, in place of 148.83 and 178.60.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-industria-turistica-federturismo-overtime-bands"
             }
           }
         },
@@ -2241,7 +2289,7 @@
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "value": 0.6,
+                "value": "0.8",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2254,18 +2302,254 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-industria-turistica-federturismo",
-                "title": "CCNL Industria Turistica (Federturismo Confindustria)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=H05B"
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
               },
-              "section": "Art. straordinario — notturno festivo"
+              "page": "158-159",
+              "section": "Art. 175 cc. 1-2 (straordinario); art. 176 (festività) - strutture alberghiere",
+              "quote": "Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del 60 per cento. [...] [Art. 176] Al personale che presta la propria opera nelle festività di cui all’articolo 86 è dovuta, oltre alla normale retribuzione giornaliera, la retribuzione per le ore di servizio effettivamente prestate, con la maggiorazione del 20 per cento per lavoro festivo."
             },
+            "transformation": "The 60% at night of art. 175 plus the 20% of art. 176 for the overtime of a festività: 80%, by maintainer decision of 2026-12-23. The clause keeps from adding up only the overtime at night and the ordinary work at night. The same words for the beaches (arts. 236 and 237, p. 201), the public establishments (arts. 264 and 265, p. 225) and the open-air businesses (arts. 338 and 339, pp. 254-255). The travel agencies have bands of their own. The renewal of 21 December 2024 changes none of these articles.",
+            "note": "The reading not taken: the overtime premium absorbs the 20%, 30% by day and 60% at night. Ten hours of a level C2 on 15 August 2026 would be 128.99 by day and 158.75 at night, in place of 148.83 and 178.60.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-industria-turistica-federturismo-overtime-bands"
+            }
+          }
+        },
+        {
+          "code": "OT_RIPOSO",
+          "description": "Straordinario diurno nel giorno di riposo settimanale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.3"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "rest_day"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "158",
+              "section": "Art. 175 c. 1 - Lavoro straordinario (Titolo X, strutture alberghiere)",
+              "quote": "Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento."
+            },
+            "transformation": "Overtime of the weekly rest day: the 30% of the overtime by day. The 20% of art. 176 is for the festività of art. 86 alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-industria-turistica-federturismo-overtime-bands"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_VIAGGI",
+          "description": "Imprese di viaggi e turismo: straordinario festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.4"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "subsectors": [
+            "imprese_viaggi_turismo"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "173",
+              "section": "Art. 193 - Lavoro straordinario (Titolo XI, imprese di viaggi e turismo e congressi)",
+              "quote": "Salvo quanto disposto dal successivo articolo le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento. Le ore straordinarie di lavoro prestate la notte – intendendosi per tali quelle effettuate dalle ore ventidue alle ore sei del mattino, sempre che non si tratti di turni regolari di servizio – verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento. [...] Le varie maggiorazioni previste dal presente articolo non sono cumulabili fra loro."
+            },
+            "transformation": "Overtime on a holiday in a travel agency: 40% in place of the general band. The renewal of 21 December 2024 changes none of these articles.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-industria-turistica-federturismo-overtime-bands"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_VIAGGI",
+          "description": "Imprese di viaggi e turismo: straordinario notturno (22-6)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.5"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "imprese_viaggi_turismo"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "173",
+              "section": "Art. 193 - Lavoro straordinario (Titolo XI, imprese di viaggi e turismo e congressi)",
+              "quote": "Salvo quanto disposto dal successivo articolo le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento. Le ore straordinarie di lavoro prestate la notte – intendendosi per tali quelle effettuate dalle ore ventidue alle ore sei del mattino, sempre che non si tratti di turni regolari di servizio – verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento. [...] Le varie maggiorazioni previste dal presente articolo non sono cumulabili fra loro."
+            },
+            "transformation": "Night overtime in a travel agency, from 22 to 6: 50% in place of the general band. The renewal of 21 December 2024 changes none of these articles.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-industria-turistica-federturismo-overtime-bands"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_VIAGGI",
+          "description": "Imprese di viaggi e turismo: straordinario notturno festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.5"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "imprese_viaggi_turismo"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "173",
+              "section": "Art. 193 - Lavoro straordinario (Titolo XI, imprese di viaggi e turismo e congressi)",
+              "quote": "Salvo quanto disposto dal successivo articolo le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento. Le ore straordinarie di lavoro prestate la notte – intendendosi per tali quelle effettuate dalle ore ventidue alle ore sei del mattino, sempre che non si tratti di turni regolari di servizio – verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento. [...] Le varie maggiorazioni previste dal presente articolo non sono cumulabili fra loro."
+            },
+            "transformation": "Night overtime on a festività in a travel agency: the 50% of the night alone, the higher of two premiums that do not add up.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-industria-turistica-federturismo-overtime-bands"
+            }
+          }
+        },
+        {
+          "code": "OT_RIPOSO_VIAGGI",
+          "description": "Imprese di viaggi e turismo: straordinario nel giorno di riposo settimanale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.4"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "rest_day"
+          ],
+          "subsectors": [
+            "imprese_viaggi_turismo"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "173",
+              "section": "Art. 193 - Lavoro straordinario (Titolo XI, imprese di viaggi e turismo e congressi)",
+              "quote": "Salvo quanto disposto dal successivo articolo le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento. Le ore straordinarie di lavoro prestate la notte – intendendosi per tali quelle effettuate dalle ore ventidue alle ore sei del mattino, sempre che non si tratti di turni regolari di servizio – verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento. [...] Le varie maggiorazioni previste dal presente articolo non sono cumulabili fra loro."
+            },
+            "transformation": "Overtime of the weekly rest day in a travel agency: 40%, read as work \"nei giorni festivi\", which the article does not limit to the festività (general criterion). The reading not taken: the 30% of the first comma.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-industria-turistica-federturismo-overtime-bands"
             }
           }
         }

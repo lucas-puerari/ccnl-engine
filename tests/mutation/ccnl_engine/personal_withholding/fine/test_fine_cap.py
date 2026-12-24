@@ -279,11 +279,13 @@ def test_the_clause_needs_the_level_and_its_rule() -> None:
 
 
 def test_the_day_of_pay_needs_the_absence_rule() -> None:
-    """A 26th of the month; none without the rule."""
+    """A 26th of the month and of the average commissions; none without the rule."""
     terms = HourlyTerms(ccnl=_CCNL, level_code="OV1")
 
     assert daily_pay(_fine("1"), terms, _BASE) == Decimal("1719.11") / 26
     assert daily_pay(_fine("1"), HourlyTerms(), _BASE) is None
+    paid = replace(terms, commission=Decimal(1000))
+    assert daily_pay(_fine("1"), paid, _BASE) == Decimal("2719.11") / 26
 
 
 def test_the_reason_is_a_boolean() -> None:

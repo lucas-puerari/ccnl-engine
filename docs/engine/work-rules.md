@@ -204,6 +204,13 @@ settle it (`null`, chimica and metalmeccanici) makes the run `provisional`
 with issue `supplement_hours_not_posted`: those hours are ordinary pay the
 engine does not post.
 
+Overtime a CCNL pays apart to a role needs the roles too. Where the CCNL pays
+no hour to the role (Metalmeccanico artigianato, `funzioni_direttive` at level
+1; Commercio, Confesercenti and DMO, `preposto_direzione` at the first two
+levels, with the 30% alone on a Sunday), the overtime of a worker whose roles
+are not stated is paid as that of the others, with the notice
+`overtime_role_exclusion_unknown`, which does not block the run.
+
 A night or shift event dated on a Sunday is paid as an ordinary night. Where
 the CCNL counts the Sundays among the festive days and prints a row of their
 own for those hours (`sunday_apart` on the band), the run adds the

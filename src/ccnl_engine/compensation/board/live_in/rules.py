@@ -13,7 +13,9 @@ What the value does is set by the worker's charge: a worker who pays the
 board has it withheld from the net pay; otherwise it is a benefit in kind
 of the TFR base (art. 2120 c.c.; Commercio art. 253, PDF p. 247, leaves out
 of it "le prestazioni in natura, quando sia previsto un corrispettivo a
-carico del lavoratore").  The value changes no tax or INPS base: the meals
+carico del lavoratore") and of the notice indemnity (art. 2121 c. 3 c.c.: "Fa
+parte della retribuzione anche l'equivalente del vitto e dell'alloggio dovuto
+al prestatore di lavoro").  The value changes no tax or INPS base: the meals
 the employer provides are not income (art. 51 c. 2 lett. c TUIR), and the
 taxable value of a lodging is the fringe benefit of art. 51 c. 4 lett. c
 TUIR, built on the rendita catastale, which the caller states as a
@@ -26,7 +28,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.board.price.inputs import FEATURE
+from ccnl_engine.compensation.board.price.inputs import FEATURE, BoardTakenEvent
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -36,8 +38,9 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
     from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
@@ -45,6 +48,7 @@ __all__ = [
     "LOCAL_RULE_UNSTATED",
     "LODGING_FRINGE",
     "LiveInValue",
+    "free_board_value",
     "live_in_value",
 ]
 
@@ -194,3 +198,20 @@ def live_in_value(event: BoardTakenEvent, hourly: HourlyTerms) -> LiveInValue:
     pay = _pay(hourly)
     inputs = {"live_in": kind, "retribuzione_di_fatto": pay, "divisor": divisor}
     return LiveInValue(money(pay / divisor), inputs, issues)
+
+
+def free_board_value(events: Iterable[object], hourly: HourlyTerms) -> Decimal:
+    """Return the monthly value of the live-in board the worker does not pay.
+
+    Returns:
+        The sum over the ``events``; zero without one, and for a board the
+        worker pays or whose charge is not stated.
+    """
+    free = (
+        live_in_value(event, hourly).amount
+        for event in events
+        if isinstance(event, BoardTakenEvent)
+        and event.live_in is not None
+        and event.live_in_charged is False
+    )
+    return sum(free, Decimal(0))

@@ -39,6 +39,7 @@ from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.personal_withholding.union.models import UnionDues
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.severance.advance.models import TfrAdvanceRule
+from ccnl_engine.severance.settlement.interest.models import LateTfrInterest
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.variable_pay.commission.models import (
@@ -209,6 +210,7 @@ class CCNLWorkRules(BaseModel):
     supplement_tfr: SupplementTfrRule | None = None
     travel_allowance: CcnlTravelAllowance | None = None
     notice: NoticeRules | None = None
+    late_tfr_interest: LateTfrInterest | None = None
     sunday_holidays: SundayHolidayPay | None = None
     parental_hourly: ParentalHourlyClause | None = None
     legacy_holiday_payment: LegacyHolidayPayment | None = None

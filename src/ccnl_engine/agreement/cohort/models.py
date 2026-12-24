@@ -7,7 +7,9 @@ days of ferie when they already had them ("che già usufruivano").  Allegato
 4: in the provinces of Trieste and Gorizia the workers in service on 1
 October 1976 have the INPS sickness indemnity topped up to 100% of the pay.
 Unionchimica art. 21: the quadri, impiegati and qualifiche speciali hired by
-31 July 1990 have two more days of ferie.
+31 July 1990 have two more days of ferie.  Lavanderie industriali art. 45: the
+renewal of 19 May 2026 sets new periods for the apprentices to A2 from 1
+January 2026, and who was hired before keeps those of 2023.
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.apprenticeship.models import ApprenticeshipTrack
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.seniority.models import SeniorityIncrements
@@ -54,6 +57,8 @@ class HireCohort(BaseModel):
             ``None`` to keep them.
         annual_leave_role: Role of ``Employment.roles`` that states the
             worker holds those days, ``None`` when the whole cohort does.
+        apprenticeship: Tracks in place of the CCNL's for the destination
+            levels they cover, empty to keep them.
         provenance: Source of the clause.
     """
 
@@ -68,6 +73,7 @@ class HireCohort(BaseModel):
     sickness_rules: SicknessRules | None = None
     annual_leave_days: Decimal | None = Field(default=None, gt=0)
     annual_leave_role: str | None = Field(default=None, min_length=1)
+    apprenticeship: tuple[ApprenticeshipTrack, ...] = ()
     provenance: RuleProvenance
 
     def holds(

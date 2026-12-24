@@ -2989,7 +2989,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "f1a25d27e83ac01294a9935c32ef21086e8ff9a1661ab51220bc52b8edfe241d",
+    "source_hash": "666d774c905aabb08d82f4243283cadcb0d073e3415e3cc904c6b764bbfc288e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4449,6 +4449,38 @@
       }
     },
     "insured_absence": {
+      "maternity": {
+        "integration_rate": "1",
+        "integration_whole_leave": true,
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "122",
+            "section": "Art. 81 - Diritti, Tutela della maternità e paternità",
+            "quote": "La misura dell’indennità per il periodo di congedo di maternità di cui all’Art. 22, primo comma, del decreto legislativo 26 marzo 2001, n. 151, è pari al 100% della retribuzione."
+          },
+          "note": "The clause names the maternity leave only. A father who takes it in place of the mother (D.Lgs. 151/2001 art. 28) is topped up as she is: a reading, by the general criterion. The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:18:57Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:18:57Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-edilizia-artigianato-cna-maternity"
+          },
+          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. The clause names the leave of art. 22 c. 1, with no length of its own. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. net_basis false: the clause measures the retribuzione without saying netta."
+        }
+      },
       "injury": {
         "hourly_integration": {
           "base_allowances": [
@@ -5701,6 +5733,27 @@
         ],
         "findings": [
           "4 October searched on 23 December 2026: the print of December 2025 (PDF p. 41, sha256 df6317b0...) has a closed list of holidays without it. Art. 20 pays the operaio the holidays 'a norma di legge': the caller counts 4 October among PeriodFacts.paid_holiday_days."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-edilizia-artigianato-cna-maternity",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The maternity top-up: Art. 81 - Diritti, Tutela della maternità e paternità, PDF p. 122 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay."
         ]
       }
     ]

@@ -1151,7 +1151,7 @@
     "effective_until": null,
     "source": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/",
     "verification_status": "verified",
-    "source_hash": "4f7c7334d9da6d0e3612b08d57b5ee2cc835a15743b21f0adbe62e98f7b17217",
+    "source_hash": "e8ccb428cf6959ba9def6c9fcfdf37c7acbf050a6978ed48bfa7e90da41da6fe",
     "published_at": "2026-09-11",
     "source_type": "contracting_party"
   },
@@ -1161,7 +1161,7 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario diurno — oltre orario settimanale (Art. 39 c.5)",
+          "description": "Straordinario diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1177,27 +1177,35 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "formazione-professionale",
-                "title": "CCNL Formazione Professionale (CNOS-FAP/CIOFS-FP/FORMA/CNF)",
+                "document_id": "cnel-236584-estratto.pdf",
+                "title": "Art. 26",
                 "kind": "associazione",
-                "url": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/"
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+                "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
               },
-              "section": "Art. 39 comma 5 — formula stipendio/156 maggiorata del 15%"
+              "page": "48",
+              "section": "Art. 38 c. 5",
+              "quote": "Il compenso orario per lavoro straordinario è determinato secondo la seguente formula: retribuzione mensile di cui all’art. 28, comma 3 / 156 maggiorato del 15%."
             },
+            "transformation": "Overtime by day: 15%. Open question: is a Sunday with the rest on another day a holiday 'per legge'? Art. 2 of law 260/1949 lists 'tutte le domeniche' (Normattiva), and the CCNL does not say it for this worker. Paid as a working day. The other reading, for four hours in March 2026, is 30%: 68.59 against 60.67 at level V.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-11T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
               "verification_status": "verified",
-              "effective_from": "2024-01-01"
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno — maggiorazione 30% (Art. 39 c.6)",
+          "description": "Straordinario notturno",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1213,27 +1221,35 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "formazione-professionale",
-                "title": "CCNL Formazione Professionale (CNOS-FAP/CIOFS-FP/FORMA/CNF)",
+                "document_id": "cnel-236584-estratto.pdf",
+                "title": "Art. 26",
                 "kind": "associazione",
-                "url": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/"
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+                "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
               },
-              "section": "Art. 39 comma 6 — notturno o festivo +30%"
+              "page": "48",
+              "section": "Art. 38 c. 6",
+              "quote": "Per il lavoro straordinario, prestato in orario notturno o nei giorni considerati festivi per legge, detto compenso è maggiorato del 30%;"
             },
+            "transformation": "Overtime at night: 30%. Open question: is a Sunday with the rest on another day a holiday 'per legge'? Art. 2 of law 260/1949 lists 'tutte le domeniche' (Normattiva), and the CCNL does not say it for this worker. Paid as a working day. The other reading, for four hours in March 2026, is 50% at night: 79.14 against 68.59 at level V.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-11T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
               "verification_status": "verified",
-              "effective_from": "2024-01-01"
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo — maggiorazione 30% (Art. 39 c.6)",
+          "description": "Straordinario festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1249,23 +1265,75 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "formazione-professionale",
-                "title": "CCNL Formazione Professionale (CNOS-FAP/CIOFS-FP/FORMA/CNF)",
+                "document_id": "cnel-236584-estratto.pdf",
+                "title": "Art. 26",
                 "kind": "associazione",
-                "url": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/"
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+                "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
               },
-              "section": "Art. 39 comma 6 — notturno o festivo +30%"
+              "page": "48",
+              "section": "Art. 38 c. 6",
+              "quote": "Per il lavoro straordinario, prestato in orario notturno o nei giorni considerati festivi per legge, detto compenso è maggiorato del 30%;"
             },
+            "transformation": "Overtime on a holiday: 30%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-11T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
               "verification_status": "verified",
-              "effective_from": "2024-01-01"
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario festivo notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-236584-estratto.pdf",
+                "title": "Art. 26",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+                "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
+              },
+              "page": "49",
+              "section": "Art. 38 c. 6",
+              "quote": "per il lavoro straordinario, prestato in orario notturno nei giorni considerati festivi per legge, il compenso è maggiorato del 50%."
+            },
+            "transformation": "Overtime at night on a holiday: 50%. It had no rate and was refused.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true
         }
       ],
       "hourly_base_provenance": {
@@ -2053,6 +2121,29 @@
           "The 13th is not named: it enters if it is an element paid 'con carattere continuativo' (art. 60 c. 2). Not confirmed by the text, nor denied.",
           "Open: art. 57 c. 3 makes the notice paid in lieu 'utile a tutti gli effetti contrattuali', art. 60 c. 3 takes away the rights that would mature in it. The file records both readings for the TFR.",
           "The text sets no debt of the worker and no withholding."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 38, PDF p. 48 and 49 (page images); law 260/1949 art. 2 (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+            "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
+          }
+        ],
+        "findings": [
+          "Overtime on a holiday at night had no rate and was refused: 50%.",
+          "Overtime on a Sunday with the rest on another day stays that of a working day: open question.",
+          "15% and 30% match."
         ]
       }
     ]

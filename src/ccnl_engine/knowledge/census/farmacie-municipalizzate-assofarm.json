@@ -236,11 +236,14 @@
         "section": "Art. 22 c. 2"
       },
       "discriminant": "holiday overtime from September 2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO].rate.periods (0.30 since 2022; missing 0.40 from September 2026)",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Correct the bundle's festive overtime rate from 30% to 40% effective September 2026; collect exact CCNL tests for 40% festive, 20% weekday and 40% night."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_municipalizzate_overtime_text.py::test_overtime_by_kind_of_day[holiday-before]",
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_municipalizzate_overtime_text.py::test_overtime_by_kind_of_day[holiday-renewal]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_civil_union",

@@ -45,7 +45,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 30 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 33 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 35, 36 and 37 of the CCNL 2021-2024 (PDF pp. 67-71; pp. 69 and 71 read on the page image): the category of each level and the premiums. | corrected | No level named its category, so a run that did not state it left out the night, Sunday and holiday premiums and assumed the INPS rates.<br>The three supplement bands were for the impiegati only: a quadro of level I6Q was refused on that work. Art. 37 does not set the quadri apart. |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the list of the holidays, coordinated text of the renewal of 4 December 2025, PDF p. 39. | confirmed | 4 October searched on 23 December 2026: the coordinated text of the renewal of 4 December 2025 (PDF p. 39, sha256 2d18f9e2...) has a closed list of holidays without it. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 7 (PDF pp. 31-32) and 36 (p. 69) of the text 2021-2024, read on the images of the pages, and the same articles of the text 2025-2028 (PDF pp. 32-33 and 70), read on its text layer. | corrected | The apprentice for quadro counted the quadro as a level above the 6th: the second period paid the whole minimum of the destination. The table has a row for level 2 and the file had no track for it. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 37, PDF p. 71, and arts. 10 and 11, p. 38; renewal of 2025, p. 17 (page images); art. 39, p. 72 (text layer). | corrected | Overtime on a holiday was 50%: 60%.<br>Overtime on a Sunday was that of a working day: 60%.<br>Overtime on a holiday at night had no rate and was refused: 65%.<br>The hour held the indennità di funzione of the quadri, which art. 39 c. 3 does not list.<br>30% and 50% match. |
 
 ## Salary table
 
