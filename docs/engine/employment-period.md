@@ -26,6 +26,9 @@ with its provenance:
 - `by_30`: one thirtieth per day of a 30-day commercial month (a span to the
   month end runs to day 30, day 31 counts as day 30);
 - `by_hourly`: `daily_hours / hourly_divisor` per employed Monday to Friday;
+  with `absence_rules.part_month_less_hours` the whole month less the same
+  quota for each Monday to Friday out of the employment, never below the hours
+  worked once half of the month is out (Chimica art. 16 point 1 b);
 - `by_month_hours`: one share per employed Monday to Friday out of the
   Mondays to Fridays of the month (weekday holidays included), for a CCNL
   that deducts unworked hours in proportion to the working hours of the
