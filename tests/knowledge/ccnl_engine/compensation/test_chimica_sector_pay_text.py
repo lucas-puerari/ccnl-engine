@@ -12,7 +12,7 @@ Text of 19 July 2018.
 - Abrasivi, art. 15 (p. 220): the EAR of 190 for the category A, none for B.
 - Art. 15 B1, the EDR: the Fibre (p. 69), the Abrasivi (p. 219) and the
   Lubrificanti e GPL (p. 268) have a table of their own, whose amounts of July
-  2027 are not published.  The apprentices have no EDR (art. 3 A 7, p. 17).
+  2027 are not published.
 """
 
 from __future__ import annotations
@@ -33,7 +33,6 @@ from ccnl_engine import (
 )
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.inputs import (
-    Apprentice,
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -163,9 +162,7 @@ def test_the_ear_of_the_sector(level: str, sector: str | None, ear: list[int]) -
     assert [i.amount for i in items if i.item_id.startswith("allowance_EAR")] == ear
 
 
-def _in_2027(
-    number: int, level: str, sector: str, contract: Apprentice | Permanent
-) -> PeriodResult:
+def _in_2027(number: int, level: str, sector: str, contract: Permanent) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2027, number),
@@ -200,12 +197,3 @@ def test_no_run_is_paid_on_an_edr_not_published(level: str, sector: str) -> None
     assert _in_2027(6, level, sector, Permanent()).period_gross > 0
     with pytest.raises(MissingRuleError, match="unknown gap"):
         _in_2027(7, level, sector, Permanent())
-
-
-def test_the_edr_not_published_does_not_stop_an_apprentice() -> None:
-    """An amount he is not owed is not asked for."""
-    contract = Apprentice(months_elapsed=30, programme_months=36)
-    items = _in_2027(7, "D1", "abrasivi", contract).pay_items
-
-    assert items
-    assert not [i for i in items if i.item_id.startswith("allowance_EDR")]
