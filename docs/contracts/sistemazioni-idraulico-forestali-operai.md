@@ -45,7 +45,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 29 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 30 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | The INPS sector of the employers of the CCNL and the CISOA of its operai and apprentices, against the INPS classification manual of May 2021, circ. 1/2023, circ. 104/2023 and allegato 1 to circ. 43/2026. | corrected | Corrected: meta.inps_sectors agricoltura and edilizia with inps_sector_default; the manual assigns sistemazione e manutenzione agraria e forestale to the agricoltura CSC 50102 (PDF p. 47) and gives CSC 11303 to the costruzione di opere idrauliche (p. 159). CSC 20102 and 41303 not offered, recorded.<br>Corrected: the apprentice note states the agricultural CISOA once, conditional on the agricultural classification. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Notice article and adjacent PDF pages compared against the agreement level codes and dated sources. | confirmed | The agreement already relies on the 2021-2024 terms; the 2023 PDF reproduces this article. |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the list of the holidays, coordinated text of the renewal of 4 December 2025, PDF p. 39. | confirmed | 4 October searched on 23 December 2026: the coordinated text of the renewal of 4 December 2025 (PDF p. 39, sha256 2d18f9e2...) has a closed list of holidays without it. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: arts. 10 and 11 (PDF p. 39) and 50 (PDF pp. 86-87) of the CCNL 2025-2028, page images. | corrected | The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50%, at night 66%.<br>The overtime at night on a festive day had no rate: row 9 of art. 50 pays 66%. |
 
 ## Salary table
 

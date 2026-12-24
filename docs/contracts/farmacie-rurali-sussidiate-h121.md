@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 15 verified / 42 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 18 verified / 39 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -71,6 +71,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 54, 55, 62, 63, 69, 73, 75 and 79 (PDF pp. 24-29), read whole: on which pay the worker who resigns without notice owes the notice. | corrected | The debt of the worker counted the ratei of the 13th and the 14th as the indemnity of the employer does. Art. 75 names the 'retribuzione di fatto' alone: level 1, three months, 5738.40 and no longer 6692.22.<br>Art. 75 refers to art. 73, the terms, and to no clause on the ratei. The text does not exclude them in words: both readings are in the provenance. |
 | 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Confirmed: art. 69 names the ratei of the 13th and the 14th for the employer, and art. 79 keeps the indemnity out of the TFR.<br>Art. 75 does not name the ratei for the debt of the worker and does not exclude them in words: open, with the two readings the file records.<br>For the subsidised rural pharmacies only the pay table (Tabella B, PDF p. 58) differs. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The month served in part of the ferie and of the permits: Art. 51, PDF p. 23 (page images). | corrected | Art. 51 counts as a whole month a fraction of more than 15 days 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 18, PDF p. 13 (page image), with artt. 23 and 25, p. 14 to 16 (text layer). | corrected | Night overtime on a holiday was 75%, which the article does not have: 40%, the larger of the two premiums that are not added up.<br>20%, 40% and 30% match the text. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Whether the individual elements of the worker enter the hourly base: artt. 18, 54 and 55, PDF pp. 12, 13 and 25 (page images); art. 19, p. 13 and 14 (text layer). | corrected | Art. 18 pays the hour at the retribuzione di fatto and the premium on the normale retribuzione: in_hourly_base hour_only. A worker with a superminimo was refused on overtime and night service. |
 
 ## Salary table
 
