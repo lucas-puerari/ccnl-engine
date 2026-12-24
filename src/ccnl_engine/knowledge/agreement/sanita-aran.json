@@ -298,7 +298,356 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "Anticipazione economica 2025-2027 (art. 47-bis c. 2 D.Lgs. 165/2001, L. 207/2024 art. 1 c. 128; Art. 2 c. 6 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "10.21"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "17.02"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-sanita-ivc-2025",
+                "title": "MEF-RGS, Sanità, misure dell'IVC anno 2025",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/SANITA-IVC-2025.pdf",
+                "published_on": "2026-04-27",
+                "sha256": "00e1a0f0bf279e58a852a3aea55e77a7309a48bda7babb621b1c4b771ec4d077"
+              },
+              "page": "4",
+              "section": "Tabella IVC Sanità, aree del comparto",
+              "quote": "IVC mensile (in euro) dal 1° aprile al 30 giugno 2025 – 0,60% stipendi tabellari [...] dal 1° luglio 2025 – 1% stipendi tabellari [...] AREA DEL PERSONALE DI SUPPORTO 10,21 17,02"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
+          }
+        },
+        {
+          "code": "IND_QUALIFICAZIONE_PROFESSIONALE",
+          "description": "Indennità di qualificazione professionale (Art. 99 c. 3 lett. c e Tabella K CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "9.55"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella K - Indennità di qualificazione professionale",
+              "quote": "Valori mensili lordi in Euro da corrispondere per 13 mensilità [...] Area del PERSONALE DI SUPPORTO 9,55"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "The table sets one amount for the whole area and names no profile. DECLARED READING, the one more favourable to the worker: 'ove attribuita' (art. 99 c. 3 lett. c, p. 141) and 'ove spettante' (art. 92 c. 1, p. 136) mean the areas of the table, against those it leaves out, not some workers of an area. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "33.57"
+              }
+            ]
+          },
+          "role": "coadiutore_amministrativo",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Coadiutore amministrativo, Opertore tecnico, Operatore tecnico addetto all'assistenza 402,83"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "402.83 a year over 12, for the role coadiutore_amministrativo; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "33.57"
+              }
+            ]
+          },
+          "role": "operatore_tecnico",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Coadiutore amministrativo, Opertore tecnico, Operatore tecnico addetto all'assistenza 402,83"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "402.83 a year over 12, for the role operatore_tecnico; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "33.57"
+              }
+            ]
+          },
+          "role": "operatore_tecnico_addetto_assistenza",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Coadiutore amministrativo, Opertore tecnico, Operatore tecnico addetto all'assistenza 402,83"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "402.83 a year over 12, for the role operatore_tecnico_addetto_assistenza; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "23.24"
+              }
+            ]
+          },
+          "role": "ausiliario_specializzato",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Ausiliario specializzato (ex ausiliario socio sanitario specializzato) 278,89"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "278.89 a year over 12, for the role ausiliario_specializzato; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_RISCHIO_RADIOLOGICO",
+          "description": "Indennità di rischio radiologico (Art. 109 c. 1 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "rischio_radiologico",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "152",
+              "section": "Art. 109 c. 1",
+              "quote": "Al personale diverso dai tecnici sanitari di radiologia medica esposto in modo permanente al rischio radiologico, per tutta la durata del periodo di esposizione, è confermata la corresponsione dell’indennità di rischio radiologico nella misura mensile di € 103,29. Tale indennità è corrisposta per 12 mensilità."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
+          }
+        },
+        {
+          "code": "IND_POLIZIA_GIUDIZIARIA",
+          "description": "Indennità di polizia giudiziaria (Art. 111 c. 1 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "80.00"
+              }
+            ]
+          },
+          "role": "polizia_giudiziaria",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "153",
+              "section": "Art. 111 c. 1",
+              "quote": "E’ confermata l’indennità di polizia giudiziaria nella misura lorda, fissa ed annua di € 960,00; essa compete al personale cui è stata attribuita dall’autorità competente la qualifica di agente od ufficiale di polizia giudiziaria"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -431,7 +780,56 @@
               "section": "Tabella 3 - Nuovi valori dell'indennità di specificità infermieristica (Art. 65)",
               "quote": "Valori mensili lordi in Euro da corrispondere per 12 mensilità [...] Area degli OPERATORI (3) 67,32 73,41. L'indennità è corrisposta ai seguenti profili: Infermiere generico, Infermiere psichiatrico con un anno di corso, Puericultrice."
             },
-            "transformation": "62.81 from 2021 (Tabella H of the CCNL 2.11.2022, p. 170), 67.32 from 1 January 2024, 73.41 from 1 January 2025; 12 months, out of the tredicesima (Art. 60 c. 2, p. 88); for the nursing profiles of the area (role infermiere).",
+            "transformation": "62.81 from 2021 (Tabella H of the CCNL 2.11.2022, p. 170), 67.32 from 1 January 2024, 73.41 from 1 January 2025; 12 months, out of the tredicesima (Art. 60 c. 2, p. 88); for the infermiere generico or psichiatrico (role infermiere).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-02T09:20:21Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
+            }
+          }
+        },
+        {
+          "code": "IND_SPECIFICITA_INFERMIERISTICA",
+          "description": "Indennità di specificità infermieristica (Art. 104 CCNL 2.11.2022, Art. 65 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "62.81"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "67.32"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "73.41"
+              }
+            ]
+          },
+          "role": "puericultrice",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025 (ARAN)",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "108",
+              "section": "Tabella 3 - Nuovi valori dell'indennità di specificità infermieristica (Art. 65)",
+              "quote": "Valori mensili lordi in Euro da corrispondere per 12 mensilità [...] Area degli OPERATORI (3) 67,32 73,41. L'indennità è corrisposta ai seguenti profili: Infermiere generico, Infermiere psichiatrico con un anno di corso, Puericultrice."
+            },
+            "transformation": "62.81 from 2021 (Tabella H of the CCNL 2.11.2022, p. 170), 67.32 from 1 January 2024, 73.41 from 1 January 2025; 12 months, out of the tredicesima (Art. 60 c. 2, p. 88); for the puericultrice (role puericultrice).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -706,6 +1104,438 @@
               "review_id": "2026-12-11-ai"
             }
           }
+        },
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "Anticipazione economica 2025-2027 (art. 47-bis c. 2 D.Lgs. 165/2001, L. 207/2024 art. 1 c. 128; Art. 2 c. 6 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "10.77"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "17.95"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-sanita-ivc-2025",
+                "title": "MEF-RGS, Sanità, misure dell'IVC anno 2025",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/SANITA-IVC-2025.pdf",
+                "published_on": "2026-04-27",
+                "sha256": "00e1a0f0bf279e58a852a3aea55e77a7309a48bda7babb621b1c4b771ec4d077"
+              },
+              "page": "4",
+              "section": "Tabella IVC Sanità, aree del comparto",
+              "quote": "IVC mensile (in euro) dal 1° aprile al 30 giugno 2025 – 0,60% stipendi tabellari [...] dal 1° luglio 2025 – 1% stipendi tabellari [...] AREA DEGLI OPERATORI 10,77 17,95"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
+          }
+        },
+        {
+          "code": "IND_QUALIFICAZIONE_PROFESSIONALE",
+          "description": "Indennità di qualificazione professionale (Art. 99 c. 3 lett. c e Tabella K CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "9.55"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella K - Indennità di qualificazione professionale",
+              "quote": "Valori mensili lordi in Euro da corrispondere per 13 mensilità [...] Area degli OPERATORI 9,55"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "The table sets one amount for the whole area and names no profile. DECLARED READING, the one more favourable to the worker: 'ove attribuita' (art. 99 c. 3 lett. c, p. 141) and 'ove spettante' (art. 92 c. 1, p. 136) mean the areas of the table, against those it leaves out, not some workers of an area. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "63.70"
+              }
+            ]
+          },
+          "role": "infermiere",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Infermiere generico e psichiatrico con un anno di corso 764,36"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "764.36 a year over 12, for the role infermiere; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "53.37"
+              }
+            ]
+          },
+          "role": "puericultrice",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Puericultrice 640,41"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "640.41 a year over 12, for the role puericultrice; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "43.04"
+              }
+            ]
+          },
+          "role": "massaggiatore",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Massofisioterapista - Massaggiatore 516,46"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "516.46 a year over 12, for the role massaggiatore; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Indennità di funzione, incarico di complessità base (Art. 24 c. 7 e art. 33 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "53.85"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "37",
+              "section": "Art. 24 c. 7, tabella delle tipologie di incarico",
+              "quote": "Operatori Funzione Professionale 700 1.500 2.000"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "700 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          },
+          "role": "incarico_base",
+          "months_per_year": 13
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Indennità di funzione, incarico di complessità media (Art. 24 c. 7 e art. 33 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "115.38"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "37",
+              "section": "Art. 24 c. 7, tabella delle tipologie di incarico",
+              "quote": "Operatori Funzione Professionale 700 1.500 2.000"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "1500 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          },
+          "role": "incarico_medio",
+          "months_per_year": 13
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Indennità di funzione, incarico di complessità elevata (Art. 24 c. 7 e art. 33 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "153.85"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "37",
+              "section": "Art. 24 c. 7, tabella delle tipologie di incarico",
+              "quote": "Operatori Funzione Professionale 700 1.500 2.000"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "2000 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          },
+          "role": "incarico_elevato",
+          "months_per_year": 13
+        },
+        {
+          "code": "IND_RISCHIO_RADIOLOGICO",
+          "description": "Indennità di rischio radiologico (Art. 109 c. 1 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "rischio_radiologico",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "152",
+              "section": "Art. 109 c. 1",
+              "quote": "Al personale diverso dai tecnici sanitari di radiologia medica esposto in modo permanente al rischio radiologico, per tutta la durata del periodo di esposizione, è confermata la corresponsione dell’indennità di rischio radiologico nella misura mensile di € 103,29. Tale indennità è corrisposta per 12 mensilità."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
+          }
+        },
+        {
+          "code": "IND_POLIZIA_GIUDIZIARIA",
+          "description": "Indennità di polizia giudiziaria (Art. 111 c. 1 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "80.00"
+              }
+            ]
+          },
+          "role": "polizia_giudiziaria",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "153",
+              "section": "Art. 111 c. 1",
+              "quote": "E’ confermata l’indennità di polizia giudiziaria nella misura lorda, fissa ed annua di € 960,00; essa compete al personale cui è stata attribuita dall’autorità competente la qualifica di agente od ufficiale di polizia giudiziaria"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
+          }
         }
       ],
       "provenance": {
@@ -840,7 +1670,56 @@
               "section": "Tabella 3 - Nuovi valori dell'indennità di specificità infermieristica (Art. 65)",
               "quote": "Valori mensili lordi in Euro da corrispondere per 12 mensilità [...] Area degli ASSISTENTI (2) 71,77 78,27. L'indennità è corrisposta ai seguenti profili: Infermiere generico o psichiatrico con un anno di corso senior, Puericultrice senior."
             },
-            "transformation": "66.97 from 2021 (Tabella H of the CCNL 2.11.2022, p. 170), 71.77 from 1 January 2024, 78.27 from 1 January 2025; 12 months, out of the tredicesima (Art. 60 c. 2, p. 88); for the nursing profiles of the area (role infermiere).",
+            "transformation": "66.97 from 2021 (Tabella H of the CCNL 2.11.2022, p. 170), 71.77 from 1 January 2024, 78.27 from 1 January 2025; 12 months, out of the tredicesima (Art. 60 c. 2, p. 88); for the infermiere generico or psichiatrico (role infermiere).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-02T09:20:21Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
+            }
+          }
+        },
+        {
+          "code": "IND_SPECIFICITA_INFERMIERISTICA",
+          "description": "Indennità di specificità infermieristica (Art. 104 CCNL 2.11.2022, Art. 65 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "66.97"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "71.77"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "78.27"
+              }
+            ]
+          },
+          "role": "puericultrice",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025 (ARAN)",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "108",
+              "section": "Tabella 3 - Nuovi valori dell'indennità di specificità infermieristica (Art. 65)",
+              "quote": "Valori mensili lordi in Euro da corrispondere per 12 mensilità [...] Area degli ASSISTENTI (2) 71,77 78,27. L'indennità è corrisposta ai seguenti profili: Infermiere generico o psichiatrico con un anno di corso senior, Puericultrice senior."
+            },
+            "transformation": "66.97 from 2021 (Tabella H of the CCNL 2.11.2022, p. 170), 71.77 from 1 January 2024, 78.27 from 1 January 2025; 12 months, out of the tredicesima (Art. 60 c. 2, p. 88); for the puericultrice (role puericultrice).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1248,6 +2127,480 @@
               "review_id": "2026-12-11-ai"
             }
           }
+        },
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "Anticipazione economica 2025-2027 (art. 47-bis c. 2 D.Lgs. 165/2001, L. 207/2024 art. 1 c. 128; Art. 2 c. 6 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "11.48"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "19.13"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-sanita-ivc-2025",
+                "title": "MEF-RGS, Sanità, misure dell'IVC anno 2025",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/SANITA-IVC-2025.pdf",
+                "published_on": "2026-04-27",
+                "sha256": "00e1a0f0bf279e58a852a3aea55e77a7309a48bda7babb621b1c4b771ec4d077"
+              },
+              "page": "4",
+              "section": "Tabella IVC Sanità, aree del comparto",
+              "quote": "IVC mensile (in euro) dal 1° aprile al 30 giugno 2025 – 0,60% stipendi tabellari [...] dal 1° luglio 2025 – 1% stipendi tabellari [...] AREA DEGLI ASSISTENTI 11,48 19,13"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
+          }
+        },
+        {
+          "code": "IND_QUALIFICAZIONE_PROFESSIONALE",
+          "description": "Indennità di qualificazione professionale (Art. 99 c. 3 lett. c e Tabella K CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "71.53"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella K - Indennità di qualificazione professionale",
+              "quote": "Valori mensili lordi in Euro da corrispondere per 13 mensilità [...] Area degli ASSISTENTI 71,53"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "The table sets one amount for the whole area and names no profile. DECLARED READING, the one more favourable to the worker: 'ove attribuita' (art. 99 c. 3 lett. c, p. 141) and 'ove spettante' (art. 92 c. 1, p. 136) mean the areas of the table, against those it leaves out, not some workers of an area. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "63.70"
+              }
+            ]
+          },
+          "role": "infermiere",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Infermiere generico e psichiatrico con un anno di corso senior 764,36"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "764.36 a year over 12, for the role infermiere; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "53.37"
+              }
+            ]
+          },
+          "role": "puericultrice",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Puericultrice senior 640,41"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "640.41 a year over 12, for the role puericultrice; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "43.04"
+              }
+            ]
+          },
+          "role": "massaggiatore_senior",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Massofisioterapista - Massaggiatore senior 516,46"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "516.46 a year over 12, for the role massaggiatore_senior; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "40.28"
+              }
+            ]
+          },
+          "role": "operatore_tecnico_coordinatore",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Operatore tecnico coordinatore 483,40"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "483.40 a year over 12, for the role operatore_tecnico_coordinatore; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Indennità di funzione, incarico di complessità base (Art. 24 c. 7 e art. 33 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "71.54"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "37",
+              "section": "Art. 24 c. 7, tabella delle tipologie di incarico",
+              "quote": "Assistenti Funzione Professionale 930 1.800 3.000"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "930 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          },
+          "role": "incarico_base",
+          "months_per_year": 13
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Indennità di funzione, incarico di complessità media (Art. 24 c. 7 e art. 33 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "138.46"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "37",
+              "section": "Art. 24 c. 7, tabella delle tipologie di incarico",
+              "quote": "Assistenti Funzione Professionale 930 1.800 3.000"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "1800 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          },
+          "role": "incarico_medio",
+          "months_per_year": 13
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Indennità di funzione, incarico di complessità elevata (Art. 24 c. 7 e art. 33 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "230.77"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "37",
+              "section": "Art. 24 c. 7, tabella delle tipologie di incarico",
+              "quote": "Assistenti Funzione Professionale 930 1.800 3.000"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "3000 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          },
+          "role": "incarico_elevato",
+          "months_per_year": 13
+        },
+        {
+          "code": "IND_RISCHIO_RADIOLOGICO",
+          "description": "Indennità di rischio radiologico (Art. 109 c. 1 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "rischio_radiologico",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "152",
+              "section": "Art. 109 c. 1",
+              "quote": "Al personale diverso dai tecnici sanitari di radiologia medica esposto in modo permanente al rischio radiologico, per tutta la durata del periodo di esposizione, è confermata la corresponsione dell’indennità di rischio radiologico nella misura mensile di € 103,29. Tale indennità è corrisposta per 12 mensilità."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
+          }
+        },
+        {
+          "code": "IND_POLIZIA_GIUDIZIARIA",
+          "description": "Indennità di polizia giudiziaria (Art. 111 c. 1 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "80.00"
+              }
+            ]
+          },
+          "role": "polizia_giudiziaria",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "153",
+              "section": "Art. 111 c. 1",
+              "quote": "E’ confermata l’indennità di polizia giudiziaria nella misura lorda, fissa ed annua di € 960,00; essa compete al personale cui è stata attribuita dall’autorità competente la qualifica di agente od ufficiale di polizia giudiziaria"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
+          }
         }
       ],
       "provenance": {
@@ -1549,6 +2902,272 @@
                     "section": "Tabella I - Indennità tutela del malato e promozione della salute",
                     "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                              41,10"
                   },
+                  "transformation": "Role tecnico_radiologia (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "45.58",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role tecnico_radiologia (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "51.97",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role tecnico_radiologia (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "tecnico_radiologia",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+            },
+            "transformation": "Role tecnico_radiologia (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "41.10",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                              41,10"
+                  },
+                  "transformation": "Role assistente_sanitario (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "45.58",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role assistente_sanitario (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "51.97",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role assistente_sanitario (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "assistente_sanitario",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+            },
+            "transformation": "Role assistente_sanitario (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "41.10",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                              41,10"
+                  },
                   "transformation": "Role fisioterapista (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
                   "extraction": {
                     "method": "ai",
@@ -1790,6 +3409,445 @@
               "review_id": "2026-12-11-ai"
             }
           }
+        },
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "Anticipazione economica 2025-2027 (art. 47-bis c. 2 D.Lgs. 165/2001, L. 207/2024 art. 1 c. 128; Art. 2 c. 6 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "12.46"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "20.77"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-sanita-ivc-2025",
+                "title": "MEF-RGS, Sanità, misure dell'IVC anno 2025",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/SANITA-IVC-2025.pdf",
+                "published_on": "2026-04-27",
+                "sha256": "00e1a0f0bf279e58a852a3aea55e77a7309a48bda7babb621b1c4b771ec4d077"
+              },
+              "page": "4",
+              "section": "Tabella IVC Sanità, aree del comparto",
+              "quote": "IVC mensile (in euro) dal 1° aprile al 30 giugno 2025 – 0,60% stipendi tabellari [...] dal 1° luglio 2025 – 1% stipendi tabellari [...] AREA DEI PROFESSIONISTI DELLA SALUTE E DEI FUNZIONARI 12,46 20,77"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
+          }
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Indennità di funzione, incarico professionale di base (Art. 23 c. 8 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "76.92"
+              }
+            ]
+          },
+          "excluded_roles": [
+            "incarico_medio",
+            "incarico_elevato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "35",
+              "section": "Art. 23 c. 8",
+              "quote": "L’indennità di funzione per gli incarichi professionali di base, per tutti i ruoli del personale dell’area dei professionisti della salute e dei funzionari, è stabilita in Euro 1.000 annui, compresa la tredicesima mensilità."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "1000 a year over 13 payments. Due to every worker of the area without a medium or high assignment, with no selection: art. 22 c. 1 lett. a (p. 30) 'per il personale neoassunto [...] e per il personale non destinatario di un incarico di media o elevata complessità, è attribuito un incarico di funzione professionale di complessità base'. From 1 January 2023 at the same amount: arts. 31 c. 1 lett. a, 32 c. 8 and 38 c. 2 CCNL 2.11.2022 (pp. 48, 52, 57), which end the older assignments that day. It takes the place of the former qualification allowance of category D, which Tabella K no longer gives to this area; the indennità professionale specifica stays beside it, both listed in art. 92 c. 1 (p. 136). The company agreement may raise it by up to 50%: an individual element of the caller. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          },
+          "months_per_year": 13
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Indennità di funzione, parte fissa dell'incarico di media complessità (Art. 23 c. 7 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "307.69"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "35",
+              "section": "Art. 23 cc. 3 e 7",
+              "quote": "Professionale Media 4.000 9.500"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "4000 a year over 13 payments. The fixed part (parte fissa); the variable part, up to 9,500 a year in all, is set by each Azienda: an individual element of the caller. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          },
+          "role": "incarico_medio",
+          "months_per_year": 13
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Indennità di funzione, parte fissa dell'incarico di elevata complessità (Art. 23 c. 7 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "730.85"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "35",
+              "section": "Art. 23 cc. 3 e 7",
+              "quote": "Professionale Elevata 9.501 13.500"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "9501 a year over 13 payments. The fixed part (parte fissa); the variable part, up to 13,500 a year in all, is set by each Azienda: an individual element of the caller. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          },
+          "role": "incarico_elevato",
+          "months_per_year": 13
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "36.15"
+              }
+            ]
+          },
+          "role": "infermiere",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Infermiere - Infermiere pediatrico - Assistente sanitario - Ostetrica 433,82"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "433.82 a year over 12, for the role infermiere; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "36.15"
+              }
+            ]
+          },
+          "role": "ostetrica",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Infermiere - Infermiere pediatrico - Assistente sanitario - Ostetrica 433,82"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "433.82 a year over 12, for the role ostetrica; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "36.15"
+              }
+            ]
+          },
+          "role": "assistente_sanitario",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Infermiere - Infermiere pediatrico - Assistente sanitario - Ostetrica 433,82"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "433.82 a year over 12, for the role assistente_sanitario; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "tecnico_radiologia",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Tecnico sanitario di radiologia medica 1.239,50"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "1239.50 a year over 12, for the role tecnico_radiologia; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          }
+        },
+        {
+          "code": "IND_RISCHIO_RADIOLOGICO",
+          "description": "Indennità di rischio radiologico (Art. 109 c. 1 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "rischio_radiologico",
+          "excluded_roles": [
+            "tecnico_radiologia"
+          ],
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "152",
+              "section": "Art. 109 c. 1",
+              "quote": "Al personale diverso dai tecnici sanitari di radiologia medica esposto in modo permanente al rischio radiologico, per tutta la durata del periodo di esposizione, è confermata la corresponsione dell’indennità di rischio radiologico nella misura mensile di € 103,29. Tale indennità è corrisposta per 12 mensilità."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
+          }
+        },
+        {
+          "code": "IND_POLIZIA_GIUDIZIARIA",
+          "description": "Indennità di polizia giudiziaria (Art. 111 c. 1 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "80.00"
+              }
+            ]
+          },
+          "role": "polizia_giudiziaria",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "153",
+              "section": "Art. 111 c. 1",
+              "quote": "E’ confermata l’indennità di polizia giudiziaria nella misura lorda, fissa ed annua di € 960,00; essa compete al personale cui è stata attribuita dall’autorità competente la qualifica di agente od ufficiale di polizia giudiziaria"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
+          }
         }
       ],
       "provenance": {
@@ -1884,7 +3942,1076 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "Anticipazione economica 2025-2027 (art. 47-bis c. 2 D.Lgs. 165/2001, L. 207/2024 art. 1 c. 128; Art. 2 c. 6 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "17.32"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "28.86"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-sanita-ivc-2025",
+                "title": "MEF-RGS, Sanità, misure dell'IVC anno 2025",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/SANITA-IVC-2025.pdf",
+                "published_on": "2026-04-27",
+                "sha256": "00e1a0f0bf279e58a852a3aea55e77a7309a48bda7babb621b1c4b771ec4d077"
+              },
+              "page": "4",
+              "section": "Tabella IVC Sanità, aree del comparto",
+              "quote": "IVC mensile (in euro) dal 1° aprile al 30 giugno 2025 – 0,60% stipendi tabellari [...] dal 1° luglio 2025 – 1% stipendi tabellari [...] AREA ELEVATA QUALIFICAZIONE 17,32 28,86"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
+          }
+        },
+        {
+          "code": "IND_POSIZIONE",
+          "description": "Indennità di posizione, parte fissa (Art. 26 c. 5 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "769.23"
+              }
+            ]
+          },
+          "excluded_roles": [
+            "senza_incarico_di_posizione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "39",
+              "section": "Art. 26 c. 5",
+              "quote": "L’indennità di posizione si compone di una parte fissa - coincidente con il valore minimo di euro 10.000 annui lordi per tredici mensilità - e di una parte variabile lorda per tredici mensilità"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "10000 a year over 13 payments. Due to the whole area: art. 27 c. 1 (p. 40) 'L’incarico di posizione è conferito a tutto il personale [...] inquadrato nell’area del personale ad elevata qualificazione', and cc. 7, 10 and 11 (pp. 41-42) keep the fixed part after a negative review, a revocation or a reorganisation. C. 6 gives it to the newly hired 'dopo il superamento del periodo di prova': the role senza_incarico_di_posizione leaves it out until then. It absorbs the overtime (c. 9), the coordination allowance and that of art. 86 c. 5 CCNL 21.5.2018 (c. 7), not the indennità professionale specifica (art. 93 c. 1, p. 137). The variable part, up to 20,000 a year in all, is set by each Azienda: an individual element of the caller. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
+          },
+          "months_per_year": 13
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "36.15"
+              }
+            ]
+          },
+          "role": "infermiere",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Infermiere - Infermiere pediatrico - Assistente sanitario - Ostetrica 433,82"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "433.82 a year over 12, for the role infermiere; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction). Note (2) of the table: 'Per i profili dell'Area del personale di elevata qualificazione i valori annui sono i medesimi del corrispondente profilo dell'Area dei professionisti della salute e dei funzionari'."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "36.15"
+              }
+            ]
+          },
+          "role": "ostetrica",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Infermiere - Infermiere pediatrico - Assistente sanitario - Ostetrica 433,82"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "433.82 a year over 12, for the role ostetrica; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction). Note (2) of the table: 'Per i profili dell'Area del personale di elevata qualificazione i valori annui sono i medesimi del corrispondente profilo dell'Area dei professionisti della salute e dei funzionari'."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "36.15"
+              }
+            ]
+          },
+          "role": "assistente_sanitario",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Infermiere - Infermiere pediatrico - Assistente sanitario - Ostetrica 433,82"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "433.82 a year over 12, for the role assistente_sanitario; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction). Note (2) of the table: 'Per i profili dell'Area del personale di elevata qualificazione i valori annui sono i medesimi del corrispondente profilo dell'Area dei professionisti della salute e dei funzionari'."
+          }
+        },
+        {
+          "code": "IND_PROFESSIONALE_SPECIFICA",
+          "description": "Indennità professionale specifica (Art. 108 e Tabella J CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "tecnico_radiologia",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "171",
+              "section": "Tabella J - Indennità professionale specifica",
+              "quote": "Valori annui lordi in Euro da corrispondersi per 12 mensilità [...] Tecnico sanitario di radiologia medica 1.239,50"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "1239.50 a year over 12, for the role tecnico_radiologia; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction). Note (2) of the table: 'Per i profili dell'Area del personale di elevata qualificazione i valori annui sono i medesimi del corrispondente profilo dell'Area dei professionisti della salute e dei funzionari'."
+          }
+        },
+        {
+          "code": "IND_SPECIFICITA_INFERMIERISTICA",
+          "description": "Indennità di specificità infermieristica (Art. 104 CCNL 2.11.2022, Art. 65 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "72.79"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "80.73"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "87.79"
+              }
+            ]
+          },
+          "role": "infermiere",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025 (ARAN)",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "108",
+              "section": "Tabella 3 - Nuovi valori dell'indennità di specificità infermieristica (Art. 65)",
+              "quote": "Valori mensili lordi in Euro da corrispondere per 12 mensilità [...] Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1) 80,73 87,79. L'indennità è corrisposta ai seguenti profili: Infermiere, Infermiere pediatrico, Infermiere senior, Infermiere pediatrico senior."
+            },
+            "transformation": "72.79 from 2021 (Tabella H of the CCNL 2.11.2022, p. 170), 80.73 from 1 January 2024, 87.79 from 1 January 2025; 12 months, out of the tredicesima (Art. 60 c. 2, p. 88); for the nursing profiles of the area (role infermiere). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-02T09:20:21Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "41.10",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                              41,10"
+                  },
+                  "transformation": "Role professionista_tutela_malato (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "45.58",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role professionista_tutela_malato (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "51.97",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role professionista_tutela_malato (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "professionista_tutela_malato",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+            },
+            "transformation": "Role professionista_tutela_malato (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "41.10",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                              41,10"
+                  },
+                  "transformation": "Role tecnico_radiologia (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "45.58",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role tecnico_radiologia (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "51.97",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role tecnico_radiologia (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "tecnico_radiologia",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+            },
+            "transformation": "Role tecnico_radiologia (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "41.10",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                              41,10"
+                  },
+                  "transformation": "Role assistente_sanitario (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "45.58",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role assistente_sanitario (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "51.97",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role assistente_sanitario (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "assistente_sanitario",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+            },
+            "transformation": "Role assistente_sanitario (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "41.10",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                              41,10"
+                  },
+                  "transformation": "Role fisioterapista (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "45.58",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role fisioterapista (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "51.97",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role fisioterapista (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "fisioterapista",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+            },
+            "transformation": "Role fisioterapista (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "41.10",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                              41,10"
+                  },
+                  "transformation": "Role ostetrica (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "80.73",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                80,73                           87,79"
+                  },
+                  "transformation": "Role ostetrica (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "87.79",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                80,73                           87,79"
+                  },
+                  "transformation": "Role ostetrica (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "ostetrica",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                80,73                           87,79"
+            },
+            "transformation": "Role ostetrica (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88). ELEVATA QUALIFICAZIONE: art. 93 c. 1 CCNL 2.11.2022 (p. 137) lists this allowance, 'ove spettante', in the pay of the area, and the table gives no amount of its own for it. DECLARED READING, the one more favourable to the worker: the amount of the same profile in the area of the professionisti, as note (2) of Tabella J says of the indennità professionale specifica.",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
+        },
+        {
+          "code": "IND_RISCHIO_RADIOLOGICO",
+          "description": "Indennità di rischio radiologico (Art. 109 c. 1 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "rischio_radiologico",
+          "excluded_roles": [
+            "tecnico_radiologia"
+          ],
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "152",
+              "section": "Art. 109 c. 1",
+              "quote": "Al personale diverso dai tecnici sanitari di radiologia medica esposto in modo permanente al rischio radiologico, per tutta la durata del periodo di esposizione, è confermata la corresponsione dell’indennità di rischio radiologico nella misura mensile di € 103,29. Tale indennità è corrisposta per 12 mensilità."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "For the role rischio_radiologico, while the exposure lasts. The radiology technicians have the same amount as indennità professionale specifica instead (Tabella J). Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
+          }
+        },
+        {
+          "code": "IND_POLIZIA_GIUDIZIARIA",
+          "description": "Indennità di polizia giudiziaria (Art. 111 c. 1 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "80.00"
+              }
+            ]
+          },
+          "role": "polizia_giudiziaria",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "153",
+              "section": "Art. 111 c. 1",
+              "quote": "E’ confermata l’indennità di polizia giudiziaria nella misura lorda, fissa ed annua di € 960,00; essa compete al personale cui è stata attribuita dall’autorità competente la qualifica di agente od ufficiale di polizia giudiziaria"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:53:24Z",
+              "verification_status": "verified",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:53:24Z",
+              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+            },
+            "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1922,7 +5049,7 @@
       },
       {
         "kind": "info",
-        "text": "NURSING ALLOWANCE (Art. 104 CCNL 2.11.2022, Tabella H p. 170; Art. 65 CCNL 27.10.2025, Tabella 3 p. 108): the indennità di specificità infermieristica of the nursing profiles of each area, 12 months a year and out of the tredicesima (Art. 60 c. 2), allowance IND_SPECIFICITA_INFERMIERISTICA for the role infermiere. TUTELA DEL MALATO (Art. 105 CCNL 2.11.2022, Tabella I p. 170; Art. 66 CCNL 27.10.2025, Tabella 4 p. 108): IND_TUTELA_MALATO for the applicable profiles in PROFESSIONISTI (ostetrica includes ostetrica senior; fisioterapista includes senior; professionista_tutela_malato represents ONLY the other footnote (1) technical, rehabilitation, prevention and social-worker profiles, including senior), ASSISTENTI (oss_senior, massaggiatore_senior, assistente_infermiere from 2024 only) and OPERATORI (oss, massaggiatore); 12 monthly payments, excluded from the tredicesima (Art. 60 c. 2). The caller must attest the actual profile with exactly one qualifying role; the engine does not verify professional qualifications or prevent contradictory profile roles being supplied together. No tutela allowance for nursing roles."
+        "text": "PROFILE ALLOWANCES. The caller states the profile with the roles; the engine does not verify the qualification. State exactly one profile role. SUPPORTO: coadiutore_amministrativo, operatore_tecnico, operatore_tecnico_addetto_assistenza, ausiliario_specializzato. OPERATORI: infermiere (generico or psichiatrico), puericultrice, oss, massaggiatore (with the massofisioterapista). ASSISTENTI: infermiere, puericultrice, oss_senior, massaggiatore_senior, assistente_infermiere (from 2024), operatore_tecnico_coordinatore. PROFESSIONISTI and ELEVATA_QUALIFICAZIONE: infermiere, ostetrica, fisioterapista, tecnico_radiologia, assistente_sanitario, and professionista_tutela_malato for the other profiles of note (1) of Tabella 4. A role covers the senior profile too. Specificità infermieristica (Art. 65, Tabella 3 p. 108), tutela del malato (Art. 66, Tabella 4 p. 108) and professionale specifica (Art. 108 CCNL 2.11.2022, Tabella J p. 171) are of 12 payments, out of the tredicesima (Art. 60 c. 2). ASSIGNMENTS: incarico_base, incarico_medio, incarico_elevato in ASSISTENTI and OPERATORI; in PROFESSIONISTI the base one is paid to who holds neither incarico_medio nor incarico_elevato; in ELEVATA_QUALIFICAZIONE the fixed part of the position is paid unless senza_incarico_di_posizione. The variable part is local: an individual element."
       },
       {
         "kind": "info",
@@ -1959,7 +5086,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
     "verification_status": "unverified",
-    "source_hash": "c11f511787e1b51b6578d8b8ceee63cde18ba673a1387a12cf20ec86da9a2c9c",
+    "source_hash": "cb25b23b87a2f885320e60426a5a8bd168b4ab187abf2689977674e94111e0c2",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2304,7 +5431,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2025-10-27",
+                "valid_from": "2023-01-01",
                 "valid_until": null,
                 "value": "2.07"
               }
@@ -2325,12 +5452,12 @@
               "section": "Art. 67 c. 2",
               "quote": "Al personale di tutti i ruoli e di tutte le aree, con esclusione dell’area del personale di elevata qualificazione, operante in servizi attivati, in base alla programmazione dell’Azienda o Ente, per un minimo di dodici ore giornaliere ed effettivamente articolati su almeno due turni, compete una indennità giornaliera, ivi incluso il giorno montante e smontante il turno notturno, pari a euro 2,07 per ogni giornata di effettivo lavoro. Tale indennità: - è corrisposta anche al personale che opera su un solo turno; - non è corrisposta al personale esentato dal medico competente dall’effettuazione dei turni; - non è corrisposta per i giorni di assenza dal servizio a qualsiasi titolo effettuata."
             },
-            "transformation": "Indennità per giornata effettiva di lavoro in servizio organizzato su almeno due turni; spetta anche a chi opera su un solo turno; esclusa l’area di elevata qualificazione.",
+            "transformation": "Indennità per giornata effettiva di lavoro in servizio organizzato su almeno due turni; spetta anche a chi opera su un solo turno; esclusa l’area di elevata qualificazione. Same amount from 1 January 2023: art. 106 cc. 2 and 7 CCNL 2.11.2022 (pp. 149-150).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2025-10-27",
+              "effective_from": "2023-01-01",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-11-15T00:00:00Z",
               "verification_status": "verified",
@@ -2346,7 +5473,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2025-10-27",
+                "valid_from": "2023-01-01",
                 "valid_until": null,
                 "value": "2.07"
               }
@@ -2367,12 +5494,12 @@
               "section": "Art. 67 c. 2",
               "quote": "compete una indennità giornaliera, ivi incluso il giorno montante e smontante il turno notturno, pari a euro 2,07 per ogni giornata di effettivo lavoro."
             },
-            "transformation": "Stessa indennità giornaliera di turno, inclusi montante e smontante del turno notturno; non da sommare alla fascia day_shift nella stessa giornata.",
+            "transformation": "Stessa indennità giornaliera di turno, inclusi montante e smontante del turno notturno; non da sommare alla fascia day_shift nella stessa giornata. Same amount from 1 January 2023: art. 106 cc. 2 and 7 CCNL 2.11.2022 (pp. 149-150).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2025-10-27",
+              "effective_from": "2023-01-01",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-11-15T00:00:00Z",
               "verification_status": "verified",
@@ -2786,6 +5913,38 @@
         ],
         "findings": [
           "The provenance did not say why the run pays the rateo of the 13th, which c. 9 does not name. The amount stays and the reason is written; the reading is worker-favourable and open to the opposite one, that 'retribuzione fissa' is the monthly pay alone."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-sanita-aran-fixed-pay",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Fixed monthly pay the file left out: CCNL 2.11.2022 arts. 24, 26-27, 31-33, 38, 92-93, 99, 106, 108-109, 111 and Tabelle H-K; CCNL 27.10.2025 arts. 2 c. 6, 22-23, 59-61; the RGS table of the advance of 2025; L. 207/2024 art. 1 c. 128 on Normattiva.",
+        "independence": "same_process",
+        "checked": [
+          "levels.fixed_allowances",
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+            "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          },
+          {
+            "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/SANITA-IVC-2025.pdf",
+            "sha256": "00e1a0f0bf279e58a852a3aea55e77a7309a48bda7babb621b1c4b771ec4d077"
+          }
+        ],
+        "findings": [
+          "The professionisti had no base assignment allowance (1,000 a year), assistenti, operatori and supporto no qualification allowance (71.53 and 9.55 a month), no profile its specific allowance (Tabella J), the elevata qualificazione no position allowance (10,000 a year) and nobody the statutory advance (1% from July 2025).",
+          "The shift allowance of 2.07 started on 27 October 2025 instead of 1 January 2023.",
+          "The role infermiere of OPERATORI and ASSISTENTI held the puericultrice too, whose specific allowance is another."
         ]
       }
     ],
