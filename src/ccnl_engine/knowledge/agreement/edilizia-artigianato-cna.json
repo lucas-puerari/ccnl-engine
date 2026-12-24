@@ -3147,7 +3147,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "562063fdd72d029346d6e44c1675c27b46530a6be3f6be1bb6647cd4bfe40fcf",
+    "source_hash": "234b45dff983702562ee4510616606f9fd01c102839140f988f97067843e78f2",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3971,32 +3971,31 @@
     },
     "leave_rules": {
       "default_annual_days": "20",
-      "entitlement_tiers": [
-        {
-          "service_months_min": 0,
-          "annual_days": "20"
-        },
-        {
-          "service_months_min": 60,
-          "annual_days": "22"
-        }
-      ],
+      "entitlement_tiers": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-artigianato",
-            "title": "CCNL Edilizia - Artigianato (CNA / Confartigianato)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.ilccnl.it/ccnl-edilizia-artigianato/"
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
           },
-          "section": "Art. ferie — 20 giorni (4 settimane); 22 giorni dopo 5 anni di anzianità"
+          "page": "40",
+          "section": "Art. 18 - Ferie",
+          "quote": "La durata annua delle ferie è stabilita in quattro settimane di calendario (pari a 160 ore di orario normale per gli operai di produzione)"
         },
+        "transformation": "160 hours, 20 days of 8, whatever the seniority. Paid through the Cassa Edile (art. 21).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:00:00Z",
+          "effective_from": "2025-05-20",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
         }
       }
     },
@@ -4998,6 +4997,404 @@
           "review_id": "2026-12-16-ai-edilizia-cna-notice"
         }
       }
+    },
+    "leave_rules_by_category": {
+      "impiegato": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [],
+        "week_days_annual_days": [
+          {
+            "days": 6,
+            "annual_days": "24",
+            "ferie_divisor": "25.95",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "page": "91",
+                "section": "Art. 62 - Ferie",
+                "quote": "In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale è distribuito su cinque giorni, ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+              },
+              "transformation": "Four weeks of six working days are 24 days, each of 40 / 6 hours: 173 x 6 / 40 = 25.95.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:00:00Z",
+                "effective_from": "2025-05-20",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+              }
+            }
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "91",
+            "section": "Art. 62 - Ferie",
+            "quote": "L’impiegato ha diritto per ogni anno di servizio ad un periodo di riposo feriale pari a quattro settimane di calendario, escludendo dal computo i giorni festivi di cui alle lettere b) e c) dell’articolo 61. In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale è distribuito su cinque giorni, ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+          },
+          "transformation": "Four weeks of five working days: 20 days.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:00:00Z",
+            "effective_from": "2025-05-20",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+          }
+        },
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "91",
+              "section": "Art. 62 - Ferie",
+              "quote": "l’impiegato ha diritto, trascorso il periodo di prova, a tanti dodicesimi di ferie quanti sono i mesi compiuti di servizio prestato. La frazione di mese superiore ai 15 giorni sarà considerata come mese intero."
+            },
+            "transformation": "A twelfth for each month; a month served for more than 15 days counts whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:00Z",
+              "effective_from": "2025-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "88"
+              }
+            ],
+            "includes_ex_festivita": true,
+            "month_credit": "calendar_days",
+            "absences_by_day": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "page": "84",
+                "section": "Art. 47 B - Permessi individuali",
+                "quote": "L’impiegato ha diritto ad usufruire in un anno di permessi individuali retribuiti pari a 88 ore. I permessi individuali maturano in misura di un’ora ogni 20 di lavoro effettivamente prestato. Agli effetti di cui sopra si computano le ore di assenza per malattia e infortunio, debitamente certificate, nonché per congedo matrimoniale e per assenza obbligatoria per gravidanza e puerperio. [...] La presente regolamentazione assorbe la disciplina relativa alle festività soppresse"
+              },
+              "transformation": "88 hours a year, a twelfth a month, in one pool with the abolished festivities. The month of a hire or of an end counts for its days, and an absence without pay takes off its share of the working days: the clause counts the hours worked.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:00:00Z",
+                "effective_from": "2025-05-20",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+              },
+              "note": "DECLARED READING: one hour every 20 worked is counted by the month, 7.33 hours, because the 88 hours are those of a whole year; in one month the count by the hour differs, within an hour."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "21.625",
+          "permits_hourly": true,
+          "ferie_in_tfr": false,
+          "permits_in_tfr": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "85, 91 and 96",
+              "section": "Art. 48, ultimo comma; art. 62; art. 47 B; art. 70",
+              "quote": "Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173. [...] La risoluzione del rapporto per qualsiasi motivo non pregiudica il diritto alle ferie maturate. [...] la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi"
+            },
+            "transformation": "An hour is the monthly pay over 173 and a day of ferie of the week on five days is 8 hours: 173 / 8 = 21.625. Art. 70 takes 'esclusivamente' the elements it lists for the TFR, and neither the indemnity of the ferie nor that of the permits is one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:00Z",
+              "effective_from": "2025-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+            }
+          }
+        },
+        "permit_deadline": {
+          "carry_until_month": 6,
+          "buckets": [
+            "rol"
+          ],
+          "carry_fixed": true,
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "84",
+              "section": "Art. 47 B - Permessi individuali",
+              "quote": "I permessi maturati entro il 31 dicembre di ciascun anno solare non possono essere goduti oltre il 30 giugno dell’anno successivo. Nel caso di mancato godimento dei permessi, all’impiegato è dovuto il trattamento economico sostitutivo, calcolato a norma dell’ultimo comma dell’Art. 48."
+            },
+            "transformation": "The hours of a year still left at the end of June of the next year are paid with the June pay, at the monthly pay over 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:00Z",
+              "effective_from": "2025-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+            }
+          }
+        }
+      },
+      "quadro": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [],
+        "week_days_annual_days": [
+          {
+            "days": 6,
+            "annual_days": "24",
+            "ferie_divisor": "25.95",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "page": "91",
+                "section": "Art. 62 - Ferie",
+                "quote": "In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale è distribuito su cinque giorni, ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+              },
+              "transformation": "Four weeks of six working days are 24 days, each of 40 / 6 hours: 173 x 6 / 40 = 25.95.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:00:00Z",
+                "effective_from": "2025-05-20",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+              }
+            }
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "91",
+            "section": "Art. 62 - Ferie",
+            "quote": "L’impiegato ha diritto per ogni anno di servizio ad un periodo di riposo feriale pari a quattro settimane di calendario, escludendo dal computo i giorni festivi di cui alle lettere b) e c) dell’articolo 61. In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale è distribuito su cinque giorni, ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+          },
+          "transformation": "Four weeks of five working days: 20 days.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:00:00Z",
+            "effective_from": "2025-05-20",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+          }
+        },
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "91",
+              "section": "Art. 62 - Ferie",
+              "quote": "l’impiegato ha diritto, trascorso il periodo di prova, a tanti dodicesimi di ferie quanti sono i mesi compiuti di servizio prestato. La frazione di mese superiore ai 15 giorni sarà considerata come mese intero."
+            },
+            "transformation": "A twelfth for each month; a month served for more than 15 days counts whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:00Z",
+              "effective_from": "2025-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "88"
+              }
+            ],
+            "includes_ex_festivita": true,
+            "month_credit": "calendar_days",
+            "absences_by_day": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "page": "84",
+                "section": "Art. 47 B - Permessi individuali",
+                "quote": "L’impiegato ha diritto ad usufruire in un anno di permessi individuali retribuiti pari a 88 ore. I permessi individuali maturano in misura di un’ora ogni 20 di lavoro effettivamente prestato. Agli effetti di cui sopra si computano le ore di assenza per malattia e infortunio, debitamente certificate, nonché per congedo matrimoniale e per assenza obbligatoria per gravidanza e puerperio. [...] La presente regolamentazione assorbe la disciplina relativa alle festività soppresse"
+              },
+              "transformation": "88 hours a year, a twelfth a month, in one pool with the abolished festivities. The month of a hire or of an end counts for its days, and an absence without pay takes off its share of the working days: the clause counts the hours worked.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:00:00Z",
+                "effective_from": "2025-05-20",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+              },
+              "note": "DECLARED READING: one hour every 20 worked is counted by the month, 7.33 hours, because the 88 hours are those of a whole year; in one month the count by the hour differs, within an hour."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "21.625",
+          "permits_hourly": true,
+          "ferie_in_tfr": false,
+          "permits_in_tfr": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "85, 91 and 96",
+              "section": "Art. 48, ultimo comma; art. 62; art. 47 B; art. 70",
+              "quote": "Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173. [...] La risoluzione del rapporto per qualsiasi motivo non pregiudica il diritto alle ferie maturate. [...] la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi"
+            },
+            "transformation": "An hour is the monthly pay over 173 and a day of ferie of the week on five days is 8 hours: 173 / 8 = 21.625. Art. 70 takes 'esclusivamente' the elements it lists for the TFR, and neither the indemnity of the ferie nor that of the permits is one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:00Z",
+              "effective_from": "2025-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+            }
+          }
+        },
+        "permit_deadline": {
+          "carry_until_month": 6,
+          "buckets": [
+            "rol"
+          ],
+          "carry_fixed": true,
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "84",
+              "section": "Art. 47 B - Permessi individuali",
+              "quote": "I permessi maturati entro il 31 dicembre di ciascun anno solare non possono essere goduti oltre il 30 giugno dell’anno successivo. Nel caso di mancato godimento dei permessi, all’impiegato è dovuto il trattamento economico sostitutivo, calcolato a norma dell’ultimo comma dell’Art. 48."
+            },
+            "transformation": "The hours of a year still left at the end of June of the next year are paid with the June pay, at the monthly pay over 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:00Z",
+              "effective_from": "2025-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+            }
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -5955,6 +6352,29 @@
         ],
         "findings": [
           "The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-artigianato-cna-leave",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Ferie, permits and TFR of the impiegati and quadri, read on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules_by_category",
+          "work_rules.leave_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end, and the permits left on 30 June, was not paid.",
+          "The 22 days of ferie after five years came from a website: art. 18 and art. 62 give four weeks to all."
         ]
       }
     ]
