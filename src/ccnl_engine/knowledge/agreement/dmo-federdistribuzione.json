@@ -326,6 +326,38 @@
           ]
         }
       },
+      "apprentice_level_amount": true,
+      "on_promotion": {
+        "at_next_increment": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "57",
+            "section": "Art. 188 c. 3 - Scatti di anzianità",
+            "quote": "3. In occasione del nuovo scatto, l’importo degli scatti maturati successivamente al 1° luglio 1973 è calcolato in base ai valori indicati nella tabella di cui al presente articolo senza liquidazione di arretrati"
+          },
+          "transformation": "After a promotion the scatti keep the amount of the level they matured at until the next one matures; then all take the amount of the new level.",
+          "note": "DECLARED READING: the article does not name the promotion.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -352,8 +384,7 @@
           "review_id": "2026-10-13-ai-production"
         },
         "transformation": "Ten scatti every 36 months, amounts of the Art. 188 table ('IMPORTI dal 1° gennaio 1990'), in force for the whole ruleset."
-      },
-      "apprentice_level_amount": true
+      }
     },
     "accrual_rule": {
       "min_days": 15,
@@ -725,6 +756,46 @@
         "suspended_in_unpaid_leave": true,
         "alternative_in_pay": true,
         "apprentices_permanent": true,
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "30.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                      "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                      "kind": "associazione",
+                      "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                      "published_on": "2025-09-29",
+                      "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+                    },
+                    "page": "16",
+                    "section": "Art. 19 cc. 8-9 - Fondo EST",
+                    "quote": "8. É inoltre dovuta al Fondo una quota una tantum, a carico dell’azienda, pari a euro 30,00 per ciascun lavoratore di cui al precedente comma 2. 9. La quota una tantum di cui al precedente comma dovrà essere erogata esclusivamente dalle aziende che per la prima volta iscrivano i propri lavoratori al Fondo"
+                  },
+                  "transformation": "Employer only, for the staff in force in the month the firm first joins (EmployerProfile.funds_joined_on). The regulation of the fund from 26 November 2026 (par. 4.1.9, PDF p. 7, sha256 813e3b86...) leaves out the workers enrolled before (Employment.funds_joined_before) and the firms that joined before 1 January 2020. The INPS solidarity contribution of 10% is owed on it, 3.00 (L. 166/1991 art. 9-bis).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T19:08:10Z",
+                    "effective_from": null,
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T19:08:10Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+                  }
+                }
+              }
+            ]
+          },
+          "first_only": true,
+          "firm_joining": true
+        },
         "provenance": {
           "status": "verified",
           "location": {
@@ -740,7 +811,7 @@
             "section": "Art. 19 cc. 2-4, 7 - Fondo EST",
             "quote": "assunti a tempo indeterminato con contratto a tempo pieno e a tempo parziale, ad esclusione dei Quadri [...] a) Un contributo obbligatorio a carico dell’azienda pari a 10,00 euro mensili, sia per il personale assunto a tempo pieno sia per quello assunto a tempo parziale; b) Un contributo obbligatorio a carico del lavoratore pari a 2,00 euro mensili. [...] A decorrere dal 1° aprile 2025 [...] incrementato di euro 3,00 mensili, a carico del datore di lavoro. [...] assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all’art. 191 del CCNL."
           },
-          "transformation": "Permanent workers of levels I-VII, full or part time: EUR 10 a month from the employer (13 from 1 April 2025) and 2 from the worker, the 10% INPS solidarity contribution on the employer share; an employer that does not pay owes an element of EUR 16 on 14 months. The one-off EUR 30 of a first enrolment is not modelled. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. Art. 19 c. 2 leaves out the quadri alone ('ad esclusione dei Quadri'): the operatori di vendita are enrolled, and the apprentices with them (art. 49 c. 1, PDF p. 24: 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo'). The element of an employer that does not pay is of the retribuzione di fatto of art. 191 by the words of the clause: it is an element of the monthly pay (alternative_in_pay), so the daily and hourly quotas, the notice, the extra months and the residual leave hold it.",
+          "transformation": "Permanent workers of levels I-VII, full or part time: EUR 10 a month from the employer (13 from 1 April 2025) and 2 from the worker, the 10% INPS solidarity contribution on the employer share; an employer that does not pay owes an element of EUR 16 on 14 months. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. Art. 19 c. 2 leaves out the quadri alone ('ad esclusione dei Quadri'): the operatori di vendita are enrolled, and the apprentices with them (art. 49 c. 1, PDF p. 24: 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo'). The element of an employer that does not pay is of the retribuzione di fatto of art. 191 by the words of the clause: it is an element of the monthly pay (alternative_in_pay), so the daily and hourly quotas, the notice, the extra months and the residual leave hold it. The 13.00 from 1 April 2025 is also in the regulation of the fund in force from 26 November 2026, par. 4.1.9 (PDF p. 7): 'In applicazione del CCNL sottoscritto il 23 aprile 2024, a far data dal 1° aprile 2025'.",
           "note": "From the first period of the file (1 April 2023); the TFR relevance of the elements is art. 191 (retribuzione di fatto) with art. 233 c. 3, which leaves out only the contributions of artt. 19, 20 and 95.",
           "extraction": {
             "method": "ai",
@@ -808,6 +879,44 @@
         "alternative_extra_months": true,
         "alternative_tfr": true,
         "alternative_in_pay": true,
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "340.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "quas-regolamento-2026",
+                      "title": "Regolamento QuAS, gestione ordinaria, dal 1° gennaio 2026",
+                      "kind": "altro",
+                      "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+                      "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+                    },
+                    "page": "2",
+                    "section": "Art. 3 Contributi",
+                    "quote": "All’atto di iscrizione di un nuovo Quadro non precedentemente Iscritto a QuAS, l’Azienda è inoltre tenuta a versare una quota costitutiva una tantum non frazionabile pari a € 340,00"
+                  },
+                  "transformation": "Art. 20 c. 3 of the CCNL (PDF p. 16) leaves the amount to the resolutions of the Cassa: 'un contributo una tantum a carico del datore di lavoro, da corrispondere all’atto dell’iscrizione secondo quanto previsto dalle delibere di Cassa QuAS'. Owed at the first enrolment of the quadro, not by one enrolled before (Employment.funds_joined_before). The amount before 2026 was not read: the page of the Cassa calls it unchanged ('contributo invariato').",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T19:08:10Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T19:08:10Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+                  }
+                }
+              }
+            ]
+          },
+          "first_only": true
+        },
         "provenance": {
           "status": "verified",
           "location": {
@@ -823,7 +932,7 @@
             "section": "Art. 20 cc. 2-5, 7 - Cassa QuAS",
             "quote": "con qualifica di Quadro [...] il contributo obbligatorio è pari a euro 350,00 a carico del datore di lavoro e di euro 56,00 a carico del lavoratore [...] A decorrere dal 1° gennaio 2025 [...] incrementato di euro 20,00 a carico del datore di lavoro [...] A decorrere dal 1° gennaio 2026 [...] incrementato di euro 20,00 [...] assorbibile di importo pari ad euro 37,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto"
           },
-          "transformation": "Quadri: EUR 350 a year from the employer (370 from 2025, 390 from 2026) and 56 from the worker, charged a twelfth a month; an employer that does not pay owes an element of EUR 37 on 14 months. The one-off fee of a first enrolment is not modelled. The element of an employer that does not pay is of the retribuzione di fatto of art. 191 by the words of the clause: it is an element of the monthly pay (alternative_in_pay), so the daily and hourly quotas, the notice, the extra months and the residual leave hold it.",
+          "transformation": "Quadri: EUR 350 a year from the employer (370 from 2025, 390 from 2026) and 56 from the worker, charged a twelfth a month; an employer that does not pay owes an element of EUR 37 on 14 months. The element of an employer that does not pay is of the retribuzione di fatto of art. 191 by the words of the clause: it is an element of the monthly pay (alternative_in_pay), so the daily and hourly quotas, the notice, the extra months and the residual leave hold it.",
           "note": "From the first period of the file (1 April 2023); the TFR relevance of the elements is art. 191 (retribuzione di fatto) with art. 233 c. 3, which leaves out only the contributions of artt. 19, 20 and 95.",
           "extraction": {
             "method": "ai",
@@ -834,6 +943,176 @@
             "verification_status": "verified",
             "review_id": "2026-11-05-ai-contractual-funds",
             "effective_from": "2023-04-01"
+          }
+        }
+      },
+      {
+        "code": "sanimpresa",
+        "description": "Sanimpresa, assistenza sanitaria integrativa per Roma e Provincia, dichiarazione delle Parti in calce all’art. 20",
+        "levels": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "VII",
+          "OV1",
+          "OV2"
+        ],
+        "permanent_only": true,
+        "solidarity_rate": "0.1",
+        "alternative_extra_months": true,
+        "alternative_tfr": true,
+        "alternative_in_pay": true,
+        "apprentices_permanent": true,
+        "provinces": [
+          "IT-RM"
+        ],
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "11.0"
+              }
+            ]
+          }
+        },
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "16.0"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "fondoest-circolare-1-2025",
+              "title": "Fondo Est, Circolare 1/25 del 10 aprile 2025, Modifica contribuzione ordinaria mensile",
+              "kind": "associazione",
+              "url": "https://www.fondoest.it/public/uploads/2025-04-10/Circolare%20n.%201-25.pdf",
+              "published_on": "2025-04-10",
+              "sha256": "cb3ecdc5d8254b24a2d8e853b7a015389fc69d2cbc4faa37a0de98faa6a94f45"
+            },
+            "page": "1",
+            "section": "Circolare 1/25",
+            "quote": "L’aumento della quota relativa a Sanimpresa riguarderà il solo CCNL Terziario (codice contratto Cnel H011), mentre per tutti gli altri CCNL, tra i quali in particolare quello dei Pubblici Esercizi e Ristorazione Collettiva (codice contratto Cnel H05Y) e quello delle Imprese di Viaggi e Turismo (codice contratto Cnel H04Z), il contributo resterà invariato"
+          },
+          "transformation": "The declaration under art. 20 (PDF p. 17): the firm that omits the payment to Sanimpresa, 'costituita per Roma e Provincia', pays 'un elemento distinto della retribuzione non assorbibile di importo pari ad un dodicesimo della quota annua dovuta dall’azienda per la copertura di cui sopra, incrementato di euro 5,00, da corrispondere per quattordici mensilità', in the retribuzione di fatto, or gives the same health cover. The CCNL prints no quota. The circular raises it from 11 to 14 euro a month for the Terziario (H011) alone and leaves it 'invariato' for every other CCNL: 11.00, and 11.00 x 12 / 12 + 5.00 = 16.00 for 14 months. Province of Rome only, where the Commercio agreement has the whole of Lazio.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          },
+          "note": "DECLARED READINGS: the circular names Pubblici Esercizi and Viaggi among 'tutti gli altri CCNL' and not H008, which its annex on Sanimpresa does not list; the workers are those of Fondo EST, with whom the quota is collected; the work province stands for the seat of the firm. A firm that gives the same cover names the fund as paid."
+        }
+      },
+      {
+        "code": "quadrifor",
+        "description": "Quadrifor, investimenti formativi dei Quadri, Art. 114",
+        "levels": [
+          "Q"
+        ],
+        "on_statement": true,
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "50.0"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "25.0"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "39",
+            "section": "Art. 114 c. 6 - QUADRIFOR",
+            "quote": "Il contributo annuo a favore di QUADRIFOR è pari a euro 75,00 (settantacinque/00), di cui euro 50,00 (cinquanta/00) a carico azienda e euro 25,00 (venticinque/00) a carico del lavoratore appartenente alla categoria dei Quadri"
+          },
+          "transformation": "Posted only when the employer names the fund (EmployerProfile.contractual_funds), a twelfth a month. No element for the firm that does not pay.",
+          "note": "DECLARED READING: c. 1 rests it 'sulla base del principio di adesione volontaria' and c. 6 does not call the contribution 'obbligatorio', as the Commercio agreement does: it is not owed by every firm. The other reading withholds 25.00 a year from every quadro and charges the firm 50.00.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      },
+      {
+        "code": "assistenza_contrattuale",
+        "description": "Contributi di assistenza contrattuale, Art. 239",
+        "rate_allowances": [
+          "CONTINGENZA",
+          "TERZO_ELEMENTO_NAZIONALE"
+        ],
+        "extra_months": true,
+        "on_statement": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "66",
+            "section": "Art. 239 cc. 4-5 - Contributi di assistenza contrattuale (adesione contrattuale)",
+            "quote": "sono tenuti alla corresponsione dei contributi di cui al precedente capoverso tutti i datori di lavoro, che applicano ai sensi del primo comma del presente articolo il presente CCNL, e i rispettivi dipendenti. 5. Le misure contributive annuali e le relative norme di esazione formeranno oggetto di appositi accordi e regolamenti"
+          },
+          "transformation": "The CCNL prints no measure: the fund has no amount here, is posted only when the employer names it, and at the rate and on the base the employer states (EmployerProfile.fund_rates), on the extra months too.",
+          "note": "No agreement with a rate was looked for outside the Testo Unico. The clause has the words of the Commercio agreement, where the fund is posted the same way.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
           }
         }
       }
@@ -854,6 +1133,191 @@
           "page": "98",
           "section": "Allegato 11, table 'Paga Base Dal 01/04/2024', row IV; 'accordo di rinnovo del 23 aprile 2024' (p. 59)",
           "quote": "PAGA BASE DAL 01/04/2024 [...] IV € 1192,46 - € 524,22 € 1716,68"
+        }
+      }
+    ],
+    "fourteenth_prior_extra_offset": {
+      "entry_on": "2023-04-01",
+      "notice_only": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+            "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+            "kind": "associazione",
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "published_on": "2025-09-29",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          "page": "60",
+          "section": "Art. 205 c. 4 - Quattordicesima mensilità",
+          "quote": "4. Non hanno diritto alla quattordicesima mensilità tutti i lavoratori che alla data dell’entrata in vigore del presente contratto già percepiscono mensilità di retribuzione oltre la tredicesima mensilità; ove la parte di retribuzione eccedente la tredicesima non raggiunga l’intero importo di una mensilità, i lavoratori hanno diritto alla differenza"
+        },
+        "transformation": "The monthly pay beyond the 13th the worker already received at the entry of the contract (Employment.prior_extra_month_amount, the awards of merit of c. 5 left out) is taken off the 14th. The entry is 1 April 2023 (art. 240 c. 1, PDF p. 66), the earlier of the dates of the text, which takes the 14th from fewer workers. Without the amount the 14th is paid whole, with a notice.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:08:10Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:08:10Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+        }
+      }
+    },
+    "una_tantum": [
+      {
+        "code": "UT_2024_2025",
+        "covers_from": "2022-01-01",
+        "covers_until": "2023-03-31",
+        "month_min_days": 15,
+        "in_service_on": "2024-04-23",
+        "apprentice_pay_level": true,
+        "period_reductions": true,
+        "installments": [
+          {
+            "paid_in": "2024-07-01",
+            "amounts": {
+              "Q": "303.81",
+              "I": "273.67",
+              "II": "236.73",
+              "III": "202.34",
+              "IV": "175.00",
+              "V": "158.11",
+              "VI": "141.95",
+              "VII": "121.53",
+              "OV1": "165.20",
+              "OV2": "138.69"
+            }
+          },
+          {
+            "paid_in": "2025-07-01",
+            "amounts": {
+              "Q": "303.81",
+              "I": "273.67",
+              "II": "236.73",
+              "III": "202.34",
+              "IV": "175.00",
+              "V": "158.11",
+              "VI": "141.95",
+              "VII": "121.53",
+              "OV1": "165.20",
+              "OV2": "138.69"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "58",
+            "section": "Art. 197 - Erogazioni una tantum",
+            "quote": "LIVELLO 01/07/2024 01/07/2025 Quadro € 303,81 € 303,81 I € 273,67 € 273,67 II € 236,73 € 236,73 III € 202,34 € 202,34 IV € 175 € 175 V € 158,11 € 158,11 VI € 141,95 € 141,95 VII € 121,53 € 121,53 OPERATORI DI VENDITA I categoria € 165,20 € 165,20 II categoria € 138,69 € 138,69"
+          },
+          "transformation": "With the pay of July 2024 and of July 2025, to the workers in force on 23 April 2024, the day of the renewal (art. 200, note, PDF p. 59), and still in force at each payment (c. 2). An apprentice is owed the amount of the level the apprenticeship pays (c. 4).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "58",
+              "section": "Art. 197 c. 3",
+              "quote": "In misura piena ai lavoratori che sono stati in forza senza soluzione di continuità nel periodo dal 1° gennaio 2022 al 31 marzo 2023; - Riproporzionati su base mensile in quindici quote frazionali"
+            },
+            "transformation": "Fifteen monthly quotas; art. 187 counts a fraction of 15 days as a month (month_min_days 15). The months without pay (c. 5) are stated by the caller (Employment.una_tantum_reduced_months).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:08:10Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:08:10Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+            }
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "58",
+              "section": "Art. 197 c. 2",
+              "quote": "Gli importi di cui sopra, che saranno riproporzionati per i lavoratori part-time"
+            },
+            "transformation": "In proportion to the hours of the months of the covered period: the caller states them with the other reductions as full-time months lost (period_reductions).",
+            "note": "DECLARED READING: the text does not say whether the hours are those of the covered period or of the payment; the una tantum pays for the period, so the first.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:08:10Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:08:10Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+            }
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "58",
+              "section": "Art. 197 c. 6",
+              "quote": "Le erogazioni una tantum di cui al presente articolo sono escluse ai fini del computo di alcun istituto contrattuale e dalla base di calcolo del trattamento di fine rapporto"
+            },
+            "transformation": "It pays for the vacancy from 1 January 2022 to 31 March 2023, years before the payments: arrears taxed apart (art. 17 c. 1 lett. b TUIR). Out of every institute and of the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:08:10Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:08:10Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+            }
+          }
         }
       }
     ]
@@ -4697,6 +5161,124 @@
       }
     }
   ],
+  "dual_apprenticeship": [
+    {
+      "name": "primo_livello",
+      "programme": "first_level",
+      "destination_levels": [
+        "VII",
+        "VI",
+        "V",
+        "IV",
+        "III",
+        "II",
+        "I",
+        "Q"
+      ],
+      "periods": [
+        {
+          "work_rate": "0.50",
+          "months_until": 12
+        },
+        {
+          "work_rate": "0.50",
+          "months_from": 12,
+          "months_until": 24
+        },
+        {
+          "work_rate": "0.65",
+          "months_from": 24,
+          "months_until": 36
+        },
+        {
+          "work_rate": "0.70",
+          "months_from": 36
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+            "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+            "kind": "associazione",
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "published_on": "2025-09-29",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          "page": "27",
+          "section": "Art. 61 bis c. 1 - Apprendistato di primo livello",
+          "quote": "secondo le seguenti misure: - Primo e secondo anno: 50%; - Terzo anno: 65%; - Eventuale quarto anno: 70%"
+        },
+        "transformation": "Work hours at 50% (months 0-23), 65% (24-35) and 70% (from 36) of the pay of the qualified worker, by year of the contract. Training at the employer pays 10% of the reference pay and the school hours nothing (arts. 43 c. 7 and 45 c. 3 D.Lgs. 81/2015), which the clause leaves as they are. After the qualification a worker kept on for an indefinite time is one level below for 12 months: the request states that level (level_code).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:08:10Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:08:10Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+        }
+      }
+    },
+    {
+      "name": "alta_formazione_ricerca",
+      "programme": "third_level",
+      "destination_levels": [
+        "V",
+        "IV",
+        "III",
+        "II",
+        "I",
+        "Q"
+      ],
+      "periods": [
+        {
+          "half": 1,
+          "work_rate": "1",
+          "levels_below": 2
+        },
+        {
+          "half": 2,
+          "work_rate": "1",
+          "levels_below": 1
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+            "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+            "kind": "associazione",
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "published_on": "2025-09-29",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          "page": "27",
+          "section": "Art. 61 bis c. 2 - Apprendistato di terzo livello",
+          "quote": "2 livelli inferiori a quello in cui è inquadrata la mansione professionale per cui è svolto l’apprendistato per la prima metà del periodo di apprendistato; - 1 livello inferiore a quello in cui è inquadrata la mansione professionale per cui è svolto l’apprendistato per la seconda metà del periodo di apprendistato"
+        },
+        "transformation": "Work hours at the whole pay two levels below in the first half and one below in the second. Training at the employer pays 10% of the reference pay and the school hours nothing (arts. 43 c. 7 and 45 c. 3 D.Lgs. 81/2015), which the clause leaves as they are.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:08:10Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:08:10Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+        }
+      }
+    }
+  ],
   "ruleset": {
     "id": "ccnl/dmo-federdistribuzione",
     "version": "2026.2",
@@ -4704,7 +5286,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "2a3477aad9288fad845445f15b8e6f1f107c8f7ed0d7c0018a95ba297b73c9e2",
+    "source_hash": "0edf1baab07103ce41ad78e7066b08a19c085d93bf1d80c36b0f1536f72dfe94",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5436,6 +6018,144 @@
           "hour_paid": false,
           "role": "preposto_direzione",
           "hour_threshold_per_week": 48
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_PT",
+          "description": "Lavoro supplementare a tempo parziale (art. 85)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "premium_on_actual_pay": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "31",
+              "section": "Art. 85 c. 4 - Lavoro supplementare",
+              "quote": "la maggiorazione forfettariamente e convenzionalmente determinata nella misura del 35%, comprensiva di tutti gli istituti differiti, ivi compreso il trattamento di fine rapporto, da calcolare sulla quota oraria della retribuzione di fatto di cui all’art. 191"
+            },
+            "transformation": "The hour of the retribuzione di fatto and 35% of it, up to the full-time week; the 35% holds every deferred institute and the TFR, so the hours stay out of them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:08:10Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:08:10Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+            }
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_COLLOCAZIONE",
+          "description": "Part-time hours moved under an elastic clause: 1.5% of the hourly retribuzione di fatto (art. 86 c. 8)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "0.015"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "premium_on_actual_pay": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "31",
+              "section": "Art. 86 c. 8 - Clausole elastiche",
+              "quote": "in misura non inferiore alla sola maggiorazione dell’1,5% da calcolare sulla quota di retribuzione di fatto di cui all’art. 191"
+            },
+            "transformation": "The premium alone: the hours are the agreed ones, at another time. Out of every other institute (c. 11).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:08:10Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:08:10Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+            }
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_AUMENTO",
+          "description": "Part-time hours added under an elastic clause: the hour plus 36.5% (art. 86 c. 10)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "0.365"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "premium_on_actual_pay": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "31",
+              "section": "Art. 86 c. 10 - Clausole elastiche",
+              "quote": "la maggiorazione forfetariamente e convenzionalmente determinata almeno nella misura del 36,5% (35%+1,5%) da calcolare sulla quota oraria della retribuzione di fatto di cui all’art. 191"
+            },
+            "transformation": "The hour and 36.5%. Out of every other institute (c. 11).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:08:10Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:08:10Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+            }
+          }
         }
       ],
       "supplement_bands": [
@@ -5568,6 +6288,51 @@
           }
         },
         {
+          "code": "DMO_DOMENICA_AUTOSTRADE",
+          "description": "Lavoro ordinario domenicale negli impianti di carburante esclusivamente autostradali, riposo in altro giorno (art. 140)",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "subsectors": [
+            "distribuzione_carburanti_autostradale"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "44",
+              "section": "Art. 140 c. 1 - Lavoro ordinario domenicale, carburante autostradale",
+              "quote": "la sola maggiorazione del 10% (dieci per cento) della quota oraria della normale retribuzione di cui all’art. 189"
+            },
+            "transformation": "For the subsector distribuzione_carburanti_autostradale, in place of the 30% of art. 136.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:08:10Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:08:10Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+            }
+          }
+        },
+        {
           "code": "DMO_RIPOSO",
           "description": "Lavoro nel giorno di riposo settimanale (art. 139)",
           "work": "rest_day",
@@ -5609,7 +6374,42 @@
             }
           }
         }
-      ]
+      ],
+      "elastic_allowance": {
+        "minimum_yearly": "155",
+        "band_rates": {
+          "OT_CLAUSOLA_COLLOCAZIONE": "0",
+          "OT_CLAUSOLA_AUMENTO": "0.35"
+        },
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "31",
+            "section": "Art. 86 c. 12 - Clausole elastiche",
+            "quote": "L’indennità di cui al presente comma sarà pari ad almeno 155 euro non cumulabili, da corrispondere per quote mensili, a decorrere dal 1° gennaio 2025"
+          },
+          "transformation": "With the allowance agreed (Employment.elastic_clause_allowance, at least 155 EUR a year) a twelfth is paid each month, whole whatever the part-time hours, and the 1.5% leaves both bands: nothing on the hours moved, 35% on the hours added. C. 11 keeps 'le maggiorazioni' out of every other institute, not the allowance, which enters the TFR base (art. 2120 c.c.).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -5848,6 +6648,19 @@
             {
               "hours": "72",
               "headcount_above": 15
+            },
+            {
+              "hours": "32",
+              "subsectors": [
+                "distribuzione_carburanti_autostradale"
+              ]
+            },
+            {
+              "hours": "48",
+              "headcount_above": 15,
+              "subsectors": [
+                "distribuzione_carburanti_autostradale"
+              ]
             }
           ],
           "month_credit": "half_or_more",
@@ -6014,7 +6827,7 @@
               "review_id": "2026-10-31-ai-leave-accrual"
             },
             "note": "56 hours a year up to 15 employees, 72 above (EmployerProfile.headcount). Part time: the hours in proportion to the weekly hours.",
-            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 187 c. 1 (PDF p. 56): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 141 c. 7, PDF p. 45) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the parties read the 13th and the 14th through it (notes 8 and 9, p. 59). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. An apprentice accrues the ROL of art. 141 cc. 3-4 at 0 in the first half of the apprenticeship and at 50% in the second (art. 45 c. 2, PDF p. 24: 'le ulteriori ore di permesso di cui ai commi terzo e quarto del medesimo art. 141 verranno riconosciute in misura pari al 50% decorso un periodo pari alla metà della durata del contratto e in misura pari al 100% dal termine del periodo di apprendistato'): apprentice_shares, the half read from the under-classification track; the ex festività of c. 1 in full."
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 187 c. 1 (PDF p. 56): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 141 c. 7, PDF p. 45) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the parties read the 13th and the 14th through it (notes 8 and 9, p. 59). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. An apprentice accrues the ROL of art. 141 cc. 3-4 at 0 in the first half of the apprenticeship and at 50% in the second (art. 45 c. 2, PDF p. 24: 'le ulteriori ore di permesso di cui ai commi terzo e quarto del medesimo art. 141 verranno riconosciute in misura pari al 50% decorso un periodo pari alla metà della durata del contratto e in misura pari al 100% dal termine del periodo di apprendistato'): apprentice_shares, the half read from the under-classification track; the ex festività of c. 1 in full. Motorway fuel stations (art. 115 cc. 3-4, PDF p. 39): the 40-hour week 'si realizza attraverso l’assorbimento di 24 ore di permesso retribuito di cui al terzo comma dell’art. 141', so 32 hours, 48 above 15 employees."
           }
         }
       ],
@@ -6078,6 +6891,61 @@
             "verified_at": "2026-12-24T16:58:39Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-dmo-federdistribuzione-leave-hours-of-accrual"
+          }
+        }
+      },
+      "flexibility": {
+        "normal_weekly_hours": "40",
+        "bands": [
+          {
+            "up_to_hours": "44",
+            "minutes": "0",
+            "programme_weeks": 16
+          },
+          {
+            "up_to_hours": "44",
+            "minutes": "45",
+            "programme_weeks": 24
+          },
+          {
+            "up_to_hours": "48",
+            "minutes": "45",
+            "programme_weeks": 16
+          },
+          {
+            "up_to_hours": "48",
+            "minutes": "70",
+            "programme_weeks": 24
+          }
+        ],
+        "by_programme": true,
+        "calendar_year": true,
+        "payout_months_after": 6,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "40-41",
+            "section": "Art. 122 - Flessibilità dell’orario",
+            "quote": "3. Superamento dell’orario contrattuale in particolari periodi dell’anno sino al limite di 48 ore settimanali per un massimo di 24 settimane: - Ai lavoratori verrà riconosciuto un incremento del monte ore annuo dei permessi retribuiti di cui all’art. 141, pari a 70 minuti per ciascuna settimana di superamento dell’orario normale settimanale"
+          },
+          "transformation": "The hours and the weeks of the programme tell the clause: up to 44 hours for 16 weeks, no permit; the programmes of the second level up to 48 for 16 weeks (point 1) and up to 44 for 24 (point 2), 45 minutes for each week over the normal hours; up to 48 for 24 (point 3), 70 minutes. A week whose programme is not stated earns the least of those it can be of, with a notice. The permits are an increase of the yearly amount of art. 141 and follow its year and its term, 30 June. The hours over the normal ones are given back as rest; those not given back are paid as overtime when the caller states them (arts. 122 and 123 c. 4).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
           }
         }
       }
@@ -6499,10 +7367,47 @@
             "resignation"
           ],
           "days": 15
+        },
+        {
+          "levels": [
+            "OV1",
+            "OV2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 30
+        },
+        {
+          "levels": [
+            "OV1",
+            "OV2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 45
+        },
+        {
+          "levels": [
+            "OV1",
+            "OV2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 60
         }
       ],
       "starts": "first_or_sixteenth",
       "tfr_base": false,
+      "apprentice_end_days": 30,
+      "early_end_indemnity": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -6518,7 +7423,7 @@
           "section": "Artt. 231 (termini di preavviso), 232 (indennità sostitutiva), 233 (TFR), 236 (dimissioni e preavviso)",
           "quote": "I termini di preavviso, a decorrere dal primo o dal sedicesimo giorno di ciascun mese, sono i seguenti [...] una indennità equivalente all'importo della retribuzione di fatto di cui all'art. 191 corrispondente al periodo di cui all'articolo precedente, comprensiva dei ratei di 13a e 14a mensilità. [...] sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto [...] L'indennità sostitutiva del preavviso, di cui agli artt. 183, 232, 235 e 236"
         },
-        "transformation": "Calendar days by level and service (up to 5 years, 5 to 10, over 10): Art. 231 for dismissal, Art. 236 c. 2 for resignation, both from the 1st or the 16th. The indemnity carries the 13th and 14th ratei (Art. 232) and is out of the TFR base (Art. 233 c. 3).",
+        "transformation": "Calendar days by level and service (up to 5 years, 5 to 10, over 10): Art. 231 for dismissal, Art. 236 c. 2 for resignation, both from the 1st or the 16th. The indemnity carries the 13th and 14th ratei (Art. 232) and is out of the TFR base (Art. 233 c. 3). Operatori di vendita (Allegato 3 art. 20, PDF p. 75): 30 days up to 5 years of service, 45 up to 10, 60 over, for dismissal and resignation, from the end or the middle of the month. End of the training of an apprentice (art. 42 c. 6, PDF p. 24): 'un preavviso scritto pari a 30 giorni decorrente dalla scadenza del periodo di formazione', whatever the service (apprentice_end_days). Art. 236 c. 3 (PDF p. 65): 'Ove, invece, il datore di lavoro intenda di sua iniziativa far cessare il rapporto prima della scadenza del preavviso, ne avrà facoltà, ma dovrà corrispondere al lavoratore l’indennità sostitutiva' to the worker who resigns (early_end_indemnity).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6787,6 +7692,69 @@
             }
           }
         }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "15",
+            "section": "Art. 15 bis c. 6 - Congedi per le donne vittime di violenza di genere",
+            "quote": "il congedo di cui al comma 1 sarà prorogato per ulteriori 90 giorni con diritto di pagamento di un’indennità pari al 100% della retribuzione corrente"
+          },
+          "transformation": "The 90 working days of the law, at the last pay, advanced and set off against the INPS contributions (c. 4), then 90 more at the employer's charge at the current pay, on the worker's request (the caller states the days). The leave counts for seniority, ferie, permits, 13th, 14th and TFR (c. 3).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      },
+      "military_recall": {
+        "inps_pays_directly": [
+          "impiegato"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "50",
+            "section": "Art. 161 c. 5 - Richiamo alle armi",
+            "quote": "Durante il periodo di richiamo alle armi il personale avrà diritto al trattamento previsto dalla Legge 10 giugno 1940, n. 653"
+          },
+          "transformation": "The days are deducted, stay in the TFR base (c. 4) and count for the scatti and the notice alone (c. 2): no ferie and no extra months. The indemnity is that of L. 653/1940. INPS pays the impiegati of the commerce directly, as its page on the indemnity of 31 January 2025 says; the employer advances that of the operai. The end of the business ends it (c. 6).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
       }
     },
     "parental_hourly": {
@@ -6817,6 +7785,164 @@
         "divisor": "26",
         "no_overnight_discount": "0.3333333333"
       },
+      "agreed_diaria": {
+        "levels": [
+          "OV1",
+          "OV2"
+        ],
+        "not_travelled_share": "0.4",
+        "pay_share": "0.5",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "73-74",
+            "section": "Allegato 3, Protocollo operatori di vendita, art. 11",
+            "quote": "La diaria fissa costituirà ad ogni effetto per il 50% parte integrante della retribuzione. [...] gli sarà corrisposta una indennità per i giorni di mancato viaggio nella misura seguente: a) Se ha residenza nella stessa sede dell’azienda, avrà una indennità nella misura di 2/5 della diaria"
+          },
+          "transformation": "Half of the diaria agreed with the worker is pay for the 'istituti riflessi' (Norma di interpretazione autentica), and leaves the tax and INPS bases to the law: TFR, extra months, ferie, residual leave, notice, sickness and injury. A day not travelled is 2/5 of it, taxable in full. Letter b) adds a refund of expenses.",
+          "note": "DECLARED READING: the norma does not list the 'istituti riflessi'; that sickness and injury are among them is the reading more favourable to the worker, as for the Commercio agreement.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      },
+      "relocation_child_share": "0.6",
+      "relocation_days": {
+        "levels": [
+          "OV1",
+          "OV2"
+        ],
+        "alone": 10,
+        "family": 20,
+        "per_child": 1
+      },
+      "by_role": {
+        "trasporto_merci": {
+          "bands_divisor": "26",
+          "bands": [
+            {
+              "hours_from": "9",
+              "hours_until": "11",
+              "hours_until_inclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2023-04-01",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "11",
+              "hours_from_exclusive": true,
+              "hours_until": "16",
+              "hours_until_inclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2023-04-01",
+                    "valid_until": null,
+                    "value": "0.80"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "16",
+              "hours_from_exclusive": true,
+              "hours_until": "24",
+              "hours_until_inclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2023-04-01",
+                    "valid_until": null,
+                    "value": "1.20"
+                  }
+                ]
+              }
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "50",
+              "section": "Art. 164 - Trattamento retributivo trasporto merci",
+              "quote": "a) 50% (cinquanta per cento) della quota giornaliera della retribuzione di fatto di cui all’art. 191 per le assenze da 9 a 11 ore; b) In luogo della precedente aliquota, l’80% (ottanta per cento) della quota giornaliera della retribuzione di fatto di cui all’art. 191 per le assenze superiori a 11 e fino a 16 ore; c) In luogo delle precedenti aliquote, il 120% (centoventi per cento)"
+            },
+            "transformation": "For the role trasporto_merci of Employment.roles, in place of the diaria of art. 162, by the hours away of the day (TravelAllowanceEvent.hours_away); fewer than 9 hours pay none. The reductions of art. 162 do not apply.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:08:10Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:08:10Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+            }
+          }
+        },
+        "trasporto_mobili": {
+          "daily_share": {
+            "rate": "0.70",
+            "base": "pay",
+            "divisor": "26"
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "50",
+              "section": "Art. 163 - Trasporto e messa in opera di mobili",
+              "quote": "una indennità di trasferta forfettariamente determinata nella misura del 70% della quota giornaliera della retribuzione di fatto di cui all’art. 191"
+            },
+            "transformation": "For the role trasporto_mobili of Employment.roles, in place of the diaria of art. 162, for the travel time the worker does not drive: a day on which the worker drives the whole trip has no event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:08:10Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:08:10Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+            }
+          }
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -6831,7 +7957,7 @@
           "section": "Art. 162 cc. 2-5",
           "quote": "2. In tal caso al personale – fatta eccezione per gli operatori di vendita – compete: 1) Il rimborso delle spese effettive di viaggio; 2) Il rimborso delle spese effettive per il trasporto del bagaglio; 3) Il rimborso delle spese postali, telegrafiche ed altre, sostenute in esecuzione del mandato nell’interesse dell’azienda; 4) Una diaria non inferiore al doppio della quota giornaliera della retribuzione di fatto di cui all’art. 191; qualora non vi sia pernottamento fuori sede la diaria verrà ridotta di un terzo. 3. Per le missioni di durata superiore al mese verrà corrisposta una diaria ridotta del 10%. Analogamente si procederà quando le attribuzioni del lavoratore comportino viaggi abituali. 4. In luogo delle diarie di cui al n. 4) del secondo comma, nonché della diaria di cui al terzo comma del presente articolo, il datore di lavoro ha facoltà di corrispondere il rimborso a piè di lista delle spese di vitto e alloggio, con trattamento uniforme per tutto il personale. 5. Per brevi trasferte in località vicine verrà rimborsata la spesa effettiva del viaggio e quella di soggiorno."
         },
-        "transformation": "Each day of trasferta is paid at least twice the daily quota of the retribuzione di fatto of art. 191 (the monthly pay over 26): the engine pays that floor on the minimo, the seniority and the cash allowances; individual elements the worker states are not in it. A third less on a day without an overnight stay away; 10% less on a mission over a month or for a worker whose duties carry habitual travel. The employer may refund meals and lodging at cost instead (a piè di lista): then no diaria event is stated. The CCNL states no TFR rule for the diaria: the event states it.",
+        "transformation": "Each day of trasferta is paid at least twice the daily quota of the retribuzione di fatto of art. 191 (the monthly pay over 26): the engine pays that floor on the minimo, the seniority and the cash allowances; individual elements the worker states are not in it. A third less on a day without an overnight stay away; 10% less on a mission over a month or for a worker whose duties carry habitual travel. The employer may refund meals and lodging at cost instead (a piè di lista): then no diaria event is stated. The CCNL states no TFR rule for the diaria: the event states it. Transfer (art. 165 c. 1, PDF pp. 50-51): the diaria for the worker and each dependant, 'per i figli conviventi a carico la diaria è ridotta a tre quinti' (relocation_child_share), for the days of the move, up to 8 after the furniture arrives. The operatori di vendita are left out of the diaria of art. 162 and have the one agreed; on a transfer it is paid for 10 days, or 20 with a family and one more for each child (Allegato 3 art. 10, PDF p. 73: relocation_days).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -6988,6 +8114,1207 @@
           "verified_at": "2026-12-24T17:02:02Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
+        }
+      }
+    },
+    "sickness_rules_by_level": {
+      "OV1": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "net_basis": false,
+        "after_probation": true,
+        "cumulation": {
+          "window_years": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 152,
+              "comporto_days": 243,
+              "window_months": 12,
+              "steps": [
+                {
+                  "day_from": 153,
+                  "day_until": 244,
+                  "integration_rate": "0.5"
+                }
+              ],
+              "full_pay_months": 5,
+              "comporto_months": 8
+            },
+            {
+              "seniority_months_from": 72,
+              "full_pay_days": 243,
+              "comporto_days": 365,
+              "window_months": 18,
+              "steps": [
+                {
+                  "day_from": 244,
+                  "day_until": 366,
+                  "integration_rate": "0.5"
+                }
+              ],
+              "full_pay_months": 8,
+              "comporto_months": 12
+            }
+          ],
+          "extra_months_within_comporto": true
+        },
+        "holiday": {
+          "rate": "1",
+          "gross_basis": true,
+          "includes_patron_saint": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "53",
+              "section": "Art. 174 - Festività",
+              "quote": "1. Ai sensi della Legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto a un’indennità integrativa di quella a carico rispettivamente dell’INPS e dell’INAIL, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all’art. 191."
+            },
+            "transformation": "The weekday holidays of art. 137 (PDF p. 44), the patron saint day the employer states and 4 October (dichiarazione a verbale of art. 137, L. 151/2025) included, reach the whole daily quota of the gross pay, where the ordinary top-up of art. 170 stops at the measures of the net pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:02:02Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:02:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
+            }
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "73",
+            "section": "Allegato 3, Protocollo operatori di vendita, art. 12",
+            "quote": "a) Fino a 6 anni 8 5 3 b) Oltre 6 anni 12 8 4 Per il trattamento economico durante il periodo di malattia o di infortunio si fa riferimento alla retribuzione di fatto."
+          },
+          "transformation": "Art. 12 in place of arts. 169-176 for the levels OV1 and OV2: to the worker 'non in prova', up to 6 years of uninterrupted service 8 months of comporto, 5 of full and 3 of half pay; over 6 years 12, 8 and 4. The duties of the employer end when the limits are reached 'in complesso, durante 12 mesi consecutivi' (a) or 18 (b), 'anche in caso di diverse malattie'. Full pay is 100% of the gross retribuzione di fatto with the INPS indemnity, half pay 50%, the waiting days included; 'oltre 6 anni' from 72 completed months. The holidays keep art. 174, which the protocol does not derogate.",
+          "note": "DECLARED READINGS, the same as for the sister protocol of the Commercio agreement, the text being the same: several illnesses are added up in days, a twelfth of 365 for each month (5 = 152, 8 = 243, 12 = 365), and one illness runs by calendar months; the months of full pay add up over several illnesses; a relapse goes on with the months of the first illness; the day the sixth year is completed is already 'oltre 6 anni'; sickness and injury are counted apart.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      },
+      "OV2": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "net_basis": false,
+        "after_probation": true,
+        "cumulation": {
+          "window_years": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 152,
+              "comporto_days": 243,
+              "window_months": 12,
+              "steps": [
+                {
+                  "day_from": 153,
+                  "day_until": 244,
+                  "integration_rate": "0.5"
+                }
+              ],
+              "full_pay_months": 5,
+              "comporto_months": 8
+            },
+            {
+              "seniority_months_from": 72,
+              "full_pay_days": 243,
+              "comporto_days": 365,
+              "window_months": 18,
+              "steps": [
+                {
+                  "day_from": 244,
+                  "day_until": 366,
+                  "integration_rate": "0.5"
+                }
+              ],
+              "full_pay_months": 8,
+              "comporto_months": 12
+            }
+          ],
+          "extra_months_within_comporto": true
+        },
+        "holiday": {
+          "rate": "1",
+          "gross_basis": true,
+          "includes_patron_saint": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "53",
+              "section": "Art. 174 - Festività",
+              "quote": "1. Ai sensi della Legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto a un’indennità integrativa di quella a carico rispettivamente dell’INPS e dell’INAIL, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all’art. 191."
+            },
+            "transformation": "The weekday holidays of art. 137 (PDF p. 44), the patron saint day the employer states and 4 October (dichiarazione a verbale of art. 137, L. 151/2025) included, reach the whole daily quota of the gross pay, where the ordinary top-up of art. 170 stops at the measures of the net pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:02:02Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:02:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
+            }
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "73",
+            "section": "Allegato 3, Protocollo operatori di vendita, art. 12",
+            "quote": "a) Fino a 6 anni 8 5 3 b) Oltre 6 anni 12 8 4 Per il trattamento economico durante il periodo di malattia o di infortunio si fa riferimento alla retribuzione di fatto."
+          },
+          "transformation": "Art. 12 in place of arts. 169-176 for the levels OV1 and OV2: to the worker 'non in prova', up to 6 years of uninterrupted service 8 months of comporto, 5 of full and 3 of half pay; over 6 years 12, 8 and 4. The duties of the employer end when the limits are reached 'in complesso, durante 12 mesi consecutivi' (a) or 18 (b), 'anche in caso di diverse malattie'. Full pay is 100% of the gross retribuzione di fatto with the INPS indemnity, half pay 50%, the waiting days included; 'oltre 6 anni' from 72 completed months. The holidays keep art. 174, which the protocol does not derogate.",
+          "note": "DECLARED READINGS, the same as for the sister protocol of the Commercio agreement, the text being the same: several illnesses are added up in days, a twelfth of 365 for each month (5 = 152, 8 = 243, 12 = 365), and one illness runs by calendar months; the months of full pay add up over several illnesses; a relapse goes on with the months of the first illness; the day the sixth year is completed is already 'oltre 6 anni'; sickness and injury are counted apart.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      }
+    },
+    "injury_rules_by_level": {
+      "OV1": {
+        "holiday": {
+          "rate": "1",
+          "gross_basis": true,
+          "includes_patron_saint": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "53",
+              "section": "Art. 174 - Festività",
+              "quote": "1. Ai sensi della Legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto a un’indennità integrativa di quella a carico rispettivamente dell’INPS e dell’INAIL, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all’art. 191."
+            },
+            "transformation": "The weekday holidays of art. 137 (PDF p. 44), the patron saint day the employer states and 4 October (dichiarazione a verbale of art. 137, L. 151/2025) included, reach the whole daily quota of the gross pay, where the ordinary top-up of art. 172 stops at the measures of the net pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:02:02Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:02:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
+            }
+          }
+        },
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 4,
+                "rate": "1"
+              },
+              {
+                "month_from": 5,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 8,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 4,
+                "rate": "1"
+              },
+              {
+                "month_from": 8,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 12,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "net_basis": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "73",
+            "section": "Allegato 3, Protocollo operatori di vendita, art. 12",
+            "quote": "a) Fino a 6 anni 8 5 3 b) Oltre 6 anni 12 8 4 Per il trattamento economico durante il periodo di malattia o di infortunio si fa riferimento alla retribuzione di fatto."
+          },
+          "transformation": "The table of the sickness holds for a work injury too: up to 6 years 5 months of full and 3 of half pay, over 6 years 8 and 4, the INAIL indemnity included (Chiarimento a verbale: 'comprensivo dell’indennità a carico dell’INAIL'). Whole calendar months from the day after the injury; the three days of carenza in full. Half pay is below the INAIL indemnity, so the employer adds nothing after the full months.",
+          "note": "DECLARED READING: a month with days of full and of half pay is compared with the INAIL indemnity by band, the reading more favourable to the worker, as for the Commercio agreement.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      },
+      "OV2": {
+        "holiday": {
+          "rate": "1",
+          "gross_basis": true,
+          "includes_patron_saint": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "53",
+              "section": "Art. 174 - Festività",
+              "quote": "1. Ai sensi della Legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto a un’indennità integrativa di quella a carico rispettivamente dell’INPS e dell’INAIL, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all’art. 191."
+            },
+            "transformation": "The weekday holidays of art. 137 (PDF p. 44), the patron saint day the employer states and 4 October (dichiarazione a verbale of art. 137, L. 151/2025) included, reach the whole daily quota of the gross pay, where the ordinary top-up of art. 172 stops at the measures of the net pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:02:02Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:02:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
+            }
+          }
+        },
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 4,
+                "rate": "1"
+              },
+              {
+                "month_from": 5,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 8,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 4,
+                "rate": "1"
+              },
+              {
+                "month_from": 8,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 12,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "net_basis": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "73",
+            "section": "Allegato 3, Protocollo operatori di vendita, art. 12",
+            "quote": "a) Fino a 6 anni 8 5 3 b) Oltre 6 anni 12 8 4 Per il trattamento economico durante il periodo di malattia o di infortunio si fa riferimento alla retribuzione di fatto."
+          },
+          "transformation": "The table of the sickness holds for a work injury too: up to 6 years 5 months of full and 3 of half pay, over 6 years 8 and 4, the INAIL indemnity included (Chiarimento a verbale: 'comprensivo dell’indennità a carico dell’INAIL'). Whole calendar months from the day after the injury; the three days of carenza in full. Half pay is below the INAIL indemnity, so the employer adds nothing after the full months.",
+          "note": "DECLARED READING: a month with days of full and of half pay is compared with the INAIL indemnity by band, the reading more favourable to the worker, as for the Commercio agreement.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      }
+    },
+    "leave_rules_by_level": {
+      "OV1": {
+        "default_annual_days": "26",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "26"
+          }
+        ],
+        "ferie_accrual": {
+          "month_credit": "half_or_more",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "45, 56",
+              "section": "Art. 145 c. 1; art. 187 c. 1",
+              "quote": "tanti dodicesimi del periodo di ferie al quale ha diritto, quanti sono i mesi di effettivo servizio prestato [...] le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-10-31T17:00:00Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T17:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-dmo-federdistribuzione-recheck"
+            },
+            "note": "Twelfths of the 26 days per month of effective service. A fraction of month of 15 days or more counts as a whole month (art. 187 c. 1).",
+            "transformation": "Twelfths of the 26 days of art. 142 for each month of service; a fraction of month of 15 days or more counts as a whole month (art. 187, 'a tutti gli effetti contrattuali')."
+          }
+        },
+        "permits": [
+          {
+            "bucket": "ex_festivita",
+            "annual_hours": [
+              {
+                "hours": "32"
+              }
+            ],
+            "month_credit": "half_or_more",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                  "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                  "kind": "associazione",
+                  "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                  "published_on": "2025-09-29",
+                  "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+                },
+                "page": "72",
+                "section": "Allegato 3, Protocollo operatori di vendita, art. 6",
+                "quote": "In sostituzione delle quattro festività abolite dal combinato disposto dalla legge n. 54 del 1977 e del D.P.R. n. 792 del 1985, verranno fruiti dai lavoratori altrettanti giorni ovvero mezze giornate di permesso individuale retribuito. [...] Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all’anno"
+              },
+              "transformation": "In place of the permits of art. 141 for the levels OV1 and OV2: four days for the abolished holidays, 32 hours, and nine more, 72 hours, at 8 hours a day of the five of art. 4. No headcount threshold, no ramp for new hires, no absorption by a shorter week. A twelfth for each month; a fraction of 15 days counts as a month (art. 187). Not taken in the year they lapse and are paid, or are carried to 30 June.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T19:08:10Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T19:08:10Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+              }
+            }
+          },
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "72"
+              }
+            ],
+            "month_credit": "half_or_more",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                  "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                  "kind": "associazione",
+                  "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                  "published_on": "2025-09-29",
+                  "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+                },
+                "page": "72",
+                "section": "Allegato 3, Protocollo operatori di vendita, art. 6",
+                "quote": "In sostituzione delle quattro festività abolite dal combinato disposto dalla legge n. 54 del 1977 e del D.P.R. n. 792 del 1985, verranno fruiti dai lavoratori altrettanti giorni ovvero mezze giornate di permesso individuale retribuito. [...] Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all’anno"
+              },
+              "transformation": "In place of the permits of art. 141 for the levels OV1 and OV2: four days for the abolished holidays, 32 hours, and nine more, 72 hours, at 8 hours a day of the five of art. 4. No headcount threshold, no ramp for new hires, no absorption by a shorter week. A twelfth for each month; a fraction of 15 days counts as a month (art. 187). Not taken in the year they lapse and are paid, or are carried to 30 June.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T19:08:10Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T19:08:10Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+              }
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "26",
+          "permits_hourly": true,
+          "ferie_in_tfr": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "45",
+              "section": "Art. 142 - Ferie, Chiarimento a verbale",
+              "quote": "Nella ipotesi di risoluzione del rapporto di lavoro, l’indennità sostitutiva delle ferie si calcola dividendo per ventisei la retribuzione mensile di fatto di cui all’art. 191."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-10-31T15:00:00Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-31T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-10-31-ai-leave-termination"
+            },
+            "transformation": "Ferie: residual days x monthly pay / 26, as quoted. Permits: residual hours x monthly pay / 168, the hourly divisor of Art. 194 (p. 58) for a 40-hour week; Art. 141 c.6 (p. 44) pays the permits not taken in the year 'con la retribuzione di fatto di cui all’art. 191 in atto al momento della scadenza', and paying the residual hours at the end of the employment at that hourly pay is the reading adopted, as for Commercio. The ferie and permits it pays accrue under Artt. 141 and 145 (work_rules.leave_rules). The indemnity of the ferie stays out of the TFR base (ferie_in_tfr false): art. 233 c. 3 (PDF p. 64) excludes from the yearly pay of the TFR 'L’indennità sostitutiva di ferie di cui all’art. 142'. That of the permits is not in its list and enters the base."
+          }
+        },
+        "permit_deadline": {
+          "carry_until_month": 6,
+          "buckets": [
+            "ex_festivita",
+            "rol"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "44",
+              "section": "Art. 141 c. 6 - Permessi retribuiti (printed p. 85)",
+              "quote": "I permessi non fruiti entro l'anno di maturazione decadranno e saranno pagati con la retribuzione di fatto di cui all'art. 191 in atto al momento della scadenza, oppure potranno essere fruiti in epoca successiva e comunque non oltre il 30 giugno dell'anno successivo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
+              "effective_from": "2025-09-29",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-14T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-14-ai-permit-deadline"
+            }
+          }
+        },
+        "period_hours": {
+          "part_time_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "30",
+              "section": "Art. 83 c. 1, Ferie (tempo parziale)",
+              "quote": "La retribuzione relativa va commisurata alla prestazione di lavoro ordinario riferita al periodo di maturazione delle ferie."
+            },
+            "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. DECLARED READING: the clause speaks of 'i lavoratori a tempo parziale', so a worker now at full time is paid the days matured at part time at the pay in force; the other reading pays them less. The number of days does not change. Operatori di vendita: art. 8 of their protocol (Allegato 3, PDF p. 73), 'La disciplina sul part-time si applica agli Operatori di Vendita in quanto compatibile con la disciplina della loro prestazione lavorativa settimanale'; the pay of the ferie does not touch the working week.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T16:58:39Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T16:58:39Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-leave-hours-of-accrual"
+            }
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "72",
+            "section": "Allegato 3, Protocollo operatori di vendita, art. 6",
+            "quote": "In sostituzione delle quattro festività abolite dal combinato disposto dalla legge n. 54 del 1977 e del D.P.R. n. 792 del 1985, verranno fruiti dai lavoratori altrettanti giorni ovvero mezze giornate di permesso individuale retribuito. [...] Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all’anno"
+          },
+          "transformation": "In place of the permits of art. 141 for the levels OV1 and OV2: four days for the abolished holidays, 32 hours, and nine more, 72 hours, at 8 hours a day of the five of art. 4. No headcount threshold, no ramp for new hires, no absorption by a shorter week. A twelfth for each month; a fraction of 15 days counts as a month (art. 187). Not taken in the year they lapse and are paid, or are carried to 30 June.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      },
+      "OV2": {
+        "default_annual_days": "26",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "26"
+          }
+        ],
+        "ferie_accrual": {
+          "month_credit": "half_or_more",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "45, 56",
+              "section": "Art. 145 c. 1; art. 187 c. 1",
+              "quote": "tanti dodicesimi del periodo di ferie al quale ha diritto, quanti sono i mesi di effettivo servizio prestato [...] le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-10-31T17:00:00Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T17:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-dmo-federdistribuzione-recheck"
+            },
+            "note": "Twelfths of the 26 days per month of effective service. A fraction of month of 15 days or more counts as a whole month (art. 187 c. 1).",
+            "transformation": "Twelfths of the 26 days of art. 142 for each month of service; a fraction of month of 15 days or more counts as a whole month (art. 187, 'a tutti gli effetti contrattuali')."
+          }
+        },
+        "permits": [
+          {
+            "bucket": "ex_festivita",
+            "annual_hours": [
+              {
+                "hours": "32"
+              }
+            ],
+            "month_credit": "half_or_more",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                  "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                  "kind": "associazione",
+                  "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                  "published_on": "2025-09-29",
+                  "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+                },
+                "page": "72",
+                "section": "Allegato 3, Protocollo operatori di vendita, art. 6",
+                "quote": "In sostituzione delle quattro festività abolite dal combinato disposto dalla legge n. 54 del 1977 e del D.P.R. n. 792 del 1985, verranno fruiti dai lavoratori altrettanti giorni ovvero mezze giornate di permesso individuale retribuito. [...] Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all’anno"
+              },
+              "transformation": "In place of the permits of art. 141 for the levels OV1 and OV2: four days for the abolished holidays, 32 hours, and nine more, 72 hours, at 8 hours a day of the five of art. 4. No headcount threshold, no ramp for new hires, no absorption by a shorter week. A twelfth for each month; a fraction of 15 days counts as a month (art. 187). Not taken in the year they lapse and are paid, or are carried to 30 June.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T19:08:10Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T19:08:10Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+              }
+            }
+          },
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "72"
+              }
+            ],
+            "month_credit": "half_or_more",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                  "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                  "kind": "associazione",
+                  "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                  "published_on": "2025-09-29",
+                  "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+                },
+                "page": "72",
+                "section": "Allegato 3, Protocollo operatori di vendita, art. 6",
+                "quote": "In sostituzione delle quattro festività abolite dal combinato disposto dalla legge n. 54 del 1977 e del D.P.R. n. 792 del 1985, verranno fruiti dai lavoratori altrettanti giorni ovvero mezze giornate di permesso individuale retribuito. [...] Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all’anno"
+              },
+              "transformation": "In place of the permits of art. 141 for the levels OV1 and OV2: four days for the abolished holidays, 32 hours, and nine more, 72 hours, at 8 hours a day of the five of art. 4. No headcount threshold, no ramp for new hires, no absorption by a shorter week. A twelfth for each month; a fraction of 15 days counts as a month (art. 187). Not taken in the year they lapse and are paid, or are carried to 30 June.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T19:08:10Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T19:08:10Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+              }
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "26",
+          "permits_hourly": true,
+          "ferie_in_tfr": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "45",
+              "section": "Art. 142 - Ferie, Chiarimento a verbale",
+              "quote": "Nella ipotesi di risoluzione del rapporto di lavoro, l’indennità sostitutiva delle ferie si calcola dividendo per ventisei la retribuzione mensile di fatto di cui all’art. 191."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-10-31T15:00:00Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-31T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-10-31-ai-leave-termination"
+            },
+            "transformation": "Ferie: residual days x monthly pay / 26, as quoted. Permits: residual hours x monthly pay / 168, the hourly divisor of Art. 194 (p. 58) for a 40-hour week; Art. 141 c.6 (p. 44) pays the permits not taken in the year 'con la retribuzione di fatto di cui all’art. 191 in atto al momento della scadenza', and paying the residual hours at the end of the employment at that hourly pay is the reading adopted, as for Commercio. The ferie and permits it pays accrue under Artt. 141 and 145 (work_rules.leave_rules). The indemnity of the ferie stays out of the TFR base (ferie_in_tfr false): art. 233 c. 3 (PDF p. 64) excludes from the yearly pay of the TFR 'L’indennità sostitutiva di ferie di cui all’art. 142'. That of the permits is not in its list and enters the base."
+          }
+        },
+        "permit_deadline": {
+          "carry_until_month": 6,
+          "buckets": [
+            "ex_festivita",
+            "rol"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "44",
+              "section": "Art. 141 c. 6 - Permessi retribuiti (printed p. 85)",
+              "quote": "I permessi non fruiti entro l'anno di maturazione decadranno e saranno pagati con la retribuzione di fatto di cui all'art. 191 in atto al momento della scadenza, oppure potranno essere fruiti in epoca successiva e comunque non oltre il 30 giugno dell'anno successivo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
+              "effective_from": "2025-09-29",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-14T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-14-ai-permit-deadline"
+            }
+          }
+        },
+        "period_hours": {
+          "part_time_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "30",
+              "section": "Art. 83 c. 1, Ferie (tempo parziale)",
+              "quote": "La retribuzione relativa va commisurata alla prestazione di lavoro ordinario riferita al periodo di maturazione delle ferie."
+            },
+            "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. DECLARED READING: the clause speaks of 'i lavoratori a tempo parziale', so a worker now at full time is paid the days matured at part time at the pay in force; the other reading pays them less. The number of days does not change. Operatori di vendita: art. 8 of their protocol (Allegato 3, PDF p. 73), 'La disciplina sul part-time si applica agli Operatori di Vendita in quanto compatibile con la disciplina della loro prestazione lavorativa settimanale'; the pay of the ferie does not touch the working week.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T16:58:39Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T16:58:39Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-dmo-federdistribuzione-leave-hours-of-accrual"
+            }
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "72",
+            "section": "Allegato 3, Protocollo operatori di vendita, art. 6",
+            "quote": "In sostituzione delle quattro festività abolite dal combinato disposto dalla legge n. 54 del 1977 e del D.P.R. n. 792 del 1985, verranno fruiti dai lavoratori altrettanti giorni ovvero mezze giornate di permesso individuale retribuito. [...] Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all’anno"
+          },
+          "transformation": "In place of the permits of art. 141 for the levels OV1 and OV2: four days for the abolished holidays, 32 hours, and nine more, 72 hours, at 8 hours a day of the five of art. 4. No headcount threshold, no ramp for new hires, no absorption by a shorter week. A twelfth for each month; a fraction of 15 days counts as a month (art. 187). Not taken in the year they lapse and are paid, or are carried to 30 June.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "OV1",
+          "OV2"
+        ],
+        "daily_share": "0.5",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "76",
+            "section": "Allegato 3, Protocollo operatori di vendita, art. 23, point 3",
+            "quote": "3) Multa in misura non eccedente l’importo di mezza giornata di retribuzione"
+          },
+          "transformation": "Half of one day of pay, the monthly retribuzione di fatto over the 26 of art. 193, with the average of the commissions of twelve months (art. 15). The four hours of art. 7 c. 4 L. 300/1970 hold beside it: the lower cap applies.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      },
+      {
+        "levels": [
+          "OV1",
+          "OV2"
+        ],
+        "daily_share": "0.1",
+        "unjustified_absence": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "73",
+            "section": "Allegato 3, Protocollo operatori di vendita, art. 7, letter a)",
+            "quote": "a) trattenuta della retribuzione giornaliera di fatto e multa non eccedente un importo pari al 10% (dieci per cento) della retribuzione stessa, nel caso di assenza fino a tre giorni"
+          },
+          "transformation": "10% of one day of pay for the fine of an unjustified absence of up to three days. The text can also be read as 10% of the pay of each day; the lower cap is the reading more favourable to the worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      }
+    ],
+    "study_permits": {
+      "exam_preparation": {
+        "hours": "40",
+        "years": 1,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "46",
+            "section": "Art. 149 c. 2 - Congedi retribuiti",
+            "quote": "le aziende concederanno altri 5 giorni retribuiti, pari a 40 ore lavorative all’anno, per la relativa preparazione"
+          },
+          "transformation": "40 hours a calendar year to prepare the exams, on top of the days of the exams (art. 10 L. 300/1970). A part-time worker has them in the proportion of art. 77 (art. 84, PDF p. 30), not rounded.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      },
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "47",
+            "section": "Art. 154 c. 2 - Diritto allo studio",
+            "quote": "I lavoratori potranno richiedere permessi retribuiti per un massimo di 150 ore pro capite in un triennio"
+          },
+          "transformation": "150 hours a head in three years, usable in one year alone; the periods run from 1 October 1976. The pool of the workplace, the 2% present at once and the certificates are the employer's checks. A part-time worker has them in the proportion of art. 77 (art. 84, PDF p. 30), not rounded.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:08:10Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:08:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+          }
+        }
+      }
+    },
+    "live_in_board": {
+      "board_and_lodging": {
+        "periods": [
+          {
+            "valid_from": "2024-05-01",
+            "valid_until": null,
+            "value": "2",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                  "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                  "kind": "associazione",
+                  "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                  "published_on": "2025-09-29",
+                  "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+                },
+                "page": "61",
+                "section": "Art. 213 - Coabitazione, vitto e alloggio",
+                "quote": "a) Vitto e alloggio: metà della retribuzione di fatto di cui all’art. 191"
+              },
+              "transformation": "The divisor of the monthly retribuzione di fatto, exact. It holds 'in caso di carenza di norme locali'; a provincial value is BoardTakenEvent.live_in_value. The article does not say what the value is for: it is withheld from the net pay when the worker pays the board (live_in_charged), and otherwise enters the TFR base as a benefit in kind (art. 233 c. 3, PDF p. 64, leaves out those 'quando sia previsto un corrispettivo a carico del lavoratore').",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T19:08:10Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T19:08:10Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+              }
+            }
+          }
+        ]
+      },
+      "two_meals": {
+        "periods": [
+          {
+            "valid_from": "2024-05-01",
+            "valid_until": null,
+            "value": "3",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                  "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                  "kind": "associazione",
+                  "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                  "published_on": "2025-09-29",
+                  "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+                },
+                "page": "61",
+                "section": "Art. 213 - Coabitazione, vitto e alloggio",
+                "quote": "b) Vitto (due pasti): un terzo della retribuzione di fatto di cui all’art. 191"
+              },
+              "transformation": "The divisor of the monthly retribuzione di fatto, exact. It holds 'in caso di carenza di norme locali'; a provincial value is BoardTakenEvent.live_in_value. The article does not say what the value is for: it is withheld from the net pay when the worker pays the board (live_in_charged), and otherwise enters the TFR base as a benefit in kind (art. 233 c. 3, PDF p. 64, leaves out those 'quando sia previsto un corrispettivo a carico del lavoratore').",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T19:08:10Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T19:08:10Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+              }
+            }
+          }
+        ]
+      },
+      "one_meal": {
+        "periods": [
+          {
+            "valid_from": "2024-05-01",
+            "valid_until": null,
+            "value": "4",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                  "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                  "kind": "associazione",
+                  "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                  "published_on": "2025-09-29",
+                  "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+                },
+                "page": "61",
+                "section": "Art. 213 - Coabitazione, vitto e alloggio",
+                "quote": "c) Vitto (un pasto): un quarto della retribuzione di cui all’art. 191"
+              },
+              "transformation": "The divisor of the monthly retribuzione di fatto, exact. It holds 'in caso di carenza di norme locali'; a provincial value is BoardTakenEvent.live_in_value. The article does not say what the value is for: it is withheld from the net pay when the worker pays the board (live_in_charged), and otherwise enters the TFR base as a benefit in kind (art. 233 c. 3, PDF p. 64, leaves out those 'quando sia previsto un corrispettivo a carico del lavoratore').",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T19:08:10Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T19:08:10Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+              }
+            }
+          }
+        ]
+      },
+      "lodging": {
+        "periods": [
+          {
+            "valid_from": "2024-05-01",
+            "valid_until": null,
+            "value": "5",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                  "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                  "kind": "associazione",
+                  "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                  "published_on": "2025-09-29",
+                  "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+                },
+                "page": "61",
+                "section": "Art. 213 - Coabitazione, vitto e alloggio",
+                "quote": "d) Alloggio: un quinto della retribuzione di fatto di cui all’art. 191"
+              },
+              "transformation": "The divisor of the monthly retribuzione di fatto, exact. It holds 'in caso di carenza di norme locali'; a provincial value is BoardTakenEvent.live_in_value. The article does not say what the value is for: it is withheld from the net pay when the worker pays the board (live_in_charged), and otherwise enters the TFR base as a benefit in kind (art. 233 c. 3, PDF p. 64, leaves out those 'quando sia previsto un corrispettivo a carico del lavoratore').",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T19:08:10Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T19:08:10Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "commission_pay": {
+      "average_levels": [
+        "OV1",
+        "OV2"
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+            "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+            "kind": "associazione",
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "published_on": "2025-09-29",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          "page": "75",
+          "section": "Allegato 3, Protocollo operatori di vendita, art. 15",
+          "quote": "per retribuzione si intende la media mensile dei guadagni globali percepiti nei dodici mesi precedenti la data di scadenza dell’ultima liquidazione periodica"
+        },
+        "transformation": "The retribuzione di fatto of art. 191 holds the commissions, each institute on the average of its window, stated by the caller. Levels I-VII: tredicesima on the current year (art. 204 c. 3, PDF p. 59), quattordicesima on the twelve months before (art. 205 c. 3, p. 60), ferie on the average of the colleagues of the shop or of the worker's own twelve months (art. 144 cc. 2-4, p. 45), overtime on the 'media dell’ultimo semestre solare' (art. 132 c. 4, p. 42), notice on the three years of art. 2121 c.c. The other institutes on the retribuzione di fatto name no window and take the twelve months. Operatori di vendita (average_levels): the nota a verbale of the protocol (p. 71) applies the articles on the retribuzione di fatto with the retribuzione of this clause, so every institute reads the twelve months.",
+        "note": "DECLARED READINGS: the twelve months where the text names no window; the hour of overtime itself, and not its premium alone, on the average of the half-year.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:08:10Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:08:10Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
         }
       }
     }
@@ -7996,7 +10323,8 @@
         "scope": "Art. 83 c. 1, Ferie (tempo parziale), PDF page 30: the pay of the ferie of a part-time worker whose hours have changed.",
         "independence": "same_process",
         "checked": [
-          "work_rules.leave_rules.period_hours"
+          "work_rules.leave_rules.period_hours",
+          "work_rules.leave_rules_by_level[*].period_hours"
         ],
         "outcome": "corrected",
         "sources": [
@@ -8006,7 +10334,8 @@
           }
         ],
         "findings": [
-          "The ferie matured at one working time and taken or paid at another took the pay in force. They now take the hours of the months they matured in."
+          "The ferie matured at one working time and taken or paid at another took the pay in force. They now take the hours of the months they matured in.",
+          "The sales operators follow the same clause: art. 8 of their protocol, PDF p. 73."
         ]
       },
       {
@@ -8017,7 +10346,8 @@
         "scope": "How the ferie of a part-time worker are paid when the hours have changed, on the text of the clause alone, without the data nor our reading.",
         "independence": "separate_model",
         "checked": [
-          "work_rules.leave_rules.period_hours"
+          "work_rules.leave_rules.period_hours",
+          "work_rules.leave_rules_by_level[*].period_hours"
         ],
         "rechecks": [
           "2026-12-24-ai-dmo-federdistribuzione-leave-hours-of-accrual"
@@ -8032,7 +10362,62 @@
         "findings": [
           "MATCH: the pay follows the ordinary hours of the period the leave accrued in, not those of the day it is taken; ten days accrued at 20 hours and taken at 30 of 40 are paid at 20.",
           "The text sets no limit to the current year and does not speak of permits nor of the indemnity at the end.",
-          "AMBIGUOUS in the text: whether a worker who was, or is now, at full time is covered. The file keeps the reading that pays more in both cases, declared in the rule."
+          "AMBIGUOUS in the text: whether a worker who was, or is now, at full time is covered. The file keeps the reading that pays more in both cases, declared in the rule.",
+          "On art. 8 of the protocol: the same words were put to this model on the text of the Commercio agreement (PDF p. 495), and it confirmed that the rule holds for a part-time sales operator. Not asked again on this text."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dmo-federdistribuzione-census",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses of the Testo Unico of 29 September 2025 the file did not have: arts. 15 bis, 19-20 with the declaration on Sanimpresa, 42, 61 bis, 86, 114, 115, 122, 140, 144, 149, 154, 161-165, 188, 197, 204-205, 213, 236 and the protocol of the operatori di vendita (Allegato 3), on the text layer read column by column; the circular 1/25 of Fondo Est and the regulation 2026 of QuAS for the amounts the text leaves to them.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules_by_level",
+          "work_rules.injury_rules_by_level",
+          "work_rules.leave_rules_by_level",
+          "work_rules.notice",
+          "work_rules.fine_caps",
+          "work_rules.study_permits",
+          "work_rules.live_in_board",
+          "work_rules.commission_pay",
+          "work_rules.insured_absence",
+          "work_rules.travel_allowance",
+          "work_rules.time_supplements",
+          "work_rules.leave_rules",
+          "parameters.health_funds",
+          "parameters.una_tantum",
+          "parameters.fourteenth_prior_extra_offset",
+          "parameters.seniority_increments",
+          "dual_apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2025-04-10/Circolare%20n.%201-25.pdf",
+            "sha256": "cb3ecdc5d8254b24a2d8e853b7a015389fc69d2cbc4faa37a0de98faa6a94f45"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          }
+        ],
+        "findings": [
+          "The operatori di vendita (OV1, OV2) followed the articles of the other levels: a sickness topped up to 75% of the net pay and not to the whole pay for 5 or 8 months, the permits of art. 141 with their ramp and not the 13 days of the protocol, no notice of 30, 45 or 60 days, and the fine of four hours and not of half a day.",
+          "The fund QUADRIFOR was not in the file: 50.00 of the employer and 25.00 of the worker a year. Art. 114 rests it on a voluntary adhesion, so it is posted only when the employer names it, a reading written in the file.",
+          "The element of the omitted Sanimpresa was missing for the work in Rome and its province: 16.00 for 14 months, 224.00 a year. The sister file of the Commercio has 19.00 and the whole of Lazio: neither is of this text.",
+          "The first enrolment at the Fondo EST, 30.00 a worker when the firm joins, and at the Cassa QuAS, 340.00 for a new quadro, were notes only.",
+          "Motorway fuel stations: the 40-hour week absorbs 24 hours of the permits, 32 or 48 and not 56 or 72, and a Sunday is paid 10% and not 30%.",
+          "Arts. 85 and 86: the supplementary hours at 35% and the hours of the elastic clauses were refused, the file having no rate for them; art. 86 c. 12, the allowance of at least 155.00 a year, had no rule.",
+          "Art. 188 c. 3: the scatti of a promoted worker were priced at the new level at once; they keep the former amount until the next one, 41.32 and not 43.90 from level IV to III.",
+          "The una tantum of art. 197, 303.81 to 121.53 in July 2024 and again in July 2025, was missing.",
+          "The date of the 13.00 of the Fondo EST, 1 April 2025, is confirmed by the regulation of the fund and by its circular 1/25.",
+          "Readings carried over from the Commercio agreement, where the words are the same, are marked as declared readings in each rule; the amounts are those of this text."
         ]
       }
     ],
