@@ -154,8 +154,10 @@ _PROVIDED = {
         "tfr",
     ),
     "edilizia-ance-impiegati_ordinary_month": (
+        "base_salary",
         "employee_contributions",
         "employer_contributions",
+        "employer_cost",
         "gross",
         "net",
         "tax",

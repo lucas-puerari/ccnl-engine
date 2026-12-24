@@ -194,8 +194,9 @@
           "scenario": "ordinary_month",
           "level": "4",
           "period": "2026-03",
-          "provider": "PagheOpen 02.80.34",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
           "matched": [
+            "base_salary",
             "gross"
           ],
           "explained": [
@@ -203,12 +204,10 @@
             "employer_contributions",
             "tax",
             "net",
-            "tfr"
-          ],
-          "not_compared": [
-            "base_salary",
+            "tfr",
             "employer_cost"
-          ]
+          ],
+          "not_compared": []
         }
       ],
       "covered": [
@@ -218,11 +217,10 @@
         "employer_contributions",
         "tax",
         "net",
-        "tfr"
-      ],
-      "uncovered": [
+        "tfr",
         "employer_cost"
-      ]
+      ],
+      "uncovered": []
     },
     "edilizia-ance": {
       "scenarios": [],
