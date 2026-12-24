@@ -115,7 +115,7 @@ def _settlement_terms(
         ferie_day_extra=ferie_day_rate(
             ccnl.parameters.daily_presence_allowances,
             competence,
-            ctx.request.roles or frozenset(),
+            ctx.request.held_roles,
         ),
         recover_excess=None if period is None else period.recover_excess_ferie,
     )
