@@ -156,20 +156,20 @@ class CCNL(BaseModel):
         """Reject dangling or backwards entry-level transitions.
 
         Raises:
-            ValueError: If a transition is incomplete or targets a level
-                that is not above its source.
+            ValueError: If one has no target or its target is not above it.
         """
         levels = {level.code: level for level in self.levels}
         for level in self.levels:
             target = levels.get(level.transition_to) if level.transition_to else None
             if level.transition_to is None:
-                if (
-                    level.transition_by is not None
-                    or level.transition_after_months is not None
-                    or level.transition_hire_bands
-                    or level.transition_apprentice_months is not None
-                    or level.transition_service_months is not None
-                ):
+                if any((
+                    level.transition_by,
+                    level.transition_after_months,
+                    level.transition_hire_bands,
+                    level.transition_apprentice_months,
+                    level.transition_service_months,
+                    level.transition_category_months,
+                )):
                     msg = f"level {level.code} has a transition without a target"
                     raise ValueError(msg)
             elif target is None or target.order <= level.order:

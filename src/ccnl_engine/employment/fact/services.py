@@ -45,6 +45,7 @@ from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
+from ccnl_engine.employment.fact.category.rules import step_category_issue
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
 from ccnl_engine.employment.fact.entry_clause.rules import entry_clause_issue
 from ccnl_engine.employment.fact.passage.rules import passage_issues
@@ -113,9 +114,9 @@ def level_start_issue(ctx: RunContext) -> CalculationIssue | None:
     ):
         return None
     period = ctx.request.employment_period
-    if chain_entry(ctx.contract.ccnl, level) or (
-        period is not None
-        and hired_within_wait(level, period.started_on, ctx.contract.tctx.competence)
+    if period is not None and (
+        chain_entry(ctx.contract.ccnl, level)
+        or hired_within_wait(level, period.started_on, ctx.contract.tctx.competence)
     ):
         return None
     return CalculationIssue(
@@ -265,6 +266,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         level_start_issue(ctx),
         level_service_issue(ctx),
         entry_clause_issue(ctx),
+        step_category_issue(ctx),
         full_time_issue(ctx),
         unstated_week_issue(ctx),
         no_pay_issue(ctx),
