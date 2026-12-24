@@ -184,7 +184,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/assicurazioni-ania",
       "ruleset_version": "2026.2",
-      "source_hash": "260c3144eed934a81a70bf4d19a6a65cbb5d661d832df267b67a37d42d6fd6ad",
+      "source_hash": "8dc425a946345ddca3d981a873b931f499f18a004ff5170e1819650373ba41cd",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/assicurazioni-ania.json.gz"
@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "b6e938e1ecc8bfcb624628d591fa4a92a9e8a10a927c33d593724b96802322d3",
+      "source_hash": "138200626aa56c4806b97c851aac71d114ab22511779e21a872fb9ef7c83d896",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-moda-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "79b1b955bd89ab7fb0a1cd49ce18f63594f0d85d01272e2b7980ddd7b3d5e57b",
+      "source_hash": "4a740a6e58f164817f082bb5cdc924a60a9c91b0600e3632b353f3284d438a11",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-moda-artigianato-confartigianato.json.gz"
@@ -2142,7 +2142,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "ad5674090ef5114f145fa3febadcd13b9a71a682585d4eb6ae8fa0c374063e55",
+      "source_hash": "95550835cc4e65169e62a3d28cc7428e2bd5fa125b9f28dc05455651e0693807",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-smi.json.gz"
@@ -2618,7 +2618,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1681be0a3007a5bffbcff3291b553fd85f20b5a4c0ecd0342d37958a1bb3e046",
+      "source_hash": "77335cd9b08d310c5c0cc3d7471221d234d04b13cbaf6ae1bdb23e07cf879cd9",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/assicurazioni-ania.json.gz",

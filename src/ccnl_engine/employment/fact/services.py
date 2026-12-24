@@ -150,7 +150,7 @@ def level_service_issue(ctx: RunContext) -> CalculationIssue | None:
     if not any(
         a.level_service
         and a.monthly.applies_on(competence)
-        and a.held_by(ctx.request.roles or frozenset())
+        and a.held_by(ctx.request.held_roles)
         and (
             hire is None
             or a.service_months_threshold is None

@@ -220,7 +220,7 @@ def build_context(
             absence_pay(chain, contract.ccnl, request, competence),
             contract.ccnl.parameters.daily_presence_allowances,
             competence,
-            request.roles or frozenset(),
+            request.held_roles,
             request.presence_days,
             request.site_presence_days,
             ferie_days_taken(request.events),

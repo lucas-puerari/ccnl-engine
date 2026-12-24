@@ -146,7 +146,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SUB-SECTOR RULES (chimica and ceramica, art. 67-68, stesura 16 July 2024 pp. 89-95, 133-134): five biennial increments by sector and level and three apprenticeship groups each; apprentices 6 EUR per increment from 2025. The impiegati amministrativi of every sector take the track impiegati_amministrativi (3 years, 70-90%) when Apprentice.track names it. The quadri of chimica (level 7) take the art. 120 indennità di funzione of 51.60, the occhialeria quadri on level 6 the art. 119 one of 20.66 (role quadro_occhialeria), both absorbing up to half of the individual superminimo; ceramica prints no level allowance. The levels holding several categories read Employment.category, as the LEVEL CATEGORY note says.",
+        "text": "SUB-SECTOR RULES (chimica and ceramica, art. 67-68, stesura 16 July 2024 pp. 89-95, 133-134): five biennial increments by sector and level and three apprenticeship groups each; apprentices 6 EUR per increment from 2025. The impiegati amministrativi of every sector take the track impiegati_amministrativi (3 years, 70-90%) when Apprentice.track names it. The quadri of chimica (level 7) take the art. 120 indennità di funzione of 51.60, the occhialeria quadri on level 6 the art. 119 one of 20.66 (role quadro), both absorbing up to half of the individual superminimo; ceramica prints no level allowance. The levels holding several categories read Employment.category, as the LEVEL CATEGORY note says.",
         "capability": "seniority",
         "monetary_impact": "yes",
         "limitation": {
@@ -665,6 +665,27 @@
         ],
         "findings": [
           "The three sectors were paid as the operai of the textile area (art. 109): short illnesses too little, the first three days of the ceramics operai too much (80% for 65%), the impiegati of ceramics out of the law."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-tessile-moda-artigianato-occhialeria-quadri",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 29 (PDF p. 28) and art. 119 (p. 133) read on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "levels[6].fixed_allowances[IND_FUNZIONE_QUADRI_OCCHIALERIA]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+          }
+        ],
+        "findings": [
+          "The 20.66 asked for the role 'quadro_occhialeria' beside the category: a quadro of level 6 stated by the category alone was not paid it. The role is replaced by the category."
         ]
       }
     ]
@@ -6415,7 +6436,7 @@
               }
             ]
           },
-          "role": "quadro_occhialeria",
+          "role": "quadro",
           "apprenticeship_pct_relevant": false,
           "absorbed_by_individual_excess": true,
           "absorbed_by_absorbable_only": true,
@@ -6435,16 +6456,16 @@
               "section": "Art. 119 Normativa quadri",
               "quote": "A far data dal 1° ottobre 1988 per il Settore Tessile, Abbigliamento, Calzaturiero e per il Settore Pulitintolavanderia e dal 1° maggio 1996 per il Settore Occhialeria, al personale con qualifica di quadro sarà riconosciuta una indennità di funzione di Euro 20,66 con assorbimento del superminimo individuale fino a concorrenza del 50% di tale importo."
             },
-            "transformation": "The occhialeria scale has no 6s: its quadri sit on level 6 with the impiegati (art. 29: '6° livello impiegati/quadri'), so the EUR 20.66 goes to the role quadro_occhialeria of Employment.roles on level 6, absorbing up to half of the absorbable individual superminimo. The other sectors of art. 119 have it conglobated in their level 6S.",
+            "transformation": "The occhialeria scale has no 6s: its quadri sit on level 6 with the impiegati (art. 29: '6° livello impiegati/quadri'), so the EUR 20.66 goes to a worker of level 6 stated as quadro (Employment.category, or the role quadro), absorbing up to half of the absorbable individual superminimo. The other sectors of art. 119 have it conglobated in their level 6S. In the other sectors of the Area Tessile/Moda the quadri are on level 6S alone (art. 29) and in the chimica on level 7 (art. 120), so a quadro of level 6 is of the occhialeria: its minimo needs EmployerProfile.subsector 'occhialeria'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-07T17:00:00Z",
               "effective_from": "2024-07-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:23:56Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
+              "review_id": "2026-12-24-ai-tessile-moda-artigianato-occhialeria-quadri"
             }
           }
         }
@@ -9841,7 +9862,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
     "verification_status": "unverified",
-    "source_hash": "79b1b955bd89ab7fb0a1cd49ce18f63594f0d85d01272e2b7980ddd7b3d5e57b",
+    "source_hash": "4a740a6e58f164817f082bb5cdc924a60a9c91b0600e3632b353f3284d438a11",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
