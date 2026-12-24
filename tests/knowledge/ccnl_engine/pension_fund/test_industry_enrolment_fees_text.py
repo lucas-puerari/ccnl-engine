@@ -95,6 +95,13 @@ def test_fonchim_on_the_chemical_industry() -> None:
     assert posted(member_run(*_CHIMICA, 5, before)) == shares("55.47", "28.32", "5.55")
 
 
+@pytest.mark.census("chimica-farmaceutica-federchimica")
+def test_fonchim_on_the_chemical_industry_from_2027() -> None:
+    """2.30% and the 0.25% of the insurance on 2420.26 (renewal 2025, p. 47)."""
+    member = member_run(*_CHIMICA, 1, date(2025, 4, 10), year=2027)
+    assert posted(member) == shares("61.72", "29.04", "6.17")
+
+
 @pytest.mark.parametrize(("month", "unknown"), [(1, False), (2, True), (3, False)])
 def test_fonchim_asks_for_the_day_in_the_month_after_the_hiring(
     month: int, unknown: bool

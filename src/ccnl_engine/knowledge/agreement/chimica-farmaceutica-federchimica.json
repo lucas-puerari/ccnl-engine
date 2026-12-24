@@ -13187,7 +13187,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "c204ed15f8a602b5711050d0d311fc9fb916971fa89907477740ef152d815831",
+    "source_hash": "8ed219b430281a49881a49fc6a7101b67ddeed15c91416ec22ca7c603ba3e60a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14853,7 +14853,45 @@
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-leave-by-sector"
         }
-      }
+      },
+      "reasons": [
+        {
+          "reason": "family_need",
+          "shares": [
+            {
+              "valid_from": "2019-01-01",
+              "share": "0.3"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                "kind": "associazione",
+                "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                "published_on": "2018-07-19"
+              },
+              "page": "83",
+              "section": "Art. 27 B - Permessi parzialmente retribuiti",
+              "quote": "Ove il lavoratore richiedente non abbia disponibilità di ferie nonché dei riposi a fronte delle ex festività e delle riduzioni di orario di cui all’art. 12, le imprese provvederanno a retribuire tali permessi in ragione del 30% e fino ad un massimo complessivo nell’anno pari a 3 giorni di retribuzione."
+            },
+            "transformation": "An AbsenceEvent of reason family_need deducts 70% of the pay of its hours. The caller states it for the permits of art. 27 B alone, within three days a year and without ferie or permits left: the run checks none of the three.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:12:00Z",
+              "effective_from": "2019-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:12:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-family-permits"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",
@@ -25038,6 +25076,27 @@
           "Art. 2 (pp. 11-12), art. 20 (p. 75), art. 3 A 10 (p. 17), art. 3 D 8 and 11 (p. 23): the pay of an exit in probation, the transfer allowance, the notice at the end of an apprenticeship and the part-time premiums, missing.",
           "No sub-sector named the main sector, so the notice indemnity of a chemical employer was never computed: chimica is now one.",
           "The rules that cited the text of 2006 now cite the text of 2018, whose words are the same."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-chimica-farmaceutica-federchimica-family-permits",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 27 B, the permits paid at 30%, on the text of 2018 (p. 83) and the renewal of 2025 (p. 34), which leaves letter B as it was.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.reasons"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          }
+        ],
+        "findings": [
+          "The partly paid permits for a family need were deducted whole: D1 110.64 a day in September 2026 in place of 77.45."
         ]
       }
     ],
