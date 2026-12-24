@@ -25,6 +25,8 @@ class MaternityHoliday(BaseModel):
         rate: Share of the daily pay the holiday reaches, INPS included.
         excluded_days: Codes of the national calendar (``MM-DD``) the clause
             does not cover, e.g. ``10-04``, a holiday from 2026.
+        added_days: Days (``MM-DD``) the clause names that are no national
+            holiday (Pulizia artigianato art. 45: "4 novembre").
         includes_patron_saint: Whether the employer's local patron saint day
             belongs to the holiday target when the employer states its date.
         includes_sundays: Whether a holiday on a Sunday is topped up too, to
@@ -41,6 +43,7 @@ class MaternityHoliday(BaseModel):
 
     rate: Decimal = Field(gt=Decimal(0), le=Decimal(1))
     excluded_days: tuple[str, ...] = ()
+    added_days: tuple[str, ...] = ()
     includes_patron_saint: bool = False
     includes_sundays: bool = False
     categories: tuple[WorkerCategory, ...] = ()
@@ -52,21 +55,23 @@ class MaternityHoliday(BaseModel):
         """Return the covered holidays from ``first`` to ``last``.
 
         Returns:
-            Their dates, the excluded national codes left out, plus the
-            stated local patron saint day when the clause includes it.
+            Their dates, the excluded national codes left out, plus the days
+            the clause adds and the stated local patron saint day when it
+            includes it.
         """
         calendar = load_national_holidays()
         kept = tuple(h for h in calendar.holidays if h.day not in self.excluded_days)
         days = set(calendar.model_copy(update={"holidays": kept}).between(first, last))
-        if self.includes_patron_saint and patron_saint_day is not None:
-            month, day = (int(part) for part in patron_saint_day.split("-"))
+        local = (patron_saint_day,) if self.includes_patron_saint else ()
+        for code in filter(None, (*self.added_days, *local)):
+            month, day = (int(part) for part in code.split("-"))
             for year in range(first.year, last.year + 1):
                 try:
-                    local = date(year, month, day)
+                    named = date(year, month, day)
                 except ValueError:  # 29 February in a non-leap year
                     continue
-                if first <= local <= last:
-                    days.add(local)
+                if first <= named <= last:
+                    days.add(named)
         return frozenset(days)
 
     def covers(self, category: WorkerCategory | None) -> bool | None:

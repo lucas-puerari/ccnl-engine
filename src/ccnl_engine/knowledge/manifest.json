@@ -1207,7 +1207,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/informatica-pmi-unimatica",
       "ruleset_version": "2026.2",
-      "source_hash": "4ee70c3d825f99ce0910e63913eba50765c6ba9651c0bbbdbbecc7d1fc3f2c3c",
+      "source_hash": "6590f8e061d3e606b85324e8f96ebc31835bdcb398c71b910da5c1e50a591c22",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/informatica-pmi-unimatica.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "398bc0eff0c085f47f4783bc29ad2426d4a0f096a8a5724299bc0e65dd9c9a23",
+      "source_hash": "4c56e33a955210971a0a3e97d16203b108dc6288318abad2d29ce32e09e50282",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "460ccca92a3784e0b609a7f71d5e1e3412666e2333e95fd8d224a1a154724360",
+      "source_hash": "2d8c5ac20bb324dadbf3fd1a45d3e737b6e390ad3655784998a2a2156d41c124",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
@@ -1819,9 +1819,9 @@
       "valid_to": "2029-12-31",
       "ruleset_id": "ccnl/pulizia-artigianato-confartigianato",
       "ruleset_version": "2025.1",
-      "source_hash": "98b2f853924488d853466bac470e9b954209465ae2e7101ec2fd5c4f24ef66a4",
+      "source_hash": "9497a1c14111ada9bb3716d7297068cd9990a29ac911ead3a0c4e02d22effa23",
       "source_type": "commercial_secondary",
-      "owner": "ccnl-engine maintainers",
+      "owner": "maintainer",
       "wheel_resource": "agreement/pulizia-artigianato-confartigianato.json.gz"
     },
     {
@@ -3818,7 +3818,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "0a1d7f93826d05090e1ef9a3da464f7f1569edbfaf9cecd7fe9f124c59f8c239",
+      "source_hash": "d6edce6012df1cd24205ba875c7d01443dbfd2445d543f3d4858d052abd89906",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/informatica-pmi-unimatica.json.gz",
@@ -4538,7 +4538,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "e41e2551f46983ec4212cca4cc36cb372ebeea468a1b0fb21b942a251ad7c429",
+      "source_hash": "c9500d229ee9ce5394b49903a27d5e5db9621fa3a68555b6b935a3a450723421",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/pulizia-artigianato-confartigianato.json.gz",
