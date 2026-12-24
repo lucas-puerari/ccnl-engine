@@ -36,6 +36,7 @@ from ccnl_engine.leave.flexibility.services import (
     flexibility_premiums,
 )
 from ccnl_engine.leave.handlers import LeaveTerms
+from ccnl_engine.leave.hours.change.rules import ferie_share
 from ccnl_engine.leave.hours.services import day_ratio, hours_shares, taken_difference
 from ccnl_engine.leave.hours.unstated.rules import hours_notice
 from ccnl_engine.leave.inputs import LeaveTakenEvent
@@ -54,6 +55,7 @@ from ccnl_engine.variable_pay.reflection.services import run_pay_share
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
+    from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.period.context.services import RunContext
 
@@ -84,10 +86,23 @@ def leave_terms(ctx: RunContext) -> LeaveTerms:
     return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version, ratio, apart)
 
 
+def _monthly_pay(ctx: RunContext, chain: MonthlyPayChain) -> Decimal:
+    """Return the monthly pay of ``chain`` the leave is paid at.
+
+    Returns:
+        Its base, seniority and allowances, with the variable pay of the run.
+    """
+    fixed = chain.base + chain.seniority + indemnity_allowances(chain)
+    return money(fixed + run_pay_share(ctx))
+
+
 def _settlement_terms(
     ctx: RunContext, terms: LeaveTerms, account: LeaveAccount | None = None
 ) -> SettlementTerms:
     """Return the pay in force, and what the days of ``account`` are worth in it.
+
+    A month whose terms change pays at the last ones, but for the ferie of
+    :func:`~ccnl_engine.leave.hours.change.rules.ferie_share`.
 
     Returns:
         The terms of an indemnity or of a payment of leave.
@@ -95,17 +110,19 @@ def _settlement_terms(
     ccnl, competence = ctx.contract.ccnl, ctx.contract.tctx.competence
     period = ctx.request.employment_period
     divisor = ccnl.parameters.hourly_divisor.period_at(competence)
-    chain = ctx.regular_chain
-    monthly = chain.base + chain.seniority + indemnity_allowances(chain)
+    chains = ctx.month_chains
+    pays = [_monthly_pay(ctx, chain) for _, chain in chains.stretches]
+    monthly, mean = (_monthly_pay(ctx, c) for c in (chains.closing, chains.month))
     ratio = part_time_ratio(ctx.request)
     kept = LeaveAccount() if account is None else account
     return SettlementTerms(
         leave=terms,
-        monthly_pay=money(monthly + run_pay_share(ctx)),
+        monthly_pay=monthly,
         hourly_divisor=None if divisor is None else divisor.value,
         hourly_pay_elements=ctx.request.hourly_pay_elements,
         part_time_ratio=ratio,
-        hours_shares=hours_shares(kept, competence.year, ratio or Decimal(1)),
+        hours_shares=ferie_share(kept, monthly, mean, pays)
+        | hours_shares(kept, competence.year, ratio or Decimal(1)),
         competence_period=ctx.cp,
         payment_date=ctx.contract.tctx.payment,
         tag=ctx.run_id,

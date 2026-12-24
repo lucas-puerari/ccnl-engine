@@ -101,6 +101,7 @@ def test_holiday_only_clause_nets_waiting_pay_and_inail(name: str) -> None:
     )
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_studi_ordinary_integration_is_netted_on_each_holiday() -> None:
     """The employer integration is 155.00 after holiday extras.
 
@@ -165,29 +166,24 @@ def test_confcommercio_march_injury_patron_requires_employer_date() -> None:
 
 
 def test_confapi_january_injury_month_tops_up_epiphany() -> None:
-    """Jan 1-7: Jan 1 waiting pays 60 and Jan 2-7 INAIL pays 6*60=360.
+    """Jan 1-7: Jan 1 waiting pays 100 (art. 54) and INAIL 6*60=360.
 
-    Daily global pay is 3000/30=100. Before art. 32, employer holiday
-    integration was 0; now Jan 1 and Jan 6 each add 100-60=40, so the
-    month slice pays 60+360+80=500 rather than 420.
+    Daily global pay is 3000/30=100.  Epiphany is topped up to the gross 100
+    (art. 32), 40, and the other five days to the net, as Jan 7 alone.
     """
-    paid = _paid(
-        "metalmeccanico-confapi",
-        date(2026, 1, 1),
-        date(2026, 1, 7),
-        date(2025, 12, 29),
-    )
-    assert (paid.carenza, paid.indemnity, paid.integration) == (
-        Decimal(60),
-        Decimal(360),
-        Decimal(80),
-    )
+    injured, last = date(2025, 12, 29), date(2026, 1, 7)
+    paid = _paid("metalmeccanico-confapi", date(2026, 1, 1), last, injured)
+    plain = _paid("metalmeccanico-confapi", last, last, injured).integration
+
+    assert (paid.carenza, paid.indemnity) == (Decimal(100), Decimal(360))
+    assert 0 < plain < 40
+    assert abs(paid.integration - 5 * plain - 40) < Decimal("0.05")
 
 
 def test_confapi_stated_patron_injury_top_up() -> None:
-    """March 19, 2026: 60 INAIL + 40 employer = 100 instead of 60.
+    """March 19, 2026: 60 INAIL + 40 employer = 100, the gross of the day.
 
-    Without a stated patron day the same injury pays only 60.
+    Without a stated patron day the same day is topped up to the net alone.
     """
     day = date(2026, 3, 19)
     absent = _paid("metalmeccanico-confapi", day, day, date(2026, 3, 15))
@@ -198,27 +194,22 @@ def test_confapi_stated_patron_injury_top_up() -> None:
         date(2026, 3, 15),
         EmployerProfile(headcount=Headcount(50), patron_saint_day="03-19"),
     )
-    assert (absent.indemnity, absent.integration) == (Decimal(60), Decimal(0))
-    assert (stated.indemnity, stated.integration) == (Decimal(60), Decimal(40))
+    assert absent.indemnity == stated.indemnity == Decimal(60)
+    assert 0 < absent.integration < stated.integration == Decimal(40)
 
 
 def test_confapi_april_injury_month_excludes_liberation_day() -> None:
     """Apr 24-26, 2028: INAIL pays 3*60=180 of 3*100 daily pay.
 
-    Before and after art. 32, April 25 (letter a) adds zero: the slice
-    pays 180, not the 220 due if the holiday were incorrectly included.
+    April 25 (letter a) is not a covered holiday: the three days are topped
+    up to the net alike, and none to the gross.
     """
-    paid = _paid(
-        "metalmeccanico-confapi",
-        date(2028, 4, 24),
-        date(2028, 4, 26),
-        date(2028, 4, 20),
-    )
-    assert (paid.carenza, paid.indemnity, paid.integration) == (
-        Decimal(0),
-        Decimal(180),
-        Decimal(0),
-    )
+    first, last, injured = date(2028, 4, 24), date(2028, 4, 26), date(2028, 4, 20)
+    paid = _paid("metalmeccanico-confapi", first, last, injured)
+    plain = _paid("metalmeccanico-confapi", last, last, injured).integration
+
+    assert (paid.carenza, paid.indemnity) == (Decimal(0), Decimal(180))
+    assert abs(paid.integration - 3 * plain) < Decimal("0.05")
     work = load_ccnl("metalmeccanico-confapi").work_rules
     assert work is not None
     assert work.insured_absence is not None

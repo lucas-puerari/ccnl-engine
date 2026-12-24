@@ -52,6 +52,7 @@ def _rol(*, entry_pay: bool) -> Decimal:
     return rol.accrued_twelfths
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 @pytest.mark.parametrize(("entry_pay", "hours"), [(True, "20"), (False, "0")])
 def test_the_reimpiego_accrues_half_from_the_sixth_month(
     entry_pay: bool, hours: str

@@ -60,12 +60,16 @@ class StandbyManagers(BaseModel):
         role: Role (``Employment.roles``) of the worker left out.
         levels: Levels whose worker may hold it: there the run asks for the
             roles when they are not stated.
+        identified: Whether the CCNL says that those levels are of managers.
+            ``False`` when it does not (Confapi art. 28, whose table prices
+            every level): the missing roles are a notice that does not block.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     role: str = Field(min_length=1)
     levels: tuple[str, ...] = Field(min_length=1)
+    identified: bool = True
 
 
 class StandbyRules(BaseModel):

@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "8eb8366d84a88498466609cd10f3dd491263a7962827e351acedcda43f403cf7",
+      "source_hash": "2960faeb2d28f741dcccb6851b572e45d7a21a81793697dea1c795da1525eb0f",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/studi-professionali-confprofessioni",
       "ruleset_version": "2026.2",
-      "source_hash": "f199f169eded8c1b5b7419f21030a4a7e895f391b99723514cc532bc8c514c1b",
+      "source_hash": "093fe678984e39dea2310b4b062473dd2abcf5a95022ed04498a4b9ff58085a6",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/studi-professionali-confprofessioni.json.gz"
@@ -4798,7 +4798,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "53a7ad13ff2847a693985abcde97a217df9e85a3d6c7000e3355b306cf4acc09",
+      "source_hash": "8ace209d120255d87a3c28b1f18078fd6cc6fec016e29d28ad176f1fa23f5c36",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/studi-professionali-confprofessioni.json.gz",
