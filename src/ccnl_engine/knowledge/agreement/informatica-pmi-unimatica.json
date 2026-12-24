@@ -310,6 +310,52 @@
           "Art. 10 bis: the flex benefits, 300 a year until 2027, were missing.",
           "Arts. 53, 71, 74 and 82: the whole pay in the maternity leave and in the work injury and the notice were missing."
         ]
+      },
+      {
+        "id": "2026-12-24-gpt-unimatica-pay-clauses-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind recheck of the same clauses by a separate model, on the text of the pages without signatures and, for the trasferta, on a crop of the scanned article; it had neither the values nor the readings of the file.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance",
+          "work_rules.leave_rules",
+          "levels[].base_salary",
+          "work_rules.time_supplements",
+          "work_rules.absence_rules",
+          "work_rules.insured_absence",
+          "work_rules.notice",
+          "parameters.health_funds[flexible_benefits]"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+            "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          }
+        ],
+        "findings": [
+          "Trasferta: a first reading from the OCR alone, where the struck figures stand beside the new ones, took 50/35/20% as in force; on the image and the printed article it reads 30% and 150 km, 50 and 50 struck, then 20 and 10%, for the days of work. No divisor of the day in either edition: 1/26 stays a declared reading.",
+          "The eleven minimi at the three dates, the premiums of 55, 61 and 15%, the levels 7 and 9 of the discontinuous workers, the flex benefits, the 51.65 of the graphic sector alone, the whole pay in the maternity and in the injury and the notice terms are the same.",
+          "It leaves open, as the file declares: levels 8 and 10 in no group of the notice, 'Fino al 3° livello', the quadri not named in the general terms.",
+          "Ferie: it reads 175 hours and 30 minutes in the signed text and 173 hours and 15 minutes in the print and does not choose; the file follows the signed text, the only figure that is four and a half weeks of the 39 hours."
+        ],
+        "rechecks": [
+          "2026-12-24-ai-unimatica-pay-clauses"
+        ]
       }
     ]
   },
@@ -2086,7 +2132,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "a6facd25c73f0b290f8504b47f50626d94679fb735229f82f0e2638beb8fc524",
+    "source_hash": "82f8c6eec2b47fdb52ca7b1bf53f710ecff8239731ae4ea1332f7637e294e47c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3365,7 +3411,7 @@
           "section": "Art. 74 - Preavviso di licenziamento e di dimissioni",
           "quote": "I termini di disdetta decorrono dal 1° o dal 15° giorno di ciascun mese. La parte che risolve il rapporto senza l'osservanza dei predetti termini di preavviso deve corrispondere all'altra un'indennità pari all'importo della retribuzione per il periodo di mancato preavviso. La retribuzione corrisposta in caso di preavviso viene computata nella retribuzione annua ai fini del trattamento di fine rapporto."
         },
-        "transformation": "Impiegati by level and service, and the quadri with levels 1 and 2 (their clauses are those of the impiegati). The list of the third group is '5- 6-7-9': 8 and 10 are in it as a reading, since no group names them. Resignation in the area tecnica (role area_tecnica): 4 months, 4.5 past ten years, for Q, 1 and 2; 3 and 3.5 'Fino al 3° livello', read as level 3 alone, the reading more favourable to the worker, with the general terms for the levels below. Operai (art. 74 of the print, p. 116): two weeks from the Monday after the act, given 'l'ultimo giorno lavorativo della settimana'; the indemnity is the pay of the missing hours, 78 of 169, and its place in the TFR is stated for the graphic sector only. Resignation after training: two months more.",
+        "transformation": "Impiegati by level and service, and the quadri with levels 1 and 2 (their clauses are those of the impiegati). The list of the third group is '5- 6-7-9': 8 and 10 are in it as a reading, since no group names them. Resignation in the area tecnica (role area_tecnica): 4 months, 4.5 past ten years, for Q, 1 and 2; 3 and 3.5 'Fino al 3° livello', read as level 3 alone, the reading more favourable to the worker, with the general terms for the levels below. Operai (art. 74 of the print, p. 116): two weeks from the Monday after the act, given 'l'ultimo giorno lavorativo della settimana'; the indemnity is the pay of the missing hours, 78 of 169, and its place in the TFR is stated for the graphic sector only. Resignation after training: two months more. 'La retribuzione corrisposta in caso di preavviso' follows the sentence on the indemnity: read as the indemnity too, since the pay of a notice worked is in the base by law.",
         "note": "Read in the OCR of the pages; the same words are in art. 82 of the printed edition of 2021 (pp. 124-125). The further two months of who has a professional certification paid by the firm are not modelled: the event states the hours of a training, not a certificate.",
         "extraction": {
           "method": "ai",
