@@ -96,7 +96,19 @@ def test_the_hours_of_travel_on_top_of_the_daily_share(
     assert _gross(hours, travel, **kwargs) == Decimal(gross)
 
 
-def test_the_hours_of_travel_must_be_stated() -> None:
-    """Without the hours of travel the run is refused."""
+def test_the_hours_of_travel_alone_must_be_stated() -> None:
+    """Under 12 hours away the day pays nothing else: the run asks for them."""
     with pytest.raises(MissingRuleError, match="hours of travel"):
-        _run("14", None)
+        _run("10", None)
+
+
+def test_the_hours_of_travel_not_stated_raise_a_notice() -> None:
+    """The 12.58 of the day is paid alone; the notice names the field."""
+    result = _run("14", None)
+    (notice,) = (i for i in result.issues if i.code == "travel_hours_unstated")
+
+    assert _gross("14", None) == Decimal("12.58")
+    assert not notice.blocks
+    assert "35%" in notice.message
+    assert "TravelAllowanceEvent.travel_hours" in notice.message
+    assert not any(i.code == "travel_hours_unstated" for i in _run("14", "0").issues)

@@ -2193,12 +2193,14 @@
         "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
         "section": "Art. 11 c. 1"
       },
-      "discriminant": "driver_weekly (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 11 c. 1 (p. 30): 'L'orario di lavoro ordinario settimanale dei conducenti è di 39 ore'. It bounds the hours and sets no amount: the caller states the hours past the limit as overtime, paid by art. 13"
+      "discriminant": "driver_weekly",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_logistica_travelling"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "working_hours_gh_discontinuous",

@@ -21,10 +21,12 @@ from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
+    EmploymentSector,
     FixedTerm,
     NoPensionFund,
     PensionFundEnrolment,
     Permanent,
+    PriorYearTaxFacts,
     SeniorityFact,
     SenioritySource,
     TerminationCause,
@@ -63,10 +65,12 @@ def run(
     company_premium: bool | None = None,
     subsector: str | None = None,
     qualifying_shifts: bool | None = None,
+    income: Decimal | None = None,
 ) -> PeriodResult:
     """Calculate a run of a firm of 60 employees, of 2026 unless ``year`` says.
 
-    ``week`` is the weekly hours of the worker and of the full time.
+    ``week`` is the weekly hours of the worker and of the full time,
+    ``income`` the employment income of the year before.
 
     Returns:
         The payroll result with the events, after the ``earlier`` sickness
@@ -97,6 +101,7 @@ def run(
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=fund or NoPensionFund(),
                 tfr_treasury_fund=False,
+                sector=None if income is None else EmploymentSector.PRIVATE,
                 weekly_hours=WeeklyHours(Decimal(week[0])) if week else None,
                 full_time_weekly_hours=WeeklyHours(Decimal(week[1])) if week else None,
             ),
@@ -105,6 +110,7 @@ def run(
                 second_level_premium=company_premium,
                 subsector=subsector,
             ),
+            prior_year=PriorYearTaxFacts(employment_income=income),
             facts=PeriodFacts(
                 events=events, hourly_pay_elements=Decimal(0) if leave else None
             ),

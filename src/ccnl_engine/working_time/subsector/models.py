@@ -21,6 +21,7 @@ from ccnl_engine.leave.flexibility.models import FlexibilityPermits
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
+from ccnl_engine.variable_pay.crew.models import CrewCover
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
@@ -74,6 +75,8 @@ class SubsectorRules(BaseModel):
         entry_pay: The entry pay of the sub-sector, in place of the CCNL's
             (Logistica, craft section Art. 5: 85% of the minimo in the first
             year of a hire over 29).
+        crew_cover: The pay of an absent member the crew shares in the
+            sub-sector (Federmeccanica, steel plants, art. 9).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -101,3 +104,4 @@ class SubsectorRules(BaseModel):
     standby_rules: StandbyRules | None = None
     leave_flexibility: FlexibilityPermits | None = None
     entry_pay: EntryPay | None = None
+    crew_cover: CrewCover | None = None

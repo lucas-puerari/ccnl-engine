@@ -42,12 +42,15 @@ def subsectors_of(ccnl: CCNL) -> frozenset[str]:
     Returns:
         Every sub-sector code of the overtime and supplement bands, of the
         week absorptions and yearly hours of the permits, of the travel
-        allowance, of the contractual funds and of the pay tables and
-        sub-sector levels, empty when none names one.
+        allowance, of the contractual funds, of the una tantum and of the
+        pay tables and sub-sector levels, empty when none names one.
     """
     rules = ccnl.work_rules
     named = set() if rules is None else _work_subsectors(rules)
     named.update(getattr(ccnl.parameters.loyalty_premium, "subsectors", ()))
+    for una in ccnl.parameters.una_tantum:
+        for installment in una.installments:
+            named.update(installment.subsector_amounts)
     for fund in ccnl.parameters.health_funds:
         named.update(fund.subsectors, fund.excluded_subsectors)
     tables = {
@@ -258,10 +261,10 @@ def _own_work_rules(
     """Return the work rules with those the sub-sector sets in their place.
 
     Returns:
-        ``work`` with the sickness, injury, Sunday-holiday, trasferta, time-supplement,
-        notice and standby rules of ``rules`` that are set, the absence rules
-        of ``category``, and the leave rules with the flexibility of the
-        sub-sector.
+        ``work`` with the sickness, injury, Sunday-holiday, trasferta,
+        time-supplement, notice, standby and crew rules of ``rules`` that are
+        set, the absence rules of ``category``, and the leave rules with the
+        flexibility of the sub-sector.
     """
     absence = rules.absence_rules_by_category.get(category) if category else None
     leave = work.leave_rules
@@ -277,6 +280,7 @@ def _own_work_rules(
         "time_supplements": rules.time_supplements,
         "notice": rules.notice,
         "standby_rules": rules.standby_rules,
+        "crew_cover": rules.crew_cover,
         "absence_rules": absence,
         "leave_rules": None if flex is None else leave,
     }

@@ -3,7 +3,7 @@
 
 # CCNL Coverage
 
-**6 production, 19 reviewed, 112 exploratory.**
+**7 production, 18 reviewed, 112 exploratory.**
 Only a `production` contract is paid in `operational` mode; the others
 are for simulation (see
 [Readiness](../trust/reading-a-result.md#simulation-and-operational-modes)).
@@ -67,7 +67,7 @@ on unverified sources, or be well sourced and not cleared for production.
 - ✅ `pension_fund_contribution` (native)
 - ✅ `assistance_contribution` (native)
 
-**Scenario features: computed when the request declares the event, the fact or the termination** (36):
+**Scenario features: computed when the request declares the event, the fact or the termination** (38):
 
 - ✅ `maternity_leave` (native)
 - ✅ `paternity_leave` (native)
@@ -82,6 +82,8 @@ on unverified sources, or be well sourced and not cleared for production.
 - ✅ `paid_training` (native)
 - ✅ `presence_work` (native)
 - ✅ `polling_duty` (native)
+- ✅ `absent_teammate` (native)
+- ✅ `piecework` (native)
 - ✅ `termination_notice` (native)
 - ✅ `extraordinary_leave` (native)
 - ✅ `workplace_injury` (native)
@@ -146,7 +148,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 16 | I320 | [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | trasporto | ~75k | 2025 | ✅ | — | 55 / 29 / 0 / 0 | 🧪 | ⚙️ |
 | 17 | I022 | [CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)](autoferrotranvieri-internavigatori.md) | trasporti | ~120k | 2024 | ✅ | termination_notice | 115 / 138 / 0 / 0 | 🧪 | ⚙️ |
 | 18 | IC35 | [CCNL Autorimesse, Noleggio Automezzi e Parcheggi (ANIASA)](autorimesse-ic35.md) | Autorimesse e noleggio automezzi | ~41k | 2025 | ✅ | — | 66 / 41 / 0 / 0 | 🧪 | ⚙️ |
-| 19 | I192 | [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | autostrade e trafori — addetti alle concessionarie autostradali | ~15k | 2023 | ✅ | — | 62 / 97 / 0 / 0 | 🧪 | ⚙️ |
+| 19 | I192 | [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | autostrade e trafori — addetti alle concessionarie autostradali | ~15k | 2023 | ⚠️ | base_salary | 62 / 97 / 0 / 0 | 🧪 | ⚙️ |
 | 20 | H601 | [CCNL CED, ICT, Professioni Digitali e STP (Assoced-UGL)](ced-assoced.md) | Terziario | ~22k | 2025 | ✅ | — | 66 / 4 / 0 / 0 | 🧪 | ⚙️ |
 | 21 | G022 | [CCNL Carta e Cartone — Aziende Industriali (Assocarta)](carta-cartone-assocarta.md) | carta-cartone | ~35k | 2026 | ✅ | — | 21 / 62 / 0 / 0 | 🧪 | ⚙️ |
 | 22 | T011 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | Sanità privata | ~150k | 2020 | ✅ | — | 73 / 2 / 0 / 0 | 🧪 | ⚙️ |
@@ -246,7 +248,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 116 | HV51 | [CCNL Vigilanza Privata e Servizi Fiduciari FEDERDAT — SF](vigilanza-privata-federdat-sf.md) | vigilanza privata — servizi fiduciari (SF) | — | 2026 | ✅ | — | 31 / 0 / 0 / 0 | 🧪 | ⚙️ |
 | 117 | H0B1 | [CCNL per i dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso](agenti-immobiliari-fiaip.md) | agenzie immobiliari | — | 2025 | ✅ | — | 45 / 2 / 0 / 0 | 🧪 | ⚙️ |
 | 118 | IC91 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | autoscuole e consulenza automobilistica | — | 2026 | ✅ | — | 69 / 9 / 0 / 0 | 🏁 | 🤖 |
-| 119 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | turismo | ~350k | — | ✅ | — | 80 / 0 / 0 / 0 | 🔍 | 🤖 |
+| 119 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | turismo | ~350k | — | ✅ | — | 80 / 0 / 0 / 0 | 🏁 | 🤖 |
 | 120 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo - Ristorazione collettiva (aziende dell'art. 1 c. 1 par. II)](pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | turismo | ~350k | — | ✅ | — | 69 / 5 / 0 / 0 | 🔍 | 🤖 |
 | 121 | E042 | [CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto](tabacco-apti.md) | lavorazione foglia di tabacco | ~2k | 2025 | ✅ | — | 44 / 29 / 0 / 0 | 🧪 | 🟡 |
 | 122 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | ~350k | — | ✅ | — | 53 / 3 / 0 / 0 | 🔍 | 🤖 |

@@ -1,4 +1,4 @@
-"""The entry pay of a CCNL: a new hire paid below the level for some months."""
+"""The entry pay of a CCNL and the passages to a higher level after some months."""
 
 from datetime import date
 from typing import Self
@@ -6,9 +6,10 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.apprenticeship.models import UnderClassificationPeriod
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["EntryPay", "TransitionHireBand"]
+__all__ = ["EntryPay", "LevelPassage", "TransitionHireBand"]
 
 
 class TransitionHireBand(BaseModel):
@@ -71,3 +72,30 @@ class EntryPay(BaseModel):
         """
         first, last = self.suspended_from, self.suspended_until
         return first is not None and last is not None and first <= hired_on <= last
+
+
+class LevelPassage(BaseModel):
+    """A passage to a higher level the CCNL sets after some months at a level.
+
+    The job or a company agreement may exclude it, so the level stays the
+    caller's fact and the run only gives a notice (Federmeccanica, Title II
+    art. 1: "i lavoratori inquadrati nel Livello D1 dopo 18 mesi di
+    ininterrotta permanenza passeranno al Livello D2").  A passage the run
+    applies by itself is ``Level.transition_to``.
+
+    Attributes:
+        to: Code of the level the worker passes to.
+        category: Category the passage is of, ``None`` for all of them.
+        after_months: Calendar months at the level before the passage.
+        condition: What the passage asks beside the months and the engine
+            does not know, as it completes "it is of the workers ...".
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    to: str
+    category: WorkerCategory | None = None
+    after_months: int = Field(gt=0)
+    condition: str | None = None
+    provenance: RuleProvenance

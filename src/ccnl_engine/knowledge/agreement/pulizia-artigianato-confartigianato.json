@@ -657,6 +657,28 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-pulizia-artigianato-confartigianato-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The tables of 2024 are tranches of the renewal of 27 October 2022 and are part of the minimo before the renewal."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-pulizia-una-tantum",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -1262,6 +1284,25 @@
         }
       }
     },
+    "renewals": [
+      {
+        "signed_on": "2025-12-17",
+        "tables_from": "2026-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "k521-ipotesi-rinnovo-2025-12-17",
+            "title": "Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese artigiane dei servizi di pulizia, 17 dicembre 2025 (scansione firmata, copia informaimpresa.it)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "published_on": "2025-12-17",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          },
+          "page": "7",
+          "section": "Tabelle retributive, column 'tabellare dal 1° gennaio 2026', row 5; ipotesi signed on 17 December 2025 (p. 1)",
+          "quote": "5 1.304,97"
+        }
+      }
+    ],
     "una_tantum": [
       {
         "code": "UT_2026",
@@ -5707,7 +5748,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "cc5e37f089ac6ce3438c79a5cb6aa3270f8c46841060ab66be6aaf7532046b81",
+    "source_hash": "85280f47f1a936b5bdd831a270cbed670179afe82cccda83fc561906a0156fbf",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

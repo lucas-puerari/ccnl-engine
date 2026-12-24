@@ -210,12 +210,13 @@ def test_the_working_days_of_chimica(hired: date, last: date, integration: str) 
 
 @pytest.mark.census("cooperative-sociali")
 def test_the_last_day_of_cooperative_sociali() -> None:
-    """Injury of 4 January: 3 July is the 180th day, topped up by 12.61.
+    """Injury of 4 January: 3 July is the 180th day, topped up by 14.95.
 
-    A day is 59.43, INAIL pays 75% of its own daily base: 178.29 - 140.47.
+    A day is 59.43, INAIL pays 75% of its own daily base: 178.29 less
+    1,545.21 / 165 x 38 / 6 x 0.75 x 3 = 133.45.
     """
     paid = [
         _injury("cooperative-sociali", WorkInjuryEvent(date(2026, 1, 4), last))[2]
         for last in (date(2026, 7, 2), date(2026, 7, 3), date(2026, 7, 4))
     ]
-    assert paid == ["25.21", "37.82", "37.82"]
+    assert paid == ["29.89", "44.84", "44.84"]

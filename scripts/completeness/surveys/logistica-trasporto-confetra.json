@@ -1050,6 +1050,17 @@
       ]
     },
     {
+      "id": "working_hours",
+      "variant": "weekly_39",
+      "clause": "Art. 9 c. 1",
+      "text": 0,
+      "page": 27,
+      "quote": "La durata dell'orario di lavoro è di norma 39 ore settimanali da calcolarsi su un arco temporale di 4 mesi al netto delle giornate non lavorate ma retribuite.",
+      "requirement_ids": [
+        "working_hours_weekly_39"
+      ]
+    },
+    {
       "id": "fixed_allowance",
       "variant": "extended_break",
       "clause": "Art. 9 c. 8",

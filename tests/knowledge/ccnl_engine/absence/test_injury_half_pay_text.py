@@ -11,9 +11,10 @@ Injury on Friday 9 January 2026, worker hired on 1 January 2025.
 - Logistica art. 63 (pp. 88-89), level 3, "3 mesi" of full pay: to 9 April,
   day 90.  The first nine days of April hold seven of its 22 working days,
   1,946.84 x 7 / 22 = 619.45; INAIL pays 60% of nine days,
-  1,946.84 / 168 x 40 / 6 x 0.6 x 9 = 417.18.  The top-up is 202.27.
+  1,946.84 / 168 x 39 / 6 x 0.6 x 9 = 406.75.  The top-up is 212.70.
 - Allevatori art. 26 (p. 30), "sei mesi di retribuzione intera": 183 days, to
-  11 July.
+  11 July: 1,895.67 x 10 / 26 = 729.10 less eleven days of INAIL at 75%,
+  1,895.67 / 164.67 x 38 / 6 x 0.75 x 11 = 601.50, is 127.60.
 - Autoscuole art. 23 D (p. 25), level 3, to 9 April: 1,437.20 x 7 / 22 = 457.30
   less 304.35 / 0.902433 = 337.25 is 120.05.  C. 2 tops up "per differenza,
   nell'ambito dei singoli periodi di retribuzione mensile": to net each band
@@ -53,11 +54,11 @@ def _top_up(ccnl_id: str, level: str, category: str, month: int, end: date) -> D
 @pytest.mark.parametrize(
     ("ccnl_id", "level", "category", "last_full_day", "amount"),
     [
-        ("logistica-trasporto-confetra", "3", "operaio", 90, "202.27"),
-        ("logistica-trasporto-confetra-viaggiante", "H1", "operaio", 90, "195.86"),
+        ("logistica-trasporto-confetra", "3", "operaio", 90, "212.70"),
+        ("logistica-trasporto-confetra-viaggiante", "H1", "operaio", 90, "205.96"),
         ("chimica-farmaceutica-federchimica", "E1", "operaio", 90, "196.03"),
         ("autoscuole-unasca", "3", "impiegato", 90, "120.05"),
-        ("organizzazioni-allevatori-aia", "2/3", "impiegato", 183, "95.94"),
+        ("organizzazioni-allevatori-aia", "2/3", "impiegato", 183, "127.60"),
     ],
 )
 def test_the_half_pay_days_leave_the_top_up_of_the_full_ones(

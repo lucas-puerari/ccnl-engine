@@ -1632,6 +1632,23 @@
       "remediation": "Premessa (p. 8): 40% of the inflation, 60% after six months, 'dalla data di scadenza del contratto precedente', if the renewal is late. The CCNL runs to 31 December 2027: no month this file covers can hold it. Recheck at the expiry."
     },
     {
+      "id": "working_hours_weekly_39",
+      "institute": "working_hours",
+      "variant": "weekly_39",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 9 c. 1"
+      },
+      "discriminant": "weekly_39",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_logistica"
+      ],
+      "remediation": "Recheck at the next renewal."
+    },
+    {
       "id": "workplace_injury_cooperative",
       "institute": "workplace_injury",
       "variant": "cooperative",

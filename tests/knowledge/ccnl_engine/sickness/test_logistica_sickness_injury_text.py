@@ -178,8 +178,11 @@ def test_the_travelling_serious_disease() -> None:
 
 @pytest.mark.census("logistica-trasporto-confetra")
 def test_the_staff_injury_takes_the_treatment_of_the_sickness() -> None:
-    """B c. 5 bis: in full to day 90, then half up to five years of service."""
-    assert _paid(_STAFF, "3", 3, _JUNIOR, _INJURY) == _amounts("1436.95", "509.89")
+    """B c. 5 bis: in full to day 90, then half up to five years of service.
+
+    March: 1,946.84 less 1,946.84 / 168 x 39 / 6 x 0.60 x 31 = 1,401.03.
+    """
+    assert _paid(_STAFF, "3", 3, _JUNIOR, _INJURY) == _amounts("1401.03", "545.81")
     assert _paid(_STAFF, "3", 5, _JUNIOR, _INJURY)[1] == 0
 
 
@@ -188,7 +191,7 @@ def test_the_travelling_injury_takes_the_treatment_of_the_sickness() -> None:
     """B cc. 5 bis and 10, March: the INAIL indemnity advanced, and the top-up."""
     paid = _paid(_TRAVEL, "C3", 3, _JUNIOR, _INJURY)
 
-    assert paid == _amounts("1492.14", "529.47")
+    assert paid == _amounts("1454.84", "566.77")
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
@@ -196,7 +199,7 @@ def test_the_staff_injury_over_five_years_is_in_full_to_day_150() -> None:
     """A c. 12 n. 2, May: 2019.65 less INAIL at 75%."""
     paid = _paid(_STAFF, "3", 5, _SENIOR, _INJURY)
 
-    assert paid == _amounts("1863.37", "156.28")
+    assert paid == _amounts("1816.78", "202.87")
 
 
 @pytest.mark.parametrize(
