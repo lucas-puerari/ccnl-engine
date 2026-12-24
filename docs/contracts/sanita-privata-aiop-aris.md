@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2020-10-08 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2020-07-01 |
 
 ## Review history
@@ -78,6 +78,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-07 | claude-opus-5-5 (ai) | Arts. 30, 31, 60, 61(a)-(b), 66 and 73: holiday and Sunday turns, radiation risk, on-call TFR; the statutory IPCA note. | corrected | Art. 61(b) pp. 90-91: the indennità festiva of EUR 17.82 (more than half of the turn) or EUR 8.91 (at least two hours, at most half) per turn, one per festività; art. 30 p. 41 pays it on a Sunday worked by a worker resting on another day; art. 31 p. 42 gives a corresponding rest within four months, or the hours paid apart when it cannot be taken. Modelled as per-turn bands by service.<br>Art. 61(a) p. 90: radiation risk EUR 1,239.50 a year, fractioned by actual service, to radiation-protection category A and to the TSRM; art. 66 p. 96 leaves it out of the tredicesima; art. 73 p. 99 'indennità specifiche' puts it in the TFR. Modelled as a role allowance of 103.29 a month on every level.<br>Art. 60 p. 90: the pronta disponibilità enters the TFR base as an indennità specifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading); the previous non-TFR choice was unverified.<br>The statutory IPCA adjustment note cited a 'Decreto Lavoro 2026' with no official text: deleted by the maintainer's decision of 2026-12-07, to reopen only if a text appears. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 72 permanent-employment notice and Art. 73 TFR base, against the 2020 full agreement | confirmed | Thirty calendar days for all permanent employees past probation; Art. 73 expressly lists substitute notice indemnity in the TFR base; fixed-term formula not represented. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 43, Infortunio sul lavoro and Trattamento economico b), PDF pp. 59-60, on the page images: the pay of a work injury. | corrected | Art. 43 pays a work injury in full to the 365th day and has 60% of the pay advanced: neither was in the file, and a work injury was paid the measures of the law alone. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The working week and the hourly divisor, PDF pages 19, 20 and 88, on the page images. | corrected | The file divided the month by 156 for every level: the levels of 38 hours (D4, DS4, E, E1, E2) divide by 164.58.<br>The INAIL daily base of a run that states no week took 40 hours: 36, or 38 on those levels. |
 
 ## Salary table
 
@@ -342,7 +343,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     CCNL covers ospedalieri, IRCCS, riabilitazione (AIOP/ARIS members). Does not apply to RSA governed by separate AIOP RSA or Uneba agreements.
     
-    hourly_divisor=156 (Art. 58: paga giornaliera=monthly/26, oraria=giornaliera/6 for 36h/week). Levels D4, DS4, E, E1, E2 work 38h/week per Art. 18 (oraria=giornaliera/6.33, exact divisor≈164.6), modelled as 156 uniformly.
+    hourly_divisor=156 (Art. 58: paga giornaliera=monthly/26, oraria=giornaliera/6 for 36h/week). Levels D4, DS4, E, E1, E2 work 38h/week per Art. 18 (oraria=giornaliera/6.33): their divisor is 164.58.
     
     Apprenticeship (Art. 23 §14, Art. 23 §2): destination levels are the four category entry positions A, B, C, D only. Horizontal-progression steps (A1-A4, B1-B4, C1-C4, D1-D4) are not apprenticeship destinations. DS and E categories excluded per Art. 23 §2. OSS and Albo-registered health professions excluded per Art. 23 §2 but per-qualification restriction not modellable at level granularity.
     

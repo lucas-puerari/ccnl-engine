@@ -80,6 +80,7 @@ class InsuredTerms:
             paid by the hour earn; ``None`` when none applies.
         hourly_chain: Full-time pay chain of a month, before the hours.
         contract_hours: Contracted weekly hours the worker states.
+        week_days: Working days of the full-time week, ``None`` when not stated.
         seasonal_direct: Whether INPS pays a seasonal worker directly, the
             top-up of the CCNL staying with the employer; ``None`` unknown.
         sunday_holidays: Holidays on a Sunday the injury clause pays to a
@@ -111,6 +112,7 @@ class InsuredTerms:
     seniority: SeniorityFact | None = None
     hourly_chain: MonthlyPayChain | None = None
     contract_hours: Decimal | None = None
+    week_days: int | None = None
     seasonal_direct: bool | None = False
     sunday_holidays: frozenset[date] = frozenset()
     injury_by_category: bool = False
@@ -194,13 +196,20 @@ def _normal_week(ctx: RunContext, work: CCNLWorkRules | None) -> Decimal:
     hours): a week of 40 hours over it would raise the indemnity.
 
     Returns:
-        The full-time week stated, else that of the CCNL divisor, else 40.
+        The full-time week stated, else that of the CCNL divisor, else the
+        normal week of the CCNL (Logistica art. 9: 39 hours), else 40.
     """
     stated = ctx.request.full_time_weekly_hours
     if stated is not None:
         return Decimal(stated.value)
     supplements = None if work is None else work.time_supplements
-    week = None if supplements is None else supplements.hourly_divisor_weekly_hours
+    if supplements is None:
+        return _DEFAULT_WEEKLY_HOURS
+    week = supplements.hourly_divisor_weekly_hours
+    if week is None and supplements.normal_week is not None:
+        week = supplements.normal_week.hours_at(
+            ctx.request.level_code, ctx.contract.tctx.competence
+        )
     return _DEFAULT_WEEKLY_HOURS if week is None else week
 
 
@@ -269,6 +278,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         absence=absence_terms(ctx),
         seniority=ctx.request.seniority,
         hourly_chain=ctx.full_time_chain,
+        week_days=ctx.request.full_time_week_days,
         contract_hours=(
             None if ctx.request.weekly_hours is None else ctx.request.weekly_hours.value
         ),

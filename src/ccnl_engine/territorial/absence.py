@@ -40,7 +40,10 @@ from ccnl_engine.absence.insured.parental.hourly.inputs import (
     HourlyParentalLeaveEvent,
 )
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+from ccnl_engine.absence.insured.permit.inputs import (
+    DisabilityPermitEvent,
+    InsuredPermitKind,
+)
 from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
@@ -135,12 +138,16 @@ def _worked(event: object) -> Iterable[date]:
     """
     if isinstance(event, WorkInjuryEvent):
         return _span(event.injury_on, event.ended_on)
-    if isinstance(event, DisabilityPermitEvent):
+    if isinstance(event, DisabilityPermitEvent) and _is_disability(event):
         return (*event.days, *(h.day for h in event.hours))
     if isinstance(event, MaternityLeaveEvent):
         start = _add_months(event.started_on, MATERNITY_WORKED_MONTHS)
         return _span(event.started_on, start - timedelta(days=1))
     return ()
+
+
+def _is_disability(event: DisabilityPermitEvent) -> bool:
+    return event.kind is InsuredPermitKind.DISABILITY
 
 
 def _whole(event: object) -> Iterable[date]:
@@ -169,7 +176,9 @@ def _whole(event: object) -> Iterable[date]:
         return (d for d, _ in _working_days(event.event_date, Decimal(event.sick_days)))
     if isinstance(event, AbsenceEvent) and not _in_hours(event):
         return _span(event.event_date, event.end_date or event.event_date)
-    if isinstance(event, PaternityLeaveEvent | GenderViolenceLeaveEvent):
+    if isinstance(event, PaternityLeaveEvent | GenderViolenceLeaveEvent) or (
+        isinstance(event, DisabilityPermitEvent) and not _is_disability(event)
+    ):
         return event.days
     return ()
 
@@ -190,7 +199,9 @@ def _hours(event: object) -> Iterable[tuple[date, Decimal]]:
         return ((event.event_date, event.quantity),)
     if isinstance(event, AbsenceEvent) and _in_hours(event):
         return ((event.event_date, event.hours),)
-    if isinstance(event, (HourlyParentalLeaveEvent, NursingRestEvent)):
+    if isinstance(event, (HourlyParentalLeaveEvent, NursingRestEvent)) or (
+        isinstance(event, DisabilityPermitEvent) and not _is_disability(event)
+    ):
         return ((h.day, h.hours) for h in event.hours)
     return ()
 

@@ -1531,6 +1531,23 @@
       "remediation": "Recheck work_rules.union_dues against art. 41 parte III (pp. 58-59: at least 1% of the minimo tabellare conglobato on every payment, 13th and 14th included) at the next renewal; a higher share the delegation states is not modelled"
     },
     {
+      "id": "working_hours_weekly_39",
+      "institute": "working_hours",
+      "variant": "weekly_39",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 9 c. 1"
+      },
+      "discriminant": "weekly_39",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_logistica"
+      ],
+      "remediation": "Recheck at the next renewal."
+    },
+    {
       "id": "workplace_injury_cooperative",
       "institute": "workplace_injury",
       "variant": "cooperative",

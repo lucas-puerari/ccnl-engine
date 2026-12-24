@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-01-24 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2026-03-01 |
 
 ## Review history
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 73 notice, the dismissal supplement for levels 4–6 and first-or-sixteenth start; checked the later signed renewal for changes. | confirmed | The later signed 2025 renewal cited in the agreement does not replace art. 73. The older source includes the former seventh level although it is not present in the current agreement level list; the notice table retains the source's row without inventing pay for that level. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 69, PDF pp. 75-76, on the page images: the sickness pay. | corrected | The file paid 100% from the first day; the text gives 90% to the 17th day and 100% from the 18th. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 69, Malattia ed infortunio (printed pp. 74-75), PDF pp. 75-76, on the page images: the pay of a work injury. | corrected | Art. 69 pays a work injury 90% and then 100% of the pay to the 180th day and has 80% of the INAIL indemnity advanced: neither was in the file, and a work injury was paid the measures of the law alone. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The working week and the hourly divisor, PDF pages 52 and 57, on the page images. | corrected | The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours. |
 
 ## Salary table
 

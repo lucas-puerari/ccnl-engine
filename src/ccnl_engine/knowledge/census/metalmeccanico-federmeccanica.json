@@ -462,19 +462,41 @@
       "remediation": "Recheck the 8 hours of the rotations of 15 or more shifts paid with the thirteenth in the steel sector: 103.63 a year for a C3 with one scatto."
     },
     {
+      "id": "level_passages",
+      "institute": "base_salary",
+      "variant": "level_passages",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. II art. 1 point 1.2, p. 68"
+      },
+      "discriminant": "Employment.level_code, category, level_started_on and employment_period",
+      "rule": "levels[*].passages",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_passage_text.py::test_the_passages[impiegato-C2]",
+        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_passage_text.py::test_the_passages[impiegato-D1]",
+        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_passage_text.py::test_the_passages[operaio-D1]"
+      ],
+      "remediation": "Recheck the three notices (18, 36 and 24 months) and their amounts, 194.43 and 146.55 a month from June 2026. The caller states the level. The shorter passages of an operaio at D1 rest on facts the run does not know and have no notice of their own: 3 months from the hire with the diploma of a vocational school (point a), 18 months for the jobs over more levels and 9 after vocational courses (point b). For a worker with the diploma kept in service after an apprenticeship the C3 notice says that the training counts for 12 of the 24 months (p. 227), but it comes at 24 months."
+    },
+    {
       "id": "marriage_leave",
-      "institute": "paid_permits",
+      "institute": "disability_permits",
       "variant": "marriage",
       "source": {
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. IV Tit. VI art. 3, p. 161"
       },
-      "discriminant": "LeaveTakenEvent",
-      "rule": "work_rules.leave_rules",
-      "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Fifteen consecutive days with the normal pay, the allowance of INPS included for an operaio of the industry. No event states the marriage: without it the month is paid whole by the employer and the INPS part is not offset."
+      "discriminant": "DisabilityPermitEvent.kind, Employment.category",
+      "rule": "work_rules.insured_absence.marriage_leave",
+      "calculation": "disability_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_insured_permits_text.py::test_the_marriage_leave_of_an_operaio_costs_the_employer_less",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_insured_permits_text.py::test_the_marriage_leave_of_an_impiegato_is_the_employer_s"
+      ],
+      "remediation": "Recheck seven days of an operaio offset, the net pay unchanged; an impiegato paid whole by the employer."
     },
     {
       "id": "maternity_whole_pay",
@@ -584,12 +606,14 @@
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. IV Tit. VII art. 12, pp. 182-183"
       },
-      "discriminant": "the certified illness",
-      "rule": "work_rules.insured_absence",
+      "discriminant": "DisabilityPermitEvent.kind",
+      "rule": "work_rules.insured_absence.medical_permit",
       "calculation": "disability_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Ten hours a year of L. 106/2025 for the oncological and seriously disabled patients and the parents of a minor with the same illness, topped up to the normal pay. No event states them: ten hours of a C3 with one scatto are 129.54."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_insured_permits_text.py::test_the_medical_permit_is_topped_up_to_the_whole_pay"
+      ],
+      "remediation": "Recheck 66.66% of the average daily pay by INPS and the top-up to the whole pay of the hours."
     },
     {
       "id": "overtime_bank",
@@ -786,19 +810,160 @@
       "remediation": "Recheck 2% of the firm and 1.2% of the worker on the minimo, 2.2% for who enrolled under 35 after 5 February 2021."
     },
     {
+      "id": "piecework_average_in_leave_and_travel",
+      "institute": "piecework",
+      "variant": "average",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. III art. 10, p. 124; Tit. I art. 7, p. 57"
+      },
+      "discriminant": "PieceworkEvent.guarantee and average_profit",
+      "rule": "work_rules.piecework.guarantees",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[average]"
+      ],
+      "remediation": "Recheck the whole average of the quarter before for the hours of ferie and of work by the hour in a trasferta."
+    },
+    {
+      "id": "piecework_concottimisti",
+      "institute": "piecework",
+      "variant": "concottimisti",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. IV art. 2 point 22, p. 131"
+      },
+      "discriminant": "none",
+      "rule": "work_rules.piecework",
+      "calculation": "piecework",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Point 22 (p. 131): 'La misura della partecipazione di cui sopra si intende riferita alle caratteristiche di ciascuna azienda'. The CCNL sets no share: the firm computes it and states it as a commission of the month, which enters the TFR."
+    },
+    {
+      "id": "piecework_contingent_changes",
+      "institute": "piecework",
+      "variant": "contingent_changes",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. IV art. 2 point 15, p. 130"
+      },
+      "discriminant": "PieceworkEvent.profit",
+      "rule": "work_rules.piecework",
+      "calculation": "piecework",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Point 15 (p. 130): when the conditions of the work change for a time, 'verranno corrisposti benefici in proporzione al grado di variazione riscontrato'. The text sets no measure: the firm finds the degree of the change and the benefit is part of the profit it states."
+    },
+    {
+      "id": "piecework_kept_by_the_hour",
+      "institute": "piecework",
+      "variant": "kept_by_the_hour",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. IV art. 2 point 21, p. 131"
+      },
+      "discriminant": "PieceworkEvent.guarantee and average_profit",
+      "rule": "work_rules.piecework.guarantees",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[average]"
+      ],
+      "remediation": "Recheck the profit kept by who passes to work by the hour in the same process, with the same conditions and output: the caller states the profit kept for an hour as the average."
+    },
+    {
+      "id": "piecework_long_jobs",
+      "institute": "piecework",
+      "variant": "long_jobs",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. IV art. 2 points 19-20, p. 131"
+      },
+      "discriminant": "PieceworkEvent.already_paid",
+      "rule": "work_rules.piecework.minimum_by_level",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_long_job_is_settled_at_its_end[minimum]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_long_job_is_settled_at_its_end[profit]"
+      ],
+      "remediation": "Recheck the count at the end of the job or at the exit, less the advances of the periods before."
+    },
+    {
       "id": "piecework_minimum",
       "institute": "piecework",
       "variant": "minimum",
       "source": {
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
-        "section": "Sez. IV Tit. IV art. 2, p. 128"
+        "section": "Sez. IV Tit. IV art. 2 points 2-4 and 17, pp. 128-131"
       },
-      "discriminant": "Employment",
-      "rule": "work_rules",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Piecework yields at least 0.87% to 0.98% of the minimo: 2,211.43 x 0.97% = 21.45 a month for a C3. The engine has no piecework: the caller states the earnings."
+      "discriminant": "PieceworkEvent.hours and profit, Employment.level_code",
+      "rule": "work_rules.piecework.minimum_by_level",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_profit_over_the_minimum_is_paid_as_it_is[level-without-a-share]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_profit_over_the_minimum_is_paid_as_it_is[reached]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_a_profit_under_the_minimum_is_topped_up",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_minimum_of_the_month"
+      ],
+      "remediation": "Recheck 2,211.43 x 0.97% = 21.45 for a month of a C3, the top-up on part of the hours and the levels without a share."
+    },
+    {
+      "id": "piecework_overtime_base",
+      "institute": "piecework",
+      "variant": "overtime_base",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. III art. 7, p. 121"
+      },
+      "discriminant": "Employment.roles (cottimista)",
+      "rule": "work_rules.piecework.premium_role",
+      "calculation": "overtime, night_work, holiday_work, shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_premiums_of_a_pieceworker[night]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_premiums_of_a_pieceworker[overtime]"
+      ],
+      "remediation": "Recheck the premiums on the hour raised by the minimum share: 12.783 x 0.97% x 25% x 10 = 0.31 for ten hours of daytime overtime of a C3."
+    },
+    {
+      "id": "piecework_settling",
+      "institute": "piecework",
+      "variant": "settling",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. IV art. 2 points 12 and 18, pp. 130-131"
+      },
+      "discriminant": "PieceworkEvent.guarantee and average_profit",
+      "rule": "work_rules.piecework.guarantees",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[long-settling]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[settling]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_minimum_is_due_while_a_tariff_settles"
+      ],
+      "remediation": "Recheck 80% of the average of the quarter before, 85% past two months, and the minimum when higher."
+    },
+    {
+      "id": "piecework_thirteenth_average",
+      "institute": "piecework",
+      "variant": "thirteenth",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. IV art. 7, p. 135"
+      },
+      "discriminant": "PieceworkEvent on the thirteenth run",
+      "rule": "work_rules.piecework.guarantees",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_average_of_the_month_before_in_the_thirteenth"
+      ],
+      "remediation": "Recheck the average hourly profit of the month before times 173 in the thirteenth."
     },
     {
       "id": "precautionary_suspension",
@@ -1047,19 +1212,70 @@
       "remediation": "Recheck the three bands from 1 June 2026, the hour as a sixteenth of the worked day and 5.00 for a call with an intervention."
     },
     {
-      "id": "steel_piecework",
+      "id": "steel_absent_teammate",
       "institute": "steel",
-      "variant": "piecework",
+      "variant": "absent_teammate",
       "source": {
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
-        "section": "Sez. IV Tit. II art. 7, pp. 76-77"
+        "section": "Sez. IV Tit. II art. 9, p. 77"
       },
-      "discriminant": "EmployerProfile.subsector",
-      "rule": "work_rules",
-      "calculation": "base_salary",
-      "state": "absent",
+      "discriminant": "AbsentTeammateEvent, EmployerProfile.subsector",
+      "rule": "work_rules.subsector_rules.steel.crew_cover",
+      "calculation": "absent_teammate",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_pay_of_an_absent_member_is_shared"
+      ],
+      "remediation": "Recheck 86.20 / 3 = 28.73 in the month and in the TFR; the clause is of the steel plants alone."
+    },
+    {
+      "id": "steel_crew_changes",
+      "institute": "steel",
+      "variant": "crew_changes",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. II art. 8, p. 77"
+      },
+      "discriminant": "none",
+      "rule": "ccnl/metalmeccanico-federmeccanica:piecework",
+      "calculation": "piecework",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "In the steel sector compensation of 85% of the piecework profit and the pay of an absent team member shared. The engine has no input for piecework: earnings stated as an individual element or a bonus are paid with no word on these rules."
+      "remediation": "Art. 8 (p. 77): when a change of the crew lowers its earnings 'si seguirà la procedura stabilita dall'articolo 7, Sezione quarta, Titolo VII': a procedure between the parties, with no amount to compute."
+    },
+    {
+      "id": "steel_extra_hours",
+      "institute": "steel",
+      "variant": "extra_hours",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. II art. 7 point 2, p. 77"
+      },
+      "discriminant": "OvertimeEvent.hourly_rate",
+      "rule": "work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_extra_hours_of_a_crew_at_the_average_hour"
+      ],
+      "remediation": "Recheck the hours past the shift paid at the average hour of the ordinary work of the period, which the caller states, with the overtime premium: two hours at 13.50, 33.75."
+    },
+    {
+      "id": "steel_indirect_work",
+      "institute": "steel",
+      "variant": "indirect_work",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. II art. 7 point 1.A, p. 76"
+      },
+      "discriminant": "PieceworkEvent.guarantee and average_profit",
+      "rule": "work_rules.piecework.guarantees",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_guaranteed_shares_of_an_average[indirect-work]"
+      ],
+      "remediation": "Recheck 85% of the average hourly profit of the current period at the place left."
     },
     {
       "id": "steel_rest_past_seventh_holiday",
@@ -1077,6 +1293,23 @@
         "tests/knowledge/ccnl_engine/leave/test_federmeccanica_steel_rest_text.py::test_the_rest_is_held_taken_and_paid_at_the_end"
       ],
       "remediation": "The rest days of a shift worker for the holidays worked past the seventh of the year are days of the bucket giornate_permesso: the caller counts the holidays and states the days, the run keeps them, pays the month whole when one is taken and settles the others at the end."
+    },
+    {
+      "id": "steel_weekly_stop",
+      "institute": "steel",
+      "variant": "weekly_stop",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. II art. 7 point 1.B, p. 77"
+      },
+      "discriminant": "OvertimeEvent.hourly_rate and multiplier",
+      "rule": "work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_piecework_text.py::test_the_works_of_a_crew_in_the_weekly_stop"
+      ],
+      "remediation": "Recheck the hours of the weekly stop at the average hour. Point 1.B names no premium: the caller states a multiplier of 1, two hours at 13.50, 27.00. When the hours are overtime, art. 7 of Title III adds its premium and the event without a multiplier pays it, 33.75."
     },
     {
       "id": "study_permits",
@@ -1224,12 +1457,16 @@
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. IV Tit. I art. 7, p. 56"
       },
-      "discriminant": "TravelAllowanceEvent",
-      "rule": "work_rules.travel_allowance",
+      "discriminant": "TravelAllowanceEvent.harsh_site",
+      "rule": "work_rules.travel_allowance.quotas.harsh_site_increase",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Travel in the high mountain or underground adds 10% to the quotas: 5.13 on a whole day. No fact says it; the caller can state the daily amount, 56.42."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_harsh_site_raises_each_amount[meal]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_harsh_site_raises_each_amount[night]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_harsh_site_raises_each_amount[whole]"
+      ],
+      "remediation": "Recheck 14.44 for a meal, 27.53 for the night and 56.42 for the whole day, from 1 June 2026."
     },
     {
       "id": "travel_allowance_quotas",
@@ -1259,12 +1496,15 @@
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. IV Tit. I art. 7, p. 57"
       },
-      "discriminant": "TravelAllowanceEvent.days",
-      "rule": "work_rules.travel_allowance",
+      "discriminant": "TravelAllowanceEvent.sick_days and sick_days_before",
+      "rule": "work_rules.travel_allowance.sickness_days",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Sick or injured while away the allowance is due for ten days at most, 512.90 at the whole quota. The engine pays the days of the event and does not compare them with the absence."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_days_already_paid_count",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_illness_away_is_paid_ten_days"
+      ],
+      "remediation": "Recheck ten days of illness away, 512.90 at the whole quota, and the days of the same illness already paid by another event or run."
     },
     {
       "id": "travel_time_outside_hours",
@@ -1275,11 +1515,16 @@
         "section": "Sez. IV Tit. I art. 7, p. 57"
       },
       "discriminant": "TravelAllowanceEvent.travel_hours",
-      "rule": "work_rules.travel_allowance",
+      "rule": "work_rules.travel_allowance.travel_hours_share",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Travel time past the normal hours is paid 85% of the hour, without premiums and out of every institute. Three hours of a C3 with one scatto: 12.954 x 3 x 85% = 33.03. The event takes travel_hours and the run neither pays them nor says so."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_personale_direttivo_has_no_pay_for_the_travel",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_travel_hours_alone",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_travel_hours_are_wage",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_travel_hours_not_stated_raise_a_notice"
+      ],
+      "remediation": "Recheck 85% of the hour as taxed wage, out of the TFR: 33.03 for three hours of a C3 with one scatto; the other reading is in the provenance."
     },
     {
       "id": "union_dues_share",

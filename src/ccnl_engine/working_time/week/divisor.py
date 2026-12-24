@@ -11,7 +11,7 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.working_time.week.long.models import LongWeekRate
 
-__all__ = ["WeekDivisor", "overlapping"]
+__all__ = ["WeekDivisor", "divisor_for", "overlapping"]
 
 
 class WeekDivisor(BaseModel):
@@ -79,3 +79,21 @@ def overlapping(divisors: tuple[WeekDivisor, ...]) -> bool:
         for i, a in enumerate(divisors)
         for b in divisors[i + 1 :]
     )
+
+
+def divisor_for(
+    divisors: tuple[WeekDivisor, ...],
+    hours: Decimal | None,
+    category: WorkerCategory | None,
+) -> WeekDivisor | None:
+    """Return the divisor of a week of ``hours`` for ``category``.
+
+    Returns:
+        The divisor of ``divisors``; ``None`` when none is of that week, or
+        the week is not known.
+    """
+    for divisor in divisors:
+        covered = divisor.categories is None or category in divisor.categories
+        if divisor.weekly_hours == hours and covered:
+            return divisor
+    return None
