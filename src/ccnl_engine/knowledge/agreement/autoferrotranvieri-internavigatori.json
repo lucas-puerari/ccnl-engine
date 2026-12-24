@@ -11598,7 +11598,7 @@
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
     "verification_status": "unverified",
-    "source_hash": "c0c65458776c497d7f956fdde4a0522aa10a9c5ac9bce48e07a10a459e263c1c",
+    "source_hash": "dacdf0d1453b5d2d43ac3a262d03405a2949b1ec4d7017eb46c30455fbb267cb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12912,6 +12912,46 @@
           }
         }
       }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1",
+            "open_point": "The top-up is of the fixed items the run knows. The other items of the treatment (nights, Sundays, shifts, company allowances in the INPS sickness base) count for the sum of the twelve months before the injury divided by 360, for each day (Accordo 19 September 2005 art. 1 p. 6, Accordo 15 November 2005 art. 1 c. 5): the run does not hold it, add it by hand."
+          }
+        ],
+        "net_basis": true,
+        "not_fixed_term": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoferrotranvieri-internavigatori-accordo-2015-art-33",
+              "title": "CCNL Autoferrotranvieri-Internavigatori (TPL-Mobilità), accordo nazionale 28 novembre 2015, art. 33",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl_tpl.pdf",
+              "sha256": "db379d5488a7deff0f0647e9e599042c5ff049059f266ba8621c49e36e149f7a"
+            },
+            "page": "50, 69, 78-79, 81-82",
+            "section": "Art. 31; All. 3, Accordo 19 September 2005, art. 2 (ASSTRA); All. 4, Accordo 15 November 2005, arts. 2 and 3 and Addendum, arts. 2 and 3 (ANAV)",
+            "quote": "Durante il periodo di infortunio o malattia professionale al dipendente con contratto a tempo indeterminato compete, per l'intero periodo di assenza come sopra determinato, il trattamento economico spettante in adempimento degli obblighi di legge [...] l'azienda provvederà ad integrare mensilmente la prestazione economica a carico dell'INAIL fino ad assicurare un trattamento pari a quello previsto dai punti 5. e 6. del precedente art. 1. [ANAV] l'azienda garantirà al lavoratore, per l'intero periodo di assenza come sopra determinato, un trattamento complessivo pari a quello previsto al precedente articolo 1, comma 5, primo alinea. [...] Le prestazioni di malattia e di infortunio erogate da INPS ed INAIL di importo inferiore al risultato [...] sono integrate a carico dell'azienda dopo essere state lordizzate. [...] Per i contratti a tempo determinato valgono le norme di legge vigenti in materia."
+          },
+          "transformation": "The pay of the first six months of a sickness for the whole absence, with no end, waiting days included: the same in the ASSTRA and the ANAV agreements and in the ANAV addendum for the workers outside R.D. 148/1931. The INAIL indemnity is grossed up (\"lordizzate\"). A fixed-term worker has the law alone (ASSTRA: \"con contratto a tempo indeterminato\"; ANAV art. 3 c. 9); the ANAV addendum does not repeat it, so on the other reading its fixed-term workers have the top-up too. The items other than the fixed ones count for a twelve-month average the run does not hold, and it says so. The clause does not say who pays the INAIL part month by month, so INAIL pays the worker and the payslip holds the top-up alone. The auxiliary staff of Allegato A (A.N. 27 November 2000, art. 8) have their own measures and are not in this file. No later agreement on the subject was found; the renewal of 11 December 2024 settles the pay alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:26:45Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:26:45Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-autoferrotranvieri-internavigatori-work-injury-pay"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -13305,6 +13345,27 @@
           "EDR_2024: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 22.86 to 57.14 by level. The document is a scan: its clause on unpaid leave was not looked for.",
           "TRATT_INTEGRATIVO: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 40.00. The document is a scan: its clause on unpaid leave was not looked for.",
           "TRATT_INTEGRATIVO_50: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 20.00. The document is a scan: its clause on unpaid leave was not looked for."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoferrotranvieri-internavigatori-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 31; All. 3, Accordo 19 September 2005, art. 2 (ASSTRA); All. 4, Accordo 15 November 2005, arts. 2 and 3 and Addendum, arts. 2 and 3 (ANAV), PDF pp. 50, 69, 78-79, 81-82, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl_tpl.pdf",
+            "sha256": "db379d5488a7deff0f0647e9e599042c5ff049059f266ba8621c49e36e149f7a"
+          }
+        ],
+        "findings": [
+          "The agreements of 2005 (All. 3 and 4) bring the pay of a work injury to the one of the sickness for the whole absence: it was not in the file, and a work injury was paid the measures of the law alone."
         ]
       }
     ]
