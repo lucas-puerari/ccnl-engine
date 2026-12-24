@@ -1213,6 +1213,7 @@
           ]
         }
       },
+      "percentage_base": true,
       "provenance": {
         "status": "verified",
         "location": {

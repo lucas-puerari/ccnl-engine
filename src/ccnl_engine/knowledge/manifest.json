@@ -6400,7 +6400,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1b86aa93d0cbfa6cc39dcb56e4a70c2ce9f3d55ab8ed14b2fb4b898d161bda75",
+      "source_hash": "97e8cbb42f6325264c56fef97c3caaa01e4d25e278a774661e1c154c523eb2d6",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "territorial/edilizia-industria/firenze.json.gz",
