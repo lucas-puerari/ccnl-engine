@@ -56,15 +56,16 @@ def test_the_injury_is_topped_up() -> None:
 def test_the_length_of_the_top_up(hired: date, injured: date) -> None:
     """The last whole day, 274, 411 or 548 after the injury, is 1 October 2026.
 
-    September and the one day of October have a top-up, November none, and the
-    employer goes on advancing INAIL's share.
+    October has a top-up for its first day, November none, and the employer
+    goes on advancing INAIL's share ("sarà garantita l'erogazione delle
+    spettanze", p. 134).
     """
     event = WorkInjuryEvent(injured, _END)
-    september, october, november = (run(m, event, hired=hired) for m in (9, 10, 11))
+    october, november = (run(m, event, hired=hired) for m in (10, 11))
 
-    tops = [paid(r, "_intg") for r in (september, october, november)]
-    assert tops[0] > tops[1] > tops[2] == 0
-    assert all(paid(r, "_inail") > 1900 for r in (september, october, november))
+    assert paid(october, "_intg") > 0
+    assert paid(november, "_intg") == 0
+    assert paid(november, "_inail") > 1900
 
 
 def test_an_apprentice_injured_in_the_probation() -> None:

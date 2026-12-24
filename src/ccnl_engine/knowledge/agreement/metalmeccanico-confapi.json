@@ -4237,7 +4237,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "165204a2d4d3500767fc74014588e9130f2c934ca23849221cf2be3daf266418",
+    "source_hash": "9b7642f6c897299ada55a9803fbdc6195facd475d2503bae325c942dc961db4f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5845,7 +5845,7 @@
                 "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
               },
               "page": "91-93",
-              "section": "Art. 21 - Permessi annui retribuiti",
+              "section": "Art. 21 - Permessi annui retribuiti; Art. 22 - Regime di fruizione dei Permessi annui retribuiti e Conto ore",
               "quote": "Dal 1° gennaio 2000 la riduzione di orario di lavoro è pari a complessive 104 ore retribuite su base annua, comprensive dei quattro gruppi di 8 ore in sostituzione delle festività abolite dalla legge 5 marzo 1977, n. 54. [...] in misura proporzionalmente ridotta per le frazioni di esso."
             },
             "extraction": {
@@ -8655,7 +8655,8 @@
           "7",
           "8",
           "9"
-        ]
+        ],
+        "identified": false
       },
       "calls_provenance": {
         "status": "verified",
@@ -8672,7 +8673,7 @@
           "section": "Art. 28 - Reperibilità",
           "quote": "Dal momento della chiamata e per il tempo necessario a raggiungere il luogo dell’intervento e di quello necessario al successivo rientro verrà riconosciuto un trattamento pari all’85% della normale retribuzione oraria lorda senza maggiorazioni. [...] Il personale direttivo è escluso dall’applicazione della presente normativa. [...] le parti convengono che i trattamenti economici di cui al presente articolo siano esclusi dalla base di calcolo del trattamento di fine rapporto."
         },
-        "transformation": "The hours of travel of the calls (StandbyEvent.travel_hours) are paid 85% of the hourly base. Every amount of the article is out of the TFR base (p. 100). The text does not say who the 'personale direttivo' is, and the table of the verbale of 17 June 2026 leaves no level out: '1°, 2°, 3° livello', '4° e 5° livello', 'Superiore al 5° livello'. So no level loses the standby: only a worker who holds the role personale_direttivo is refused it. The first declaratoria with 'funzioni direttive' is that of the 7th category (p. 77): a worker of levels 7 to 9 whose roles are not stated is paid the band and the run asks for them. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+        "transformation": "The hours of travel of the calls (StandbyEvent.travel_hours) are paid 85% of the hourly base. Every amount of the article is out of the TFR base (p. 100). The text does not say who the 'personale direttivo' is, and the table of the verbale of 17 June 2026 leaves no level out: '1°, 2°, 3° livello', '4° e 5° livello', 'Superiore al 5° livello'. So no level loses the standby: only a worker who holds the role personale_direttivo is refused it. The first declaratoria with 'funzioni direttive' is that of the 7th category (p. 77): a worker of levels 7 to 9 whose roles are not stated is paid the band, with a notice that does not block. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -9769,7 +9770,7 @@
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Work injury, sickness in the probation, weeks of the discontinuous workers, notice, permits of a month in part, trasferta, standby, cash handling, union dues and first category: arts. 7, 10, 15, 21, 28, 46, 54, 55, 75 and 86 of the CCNL of 3 July 2017, with the renewals of 26 May 2021 and 4 June 2026 read for a change of them.",
+        "scope": "Work injury, sickness in the probation, weeks of the discontinuous workers, notice, permits of a month in part, trasferta, standby, cash handling, union dues and first category: arts. 7, 10, 15, 21, 22, 28, 32, 46, 54, 55, 75 and 86 of the CCNL of 3 July 2017 and art. 11 of the renewal of 26 May 2021, with the renewals of 26 May 2021 and 4 June 2026 read for a change of them.",
         "independence": "same_process",
         "checked": [
           "work_rules.insured_absence.injury",

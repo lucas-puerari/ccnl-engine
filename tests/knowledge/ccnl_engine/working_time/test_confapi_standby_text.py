@@ -54,8 +54,9 @@ def test_no_level_loses_the_standby(roles: frozenset[str] | None, asked: int) ->
     result = run(9, week, level="7", roles=roles)
 
     assert paid(result, "_evt0") == Decimal("53.45")
-    codes = [i.code for i in result.issues]
-    assert codes.count("standby_manager_unknown") == asked
+    told = [i for i in result.issues if i.code == "standby_manager_unknown"]
+    assert len(told) == asked
+    assert not any(i.blocks for i in told)
 
 
 def test_the_personale_direttivo_is_left_out() -> None:
