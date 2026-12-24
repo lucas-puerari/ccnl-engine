@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-18 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 19 (PDF p. 21), 20 and 20 bis (p. 22) of the CCNL 2024-2027, page images: how and when the premium is paid and which institutes count it. | corrected | The yearly amounts were stored as monthly ones with one payment a year, a value the monthly run does not read: it paid 50, 150 or 180 EUR every month. Now a twelfth of the yearly amount each month.<br>The premium also entered the hourly base of the overtime and the daily quota of the absences; art. 19 measures them on the pay of its first comma, where the premium is not. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 20 bis on the premio di continuità (p. 22), from the quote stored in the file. Whether each is owed in a month wholly without pay. | corrected | PREMIO_CONTINUITA_5YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 4.17. The document is a scan: its clause on unpaid leave was not looked for.<br>PREMIO_CONTINUITA_10YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 12.50. The document is a scan: its clause on unpaid leave was not looked for.<br>PREMIO_CONTINUITA_15YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 15.00. The document is a scan: its clause on unpaid leave was not looked for. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Overtime: arts. 11, 12 and 13, PDF p. 17 (page image). | corrected | Overtime by day was 20%: 29%.<br>Overtime on a Sunday was that of a working day: 50%, as art. 13 counts every Sunday among the holidays.<br>Overtime on a holiday at night had no rate and was refused: 60%.<br>40% and 50% match. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The top-up of the compulsory maternity leave: Art. 32 - Tutela della maternità, PDF p. 30 (page image). | corrected | The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled. |
 
 ## Salary table
 
