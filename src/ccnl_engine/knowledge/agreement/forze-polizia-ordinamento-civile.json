@@ -7035,7 +7035,7 @@
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
     "verification_status": "unverified",
-    "source_hash": "a443f7361ca55436dea1a2dd278e216a14908d4123c7b1f3e24ee834d3121119",
+    "source_hash": "f47a1a4a87f786ae03472fe45034df71ecf5dd397442ebbeba649bd3e35096aa",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -16189,25 +16189,21 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
+      "daily_divisor_method": "by_30",
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-forze-polizia-civile-2025",
-            "title": "CCNL Forze di Polizia ad Ordinamento Civile (ARAN) 2025",
-            "kind": "tabella_retributiva",
-            "url": "https://nazionale.autonomidipolizia.it/wp-content/uploads/2024/12/ipotesi-accordo-18-12-2024.pdf"
+            "document_id": "dpr-737-1981",
+            "title": "D.P.R. 25 ottobre 1981, n. 737 - sanzioni disciplinari per il personale dell'Amministrazione di pubblica sicurezza",
+            "kind": "dpr",
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1981-10-25;737",
+            "published_on": "1981-12-14"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "section": "Art. 4 (pena pecuniaria)",
+          "quote": "La pena pecuniaria consiste nella riduzione in misura non superiore a cinque trentesimi di una mensilità dello stipendio e degli altri assegni a carattere fisso e continuativo."
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-01-01"
-        }
+        "transformation": "The decrees that receive the agreements of the police (D.P.R. 39/2018, 57/2022 and 53/2025) do not say what a day without pay takes off. The day takes 1/30, the part of a monthly pay in which art. 4 counts a reduction of it, over the pay and the fixed allowances; art. 364 R.D. 827/1924, for the fixed payments of the State: \"Nel computo delle rate i mesi si calcolano tutti di trenta giorni\". Neither names an absence, so the value is a reading. The file had 1/26 without a source."
       }
     },
     "leave_rules": {
@@ -16686,6 +16682,31 @@
         ],
         "findings": [
           "The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-forze-polizia-day-without-pay",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What a day without pay takes off: the decrees of the police searched for a daily pay, then the rules of the State on the parts of a monthly pay.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1981-10-25;737",
+            "sha256": "71015289eac741f913cda10ba6fa5dd3ef67a4bcfbbd3084392727cd98d7ac2a"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1924-05-23;827~art364",
+            "sha256": "f3928fd221163575a088c4a2996e5e1723f456b01543668c0818977110c88fce"
+          }
+        ],
+        "findings": [
+          "The divisor was 26 with no clause behind it; both rules of the State count thirtieths. No text names a day of absence: the record stays derived."
         ]
       }
     ]

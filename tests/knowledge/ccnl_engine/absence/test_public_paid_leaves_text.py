@@ -43,6 +43,7 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
+    ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
     LeaveHours,
@@ -411,6 +412,24 @@ def test_a_day_the_agreement_does_not_price_has_a_notice(ccnl: str) -> None:
     assert not any(issue.blocks for issue in (*reduced, *unpaid))
     count = 0 if ccnl in _DAY_STATED else 1
     assert (len(reduced), len(unpaid)) == (count, count)
+
+
+def test_a_day_of_the_police_is_a_thirtieth() -> None:
+    """D.P.R. 737/1981 art. 4, "trentesimi di una mensilità": 1,801.53 / 30 x 5.
+
+    The police have no clause on a day without pay, so the leave has the notice.
+    """
+    leave = ExtraordinaryLeaveEvent(
+        _WEEK[0], _WEEK[-1], last_fixed_pay=Decimal("1801.53")
+    )
+
+    result = _run(_POLICE, leave)
+
+    (off,) = (i for i in result.pay_items if i.kind == "absence_deduction")
+    assert off.amount == Decimal("300.26")
+    assert [i.code for i in result.issues if i.capability == "extraordinary_leave"] == [
+        "public_leave_day_unsettled"
+    ]
 
 
 @pytest.mark.census("istruzione-ricerca-aran")

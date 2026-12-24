@@ -1020,7 +1020,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/forze-polizia-ordinamento-civile",
       "ruleset_version": "2026.2",
-      "source_hash": "a443f7361ca55436dea1a2dd278e216a14908d4123c7b1f3e24ee834d3121119",
+      "source_hash": "f47a1a4a87f786ae03472fe45034df71ecf5dd397442ebbeba649bd3e35096aa",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/forze-polizia-ordinamento-civile.json.gz"
