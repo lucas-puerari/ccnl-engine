@@ -87,3 +87,35 @@ def test_the_pay_of_the_hours(
 ) -> None:
     """Only the hours carried over go back to 31 December."""
     assert _paid(ccnl_id, level, month, ended) == Decimal(amount)
+
+
+@pytest.mark.parametrize("year", [None, 2026], ids=["no-hours", "hours-of-the-year"])
+def test_a_worker_hired_in_the_year_has_no_pay_of_december(year: int | None) -> None:
+    """Without hours carried the run does not look for the pay before the hire."""
+    hired = date(2026, 3, 2)
+    left = (
+        ()
+        if year is None
+        else (LeaveBalance(LeaveBucket.BANCA_ORE, year, Decimal(120), Decimal(0)),)
+    )
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 5),
+            payment_date=date(2026, 5, 27),
+            employment=Employment(
+                ccnl_id="logistica-trasporto-confetra",
+                level_code="3",
+                category=WorkerCategory.IMPIEGATO,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(hired, None),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                roles=frozenset(),
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(),
+            opening_state=fresh_tax_year(2026, leave_balances=left),
+        )
+    )
+
+    assert not any("banca_ore" in item.item_id for item in result.pay_items)

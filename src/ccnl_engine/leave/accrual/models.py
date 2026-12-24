@@ -25,12 +25,16 @@ class MonthService:
             accrual.
         working: Days from Monday to Saturday among the ``served`` ones, the
             days worked counted in twenty-sixths.
+        weekdays: Days from Monday to Friday among the ``served`` ones.
+        month_weekdays: Days from Monday to Friday of the month.
     """
 
     served: int
     days: int
     known: bool = True
     working: int = 0
+    weekdays: int = 0
+    month_weekdays: int = 1
 
     @property
     def whole(self) -> bool:

@@ -641,11 +641,13 @@
         "section": "Artigiana Art. 8"
       },
       "discriminant": "artisan_monthly (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for fourteenth_month_artisan_monthly in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.artigianato.monthly_extra_months",
+      "calculation": "src/ccnl_engine: extra_month.monthly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_monthly_ratei_text.py::test_the_months_of_the_driver"
+      ],
+      "remediation": "Recheck art. 8 of the craft section at the next renewal"
     },
     {
       "id": "health_fund_sanarti",
@@ -1024,11 +1026,13 @@
         "section": "Sezione III Art. 61"
       },
       "discriminant": "cooperative_hourly_accrual (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_cooperative_hourly_accrual in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.cooperazione_soci.accrual_by_hour",
+      "calculation": "src/ccnl_engine: working_time.subsector.accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_cooperative_accrual_text.py::test_the_month_of_the_driver"
+      ],
+      "remediation": "Recheck art. 61 of the cooperative section at the next renewal"
     },
     {
       "id": "paid_leave_donated",
@@ -1958,11 +1962,13 @@
         "section": "Artigiana Art. 8"
       },
       "discriminant": "artisan_monthly (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for thirteenth_month_artisan_monthly in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.artigianato.monthly_extra_months",
+      "calculation": "src/ccnl_engine: extra_month.monthly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_monthly_ratei_text.py::test_the_months_of_the_driver"
+      ],
+      "remediation": "Recheck art. 8 of the craft section at the next renewal"
     },
     {
       "id": "travel_allowance_cooperative_regulation",

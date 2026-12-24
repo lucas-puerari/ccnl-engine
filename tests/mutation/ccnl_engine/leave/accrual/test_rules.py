@@ -360,6 +360,8 @@ def test_month_service_counts_the_working_days_of_a_six_day_week() -> None:
     )
 
     assert (service.served, service.working) == (20, 18)
+    # 16 days from Monday to Friday, less Thursday 12, of the 22 of March.
+    assert (service.weekdays, service.month_weekdays) == (15, 22)
 
 
 @pytest.mark.parametrize(

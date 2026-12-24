@@ -131,6 +131,7 @@ minimo contrattuale. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Art. 13 (Lavoro straordinario cc. 1 bis and 1 ter, Banca ore) and art. 63 E, PDF pages 38 to 40 and 89, on the page images. | corrected | The file had no rule on the banked overtime: a run with it was refused.<br>The file had no rule on the thermal cures: stated as an illness they were paid the percentages of the illness. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Art. 37 c. 2 and art. 38 on the second-level bonus, PDF page 54 on the page image, 55 and 56 on the text layer. | corrected | The productivity bonus never entered the TFR base, against the sixth item of the list. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Linee guida per forfettizzazione, letter A, PDF pages 116 and 117, on the page images. | corrected | No input stated the agreed pay of the trips: nothing kept it above the flat trasferta of the days. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Craft section art. 8, PDF page 111, and cooperative section art. 61 c. 1, PDF page 98, on the page images. | corrected | The ratei of the extra months could not be paid by the month in a craft firm.<br>A month served in part by the member of a cooperative matured by the threshold of 15 days, not by the hour. |
 
 ## Salary table
 

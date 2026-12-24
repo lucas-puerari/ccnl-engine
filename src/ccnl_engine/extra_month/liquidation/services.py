@@ -27,20 +27,15 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import (
-    absences_unknown,
-    window_days,
-)
+from ccnl_engine.extra_month.balance.models import absences_unknown, window_days
 from ccnl_engine.extra_month.balance.rules import with_weighted_balance
-from ccnl_engine.extra_month.leave_share import (
-    leave_share,
-    maternity_share,
-)
+from ccnl_engine.extra_month.leave_share import leave_share, maternity_share
 from ccnl_engine.extra_month.liquidation.weight.rules import (
     run_ratio,
     weighted_settlements,
 )
-from ccnl_engine.extra_month.parental.services import kind_non_accruing
+from ccnl_engine.extra_month.monthly.services import run_ratei
+from ccnl_engine.extra_month.parental.services import settled_kind_days
 from ccnl_engine.extra_month.qualification.services import (
     run_non_accruing_days,
     termination_settlements,
@@ -85,7 +80,8 @@ def run_settlements(
     Returns:
         The ratei of the extra months the run liquidates: on the regular run
         of the termination month, or on a termination run of that month
-        when its regular run is not closed; empty on any other run.  When
+        when its regular run is not closed; those of the month alone on a run
+        paid by consent (:func:`run_ratei`); empty on any other run.  When
         ``extra_month_settlements`` is ``None``, an extra-month run at or
         after the termination month of an extra month the run of that month
         liquidates raises
@@ -97,12 +93,13 @@ def run_settlements(
     run_id = run_identifier(request.run, month.year, month.month)
     period = request.employment_period
     ended_on = None if period is None else period.ended_on
+    monthly = run_ratei(request, ccnl)
     if ended_on is None or ended_on.year != run_id.year:
-        return ()
+        return monthly
     calendar = effective_calendar(ccnl, run_id.year, None)
     stated, unstated = window_days(request.opening_state.accrual.extra_month_windows)
     non_accruing = run_non_accruing_days(request, ccnl) | stated
-    own = kind_non_accruing(ccnl.parameters.parental_leave_accrual, request.events)
+    own = settled_kind_days(request, ccnl)
     settled = termination_settlements(
         calendar,
         period,
@@ -123,7 +120,7 @@ def run_settlements(
     if run_id.kind in _EXTRA_MONTHS:
         _check_not_settled(run_id, accruals, ended_on.month)
     if run_id.month != ended_on.month or not _pays_month(request, run_id, regular):
-        return ()
+        return monthly
     paid = _paid_early(request, ended_on.month, accruals)
     state = request.opening_state
     windows = state.accrual.extra_month_windows

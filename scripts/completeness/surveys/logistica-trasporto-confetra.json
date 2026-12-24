@@ -1125,6 +1125,50 @@
       "requirement_ids": [
         "paid_leave_time_bank"
       ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "artisan_monthly",
+      "clause": "Artigiana Art. 8",
+      "text": 0,
+      "page": 111,
+      "quote": "potranno erogare mensilmente i ratei relativi alle predette mensilità supplementari.",
+      "requirement_ids": [
+        "thirteenth_month_artisan_monthly"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "artisan_monthly",
+      "clause": "Artigiana Art. 8",
+      "text": 0,
+      "page": 111,
+      "quote": "potranno erogare mensilmente i ratei relativi alle predette mensilità supplementari.",
+      "requirement_ids": [
+        "fourteenth_month_artisan_monthly"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "cooperative_hourly_accrual",
+      "clause": "Sezione III Art. 61",
+      "text": 0,
+      "page": 98,
+      "quote": "le ferie e gli istituti differiti relativi a permessi, ROL, ex festività retribuite, 13ª mensilità, 14ª mensilità, TFR, matureranno per ogni ora comunque giustificata",
+      "requirement_ids": [
+        "paid_leave_cooperative_hourly_accrual"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "notice_job_search",
+      "clause": "Art. 36 c. 6",
+      "text": 0,
+      "page": 54,
+      "quote": "Durante la decorrenza del preavviso il lavoratore ha diritto di ottenere permessi (retribuiti nel caso di licenziamento) in ragione di 2 ore giornaliere o di 12 ore settimanali per la ricerca di altra occupazione.",
+      "requirement_ids": [
+        "paid_leave_notice_job_search"
+      ]
     }
   ],
   "exclusions": [

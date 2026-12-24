@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.ladder.rules import levels_for
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.working_time.overlap import rules as overlap
+from ccnl_engine.working_time.subsector.accrual.rules import hourly_leave, ratei_update
 from ccnl_engine.working_time.subsector.bands import band_applies, stated_subsector
 from ccnl_engine.working_time.subsector.validators import check_subsector
 
@@ -245,6 +246,8 @@ def _with_sector_rules(
         changed["hourly_divisor"] = rules.hourly_divisor_by_category[category]
     if rules is not None and rules.additional_months is not None:
         changed["additional_months"] = rules.additional_months
+    if rules is not None:
+        changed.update(ratei_update(parameters.accrual_rule, rules.accrual_by_hour))
     update: dict[str, object] = {
         "apprenticeship": tracks,
         "parameters": parameters.model_copy(update=changed),
@@ -262,15 +265,16 @@ def _own_work_rules(
 
     Returns:
         ``work`` with the sickness, injury, Sunday-holiday, trasferta,
-        time-supplement, notice, standby and crew rules of ``rules`` that are
-        set, the absence rules of ``category``, and the leave rules with the
-        flexibility of the sub-sector.
+        time-supplement, notice, standby, crew and monthly-ratei rules of
+        ``rules`` that are set, the absence rules of ``category``, and the
+        leave rules with the flexibility of the sub-sector.
     """
     absence = rules.absence_rules_by_category.get(category) if category else None
     leave = work.leave_rules
     flex = rules.leave_flexibility
     if flex is not None and leave is not None:
         leave = leave.model_copy(update={"flexibility": flex})
+    leave = hourly_leave(leave, rules.accrual_by_hour)
     own = {
         "sickness_rules": rules.sickness_rules,
         "sickness_rules_by_category": rules.sickness_rules_by_category or None,
@@ -281,8 +285,9 @@ def _own_work_rules(
         "notice": rules.notice,
         "standby_rules": rules.standby_rules,
         "crew_cover": rules.crew_cover,
+        "monthly_extra_months": rules.monthly_extra_months,
         "absence_rules": absence,
-        "leave_rules": None if flex is None else leave,
+        "leave_rules": leave,
     }
     update: dict[str, object] = {k: v for k, v in own.items() if v is not None}
     if rules.sickness_rules is not None:

@@ -25,6 +25,7 @@ from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
 from ccnl_engine.compensation.meal.inputs import MealIndennityEvent
 from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
+from ccnl_engine.extra_month.monthly.inputs import MonthlyRateiEvent
 from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.leave.study.inputs import StudyPermitEvent
@@ -100,6 +101,7 @@ WorkEvent = (
     | StudyPermitEvent
     | PieceworkEvent
     | AbsentTeammateEvent
+    | MonthlyRateiEvent
 )
 
 #: The classes of :data:`WorkEvent`, for ``isinstance`` checks.
@@ -145,4 +147,5 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     StudyPermitEvent,
     PieceworkEvent,
     AbsentTeammateEvent,
+    MonthlyRateiEvent,
 )

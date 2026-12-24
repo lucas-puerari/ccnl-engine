@@ -612,6 +612,23 @@
       "remediation": "Look for art. 45 of the CCNL of 1 March 1991, cited by arts. 37 and 61: it could settle the TFR base. Recheck arts. 37, 45 and 61 at the next renewal. Read here: 14 payments a year, and in the TFR; the other readings and their amounts are in the provenance of the allowance"
     },
     {
+      "id": "fourteenth_month_artisan_monthly",
+      "institute": "fourteenth_month",
+      "variant": "artisan_monthly",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Art. 8"
+      },
+      "discriminant": "artisan_monthly",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.artigianato.monthly_extra_months",
+      "calculation": "src/ccnl_engine: extra_month.monthly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_monthly_ratei_text.py::test_the_months_of_the_staff"
+      ],
+      "remediation": "Recheck art. 8 of the craft section at the next renewal"
+    },
+    {
       "id": "fourteenth_month_june_and_prorated",
       "institute": "fourteenth_month",
       "variant": "june_and_prorated",
@@ -951,6 +968,23 @@
       "remediation": "Recheck at the next renewal."
     },
     {
+      "id": "paid_leave_cooperative_hourly_accrual",
+      "institute": "paid_leave",
+      "variant": "cooperative_hourly_accrual",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione III Art. 61"
+      },
+      "discriminant": "cooperative_hourly_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.cooperazione_soci.accrual_by_hour",
+      "calculation": "src/ccnl_engine: working_time.subsector.accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_cooperative_accrual_text.py::test_the_month_of_the_staff"
+      ],
+      "remediation": "Recheck art. 61 of the cooperative section at the next renewal"
+    },
+    {
       "id": "paid_leave_gender_violence",
       "institute": "paid_leave",
       "variant": "gender_violence",
@@ -1004,6 +1038,24 @@
         "tests/knowledge/ccnl_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_increments_of_a_plan_hire"
       ],
       "remediation": "Recheck at the next renewal."
+    },
+    {
+      "id": "paid_leave_notice_job_search",
+      "institute": "paid_leave",
+      "variant": "notice_job_search",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 36 c. 6"
+      },
+      "discriminant": "notice_job_search",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[False]",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[True]"
+      ],
+      "remediation": "Recheck art. 36 c. 6 and art. 61 c. 3 at the next renewal. The hours of a dismissal leave the pay of the month whole; those of a resignation are deducted at 1/168"
     },
     {
       "id": "paid_leave_rol_annual",
@@ -1627,6 +1679,23 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "'Precedente normativa sull'indennità di anzianità', magazzini generali and industria del freddo (pp. 129-131): thirtieths of the pay for each year of service. L. 297/1982 art. 5 c. 1 computes the indemnity on the day the law came into force and cumulates it with the TFR, and c. 5 let the reduced measures of the collective agreements scale the yearly quota until 31 December 1989: both are inside the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes them again"
+    },
+    {
+      "id": "thirteenth_month_artisan_monthly",
+      "institute": "thirteenth_month",
+      "variant": "artisan_monthly",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Art. 8"
+      },
+      "discriminant": "artisan_monthly",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.artigianato.monthly_extra_months",
+      "calculation": "src/ccnl_engine: extra_month.monthly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_monthly_ratei_text.py::test_the_months_of_the_staff"
+      ],
+      "remediation": "Recheck art. 8 of the craft section at the next renewal"
     },
     {
       "id": "thirteenth_month_november_and_prorated",

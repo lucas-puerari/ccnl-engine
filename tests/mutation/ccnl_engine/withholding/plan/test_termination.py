@@ -61,10 +61,10 @@ def test_vertical_work_projects_only_worked_regular_and_extra_months() -> None:
     slots = tuple(s for s in schedule.slots if s.run.month in {1, 2, 6, 12})
     pattern = WorkPattern(months=frozenset({1, 6}))
     chain = MonthlyPayChain(base=Decimal(1000), seniority=Decimal(0), allowances=())
-    assert _slot_fraction(slots[1], None, DEFAULT_MONTH_ACCRUAL_RULE, pattern) == 0
-    assert _slot_fraction(slots[2], None, DEFAULT_MONTH_ACCRUAL_RULE, pattern) == 1
+    assert _slot_fraction(slots[1], None, DEFAULT_MONTH_ACCRUAL_RULE, pattern, {}) == 0
+    assert _slot_fraction(slots[2], None, DEFAULT_MONTH_ACCRUAL_RULE, pattern, {}) == 1
     assert (
-        _slot_fraction(slots[-1], None, DEFAULT_MONTH_ACCRUAL_RULE, pattern)
+        _slot_fraction(slots[-1], None, DEFAULT_MONTH_ACCRUAL_RULE, pattern, {})
         == Decimal(2) / 12
     )
     assert upcoming_recurring_gross(chain, slots, pattern=pattern) == Decimal("4166.67")

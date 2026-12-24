@@ -8,6 +8,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
+from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.period.context.request.chain import base_chain
 
 if TYPE_CHECKING:
@@ -38,15 +39,19 @@ def bank_pay_change(ctx: RunContext) -> Decimal:
 
     Returns:
         The monthly pay of the last 31 December less the one of the run, zero
-        for a bank paid at the current pay or without a bank.
+        without hours carried into the year or for a bank paid at the current
+        pay.
     """
     work = ctx.contract.ccnl.work_rules
     rules = None if work is None else work.leave_rules
     bank = None if rules is None else rules.banked_overtime
-    if bank is None or not bank.year_end_pay:
-        return Decimal(0)
     contract = ctx.contract
-    then = replace(
-        contract.tctx, competence=date(contract.tctx.competence.year - 1, 12, 31)
+    year = contract.tctx.competence.year
+    carried = any(
+        balance.bucket is LeaveBucket.BANCA_ORE and balance.year < year
+        for balance in ctx.opening.accrual.leave.unsettled()
     )
+    if bank is None or not bank.year_end_pay or not carried:
+        return Decimal(0)
+    then = replace(contract.tctx, competence=date(year - 1, 12, 31))
     return _monthly(ctx, replace(contract, tctx=then)) - _monthly(ctx, contract)

@@ -10675,7 +10675,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "0c11151863fad38c249be08ff3141918da8b4ab26d052f238e13e2b6eab0047b",
+    "source_hash": "cf4f4355deec4d4af988a64e995fefceff3a1e88c8045f1122f0476010238c87",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13306,6 +13306,32 @@
               }
             }
           }
+        },
+        "monthly_extra_months": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "111",
+            "section": "Sezione artigiana, art. 8",
+            "quote": "le aziende artigiane, previo consenso reso per iscritto del lavoratore interessato, potranno erogare mensilmente i ratei relativi alle predette mensilità supplementari"
+          },
+          "transformation": "One MonthlyRateiEvent for each month the written consent is in force: the month pays its rateo of the 13th and of the 14th, the extra month and the end of the employment only the others. The consent 'potrà essere revocato dal lavoratore in qualsiasi momento': the months without the event go back to the extra month.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T04:07:33Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T04:07:33Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-ratei"
+          }
         }
       },
       "cooperazione_soci": {
@@ -13418,6 +13444,32 @@
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members"
             }
+          }
+        },
+        "accrual_by_hour": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "98",
+            "section": "Sezione terza, art. 61 c. 1",
+            "quote": "Successivamente al 1° gennaio 2025 le ferie e gli istituti differiti relativi a permessi, ROL, ex festività retribuite, 13ª mensilità, 14ª mensilità, TFR, matureranno per ogni ora comunque giustificata in virtù delle previsioni di Legge e di CCNL"
+          },
+          "transformation": "The hours of a week are spread evenly from Monday to Friday: a month served in part matures the share of those days, in place of the threshold of 15 days of arts. 18, 19 and 24. An absence justified by the law or the CCNL matures; one that is not is stated with suspends_accrual. The TFR follows the pay of the month as for everyone. Read for the member of the cooperative, the only sub-sector the file has for this section; its field of application ('tutti gli organismi economici cooperativi') may reach the employees who are no members.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T04:07:33Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T04:07:33Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-ratei"
           }
         }
       }
@@ -15037,6 +15089,29 @@
         ],
         "findings": [
           "No input stated the agreed pay of the trips: nothing kept it above the flat trasferta of the days."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-ratei",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Craft section art. 8, PDF page 111, and cooperative section art. 61 c. 1, PDF page 98, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.artigianato.monthly_extra_months",
+          "work_rules.subsector_rules.cooperazione_soci.accrual_by_hour"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The ratei of the extra months could not be paid by the month in a craft firm.",
+          "A month served in part by the member of a cooperative matured by the threshold of 15 days, not by the hour."
         ]
       }
     ],

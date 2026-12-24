@@ -82,6 +82,7 @@ from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 from ccnl_engine.employment.spell.models import EmploymentSpell
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import WorkEvent
+from ccnl_engine.extra_month.monthly.inputs import MonthlyRateiEvent
 from ccnl_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
@@ -227,6 +228,7 @@ _EVENTS: dict[type, WorkEvent] = {
             live_in_charged=True,
             live_in_value=Decimal("150.00"),
         ),
+        MonthlyRateiEvent(_DAY),
         DisciplinaryFineEvent(_DAY, Decimal("12.50"), unjustified_absence=True),
         HardshipWorkEvent(
             _DAY, Decimal(8), ("galleria_fronte",), {"galleria_fronte": Decimal("0.4")}

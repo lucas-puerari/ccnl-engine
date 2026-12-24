@@ -171,6 +171,7 @@ class CCNLWorkRules(BaseModel):
     ``absence_fine_cap`` that of the fine for an unjustified absence by its days;
     ``damage_charge`` what the worker is charged for a damage;
     ``thermal_cure`` the sick pay of a cycle of thermal cures;
+    ``monthly_extra_months`` the clause on the 13th and 14th paid by the month;
     ``union_dues`` the share of the base salary withheld on a signed
     delegation; ``hire_cohorts`` the rules the workers hired by a day keep
     (Commercio, agenzie di scommesse protocol arts. 5, 6 and 9);
@@ -227,6 +228,7 @@ class CCNLWorkRules(BaseModel):
     absence_fine_cap: AbsenceFineCap | None = None
     damage_charge: DamageCharge | None = None
     thermal_cure: ThermalCure | None = None
+    monthly_extra_months: RuleProvenance | None = None
     union_dues: UnionDues | None = None
     paid_training: PaidTraining | None = None
     study_permits: StudyPermits | None = None

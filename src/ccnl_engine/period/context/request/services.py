@@ -26,6 +26,7 @@ from ccnl_engine.employment.full_time.rules import with_contract_full_time
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.employment.lodging.rules import lodging_fringe
 from ccnl_engine.extra_month.liquidation.services import run_settlements
+from ccnl_engine.extra_month.monthly.services import paid_days
 from ccnl_engine.extra_month.offset.services import offset_fourteenth
 from ccnl_engine.extra_month.qualification.services import month_accrual_rule
 from ccnl_engine.extra_month.services import run_accrual, run_fraction
@@ -181,6 +182,7 @@ def build_context(
         request.work_pattern,
         contract.ccnl.parameters.fourteenth_prior_extra_offset,
         request.prior_extra_month_amount,
+        paid_days(request),
     )
     accrual = run_accrual(request, contract.ccnl, competence)
     regular_chain = chain
