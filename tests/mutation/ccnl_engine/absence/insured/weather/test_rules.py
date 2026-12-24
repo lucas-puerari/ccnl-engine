@@ -10,6 +10,7 @@ import pytest
 from ccnl_engine.absence.insured.weather.rules import hour_pay, month_hours
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.compensation.hourly.models import HourlyPercentage
 from ccnl_engine.compensation.models import Allowance
 
 
@@ -38,6 +39,25 @@ def _allowance(code: str, **fields: object) -> Allowance:
     return Allowance.model_validate(
         {"code": code, "description": code, "monthly": zero} | fields
     )
+
+
+def test_a_percentage_out_of_the_tfr_stays_out_of_its_hour() -> None:
+    """10 an hour and 20% of it, which the TFR does not count: 12 and 10."""
+    rate = {
+        "periods": [{"valid_from": "2025-01-01", "valid_until": None, "value": "0.20"}]
+    }
+    percentage = HourlyPercentage.model_validate({
+        "code": "THIRD",
+        "description": "terzo elemento",
+        "rate": rate,
+        "settlement": "cash",
+        "tfr_relevant": False,
+        "provenance": {"status": "derived", "transformation": "a synthetic clause"},
+    })
+    chain = MonthlyPayChain(base=Decimal(1000), seniority=Decimal(0), allowances=())
+    day = date(2026, 3, 27)
+    assert hour_pay(chain, (percentage,), Decimal(100), day) == Decimal(12)
+    assert hour_pay(chain, (percentage,), Decimal(100), day, in_tfr=True) == 10
 
 
 def test_the_hour_holds_the_cash_and_the_tfr_less_of_it() -> None:
