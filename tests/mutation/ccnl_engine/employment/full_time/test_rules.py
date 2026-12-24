@@ -23,12 +23,13 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.employment.full_time.rules import part_time_ratio
+from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
 from ccnl_engine.inputs import (
     ContributableHours,
     Permanent,
     SharedWeeklyHours,
     WeeklyHours,
+    WorkPattern,
 )
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
@@ -142,3 +143,33 @@ def test_the_part_time_ratio(
     )
 
     assert part_time_ratio(cast("PeriodCalculationRequest", request)) == ratio
+
+
+def _week(*hours: int) -> WorkPattern:
+    return WorkPattern(weekday_hours=tuple(Decimal(h) for h in hours))
+
+
+@pytest.mark.parametrize(
+    ("pattern", "week_days", "vertical"),
+    [
+        (None, None, False),
+        (_week(4, 4, 4, 4, 4, 0, 0), None, False),
+        (_week(4, 4, 4, 4, 4, 0, 0), 5, False),
+        (_week(4, 4, 4, 4, 4, 0, 0), 6, True),
+        (_week(4, 4, 4, 4, 4, 4, 0), 6, False),
+        (_week(4, 4, 4, 4, 4, 4, 0), 5, False),
+        (_week(0, 5, 5, 5, 5, 4, 0), None, False),
+        (_week(8, 8, 4, 4, 0, 0, 0), None, True),
+        (WorkPattern(months=frozenset({1, 2})), None, True),
+        (
+            WorkPattern(_week(4, 4, 4, 4, 4, 0, 0).weekday_hours, frozenset({1, 2})),
+            None,
+            True,
+        ),
+    ],
+)
+def test_fewer_days_or_months_are_a_vertical_part_time(
+    pattern: WorkPattern | None, week_days: int | None, *, vertical: bool
+) -> None:
+    """Hours on all the days of the full-time week, five unless stated, are not."""
+    assert is_vertical(pattern, week_days) is vertical

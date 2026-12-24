@@ -1,0 +1,97 @@
+"""The limit of the absences of a month, from the hourly terms of the run."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted, touched
+from ccnl_engine.absence.month.policies import day_quota, hours_left
+from ccnl_engine.absence.part_time.hours.rules import days_worked, own_week
+from ccnl_engine.absence.policies import day_base
+from ccnl_engine.types import present
+
+if TYPE_CHECKING:
+    from collections.abc import Collection, Iterable
+    from datetime import date
+
+    from ccnl_engine.absence.inputs import AbsenceEvent
+    from ccnl_engine.absence.models import AbsenceRules
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+
+__all__ = ["month_limit"]
+
+
+def _day_of(
+    terms: HourlyTerms, rules: AbsenceRules, day: date, rate: Decimal
+) -> tuple[Decimal | None, Decimal]:
+    """Return the hours of a day of the worker and what it is paid.
+
+    Returns:
+        ``daily_hours`` at his ratio for a CCNL that deducts by the hour; the
+        mean of the days of a vertical part time that states them, at the rate
+        of its hours; otherwise no hours and the daily quota.
+    """
+    quota = day_quota(day_base(day, terms, rules), rules, day)
+    if rules.daily_divisor_method is DailyDivisorMethod.BY_HOURLY:
+        return present(rules.daily_hours) * terms.day_share, quota
+    week = own_week(terms)
+    if week is None or not terms.vertical:
+        return None, quota
+    hours = sum(week, Decimal(0)) / sum(1 for h in week if h)
+    return hours, hours * rate
+
+
+def month_limit(
+    absences: Collection[AbsenceEvent],
+    amounts: tuple[Decimal, ...],
+    terms: HourlyTerms,
+    rules: AbsenceRules,
+    month: tuple[date, ...],
+    absent: frozenset[date],
+    *,
+    rate: Decimal,
+    divided: Decimal,
+    cap: Decimal,
+) -> MonthLimit:
+    """Return the most the absences of the month deduct.
+
+    Args:
+        absences: The unpaid absences without the caller's rate.
+        amounts: What each deducts at the quota of the CCNL.
+        terms: The hourly terms of the run.
+        rules: The verified absence rule of the CCNL.
+        month: The days of the employed span of the month.
+        absent: The days the absences of the month hold whole.
+        rate: What an hour of absence deducts.
+        divided: Pay of the run the quotas divide.
+        cap: Pay of the run.
+
+    Returns:
+        The limit, on the days of the divisor or on the hours of the worker.
+    """
+    method = rules.daily_divisor_method
+    first = next(iter(absences)).event_date
+    hours, quota = _day_of(terms, rules, first, rate)
+
+    def count(days: Iterable[date]) -> Decimal | int:
+        return days_worked(days, terms, method, hours)
+
+    left = count(set(month) - absent)
+    worked = count(set(month) - touched(absences, absent, month))
+    of_hours = hours_deducted(absences, amounts)
+    if method is DailyDivisorMethod.BY_HOURLY:
+        others = absent - {day for event in absences for day in event.days}
+        left = worked = hours_left(count(set(month) - others), absences, present(hours))
+        of_hours = Decimal(0)
+    return MonthLimit(
+        pay=divided,
+        quota=quota,
+        month=count(month),
+        left=left,
+        worked=worked,
+        hours=of_hours,
+        per_day=rules.quota_per_absent_day,
+        cap=cap,
+    )

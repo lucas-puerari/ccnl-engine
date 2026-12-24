@@ -137,6 +137,19 @@ def test_the_days_not_known_count_as_sick(
     assert vertical_beyond(treatment, july.ended_on, known_from) is past
 
 
+@pytest.mark.parametrize(("week_days", "past"), [(None, None), (5, None), (6, False)])
+def test_hours_on_every_day_of_the_week_are_no_vertical_part_time(
+    week_days: int | None, *, past: bool | None
+) -> None:
+    """Five days of a week of five keep the 180 days; five of six do not."""
+    july = SicknessEpisode("july", date(2026, 7, 8), date(2026, 7, 10))
+    treatment = _treatment(july, ())
+    pattern = WorkPattern(weekday_hours=(Decimal(4),) * 5 + (_OFF,) * 2)
+    treatment = replace(treatment, worker=_worker(pattern, week_days))
+
+    assert vertical_beyond(treatment, july.ended_on) is past
+
+
 def test_a_serious_illness_keeps_the_calendar_count() -> None:
     """Arts. 196-197: the aspettativa of a serious illness is not converted."""
     serious = SicknessEpisode(

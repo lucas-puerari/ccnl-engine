@@ -147,8 +147,8 @@ class WorkPattern:
     """How the contracted hours are spread over the week and the year.
 
     A horizontal part time needs no pattern: :class:`WeeklyHours` below the
-    full time scale every month.  A pattern states a vertical or mixed part
-    time (D.Lgs. 81/2015 art. 5 c. 2): the hours of each day of the week,
+    full time scale every month; the hours of its days price their absences.
+    Of a vertical or mixed one (D.Lgs. 81/2015 art. 5 c. 2) it states the hours,
     and the months of the year the worker works.  In a month the worker
     works the pay is the weekly-hours ratio of a horizontal part time; a
     month outside :attr:`months` pays nothing and accrues no extra-month

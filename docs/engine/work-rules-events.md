@@ -470,9 +470,15 @@ unpaid absences of the run together, those without `hourly_rate`:
 - **The day of a part-timer is a quota of the pay at his hours.** D.Lgs. 81/2015
   art. 7 c. 2 proportions the pay; Commercio art. 88 prints the 26th of it, most
   texts do not name the day of a part-timer and there it is the reading of the
-  engine. It holds for a horizontal part time. Without `Employment.work_pattern`
-  the run computes and adds the notice `part_time_day_taken_as_horizontal`; with
-  a pattern the day is refused, as fewer days are each worth more.
+  engine. It holds for a horizontal part time: `Employment.work_pattern` with
+  hours on every day of the full-time week. Without a pattern the run computes
+  and adds the notice `part_time_day_taken_as_horizontal`; with months, or hours
+  on fewer days, the day is refused, as each is worth more.
+- **A CCNL that deducts by the hour leaves a day worked its hours**, those of
+  `WorkPattern.weekday_hours`. Termali, 20 hours of 40, April 2026: 84 hours
+  absent of 88 leave the four worked at the hourly quota. When a part-timer does
+  not state them, each day has the same hours and absences above half of the pay
+  add the notice `part_time_day_hours_taken_as_even`.
 - **The divisor can depend on the section of the employer.** In the CCNL
   Logistica a day is 1/22 of the month (art. 61 c. 3) and 1/26 for the firms of
   Sezione seconda (art. 73 c. 5). When the run needs it and
@@ -496,9 +502,8 @@ Limits:
 - in a month with fewer payable days than the divisor the days worked are
   paid more than their quota. February 2026 has 24 Mondays to Saturdays: 23
   days of absence leave 3/26 for the one day worked, 24 leave nothing;
-- a part-time worker deducted by the hour, or on a vertical pattern
-  (`Employment.work_pattern`), has only the pay as a limit: a day worked can
-  stay unpaid in a month with more hours than the divisor;
+- beside a sickness or a leave, a CCNL that deducts by the day counts the days
+  of a vertical part time as those of the full-time week;
 - with a week of six days at 1/22 (Logistica, travelling staff), in a month of
   24 payable days or more and between half and about two thirds of it, the
   days worked are paid a little less than one quota each: in July 2026 14 days

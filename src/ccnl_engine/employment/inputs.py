@@ -97,7 +97,7 @@ class Employment:
             for PAR hours from 18 or 21 (Federmeccanica art. 5).
         rota: Rota of a security guard (``5+1``, ``6+1+1``, ``5+2``), for a CCNL that
             sets the ferie by rota (FEDERDAT art. 89); ``None`` the default days.
-        work_pattern: Vertical or mixed part time: the hours of each day of the week,
+        work_pattern: How a part time is spread: the hours of each day of the week,
             summing to ``weekly_hours`` (which they state when omitted), and the
             months of the year the worker works: the others pay no monthly pay and
             accrue no extra-month rateo.  ``None``: horizontal or full time all year.

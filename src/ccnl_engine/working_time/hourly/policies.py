@@ -70,6 +70,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.models import Level
+    from ccnl_engine.employment.fact.inputs import WorkPattern
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.working_time.category.models import CategoryPremiums
     from ccnl_engine.working_time.models import TimeSupplements
@@ -98,8 +99,10 @@ class HourlyTerms:
         full_time_weekly_hours: Full-time week, when stated.
         tfs: Whether the worker is under the TFS, without a TFR.
         part_time, apprentice: Whether the employment is one.
-        vertical: Whether a work pattern is stated: a day of the worker is not
-            one of the days of the full-time month.
+        day_share: Weekly hours of a part-timer over the full-time ones, else 1.
+        pattern: Hours of each weekday and months worked, when stated.
+        vertical: Whether they are of a vertical or mixed part time, whose day
+            is not one of the days of the full-time month.
         work_province: ISO 3166-2:IT province of work, when stated.
         ruleset, version: Ruleset identifier of the CCNL, and its version.
         by_category: The premiums of each category, when it is not known.
@@ -120,6 +123,8 @@ class HourlyTerms:
     full_time_weekly_hours: Decimal | None = None
     part_time: bool = False
     vertical: bool = False
+    day_share: Decimal = Decimal(1)
+    pattern: WorkPattern | None = None
     apprentice: bool = False
     work_province: str | None = None
     ruleset: str = "ccnl"

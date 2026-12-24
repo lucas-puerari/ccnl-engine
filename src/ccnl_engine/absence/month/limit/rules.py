@@ -39,7 +39,8 @@ class MonthLimit:
     Attributes:
         pay: Pay of the month the quotas divide.
         quota: Pay of one payable day.
-        month: Payable days of the employed span of the month.
+        month: Payable days of the employed span of the month, in days of the
+            worker when his hours are known.
         left: Payable days no absence holds whole; the hours worked in days for
             a CCNL that deducts by the hour.
         worked: Payable days no absence touches; there ``left`` again.
@@ -51,7 +52,7 @@ class MonthLimit:
 
     pay: Decimal
     quota: Decimal
-    month: int
+    month: Decimal | int
     left: Decimal | int
     worked: Decimal | int
     hours: Decimal

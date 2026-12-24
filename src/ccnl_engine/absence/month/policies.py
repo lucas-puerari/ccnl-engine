@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.inputs import AbsenceEvent
     from ccnl_engine.absence.models import AbsenceRules
     from ccnl_engine.absence.policies import AbsenceQuota
-    from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
+    from ccnl_engine.working_time.hourly.policies import HourlyBase
 
 __all__ = ["FIVE_DAY_WEEK", "day_quota", "five_day_notice", "hours_left"]
 
@@ -32,41 +32,30 @@ __all__ = ["FIVE_DAY_WEEK", "day_quota", "five_day_notice", "hours_left"]
 FIVE_DAY_WEEK = "absence_week_of_five_twenty_sixths"
 
 
-def day_quota(
-    base: HourlyBase,
-    rules: AbsenceRules,
-    terms: HourlyTerms,
-    day: date,
-    *,
-    in_days: bool,
-) -> Decimal:
+def day_quota(base: HourlyBase, rules: AbsenceRules, day: date) -> Decimal:
     """Return the pay of one payable day the limit leaves to a day worked.
 
     Args:
         base: The pay a day of absence divides
             (:func:`~ccnl_engine.absence.policies.day_base`).
         rules: The verified absence rule of the CCNL.
-        terms: The hourly terms of the run.
         day: A day of the month.
-        in_days: Whether an absence of the month is stated in working days.
 
     Returns:
         The daily quota, ``daily_hours`` at the hourly one for a CCNL that
-        deducts by the hour; zero, so that the pay alone limits the absences,
-        for a part-timer there, or whose absences are all stated in hours.
+        deducts by the hour: the pay of a part-timer has them at his ratio.
     """
     method = rules.daily_divisor_method
-    by_hour = method is DailyDivisorMethod.BY_HOURLY
-    if terms.part_time and (by_hour or not in_days):
-        return Decimal(0)
-    if by_hour:
+    if method is DailyDivisorMethod.BY_HOURLY:
         return base.monthly / base.divisor * present(rules.daily_hours)
     if method is DailyDivisorMethod.BY_MONTH_HOURS:
         return base.monthly / month_working_days(day)
     return base.monthly / DAILY_DIVISORS[method]
 
 
-def hours_left(days: int, absences: Iterable[AbsenceEvent], hours: Decimal) -> Decimal:
+def hours_left(
+    days: Decimal | int, absences: Iterable[AbsenceEvent], hours: Decimal
+) -> Decimal:
     """Return the days worked in a month whose absences are stated in hours.
 
     Args:

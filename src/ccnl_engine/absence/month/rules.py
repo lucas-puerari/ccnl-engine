@@ -149,7 +149,7 @@ def month_method(
 
 
 def deduction_limit(
-    pay: Decimal, quota: Decimal, left: Decimal | int, month: int
+    pay: Decimal, quota: Decimal, left: Decimal | int, month: Decimal | int
 ) -> Decimal:
     """Return the most the absences of a month deduct.
 

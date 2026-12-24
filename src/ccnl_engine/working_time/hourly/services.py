@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.employment.full_time.rules import part_time_ratio
+from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
 from ccnl_engine.types import present
 from ccnl_engine.variable_pay.commission.window.rules import Window
 from ccnl_engine.variable_pay.reflection.services import run_commission
@@ -66,7 +66,9 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         roles=request.roles,
         full_time_weekly_hours=full_time,
         part_time=weekly is not None and full_time is not None and weekly < full_time,
-        vertical=request.work_pattern is not None,
+        day_share=part_time_ratio(request) or Decimal(1),
+        vertical=is_vertical(request.work_pattern, request.full_time_week_days),
+        pattern=request.work_pattern,
         apprentice=isinstance(request.contract_type, Apprentice),
         work_province=request.work_province,
         ruleset=f"ccnl/{ccnl.meta.ccnl_id}" if ruleset is None else ruleset.id,

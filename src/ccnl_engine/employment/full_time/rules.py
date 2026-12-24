@@ -1,4 +1,4 @@
-"""The full-time week of an employment, and the part-time ratio it gives.
+"""The full-time week of an employment, its part-time ratio and its days.
 
 The non-convivente is paid by the hour (table C of the CCNL of 28 October
 2025, "valori orari"); the bundle states the minimum as the pay of its full
@@ -27,10 +27,14 @@ from ccnl_engine.employment.fact.inputs import WeeklyHours
 from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 
 if TYPE_CHECKING:
+    from ccnl_engine.employment.fact.inputs import WorkPattern
     from ccnl_engine.period.context.agreement.services import RunContract
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["part_time_ratio", "with_contract_full_time"]
+__all__ = ["is_vertical", "part_time_ratio", "with_contract_full_time"]
+
+#: Days of the full-time week when the request does not state them.
+_WEEK_DAYS = 5
 
 
 def part_time_ratio(request: PeriodCalculationRequest) -> Decimal | None:
@@ -44,6 +48,26 @@ def part_time_ratio(request: PeriodCalculationRequest) -> Decimal | None:
     if weekly is None or full is None or weekly.value >= full.value:
         return None
     return Decimal(weekly.value) / Decimal(full.value)
+
+
+def is_vertical(pattern: WorkPattern | None, week_days: int | None) -> bool:
+    """Return whether a work pattern is that of a vertical or mixed part time.
+
+    Args:
+        pattern: The stated pattern, ``None`` without one.
+        week_days: Days of the full-time week, five when not stated.
+
+    Returns:
+        True for a pattern that states the months worked, or hours on fewer
+        days than the full-time week; false for fewer hours on all its days, a
+        horizontal part time, and without a pattern.
+    """
+    if pattern is None:
+        return False
+    hours = pattern.weekday_hours
+    if pattern.months is not None or hours is None:
+        return True
+    return sum(1 for h in hours if h) < (week_days or _WEEK_DAYS)
 
 
 def with_contract_full_time(
