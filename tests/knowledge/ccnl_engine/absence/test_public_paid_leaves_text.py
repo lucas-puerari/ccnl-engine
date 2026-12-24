@@ -42,6 +42,7 @@ from ccnl_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
     GenderViolenceLeaveEvent,
+    HourlyParentalLeaveEvent,
     LeaveHours,
     MaternityLeaveEvent,
     NursingRestEvent,
@@ -203,7 +204,20 @@ _BY_LAW = {
         tuple(LeaveHours(day, Decimal(2)) for day in _WEEK), _BORN
     ),
 }
-_BY_CLAUSE = {"parental": _parental(25), "child-sickness": _child(25)}
+_BY_CLAUSE = {
+    "parental": _parental(25),
+    # Two half days, of the six hours the agreements count for one.
+    "parental-by-the-hour": HourlyParentalLeaveEvent(
+        tuple(LeaveHours(day, Decimal(3)) for day in _WEEK[:2]),
+        _BORN,
+        ParentalLeaveTaken(25, 25, 0),
+        Decimal(6),
+        protection_ended_on=date(2025, 9, 1),
+        topped_up_days_before=Decimal(25),
+        local_hourly_agreement=False,
+    ),
+    "child-sickness": _child(25),
+}
 _WHOLE = [
     *((ccnl, name, event) for ccnl in _ALL for name, event in _BY_LAW.items()),
     *((ccnl, name, event) for ccnl in _POSTS for name, event in _BY_CLAUSE.items()),
