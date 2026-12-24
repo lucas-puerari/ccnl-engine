@@ -2028,7 +2028,7 @@
           "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
           "quote": "La retribuzione dei lavoratori extra e di surroga di cui all’art. 164 e, in particolare, il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore di cui al comma 3 dello stesso art., è fissato nella seguente misura."
         },
-        "note": "The caller selects the role extra and the level. All-inclusive (art. 164 c. 3 of the 2018 text, PDF p. 120): 'comprensivo degli effetti derivanti da tutti gli istituti economici diretti ed indiretti, determinati per contratto nazionale e/o aziendale e/o territoriale, ivi compresi i ratei di tredicesima e quattordicesima mensilità, nonché di trattamento di fine rapporto'. Sickness, injury and maternity: art. 164 c. 3 has the hour include 'tutti gli istituti economici [...] determinati per contratto nazionale', art. 190 gives the waiting days and the top-up to 'il lavoratore' and neither names the other. General criterion, the reading more favourable to the worker: this staff has the waiting days and the top-ups on top of the hour. The reading not taken: the hour pays them, and an extra of level 4 sick from 8 to 14 June 2026 has 195.31 of waiting days less, and no top-up of the INPS indemnity.",
+        "note": "The caller selects the role extra and the level. All-inclusive (art. 164 c. 3 of the 2018 text, PDF p. 120): 'comprensivo degli effetti derivanti da tutti gli istituti economici diretti ed indiretti, determinati per contratto nazionale e/o aziendale e/o territoriale, ivi compresi i ratei di tredicesima e quattordicesima mensilità, nonché di trattamento di fine rapporto'. Sickness, injury and maternity: art. 164 c. 3 has the hour include 'tutti gli istituti economici [...] determinati per contratto nazionale', art. 190 gives the waiting days and the top-up to 'il lavoratore' and neither names the other. General criterion, the reading more favourable to the worker: this staff has the waiting days and the top-ups on top of the hour. The reading not taken: the hour pays them, and an extra of level 4 sick from 8 to 14 June 2026 has 195.31 of waiting days less. Art. 104 (PDF p. 90) hires this staff 'per una durata non superiore a tre giorni' and nothing is due after the term (D.L. 463/1983 art. 5 c. 2), so in one hiring the two readings differ by two days at most, 130.21, and only for a sickness longer than five days (art. 190 c. 3).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -7405,7 +7405,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "ea970e5e456a889411b48f9da28e10aa14999ddfc9524f9ed346304ce44c7e3e",
+    "source_hash": "69013a0c41b374b7e88955b77c00492ed2df9b6320736c10d28987360c45df02",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11031,7 +11031,7 @@
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Whether the extra and surroga staff has the waiting days and the top-ups of the CCNL in a sickness: arts. 164 c. 3 (PDF pp. 119-120) and 190 c. 3 (p. 134) of the CCNL of 8 February 2018, on the page images.",
+        "scope": "Whether the extra and surroga staff has the waiting days and the top-ups of the CCNL in a sickness: arts. 104 (PDF p. 90), 164 c. 3 (pp. 119-120) and 190 c. 3 (p. 134) of the CCNL of 8 February 2018, on the page images.",
         "independence": "same_process",
         "checked": [
           "parameters.hourly_pay"
