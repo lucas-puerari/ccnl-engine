@@ -48,7 +48,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/afam-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "ddd0ec2f6549c3900b21d1f33657166c659b05a756c5ab13bc459369413062dc",
+      "source_hash": "decfb8fab93f9a374e1879f23aa4dc0a5638ba278c22b0f16a27642668e87421",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/afam-aran.json.gz"
@@ -677,7 +677,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-area-sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "ded1d55da41d68afecc217014d1e1cf2bea330e6272c2318b7459b6fcce8852b",
+      "source_hash": "39088f6c54e0cef67545f5a8bd5078dc2f66e90c3eb9ac08f0b529cb1c968b46",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-area-sanita-aran.json.gz"
@@ -694,7 +694,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-medico-veterinaria-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "065b35dbbd9d633497ca686e2a830fe5fbf1c62becb9a4d750f9aff0d897ab17",
+      "source_hash": "393d08cb13fb3738d4d44dd1659554123b3feddc6b84d6a1c91061ca64ef6da3",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json.gz"
@@ -1020,7 +1020,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/forze-polizia-ordinamento-civile",
       "ruleset_version": "2026.2",
-      "source_hash": "f47a1a4a87f786ae03472fe45034df71ecf5dd397442ebbeba649bd3e35096aa",
+      "source_hash": "61e8c3456b41b5dae77243f9cbe03582271513f4cfec77e6bc893513be20e7e4",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/forze-polizia-ordinamento-civile.json.gz"
@@ -1241,7 +1241,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/istruzione-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "3c149617256bb1a694479712cdcbe26a977a248d9d291392a2a1aa354f27db65",
+      "source_hash": "b764b52c1b59b176569ef380864a4aceda63ca36c84356e6d59fdb2a88434a2d",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/istruzione-ricerca-aran.json.gz"

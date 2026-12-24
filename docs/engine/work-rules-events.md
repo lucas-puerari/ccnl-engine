@@ -219,20 +219,20 @@ daily rests of the first year are hours of work for the pay (art. 39 c. 2).
 | Extraordinary (art. 42 c. 5) | the last fixed pay, within the ceiling | on what is paid | none | on what is paid |
 
 A day without any pay leaves the TFS and TFR base: INPS messaggio 2968/2020
-keeps only the days at a reduced pay in it, and the rest is our reading. The
-first days of parental leave use up the months at 80%. The extraordinary leave
-is set by the law and needs no clause; its last pay holds the rateo of the 13th,
-and the ceiling is the yearly total less the pension contributions of the
-administration (`extraordinary_leave.yearly_totals`). For the sickness of a
-child the `AbsenceEvent` of reason `child_sickness` states `child_born_on` and
-`child_paid_days_before`; each is a `missing_fact` when absent. The violence
-leave lasts 90 working days, or the `max_days` of the clause (120 in Istruzione
-e Ricerca). The days at 80% or 30% are paid on the fixed pay: where
-`parental_base_pay` states more, the notice `public_leave_statutory_floor` names
-what the indemnity of the law could add. A leave without a clause posts nothing
-and is `incomplete` (`public_leave_clause_unread`): the permits of L. 106/2025
-and the marriage leave everywhere, the parental leave and the sickness of a
-child in the Forze di polizia.
+keeps in it only the days at a reduced pay; the rest is our reading. Where no
+clause says what a day without pay takes off, days that lose pay have the notice
+`public_leave_day_unsettled`. The first days of parental leave use up the months
+at 80%. The extraordinary leave is set by the law and needs no clause; its last
+pay holds the rateo of the 13th, and the ceiling is the yearly total less the
+pension contributions of the administration
+(`extraordinary_leave.yearly_totals`). An `AbsenceEvent` of reason
+`child_sickness` needs `child_born_on` and `child_paid_days_before`
+(`missing_fact`). The violence leave lasts 90 working days, or the `max_days` of
+the clause (120 in Istruzione e Ricerca). The days at 80% or 30% are paid on the
+fixed pay: where `parental_base_pay` states more, the notice
+`public_leave_statutory_floor` names what the law could add. A leave without a
+clause posts nothing and is `incomplete` (`public_leave_clause_unread`): the
+permits of L. 106/2025 and the marriage leave, two leaves of the police.
 
 ### Notice of termination
 

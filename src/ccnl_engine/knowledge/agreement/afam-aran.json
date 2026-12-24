@@ -6078,7 +6078,7 @@
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "ddd0ec2f6549c3900b21d1f33657166c659b05a756c5ab13bc459369413062dc",
+    "source_hash": "decfb8fab93f9a374e1879f23aa4dc0a5638ba278c22b0f16a27642668e87421",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6105,7 +6105,8 @@
           "section": "Art. 29 c. 4 (retribuzione giornaliera)",
           "quote": "4. La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile per 30."
         },
-        "transformation": "The CCNL of the comparto Istruzione e Ricerca (2019-2021, 2022-2024, 2025-2027) states no daily pay for the deduction of an unpaid absence (aspettativa, sciopero, assenza ingiustificata); no official source (MEF, NoiPA, ARAN) fixing it was found. By the maintainer's decision of 2026-11-15 the deduction takes the 1/30 of the monthly pay of the public payroll practice, the rule the ARAN states for the comparto Funzioni Centrali (art. 29 c. 4, quoted)."
+        "transformation": "The CCNL of the comparto Istruzione e Ricerca (2019-2021, 2022-2024, 2025-2027) states no daily pay for the deduction of an unpaid absence (aspettativa, sciopero, assenza ingiustificata); no official source (MEF, NoiPA, ARAN) fixing it was found. By the maintainer's decision of 2026-11-15 the deduction takes the 1/30 of the monthly pay of the public payroll practice, the rule the ARAN states for the comparto Funzioni Centrali (art. 29 c. 4, quoted).",
+        "note": "Open point: an ordinary absence stays refused without a rate, since no text prices a day of absence. Art. 364 R.D. 827/1924 counts every month of the State's fixed payments as thirty days, but it is about closing a payment, not about an absence."
       }
     },
     "leave_rules": {

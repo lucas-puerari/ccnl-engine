@@ -637,7 +637,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "ded1d55da41d68afecc217014d1e1cf2bea330e6272c2318b7459b6fcce8852b",
+    "source_hash": "39088f6c54e0cef67545f5a8bd5078dc2f66e90c3eb9ac08f0b529cb1c968b46",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1096,7 +1096,8 @@
           "verified_at": "2026-12-24T21:53:19Z",
           "review_id": "2026-12-24-ai-dirigenza-sanitaria-area-sanita-aran-day-without-pay"
         },
-        "transformation": "A day without pay takes off the monthly pay over 26, an hour over 156 (c. 4). Art. 27 c. 15 (PDF p. 50) sends the hours not made up to this article: \"si opera la proporzionale decurtazione della retribuzione e del trattamento economico accessorio, come determinato dall'art. 59\", so both the pay and the accessory pay of the month are divided. C. 5 leaves the base to each clause and none names that of a whole day: the whole monthly pay is our reading. The CCNL of 27 February 2026 does not replace the article (its art. 3 c. 1, PDF p. 7, keeps the clauses it does not replace)."
+        "transformation": "A day without pay takes off the monthly pay over 26, an hour over 156 (c. 4). Art. 27 c. 15 (PDF p. 50) sends the hours not made up to this article: \"si opera la proporzionale decurtazione della retribuzione e del trattamento economico accessorio, come determinato dall'art. 59\", so both the pay and the accessory pay of the month are divided. C. 5 leaves the base to each clause and none names that of a whole day: the whole monthly pay is our reading. The CCNL of 27 February 2026 does not replace the article (its art. 3 c. 1, PDF p. 7, keeps the clauses it does not replace).",
+        "note": "Our reading: a month worked in part follows the same day, though art. 59 names neither a hire nor an exit. Net pay of a hire on 16 March 2026: 1,569.46 here, 1,697.28 with the hours the file took before (7.6 a day over 156)."
       },
       "hours_at_hourly_quota": true,
       "base_excluded": []

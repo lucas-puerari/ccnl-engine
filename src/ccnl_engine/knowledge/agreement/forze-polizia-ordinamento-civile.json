@@ -7035,7 +7035,7 @@
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
     "verification_status": "unverified",
-    "source_hash": "f47a1a4a87f786ae03472fe45034df71ecf5dd397442ebbeba649bd3e35096aa",
+    "source_hash": "61e8c3456b41b5dae77243f9cbe03582271513f4cfec77e6bc893513be20e7e4",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -16203,7 +16203,8 @@
           "section": "Art. 4 (pena pecuniaria)",
           "quote": "La pena pecuniaria consiste nella riduzione in misura non superiore a cinque trentesimi di una mensilità dello stipendio e degli altri assegni a carattere fisso e continuativo."
         },
-        "transformation": "The decrees that receive the agreements of the police (D.P.R. 39/2018, 57/2022 and 53/2025) do not say what a day without pay takes off. The day takes 1/30, the part of a monthly pay in which art. 4 counts a reduction of it, over the pay and the fixed allowances; art. 364 R.D. 827/1924, for the fixed payments of the State: \"Nel computo delle rate i mesi si calcolano tutti di trenta giorni\". Neither names an absence, so the value is a reading. The file had 1/26 without a source."
+        "transformation": "The decrees that receive the agreements of the police (D.P.R. 39/2018, 57/2022 and 53/2025) do not say what a day without pay takes off. The day takes 1/30, the part of a monthly pay in which art. 4 counts a reduction of it, over the pay and the fixed allowances; art. 364 R.D. 827/1924, for the fixed payments of the State: \"Nel computo delle rate i mesi si calcolano tutti di trenta giorni\". Neither names an absence, so the value is a reading. The file had 1/26 without a source.",
+        "note": "Open point: an ordinary absence stays refused without a rate, since no text prices a day of absence. Art. 364 R.D. 827/1924 counts every month of the State's fixed payments as thirty days, but it is about closing a payment, not about an absence. With the 1/26 the file had, a hire on 16 March 2026 is 848.85 net and an exit on 13 March 938.09; with 1/30 they are 797.62 and 951.83."
       }
     },
     "leave_rules": {
