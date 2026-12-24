@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING, Any
 
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.change.rules import MonthSegment
 from ccnl_engine.compensation.sunday_holiday import services
 from ccnl_engine.compensation.sunday_holiday.ccnl_days import GOOD_FRIDAY, clause_days
 from ccnl_engine.compensation.sunday_holiday.services import CAPABILITY
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.rest_day.inputs import Weekday
+from ccnl_engine.inputs import WeeklyHours
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
     bundled_policies,
@@ -128,3 +130,43 @@ def test_a_half_day_pays_half_a_quota(monkeypatch: pytest.MonkeyPatch) -> None:
     monthly = Decimal(str(decision.inputs["monthly"]))
     expected = (monthly / 26 * Decimal("1.5")).quantize(_CENT, rounding=ROUND_HALF_UP)
     assert decision.amount == expected
+
+
+def test_each_day_at_the_pay_in_force_on_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Half time from 17 August: the 15th whole, the half day of the 23rd halved.
+
+    A quota of the full pay and a half of the quota of the half pay: 1.25.
+    """
+    _ctx_unused, clause = _ctx(2026, 8, saturday=True)
+    half = clause.model_copy(update={"ccnl_days": (), "half_days": ("08-23",)})
+    monkeypatch.setattr(services, "clause_of", lambda _ctx: half)
+    full, part = WeeklyHours(Decimal(40)), WeeklyHours(Decimal(20))
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(20)),
+            period_id=PeriodId(2026, 8),
+            payment_date=date(2026, 8, 27),
+            ccnl_id=_CCNL,
+            level_code="IV",
+            opening_state=PeriodState.zero(),
+            roles=frozenset(),
+            events=(),
+            sector=EmploymentSector.PRIVATE,
+            weekly_rest_day=Weekday.SUNDAY,
+            weekly_hours=part,
+            full_time_weekly_hours=full,
+            month_segments=(
+                MonthSegment(date(2026, 8, 1), "IV", full),
+                MonthSegment(date(2026, 8, 17), "IV", part),
+            ),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    (decision,) = [d for d in result.decisions if d.capability == CAPABILITY]
+    whole = Decimal(str(decision.inputs["monthly_2026-08-15"]))
+    halved = Decimal(str(decision.inputs["monthly_2026-08-23"]))
+    assert (whole, halved) == (Decimal("1989.32"), Decimal("994.66"))
+    assert decision.amount == ((whole + halved / 2) / 26).quantize(
+        _CENT, rounding=ROUND_HALF_UP
+    )
