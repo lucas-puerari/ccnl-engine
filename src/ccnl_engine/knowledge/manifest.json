@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/studi-professionali-confprofessioni",
       "ruleset_version": "2026.2",
-      "source_hash": "4489577af24fc56c0fd25cab4da7c2e8f0be48c2bc6cbef71929b0d5512de0ac",
+      "source_hash": "f199f169eded8c1b5b7419f21030a4a7e895f391b99723514cc532bc8c514c1b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/studi-professionali-confprofessioni.json.gz"
