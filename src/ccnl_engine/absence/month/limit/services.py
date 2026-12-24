@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -31,12 +32,19 @@ def _day_of(
     Returns:
         ``daily_hours`` at his ratio for a CCNL that deducts by the hour and the
         mean of the days of a vertical part time that states them, both at the
-        rate of an hour; otherwise no hours and the daily quota.
+        rate of an hour; otherwise no hours and the daily quota.  In a month
+        whose hours change, whose pay is a mean, the full-time quota at the
+        ratio the month ends with.
     """
     week = own_week(terms)
     if rules.daily_divisor_method is DailyDivisorMethod.BY_HOURLY:
         hours = present(rules.daily_hours) * terms.day_share
         return hours, hours * rate
+    if terms.hours_changes:
+        whole = day_quota(
+            day_base(day, replace(terms, part_time=False), rules), rules, day
+        )
+        return None, whole * terms.day_share
     if week is None or not terms.vertical:
         return None, day_quota(day_base(day, terms, rules), rules, day)
     hours = sum(week, Decimal(0)) / sum(1 for h in week if h)

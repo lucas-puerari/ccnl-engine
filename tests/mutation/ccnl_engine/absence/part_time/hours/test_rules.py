@@ -165,7 +165,7 @@ def test_a_day_before_a_change_has_its_own_hours(
     method = DailyDivisorMethod.BY_HOURLY
 
     assert days_worked(week, terms, method, _D(4)) == _D(expected)
-    assert days_worked(week, terms, method, None) == 5
+    assert days_worked(week, terms, method, None) == _D(expected)
 
 
 def test_a_month_that_ends_at_full_time_has_the_notice_too() -> None:

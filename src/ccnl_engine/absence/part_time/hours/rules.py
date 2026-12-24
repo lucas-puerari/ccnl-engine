@@ -56,7 +56,8 @@ def days_worked(
         days: Calendar days.
         terms: The hourly terms of the run.
         method: Daily divisor method of the CCNL.
-        hours: Hours of one day of the worker, ``None`` to count days alone.
+        hours: Hours of one day of the worker, ``None`` to count days alone;
+            of no use in a month whose hours change.
 
     Returns:
         The hours stated for ``days`` over ``hours``, or in a month whose hours
@@ -66,9 +67,9 @@ def days_worked(
     """
     full_week = terms.full_time_week_days
     week, changes = own_week(terms), terms.hours_changes
-    if hours is None or (week is None and not changes):
+    if not changes and (week is None or hours is None):
         return payable(days, method, full_week)
-    if week is not None:
+    if week is not None and hours is not None:
         total = sum((week[day.weekday()] for day in days), Decimal(0)) / hours
         return total.quantize(_SIXTH_PLACE)
     total = Decimal(0)

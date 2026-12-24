@@ -46,7 +46,10 @@ def _off(first: int, last: int, hours: int) -> AbsenceEvent:
 
 
 def _deducted(
-    before: WeeklyHours, after: WeeklyHours, events: tuple[WorkEvent, ...]
+    before: WeeklyHours,
+    after: WeeklyHours,
+    events: tuple[WorkEvent, ...],
+    ccnl: tuple[str, str] = (_CCNL, "3"),
 ) -> tuple[Decimal, bool]:
     """Return what the absences of April deduct, and whether a notice comes.
 
@@ -58,8 +61,8 @@ def _deducted(
             employer=EmployerProfile(headcount=Headcount(20)),
             period_id=PeriodId(2026, 4),
             payment_date=date(2026, 4, 30),
-            ccnl_id=_CCNL,
-            level_code="3",
+            ccnl_id=ccnl[0],
+            level_code=ccnl[1],
             roles=frozenset(),
             category=WorkerCategory.IMPIEGATO,
             contract_type=Permanent(),
@@ -68,8 +71,8 @@ def _deducted(
             weekly_hours=after,
             full_time_weekly_hours=_FULL,
             month_segments=(
-                MonthSegment(date(2026, 4, 1), "3", before),
-                MonthSegment(date(2026, 4, 16), "3", after),
+                MonthSegment(date(2026, 4, 1), ccnl[1], before),
+                MonthSegment(date(2026, 4, 16), ccnl[1], after),
             ),
             events=events,
         ),
@@ -127,3 +130,39 @@ def test_beside_a_sickness_the_count_is_the_same(
     events = (_SICK, _off(6, 15, first), _off(16, 29, second))
 
     assert _deducted(before, after, events) == (Decimal(expected), True)
+
+
+_STUDI = ("studi-professionali-confprofessioni", "4")
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "before", "after", "events", "expected"),
+    [
+        (_STUDI, _FULL, _HALF, (_off(1, 15, 88),), "797.72"),
+        (_STUDI, _HALF, _FULL, (_off(16, 30, 88),), "797.72"),
+        (_STUDI, _FULL, _HALF, (_off(1, 15, 88), _off(16, 29, 40)), "1165.89"),
+        (_STUDI, _HALF, _FULL, (_off(1, 15, 44), _off(16, 29, 80)), "1135.21"),
+        (
+            ("commercio-confcommercio", "4"),
+            _FULL,
+            _HALF,
+            (_off(1, 15, 88), _off(16, 29, 40)),
+            "1302.01",
+        ),
+    ],
+)
+def test_by_the_day_a_quota_is_of_the_hours_of_its_day(
+    ccnl: tuple[str, str],
+    before: WeeklyHours,
+    after: WeeklyHours,
+    events: tuple[WorkEvent, ...],
+    expected: str,
+) -> None:
+    """Studi 4 is paid 1,595.42 at 40 hours, 61.36 a day of 26, 30.68 at 20.
+
+    April has 13 days of 26 on each side: 797.71 and 398.855, in all 1,196.57.
+    The half at 40 hours off leaves the 398.855 of the other, whichever comes
+    first; one day worked keeps 30.68 or 61.36, not the 46.02 of the mean.
+    Commercio 4 is paid 1,336.27 and keeps 34.26 of 1,781.68 / 26 / 2.
+    """
+    assert _deducted(before, after, events, ccnl)[0] == Decimal(expected)
