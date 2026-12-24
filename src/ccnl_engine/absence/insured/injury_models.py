@@ -131,6 +131,7 @@ class InjuryRules(BaseModel):
             for the rest, in place of ``carenza_rate``.
         normal_pay: Whether those shares and the ``integration_bands`` are of
             the minimum, the seniority and the individual increases alone.
+        excluded: Codes of the elements ``carenza_rate`` and the bands leave out.
         integration_rate: Share of the pay the employer tops the INAIL
             indemnity up to, ``None`` for no top-up.
         integration_bands: The top-up by day, in place of one
@@ -189,6 +190,7 @@ class InjuryRules(BaseModel):
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     waiting_shares: tuple[Decimal, ...] = ()
     normal_pay: bool = False
+    excluded: tuple[str, ...] = ()
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
     apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()

@@ -161,6 +161,7 @@ from ccnl_engine.withholding.assistance.inputs import (
 from ccnl_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
 )
+from ccnl_engine.working_time.call_back.inputs import CallBackEvent
 from ccnl_engine.working_time.inputs import (
     HolidayWorkEvent,
     HolidayWorkKind,
@@ -242,6 +243,7 @@ _EVENTS: dict[type, WorkEvent] = {
         ),
         AbsentTeammateEvent(_DAY, Decimal(90), 3),
         PollingDutyEvent((date(2026, 3, 8),), compensatory_rest=False),
+        CallBackEvent(_DAY, at_night=True),
         StudyPermitEvent(_DAY, StudyPermitKind.RIGHT_TO_STUDY, Decimal(6), Decimal(10)),
         HourlyParentalLeaveEvent(
             (LeaveHours(_DAY, Decimal(4)), LeaveHours(date(2026, 3, 11), Decimal(4))),

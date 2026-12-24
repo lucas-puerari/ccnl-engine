@@ -475,11 +475,14 @@
         "section": "Art. 54 LAVORO STRAORDINARIO, NOTTURNO E FESTIVO"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Extra two or three normal hours for unexpected recall.; Sudden callback after leaving work adds two daytime or three nighttime normal hours.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model office_call_back (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.call_back",
+      "calculation": "src/ccnl_engine/working_time/call_back/handlers.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_a_sudden_call_after_the_hours[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_a_sudden_call_after_the_hours[night]"
+      ],
+      "remediation": "Recheck the linked tests against art. 54 when the text changes. The normal hour is read as the hourly quota of the overtime, elements 1 to 5, 8 and 9 of art. 44."
     },
     {
       "id": "office_cash_handling_all",
@@ -1266,10 +1269,26 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Sickness pay with seniority-dependent full and reduced periods.; Office sickness pay full first six months, then reduced according to service length.; In multiple sicknesses, additional protected months pay 100% first and 50% remainder.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.sickness_rules",
-      "calculation": "Verify engine application of work_rules.sickness_rules to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at work_rules.sickness_rules.cumulation.bands, work_rules.sickness_rules.cumulation.window_years. Missing or different: 6/9/12 single and 9/12/15 cumulative months broadly represented; bundle window_years=3 contradicts thirty months; reset_after_days=1 unsupported. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/52.txt (Art. 66 TRATTAMENTO IN CASO DI MALATTIA): “l’impiegato ha diritto alla\ncorresponsione dell’intero trattamento economico per il primo mese e del 50% per i mesi restanti.” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/52.txt: “a) mesi nove in un periodo di trenta mesi per gli aventi anzianità di cui al punto 1);”"
+      "calculation": "src/ccnl_engine/sickness/cumulation/rules.py, src/ccnl_engine/sickness/owed/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[two-years-180]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[two-years-181]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-180]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-181]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-270]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-271]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-181]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-270]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-271]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-360]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-361]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_several_illnesses_keep_the_job_nine_months_in_thirty",
+        "tests/knowledge/ccnl_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_a_month_of_sickness_leaves_out_the_provincial_mensa_and_trasporto",
+        "tests/knowledge/ccnl_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_the_indemnity_of_a_caisson_is_out[sickness]",
+        "tests/knowledge/ccnl_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_the_indemnity_of_a_caisson_is_out[injury]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 66 and 67 when the text changes. A month is 30 days, the window of several illnesses 30 months (window_months); each illness takes its own schedule (reset_after_days 1)."
     },
     {
       "id": "sickness_check_forfeiture_all",
@@ -1280,11 +1299,15 @@
         "section": "Art. 98 ASSENZE"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Loss of sick pay following unjustified absence from control visit.; Office worker unjustifiably missing sickness examination forfeits employer sick pay first ten days and half thereafter.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness_check_forfeiture (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.sickness_rules.owed",
+      "calculation": "src/ccnl_engine/sickness/owed/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_a_missed_check_takes_the_pay_away[missed]",
+        "tests/knowledge/ccnl_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_a_missed_check_takes_the_pay_away[found-before]",
+        "tests/knowledge/ccnl_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_a_missed_check_takes_the_pay_away[hospital]"
+      ],
+      "remediation": "Recheck the linked tests against art. 98 when the text changes. The loss runs from the first day of the illness; the pay of a month already closed is not taken back by the run."
     },
     {
       "id": "sickness_probation",
