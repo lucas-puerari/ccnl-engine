@@ -1,13 +1,15 @@
-"""The facts a sickness episode lacks: its fixed term, who pays, how much."""
+"""The facts a sickness episode lacks, and the therapy days it pays short."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.hospital.rules import dependants_issue
 from ccnl_engine.sickness.seasonal.rules import payer_notice
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.models import CCNL
     from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.sickness.day.models import SickPayRules
     from ccnl_engine.sickness.models import SicknessEpisode
@@ -16,14 +18,20 @@ if TYPE_CHECKING:
 __all__ = [
     "AGRICULTURAL_DAYS_UNKNOWN",
     "PRIOR_WORK_UNKNOWN",
+    "THERAPY_VARIANT",
     "fixed_term_fact",
     "payer_issues",
+    "therapy_path",
 ]
 
 #: A fixed-term episode does not state the days of work before it.
 PRIOR_WORK_UNKNOWN = "sickness_fixed_term_prior_work_unknown"
 #: An operaio agricolo a tempo determinato does not state the elenchi days.
 AGRICULTURAL_DAYS_UNKNOWN = "sickness_agricultural_days_unknown"
+#: Variant of the limitation of a CCNL that pays the days of life-saving
+#: therapies in full, out of the comporto (Comparto Sanità art. 41 c. 1).
+THERAPY_VARIANT = "life_saving_therapy_counted"
+_THERAPY = SeriousIllnessKind.CERTIFIED_RELATED_LIFE_SAVING_THERAPY
 
 
 def fixed_term_fact(
@@ -81,3 +89,34 @@ def payer_issues(
         *dependants_issue(episode, pay, rules),
         *payer_notice(rules.seasonal_direct, rules.ccnl.seasonal_advanced, "sickness"),
     )
+
+
+def therapy_path(
+    ccnl: CCNL | None,
+    event: SicknessEpisode,
+    pay: EpisodePay | None,
+    earlier: tuple[SicknessEpisode, ...],
+) -> tuple[str, ...]:
+    """Return the path of a sick pay reduced with days of therapy counted in.
+
+    Args:
+        ccnl: The CCNL of the run, ``None`` without one.
+        event: The episode of the run.
+        pay: Its amounts in the run, ``None`` when it is not paid.
+        earlier: The episodes recorded by earlier runs.
+
+    Returns:
+        ``<ccnl_id>/life_saving_therapy_counted`` when a day of the run is
+        paid less than in full and an episode states a serious illness or
+        days out of the comporto; nothing otherwise.
+    """
+    if ccnl is None:
+        return ()
+    reduced = pay is None or any(s.worker_rate < 1 for s in pay.segments)
+    stated = any(
+        e.serious_illness
+        or e.serious_illness_kind is _THERAPY
+        or e.excluded_comporto_days
+        for e in (event, *earlier)
+    )
+    return (f"{ccnl.meta.ccnl_id}/{THERAPY_VARIANT}",) if reduced and stated else ()

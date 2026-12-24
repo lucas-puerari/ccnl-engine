@@ -209,6 +209,15 @@
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],
+    "agreement/sanita-aran.json": [
+      "sanita-aran/child_sickness_deducted",
+      "sanita-aran/disability_permits_paid_by_ente",
+      "sanita-aran/life_saving_therapy_counted",
+      "sanita-aran/maternity_paid_by_ente",
+      "sanita-aran/parental_paid_by_ente",
+      "sanita-aran/paternity_paid_by_ente",
+      "sanita-aran/violence_leave_paid_by_ente"
+    ],
     "agreement/turismo-federalberghi-alberghi-minori.json": [
       "turismo-federalberghi-alberghi-minori/hires_2016_ramp"
     ]

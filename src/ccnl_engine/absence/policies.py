@@ -58,6 +58,7 @@ __all__ = [
     "RULE_PATH",
     "AbsenceQuota",
     "absence_decision",
+    "deducted_reason_path",
     "paid_share_of",
     "resolve_absence",
     "unpaid_part",
@@ -205,6 +206,22 @@ def paid_share_of(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
     rules = _rules(terms)
     paid = () if rules is None else rules.reasons
     return paid_share(paid, event.reason, event.event_date)
+
+
+def deducted_reason_path(event: AbsenceEvent, terms: HourlyTerms) -> tuple[str, ...]:
+    """Return the path of an absence deducted although it states its reason.
+
+    A CCNL that pays the absences of a reason in full, which no
+    ``AbsenceRules.reasons`` can say yet, declares the path as a limitation
+    (Comparto Sanità art. 44 c. 4: the sickness of a child).
+
+    Returns:
+        ``<ccnl_id>/<reason>_deducted`` for a stated reason without a share
+        of its own; nothing for the other absences.
+    """
+    if terms.ccnl is None or event.reason is None or paid_share_of(event, terms):
+        return ()
+    return (f"{terms.ccnl.meta.ccnl_id}/{event.reason}_deducted",)
 
 
 def unpaid_part(event: AbsenceEvent, terms: HourlyTerms, rate: Decimal) -> AbsenceEvent:

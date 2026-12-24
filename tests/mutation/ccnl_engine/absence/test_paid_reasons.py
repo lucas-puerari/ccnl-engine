@@ -14,6 +14,7 @@ import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.absence.paid import AbsenceReason, paid_share
+from ccnl_engine.absence.policies import deducted_reason_path
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
@@ -26,6 +27,7 @@ from ccnl_engine.period.services import (
     calculate_period,
 )
 from ccnl_engine.run.types import PeriodId
+from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 
 def _paid() -> tuple[AbsenceReason, ...]:
@@ -93,3 +95,27 @@ def test_the_shares_increase_in_date() -> None:
     data["shares"] = list(reversed(data["shares"]))
     with pytest.raises(ValidationError, match="increase in date"):
         AbsenceReason.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "reason", "day", "path"),
+    [
+        (
+            "sanita-aran",
+            "child_sickness",
+            date(2026, 3, 2),
+            ("sanita-aran/child_sickness_deducted",),
+        ),
+        ("sanita-aran", None, date(2026, 3, 2), ()),
+        ("metalmeccanico-confapi", "child_sickness", date(2027, 3, 1), ()),
+    ],
+    ids=["no-share", "no-reason", "share"],
+)
+def test_the_path_of_a_reason_deducted_whole(
+    ccnl_id: str, reason: str | None, day: date, path: tuple[str, ...]
+) -> None:
+    """Reported for a stated reason the CCNL has no share for."""
+    event = AbsenceEvent(day, Decimal(8), reason=reason)
+
+    assert deducted_reason_path(event, HourlyTerms(ccnl=load_ccnl(ccnl_id))) == path
+    assert deducted_reason_path(event, HourlyTerms()) == ()

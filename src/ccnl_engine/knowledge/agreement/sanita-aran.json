@@ -5078,8 +5078,102 @@
         "text": "PENSION FUND. Perseo Sirio (1% + 1% of the retribuzione utile ai fini del TFR). Enrolment is a fact: the silenzio-assenso of the hires from 2 January 2019 (accordo ARAN 16/09/2021) is not inferred, nor the three months a fixed term needs to enrol. The TFR conferred stays a notional INPS accrual."
       },
       {
-        "kind": "info",
-        "text": "LEAVES PAID BY THE ENTE. The maternity and paternity leave, the first thirty days of parental leave, thirty days a year for a sick child up to three years, the leave of the victims of violence and the permits of L. 104/1992 have the whole pay (CCNL 27.10.2025 arts. 39 and 44, CCNL 2.11.2022 art. 53), paid by the ente with every contribution. The events of these leaves compute the INPS indemnity of the private sector: with no event the month is paid right. A nurse on maternity leave for the whole of March 2026 has 2,070.18 in place of 2,298.21, 228.03 less, when the leave is stated; for one week of the first thirty days of parental leave 108.05 less."
+        "kind": "simplification",
+        "text": "MATERNITY LEAVE. The ente pays the whole pay with every contribution (CCNL 27.10.2025 art. 44 c. 2, PDF p. 64). The run pays the INPS indemnity of the private sector, free of contributions: a nurse on leave for the whole of March 2026 has 2,070.18 in place of 2,298.21.",
+        "capability": "maternity_leave",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "maternity_paid_by_ente",
+          "applies_when": {
+            "trigger": "run"
+          },
+          "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
+          "status": "open"
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "PATERNITY LEAVE. The ente pays the whole pay with every contribution (CCNL 27.10.2025 art. 44 c. 2, PDF p. 64). The run pays the INPS indemnity, free of contributions: five days of a nurse have 417.38 in place of 441.95.",
+        "capability": "paternity_leave",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "paternity_paid_by_ente",
+          "applies_when": {
+            "trigger": "run"
+          },
+          "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
+          "status": "open"
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "PARENTAL LEAVE. The first thirty days have the whole pay (CCNL 27.10.2025 art. 44 c. 3, PDF p. 64), paid by the ente with every contribution. The run pays the INPS indemnity, free of contributions: the first week of a nurse has 333.90 in place of 441.95. The later days are paid as an INPS indemnity too.",
+        "capability": "parental_leave",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "parental_paid_by_ente",
+          "applies_when": {
+            "trigger": "run"
+          },
+          "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
+          "status": "open"
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "LEAVE OF THE VICTIMS OF VIOLENCE. The pay is that of the maternity leave (CCNL 2.11.2022 art. 53 c. 3, PDF p. 77), paid by the ente with every contribution. The run pays the INPS indemnity, free of contributions: five days of a nurse have 417.38 in place of 441.95.",
+        "capability": "gender_violence_leave",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "violence_leave_paid_by_ente",
+          "applies_when": {
+            "trigger": "run"
+          },
+          "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
+          "status": "open"
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "PERMITS OF L. 104/1992. The three days a month are paid by the ente (CCNL 27.10.2025 art. 39 c. 1, PDF p. 57), with every contribution. The run pays them as an INPS indemnity: the gross is right, but no contribution is withheld, and three days of a nurse have 18.59 of net too much.",
+        "capability": "disability_permits",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "disability_permits_paid_by_ente",
+          "applies_when": {
+            "trigger": "run"
+          },
+          "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
+          "status": "open"
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "SICKNESS OF A CHILD. Thirty days a year up to the third year of the child have the whole pay (CCNL 27.10.2025 art. 44 c. 4, PDF p. 64). An AbsenceEvent of reason child_sickness is deducted as an unpaid absence: a week of a nurse loses 399.34 that is due. Without the reason the run cannot tell it from an unpaid absence.",
+        "capability": "absence",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "child_sickness_deducted",
+          "applies_when": {
+            "trigger": "path"
+          },
+          "remediation": "Allow an absence reason the employer pays in full, and list child_sickness with it.",
+          "status": "open"
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "LIFE-SAVING THERAPY. The days of the therapies, of the hospital stays and of their side effects are out of the comporto and have the whole pay (CCNL 27.10.2025 art. 41 cc. 1 and 3, PDF pp. 61-62). The run counts them as sickness: past the ninth month a nurse has 229.82 a month less, past the twelfth 1,149.10 less. In the first nine months, when every day is paid in full, the pay is right.",
+        "capability": "sickness",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "life_saving_therapy_counted",
+          "applies_when": {
+            "trigger": "path"
+          },
+          "remediation": "Pay in full the days stated as treatment days, and leave them out of the count.",
+          "status": "open"
+        }
       }
     ]
   },
@@ -5090,7 +5184,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
     "verification_status": "unverified",
-    "source_hash": "a2ee3a4fb86317fc0acbbd4999a06a94d31f4b83c23ac66212646ddb0d1464d9",
+    "source_hash": "ba74142e85d4723ff41687c7bce858ec02887e2f16356120a014db7f56bfe668",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5333,11 +5427,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "extraction_timestamp": "2026-12-24T19:53:56Z",
               "verification_status": "verified",
               "effective_from": "2022-11-03",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T19:44:05Z",
+              "verified_at": "2026-12-24T19:53:56Z",
               "review_id": "2026-12-24-ai-sanita-aran-clauses"
             },
             "transformation": "The retribuzione globale di fatto (art. 59 c. 2 d of the CCNL 27.10.2025) holds the fixed and continuing elements and the rateo of the tredicesima. The rateo of the run counts every fixed element, those paid twelve times too: up to 0.08 euro an hour more for a nurse."
@@ -5383,11 +5477,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "extraction_timestamp": "2026-12-24T19:53:56Z",
               "verification_status": "verified",
               "effective_from": "2025-10-28",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T19:44:05Z",
+              "verified_at": "2026-12-24T19:53:56Z",
               "review_id": "2026-12-24-ai-sanita-aran-clauses"
             },
             "transformation": "The assignment of elevata complessità is 9,501 a year at least (c. 7), so it always absorbs the overtime: the hour is paid nothing. One of media complessità is from 4,000 to 9,500 with a variable part the ente sets: the run pays its overtime, and the caller states none when the whole is over 5,000. The calls of the pronta disponibilità are overtime in any case (art. 22 c. 7, art. 31 c. 6): the caller states their multiplier."
@@ -5433,11 +5527,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "extraction_timestamp": "2026-12-24T19:53:56Z",
               "verification_status": "verified",
               "effective_from": "2025-10-28",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T19:44:05Z",
+              "verified_at": "2026-12-24T19:53:56Z",
               "review_id": "2026-12-24-ai-sanita-aran-clauses"
             },
             "transformation": "The assignment of elevata complessità is 9,501 a year at least (c. 7), so it always absorbs the overtime: the hour is paid nothing. One of media complessità is from 4,000 to 9,500 with a variable part the ente sets: the run pays its overtime, and the caller states none when the whole is over 5,000. The calls of the pronta disponibilità are overtime in any case (art. 22 c. 7, art. 31 c. 6): the caller states their multiplier."
@@ -5483,11 +5577,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "extraction_timestamp": "2026-12-24T19:53:56Z",
               "verification_status": "verified",
               "effective_from": "2025-10-28",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T19:44:05Z",
+              "verified_at": "2026-12-24T19:53:56Z",
               "review_id": "2026-12-24-ai-sanita-aran-clauses"
             },
             "transformation": "The assignment of elevata complessità is 9,501 a year at least (c. 7), so it always absorbs the overtime: the hour is paid nothing. One of media complessità is from 4,000 to 9,500 with a variable part the ente sets: the run pays its overtime, and the caller states none when the whole is over 5,000. The calls of the pronta disponibilità are overtime in any case (art. 22 c. 7, art. 31 c. 6): the caller states their multiplier."
@@ -5533,11 +5627,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "extraction_timestamp": "2026-12-24T19:53:56Z",
               "verification_status": "verified",
               "effective_from": "2025-10-28",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T19:44:05Z",
+              "verified_at": "2026-12-24T19:53:56Z",
               "review_id": "2026-12-24-ai-sanita-aran-clauses"
             },
             "transformation": "The assignment of elevata complessità is 9,501 a year at least (c. 7), so it always absorbs the overtime: the hour is paid nothing. One of media complessità is from 4,000 to 9,500 with a variable part the ente sets: the run pays its overtime, and the caller states none when the whole is over 5,000. The calls of the pronta disponibilità are overtime in any case (art. 22 c. 7, art. 31 c. 6): the caller states their multiplier."
@@ -5833,11 +5927,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "extraction_timestamp": "2026-12-24T19:53:56Z",
               "verification_status": "verified",
               "effective_from": "2025-10-28",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T19:44:05Z",
+              "verified_at": "2026-12-24T19:53:56Z",
               "review_id": "2026-12-24-ai-sanita-aran-clauses"
             },
             "transformation": "The staff of the ruoli sanitario, sociosanitario and tecnico of the three areas: 5.00 a day of presence. The caller states the days of presence in the unit as a shift of this service (ShiftWorkEvent.service), beside the day of the shift allowance: art. 67 c. 6 and art. 68 let the two be paid together."
@@ -5881,11 +5975,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "extraction_timestamp": "2026-12-24T19:53:56Z",
               "verification_status": "verified",
               "effective_from": "2025-10-28",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T19:44:05Z",
+              "verified_at": "2026-12-24T19:53:56Z",
               "review_id": "2026-12-24-ai-sanita-aran-clauses"
             },
             "transformation": "The operatore tecnico addetto all'assistenza of the support area: 1.50 a day of presence. The caller states the days of presence in the unit as a shift of this service (ShiftWorkEvent.service), beside the day of the shift allowance: art. 67 c. 6 and art. 68 let the two be paid together."
@@ -5914,11 +6008,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T19:44:05Z",
+            "extraction_timestamp": "2026-12-24T19:53:56Z",
             "verification_status": "verified",
             "effective_from": "2025-10-28",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T19:44:05Z",
+            "verified_at": "2026-12-24T19:53:56Z",
             "review_id": "2026-12-24-ai-sanita-aran-clauses"
           },
           "transformation": "The differenziali economici di professionalità, individual elements the caller states, are in the base of the overtime (art. 47 c. 7 CCNL 2.11.2022) and of the strike (art. 57). The clause does not list the RIA nor an assegno ad personam: a worker with one of them has it in the base too, the reading more favourable on the overtime."
@@ -6028,11 +6122,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "extraction_timestamp": "2026-12-24T19:53:56Z",
               "verification_status": "verified",
               "effective_from": "2025-10-28",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T19:44:05Z",
+              "verified_at": "2026-12-24T19:53:56Z",
               "review_id": "2026-12-24-ai-sanita-aran-clauses"
             },
             "transformation": "32 days on a six-day week; 30 in the first three years of the first employment in a public administration (c. 4). State the seniority with the earlier public service included."
@@ -6059,11 +6153,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T19:44:05Z",
+            "extraction_timestamp": "2026-12-24T19:53:56Z",
             "verification_status": "verified",
             "effective_from": "2025-10-28",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T19:44:05Z",
+            "verified_at": "2026-12-24T19:53:56Z",
             "review_id": "2026-12-24-ai-sanita-aran-clauses"
           }
         }
@@ -6089,11 +6183,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T19:44:05Z",
+            "extraction_timestamp": "2026-12-24T19:53:56Z",
             "verification_status": "verified",
             "effective_from": "2025-10-28",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T19:44:05Z",
+            "verified_at": "2026-12-24T19:53:56Z",
             "review_id": "2026-12-24-ai-sanita-aran-clauses"
           },
           "transformation": "The monthly pay over 26 for each day left (art. 59 c. 3, PDF p. 87). Only the days not taken 'per esigenze di servizio' are paid, 'nei limiti delle vigenti norme di legge' (D.L. 95/2012 art. 5 c. 8): the run pays every day left, the reading more favourable to the worker, so the days the worker could take and did not are stated as taken. The 4 days of rest of c. 6 are never paid and are not in the balance."
@@ -6122,11 +6216,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T19:44:05Z",
+            "extraction_timestamp": "2026-12-24T19:53:56Z",
             "verification_status": "verified",
             "effective_from": "2022-11-03",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T19:44:05Z",
+            "verified_at": "2026-12-24T19:53:56Z",
             "review_id": "2026-12-24-ai-sanita-aran-clauses"
           },
           "transformation": "The hours go to the account and their premium is paid at once ('escluse le maggiorazioni [...] che in rapporto alle ore accantonate vengono pagate il mese successivo alla prestazione lavorativa'). The text does not say what becomes of the hours not used by the end of the next year: they are paid with that December's pay, the reading more favourable to the worker, as hours worked. Hours whose payment the worker asks by 15 November are stated as not banked."
@@ -6346,11 +6440,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T19:44:05Z",
+          "extraction_timestamp": "2026-12-24T19:53:56Z",
           "verification_status": "verified",
           "effective_from": "2025-10-28",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T19:44:05Z",
+          "verified_at": "2026-12-24T19:53:56Z",
           "review_id": "2026-12-24-ai-sanita-aran-clauses"
         },
         "transformation": "A day of leave is the conventional day of the worker's own week: 7 hours and 12 minutes on five days, 6 hours on six (art. 27 c. 1, PDF p. 39), in proportion for a part-timer (c. 3). The CCNL regulates the leave, so the hours of a day are those the event states (HourlyParentalLeaveEvent.average_daily_hours). The 6 hours for every worker were the equivalence of art. 46 CCNL 21.5.2018, which c. 6 replaces."
@@ -6410,11 +6504,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T19:44:05Z",
+            "extraction_timestamp": "2026-12-24T19:53:56Z",
             "verification_status": "verified",
             "effective_from": "2025-10-28",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T19:44:05Z",
+            "verified_at": "2026-12-24T19:53:56Z",
             "review_id": "2026-12-24-ai-sanita-aran-clauses"
           },
           "transformation": "The whole monthly pay from the day after the injury to the clinical recovery. The employer pays it on the payslip: INAIL insures the worker of an azienda or ente and refunds its indemnity, which is therefore advanced and topped up. The 18 months of the comporto, and 18 more in the most serious cases, are not checked."
@@ -6452,11 +6546,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T19:44:05Z",
+          "extraction_timestamp": "2026-12-24T19:53:56Z",
           "verification_status": "verified",
           "effective_from": "2025-10-28",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T19:44:05Z",
+          "verified_at": "2026-12-24T19:53:56Z",
           "review_id": "2026-12-24-ai-sanita-aran-clauses"
         },
         "transformation": "1.80 euro for each hour, 21.60 for a turn of twelve. The clause names no shortest turn, so any part of one is paid at the same 1.80. The hours of a call are overtime (c. 6), stated as such. The administrative staff does no standby (c. 13) and at most seven turns a month are allowed (c. 11): the caller states only the turns due. Outside the TFR base: the pay is one of the condizioni di lavoro (c. 14), not a fixed element."
@@ -6485,11 +6579,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T19:44:05Z",
+            "extraction_timestamp": "2026-12-24T19:53:56Z",
             "verification_status": "verified",
             "effective_from": "2022-11-03",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T19:44:05Z",
+            "verified_at": "2026-12-24T19:53:56Z",
             "review_id": "2026-12-24-ai-sanita-aran-clauses"
           },
           "transformation": "Paid hours of each calendar year. The hours of a horizontal part-timer are not reduced: the clause does not say so, and art. 75 c. 9 (PDF p. 112) puts in proportion the absences of the vertical part-timer alone."
@@ -6516,11 +6610,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T19:44:05Z",
+          "extraction_timestamp": "2026-12-24T19:53:56Z",
           "verification_status": "verified",
           "effective_from": "2025-10-28",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T19:44:05Z",
+          "verified_at": "2026-12-24T19:53:56Z",
           "review_id": "2026-12-24-ai-sanita-aran-clauses"
         },
         "transformation": "The CCNL sets no share: the union sets it, and the caller gives the amount of the delegation. A monthly quota: the twelve monthly payslips, not the tredicesima. From the first day of the month after the delegation (c. 2)."
@@ -6547,11 +6641,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T19:44:05Z",
+          "extraction_timestamp": "2026-12-24T19:53:56Z",
           "verification_status": "verified",
           "effective_from": "2022-11-03",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T19:44:05Z",
+          "verified_at": "2026-12-24T19:53:56Z",
           "review_id": "2026-12-24-ai-sanita-aran-clauses"
         },
         "transformation": "Accessory pay: the TFR of a public employee is on the tabellare and the fixed elements that were in the base of the TFS (DPCM 20 dicembre 1999), and none of these is."
