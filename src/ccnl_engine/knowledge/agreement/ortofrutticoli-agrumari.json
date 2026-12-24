@@ -683,6 +683,39 @@
         "findings": [
           "Art. 79 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-ortofrutticoli-agrumari-fondo-est-unpaid-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds fondo_est"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2023-06-21/Circ-3-23-Modifiche-Regolamento-Attivit%C3%A0.pdf",
+            "sha256": "84653f4cc7f0b2ee97f6c4b1fd4f4f600793af808bca9ca85cd6efda9b9c28fb"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/circolare%202.16%20mod.%20Regolamento%20+%20all..pdf",
+            "sha256": "58d46b88bb99079e1d0bfd7b5c28beda31a75f6845e7040cd77aebe6bd0b5d96"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/CIRCOLARE_2_2010%20-%20Versamento%20volontario.pdf",
+            "sha256": "d309e2e86a79c14dce16c49a25df3e3f1e27fce74316fc8879368b822d0858fa"
+          }
+        ],
+        "findings": [
+          "A month of 2026 wholly in an unpaid leave charged the employer 10.00 EUR and the 10% of solidarity. Nothing is due: the regulation suspends the contribution."
+        ]
       }
     ]
   },
@@ -1036,6 +1069,7 @@
         },
         "extra_months": false,
         "solidarity_rate": "0.1",
+        "suspended_in_unpaid_leave": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -1060,7 +1094,8 @@
             "verified_at": "2026-11-14T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-funds"
-          }
+          },
+          "transformation": "suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them."
         }
       },
       {
@@ -3063,7 +3098,7 @@
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "41bc7b1e3a5b9317f957de7662ce072c106eff9db609168b0d4c9949269b9aca",
+    "source_hash": "b440f71f827b8a3ae5ccd409fbb6dfbad504152496ac1fb1a89d71b07ce47087",
     "source_type": "contracting_party"
   },
   "work_rules": {

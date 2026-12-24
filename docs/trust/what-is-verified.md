@@ -11,7 +11,7 @@ layer explicit so you know which questions you can answer and which you cannot.
 
 ## Layer 2 : Source correctness
 
-**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->1<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->8757<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
+**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->7<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->9118<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
 
 ---
 
@@ -105,7 +105,7 @@ before paying them.
 ### Current status
 
 Distribution across the
-<!-- trust:ccnl-total -->136<!-- /trust:ccnl-total --> bundled CCNL rulesets,
+<!-- trust:ccnl-total -->137<!-- /trust:ccnl-total --> bundled CCNL rulesets,
 generated from the data by `scripts/documentation/trust_count/generate.py` (CI fails when
 it drifts):
 
@@ -114,13 +114,13 @@ it drifts):
 | Readiness | CCNL rulesets |
 |---|---:|
 | `exploratory` | 112 |
-| `reviewed` | 23 |
-| `production` | 1 |
+| `reviewed` | 18 |
+| `production` | 7 |
 
 <!-- /trust:readiness-table -->
 
-The <!-- trust:readiness-reviewed -->23<!-- /trust:readiness-reviewed -->
-`reviewed` rulesets: <!-- trust:readiness-reviewed-list -->`alimentari-federalimentare`, `autoscuole-unasca`, `chimica-farmaceutica-federchimica`, `commercio-confcommercio`, `concia-unic`, `cooperative-sociali`, `dmo-federdistribuzione`, `edilizia-ance`, `edilizia-ance-impiegati`, `funzioni-centrali-aran`, `funzioni-locali-aran`, `lavoro-domestico-convivente`, `lavoro-domestico-convivente-orario-ridotto`, `lavoro-domestico-non-convivente`, `logistica-trasporto-confetra`, `logistica-trasporto-confetra-viaggiante`, `metalmeccanico-confapi`, `metalmeccanico-federmeccanica`, `pubblici-esercizi-fipe-angem`, `pubblici-esercizi-fipe-angem-ristorazione-collettiva`, `sanita-aran`, `studi-professionali-confprofessioni`, `terziario-confesercenti`<!-- /trust:readiness-reviewed-list -->.
+The <!-- trust:readiness-reviewed -->18<!-- /trust:readiness-reviewed -->
+`reviewed` rulesets: <!-- trust:readiness-reviewed-list -->`alimentari-federalimentare`, `chimica-farmaceutica-federchimica`, `commercio-confcommercio`, `concia-unic`, `cooperative-sociali`, `dmo-federdistribuzione`, `edilizia-ance`, `edilizia-ance-impiegati`, `funzioni-centrali-aran`, `funzioni-locali-aran`, `logistica-trasporto-confetra`, `logistica-trasporto-confetra-viaggiante`, `metalmeccanico-confapi`, `metalmeccanico-federmeccanica`, `pubblici-esercizi-fipe-angem-ristorazione-collettiva`, `sanita-aran`, `studi-professionali-confprofessioni`, `terziario-confesercenti`<!-- /trust:readiness-reviewed-list -->.
 Each [contract page](../contracts/index.md) shows its own tier.
 
 In October 2026 fifteen rulesets `reviewed` on a file-level review were
@@ -130,12 +130,12 @@ file-level review that promoted them; a ruleset returns to `reviewed` once its w
 confidence is `verified`, as the ones listed above did.
 
 `reviewed` records a file-level review, not a per-value one. Of the `reviewed`
-rulesets, <!-- trust:reviewed-with-reviewer -->23<!-- /trust:reviewed-with-reviewer -->
+rulesets, <!-- trust:reviewed-with-reviewer -->18<!-- /trust:reviewed-with-reviewer -->
 hold an entry in the review log, and
-<!-- trust:reviewed-confidence-verified -->23<!-- /trust:reviewed-confidence-verified -->
+<!-- trust:reviewed-confidence-verified -->18<!-- /trust:reviewed-confidence-verified -->
 set `verification.confidence = "verified"` (the [promotion criteria](../contributing/quality-and-review.md#promotion-criteria)).
 A per-value review is recorded only by the provenance status `verified` of a
-payable rule, and <!-- trust:rules-verified -->8757<!-- /trust:rules-verified -->
+payable rule, and <!-- trust:rules-verified -->9118<!-- /trust:rules-verified -->
 payable rules of the bundle have it (see
 [Provenance](provenance.md#provenance-status)).
 
@@ -324,7 +324,7 @@ point 2.3): a stay of a single day is read as its own discharge.
 
 The INPS share is computed on the INPS daily base the episode states
 (`SicknessEpisode.inps_base`, see
-[Work rules](../engine/work-rules.md#inps-daily-base)); a sick month is
+[Sickness base](../engine/work-rules-sickness.md#inps-daily-base)); a sick month is
 compared only when the packet states it.
 
 Until it closes, a sick month is compared, if at all, only on the gross
@@ -332,7 +332,7 @@ and the employer-paid integration, never on contributions or net.
 
 ## What is not verified
 
-The bundle has <!-- trust:reference-cases -->44<!-- /trust:reference-cases --> reference table cases: <!-- trust:reference-cases-verified -->12<!-- /trust:reference-cases-verified --> compare with a payslip or an official example, <!-- trust:reference-cases-generated -->1<!-- /trust:reference-cases-generated --> with a payslip another payroll program generated on fictitious data, and <!-- trust:reference-cases-source-linked -->31<!-- /trust:reference-cases-source-linked --> only cite the tables they model. They do not verify a full payslip. See [reference case verification](../contributing/quality-and-review.md#reference-case-verification-status) for the evidence standard.
+The bundle has <!-- trust:reference-cases -->48<!-- /trust:reference-cases --> reference table cases: <!-- trust:reference-cases-verified -->12<!-- /trust:reference-cases-verified --> compare with a payslip or an official example, <!-- trust:reference-cases-generated -->5<!-- /trust:reference-cases-generated --> with a payslip another payroll program generated on fictitious data, and <!-- trust:reference-cases-source-linked -->31<!-- /trust:reference-cases-source-linked --> only cite the tables they model. They do not verify a full payslip. See [reference case verification](../contributing/quality-and-review.md#reference-case-verification-status) for the evidence standard.
 
 A readiness tier and a payable result do not certify every scenario or every total against an independent payslip. Comparison is limited to the [variants](#comparison-scope-by-variant) and outputs with evidence in the [validation matrix](validation-matrix.md). Unmodelled facts and open limitations remain the adopter's responsibility.
 

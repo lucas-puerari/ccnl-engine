@@ -82,6 +82,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 200, from a proposal by gpt-6-sol on the 2011 text and the renewals of 2019 and 2024. | confirmed | The table, the calendar days and the 1st or 16th start match the text layer of PDF pp. 207-208; art. 202 c. 3 IV excludes the indemnity from the TFR base. The OCR of the 2024 renewal holds no replacement of arts. 197-202 (its new 30-day notice is the end of the apprenticeship). |
 | 2026-12-19 | claude-opus-5-5 (ai) | Artt. 162 and 164 of the CCNL (2011 text, PDF pp. 182-184; art. 162 in the renewal of 29 March 2024, CNEL p. 61): carenza and sick pay. | corrected | The carenza was paid at 50% (a note of a web summary, '50% gg 1-3, 75% gg 4-21'): art. 164 c. 5 keeps the normal pay for the first three days.<br>The 100% to 180 days in the calendar year is confirmed. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The month served in part of the ferie and of the permits: Art. 181 c. 1, PDF p. 195, and the clause of the permits, PDF p. 153 (page images). | corrected | Art. 181 c. 1 counts as a whole month a fraction of more than 15 days 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 44 note 1 (PDF p. 34) and arts. 75 (p. 43), 80 (pp. 44-45) and 185 (p. 70) of the agreement of 29 March 2024, read on the images of the pages. | confirmed | No amount changes. The text gives two ways to count the levels below the destination: the one in use pays the apprentice more, and the other one is now declared. |
 
 ## Salary table
 
@@ -138,7 +139,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
@@ -291,6 +292,13 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
 
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
+
 ## Sources
 
 | Document | Kind | Date | URL |
@@ -311,7 +319,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     INPS: uses 2026-terziario.json (terziario sector). No bilateral fund substituting INPS contributions. CNEL code: H016.
     
-    APPRENTICESHIP (2024 RENEWAL): art. 75 of the signed ipotesi of 29 March 2024 (CNEL 183889, p. 43, scanned page read by OCR) keeps the under-classification of the 2020 text: 'di due livelli inferiori [...] per i primi 24 mesi dal 4° livello al 1° livello e di un livello inferiore [...] per la restante durata dello stesso'; 'di un livello inferiore [...] per l'intera durata del percorso di apprendistato per il 5° livello'. Tracks livelli_1_a_4 (1, 2, 3S, 3, 4S, 4) and livello_5 unchanged.
+    APPRENTICESHIP (2024 RENEWAL): art. 75 of the signed ipotesi of 29 March 2024 (CNEL 183889, p. 43, read on the image of the page) keeps the under-classification of the 2020 text: 'di due livelli inferiori [...] per i primi 24 mesi dal 4° livello al 1° livello e di un livello inferiore [...] per la restante durata dello stesso'; 'di un livello inferiore [...] per l'intera durata del percorso di apprendistato per il 5° livello'. Tracks livelli_1_a_4 (1, 2, 3S, 3, 4S, 4) and livello_5 unchanged. The text does not settle whether 4S and 3S are levels of the count: they are counted, the reading more favourable to the worker, and the other one is declared with its amounts in the provenance of the track.
     
     HOURLY DIVISOR: Art. 187 c. 2 (2011 official text, p. 201): 165 for the normal week of 38 hours (art. 113 c. 1), 167 for 38.5, 168 for 39 and 40, 182 for 42, 184 from 42.5 to 44. The engine keeps 165 and reads the others from Employment.full_time_weekly_hours (38.5, 39, 40, 42, 42.5, 43, 43.5, 44); for the life of that contract, the staff hired after its signature work 40 hours (art. 113 c. 5) and state it. The cooperative minori of title XV keep their own 40-hour week and divisor (art. 187 c. 3, art. 147): not told apart.
     

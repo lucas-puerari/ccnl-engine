@@ -14,6 +14,7 @@ from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 from ccnl_engine.working_time.travel.agreed.models import AgreedDiaria
 from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
 from ccnl_engine.working_time.travel.hours.models import TravelHoursTiers
+from ccnl_engine.working_time.travel.quota.models import TravelQuotas
 from ccnl_engine.working_time.travel.relocation.models import (
     RelocationDays,
     RelocationMonths,
@@ -24,54 +25,7 @@ from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 __all__ = [
     "CcnlTravelAllowance",
     "TravelMealDay",
-    "TravelQuotas",
 ]
-
-
-class TravelQuotas(BaseModel):
-    """CCNL amounts of a trasferta by its meals and lodging.
-
-    Federmeccanica art. 7 (Sez. Quarta, Titolo I): "Trasferta intera" for
-    two meals and the overnight stay, otherwise a "Quota per il pasto
-    meridiano o serale" for each meal and a "Quota per il pernottamento",
-    each due on its own conditions (distance, return times).
-
-    Attributes:
-        whole: Amount of a day with both meals and the overnight stay;
-            ``None`` when the CCNL sets none, and the day is its quotas.
-        meal: Amount of each meal.
-        overnight: Amount of the overnight stay.
-        abroad_meal: Amount of each meal abroad; ``None`` when the CCNL
-            sets none, and a trasferta abroad is not priced.
-        abroad_overnight: Amount of the overnight stay abroad, with
-            ``abroad_meal``.
-        above_hours: Hours of service away a day must exceed for any quota
-            (Autorimesse art. 22: none when the service "non superi nel
-            complesso le 6 ore continuative"); ``None`` for no threshold.
-        in_kind_bands: Spans of hours away paid in place of the quotas when
-            board and lodging are agreed in kind (Autorimesse art. 22: the
-            treatment "convenzionato alla pari con il trattamento di vitto e
-            alloggio dei viaggiatori"); empty without them.
-        provenance: Source of the amounts.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    whole: TimeSeries | None = None
-    meal: TimeSeries
-    overnight: TimeSeries
-    abroad_meal: TimeSeries | None = None
-    abroad_overnight: TimeSeries | None = None
-    above_hours: Decimal | None = Field(default=None, ge=Decimal(0))
-    in_kind_bands: tuple[TravelAllowanceBand, ...] = ()
-    provenance: RuleProvenance | None = None
-
-    @model_validator(mode="after")
-    def _abroad_pair(self) -> Self:
-        if (self.abroad_meal is None) != (self.abroad_overnight is None):
-            msg = "the quotas abroad need both the meal and the overnight stay"
-            raise ValueError(msg)
-        return self
 
 
 class TravelMealDay(BaseModel):
@@ -138,6 +92,9 @@ class CcnlTravelAllowance(BaseModel):
         max_days_per_month: Trasferta days of a month the allowance pays,
             the later ones paid none (Comunicazione artigianato art. 53: "per
             un massimo di 10 giornate lavorative al mese"); ``None``.
+        sickness_days: Days of an illness or an injury away the allowance
+            still pays (Federmeccanica art. 7: "per un periodo massimo di
+            giorni 10"); ``None`` for no such clause.
         expense_share: Share of the documented board and lodging of a day
             with an overnight stay, in place of bands (Tabacco art. 36: "più
             il 20% delle spese documentate"); ``None`` without one.
@@ -232,6 +189,7 @@ class CcnlTravelAllowance(BaseModel):
     overnight: TimeSeries | None = None
     expense_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     max_days_per_month: int | None = Field(default=None, ge=1)
+    sickness_days: int | None = Field(default=None, ge=1)
     day_expense_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
     travel_hours_share: Decimal | None = Field(default=None, gt=0, le=Decimal(2))
     travel_hours_base: HourlyBaseMethod | None = None

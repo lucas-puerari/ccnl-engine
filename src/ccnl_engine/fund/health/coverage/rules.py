@@ -1,0 +1,87 @@
+"""Which workers a contractual fund covers on the day of a run."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.employment.fixed_term.inputs import FixedTerm
+from ccnl_engine.fund.contractual.policies import falls_short
+from ccnl_engine.fund.health.fixed_term.rules import opted_in_fixed_term
+
+if TYPE_CHECKING:
+    from ccnl_engine.employment.category.models import WorkerCategory
+    from ccnl_engine.fund.health.models import ContractualFund
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+
+__all__ = ["covers_worker", "excluded"]
+
+
+def covers_worker(
+    fund: ContractualFund,
+    request: PeriodCalculationRequest,
+    category: WorkerCategory | None,
+    level_code: str,
+    day: date,
+) -> bool:
+    """Return whether ``fund`` covers the worker of ``request`` on ``day``.
+
+    Returns:
+        True when the category, the level and the contract are covered.
+    """
+    if fund.categories is not None and category not in fund.categories:
+        return False
+    if fund.levels is not None and level_code not in fund.levels:
+        return False
+    return not excluded(fund, request, day)
+
+
+def excluded(
+    fund: ContractualFund, request: PeriodCalculationRequest, day: date
+) -> bool:
+    """Return whether the fund leaves the worker of the run out.
+
+    A permanent-only fund leaves out the other contracts but a fixed term
+    enrolled on the worker's request (:func:`opted_in_fixed_term`), a fund of
+    ``provinces`` the work elsewhere or unstated, one of ``subsectors`` the
+    other employers; a fixed term whose stated end comes before
+    ``minimum_fixed_term_months``, a part-timer below ``minimum_weekly_hours``
+    and, for a fund that ``excludes_probation``, a month starting within the
+    probation are left out too, the months counted within the year of the run
+    with ``fixed_term_months_in_year``.  A fixed term without an end is covered.
+
+    Returns:
+        True when the worker is not covered.
+    """
+    if fund.excludes_contract(request.contract_type) and not opted_in_fixed_term(
+        fund, request.contract_type, request.employment_period, request.fund_opt_ins
+    ):
+        return True
+    elsewhere = (
+        fund.provinces is not None and request.work_province not in fund.provinces
+    )
+    if elsewhere or not fund.covers_subsector(request.employer.subsector):
+        return True
+    hours, minimum = request.weekly_hours, fund.minimum_weekly_hours
+    if minimum is not None and hours is not None and Decimal(hours.value) < minimum:
+        return True
+    period, months = request.employment_period, fund.minimum_fixed_term_months
+    if (
+        fund.excludes_probation
+        and period is not None
+        and period.probation_until is not None
+        and day <= period.probation_until
+    ):
+        return True
+    if (
+        months is None
+        or not isinstance(request.contract_type, FixedTerm)
+        or period is None
+        or period.ended_on is None
+    ):
+        return False
+    start, end = period.started_on, period.ended_on
+    if fund.fixed_term_months_in_year:
+        start, end = max(start, date(day.year, 1, 1)), min(end, date(day.year, 12, 31))
+    return falls_short(start, end, months, over=fund.fixed_term_over_months)

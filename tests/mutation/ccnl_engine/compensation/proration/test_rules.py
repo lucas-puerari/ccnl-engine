@@ -231,3 +231,47 @@ def test_a_month_of_23_working_days_pays_one_monthly_pay_by_22() -> None:
 
     assert proration is not None
     assert proration.full
+
+
+@pytest.mark.parametrize(
+    ("method", "day", "expected"),
+    [
+        (_BY_26, date(2026, 3, 9), 0),
+        (_BY_26, date(2026, 3, 10), 1),
+        (_BY_26, date(2026, 3, 15), 1),
+        (DailyDivisorMethod.BY_22, date(2026, 3, 14), 1),
+        (DailyDivisorMethod.BY_22, date(2026, 3, 15), 0),
+        (_BY_30, date(2026, 3, 9), 1),
+    ],
+    ids=["rest", "tuesday", "sunday", "saturday", "day-before", "commercial"],
+)
+def test_the_week_ends_with_the_rest_of_the_worker(
+    method: DailyDivisorMethod, day: date, expected: int
+) -> None:
+    """Rest on Monday: the day before it is free too in a week of five days."""
+    assert payable_days(method, day, day, 0) == expected
+
+
+def test_the_working_days_of_a_month_with_the_rest_on_monday() -> None:
+    """March 2026: five Tuesdays and four Wednesdays to Saturdays, 21 days.
+
+    From the 16th they are 17-21, 24-28 and 31, eleven.
+    """
+    assert month_working_days(date(2026, 3, 9), 0) == Decimal(21)
+    proration = MonthProration.of(
+        _BY_MONTH_HOURS, (date(2026, 3, 16), date(2026, 3, 31)), rest_day=0
+    )
+    assert proration is not None
+    assert (proration.units, proration.divisor) == (Decimal(11), Decimal(21))
+
+
+def test_the_days_not_covered_follow_the_rest_too() -> None:
+    """1-20 May 2026, rest on Monday: 17 days of 27, 10 taken from 25."""
+    proration = MonthProration.of(
+        DailyDivisorMethod.BY_25,
+        (date(2026, 5, 1), date(2026, 5, 20)),
+        absent_past_half=True,
+        rest_day=0,
+    )
+    assert proration is not None
+    assert (proration.days, proration.absent_days) == (17, 10)

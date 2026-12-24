@@ -71,8 +71,8 @@ _NOT_EXERCISED: dict[str, str] = {
         "test_rules.py exercises the stated and the unknown fact"
     ),
     "Employment.una_tantum_reduced_months": (
-        "read only by the una tantum of the Terziario Confesercenti, paid in "
-        "July 2024 and July 2025, years the bundle has no tax tables for; "
+        "read only in the month of an una tantum whose clause reduces for the "
+        "months lost, which no registry pair reaches; "
         "tests/mutation/ccnl_engine/compensation/test_terziario_una_tantum.py "
         "exercises the stated and the missing fact"
     ),
@@ -194,6 +194,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "local patron saint dates are specific to each CCNL and employer; "
         "tests/mutation/ccnl_engine/sickness/holiday/test_patron_day.py and "
         "test_rollout.py compare stated and unknown dates directly"
+    ),
+    "EmployerProfile.funds_joined_on": (
+        "read only for a fund whose fee is owed when the firm joins (Fondo Est, "
+        "Autoscuole), which the cases do not run; tests/knowledge/ccnl_engine/"
+        "fund/test_first_enrolment_fees_text.py compares stated and unknown days"
     ),
     "EmployerProfile.territorial_shares": (
         "read only on a run of an edilizia-industria province whose CCNL "
