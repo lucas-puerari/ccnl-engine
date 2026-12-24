@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.compensation.hourly.absence.rules import absence_terms
+from ccnl_engine.compensation.hourly.absence.rules import absence_terms, contract_week
 from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, Permanent
@@ -283,8 +283,6 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         seniority=ctx.request.seniority,
         hourly_chain=ctx.full_time_chain,
         week_days=ctx.request.full_time_week_days,
-        contract_hours=(
-            None if ctx.request.weekly_hours is None else ctx.request.weekly_hours.value
-        ),
+        contract_hours=contract_week(ctx),
         sunday_holidays=_injury_sundays(ctx, rules),
     )

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from typing import TYPE_CHECKING, NamedTuple
 
 from ccnl_engine import (
@@ -19,6 +20,7 @@ from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCau
 from ccnl_engine.events import NoticeIndemnityEvent
 from ccnl_engine.inputs import (
     Apprentice,
+    ContributableHours,
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -27,8 +29,6 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from ccnl_engine.decision.models import CalculationDecision
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.inputs import Contract
@@ -40,7 +40,10 @@ __all__ = ["Leaver", "apprentice_until", "decision", "length", "terminate", "tfr
 
 
 class Leaver(NamedTuple):
-    """The worker who leaves: CCNL, level, category, first day, roles and firm."""
+    """The worker who leaves: CCNL, level, category, first day, roles and firm.
+
+    ``province`` pays 80 hours of the month, for a CCNL paid by the hour.
+    """
 
     ccnl_id: str
     level: str
@@ -50,6 +53,7 @@ class Leaver(NamedTuple):
     roles: frozenset[str] = frozenset()
     subsector: str | None = None
     legacy_section: bool | None = None
+    province: str | None = None
 
 
 def apprentice_until(training_end: date) -> Apprentice:
@@ -121,6 +125,10 @@ def terminate(
                 legacy_section_applicable=worker.legacy_section,
             ),
             facts=PeriodFacts(
+                work_province=worker.province,
+                ordinary_hours_worked=(
+                    None if worker.province is None else ContributableHours(Decimal(80))
+                ),
                 events=(
                     NoticeIndemnityEvent(
                         act,
@@ -128,7 +136,7 @@ def terminate(
                         ended_by_employer=early_end,
                     ),
                     *sickness,
-                )
+                ),
             ),
         )
     )

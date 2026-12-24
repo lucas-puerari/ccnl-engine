@@ -1,4 +1,16 @@
-"""ANCE operai, the notice at the end of an apprenticeship.
+"""ANCE operai, the notice of art. 32 and the end of an apprenticeship.
+
+Art. 32 (coordinated text of 2025, PDF p. 35): seven working days up to three
+years of service, ten over, for every operaio.  By hand, dismissed on 13 March
+2026 on a month of 22 working days: level 2, 1307.31 + 516.43 + 10.33 = 1834.07,
+x 7 / 22 = 583.57 and x 10 / 22 = 833.67; the custodi and guardiani of the row b),
+1208.48 + 512.87 + 10.33 = 1731.68: 550.99 and 787.13; of the row c), 1075.36 +
+512.87 + 8.26 = 1596.49: 507.97 and 725.68.
+
+Art. 24 n. 5 (p. 30): the pay of art. 32 adds to minimo, contingenza and indennità
+territoriale "ogni altro compenso di carattere continuativo".  In Napoli an hour
+at level 2 has 1.29 of indennità territoriale, 0.81 of mensa and 0.31 of trasporto,
+which art. 33 lists as pay: 2.41 x 173 = 416.93: 2251.00 x 7 / 22 = 716.23.
 
 Coordinated text of 2025: the annex on the apprenticeship (PDF p. 84) starts
 the notice "dal medesimo termine" and sends its length to art. 32 (p. 35):
@@ -26,7 +38,40 @@ from tests.knowledge.ccnl_engine.termination.builders import (
     terminate,
 )
 
+pytestmark = pytest.mark.census("edilizia-ance")
+
 _END = date(2026, 3, 20)
+
+
+@pytest.mark.parametrize(
+    ("level", "hired", "days", "pay"),
+    [
+        ("2", 2025, "7", "583.57"),
+        ("2", 2020, "10", "833.67"),
+        ("D1", 2025, "7", "550.99"),
+        ("D1", 2020, "10", "787.13"),
+        ("D2", 2025, "7", "507.97"),
+        ("D2", 2020, "10", "725.68"),
+    ],
+)
+def test_the_notice_not_given(level: str, hired: int, days: str, pay: str) -> None:
+    """Every level has the seven or ten working days, the discontinui too."""
+    worker = Leaver("edilizia-ance", level, date(hired, 1, 5), WorkerCategory.OPERAIO)
+    due = decision(terminate(worker, date(2026, 3, 13)), "notice_indemnity_due")
+    assert (due.amount, due.inputs["unworked_days"]) == (Decimal(pay), days)
+
+
+def test_the_notice_has_the_provincial_pay() -> None:
+    """Art. 24 n. 5: the pay by the hour of the province is in the indemnity."""
+    worker = Leaver(
+        "edilizia-ance",
+        "2",
+        date(2025, 1, 5),
+        WorkerCategory.OPERAIO,
+        province="IT-NA",
+    )
+    due = decision(terminate(worker, date(2026, 3, 13)), "notice_indemnity_due")
+    assert due.amount == Decimal("716.23")
 
 
 @pytest.mark.parametrize(

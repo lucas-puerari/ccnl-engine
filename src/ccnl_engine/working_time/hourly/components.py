@@ -173,6 +173,49 @@ def components(
     return tuple(found)
 
 
+def with_hourly_rates(
+    parts: tuple[tuple[str, Decimal], ...],
+    chain: MonthlyPayChain,
+    codes: tuple[str, ...],
+    day: date,
+    divisor: Decimal,
+) -> tuple[tuple[str, Decimal], ...]:
+    """Return ``parts`` with the hourly rate of the allowances of ``codes``.
+
+    An allowance paid by the hour has no monthly amount: it counts its rate on
+    ``day`` over the hours of ``divisor``, so the base gains the rate itself.
+
+    Returns:
+        The elements, unchanged for a code that is not among them.
+    """
+    rates = {
+        a.code: a.hourly.value_at(day) * divisor
+        for a, _ in chain.allowances
+        if a.code in codes and a.hourly is not None
+    }
+    return tuple((code, v + rates.get(code, Decimal(0))) for code, v in parts)
+
+
+def holds_hour_only(supplements: TimeSupplements | None, base: HourlyBase) -> bool:
+    """Tell whether the maggiorazione leaves elements of ``base`` out.
+
+    Returns:
+        ``True`` with individual elements the clause pays in the hour only, or
+        with an element of ``hourly_base_elements.hour_only``.
+    """
+    if supplements is None:
+        return False
+    rule = supplements.individual_elements
+    if (
+        base.individual == "included"
+        and rule is not None
+        and rule.in_hourly_base is IndividualInBase.HOUR_ONLY
+    ):
+        return True
+    named = supplements.hourly_base_elements.hour_only
+    return any(code in named for code, _ in base.components)
+
+
 def individual(chain: MonthlyPayChain) -> tuple[tuple[str, Decimal], ...]:
     """Return the individual elements of the worker in ``chain``.
 
