@@ -439,6 +439,46 @@
           "Fondapi: 1.2% each, on the pay of the TFR by the fund's own note; the CCNL prints no base.",
           "The cash allowance of 7% and the 90 days more of comporto of a disabled worker were missing."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-unimatica-hours",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Hours of the part time, flexible hours, hour bank, shifts, overtime apart from the normal hours, standby and permits, in the signed texts of 2018 (pp. 25-26, 61, 71-72, 84-85) and 2021 (pp. 11-12) and in the printed edition of 2021 (arts. 29, 40, 41, 42, 98, 115).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.separate_work",
+          "work_rules.standby_rules",
+          "work_rules.leave_rules.permits",
+          "levels[].fixed_allowances[MANEGGIO_DENARO]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+            "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          }
+        ],
+        "findings": [
+          "The premiums of the elastic clauses (10%, 22%, 10% more on a short notice), of the supplementary hours past 30% of the year, of the flexible hours (10%) and of the hours banked (half) were missing.",
+          "The shift premiums were counted on the whole monthly pay: art. 40 names the minimo and the contingenza.",
+          "The overtime apart from the normal hours (31% for two hours at least, 61% for three), the standby (7% and 10% an hour) and the work on a call were missing.",
+          "The cash allowance is out of the normal pay (art. 115), so out of the thirteenth and of the hourly pay."
+        ]
       }
     ]
   },
@@ -1106,7 +1146,7 @@
               "section": "Art. 83 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
-            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
             "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
             "extraction": {
               "method": "ai",
@@ -1118,7 +1158,8 @@
               "verified_at": "2026-12-24T22:35:15Z",
               "review_id": "2026-12-24-ai-unimatica-funds"
             }
-          }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -1278,7 +1319,7 @@
               "section": "Art. 83 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
-            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
             "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
             "extraction": {
               "method": "ai",
@@ -1290,7 +1331,8 @@
               "verified_at": "2026-12-24T22:35:15Z",
               "review_id": "2026-12-24-ai-unimatica-funds"
             }
-          }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -1450,7 +1492,7 @@
               "section": "Art. 83 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
-            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
             "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
             "extraction": {
               "method": "ai",
@@ -1462,7 +1504,8 @@
               "verified_at": "2026-12-24T22:35:15Z",
               "review_id": "2026-12-24-ai-unimatica-funds"
             }
-          }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -1622,7 +1665,7 @@
               "section": "Art. 83 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
-            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
             "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
             "extraction": {
               "method": "ai",
@@ -1634,7 +1677,8 @@
               "verified_at": "2026-12-24T22:35:15Z",
               "review_id": "2026-12-24-ai-unimatica-funds"
             }
-          }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -1794,7 +1838,7 @@
               "section": "Art. 83 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
-            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
             "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
             "extraction": {
               "method": "ai",
@@ -1806,7 +1850,8 @@
               "verified_at": "2026-12-24T22:35:15Z",
               "review_id": "2026-12-24-ai-unimatica-funds"
             }
-          }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -1966,7 +2011,7 @@
               "section": "Art. 83 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
-            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
             "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
             "extraction": {
               "method": "ai",
@@ -1978,7 +2023,8 @@
               "verified_at": "2026-12-24T22:35:15Z",
               "review_id": "2026-12-24-ai-unimatica-funds"
             }
-          }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -2138,7 +2184,7 @@
               "section": "Art. 83 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
-            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
             "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
             "extraction": {
               "method": "ai",
@@ -2150,7 +2196,8 @@
               "verified_at": "2026-12-24T22:35:15Z",
               "review_id": "2026-12-24-ai-unimatica-funds"
             }
-          }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -2310,7 +2357,7 @@
               "section": "Art. 83 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
-            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
             "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
             "extraction": {
               "method": "ai",
@@ -2322,7 +2369,8 @@
               "verified_at": "2026-12-24T22:35:15Z",
               "review_id": "2026-12-24-ai-unimatica-funds"
             }
-          }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -2482,7 +2530,7 @@
               "section": "Art. 83 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
-            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
             "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
             "extraction": {
               "method": "ai",
@@ -2494,7 +2542,8 @@
               "verified_at": "2026-12-24T22:35:15Z",
               "review_id": "2026-12-24-ai-unimatica-funds"
             }
-          }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -2654,7 +2703,7 @@
               "section": "Art. 83 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
-            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
             "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
             "extraction": {
               "method": "ai",
@@ -2666,7 +2715,8 @@
               "verified_at": "2026-12-24T22:35:15Z",
               "review_id": "2026-12-24-ai-unimatica-funds"
             }
-          }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -2826,7 +2876,7 @@
               "section": "Art. 83 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
-            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
             "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
             "extraction": {
               "method": "ai",
@@ -2838,7 +2888,8 @@
               "verified_at": "2026-12-24T22:35:15Z",
               "review_id": "2026-12-24-ai-unimatica-funds"
             }
-          }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -2980,7 +3031,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "99932ee2ebb53bc8ab4106f5cdf8d4a7fe8045ef809ed7df9e8bffaba928a8d3",
+    "source_hash": "8ec865ffa6fcd466d6b58945e09bc1a87ff1bd473ac6ab5acd4f09c1a677f179",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3301,6 +3352,280 @@
               "review_id": "2026-12-24-ai-unimatica-pay-clauses"
             }
           }
+        },
+        {
+          "code": "OT_CLAUSOLA_COLLOCAZIONE",
+          "description": "Clausola elastica, ore in orari diversi (art. 27)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-09-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "premium_base": "minimo_tabellare",
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "25",
+              "section": "Art. 27 - Contratto di lavoro a Tempo Parziale",
+              "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10% sulla retribuzione di cui all'art... del presente CCNL, comprensiva dell'incidenza su tutti gli istituti contrattuali e di legge."
+            },
+            "transformation": "10% on the hours moved by an elastic clause; the hours sit in the monthly pay. The premium is on the minimi of the table (printed edition, art. 29: 'art. 116 (minimi di salario e stipendio)'), with the contingenza and the EDR the file holds in them; it already covers every other institute, so it stays out of the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2018-09-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page, checked on the printed edition of 2021."
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_COLLOCAZIONE_BREVE",
+          "description": "Clausola elastica, ore in orari diversi con preavviso breve (art. 27)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-09-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione_breve_preavviso"
+          ],
+          "premium_base": "minimo_tabellare",
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "25",
+              "section": "Art. 27 - Contratto di lavoro a Tempo Parziale",
+              "quote": "La variazione della collocazione temporale e la variazione in aumento della prestazione lavorativa devono essere disposte con un preavviso non inferiore a 5 giorni lavorativi. In caso di preavviso inferiore, il cui minimo è fissato in 48 ore, le maggiorazioni di cui al comma precedente da corrispondere al lavoratore sono pari al 10 % per le ore prestate nei giorni compresi tra il preavviso effettivamente dato e quello normale di 5 giorni lavorativi."
+            },
+            "transformation": "10% and 10%. READING: the 10% of a short notice is added to the premium of the clause. Read as its replacement it would pay less for a shorter notice than for a full one (10% against 22% for more hours), and nothing more for moved hours: 10% and 22% are the other amounts. The premium is on the minimi of the table (printed edition, art. 29: 'art. 116 (minimi di salario e stipendio)'), with the contingenza and the EDR the file holds in them; it already covers every other institute, so it stays out of the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2018-09-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page, checked on the printed edition of 2021."
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_AUMENTO",
+          "description": "Clausola elastica, ore in aumento (art. 27)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-09-01",
+                "valid_until": null,
+                "value": "0.22"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "premium_base": "minimo_tabellare",
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "25",
+              "section": "Art. 27 - Contratto di lavoro a Tempo Parziale",
+              "quote": "La variazione in aumento della durata della prestazione, è possibile entro un tetto massimo del 30% della durata dell'orario di lavoro a tempo parziale riferita all'anno ed è retribuita con la maggiorazione del 22% sulla retribuzione di cui all'art. [...] del presente CCNL, comprensiva dell'incidenza su tutti gli istituti contrattuali e di legge."
+            },
+            "transformation": "22% on the hours an elastic clause adds, up to 30% of the hours of the year. The premium is on the minimi of the table (printed edition, art. 29: 'art. 116 (minimi di salario e stipendio)'), with the contingenza and the EDR the file holds in them; it already covers every other institute, so it stays out of the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2018-09-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page, checked on the printed edition of 2021."
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_AUMENTO_BREVE",
+          "description": "Clausola elastica, ore in aumento con preavviso breve (art. 27)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-09-01",
+                "valid_until": null,
+                "value": "0.32"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento_breve_preavviso"
+          ],
+          "premium_base": "minimo_tabellare",
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "25",
+              "section": "Art. 27 - Contratto di lavoro a Tempo Parziale",
+              "quote": "La variazione della collocazione temporale e la variazione in aumento della prestazione lavorativa devono essere disposte con un preavviso non inferiore a 5 giorni lavorativi. In caso di preavviso inferiore, il cui minimo è fissato in 48 ore, le maggiorazioni di cui al comma precedente da corrispondere al lavoratore sono pari al 10 % per le ore prestate nei giorni compresi tra il preavviso effettivamente dato e quello normale di 5 giorni lavorativi."
+            },
+            "transformation": "22% and 10%. READING: the 10% of a short notice is added to the premium of the clause. Read as its replacement it would pay less for a shorter notice than for a full one (10% against 22% for more hours), and nothing more for moved hours: 10% and 22% are the other amounts. The premium is on the minimi of the table (printed edition, art. 29: 'art. 116 (minimi di salario e stipendio)'), with the contingenza and the EDR the file holds in them; it already covers every other institute, so it stays out of the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2018-09-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page, checked on the printed edition of 2021."
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del part time (art. 27)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-09-01",
+                "valid_until": null,
+                "value": "0.22"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "premium_base": "minimo_tabellare",
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "25",
+              "section": "Art. 27 - Contratto di lavoro a Tempo Parziale",
+              "quote": "La variazione in aumento della durata della prestazione, è possibile entro un tetto massimo del 30% della durata dell'orario di lavoro a tempo parziale riferita all'anno ed è retribuita con la maggiorazione del 22% sulla retribuzione di cui all'art. [...] del presente CCNL, comprensiva dell'incidenza su tutti gli istituti contrattuali e di legge."
+            },
+            "transformation": "22% on the supplementary hours up to the full time: READING, the article lets the worker agree to them and names no premium of their own, only that of the hours added; 15% by law without one (D.Lgs. 81/2015 art. 6 c. 2) is the other amount. The premium is on the minimi of the table (printed edition, art. 29: 'art. 116 (minimi di salario e stipendio)'), with the contingenza and the EDR the file holds in them; it already covers every other institute, so it stays out of the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2018-09-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page, checked on the printed edition of 2021."
+          }
+        },
+        {
+          "code": "OT_FLESSIBILITA",
+          "description": "Flessibilità dell'orario settimanale (artt. 35 e 36)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale",
+            "plurisettimanale_sabato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-rinnovo-2021-cnel-133946",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 9 marzo 2021 (CNEL 133946)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+                "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+              },
+              "page": "11",
+              "section": "Art. 36 - Tabella maggiorazioni, Settori grafico-editoriale, informatico-servizi innovativi",
+              "quote": "Flessibilità 9,62% 9,50% 10%"
+            },
+            "transformation": "10% alone on the hours past the weekly hours and up to 48, 'verrà corrisposta la sola maggiorazione' (printed edition, art. 40 point 8): the hours are balanced by shorter weeks.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            }
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -3401,7 +3726,7 @@
               "section": "Art. 36 - Tabella maggiorazioni, settori grafico-editoriale e informatico-servizi innovativi",
               "quote": "A far data dal 1° gennaio 2022 le tabelle vengono modificate come segue: Settori grafico-editoriale, informatico-servizi innovativi ... Turni diurni 6% 5,92% 6%"
             },
-            "transformation": "Day shifts: 6% on the hours in the monthly pay.",
+            "transformation": "Day shifts: 6% on the hours in the monthly pay. The base is the 'salario o stipendio contrattuale (valore base, indennità di contingenza di cui all'Art. 115 - Nomenclatura)' (printed edition, art. 40, p. 86): no seniority. The file holds the EDR of 10.33 with the minimo, so it counts here: 0.4 of a cent an hour at 6%, 1.5 at 24%, more than owed.",
             "note": "Scanned PDF: the quote is read from the OCR of the page; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
             "extraction": {
               "method": "ai",
@@ -3413,7 +3738,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-16-ai-unimatica-supplements"
             }
-          }
+          },
+          "base": "minimo_tabellare"
         },
         {
           "code": "U_NIGHT_SHIFT",
@@ -3443,7 +3769,7 @@
               "section": "Art. 36 - Tabella maggiorazioni, settori grafico-editoriale e informatico-servizi innovativi",
               "quote": "A far data dal 1° gennaio 2022 le tabelle vengono modificate come segue: Settori grafico-editoriale, informatico-servizi innovativi ... Turni notturni 24% 23,69% 24%"
             },
-            "transformation": "Night shifts: 24% on the hours in the monthly pay.",
+            "transformation": "Night shifts: 24% on the hours in the monthly pay. The base is the 'salario o stipendio contrattuale (valore base, indennità di contingenza di cui all'Art. 115 - Nomenclatura)' (printed edition, art. 40, p. 86): no seniority. The file holds the EDR of 10.33 with the minimo, so it counts here: 0.4 of a cent an hour at 6%, 1.5 at 24%, more than owed.",
             "note": "Scanned PDF: the quote is read from the OCR of the page; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
             "extraction": {
               "method": "ai",
@@ -3455,7 +3781,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-16-ai-unimatica-supplements"
             }
-          }
+          },
+          "base": "minimo_tabellare"
         },
         {
           "code": "U_HOLIDAY",
@@ -3683,6 +4010,76 @@
             }
           }
         }
+      ],
+      "supplementary_excess": {
+        "share": "0.30",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2018-09-01",
+              "valid_until": null,
+              "value": "0.30"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unimatica-ccnl-2018-cnel-90438",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+              "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+            },
+            "page": "26",
+            "section": "Art. 27 - Contratto di lavoro a Tempo Parziale",
+            "quote": "Le prestazioni eccedenti il limite quantitativo di cui al precedente comma 9, saranno retribuite con una maggiorazione del 30 % sulla retribuzione di cui all'art. [...] del presente CCNL, comprensiva dell'incidenza degli istituti retributivi contrattuali e di legge."
+          },
+          "transformation": "30% past the only quantity the article sets, 30% of the part-time hours of the year. The printed edition names art. 41 as the base, the hourly pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:50:11Z",
+            "effective_from": "2018-09-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:50:11Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-unimatica-hours"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page, checked on the printed edition of 2021."
+        }
+      },
+      "overtime_bank_share": "0.5",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "unimatica-ccnl-2018-cnel-90438",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          "page": "71",
+          "section": "Art. 36 bis - Banca ore",
+          "quote": "Per le ore di straordinario che confluiscono nella \"Banca ore\" verrà corrisposta la maggiorazione omnicomprensiva pari al 50% di quella prevista per il lavoro straordinario nelle varie modalità di esplicazione"
+        },
+        "transformation": "Half of the premium at once on the hours banked. The hours left after twelve months 'sono liquidate con la retribuzione in atto' (p. 72): the caller states them.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:50:11Z",
+          "effective_from": "2018-07-09",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:50:11Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-unimatica-hours"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page, checked on the printed edition of 2021."
+      },
+      "hourly_base_excluded": [
+        "MANEGGIO_DENARO"
       ]
     },
     "absence_rules": {
@@ -3816,7 +4213,7 @@
       },
       "termination": {
         "ferie_divisor": "21.66666666666666666666666667",
-        "permits_hourly": false,
+        "permits_hourly": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -3844,7 +4241,79 @@
             "review_id": "2026-12-24-ai-unimatica-pay-clauses"
           }
         }
-      }
+      },
+      "permits": [
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "16"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "61",
+              "section": "Art. 35 - Orario di lavoro, point 3",
+              "quote": "Vengono riconosciute con la sottoscrizione della presente ipotesi n. 16 ore di riduzione dell'orario di lavoro nella misura di 8 ore, su base annua, a decorrere dal 1° gennaio 2019 e ulteriori 8 ore a decorrere dal 1° gennaio 2020. In aggiunta a quanto sopra, a decorrere dal 1° gennaio 2019, vengono riconosciute nella misura di 32 ore su base annua i riposi retribuiti a fronte delle festività abolite dalla legge 54/77"
+            },
+            "transformation": "16 hours a year of ROL. The clause does not say how a month fraction counts. READING: the hours left at the end of the employment are paid, at the hourly pay. The article sets them off, at the end, against the hours owed to the firm ('con le ore di riposo a titolo ex festività e R.O.L. maturate e non godute', printed edition, p. 85), so they are a credit; 'dovranno essere effettivamente goduti e non monetizzati' (p. 88) is of the use during the year. Read of the end too, they are lost: nothing is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page, checked on the printed edition of 2021."
+          }
+        },
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "32"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "61",
+              "section": "Art. 35 - Orario di lavoro, point 3",
+              "quote": "Vengono riconosciute con la sottoscrizione della presente ipotesi n. 16 ore di riduzione dell'orario di lavoro nella misura di 8 ore, su base annua, a decorrere dal 1° gennaio 2019 e ulteriori 8 ore a decorrere dal 1° gennaio 2020. In aggiunta a quanto sopra, a decorrere dal 1° gennaio 2019, vengono riconosciute nella misura di 32 ore su base annua i riposi retribuiti a fronte delle festività abolite dalla legge 54/77"
+            },
+            "transformation": "32 hours a year for the four festivities abolished by L. 54/1977. The clause does not say how a month fraction counts. READING: the hours left at the end of the employment are paid, at the hourly pay. The article sets them off, at the end, against the hours owed to the firm ('con le ore di riposo a titolo ex festività e R.O.L. maturate e non godute', printed edition, p. 85), so they are a credit; 'dovranno essere effettivamente goduti e non monetizzati' (p. 88) is of the use during the year. Read of the end too, they are lost: nothing is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2019-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page, checked on the printed edition of 2021."
+          }
+        }
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -4594,6 +5063,380 @@
         }
       },
       "after_probation": true
+    },
+    "separate_work": {
+      "rates": [
+        {
+          "kind": "detached_overtime",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.31"
+              }
+            ]
+          },
+          "minimum_hours": "2",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-rinnovo-2021-cnel-133946",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 9 marzo 2021 (CNEL 133946)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+                "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+              },
+              "page": "12",
+              "section": "Art. 36 - Tabella maggiorazioni, Maggiorazioni straordinario non collegato con normale orario lavoro",
+              "quote": "a) se diurno, con minimo di due ore di retribuzione 30% 30,45% 31%"
+            },
+            "transformation": "The hours worked, and at least 2 hours, each with the premium: READING of 'con minimo di due ore di retribuzione'. Read as a floor on the whole amount, an hour of work would be paid 2 plain hours. No premium is printed for a holiday: the holiday overtime holds.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            }
+          }
+        },
+        {
+          "kind": "detached_overtime",
+          "time": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.61"
+              }
+            ]
+          },
+          "minimum_hours": "3",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-rinnovo-2021-cnel-133946",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 9 marzo 2021 (CNEL 133946)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+                "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+              },
+              "page": "12",
+              "section": "Art. 36 - Tabella maggiorazioni, Maggiorazioni straordinario non collegato con normale orario lavoro",
+              "quote": "b) se notturno, con minimo di tre ore di retribuzione 60% 60,90% 61%"
+            },
+            "transformation": "The hours worked, and at least 3 hours, each with the premium: READING of 'con minimo di tre ore di retribuzione'. Read as a floor on the whole amount, an hour of work would be paid 3 plain hours. No premium is printed for a holiday: the holiday overtime holds.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            }
+          }
+        },
+        {
+          "kind": "on_call_remote",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-07-09",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "165",
+              "section": "Art. 98 - Reperibilità, Indennità per Intervento",
+              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22,00 [...] 15% [...] Dalle 22,00 alle 06,00 [...] 27% [...] Festivo [...] 30%. Intervento effettuato \"in loco\" [...] 30% [...] 54% [...] 60%"
+            },
+            "transformation": "The hour worked on a call with this premium. 'Gli importi erogati, sia a titolo di indennità di reperibilità che per indennità di intervento, sono ad ogni effetto onnicomprensivi dell'incidenza su qualsiasi istituto contrattuale e/o di legge': out of the TFR. The table was drawn in the signed text of 2018 (p. 85), with the same figures.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2018-07-09",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            }
+          }
+        },
+        {
+          "kind": "on_call_remote",
+          "time": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-07-09",
+                "valid_until": null,
+                "value": "0.27"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "165",
+              "section": "Art. 98 - Reperibilità, Indennità per Intervento",
+              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22,00 [...] 15% [...] Dalle 22,00 alle 06,00 [...] 27% [...] Festivo [...] 30%. Intervento effettuato \"in loco\" [...] 30% [...] 54% [...] 60%"
+            },
+            "transformation": "The hour worked on a call with this premium. 'Gli importi erogati, sia a titolo di indennità di reperibilità che per indennità di intervento, sono ad ogni effetto onnicomprensivi dell'incidenza su qualsiasi istituto contrattuale e/o di legge': out of the TFR. The table was drawn in the signed text of 2018 (p. 85), with the same figures.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2018-07-09",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            }
+          }
+        },
+        {
+          "kind": "on_call_remote",
+          "time": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-07-09",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "165",
+              "section": "Art. 98 - Reperibilità, Indennità per Intervento",
+              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22,00 [...] 15% [...] Dalle 22,00 alle 06,00 [...] 27% [...] Festivo [...] 30%. Intervento effettuato \"in loco\" [...] 30% [...] 54% [...] 60%"
+            },
+            "transformation": "The hour worked on a call with this premium. 'Gli importi erogati, sia a titolo di indennità di reperibilità che per indennità di intervento, sono ad ogni effetto onnicomprensivi dell'incidenza su qualsiasi istituto contrattuale e/o di legge': out of the TFR. The table was drawn in the signed text of 2018 (p. 85), with the same figures.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2018-07-09",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            }
+          }
+        },
+        {
+          "kind": "on_call_on_site",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-07-09",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "165",
+              "section": "Art. 98 - Reperibilità, Indennità per Intervento",
+              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22,00 [...] 15% [...] Dalle 22,00 alle 06,00 [...] 27% [...] Festivo [...] 30%. Intervento effettuato \"in loco\" [...] 30% [...] 54% [...] 60%"
+            },
+            "transformation": "The hour worked on a call with this premium. 'Gli importi erogati, sia a titolo di indennità di reperibilità che per indennità di intervento, sono ad ogni effetto onnicomprensivi dell'incidenza su qualsiasi istituto contrattuale e/o di legge': out of the TFR. The table was drawn in the signed text of 2018 (p. 85), with the same figures.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2018-07-09",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            }
+          }
+        },
+        {
+          "kind": "on_call_on_site",
+          "time": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-07-09",
+                "valid_until": null,
+                "value": "0.54"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "165",
+              "section": "Art. 98 - Reperibilità, Indennità per Intervento",
+              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22,00 [...] 15% [...] Dalle 22,00 alle 06,00 [...] 27% [...] Festivo [...] 30%. Intervento effettuato \"in loco\" [...] 30% [...] 54% [...] 60%"
+            },
+            "transformation": "The hour worked on a call with this premium. 'Gli importi erogati, sia a titolo di indennità di reperibilità che per indennità di intervento, sono ad ogni effetto onnicomprensivi dell'incidenza su qualsiasi istituto contrattuale e/o di legge': out of the TFR. The table was drawn in the signed text of 2018 (p. 85), with the same figures.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2018-07-09",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            }
+          }
+        },
+        {
+          "kind": "on_call_on_site",
+          "time": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-07-09",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "165",
+              "section": "Art. 98 - Reperibilità, Indennità per Intervento",
+              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22,00 [...] 15% [...] Dalle 22,00 alle 06,00 [...] 27% [...] Festivo [...] 30%. Intervento effettuato \"in loco\" [...] 30% [...] 54% [...] 60%"
+            },
+            "transformation": "The hour worked on a call with this premium. 'Gli importi erogati, sia a titolo di indennità di reperibilità che per indennità di intervento, sono ad ogni effetto onnicomprensivi dell'incidenza su qualsiasi istituto contrattuale e/o di legge': out of the TFR. The table was drawn in the signed text of 2018 (p. 85), with the same figures.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:50:11Z",
+              "effective_from": "2018-07-09",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:50:11Z",
+              "review_id": "2026-12-24-ai-unimatica-hours"
+            }
+          }
+        }
+      ]
+    },
+    "standby_rules": {
+      "in_tfr_base": false,
+      "hour_shares": {
+        "workday": {
+          "periods": [
+            {
+              "valid_from": "2018-07-09",
+              "valid_until": null,
+              "value": "0.07"
+            }
+          ]
+        },
+        "holiday": {
+          "periods": [
+            {
+              "valid_from": "2018-07-09",
+              "valid_until": null,
+              "value": "0.10"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "unimatica-ccnl-2018-cnel-90438",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          "page": "84-85",
+          "section": "Art. 90 - Reperibilità",
+          "quote": "Per l'effettivo svolgimento dei turni di reperibilità le aziende riconosceranno al lavoratore un compenso specifico pari al 7% se feriale e al 10 % se festivo. [...] per ogni ora di reperibilità richiesta nell'ambito dei periodi stabiliti, oltre il normale orario di lavoro, da calcolarsi sullo stipendio spettante."
+        },
+        "transformation": "7% and 10% of the hourly pay (the month over 169) for each hour of standby. 'Onnicomprensivi dell'incidenza su qualsiasi istituto': out of the TFR. At most 15 days a month and 6 in a row, unless agreed in writing.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:50:11Z",
+          "effective_from": "2018-07-09",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:50:11Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-unimatica-hours"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page, checked on the printed edition of 2021."
+      }
     }
   }
 }

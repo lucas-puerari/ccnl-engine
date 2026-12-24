@@ -55,14 +55,14 @@ _TABLE = {
 def test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr(
     level: str,
 ) -> None:
-    """Three dates for each level, no function allowance on any."""
+    """Three dates for each level, no allowance but that of the cash handlers."""
     *minimi, contingenza = map(Decimal, _TABLE[level])
     (found,) = (lv for lv in load_ccnl(_ID).levels if lv.code == level)
 
     assert [
         found.base_salary.value_at(date(year, 1, 1)) for year in (2025, 2026, 2027)
     ] == [minimo + contingenza + Decimal("10.33") for minimo in minimi]
-    assert found.fixed_allowances == ()
+    assert [a.code for a in found.fixed_allowances] == ["MANEGGIO_DENARO"]
 
 
 def test_a_quadro_has_no_allowance_of_the_graphic_sector() -> None:

@@ -104,7 +104,8 @@ def test_the_indemnity_of_an_operaio_is_two_weeks_of_work() -> None:
     """78 hours of 169, from Monday 6 July, out of the TFR base.
 
     Both quotas hold a month of ferie paid at the end: 2,105.47 x 1.875 x 7.8 / 169
-    = 182.20, over 13.5 less the 0.50%, about 12.59.
+    = 182.20, and the month of the 16 and 32 hours of permits, 4 hours at
+    2,105.47 / 169 = 49.83: over 13.5 less the 0.50%, about 12.59 and 3.44.
     """
     result = terminate(Leaver(_ID, "5", _HIRED, _O), _ACT)
     found = decision(result, "notice_indemnity_due")
@@ -112,8 +113,8 @@ def test_the_indemnity_of_an_operaio_is_two_weeks_of_work() -> None:
 
     assert found.amount == Decimal("1052.74")
     assert found.inputs["notice_first_day"] == "2026-07-06"
-    assert tfr_quota(result) == Decimal("225.47")
-    assert tfr_quota(clerk) == Decimal("467.06")
+    assert tfr_quota(result) == Decimal("228.91")
+    assert tfr_quota(clerk) == Decimal("470.51")
 
 
 def test_a_training_lengthens_the_resignation_by_two_months() -> None:

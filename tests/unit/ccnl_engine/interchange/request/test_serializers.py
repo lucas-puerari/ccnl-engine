@@ -174,6 +174,11 @@ from ccnl_engine.working_time.inputs import (
     ShiftWorkEvent,
 )
 from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
+from ccnl_engine.working_time.separate.inputs import (
+    SeparateWorkEvent,
+    SeparateWorkKind,
+    SeparateWorkTime,
+)
 from ccnl_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
 from ccnl_engine.working_time.supplement.employer.inputs import (
     RateUnit,
@@ -247,6 +252,9 @@ _EVENTS: dict[type, WorkEvent] = {
         AbsentTeammateEvent(_DAY, Decimal(90), 3),
         PollingDutyEvent((date(2026, 3, 8),), compensatory_rest=False),
         CallBackEvent(_DAY, at_night=True),
+        SeparateWorkEvent(
+            _DAY, Decimal(1), SeparateWorkKind.DETACHED_OVERTIME, SeparateWorkTime.NIGHT
+        ),
         StudyPermitEvent(_DAY, StudyPermitKind.RIGHT_TO_STUDY, Decimal(6), Decimal(10)),
         HourlyParentalLeaveEvent(
             (LeaveHours(_DAY, Decimal(4)), LeaveHours(date(2026, 3, 11), Decimal(4))),
