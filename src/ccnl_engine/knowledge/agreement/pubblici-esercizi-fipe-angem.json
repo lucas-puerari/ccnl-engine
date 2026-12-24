@@ -7405,7 +7405,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "f31eb660eff7b77ee295ac45fbb350b80b757ab51eda1ea205b73c56b4156d44",
+    "source_hash": "ea970e5e456a889411b48f9da28e10aa14999ddfc9524f9ed346304ce44c7e3e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11045,6 +11045,141 @@
         ],
         "findings": [
           "The text is ambiguous: the all-inclusive hour of art. 164 c. 3 does not name the sickness, art. 190 does not name this staff. The file keeps paying the waiting days and the top-ups (general criterion) and the note of parameters.hourly_pay declares the other reading: 195.31 less for an extra of level 4 sick from 8 to 14 June 2026."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model in three parts, with 57 open questions on the page images and on the text of the fund and INPS documents. It had neither the file nor our answers; signatures were masked. Part 1: arts. 11 to 144 of the CCNL of 8 February 2018 (24 pages). Part 2: arts. 144 to 217 and the renewal of 5 June 2024 (25 pages). Part 3: arts. 1, 99-104, 116, 118, 134 and the special parts of the beach establishments, the day hotels and the stations, the table of the extra staff of 26 June 2024, the regulation of Fondo Est, the instructions of Fon.Te. and INPS circ. 71/1985 and 235/1992. Each answer was compared with the file, and read again on the page where it differed, by the process that keeps this file.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship.professionalizzante_stagionale",
+          "coverage.notes",
+          "dual_apprenticeship",
+          "levels.base_salary_by_subsector.stabilimenti_balneari_terza_quarta_categoria",
+          "parameters.employer_funds",
+          "parameters.employer_options.guarantee_element",
+          "parameters.employer_options.seasonal_business",
+          "parameters.equalisation_element",
+          "parameters.health_funds",
+          "parameters.health_funds fondo_est",
+          "parameters.health_funds.fondo_est.fixed_term_opt_in",
+          "parameters.health_funds.quadrifor",
+          "parameters.hourly_pay",
+          "parameters.hourly_pay.subsector_rise",
+          "parameters.seasonal_supplement",
+          "parameters.seasonal_supplement.excluded_subsectors",
+          "work_rules.absence_fine_cap",
+          "work_rules.absence_rules",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.parental_none",
+          "work_rules.leave_rules.permit_deadline",
+          "work_rules.notice",
+          "work_rules.notice.apprentice_end_days",
+          "work_rules.notice.fixed_term_end",
+          "work_rules.paid_training",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.holiday",
+          "work_rules.subsector_rules.alberghi_diurni.sickness_rules",
+          "work_rules.subsector_rules.alberghi_diurni.sickness_rules.holiday",
+          "work_rules.subsector_rules.stabilimenti_balneari.sickness_rules",
+          "work_rules.subsector_rules.stabilimenti_balneari.sickness_rules.holiday",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria.sickness_rules",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria.sickness_rules.holiday",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.elastic_allowance",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_ELASTICA",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_FLESSIBILE",
+          "work_rules.time_supplements.overtime_bands.OT_PLURISETTIMANALE",
+          "work_rules.time_supplements.overtime_bands.OT_SUPPLEMENTARE_PT",
+          "work_rules.time_supplements.overtime_bank_fixed_term_only",
+          "work_rules.time_supplements.overtime_bank_seasonal_only",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.rest_extension_26ths",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "rechecks": [
+          "2026-12-18-ai-pubblici-esercizi-fipe-angem-covelco",
+          "2026-12-18-ai-pubblici-esercizi-fipe-angem-supplementary",
+          "2026-12-18-ai-pubblici-esercizi-fipe-angem-elastic",
+          "2026-12-18-ai-pubblici-esercizi-fipe-angem-apprentice-end-notice",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-apprenticeship-arts-74-75",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-multiperiod-schedule",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-parental-statutory",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-fixed-term-end",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-business",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-supplement",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-compensatory-rest",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-paid-training",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-fonte-enrolment-fee",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-seasonal-rest-scope",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-seaside-day-hotels",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-fondo-est-quadrifor",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-last-rows",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-supplement-tfr",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-guarantee-element-seasonal",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-absence-fine-cap",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-fondo-est-unpaid-leave",
+          "2026-12-23-ai-fipe-fondo-est-first-enrolment",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-quota-per-absent-day",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-denied-sickness",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-subsectors",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-rest-day-overtime-superminimo",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-subsector-inps-rate",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-low-category-staff",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-extra-absences"
+        ],
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=%2FCircolari%2FCircolare+numero+71+del+21-3-1985.htm",
+            "sha256": "c458734062b4f2184933f3afaebd7d14fd81a4a82ec489c33ac1c411f87c9cad"
+          },
+          {
+            "url": "https://servizi2.inps.it/servizi/Bussola/visualizzadoc.aspx?sVirtuAlURL=%2FCircolari%2Fcircolare+numero+235+del+10-10-1992.htm",
+            "sha256": "c61caca9179695dba46999d2754074d59154c9fe6f5f1fd52bf93116e9af9686"
+          }
+        ],
+        "findings": [
+          "MATCH: no value of the file is contradicted. The readings behind these reviews are the same on every point the text settles.",
+          "Corrected after it: art. 24 c. 3, the element of an employer that does not pay the bilateral body is 'retribuzione di fatto', so it is in the hourly and daily pay (2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay); art. 249, the reduced pay of the beach establishments of the third and fourth category names the staff of bar and restaurant alone (2026-12-24-ai-pubblici-esercizi-fipe-angem-low-category-staff).",
+          "SILENT, declared in the file: the premium of the overtime done on the weekly rest day or on a holiday (arts. 126-132); who pays a holiday in a sickness INPS denies.",
+          "AMBIGUOUS, declared in the file: whether the superminimo of one worker is in the hourly pay (arts. 157, 159 and 160); whether the hour of the extra staff holds the waiting days and the top-up of a sickness (arts. 164 and 190); whether art. 190 or art. 266 rules the day hotels; the enrolment fee of Fondo Est for a full-time fixed term, charged as for a permanent worker.",
+          "Not settled by the text and not in the file: what accrues in the extension of the leave for gender violence. The passage from level 6 to 6S of a later hire is silent: it concerns the staff of the canteens, which the other CCNL of the collective catering covers (census).",
+          "Not read: art. 2120 c.c., to which art. 217 sends the TFR base through L. 297/1982."
         ]
       }
     ],
