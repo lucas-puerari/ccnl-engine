@@ -380,7 +380,25 @@
         "review_id": "2026-12-07-ai-lapidei-completeness"
       },
       "transformation": "The apprentice's pay less its employee contributions is capped at the qualified worker's pay of the same level less the ordinary employee contributions, as for Turismo."
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-07-14",
+        "tables_from": "2025-07-01",
+        "source": {
+          "source_document": {
+            "document_id": "lapidei-industria-src-f0ab13f1",
+            "title": "lapidei-industria: renew2025.pdf",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2025/07/Rinnovo-CCNL-Lapidei-Industria-2025-2028.pdf",
+            "sha256": "f0ab13f1548b8063201d9dc061f48bf81fac02d735903c85d1e3bf477b11cdac"
+          },
+          "page": "2",
+          "section": "Art. 8, minimi tabellari mensili, row C; the signed scan prints no date of signature",
+          "quote": "C 136 1.502,64 1.582,64 1.662,64 1.742,64"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3264,7 +3282,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "168142a9610f727289c24f2b0ed8aa8aef466d2716fc91850360d35ec4e69541",
+    "source_hash": "ec07ec93f03fd97e47267f6e0e0ae53a3147658c61010fa58048419d35315a00",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4495,6 +4513,28 @@
         ],
         "findings": [
           "Art. 18 pays a 25th for 'una delle festività indicate alle lettere b), c) e d)' on a Sunday or on the compensatory rest day; letter d) is the S. Patrono."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-lapidei-industria-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2025/07/Rinnovo-CCNL-Lapidei-Industria-2025-2028.pdf",
+            "sha256": "f0ab13f1548b8063201d9dc061f48bf81fac02d735903c85d1e3bf477b11cdac"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The signed scan prints no date. The union letter closing the consultation, published by ilccnl.it with the consolidated text, says the agreement was signed on 10 July 2025 and completed on 14 July 2025; the same page dates a first accord 10 June 2025. Every one of them is inside the window, so the tax does not change."
         ]
       },
       {
