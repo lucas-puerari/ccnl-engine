@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -18,6 +19,7 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from ccnl_engine.working_time.hourly.base import HourlyBase
     from ccnl_engine.working_time.models import TimeSupplements
 
 #: Code of the seniority increments in ``TimeSupplements.hourly_base_excluded``.
@@ -214,16 +216,39 @@ def cash_pay(chain: MonthlyPayChain) -> Decimal:
     return sum((v for _, v in parts), Decimal(0))
 
 
+def on_shift(
+    base: HourlyBase, supplements: TimeSupplements | None, *, in_shift: bool
+) -> HourlyBase:
+    """Return ``base`` over the divisor of the workers on shifts.
+
+    Returns:
+        The same monthly pay over ``HourlyVariants.shift_divisor``; the base
+        unchanged off shifts or without such a divisor.
+    """
+    variants = None if supplements is None else supplements.hourly_variants
+    divisor = None if variants is None else variants.shift_divisor
+    if divisor is None or not in_shift:
+        return base
+    return replace(base, rate=base.monthly / divisor, divisor=divisor)
+
+
 def rateo(
-    parts: tuple[tuple[str, Decimal], ...], payments: int | None
+    parts: tuple[tuple[str, Decimal], ...],
+    supplements: TimeSupplements,
+    *,
+    part_time: bool,
 ) -> tuple[tuple[str, Decimal], ...]:
     """Return the rateo of the further monthly payments the base includes.
 
     Returns:
         ``("rateo", monthly * (payments - 12) / 12)``; nothing without
-        ``payments``.
+        ``hourly_base_yearly_payments``, or for a part-time worker whose hour
+        the CCNL keeps on the monthly pay.
     """
-    if payments is None:
+    payments = supplements.hourly_base_yearly_payments
+    variants = supplements.hourly_variants
+    monthly_only = part_time and variants is not None and variants.part_time_monthly
+    if payments is None or monthly_only:
         return ()
     monthly = sum((v for _, v in parts), Decimal(0))
     return (("rateo", monthly * (payments - 12) / 12),)
