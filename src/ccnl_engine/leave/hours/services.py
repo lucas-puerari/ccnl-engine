@@ -80,14 +80,17 @@ def month_ratio(request: PeriodCalculationRequest) -> Decimal:
 
 
 def hours_shares(
-    account: LeaveAccount, year: int, ratio: Decimal
+    account: LeaveAccount, year: int, ratio: Decimal, clause: PeriodHours | None
 ) -> dict[LeaveBucket, Decimal]:
     """Return what a day left of each bucket is worth in days of the pay in force.
 
     Returns:
         The share of the buckets with a balance whose hours are kept and a
         residual above zero; the days of a balance without them count one.
+        Nothing for a CCNL without the clause.
     """
+    if clause is None:
+        return {}
     totals: dict[LeaveBucket, tuple[Decimal, Decimal]] = {}
     kept: set[LeaveBucket] = set()
     for balance in account.unsettled():
@@ -95,7 +98,8 @@ def hours_shares(
         gap = _ZERO
         if held is not None:
             kept.add(balance.bucket)
-            gap = days_gap(max(left, _ZERO), held, ratio, own_year=balance.year == year)
+            floored = clause.floors(ratio, own_year=balance.year == year)
+            gap = days_gap(max(left, _ZERO), held, ratio, floored=floored)
         days, gaps = totals.get(balance.bucket, (_ZERO, _ZERO))
         totals[balance.bucket] = (days + left, gaps + gap)
     return {
@@ -106,7 +110,7 @@ def hours_shares(
 
 
 def _taken_gap(
-    before: LeaveBalance, account: LeaveAccount, ratio: Decimal, year: int
+    before: LeaveBalance, account: LeaveAccount, ratio: Decimal, *, floored: bool
 ) -> Decimal:
     after = account.balance(before.bucket, before.year)
     if before.hours_twelfths is None or after.hours_twelfths is None:
@@ -116,7 +120,7 @@ def _taken_gap(
         days,
         before.hours_twelfths - after.hours_twelfths,
         ratio,
-        own_year=before.year == year,
+        floored=floored,
     )
 
 
@@ -144,7 +148,13 @@ def taken_difference(
     year = terms.competence_period.year
     days = sum(
         (
-            ratio * _taken_gap(balance, after, ratio, year)
+            ratio
+            * _taken_gap(
+                balance,
+                after,
+                ratio,
+                floored=clause.floors(ratio, own_year=balance.year == year),
+            )
             for (before, _), (after, ratio) in pairwise(accounts)
             for balance in before.unsettled()
         ),

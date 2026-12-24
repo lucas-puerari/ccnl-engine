@@ -4704,7 +4704,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "2d48257fd5f1507d120f2bc589045c3935fea461259ba65a7b2c7f899cb6811a",
+    "source_hash": "2a3477aad9288fad845445f15b8e6f1f107c8f7ed0d7c0018a95ba297b73c9e2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6050,6 +6050,36 @@
             "review_id": "2026-11-14-ai-permit-deadline"
           }
         }
+      },
+      "period_hours": {
+        "part_time_only": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "30",
+            "section": "Art. 83 c. 1, Ferie (tempo parziale)",
+            "quote": "La retribuzione relativa va commisurata alla prestazione di lavoro ordinario riferita al periodo di maturazione delle ferie."
+          },
+          "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. DECLARED READING: the clause speaks of 'i lavoratori a tempo parziale', so a worker now at full time is paid the days matured at part time at the pay in force; the other reading pays them less. The number of days does not change.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T16:58:39Z",
+            "effective_from": "2023-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T16:58:39Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-leave-hours-of-accrual"
+          }
+        }
       }
     },
     "sickness_rules": {
@@ -6870,38 +6900,6 @@
         }
       }
     },
-    "supplement_tfr": {
-      "overtime": "excluded",
-      "premiums": "if_regular",
-      "provenance": {
-        "status": "derived",
-        "location": {
-          "source_document": {
-            "document_id": "ccnl-dmo-testo-unico-2025-09-29",
-            "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
-            "kind": "associazione",
-            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
-            "published_on": "2025-09-29",
-            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
-          },
-          "page": "64",
-          "section": "Art. 233 c. 3 - Trattamento di fine rapporto",
-          "quote": "sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto le seguenti somme: - I rimborsi spese; - Le somme concesse occasionalmente a titolo di «una tantum» gratificazioni straordinarie non contrattuali e simili; - I compensi per lavoro straordinario e per lavoro festivo;"
-        },
-        "transformation": "Overtime is out. Of the premiums on ordinary hours the list names the 'lavoro festivo' alone, so the holiday band (art. 138) is out by its own value; night work (art. 134), Sunday work (art. 136) and the weekly rest day (art. 139) are not in the list, and art. 2120 c. 2 c.c. puts them in when regular.",
-        "note": "Two readings of 'lavoro festivo': the holidays of art. 137, or the Sundays too. Taken the first, the one more favourable to the worker: the contract rules the ordinary work on a Sunday (art. 136) and the work on a holiday (art. 138) apart, and a list that departs from the law is read narrowly.",
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T17:02:02Z",
-          "effective_from": null,
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T17:02:02Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
-        }
-      }
-    },
     "late_tfr_interest": {
       "within_days": 45,
       "points": "0.02",
@@ -6958,6 +6956,38 @@
           "verified_at": "2026-12-23T22:30:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-dmo-federdistribuzione-union-dues"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+            "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+            "kind": "associazione",
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "published_on": "2025-09-29",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          "page": "64",
+          "section": "Art. 233 c. 3 - Trattamento di fine rapporto",
+          "quote": "sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto le seguenti somme: - I rimborsi spese; - Le somme concesse occasionalmente a titolo di «una tantum» gratificazioni straordinarie non contrattuali e simili; - I compensi per lavoro straordinario e per lavoro festivo;"
+        },
+        "transformation": "Overtime is out. Of the premiums on ordinary hours the list names the 'lavoro festivo' alone, so the holiday band (art. 138) is out by its own value; night work (art. 134), Sunday work (art. 136) and the weekly rest day (art. 139) are not in the list, and art. 2120 c. 2 c.c. puts them in when regular.",
+        "note": "Two readings of 'lavoro festivo': the holidays of art. 137, or the Sundays too. Taken the first, the one more favourable to the worker: the contract rules the ordinary work on a Sunday (art. 136) and the work on a holiday (art. 138) apart, and a list that departs from the law is read narrowly.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T17:02:02Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T17:02:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices"
         }
       }
     }
@@ -7956,6 +7986,53 @@
           "The ferie paid at the end entered the TFR base (151.92 at level IV in March 2026): art. 233 c. 3 leaves them out.",
           "The element of an omitted fund was paid but left out of the notice, the extra months, the quotas and the residual leave: 36.82 more for the 16.00 of the Fondo EST at a dismissal of 31 March 2026. The operatori di vendita were not in the Fondo EST.",
           "Declared readings: the quota for each day of absence holds for every unpaid absence; a holiday on a Sunday in the maternity is topped up beside the quota of art. 137; 'lavoro festivo' in the TFR list is the work of a holiday, not of every Sunday."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dmo-federdistribuzione-leave-hours-of-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 83 c. 1, Ferie (tempo parziale), PDF page 30: the pay of the ferie of a part-time worker whose hours have changed.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.period_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "The ferie matured at one working time and taken or paid at another took the pay in force. They now take the hours of the months they matured in."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-dmo-federdistribuzione-leave-hours-of-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "How the ferie of a part-time worker are paid when the hours have changed, on the text of the clause alone, without the data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.period_hours"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-dmo-federdistribuzione-leave-hours-of-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "MATCH: the pay follows the ordinary hours of the period the leave accrued in, not those of the day it is taken; ten days accrued at 20 hours and taken at 30 of 40 are paid at 20.",
+          "The text sets no limit to the current year and does not speak of permits nor of the indemnity at the end.",
+          "AMBIGUOUS in the text: whether a worker who was, or is now, at full time is covered. The file keeps the reading that pays more in both cases, declared in the rule."
         ]
       }
     ],
