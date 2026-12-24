@@ -443,6 +443,35 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-orafi-argentieri-industria-federorafi-level-passages",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The passages from the second to the third category by the months at it (art. 4 C, points II and III, PDF pp. 37-38), and the two renewals for a change of them.",
+        "independence": "same_process",
+        "checked": [
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf",
+            "sha256": "093a8610fb069f16df77cee5fec9e858568f2f3776bcf14013eb4673869dc45b"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
+            "sha256": "4a1fd4cf94a8f21c9b15e6661dee94a3e8935da676911860c4582bf157a245f4"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/02/20260210-rinnovo-CCNL-Industria-Orafa-Argentiera_FEDERORAFI-con-copertina.pdf",
+            "sha256": "6d6e945bccd716360debcc1b7519fb79979fb2c2d039e0395a2102adf5b16440"
+          }
+        ],
+        "findings": [
+          "A worker past the months of a passage was paid at the level before with no word on it."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-orafi-argentieri-industria-federorafi-renewal-increase",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -1015,7 +1044,73 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "3",
+          "category": "operaio",
+          "after_months": 30,
+          "condition": "of the production cycle, after at least a month of trial in the higher tasks for those without a certificate (with a diploma or a qualification the months are fewer: 6, 12 or 18)",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-orafi-argentieri-industria-2017",
+                "title": "CCNL Orafi, Argentieri e Orologiai - Industria (Federorafi), testo del 18 maggio 2017",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf",
+                "sha256": "093a8610fb069f16df77cee5fec9e858568f2f3776bcf14013eb4673869dc45b"
+              },
+              "page": "37",
+              "section": "Disciplina Comune, Art. 4, lettera C, punto II c)",
+              "quote": "trascorsi 30 mesi nell’espletamento delle funzioni proprie della professione, ritenuti di regola sufficienti ad acquisire le necessarie capacità"
+            },
+            "transformation": "Read on the page image. The certificate, the job and the trial are facts the run does not know, so it gives a notice and the level stays the caller's fact. Counted at 30 months; the other reading adds the month of trial after them, 31. Points a) and b) are shorter: 6 months of service with a five-year diploma, 12 with a qualification of the job, 18 with another. Who was at the second category on 1 May 2008 keeps the better of the earlier rule and this one (point 4). The renewal of 23 December 2021 (art. 4, p. 9) takes away the first category from 1 June 2022 and leaves the rest of the letter with an 'omissis'; that of 10 February 2026 names the 'Mobilità professionale' of art. 4 as in force (pp. 26-27).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T17:51:48Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:51:48Z",
+              "verification_status": "verified",
+              "effective_from": "2017-05-18",
+              "review_id": "2026-12-23-ai-orafi-argentieri-industria-federorafi-level-passages"
+            }
+          }
+        },
+        {
+          "to": "3",
+          "category": "impiegato",
+          "after_months": 18,
+          "condition": "of the second paragraph of the declaration of the category, the administrative work",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-orafi-argentieri-industria-2017",
+                "title": "CCNL Orafi, Argentieri e Orologiai - Industria (Federorafi), testo del 18 maggio 2017",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf",
+                "sha256": "093a8610fb069f16df77cee5fec9e858568f2f3776bcf14013eb4673869dc45b"
+              },
+              "page": "38",
+              "section": "Disciplina Comune, Art. 4, lettera C, punto III c)",
+              "quote": "I lavoratori inquadrati nella 2a categoria di cui al 2° alinea delle relative declaratorie dopo 18 mesi di ininterrotta permanenza passeranno alla 3a categoria."
+            },
+            "transformation": "Read on the page image. Point III is of the workers of the Disciplina Speciale Parte Terza, whose art. 1 (PDF p. 89) names the contract of 'impiego privato'; the second paragraph of the declaration (PDF p. 24) is 'attività amministrative'. The run does not know the paragraph the worker is in, so it gives a notice and the level stays the caller's fact. The renewal of 23 December 2021 (art. 4, p. 9) takes away the first category from 1 June 2022 and leaves the rest of the letter with an 'omissis'; that of 10 February 2026 names the 'Mobilità professionale' of art. 4 as in force (pp. 26-27).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T17:51:48Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:51:48Z",
+              "verification_status": "verified",
+              "effective_from": "2017-05-18",
+              "review_id": "2026-12-23-ai-orafi-argentieri-industria-federorafi-level-passages"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "3",
@@ -2733,7 +2828,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "351c1cabcc5bf6aa1bd2f90bcf7b8cf3c74dbe83ad3606e639f11d38f5c1860e",
+    "source_hash": "15266598eb52301d491ce93d805e4896e82e1847577bdd48c6ce428406097c3c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

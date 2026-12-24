@@ -1,0 +1,32 @@
+"""Workers whose overtime hour a CCNL computes apart from the others."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from ccnl_engine.provenance.source.rule.models import RuleProvenance
+
+
+class HourlyVariants(BaseModel):
+    """The hour of the workers on shifts and of the part-time ones.
+
+    Autostrade art. 35: "per il personale turnista il divisore orario è
+    fissato in 170"; the overtime hour holds 1/12 of the 13th and of the
+    premio annuo, but for the part-time staff it is "la retribuzione
+    mensile" alone over the divisor.
+
+    Attributes:
+        shift_divisor: Hourly divisor of a worker on shifts, when the event
+            states one; ``None`` for the divisor of the others.
+        part_time_monthly: Whether the overtime hour of a part-time worker
+            leaves out ``TimeSupplements.hourly_base_yearly_payments``.
+        provenance: Source of the rule.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    shift_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
+    part_time_monthly: bool = False
+    provenance: RuleProvenance
