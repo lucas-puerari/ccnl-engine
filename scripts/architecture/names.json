@@ -54,7 +54,6 @@
   "src/ccnl_engine/compensation/sunday_holiday/coincidence.py",
   "src/ccnl_engine/compensation/sunday_holiday/issues.py",
   "src/ccnl_engine/compensation/sunday_holiday/posting.py",
-  "src/ccnl_engine/compensation/sunday_holiday/supplements.py",
   "src/ccnl_engine/compensation/una_tantum/decisions.py",
   "src/ccnl_engine/contribution/cigo/activity.py",
   "src/ccnl_engine/contribution/exemption/mothers.py",
