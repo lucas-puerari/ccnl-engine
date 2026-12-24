@@ -861,7 +861,7 @@
         "date": "2026-12-24",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "The pay clauses of the three agreements in force and art. 3 of the FSBA regulation, in 51 questions of three groups, on the plain text of the pages without the signature pages, without the data nor our reading. Its answers were compared with the data by claude-opus-5-6 and each difference settled on the text. The amounts of the supplement of 2 November 2022 (28 tabellari and 14 special allowances) were read by a local OCR program, cell by cell, and the reader had the text of the 14.",
+        "scope": "The pay clauses of the three agreements in force and art. 3 of the FSBA regulation, in 57 questions of four groups, the last on the INPS rates of the apprentices (circ. 108/2018 par. 3.1-3.4 and 140/2012 par. 3.3) and on the dates of the renewals, on the plain text of the pages without the signature pages, without the data nor our reading. Its answers were compared with the data by claude-opus-5-6 and each difference settled on the text. The amounts of the supplement of 2 November 2022 (28 tabellari and 14 special allowances) were read by a local OCR program, cell by cell, and the reader had the text of the 14.",
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
@@ -884,6 +884,7 @@
           "parameters.seniority_increments",
           "parameters.solidarity_fund",
           "parameters.una_tantum",
+          "renewals",
           "work_rules.absence_rules",
           "work_rules.fine_caps",
           "work_rules.insured_absence",
@@ -905,6 +906,7 @@
           "2026-10-31-ai-sickness-comporto",
           "2026-11-06-ai-permit-deadline",
           "2026-11-08-ai-pulizia-artigianato-confartigianato-fsba",
+          "2026-11-14-ai-artigianato-apprentice-inps",
           "2026-11-14-ai-pulizia-level-2-scatto",
           "2026-11-15-ai-pulizia-artigianato-confartigianato-quadri-apprentices",
           "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
@@ -912,6 +914,7 @@
           "2026-12-11-ai-pulizia-ind-speciale-provenance",
           "2026-12-11-ai-pulizia-leave-note",
           "2026-12-16-ai-pulizia-artigianato-notice",
+          "2026-12-23-ai-pulizia-artigianato-confartigianato-renewal-increase",
           "2026-12-23-ai-pulizia-una-tantum",
           "2026-12-23-ai-pulizia-artigianato-confartigianato-cash-role",
           "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables",
@@ -939,6 +942,14 @@
           {
             "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
             "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2018/11/Circolare_397/Allegati/5081_Circolare-numero-108-del-14-11-2018.pdf",
+            "sha256": "67b393337ceae0a16ffef8047de183a28eb9fc379c8aa33e9d4f3270d188a35e"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20140%20del%2014-12-2012.pdf",
+            "sha256": "180abca51ece055417944b22e482fbe49ce57d9f2a02ec3b5c947e3fa96edfe7"
           }
         ],
         "findings": [
@@ -947,7 +958,7 @@
           "DIFFERENT, kept: the worker kept on after the training at level 3, 1,426.09 at once for the reader and 1,371.73 for a year in the file: art. 58 point 7 (2022, p. 21) extends the limit on the net pay to the 'lavoratore ex apprendista che continui a godere del più favorevole regime contributivo', words the reader did not weigh.",
           "DIFFERENT, kept: who was qualified on 1 March 2024 counts the increments from that day for the reader (none in March 2026) and from the hire in the file (42.34 at level 3), the reading declared in the rule.",
           "AMBIGUOUS in the text, our reading declared in each rule: the special allowance of an apprentice, whole or by the share of the period; the base of the 10% of a flexible week; a 3 Super, foreman who works with his hands but in the table of the notice of the impiegati; the notice indemnity in the TFR base; the limit on the net pay with or without the special allowance.",
-          "NOT ASKED: the date of signature of the renewals, stated to the reader, the INPS rates, stated for the worker, and the notes of the coverage on them. The other notes were read through the clauses they describe."
+          "MATCH: 11.61% for the employer of an apprentice, 3.11% and 4.61% in the first two years up to nine employees, 5.84% for the worker, the cuts of L. 388/2000 and L. 266/2005 not due; renewals signed on 27 October 2022 and 17 December 2025. NOT ASKED: the INPS rates of the other workers, which a payroll program holds equal in a row of its own (26.93% and 9.19%)."
         ]
       }
     ],
@@ -3874,7 +3885,7 @@
           "section": "Art. 16 Inquadramento del personale, livello 3S",
           "quote": "Comprende il caposquadra che nell'ambito delle direttive ricevute, pur lavorando egli stesso manualmente, svolge di norma con autonomia operativa e con apporto di capacità tecniche, funzioni di coordinamento e di controllo dell'attività di più squadre"
         },
-        "transformation": "A foreman who works 'manualmente' is an operaio: art. 16 keeps 'la distinzione tra impiegati ed operai' for every law and clause that treats them apart, so the worker has the INPS sickness and maternity protection of an operaio and the employer owes its contribution. Art. 49 (p. 29) names the 3S beside the impiegati for the notice alone, in its title 'Impiegati e lavoratori inquadrati nel 3S': that would not be needed if the 3S were an impiegato. The level was held as impiegato until this review.",
+        "transformation": "A foreman who works 'manualmente' is an operaio: art. 16 keeps 'la distinzione tra impiegati ed operai' for every law and clause that treats them apart, so the worker has the INPS sickness and maternity protection of an operaio and the employer owes its contribution. Art. 49 (p. 29) names the 3S beside the impiegati for the notice alone, in its title 'Impiegati e lavoratori inquadrati nel 3S': that would not be needed if the 3S were an impiegato. The level was held as impiegato until this review. Reading declared: the text does not name the category in words. As an impiegato, in March 2026 the pay of an ordinary month would be the same (gross 1,586.53) and the employer would owe 35.23 less of INPS (400.32 against 435.55, without the 2.22% of sickness); in a sickness INPS would pay nothing and the firm the whole, 510.10 instead of 229.24 for 9 to 20 March with three increments.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -6325,7 +6336,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "45568ffabc86736e0b31c9b83c8ea36690a03a239f901e4e3cbe24c1435b7c0c",
+    "source_hash": "3a28936cb800e94459b1d1faff571886f0c472d95e48e3ded95b987f1b2ce3a4",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
