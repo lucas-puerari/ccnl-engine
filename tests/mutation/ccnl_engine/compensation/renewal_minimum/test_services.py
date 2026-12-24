@@ -47,6 +47,7 @@ def _june(
     contributable_hours: ContributableHours | None = None,
     weekly_hours: WeeklyHours | None = None,
     prior_year: PriorYearTaxFacts | None = None,
+    roles: frozenset[str] | None = None,
 ) -> PeriodResult:
     return calculate_period(
         PeriodCalculationRequest(
@@ -61,6 +62,7 @@ def _june(
             contributable_hours=contributable_hours,
             weekly_hours=weekly_hours,
             prior_year=prior_year or PriorYearTaxFacts(),
+            roles=roles,
         ),
         repo=NextYearRepository(),
         resolver=bundled_policies(),
@@ -153,3 +155,25 @@ def test_a_renewal_without_increment_posts_nothing() -> None:
     assert not any(
         e.account is AccountKind.SUBSTITUTE_TAX for e in result.ledger_entries
     )
+
+
+def test_the_decision_states_the_increment_outside_the_minimo() -> None:
+    """C3 in June 2026: 53.17 in the minimo, 6% of it, 3.19, in the allowance.
+
+    5% of 56.36 = 2.82.  Without the role the decision names no allowance.
+    """
+    prior = PriorYearTaxFacts(employment_income=Decimal(25_000))
+    paid, without = (
+        next(
+            d
+            for d in _june(prior_year=prior, roles=roles).decisions
+            if d.capability == _RENEWAL
+        )
+        for roles in (frozenset({"maneggio_denaro"}), frozenset[str]())
+    )
+
+    assert paid.inputs["allowance_increment"] == Decimal("3.19")
+    assert paid.inputs["increment"] == Decimal("56.36")
+    assert paid.amount == Decimal("2.82")
+    assert "allowance_increment" not in without.inputs
+    assert without.inputs["increment"] == Decimal("53.17")
