@@ -41,6 +41,9 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
     "SicknessEpisode.checked_until": absence_is_fact(
         "no earlier check: a missed one takes the pay from the first day"
     ),
+    "SicknessEpisode.wage_guarantee_net": absence_is_fact(
+        "no cassa integrazione reduces the hours of the sick days"
+    ),
     "SicknessEpisode.unjustified_absence_hours_before": absence_is_fact(
         "no unjustified absence in the calendar month before the illness"
     ),

@@ -5617,7 +5617,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "0e1faadf241823706b61f3803765615c6875f705c227d7adec967544e668e414",
+    "source_hash": "823d4ecd7068c9c476a0e933125988ba92f19ab6ecf210ef5fc7040cc54dabbf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6251,16 +6251,16 @@
           "section": "Art. 44 last comma; Art. 43",
           "quote": "si divide l’importo mensile degli elementi stessi per centosettantatre. [...] L’orario normale contrattuale di lavoro è di 40 ore settimanali di media annua"
         },
-        "transformation": "The hourly quota is 1/173 of the monthly elements (Art. 44); a day is 8 hours of the 40-hour week (Art. 43). No clause sets a daily quota.",
+        "transformation": "The hourly quota is 1/173 of the monthly elements (Art. 44); a day is 8 hours of the 40-hour week (Art. 43). No clause sets a daily quota. Art. 44 divides the elements \"assunti a base di calcolo per i vari istituti contrattuali\" and no clause says which ones an absence takes: we take those of the overtime hour (Art. 54, nn. 1-5, 8 and 9), the reading more favourable to the worker. The other reading divides every element Art. 44 lists: one day at level 5 with five increments in March 2026 would deduct 25.43 more with the special allowance of the directors (n. 7), 8.14 more with the cash handling (n. 12) and 1.19 more with the tunnel work (n. 13).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T06:55:51Z",
+          "extraction_timestamp": "2026-12-24T19:41:12Z",
           "effective_from": "2025-02-01",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T06:55:51Z",
-          "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
+          "verified_at": "2026-12-24T19:41:12Z",
+          "review_id": "2026-12-24-ai-edilizia-ance-impiegati-absence-base"
         }
       }
     },
@@ -8890,6 +8890,53 @@
         ],
         "findings": [
           "MATCH: a job that pays the workers at level 3 alone, none at the others. The 'liquidazioni dei conti dei fornitori' of level 5 do not say that money is paid by hand."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-impiegati-absence-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The pay an unpaid absence divides (arts. 43-54, 76 and 98 of the 2025 text), apart from the base of the overtime premiums.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "Art. 44 (PDF p. 43) lists the elements of the pay and divides by 173 those taken \"a base di calcolo per i vari istituti contrattuali\", without naming the absences; art. 98 (p. 91) has no rule on their deduction. The base of the overtime hour stays, now declared as our reading with the amounts of the other one. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-edilizia-ance-impiegati-absence-base-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What an absence without pay deducts, on the page images of the 2025 text (PDF pp. 42-48, 52, 55 and 91), with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-edilizia-ance-impiegati-absence-base"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "Confirmed: art. 44 gives 1/173 for the hourly share of the elements taken as a base by each institute, and the overtime premiums of art. 54 take the elements 1, 2, 3, 4, 5, 8 and 9.",
+          "Confirmed: no clause names the elements an unpaid absence divides. The different lists of arts. 43, 52 and 54 favour the reading that each institute has its own base.",
+          "OPEN: the text sets neither the deduction of an unpaid absence nor a divisor for a day, so the 1/173 for each hour, eight for a day, is itself a reading. The file declares that no clause sets a daily quota."
         ]
       }
     ],

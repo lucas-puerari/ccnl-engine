@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-11-25 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-10-01 |
 
 ## Review history
@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: art. 19 (PDF pp. 81-82) and art. 21 (PDF p. 86), page images. | corrected | The overtime on the Sunday of who rests on another day was paid as festive overtime, 50%. Art. 21 says that for that worker 'la domenica viene considerata giorno lavorativo': 30% as on a weekday; at night the amount does not change.<br>The ordinary hours of that Sunday and of the day of rest had no rate and stopped the run: 12% and 50%. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The renewal of 25 November 2026 (22 pages, read on the page images) and its economic part of 23 October 2026 (4 pages): minimi of the lapidei, holidays, scatti, funds, parental leave, duration. | corrected | The minimi stopped at January 2025: October 2026, March 2027 and October 2027 are added. Level 5 was paid 120.00 a month too little from October 2026.<br>No step between January 2025 and September 2026 is missing: the printed 1,631.22 of level 8 holds EDR and superminimo.<br>The text of 23 October heads the March column '1/03/2027' for the increase and '1/3/2026' for the minimo; the text of 25 November prints 1/3/2027 for both.<br>Level 8 in March 2027 is printed 1,785.63, one cent less than the sum: kept as printed.<br>4 October joins the holidays of art. 21.<br>The increases since January 2024 are measured for the 5% tax of L. 199/2025 art. 1 c. 7. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 16 and 24, Disciplina Lapidei, and the ferie of the text signed on 9 September 2025 (PDF pp. 75, 88 and 91, page images), on the quota of an absence. | corrected | A day of absence was 1/26 of the month, which no clause gives: it is 8/174, the hourly quota of art. 24 and the day of ferie of PDF p. 88.<br>Art. 51 is silent on the quota of a sick or injured day: it stays at 1/26, our reading. The other one is 8/174.<br>Art. 24 holds for the Disciplina Lapidei only: the Laterizi divide by the hours of the month, the operai of the Cemento by the same with 174/175 (PDF pp. 92 and 95), and this file does not hold them. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The pay an unpaid absence divides, apart from the base of the overtime premiums. | corrected | Art. 24 (PDF p. 91, page image) divides "gli elementi mensilizzati della retribuzione" by 174. The quota of an absence took the base of the overtime premiums (art. 19, PDF p. 82), which lists its elements and has no EDR. It now holds every monthly element.<br>Level 5 with five increments, one day in March 2026: 94.70 before, 95.18 now. |
 
 ## Salary table
 
