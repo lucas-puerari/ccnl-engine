@@ -115,7 +115,7 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "undetermined and the run has a missing_fact full_time_weekly_hours "
         "blocker, except on the hourly-paid domestic CCNL, whose 40 hours "
         "the run takes; without weekly_hours it is read for the INAIL daily "
-        "base alone, on the week of the CCNL divisor, else on 40 hours",
+        "base alone, on the week of the CCNL, else on 40 hours",
     ),
     "Employment.full_time_week_days": absence_is_fact(
         "the daily divisor of the CCNL absence rule, whatever the week"

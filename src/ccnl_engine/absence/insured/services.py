@@ -196,13 +196,20 @@ def _normal_week(ctx: RunContext, work: CCNLWorkRules | None) -> Decimal:
     hours): a week of 40 hours over it would raise the indemnity.
 
     Returns:
-        The full-time week stated, else that of the CCNL divisor, else 40.
+        The full-time week stated, else that of the CCNL divisor, else the
+        normal week of the CCNL (Logistica art. 9: 39 hours), else 40.
     """
     stated = ctx.request.full_time_weekly_hours
     if stated is not None:
         return Decimal(stated.value)
     supplements = None if work is None else work.time_supplements
-    week = None if supplements is None else supplements.hourly_divisor_weekly_hours
+    if supplements is None:
+        return _DEFAULT_WEEKLY_HOURS
+    week = supplements.hourly_divisor_weekly_hours
+    if week is None and supplements.normal_week is not None:
+        week = supplements.normal_week.hours_at(
+            ctx.request.level_code, ctx.contract.tctx.competence
+        )
     return _DEFAULT_WEEKLY_HOURS if week is None else week
 
 

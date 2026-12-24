@@ -137,8 +137,9 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   (`advanced_shares`): the decision states what INAIL pays the worker
   (`indemnity_paid_by_insurer`). The daily base is the monthly pay over the
   hourly divisor, times a sixth of the full-time week: the one stated, else that
-  of the CCNL divisor (Calzaturiero: 169 for 39 hours), else 40 hours. The
-  top-up can differ by worker category, also within a
+  of the CCNL divisor (Calzaturiero: 169 for 39 hours) or its `normal_week` (38
+  in Elettrico, whose 168.60 holds for any week), else 40 hours. The top-up can
+  differ by worker category, also within a
   sub-sector (`injury_rules_by_category`), and a day from which the text
   leaves it open is told by the run (`injury_top_up_open`). Where the CCNL
   withholds the part of the indemnity for the 13th
