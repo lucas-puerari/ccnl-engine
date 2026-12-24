@@ -46,6 +46,7 @@ from ccnl_engine.inputs import (
 _HIRED = date(2025, 1, 1)
 
 
+@pytest.mark.census("metalmeccanico-confapi")
 @pytest.mark.parametrize(
     ("start", "end", "amount"),
     [

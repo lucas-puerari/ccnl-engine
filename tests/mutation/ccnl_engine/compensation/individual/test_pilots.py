@@ -108,6 +108,7 @@ def _difference(
     return with_it, with_it.period_gross - without.period_gross, tfr
 
 
+@pytest.mark.census("metalmeccanico-confapi")
 @pytest.mark.parametrize(("ccnl_id", "level", "expected"), _PILOTS)
 def test_the_december_run_pays_the_absorbed_superminimo(
     ccnl_id: str, level: str, expected: str

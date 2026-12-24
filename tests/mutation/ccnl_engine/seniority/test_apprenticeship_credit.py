@@ -16,6 +16,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.services import _resolve_chain
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employment.inputs import Apprentice, Permanent
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.seniority.credit import credited_increment_months
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
@@ -48,6 +49,7 @@ def _request(duration: int | None) -> PeriodCalculationRequest:
     return cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
+            employment_period=EmploymentPeriod(_RETENTION),
             seniority=fact,
             contract_type=Permanent(),
             roles=frozenset(),

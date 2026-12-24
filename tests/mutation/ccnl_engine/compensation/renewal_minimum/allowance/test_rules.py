@@ -112,6 +112,22 @@ def test_a_percentage_counts_the_elements_of_its_base() -> None:
     assert _increment(((new, "40"), (old, "60"), (plain, "55.00")), *named) == _D(47)
 
 
+def test_a_rate_that_leaves_a_part_out_bears_whole_on_the_increment() -> None:
+    """30% of 1,000 less 400 is 180.00; 30% of the 100 inside is 30.00.
+
+    With 40.00 a renewal created in the base, 30% of 640 is 192.00, and 30%
+    of 140 is 42.00: 82.00 with the 40 itself.
+    """
+    left = {"percentage_leaves_out": _D(400)}
+    line = _allowance("LINE", "0.30").model_copy(update=left)
+    assert _increment(((line, "180"),), _entry("LINE")) == _D("30.00")
+    wide = _allowance("LINE", "0.30", ("NEW",)).model_copy(update=left)
+    pairs = ((_allowance("NEW"), "40"), (wide, "192"))
+    named = (_entry("NEW", created=True), _entry("LINE"))
+    assert _increment(pairs, *named) == _D("82.00")
+    assert _increment(((line, "0"),), _entry("LINE")) == _D(0)
+
+
 def test_the_order_of_the_allowances_does_not_matter() -> None:
     """The percentage listed before the elements of its base.
 
