@@ -88,7 +88,7 @@ Latest effective values per level (monthly gross, EUR).
 | `AD3` | Management Area — Level 3 (top management) | € 2,746.28 | 2027-01-01 |
 | `AD2` | Management Area — Level 2 | € 2,683.22 | 2027-01-01 |
 | `AD1` | Management Area — Level 1 | € 2,553.74 | 2027-01-01 |
-| `AC5` | Competency Area — Level 5 (quadri) | € 2,424.93 | 2027-01-01 |
+| `AC5` | Competency Area — Level 5 | € 2,424.93 | 2027-01-01 |
 | `AC4` | Competency Area — Level 4 | € 2,231.83 | 2027-01-01 |
 | `AS4` | Specialist Area — Level 4 | € 2,038.66 | 2027-01-01 |
 | `AC3` | Competency Area — Level 3 | € 2,038.66 | 2027-01-01 |
