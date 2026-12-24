@@ -78,9 +78,36 @@ def test_an_allowance_needs_one_clause() -> None:
     """A rule without amounts is refused; the share of a transfer is one."""
     share = {"rate": "0.20", "divisor": "30", "max_days": 15}
 
-    assert CcnlTravelAllowance.model_validate({"relocation_share": share})
-    with pytest.raises(ValidationError, match="exactly one"):
-        CcnlTravelAllowance.model_validate({"tfr_base": "whole"})
+    months = {"alone": "0.5", "family": "1"}
+    diaria = {"rate": "0.10", "base": "pay"}
+
+    for alone in ({"relocation_share": share}, {"relocation_months": months}):
+        assert CcnlTravelAllowance.model_validate(alone).transfers_alone
+    for both in (
+        {"relocation_months": months, "daily_share": diaria},
+        {"relocation_months": months, "travel_hours_share": "0.5"},
+        {"travel_hours_share": "0.5"},
+    ):
+        assert not CcnlTravelAllowance.model_validate(both).transfers_alone
+    euro = {
+        "periods": [{"valid_from": "2026-01-01", "valid_until": None, "value": "1"}]
+    }
+    quotas = {"meal": euro, "overnight": euro}
+    for wrong in ({"tfr_base": "whole"}, {"daily_share": diaria, "quotas": quotas}):
+        with pytest.raises(ValidationError, match="exactly one"):
+            CcnlTravelAllowance.model_validate(wrong)
+
+
+def test_the_months_of_a_transfer_alone_pay_no_trasferta() -> None:
+    """Multiservizi art. 29: the event of a trasferta states its diaria."""
+    terms = _terms("multiservizi-anip")
+    with pytest.raises(MissingRuleError, match="transfers alone"):
+        relocated(_trip(), terms)
+
+    moved = relocated(_trip(relocation=True, tfr_base=None, days=5), terms)
+    assert (moved.days, moved.daily_amount, moved.tfr_base) == (1, Decimal(500), "none")
+    stated = relocated(_trip(relocation=True, tfr_base="whole"), terms)
+    assert stated.tfr_base == "whole"
 
 
 _LOGISTICA = "logistica-trasporto-confetra-viaggiante"

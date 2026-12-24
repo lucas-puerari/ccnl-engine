@@ -320,11 +320,17 @@
         "section": "Articolo 69"
       },
       "discriminant": "asim_hours_and_enrolment",
-      "rule": "ccnl/multiservizi-anip:health_funds",
-      "calculation": "health_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#parameters.health_funds[asim]",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_multiservizi_asim_text.py::test_the_share_and_the_fee_of_a_new_member[full-time-anip]",
+        "tests/knowledge/ccnl_engine/fund/test_multiservizi_asim_text.py::test_the_share_and_the_fee_of_a_new_member[29-hours-anip]",
+        "tests/knowledge/ccnl_engine/fund/test_multiservizi_asim_text.py::test_the_share_and_the_fee_of_a_new_member[28-hours-anip]",
+        "tests/knowledge/ccnl_engine/fund/test_multiservizi_asim_text.py::test_a_member_of_the_fund_owes_no_new_fee",
+        "tests/knowledge/ccnl_engine/fund/test_multiservizi_asim_text.py::test_an_apprentice_is_a_member_and_a_fixed_term_is_not"
+      ],
+      "remediation": "Recheck art. 69 at the next renewal. Owed in the probation too, a reading; the month of a hiring that leaves 15 days or fewer is charged whole."
     },
     {
       "id": "leave_bereavement",
@@ -335,11 +341,14 @@
         "section": "Articolo 35"
       },
       "discriminant": "bereavement",
-      "rule": "ccnl/multiservizi-anip:leave",
-      "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#levels",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]",
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_the_two_unpaid_days_of_a_far_bereavement"
+      ],
+      "remediation": "Recheck art. 35 at the next renewal."
     },
     {
       "id": "leave_birth",
@@ -350,11 +359,13 @@
         "section": "Articolo 35"
       },
       "discriminant": "birth",
-      "rule": "ccnl/multiservizi-anip:leave",
-      "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#levels",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[birth]"
+      ],
+      "remediation": "Recheck art. 35 at the next renewal."
     },
     {
       "id": "leave_marriage_cohort",
@@ -365,11 +376,14 @@
         "section": "Articolo 35"
       },
       "discriminant": "marriage_cohort",
-      "rule": "ccnl/multiservizi-anip:leave",
-      "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#levels",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[marriage]",
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[marriage-hired-before-june-2001]"
+      ],
+      "remediation": "Recheck art. 35 at the next renewal. INPS owes no marriage allowance in the terziario."
     },
     {
       "id": "leave_rol_40_hours",
@@ -397,11 +411,16 @@
         "section": "Articolo 37"
       },
       "discriminant": "student_exams",
-      "rule": "ccnl/multiservizi-anip:leave",
-      "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#levels",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[university-exam]",
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[primary-diploma]",
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[lower-secondary-diploma]",
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[upper-secondary-diploma]"
+      ],
+      "remediation": "Recheck art. 37 at the next renewal."
     },
     {
       "id": "leave_study_150_hours",
@@ -412,11 +431,13 @@
         "section": "Articolo 36"
       },
       "discriminant": "study_150_hours",
-      "rule": "ccnl/multiservizi-anip:leave",
-      "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#work_rules.study_permits.right_to_study",
+      "calculation": "src/ccnl_engine: leave.study",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_the_study_permits_keep_the_month_whole[anip]"
+      ],
+      "remediation": "Recheck art. 36 at the next renewal."
     },
     {
       "id": "leave_union_officers_paid",
@@ -427,11 +448,13 @@
         "section": "Articolo 61"
       },
       "discriminant": "union_officers_paid",
-      "rule": "ccnl/multiservizi-anip:leave",
-      "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#levels",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_the_hours_of_the_union_leaders_keep_the_month_whole"
+      ],
+      "remediation": "Recheck art. 61 at the next renewal. The days of the members of the outside bodies are granted \"compatibilmente con le esigenze di servizio\"."
     },
     {
       "id": "leave_violence_90_plus_90",
@@ -442,11 +465,13 @@
         "section": "Articolo 52-bis"
       },
       "discriminant": "violence_90_plus_90",
-      "rule": "ccnl/multiservizi-anip:leave",
-      "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#work_rules.insured_absence.gender_violence",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_days_past_the_ninety_of_inps_are_paid_seventy_percent"
+      ],
+      "remediation": "Recheck art. 52-bis (renewal p. 25) at the next renewal."
     },
     {
       "id": "maternity_impiegate_four_months",
@@ -758,11 +783,14 @@
         "section": "Articolo 11"
       },
       "discriminant": "fixed_term_comporto",
-      "rule": "ccnl/multiservizi-anip:sickness",
-      "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_pay_of_a_fixed_term_ends_with_a_third_of_it[anip]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_length_of_the_contract_is_asked"
+      ],
+      "remediation": "Recheck art. 11 (renewal p. 10) at the next renewal."
     },
     {
       "id": "sickness_impiegati_5_7_months",
@@ -866,11 +894,14 @@
         "section": "Articolo 40"
       },
       "discriminant": "shifted_rest_day",
-      "rule": "ccnl/multiservizi-anip:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#work_rules.time_supplements.supplement_bands[MS_RIPOSO_SPOSTATO]",
+      "calculation": "src/ccnl_engine: working_time.supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_a_rest_day_moved[multiservizi-anip-5-4.11]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_a_rest_day_moved[multiservizi-anip-6-3.48]"
+      ],
+      "remediation": "Recheck art. 40 at the next renewal. A part-timer is refused: the day of the clause is that of the full time."
     },
     {
       "id": "termination_notice_change_of_contract",
@@ -958,11 +989,20 @@
         "section": "Articolo 8"
       },
       "discriminant": "probation_end_month",
-      "rule": "ccnl/multiservizi-anip:termination_notice",
-      "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#work_rules.probation_exit",
+      "calculation": "src/ccnl_engine: termination",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_a_dismissal_in_the_probation_pays_the_half_month[dismissed-10]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_a_dismissal_in_the_probation_pays_the_half_month[dismissed-20]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_a_dismissal_in_the_probation_pays_the_half_month[resigned-10]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_a_dismissal_in_the_probation_pays_the_half_month[resigned-20]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_first_months_of_the_upper_levels[7-second-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_first_months_of_the_upper_levels[7-third-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_first_months_of_the_upper_levels[6-first-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_first_months_of_the_upper_levels[6-second-month]"
+      ],
+      "remediation": "Recheck art. 8 at the next renewal."
     },
     {
       "id": "termination_tfr_included_elements",
@@ -1016,7 +1056,7 @@
       "calculation": "time_bank",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "remediation": "The premium of the banked hours is paid (tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py); the hours themselves are not held: six months to rest and twelve to be paid run from each hour, the accounts of the engine by the year. Decide the term of the account, then add the test of the hours left."
     },
     {
       "id": "transfer_allowance_family_status",
@@ -1027,11 +1067,14 @@
         "section": "Articolo 29"
       },
       "discriminant": "family_status",
-      "rule": "ccnl/multiservizi-anip:transfer_allowance",
-      "calculation": "transfer_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#work_rules.travel_allowance.relocation_months",
+      "calculation": "src/ccnl_engine: working_time.travel",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_indemnity_of_a_transfer[multiservizi-anip-0-434.50]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_indemnity_of_a_transfer[multiservizi-anip-3-1129.70]"
+      ],
+      "remediation": "Recheck art. 29 at the next renewal. The refund of the costs of the journey and of the move is stated by the firm."
     },
     {
       "id": "union_dues_delegated_one_percent",
@@ -1059,11 +1102,15 @@
         "section": "Articolo 34"
       },
       "discriminant": "operai_unannounced_70",
-      "rule": "ccnl/multiservizi-anip:work_interruption",
-      "calculation": "work_interruption",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#work_rules.absence_rules.reasons",
+      "calculation": "src/ccnl_engine: absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_first_day_sent_home_unwarned[anip]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_seventy_percent_is_of_the_operai_and_of_a_day[impiegato]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_seventy_percent_is_of_the_operai_and_of_a_day[two-days]"
+      ],
+      "remediation": "Recheck art. 34 at the next renewal."
     },
     {
       "id": "worker_category_apprentice_duration_current",
@@ -1186,11 +1233,13 @@
         "section": "Allegato 8"
       },
       "discriminant": "apprentice_training_paid",
-      "rule": "ccnl/multiservizi-anip:working_time",
-      "calculation": "working_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#work_rules.paid_training",
+      "calculation": "src/ccnl_engine: working_time.training",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_the_training_of_an_apprentice_out_of_the_shift[anip]"
+      ],
+      "remediation": "Recheck Allegato 8 (2021 text p. 122) at the next renewal."
     },
     {
       "id": "working_time_discontinuous_forty_five",

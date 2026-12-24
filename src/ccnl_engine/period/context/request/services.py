@@ -10,6 +10,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.named.rules import with_named_leaves
+from ccnl_engine.absence.named.validators import within_their_clause
 from ccnl_engine.apprenticeship.completion import contribution_contract, training_end
 from ccnl_engine.apprenticeship.net_cap.rules import capped_on_contributions
 from ccnl_engine.compensation.allowance.hourly import pay_hourly_allowances
@@ -139,14 +140,18 @@ def build_context(
         The run context.
     """
     contract = with_premiums(load_contract(request, repo), request, repo)
-    request = replace(
-        with_contract_full_time(request, contract),
-        events=with_named_leaves(request.events, contract.ccnl),
-    )
-    competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     worker_category = resolve_worker_category(
         contract.ccnl, contract.level, request.category
     )
+    request = replace(
+        with_contract_full_time(request, contract),
+        events=within_their_clause(
+            with_named_leaves(request.events, contract.ccnl),
+            contract.ccnl,
+            worker_category,
+        ),
+    )
+    competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     request, completed = _completed_request(request, contract)
     chain, apprenticeship = base_chain(request, contract, worker_category)
     if apprenticeship is not None and contract.ccnl.parameters.apprentice_net_cap:
@@ -187,9 +192,7 @@ def build_context(
     )
     accrual = run_accrual(request, contract.ccnl, competence)
     regular_chain = chain
-    proration = run_proration(
-        request, contract.ccnl, payment.run_id.kind, worker_category
-    )
+    proration = run_proration(request, contract.ccnl, kind, worker_category)
     if proration.hourly is not None:
         upcoming_gross += upcoming_percentages(
             contract.ccnl,
