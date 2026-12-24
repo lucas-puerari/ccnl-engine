@@ -7,8 +7,8 @@ direttive e al personale Quadro inquadrato all'Area Professionale D, fascia
 retributiva 1, non spetta il compenso per le prestazioni eccedenti l'orario
 normale contrattuale. Restano salvi i trattamenti di miglior favore in essere."
 
-Level C2 keeps its overtime: 2,056.60 a month over 173, 11.8879 an hour, 47.5514
-for four, 59.44 with the 25%.
+Level C2 keeps its overtime: 2,056.60 a month over 173, 11.8879 an hour; two
+hours with the 25% and two with the 30%, 60.63.
 """
 
 from __future__ import annotations
@@ -74,8 +74,9 @@ def _paid(level: str, kind: OvertimeKind) -> list[Decimal]:
         OvertimeKind.HOLIDAY,
         OvertimeKind.NIGHT,
         OvertimeKind.NIGHT_HOLIDAY,
+        OvertimeKind.NIGHT_SUNDAY,
     ],
-    ids=["weekday", "sunday", "holiday", "night", "night_holiday"],
+    ids=["weekday", "sunday", "holiday", "night", "night_holiday", "night_sunday"],
 )
 @pytest.mark.parametrize("level", ["C3", "C4", "D1"])
 def test_no_pay_past_the_normal_hours(level: str, kind: OvertimeKind) -> None:
@@ -85,7 +86,7 @@ def test_no_pay_past_the_normal_hours(level: str, kind: OvertimeKind) -> None:
 
 def test_level_c2_keeps_its_overtime() -> None:
     """The highest level the note does not name."""
-    assert _paid("C2", OvertimeKind.WEEKDAY) == [Decimal("59.44")]
+    assert _paid("C2", OvertimeKind.WEEKDAY) == [Decimal("60.63")]
 
 
 def test_a_better_treatment_in_place_is_stated_by_the_caller() -> None:

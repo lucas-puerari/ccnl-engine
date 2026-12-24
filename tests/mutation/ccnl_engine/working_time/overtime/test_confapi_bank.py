@@ -119,6 +119,13 @@ def test_bank_decision_cites_the_bank_share() -> None:
     assert decision.amount == Decimal("2.00")
 
 
+def test_no_hour_is_taken_out_of_a_level_paid_nothing() -> None:
+    """Telecomunicazioni C3 has no pay for the overtime: half of nothing."""
+    event = OvertimeEvent(date(2026, 3, 10), Decimal(2), Decimal(10), banked=True)
+    result = _run(event, "telecomunicazioni-asstel", "C3")
+    assert _overtime_paid(result) == Decimal("0.00")
+
+
 def _premium_alone_with_a_bank(ccnl: CCNL) -> CCNL:
     """Give the CCNL half a premium in the bank and bands without the hour.
 
