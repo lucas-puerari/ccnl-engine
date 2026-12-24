@@ -324,6 +324,18 @@ def test_an_unknown_fact_blocks_the_run(event: WorkEvent, facts: set[str]) -> No
     assert result.assurance.payability.value == "not_payable"
 
 
+def test_the_violence_leave_lasts_ninety_days() -> None:
+    """CCNL 2.11.2022 art. 53 c. 1: the ninetieth is paid, half a day more not."""
+    half = (LeaveHours(date(2026, 3, 9), Decimal("3.6")),)
+
+    def leave(before: str, hours: tuple[LeaveHours, ...]) -> GenderViolenceLeaveEvent:
+        return GenderViolenceLeaveEvent(_WEEK, hours, days_taken_before=Decimal(before))
+
+    assert _lost(run(leave("84.5", half))) == 0
+    with pytest.raises(InvalidInputError, match="past the 90"):
+        run(leave("85", half))
+
+
 @pytest.mark.parametrize(
     ("born", "before", "paid"),
     [(_BORN, 28, 2), (date(2023, 3, 4), 0, 2)],

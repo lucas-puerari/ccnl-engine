@@ -37,8 +37,8 @@ from ccnl_engine.absence.insured.violence.inputs import (
 from ccnl_engine.absence.insured.violence.inputs import (
     GenderViolenceLeaveEvent,
 )
-from ccnl_engine.absence.insured.violence.rules import split_leave
 from ccnl_engine.decision.models import CalculationIssue
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -64,6 +64,7 @@ type _PublicHandler = Callable[
 ]
 
 _ZERO = Decimal(0)
+_HALF = Decimal("0.5")
 
 
 def by_payer(private: _Handler, public: _PublicHandler) -> _Handler:
@@ -208,8 +209,10 @@ def handle_public_violence(
     """Pay the days and hours of the leave of art. 24 D.Lgs. 80/2015.
 
     Returns:
-        The effect of the leave: every day at the share of the clause, the
-        days the agreement adds to the statutory ones too.
+        The effect of the leave: every day at the share of the clause.
+
+    Raises:
+        InvalidInputError: When the leave is past the days of the clause.
     """
     clause = payer.clause(PublicLeave.GENDER_VIOLENCE)
     span = _span(event, terms, VIOLENCE)
@@ -217,10 +220,17 @@ def handle_public_violence(
         return clause_unread(VIOLENCE)
     if terms.pay is None:
         return no_quota(VIOLENCE)
-    added = None if terms.rules is None else terms.rules.gender_violence
-    # A day past the statutory ones and those the agreement adds is refused.
-    shares = split_leave(event, terms.rates.gender_violence.days, added)
-    days = tuple(s.day for s in shares if not s.hourly and span[0] <= s.day <= span[1])
+    limit = clause.max_days or terms.rates.gender_violence.days
+    taken = event.days_taken_before + len(event.days) + len(event.hours) * _HALF
+    if taken > limit:
+        msg = (
+            f"GenderViolenceLeaveEvent: {taken} days of the leave are past the "
+            f"{limit} the administration pays"
+        )
+        raise InvalidInputError(
+            msg, field="GenderViolenceLeaveEvent.days", feature=VIOLENCE
+        )
+    days = tuple(day for day in event.days if span[0] <= day <= span[1])
     units, whole = deducted_days(terms.pay, days)
     where = (VIOLENCE, VIOLENCE_HOURS_UNDERIVED)
     return _days_and_hours(

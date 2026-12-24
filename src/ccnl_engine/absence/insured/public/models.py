@@ -44,7 +44,9 @@ class EmployerPaidLeave(BaseModel):
         max_days: Calendar days paid so: of the parental leave of a child, of
             both parents together; of the sickness of a child, a year.  The
             days after them have the share of the law, none for the sickness
-            of a child.  ``None`` for the other leaves, paid so throughout.
+            of a child.  Of the violence leave, the working days it lasts when
+            the agreement gives more than the 90 of the law.  ``None`` for the
+            other leaves, paid so throughout.
         child_age_years: Birthday of the child the sickness of a child stops
             being paid on; ``None`` for the other leaves.
         provenance: The clause.
@@ -60,8 +62,10 @@ class EmployerPaidLeave(BaseModel):
 
     @model_validator(mode="after")
     def _limits(self) -> Self:
-        if (self.max_days is not None) != (self.leave in _CAPPED):
-            msg = f"max_days is for {sorted(_CAPPED)} alone; got {self.leave}"
+        if self.leave is not PublicLeave.GENDER_VIOLENCE and (
+            self.max_days is not None
+        ) != (self.leave in _CAPPED):
+            msg = f"max_days is for {sorted(_CAPPED)}; got {self.leave}"
             raise ValueError(msg)
         aged = self.leave is PublicLeave.CHILD_SICKNESS
         if (self.child_age_years is not None) != aged:
