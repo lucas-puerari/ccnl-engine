@@ -41,11 +41,15 @@
         "section": "Art.13(2)"
       },
       "discriminant": "four_weeks_to_ten_five_after_ten",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes 20/25 days at 0/120 months matches four/five weeks. Link a collected clause-specific pytest node; no test established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[four-weeks]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[past-ten]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[abrasivi-past-ten]"
+      ],
+      "remediation": "Recheck art. 13 point 2 (PDF p. 57)."
     },
     {
       "id": "annual_leave_grandfather_quadri_impiegati_qs_1990",
@@ -56,11 +60,17 @@
         "section": "Art.13(3)"
       },
       "discriminant": "grandfather_quadri_impiegati_qs_1990",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.hire_cohorts",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue five weeks and two days to protected pre-September-1990 qualification cohort after 18 years. Compare existing bundle/rule and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[quadro-1990]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[impiegato-1990]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[qs-1990]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[operaio-1990]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[hired-in-september]"
+      ],
+      "remediation": "Recheck art. 13 point 3 (PDF p. 57): the category is the one of today, a promotion after 1990 is not known to the run."
     },
     {
       "id": "annual_leave_lub_gpl_pre_2002_extra_cycle",
@@ -90,7 +100,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Accrue four weeks to ten years, four weeks three days to 18 years, five weeks two days thereafter. Compare existing bundle/rule and collect a variant-specific test."
+      "remediation": "PDF p. 58: 20, 23 and 27 days for every level but F, which is also a chemical category and takes the general 20 and 25. Needs the leave rules of a sub-sector."
     },
     {
       "id": "annual_leave_part_time_vertical_prorated",
@@ -116,11 +126,15 @@
         "section": "Art.13(10)"
       },
       "discriminant": "residual_indemnity_global_pay",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay untaken leave at actual total remuneration on liquidation. Compare existing bundle/rule and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_leave_left_at_the_end",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_day_of_a_quadro_has_the_ear",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_taken_in_excess_are_repaid"
+      ],
+      "remediation": "Recheck art. 13 points 10-11 (PDF p. 58), art. 8 E (p. 44) and art. 16 point 2 (p. 72): a day is 8/175."
     },
     {
       "id": "annual_leave_sales_operator_variable_pay_12_month_average",
@@ -148,9 +162,12 @@
       "discriminant": "termination_fraction_15_days",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes month_credit more_than_half matches >15 days, but verify excess-taken repayment. Link a collected clause-specific pytest node; no test established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_a_part_of_a_month_past_fifteen_days_is_whole[fifteen-days]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_a_part_of_a_month_past_fifteen_days_is_whole[sixteen-days]"
+      ],
+      "remediation": "Recheck art. 13 point 11 (PDF p. 58)."
     },
     {
       "id": "base_salary_absence_eight_hours_daily",
@@ -333,11 +350,14 @@
         "section": "Art.3 D(5)"
       },
       "discriminant": "part_time_monthly_hourly_formula",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.absence_rules provenance describes part-time hourly divisor (175×hs)/40",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#parameters.hourly_divisor",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle: work_rules.absence_rules provenance describes part-time hourly divisor (175×hs)/40; verify computed rule and monthly RO×hs/40. Collect a variant-specific test; no matching collected node established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_month_and_the_hour_of_a_part_time",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_four_hours_outside_the_agreed_ones[supplementary]"
+      ],
+      "remediation": "Recheck art. 3 D 5 (PDF p. 22)."
     },
     {
       "id": "base_salary_probation_termination_month_half",
@@ -352,7 +372,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement pay to half/end month for eligible probation dismissal. Collect a variant-specific test."
+      "remediation": "PDF pp. 11-12: modelled for quadri and impiegati (work_rules.probation_exit); the qualifiche speciali of group 3 state no category of their own and are paid the days served."
     },
     {
       "id": "base_salary_young_nonapprentice_company_agreement",
@@ -1190,11 +1210,15 @@
         "section": "Art.12 A"
       },
       "discriminant": "ex_holidays_five_days",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue five paid compensatory rest days per year in place of abolished holidays. Compare existing bundle/rule and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[day]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[semicontinuous]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[cycle]"
+      ],
+      "remediation": "Recheck art. 12 A (PDF p. 56)."
     },
     {
       "id": "paid_leave_family_disability_30_percent_three_days",
@@ -1254,7 +1278,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Accrue 5 ex-holiday rest days plus ROL 68/72 hours by shift. Implement subsection-specific logic and collect a variant-specific test."
+      "remediation": "PDF p. 263: 40 hours and 68 or 72 for every level but F, whose 3x5 and 3x6 take the general 56 and 76. Needs the leave rules of a sub-sector."
     },
     {
       "id": "paid_leave_marriage_fifteen_days",
@@ -1265,11 +1289,14 @@
         "section": "Art.30"
       },
       "discriminant": "marriage_fifteen_days",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.insured_absence.marriage_leave",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 15 consecutive marriage-leave days excluding Sundays and holidays with INPS offset for operai/QS. Compare existing bundle/rule and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_marriage_leave[impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_marriage_leave[operaio]"
+      ],
+      "remediation": "Recheck art. 30 (PDF p. 85)."
     },
     {
       "id": "paid_leave_marrow_donor_three_days_topup",
@@ -1327,9 +1354,14 @@
       "discriminant": "rol_dayworker_68_shift_76",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes dayworker 68 and shift 76 hours require checking eligibility. Link a collected clause-specific pytest node; no test established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[day]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[semicontinuous]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[cycle]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[abrasivi]"
+      ],
+      "remediation": "Recheck art. 12 A 1-2 (PDF p. 56) and, for the Abrasivi, p. 214."
     },
     {
       "id": "paid_leave_safety_assembly_extra_hour",
@@ -1370,11 +1402,16 @@
         "section": "Art.3 D(8)"
       },
       "discriminant": "elastic_10_20_percent",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 10% for elastic hours with seven-day notice, 20% for shortened notice. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_four_hours_outside_the_agreed_ones[moved]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_four_hours_outside_the_agreed_ones[moved-short]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_four_hours_outside_the_agreed_ones[added]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_four_hours_outside_the_agreed_ones[added-short]"
+      ],
+      "remediation": "Recheck art. 3 D 8 (PDF p. 23)."
     },
     {
       "id": "part_time_rol_ipt_annual",
@@ -1404,7 +1441,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay 10% PT supplementary hours within cap, 50% beyond it. Collect a variant-specific test."
+      "remediation": "PDF p. 23: 10% is modelled; 50% past 50, 30, 20 or 10% of the yearly hours, by the hours of the day, needs supplementary_excess with a share by daily hours."
     },
     {
       "id": "part_time_weekend_35_50_night_30_extra_35_100_holiday",
@@ -1477,11 +1514,15 @@
         "section": "Art.20"
       },
       "discriminant": "allowance_individual_half_family_full",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:relocation",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.travel_allowance.relocation_months",
       "calculation": "relocation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay half a normal month to solo transferee or full month with family. Compare existing bundle/rule and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_allowance_of_a_transfer[alone]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_allowance_of_a_transfer[family]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_allowance_of_a_transfer[quadro]"
+      ],
+      "remediation": "Recheck art. 20 (PDF p. 75)."
     },
     {
       "id": "seniority_frozen_2009_cohort",
@@ -1794,11 +1835,14 @@
         "section": "Art.3 A(10)"
       },
       "discriminant": "apprentice_15_days",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.notice.apprentice_end_days",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fifteen-day apprentice notice. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_at_the_end_of_the_training[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_at_the_end_of_the_training[impiegato]"
+      ],
+      "remediation": "Recheck art. 3 A 10 (PDF p. 17)."
     },
     {
       "id": "termination_notice_lub_gpl_impiegati_qs_tenure_levels",
@@ -1809,11 +1853,16 @@
         "section": "Settori Lubrificanti e GPL artt. 15/17/41, p. 270"
       },
       "discriminant": "lub_gpl_impiegati_qs_tenure_levels",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply four tenure bands and three level groups for impiegati/quadri and special qualification. Implement subsector calculation and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_of_the_lubrificanti[Q-B]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_of_the_lubrificanti[C-E]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_of_the_lubrificanti[F-H]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_of_the_lubrificanti[qs]"
+      ],
+      "remediation": "Recheck chapter XVII, art. 41 (PDF p. 270)."
     },
     {
       "id": "termination_notice_lub_gpl_operai_3_2_months",
@@ -1824,11 +1873,14 @@
         "section": "Settori Lubrificanti e GPL artt. 15/17/41, p. 270"
       },
       "discriminant": "lub_gpl_operai_3_2_months",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 3 months for D-H and 2 months for I operai. Implement subsector calculation and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_of_the_lubrificanti[operai]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_of_the_lubrificanti[operai-I]"
+      ],
+      "remediation": "Recheck chapter XVII, art. 41 (PDF p. 270)."
     },
     {
       "id": "termination_notice_lub_gpl_resignation_half_and_13_14",
@@ -1839,11 +1891,16 @@
         "section": "Settori Lubrificanti e GPL artt. 15/17/41, p. 271"
       },
       "discriminant": "lub_gpl_resignation_half_and_13_14",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Halve notice for resignations; include shift, production premium and 13th/14th accrual in indemnity. Implement subsector calculation and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_of_the_lubrificanti[Q-B]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_of_the_lubrificanti[C-E]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_of_the_lubrificanti[operai]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_indemnity_has_the_twelfths_of_the_extra_months[lub]"
+      ],
+      "remediation": "Recheck chapter XVII, art. 41 (PDF p. 271)."
     },
     {
       "id": "termination_notice_operai_fifteen_days",
@@ -1856,9 +1913,18 @@
       "discriminant": "operai_fifteen_days",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle includes matching service/cause thresholds and text amounts in work_rules.notice.bands. Collect exact variant-specific pytest node; no test established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_operai_have_fifteen_days[C1-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_operai_have_fifteen_days[C1-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_operai_have_fifteen_days[D1-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_operai_have_fifteen_days[D1-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_operai_have_fifteen_days[E4-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_operai_have_fifteen_days[E4-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_operai_have_fifteen_days[F-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_operai_have_fifteen_days[F-resignation]"
+      ],
+      "remediation": "Recheck art. 41 a) (PDF p. 97)."
     },
     {
       "id": "termination_notice_quadri_impiegati_category_service_bands",
@@ -1871,9 +1937,15 @@
       "discriminant": "quadri_impiegati_category_service_bands",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle includes matching service/cause thresholds and text amounts in work_rules.notice.bands. Collect exact variant-specific pytest node; no test established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_by_category_and_service[A-B]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_by_category_and_service[C-D]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_by_category_and_service[E-F]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_indemnity_has_the_twelfths_of_the_extra_months[D1]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_indemnity_has_the_twelfths_of_the_extra_months[quadro]"
+      ],
+      "remediation": "Recheck art. 41 c) (PDF p. 98)."
     },
     {
       "id": "termination_notice_qualifica_speciale_d_e_service_bands",
@@ -1886,9 +1958,12 @@
       "discriminant": "qualifica_speciale_d_e_service_bands",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle includes matching service/cause thresholds and text amounts in work_rules.notice.bands. Collect exact variant-specific pytest node; no test established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_by_category_and_service[qs-D]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_by_category_and_service[qs-E]"
+      ],
+      "remediation": "Recheck art. 41 b) (PDF p. 97)."
     },
     {
       "id": "termination_tfr_enumerated_components",
@@ -2042,11 +2117,14 @@
         "section": "Art.19(1)"
       },
       "discriminant": "long_stay_35_20_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.travel_allowance.long_mission_discount; two_month_mission_discount",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes 0.30 reduction from 50% = 35%; 0.60 reduction = 20%. Link a collected clause-specific pytest node; no test established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[second-month]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[third-month]"
+      ],
+      "remediation": "Recheck art. 19 point 1 (PDF pp. 73-74); Lubrificanti e GPL 15 and 10%."
     },
     {
       "id": "travel_allowance_per_diem_50_20_percent",
@@ -2057,11 +2135,15 @@
         "section": "Art.19(1)(d)"
       },
       "discriminant": "per_diem_50_20_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.travel_allowance.daily_share",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes 0.5 daily share /25, 0.60 frequent discount = 0.20; verify expenses. Link a collected clause-specific pytest node; no test established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[first-month]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[frequent]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[no-night]"
+      ],
+      "remediation": "Recheck art. 19 point 1 d) (PDF pp. 73-74); Lubrificanti e GPL 25 and 10%."
     },
     {
       "id": "travel_allowance_sales_diaria_2_5_not_travelled",

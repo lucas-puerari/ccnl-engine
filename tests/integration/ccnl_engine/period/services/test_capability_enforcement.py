@@ -46,6 +46,8 @@ from tests.integration.ccnl_engine.surtax.residence.builders import (
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 _CCNL = "chimica-farmaceutica-federchimica"
+#: A CCNL whose file has no basis for the leave left at the end.
+_NO_BASIS = "gomma-plastica-federazione-gomma-plastica"
 _LEVEL = "E2"
 _YEAR = 2026
 _RESIDUAL_LEAVE = "termination_residual_leave"
@@ -137,6 +139,8 @@ class TestClosingRun:
         """
         request = replace(
             _req(month=3),
+            ccnl_id=_NO_BASIS,
+            level_code="G",
             run=PayrollRun(run_kind=RunKind.TERMINATION, month=3, year=2026),
         )
         result = calculate_period(
@@ -157,7 +161,12 @@ class TestClosingRun:
         period = EmploymentPeriod(
             started_on=date(2020, 1, 1), ended_on=date(2026, 3, 15)
         )
-        request = replace(_req(month=3), employment_period=period)
+        request = replace(
+            _req(month=3),
+            ccnl_id=_NO_BASIS,
+            level_code="G",
+            employment_period=period,
+        )
         assert _gap_kinds(request) == {
             _RESIDUAL_LEAVE: CapabilityGapKind.UNRESOLVED,
             _TFR_REVALUATION: CapabilityGapKind.UNRESOLVED,

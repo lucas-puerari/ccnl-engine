@@ -14,8 +14,8 @@ of the employer part.
   "unitamente alla prima contribuzione utile", which starts "dal mese
   successivo a quello dell'iscrizione".  Vetro level D, 2091.25: 1.75% 36.60,
   1.50% 31.37, 3.66; with the fee 48.60, 35.37, 4.86.  Chimica level D1,
-  2360.26 + 31.00 of elemento perequativo = 2391.26: 2.35% 56.19, 1.20%
-  28.70, 5.62; with the fee 68.19, 32.70, 6.82.
+  2360.26, the elemento perequativo out of the TFR pay (CCNL 2018 art. 42):
+  2.35% 55.47, 1.20% 28.32, 5.55; with the fee 67.47, 32.32, 6.75.
 - Cometa (CCNL 2021 art. 15, vademecum aziende pp. 10-12): 5.16 EUR each, the
   month after for a worker who joins at the hiring, "sulle competenze di
   luglio" for one in service who joins from March to May.  Level C3: 2158.26,
@@ -91,8 +91,8 @@ def test_fonchim_on_the_chemical_industry() -> None:
     """Joined in April: 12 and 4 EUR in May."""
     joined = date(2026, 4, 10)
     before = date(2025, 4, 10)
-    assert posted(member_run(*_CHIMICA, 5, joined)) == shares("68.19", "32.70", "6.82")
-    assert posted(member_run(*_CHIMICA, 5, before)) == shares("56.19", "28.70", "5.62")
+    assert posted(member_run(*_CHIMICA, 5, joined)) == shares("67.47", "32.32", "6.75")
+    assert posted(member_run(*_CHIMICA, 5, before)) == shares("55.47", "28.32", "5.55")
 
 
 @pytest.mark.parametrize(("month", "unknown"), [(1, False), (2, True), (3, False)])

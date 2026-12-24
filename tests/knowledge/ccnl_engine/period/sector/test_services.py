@@ -617,6 +617,7 @@ _RESIDUAL_LEAVE_UNPAID: dict[str, str | None] = {
     _DMO: None,
     _RISTORAZIONE: None,
     _EDILIZIA_IMPIEGATI: None,
+    _CHIMICA: None,
     _EDIL: "leave_accrual_not_modelled",
     _ALIMENTARI: "leave_accrual_not_modelled",
     # Paid at the termination, but the PAR of a rotation of 15 shifts is
@@ -746,7 +747,8 @@ def test_the_year_matches_the_oracle(name: str) -> None:
 
     assert cash.earnings.taxable == oracle.taxable
     assert _total(name, "ordinary_tax") == oracle.irpef
-    assert _total(name, "credits") == oracle.credits
+    recovered = _total(name, "credit_recoveries")
+    assert _total(name, "credits") - recovered == oracle.credits
     assert _total(name, "surtax") == oracle.surtax
     assert sum((r.period_net for r in runs), _ZERO) == oracle.net
     assert _total(name, "tfr_accrual") == oracle.tfr

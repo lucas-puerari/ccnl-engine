@@ -1152,7 +1152,12 @@ def _chimica_june() -> tuple[Pay, ...]:
     pays = [Pay(_run(m), _d1(m), _d1(m)) for m in range(1, 6)]
     #: Six twelfths of the tredicesima are paid with the last month.
     june = _D1_UNTIL_JUNE + _cents(_D1_UNTIL_JUNE * 6 / 12)
-    return (*pays, Pay(_run(6), june, june))
+    #: The leave left (text of 19 July 2018, arts. 12 and 13, pp. 56-58): 10
+    #: days of 8 hours, 34 and 20 hours, each at 1/175 (art. 16 point 2, p.
+    #: 72); not in the closed list of the TFR pay (art. 42, p. 98).
+    hour = _D1_UNTIL_JUNE / 175
+    leave = sum((_cents(hour * h) for h in (80, 34, 20)), _ZERO)
+    return (*pays, Pay(_run(6), june + leave, june))
 
 
 CHIMICA_YEAR = sector_year(_chimica_year(), _INDUSTRIA, _FULL_YEAR, terminated=False)
