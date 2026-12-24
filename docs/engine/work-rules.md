@@ -180,7 +180,7 @@ allowance paid in cash). The individual elements of the worker
 personam) enter the base as `time_supplements.individual_elements` says:
 in the hour and its maggiorazioni (`included`: chimica art. 15 punto 1,
 Federmeccanica art. 3, Confapi art. 38, Studi artt. 95 and 135, Turismo
-artt. 148 and 151), in neither (`excluded`: FIPE art. 157), or in the hour only
+artt. 148 and 151, FIPE artt. 157 and 160), in neither (`excluded`), or in the hour only
 (`hour_only`: Commercio and Terziario art. 149, the hour at the
 retribuzione di fatto, the maggiorazione on the normale retribuzione; the
 decision reports the restated `multiplier_on_hour`). A band whose own `base` is
