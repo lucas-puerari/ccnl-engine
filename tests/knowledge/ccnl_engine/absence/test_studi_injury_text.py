@@ -10,14 +10,14 @@ apprendisti".
 
 Level 3 hired in 2020: 1,706.37 + 44.00 = 1,750.37 a month. A contractual day
 is 1,750.37 / 26 = 67.3219; the average daily pay of INAIL is 1,750.37 / 170 x
-40 / 6 = 68.6420, on every calendar day. INAIL pays 60% to the 90th day, 75%
-after it (art. 68 D.P.R. 1124/1965):
+40 / 6 x 14 / 12 = 80.0823, the 13th and the 14th included, on every calendar
+day. INAIL pays 60% to the 90th day, 75% after it (art. 68 D.P.R. 1124/1965):
 
 - injury of 2 March 2026: 3 x 60% x 67.3219 = 121.18; from 6 to 31 March 26 days
-  at 15% of 68.6420 = 267.70;
-- April: 30 days, 308.89, and Easter Monday from 75% of 68.6420 to 67.3219,
-  15.84: 324.73, and Saturday 25 April, 15.84: 340.57;
-- June: every day is past the 90th, no top-up but for 2 June, 15.84.
+  at 15% of 80.0823 = 312.32;
+- April: 30 days, 360.37, and Easter Monday from 75% of 80.0823, 60.06, to
+  67.32, 7.26, and Saturday 25 April, 7.26: 374.89;
+- June: every day is past the 90th, no top-up but for 2 June, 7.26.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ pytestmark = pytest.mark.census("studi-professionali-confprofessioni")
 
 @pytest.mark.parametrize(
     ("month", "last", "waiting", "top_up"),
-    [(3, 31, "121.18", "267.70"), (4, 30, "0", "340.57"), (6, 30, "0", "15.84")],
+    [(3, 31, "121.18", "312.32"), (4, 30, "0", "374.89"), (6, 30, "0", "7.26")],
     ids=["march", "april-holidays", "june-past-day-90"],
 )
 def test_the_top_up_reaches_the_average_daily_pay_of_inail(

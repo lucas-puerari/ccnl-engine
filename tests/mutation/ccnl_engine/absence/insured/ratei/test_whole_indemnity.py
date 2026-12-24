@@ -89,24 +89,22 @@ def test_no_part_in_full_pay_or_past_the_treatment(month: int) -> None:
     assert not _FACTS & {i.fact for i in result.issues}
 
 
-def test_the_parts_not_stated_are_named() -> None:
-    """One notice for each, which blocks nothing."""
+def test_the_ferie_not_stated_are_named() -> None:
+    """One notice, which blocks nothing; the ratei are derived."""
     notices = {i.fact: i for i in _month(5, None, None).issues if i.fact in _FACTS}
-    assert notices.keys() == _FACTS
-    ratei = notices["inail_extra_months_pay"]
-    assert (ratei.code, ratei.status, ratei.blocks) == (
+    assert notices.keys() == {"inail_ferie_pay"}
+    ferie = notices["inail_ferie_pay"]
+    assert (ferie.code, ferie.status, ferie.blocks) == (
         "missing_fact",
         CalculationStatus.PROVISIONAL,
         False,
     )
-    assert ratei.message == (
-        "The CCNL leaves the worker the part of the INAIL indemnity for the ratei on "
+    assert ferie.message == (
+        "The CCNL leaves the worker the part of the INAIL indemnity for the ferie on "
         "the days it is above the treatment, and the run does not know it: the "
-        "indemnity is of the monthly pay alone. State "
-        "WorkInjuryEvent.inail_extra_months_pay, the daily pay of the ratei in the "
-        "INAIL base."
+        "indemnity holds none. State WorkInjuryEvent.inail_ferie_pay, the daily pay "
+        "of the ferie in the INAIL base."
     )
-    assert "the daily pay of the ferie" in notices["inail_ferie_pay"].message
 
 
 def _rules(**update: object) -> InjuryRules:
@@ -144,7 +142,12 @@ def test_inail_pays_the_parts_of_an_indemnity_not_advanced() -> None:
         effect,
         WorkInjuryEvent(_INJURED, span[1]),
         span,
-        cast("InsuredTerms", SimpleNamespace(rates=load_insured_absence_rates())),
+        cast(
+            "InsuredTerms",
+            SimpleNamespace(
+                rates=load_insured_absence_rates(), pay=SimpleNamespace(monthly=1)
+            ),
+        ),
         _band("0.50"),
         InsuredPay(Decimal(8), Decimal(700), Decimal(400), 10, Decimal(0)),
         cast("_EventHandlerCtx", None),

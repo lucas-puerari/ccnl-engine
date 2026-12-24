@@ -15,10 +15,12 @@ normale che l'operaio avrebbe percepito".  Level 5 with four increments,
 - within six months the sickness is whole on the net pay ("retribuzione netta",
   art. 44): 69.68 less the INPS 34.84 is 34.84, where the top-up on the net
   gives 31.08: 3.76 more, the clause saying "retribuzione normale";
-- injury of 2 March, INAIL at 60%, 34.84 a day: 3.78 more in the same way;
-- injury of November, INAIL at 75%: the day alone has 69.68 - 43.55 = 26.13 of
-  the employer, and the 31 days of INAIL cover the net of the others: 26.14
-  for the month, 13.69 without the clause, 12.45 more;
+- injury of 2 March, INAIL at 60% with x 14 / 12 for the 13th and 14th:
+  34.84 x 14 / 12 is about 40.65 a day. The extra over the net top-up is
+  about 40.65 / 0.9024 - 40.65 = 4.40;
+- injury of November to 27 March, INAIL at 75%: the day alone has
+  69.68 - 43.55 x 14 / 12 = 18.87 of the employer. The 27 days of INAIL
+  cover the net of the other days even without the clause, leaving 18.87 more;
 - injury of 23 March: the 24th is a waiting day, paid in full: nothing.
 """
 
@@ -77,7 +79,7 @@ _WHOLE: _Absence = (_sick("whole", date(2026, 3, 16), date(2026, 3, 27)),)
 _LEAVE: _Absence = (MaternityLeaveEvent(date(2026, 2, 2), date(2026, 7, 2)),)
 
 _INJURY: _Absence = (WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 31)),)
-_INJURY_OLD: _Absence = (WorkInjuryEvent(date(2025, 11, 2), date(2026, 3, 31)),)
+_INJURY_OLD: _Absence = (WorkInjuryEvent(date(2025, 11, 2), date(2026, 3, 27)),)
 _INJURY_WAITING: _Absence = (WorkInjuryEvent(date(2026, 3, 23), date(2026, 3, 31)),)
 
 
@@ -113,8 +115,8 @@ def _run(
         (_LONG, "23.23"),
         (_LEAVE, "22.72"),
         (_WHOLE, "3.76"),
-        (_INJURY, "3.78"),
-        (_INJURY_OLD, "12.45"),
+        (_INJURY, "4.40"),
+        (_INJURY_OLD, "18.87"),
         (_INJURY_WAITING, "0.00"),
     ],
     ids=[

@@ -101,7 +101,8 @@ def _hourly_basis(
         if spec.rates
         else None
     )
-    if selected is None and worker_category not in spec.categories:
+    by_hour = spec.every_worker or worker_category in spec.categories
+    if selected is None and not by_hour:
         return None
     reject_deducted_absences(request, "PeriodFacts.ordinary_hours_worked")
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id

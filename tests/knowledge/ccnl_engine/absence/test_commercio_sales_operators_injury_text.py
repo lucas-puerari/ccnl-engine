@@ -7,17 +7,19 @@ the Chiarimento a verbale: "il trattamento economico per infortunio di cui al
 primo comma dell'art. 12 è comprensivo dell'indennità a carico dell'INAIL".
 
 An OV1 injured on Friday 9 January 2026, 1717.04 a month (1187.00 and the
-contingenza 530.04).  The INAIL day is 1717.04 / 168 * 40 / 6 = 68.1365.
+contingenza 530.04). The INAIL day is 1717.04 / 168 x 40 / 6 x 14 / 12
+for the 13th and 14th = 79.4926.
 January: the two working days of carenza (Saturday 10 and Monday 12) are paid
 in full, 1717.04 * 2 / 26 = 132.08, where level 4 takes 60%.  March, days 52
-to 82: the full pay 1717.04 less the INAIL 60% of 31 days, 1267.34, is
-449.70.  July is past the five calendar months of full pay, which run from 10
+to 82: the full pay 1717.04 less the INAIL 60% of 31 days, 1478.56, is
+238.48. July is past the five calendar months of full pay, which run from 10
 January, the day after the injury, to 9 June: at half pay, below the INAIL
 75%, the employer adds nothing; over six years of service the eight months
 still run.  June holds nine days of full pay, eight of its 26 working days from
-Monday to Saturday: 1717.04 * 8 / 26 = 528.32 less the INAIL 75% of nine days,
-459.92, is 68.40.  What INAIL pays above the half in the other days is not set
-against it.
+Monday to Saturday: 1717.04 x 8 / 26 = 528.32 less the INAIL 75% of nine days,
+536.58, gives no top-up; Tuesday 2 June, a holiday, is brought to the whole
+day: 1717.04 / 26 = 66.04 less 75% of 79.4926, 59.62, is 6.42.  July in full
+over six years gives none either.  Half-pay days do not reduce full-pay days.
 """
 
 from __future__ import annotations
@@ -122,10 +124,10 @@ def test_the_carenza_is_paid_in_full(
 @pytest.mark.parametrize(
     ("month", "hired", "expected"),
     [
-        (3, _RECENT, Decimal("449.70")),
-        (6, _RECENT, Decimal("68.40")),
+        (3, _RECENT, Decimal("238.48")),
+        (6, _RECENT, Decimal("6.42")),
         (7, _RECENT, None),
-        (7, _SENIOR, Decimal("135.26")),
+        (7, _SENIOR, None),
     ],
     ids=["full_pay", "full_then_half", "half_pay_below_inail", "over_six_years"],
 )
