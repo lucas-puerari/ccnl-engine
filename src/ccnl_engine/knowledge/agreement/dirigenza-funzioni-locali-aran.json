@@ -261,7 +261,59 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "Anticipazione economica 2025-2027 (art. 47-bis c. 2 D.Lgs. 165/2001, L. 207/2024 art. 1 c. 128)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-12-17",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "18.46"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "30.77"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-funzioni-locali-ivc-2025",
+                "title": "MEF-RGS, Funzioni locali, misure dell'IVC anno 2025",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/FUNZIONI-LOCALI-IVC-2025.pdf",
+                "published_on": "2026-04-27",
+                "sha256": "bce471725d2693d75976fdc6e0f188a8193429bc35761de25cf15a750e13bdd2"
+              },
+              "page": "1",
+              "section": "Tabella IVC, Funzioni locali",
+              "quote": "IVC mensile (in euro) dal 1° aprile al 30 giugno 2025 – 0,60% stipendi tabellari [...] dal 1° luglio 2025 – 1% stipendi tabellari [...] SEGRETARIO C 18,46 30,77"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:06:52Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:06:52Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-locali-advance-2025-2027"
+            },
+            "transformation": "L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date. CCNL 23.2.2026, text on the duration, c. 6 (PDF p. 9): 'nelle more della definizione del CCNL relativo al triennio 2025-2027, continua ad essere corrisposta nelle misure e con le modalità previste dall'art. 1, comma 128 della legge 30 dicembre 2024, n. 207'. Thirteen payments, as the tabellare it is a share of. The definitive renewal absorbs it."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -336,7 +388,59 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "Anticipazione economica 2025-2027 (art. 47-bis c. 2 D.Lgs. 165/2001, L. 207/2024 art. 1 c. 128)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-12-17",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "23.08"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "38.47"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-funzioni-locali-ivc-2025",
+                "title": "MEF-RGS, Funzioni locali, misure dell'IVC anno 2025",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/FUNZIONI-LOCALI-IVC-2025.pdf",
+                "published_on": "2026-04-27",
+                "sha256": "bce471725d2693d75976fdc6e0f188a8193429bc35761de25cf15a750e13bdd2"
+              },
+              "page": "1",
+              "section": "Tabella IVC, Funzioni locali",
+              "quote": "IVC mensile (in euro) dal 1° aprile al 30 giugno 2025 – 0,60% stipendi tabellari [...] dal 1° luglio 2025 – 1% stipendi tabellari [...] DIRIGENTE A TEMPO INDETERMINATO 23,08 38,47"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:06:52Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:06:52Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-locali-advance-2025-2027"
+            },
+            "transformation": "Same amounts for SEGRETARIO A and B. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date. CCNL 23.2.2026, text on the duration, c. 6 (PDF p. 9): 'nelle more della definizione del CCNL relativo al triennio 2025-2027, continua ad essere corrisposta nelle misure e con le modalità previste dall'art. 1, comma 128 della legge 30 dicembre 2024, n. 207'. Thirteen payments, as the tabellare it is a share of. The definitive renewal absorbs it."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -439,7 +543,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
     "verification_status": "unverified",
-    "source_hash": "bc421440fc608966a954b269d5046ab29a286429f99878570c9a009bb1114b8c",
+    "source_hash": "b856f6426d55401330b93839a90f7cc7268a9268dd81c8d55806ae7e162f89ca",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -1412,6 +1516,27 @@
         "findings": [
           "The notice was not modelled: the yearly 15-day increment is a finite ladder of nine bands (semester rounding, 4-month cap).",
           "The RAL resignation quarter drops the fraction of a day, as the halves of the other CCNL do; the last band is 3 months, not 2 months 30 days."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dirigenza-funzioni-locali-advance-2025-2027",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The advance of the 2025-2027 renewal: the RGS table of 2025, L. 207/2024 art. 1 c. 128 on Normattiva and the clause of the CCNL that keeps it.",
+        "independence": "same_process",
+        "checked": [
+          "levels.fixed_allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/FUNZIONI-LOCALI-IVC-2025.pdf",
+            "sha256": "bce471725d2693d75976fdc6e0f188a8193429bc35761de25cf15a750e13bdd2"
+          }
+        ],
+        "findings": [
+          "The advance of the 2025-2027 renewal, 0.6% of the tabellare from April 2025 and 1% from July 2025, was not in the file."
         ]
       }
     ]

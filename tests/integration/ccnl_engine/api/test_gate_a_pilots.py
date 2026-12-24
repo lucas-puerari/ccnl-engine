@@ -140,9 +140,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "terziario-confesercenti": _not_production("terziario-confesercenti"),
     "metalmeccanico-confapi": frozenset(),
     "metalmeccanico-federmeccanica": frozenset(),
-    "studi-professionali-confprofessioni": _not_production(
-        "studi-professionali-confprofessioni"
-    ),
+    "studi-professionali-confprofessioni": frozenset(),
     "commercio-confcommercio": frozenset(),
     "cooperative-sociali": frozenset(),
     "logistica-trasporto-confetra": frozenset(),

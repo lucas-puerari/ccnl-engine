@@ -2,8 +2,8 @@
 
 DPCM 20 December 1999 art. 1 cc. 2 and 6: the TFR is of who opted out of the
 trattamento di fine servizio, or was hired after 2000.  The dirigente of the
-sanità, January 2026: the pension base of the TFS is 80% of 3,846.60 =
-3,077.28 with the night supplement or without.
+sanità, January 2026: the pension base of the TFS is 80% of 3,885.07 =
+3,108.06 (tabellare and advance) with the night supplement or without.
 """
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ def test_the_notice_is_for_who_accrues_a_tfr(
 
 
 def test_the_base_of_the_tfs_leaves_the_premium_out() -> None:
-    """3,077.28, as without the night."""
+    """3,108.06, as without the night."""
     result = _january(PublicEndOfService.TFS)
     components = {c.name: c for c in result.contribution_breakdown.components}
-    assert components["tfs_employee"].base == Decimal("3077.28")
+    assert components["tfs_employee"].base == Decimal("3108.06")
