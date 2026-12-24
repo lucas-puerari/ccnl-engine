@@ -21,6 +21,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.compensation.hourly.absence.rules import contract_week
 from ccnl_engine.compensation.proration.rules import month_working_days
 from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
 from ccnl_engine.contribution.rate.rules import resolve_rates
@@ -217,9 +218,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         employee_rate=_employee_rate(ctx),
         paid_by_the_hour=ctx.proration.hourly is not None,
         hourly_chain=ctx.full_time_chain,
-        weekly_hours=(
-            None if ctx.request.weekly_hours is None else ctx.request.weekly_hours.value
-        ),
+        weekly_hours=contract_week(ctx),
         category=ctx.worker_category,
         monthly_payments=ccnl.parameters.additional_months,
         daily_base=daily_base(ctx, regime),

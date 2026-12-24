@@ -1,31 +1,76 @@
-"""Notice on a week stated as five days to a CCNL that divides by 26."""
+"""What a day worked in a month of absences is paid, and the notice on its week."""
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.rules import week_of_five
-from ccnl_engine.absence.policies import DAILY_DIVISORS
+from ccnl_engine.absence.unit.rules import DAILY_DIVISORS
+from ccnl_engine.compensation.proration.rules import month_working_days
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Mapping
+    from collections.abc import Callable, Iterable, Mapping
     from datetime import date
-    from decimal import Decimal
 
     from ccnl_engine.absence.inputs import AbsenceEvent
+    from ccnl_engine.absence.models import AbsenceRules
     from ccnl_engine.absence.policies import AbsenceQuota
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
-__all__ = ["FIVE_DAY_WEEK", "five_day_notice"]
+__all__ = ["FIVE_DAY_WEEK", "day_quota", "five_day_notice", "hours_left"]
 
 #: Notice of a week stated as five days to a CCNL that divides by 26.
 FIVE_DAY_WEEK = "absence_week_of_five_twenty_sixths"
+
+
+def day_quota(
+    quota: AbsenceQuota, rules: AbsenceRules, terms: HourlyTerms, day: date
+) -> Decimal:
+    """Return the pay of one payable day the limit leaves to a day worked.
+
+    Args:
+        quota: The quota of an absence of the month.
+        rules: The verified absence rule of the CCNL.
+        terms: The hourly terms of the run.
+        day: A day of the month.
+
+    Returns:
+        The daily quota, ``daily_hours`` at the hourly one for a CCNL that
+        deducts by the hour; zero for a part-time worker, whose day is another:
+        the pay limits the absences.
+    """
+    method = rules.daily_divisor_method
+    if terms.part_time:
+        return Decimal(0)
+    if method is DailyDivisorMethod.BY_HOURLY:
+        return quota.base.monthly / quota.divisor * present(rules.daily_hours)
+    if method is DailyDivisorMethod.BY_MONTH_HOURS:
+        return quota.base.monthly / month_working_days(day)
+    return quota.base.monthly / DAILY_DIVISORS[method]
+
+
+def hours_left(days: int, absences: Iterable[AbsenceEvent], hours: Decimal) -> Decimal:
+    """Return the days worked in a month whose absences are stated in hours.
+
+    Args:
+        days: Payable days nothing but ``absences`` may hold.
+        absences: The unpaid absences, each with its ``hours``.
+        hours: Hours of one payable day.
+
+    Returns:
+        ``days`` less the hours of absence, in days; never negative.
+    """
+    absent = sum((event.hours for event in absences), Decimal(0))
+    return max(days - absent / hours, Decimal(0))
 
 
 def five_day_notice(

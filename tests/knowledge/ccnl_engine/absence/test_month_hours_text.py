@@ -178,3 +178,32 @@ def test_gomma_plastica_part_of_a_month() -> None:
 def test_part_of_a_month(ccnl_id: str, level: str, amount: str) -> None:
     """12 of the 23 weekdays of 1,957.30, 1,843.95 and 1,853.17."""
     assert _hired_on_16_july(ccnl_id, level) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "february", "july"),
+    [
+        ("gomma-plastica-federazione-gomma-plastica", "F", "25.26", "21.97"),
+        ("lavanderie-industriali-assosistema", "B1", "23.84", "21.28"),
+        ("calzaturiero-assocalzaturifici", "3", "23.64", "20.56"),
+        ("tessile-smi", "3", "23.16", "20.14"),
+        ("concia-unic", "D1", "27.20", "23.65"),
+        ("pelli-cuoio-industria-assopellettieri", "4", "25.00", "21.74"),
+        ("tessile-pmi-uniontessile", "4", "24.53", "21.33"),
+    ],
+)
+def test_two_hours_late(ccnl_id: str, level: str, february: str, july: str) -> None:
+    """Two hours over 20 or 23 weekdays of 8 hours, 7.8 in Calzaturiero.
+
+    Gomma: 2,021.12 x 2 / 160 = 25.26 and x 2 / 184 = 21.97.  Calzaturiero,
+    "39 ore settimanali" (art. 29 A): 1,843.95 x 2 / 156 = 23.64 and
+    x 2 / 179.4 = 20.56.
+    """
+    for month, amount in ((2, february), (7, july)):
+        result = regular_period(
+            ccnl_id=ccnl_id,
+            level_code=level,
+            month=month,
+            events=(AbsenceEvent(date(2026, month, 2), Decimal(2)),),
+        )
+        assert result.unpaid_absence_deduction == Decimal(amount)

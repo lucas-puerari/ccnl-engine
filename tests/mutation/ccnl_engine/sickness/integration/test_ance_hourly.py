@@ -284,24 +284,24 @@ def test_unjustified_absence_of_the_month_before_reduces_the_treatment(
 
 
 @pytest.mark.parametrize(
-    ("divisor", "hours", "share"),
+    ("reduces", "divisor", "hours", "share"),
     [
-        (None, Decimal(8), Decimal(1)),
-        (Decimal(173), None, Decimal(1)),
-        (Decimal(173), Decimal(0), Decimal(1)),
-        (Decimal(208), Decimal(52), Decimal("0.75")),
-        (Decimal(173), Decimal(173), Decimal(0)),
-        (Decimal(173), Decimal(500), Decimal(0)),
+        (False, Decimal(173), Decimal(8), Decimal(1)),
+        (True, Decimal(173), None, Decimal(1)),
+        (True, Decimal(173), Decimal(0), Decimal(1)),
+        (True, Decimal(208), Decimal(52), Decimal("0.75")),
+        (True, Decimal(173), Decimal(173), Decimal(0)),
+        (True, Decimal(173), Decimal(500), Decimal(0)),
     ],
 )
 def test_the_reduction_share_of_the_treatment(
-    divisor: Decimal | None, hours: Decimal | None, share: Decimal
+    *, reduces: bool, divisor: Decimal, hours: Decimal | None, share: Decimal
 ) -> None:
-    """One less the hours over the divisor, never below zero."""
-    spec = _hourly_rule().model_copy(update={"absence_reduction_divisor": divisor})
-    assert spec.reduction(hours) == share
+    """One less the hours over the worker's divisor, never below zero."""
+    spec = _hourly_rule().model_copy(update={"absence_reduction": reduces})
+    assert spec.reduction(hours, divisor) == share
 
 
-def test_the_ance_operai_reduce_by_173() -> None:
-    """The bundle states the divisor of Art. 26 for the operai."""
-    assert _hourly_rule().absence_reduction_divisor == Decimal(173)
+def test_the_ance_operai_have_the_reduction() -> None:
+    """The bundle states the reduction of Art. 26 for the operai."""
+    assert _hourly_rule().absence_reduction

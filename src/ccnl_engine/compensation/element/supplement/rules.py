@@ -111,6 +111,7 @@ def _integration(allowance: Allowance, shortfall: Decimal) -> tuple[Allowance, D
             "percentage_rate": None,
             "percentage_base_allowances": (),
             "floor_level": None,
+            "tfr_relevant": True,
         }
     )
     return integration, shortfall

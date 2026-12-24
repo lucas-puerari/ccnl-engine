@@ -64,6 +64,7 @@ def _codes(event: OvertimeEvent, limits: AnnualLimits | None) -> list[str]:
     return [i.code for i in limit_notices(event, limits)]
 
 
+@pytest.mark.census("edilizia-ance")
 def test_the_ance_limits_come_from_the_2025_text() -> None:
     """250 hours, 150 with consent, 30% of the part-time hours."""
     limits = _ance()

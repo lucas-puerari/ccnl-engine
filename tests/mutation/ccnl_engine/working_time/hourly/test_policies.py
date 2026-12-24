@@ -14,6 +14,7 @@ from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+from ccnl_engine.working_time.hourly.components import holds_hour_only
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 from ccnl_engine.working_time.subsector.rules import with_subsector
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
@@ -175,7 +176,9 @@ def test_commercio_counts_the_superminimo_in_the_hour_only() -> None:
         Decimal("1550.00"),
         "not_included",
     )
-    assert terms.hour_only
+    assert holds_hour_only(terms.supplements, hour)
+    assert not holds_hour_only(terms.supplements, maggiorazione)
+    assert not holds_hour_only(None, hour)
 
 
 @pytest.mark.parametrize(
