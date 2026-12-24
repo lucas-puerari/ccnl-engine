@@ -168,6 +168,10 @@
       {
         "kind": "info",
         "text": "FIVE PER CENT ON THE RENEWAL (L. 199/2025 art. 1 c. 7; Agenzia delle Entrate circ. 2/E of 24 February 2026, par. 1). The circular does not name the holidays taken. OUR READING: the pay of the ferie is the ordinary pay of the month, 'retribuzione diretta', and its share of the increase bears the 5%. In the other reading it bears the ordinary IRPEF: for a week of ferie in March 2026, level 5, 26.72 of increase and about 6.43 less net."
+      },
+      {
+        "kind": "source",
+        "text": "EXTRA AND SURROGA IN SICKNESS (art. 23-bis, PDF p. 39; art. 44, PDF pp. 53-54): this staff has the waiting days and the top-up of art. 44 on top of the hour, maintainer decision of 2026-12-24. The reading not taken: point V calls the hour 'compenso orario lordo omnicomprensivo', so it covers them and the INPS indemnity alone is due: 267.54 less (223.81 of waiting days and 43.73 of top-up, on an INPS base of 1,650.00 for 26 days) for an extra of level 4 sick from 8 to 14 June 2026. Point I hires this staff 'per una durata non superiore a tre giorni': an extra of level 4 who worked the first of three days and is sick for the other two has a difference of 149.21."
       }
     ]
   },
@@ -4459,7 +4463,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "eec8411e889388d89539d7aa9b325618df159605f67815d75dd4b57c9142f4e5",
+    "source_hash": "88e0791ccc606b4b9b92c6874bde466274d773ba9091cb5c51d6084d77e2422c",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
