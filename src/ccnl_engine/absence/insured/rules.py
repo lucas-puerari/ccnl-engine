@@ -69,7 +69,7 @@ class MonthPay:
     Attributes:
         chain: Pay chain of a fully employed month.
         quota: Daily quota of the CCNL the days are deducted with.
-        extra_months: Months paid beyond the twelve (13th, 14th).
+        extra_months: Pays beyond the twelve; half for a half quattordicesima.
         employee_rate: The worker's INPS rate, for a net top-up.
         agreed_share: Monthly pay of the CCNL treatment beyond ``chain``: the
             pay share of an agreed diaria, which no day of the absence is paid
@@ -83,7 +83,7 @@ class MonthPay:
 
     chain: MonthlyPayChain
     quota: DailyQuota
-    extra_months: int
+    extra_months: int | Decimal
     employee_rate: Decimal
     agreed_share: Decimal = _ZERO
     room: Decimal | None = None

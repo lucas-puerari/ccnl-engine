@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.event.standard.handlers import _standard_event_gross
 from ccnl_engine.variable_pay.piecework.rules import piecework_in_premiums
-from ccnl_engine.working_time.hourly.components import premium_divisor
+from ccnl_engine.working_time.hourly.components import on_shift, premium_divisor
 from ccnl_engine.working_time.hourly.policies import BASE_PATH
 
 #: Reason of the decision of an overtime hourly rate derived from the CCNL.
@@ -96,6 +96,8 @@ def hourly_paid(
             None if band is None else band.hour_base,
             overtime=True,
         )
+        in_shift = event.in_periodic_shift is True
+        base = on_shift(base, hourly.supplements, in_shift=in_shift)
         by_commission = _by_commission(hourly, band)
         if by_commission:
             base = base.plus("commission_average", hourly.commission)

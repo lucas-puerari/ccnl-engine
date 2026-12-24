@@ -818,6 +818,24 @@
       "remediation": "Provide insured death or permanent disability coverage for quadri 20658.27 euro or 3-4 actual annual salaries; test."
     },
     {
+      "id": "level_passages",
+      "institute": "base_salary",
+      "variant": "level_passages",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11 C, p. 83"
+      },
+      "discriminant": "Employment.level_code, category, level_started_on and employment_period",
+      "rule": "levels[*].passages",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_confapi[impiegato-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_confapi[operaio-2]"
+      ],
+      "remediation": "Recheck the two notices (36 months on the assembly lines, 18 for the administrative work) and their amount, 198.37 a month from June 2026. The caller states the level. The other passages of an operaio have no notice: 3 months from the hire with the certificate of a vocational school, 18 or 9 after vocational courses, 20 for the jobs over more levels and 36 for the others, these two after a month of trial, the last one with a check and a year more: facts the run does not know, and no right by the months alone."
+    },
+    {
       "id": "marriage_leave_fifteen_days",
       "institute": "marriage_leave",
       "variant": "fifteen_days",

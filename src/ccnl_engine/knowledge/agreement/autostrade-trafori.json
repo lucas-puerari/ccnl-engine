@@ -100,6 +100,10 @@
           },
           "remediation": "Model the minimi and the clauses of sections 2 to 5, by EmployerProfile.subsector."
         }
+      },
+      {
+        "kind": "info",
+        "text": "HOUR OF THE WORKERS ON SHIFTS (art. 35 c. 1): the hour is over 170 when the event states in_periodic_shift, over 167 when it does not. The companies of ACAP follow the protocol of 19 June 1976, not read: their hour is not modelled."
       }
     ]
   },
@@ -5682,7 +5686,7 @@
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
     "verification_status": "unverified",
-    "source_hash": "134fcfe9da17597670144307a7572aaf99b853cd90f19f876535d98f9b8bd955",
+    "source_hash": "7d4f595abeb835e0b35b16da0c1e48064eb94eae1bda1d570acab8a24040573a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5732,8 +5736,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-overtime-rates"
             }
-          },
-          "exception": "part-time staff (their hour has no share of the 13th and of the premio annuo, art. 35 c. 5) and workers on shifts (divisor 170, c. 1)"
+          }
         },
         {
           "code": "OT_NOTTURNO",
@@ -5777,8 +5780,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-overtime-rates"
             }
-          },
-          "exception": "part-time staff (their hour has no share of the 13th and of the premio annuo, art. 35 c. 5) and workers on shifts (divisor 170, c. 1)"
+          }
         },
         {
           "code": "OT_FESTIVO",
@@ -5822,8 +5824,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-overtime-rates"
             }
-          },
-          "exception": "part-time staff (their hour has no share of the 13th and of the premio annuo, art. 35 c. 5) and workers on shifts (divisor 170, c. 1)"
+          }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -5867,8 +5868,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-overtime-rates"
             }
-          },
-          "exception": "part-time staff (their hour has no share of the 13th and of the premio annuo, art. 35 c. 5) and workers on shifts (divisor 170, c. 1)"
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -5885,7 +5885,7 @@
           "section": "Art. 35, comma 1; artt. 32, 66 comma 1, 68 commi 7-10, 74 comma 1 (base ordinaria); art. 35 comma 2 (straordinario)",
           "quote": "Per determinare la retribuzione oraria si divide quella mensile per 167; per il personale turnista il divisore orario è fissato in 170."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The overtime hour holds 1/12 of the 13th and 1/12 of the premio annuo (art. 35 c. 2): 14 yearly payments. The E.D.R. of 1992 and the I.D.R. are out of the monthly pay: art. 74 c. 1 (p. 155) lists stipendio, contingenza and the element of 18 April 1997, and art. 75 (p. 156) leaves the I.D.R. without 'riflessi sugli altri istituti contrattuali'. Left out: 1/12 of the 10.33 of the E.D.R., which art. 77 puts in the 13th. Not modelled, a notice says so: by c. 5 the hour of part-time staff has no share of the extra months, and by c. 1 that of the workers on shifts is over 170.",
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The overtime hour holds 1/12 of the 13th and 1/12 of the premio annuo (art. 35 c. 2): 14 yearly payments. The E.D.R. of 1992 and the I.D.R. are out of the monthly pay: art. 74 c. 1 (p. 155) lists stipendio, contingenza and the element of 18 April 1997, and art. 75 (p. 156) leaves the I.D.R. without 'riflessi sugli altri istituti contrattuali'. Left out: 1/12 of the 10.33 of the E.D.R., which art. 77 puts in the 13th. The hours of the workers on shifts and of the part-time staff are in hourly_variants.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -6135,6 +6135,36 @@
             "verified_at": "2026-12-23T15:11:15Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-overtime-rates"
+          }
+        }
+      },
+      "hourly_variants": {
+        "shift_divisor": "170",
+        "part_time_monthly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+              "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+              "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+            },
+            "page": "63",
+            "section": "Art. 35 cc. 1, 2 e 5",
+            "quote": "Per determinare la retribuzione oraria ai fini del pagamento della prestazione fornita (nonché ai fini del corrispettivo per lavoro straordinario) si divide la retribuzione mensile, prevista per il personale ordinario per 167, ovvero 170 per il personale applicato ad attività lavorative in turni."
+          },
+          "transformation": "170 for a worker the event states on shifts, 167 for the others and when the event is silent. C. 5 gives the part-time staff the monthly pay alone in the hour of overtime, where c. 2 gives the others 1/12 of the 13th and of the premio annuo too: applied as written. Whether the lower hour of a part-time worker stands with the equal treatment of D.Lgs. 81/2015 art. 7 is not settled here.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:55:00Z",
+            "effective_from": "2023-07-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-autostrade-hour-of-shifts-and-part-time"
           }
         }
       }
@@ -6907,6 +6937,29 @@
         "findings": [
           "Every worker was paid the table of sezione 1: at level C 700.00 against 339.58 in sezione 2, 433.24 in sezione 3, 477.68 in sezione 4 and none in sezione 5.",
           "Sections 2 to 5 have their own minimi and clauses too (pp. 23-24 and 47-48 of the renewal, pp. 178-197 of the stesura): not read into this file, so a run of those sections is not payable."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-autostrade-hour-of-shifts-and-part-time",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The hour of the workers on shifts and of the part-time staff, art. 35 cc. 1, 2 and 5, p. 63, page image.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.hourly_variants",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+            "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+          }
+        ],
+        "findings": [
+          "Overtime of a worker on shifts was over 167 and not 170, and that of a part-time worker held 1/12 of the 13th and of the premio annuo, which c. 5 leaves out: a notice said so, the amount was wrong.",
+          "The note to art. 35 puts cc. 1, 2, 3 and 5 aside for the companies of ACAP."
         ]
       }
     ]
