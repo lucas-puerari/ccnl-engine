@@ -421,6 +421,28 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-scuole-materne-fism-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The economic accord of 7 July 2026 is the second biennium of the same CCNL: its tranches are measured on the same minimo."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-scuole-materne-fism-hourly-divisors",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -639,7 +661,26 @@
         },
         "note": "Quote read by OCR of a scanned PDF."
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-05-28",
+        "tables_from": "2025-06-01",
+        "source": {
+          "source_document": {
+            "document_id": "fism-ccnl-2024-2027-firmato",
+            "title": "CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025",
+            "kind": "associazione",
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "published_on": "2025-05-28",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          },
+          "page": "33",
+          "section": "Art. 42 lett. B, row 6; 'contratto sottoscritto in data 28 maggio 2025' (accord of 7 July 2026, sha256 860148c9..., p. 2)",
+          "quote": "6 1.584,55 1.614,55 1.659,55"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3365,7 +3406,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "cbfff7b01ace8c652bd9d6fa55d43da104e9da444c263d2ca769edf217c44f6f",
+    "source_hash": "7f4fbe4dc0f7a8ffa115205cad035274dcc1b30b47da678fd41f60890cb75eb5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -396,11 +396,13 @@
         "section": "Articolo 52"
       },
       "discriminant": "impiegate_four_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine: maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The top-up is of the impiegate only (four months at the whole pay) and the rule has no category: a run pays the statutory amount and is provisional. Add the category to the maternity rule, then this clause and its test."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.insured_absence.maternity",
+      "calculation": "src/ccnl_engine: maternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_maternity_text.py::test_the_impiegate_of_the_cooperatives_have_the_same_months"
+      ],
+      "remediation": "Recheck art. 52 at the renewal (31 December 2028)."
     },
     {
       "id": "night_work_continuous_in_deferred_pay",

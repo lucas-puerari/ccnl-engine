@@ -26,6 +26,7 @@ __all__ = [
 ]
 
 _ZERO = Decimal(0)
+_ONE = Decimal(1)
 
 
 def employer_advances(rules: InjuryRules | None, terms: InsuredTerms) -> bool:
@@ -44,13 +45,22 @@ def _reached(rules: InjuryRules, injury_on: date, day: date) -> bool:
     return rules.advanced_to_recovery or tops_up(rules, injury_on, day)
 
 
+def _share(rules: InjuryRules, injury_on: date, day: date) -> Decimal:
+    if not _reached(rules, injury_on, day):
+        return _ZERO
+    after = (day - injury_on).days
+    held = [s.share for s in rules.advanced_shares if s.day_from <= after]
+    return held[-1] if held else _ONE
+
+
 def advanced_part(
     rules: InjuryRules | None, injury_on: date, shares: Mapping[date, Decimal]
 ) -> Decimal | None:
     """Return the part of the INAIL pay the CCNL has the employer advance.
 
-    The advance ends with the treatment of the CCNL, unless a clause carries it
-    on: past its last band INAIL pays the worker.
+    The advance is of the whole, or of the share the clause names for the day.
+    It ends with the treatment of the CCNL, unless a clause carries it on: past
+    its last band INAIL pays the worker.
 
     Args:
         rules: The CCNL treatment, ``None`` for the statutory one.
@@ -62,8 +72,10 @@ def advanced_part(
     """
     if rules is None:
         return None
-    held = [pay for day, pay in shares.items() if _reached(rules, injury_on, day)]
-    return None if len(held) == len(shares) else money(sum(held, _ZERO))
+    held = {day: _share(rules, injury_on, day) for day in shares}
+    if all(share == _ONE for share in held.values()):
+        return None
+    return money(sum((shares[day] * share for day, share in held.items()), _ZERO))
 
 
 def advanced_amount(pay: InsuredPay, *, advanced: bool) -> Decimal:

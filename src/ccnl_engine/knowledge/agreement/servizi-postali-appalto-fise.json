@@ -317,6 +317,28 @@
           "The 4 Super lists two profiles, both autisti: the bands of the impiegati no longer name it.",
           "The provenance now says what the run does with the start 'in qualunque giorno' at the end of the appalto."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-servizi-postali-appalto-fise-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+          }
+        ],
+        "findings": [
+          "The renewal that set the tables in force was signed before the window of L. 199/2025 art. 1 c. 7: no 5% tax and no notice.",
+          "Signed before 1 January 2024: the tranches of 2024 and 2025 are taxed as usual."
+        ]
       }
     ]
   },
@@ -582,7 +604,26 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2023-12-21",
+        "tables_from": "2024-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "servizi-postali-ccnl-2023-stampa-2024",
+            "title": "CCNL Servizi postali in appalto 21 dicembre 2023, versione stampa giugno 2024 (SLP-CISL)",
+            "kind": "associazione",
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "published_on": "2023-12-21",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+          },
+          "page": "84",
+          "section": "Allegato 1, minimi tabellari, 'Gennaio 2024', row 3°; 'Accordo di rinnovo 21 dicembre 2023' (p. 3)",
+          "quote": "3° 122 € 30,00 € 930,63 € 517,46 € 1.448,09"
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -2283,7 +2324,7 @@
     "effective_until": null,
     "source": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
     "verification_status": "unverified",
-    "source_hash": "03d916d4e989a3a193cadfe9eef8306429e53af00ed407360feeed8b04b4a6b9",
+    "source_hash": "53a60499f35a6ebd8d92f2ff9c42c0169aeceb55d4cf2d075cf35263d2b55473",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

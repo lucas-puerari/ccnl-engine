@@ -1,8 +1,9 @@
-"""The issues of an una tantum: the months lost, and a hire in its vacancy.
+"""The issues of an una tantum: its table, the months lost, a hire in its vacancy.
 
 A clause that reduces the una tantum for the months lost
 (:attr:`~.models.UnaTantum.period_reductions`) pays none until the caller
-states them, and the run names the missing fact.
+states them, and the run names the missing fact.  So does one with a table
+for each sub-sector until the employer states its own.
 
 A clause that names no period and no reduction
 (:attr:`~.models.UnaTantum.whole_in_service`) does not state who is owed the
@@ -17,6 +18,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.una_tantum.decisions import CAPABILITY
 from ccnl_engine.compensation.una_tantum.rules import (
     reductions_missing,
+    subsector_missing,
     una_tantum_events,
 )
 from ccnl_engine.decision.models import (
@@ -35,10 +37,36 @@ def una_tantum_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """Return the issues of the una tantum the run meets.
 
     Returns:
-        That of the months lost and that of the hire, ``None`` for each not
-        raised.
+        That of the sub-sector, that of the months lost and that of the hire,
+        ``None`` for each not raised.
     """
-    return _reductions_issue(ctx), una_tantum_hire_issue(ctx)
+    return _subsector_issue(ctx), _reductions_issue(ctx), una_tantum_hire_issue(ctx)
+
+
+def _subsector_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the missing sub-sector of an una tantum the worker is owed.
+
+    Returns:
+        A ``missing_fact`` issue, ``None`` when it is stated or not needed.
+    """
+    _, met = una_tantum_events(ctx.request, ctx.contract.ccnl, ctx.run_kind)
+    if not subsector_missing(ctx.request, met):
+        return None
+    codes = ", ".join(una.code for una in met)
+    tables = sorted({
+        code for una in met for i in una.installments for code in i.subsector_amounts
+    })
+    return CalculationIssue(
+        code="una_tantum_subsector_unknown",
+        capability=CAPABILITY,
+        message=(
+            f"the una tantum {codes} has a table for each sub-sector and that "
+            "of the employer is not stated: the run pays none of it; state "
+            f"EmployerProfile.subsector, one of {', '.join(tables)}"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact="subsector",
+    )
 
 
 def _reductions_issue(ctx: RunContext) -> CalculationIssue | None:
