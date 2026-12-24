@@ -167,7 +167,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/anas",
       "ruleset_version": "2026.2",
-      "source_hash": "3e73cded573f4f2fb4340e493492c67db6c733323aeec460ebf213de95f2601e",
+      "source_hash": "fd4b50657ddcadfc7eb09cb78d5e7bb052d53bf2be269045fab4a74c9fc3c53f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/anas.json.gz"
@@ -184,7 +184,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/assicurazioni-ania",
       "ruleset_version": "2026.2",
-      "source_hash": "8dc425a946345ddca3d981a873b931f499f18a004ff5170e1819650373ba41cd",
+      "source_hash": "e83c45958e12587d84e32100b1ef76ef799a0bc6db0b1d4e7ed11f94b9555292",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/assicurazioni-ania.json.gz"
@@ -269,7 +269,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autostrade-trafori",
       "ruleset_version": "2026.2",
-      "source_hash": "8a29399faa70e8081e143d11d3f1ce08792045bced118cc2e07e38a63fe5b48f",
+      "source_hash": "bb3b03d1e1420431981ae9cbdad8e1be9faab5c4cd14d71b1939d3e7d7dd3877",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autostrade-trafori.json.gz"
@@ -1934,11 +1934,11 @@
       "scope": "scuole-materne-fism",
       "model": "CCNL",
       "schema_version": "0.6",
-      "valid_from": "2023-09-01",
+      "valid_from": "2024-01-01",
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-materne-fism",
       "ruleset_version": "2026.2",
-      "source_hash": "7f4fbe4dc0f7a8ffa115205cad035274dcc1b30b47da678fd41f60890cb75eb5",
+      "source_hash": "6f2d466136e457435549c8eef21d4fbe94d94a5672dc619561b03cc4930a866c",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-materne-fism.json.gz"
@@ -1972,7 +1972,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-laiche-aninsei",
       "ruleset_version": "2026.2",
-      "source_hash": "bd2d8f5fc06a2894dda586d03da26d8287d55a575e0f3893284eb1e92d3f303e",
+      "source_hash": "b8543ee8f41f76cdbd84f1a7afd51889b91470b6d7831313917ded64509ff640",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-private-laiche-aninsei.json.gz"

@@ -41,8 +41,8 @@ from ccnl_engine.working_time.hourly.policies import BASE_PATH, PIECEWORK
 from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
 from ccnl_engine.working_time.inputs import ShiftKind
 from ccnl_engine.working_time.supplement.bands import band_for
+from ccnl_engine.working_time.supplement.base.rules import band_base
 from ccnl_engine.working_time.supplement.daily import day_pay
-from ccnl_engine.working_time.supplement.hourly import band_base
 from ccnl_engine.working_time.supplement.models import SupplementWork
 from ccnl_engine.working_time.supplement.turn import shift_pay
 
