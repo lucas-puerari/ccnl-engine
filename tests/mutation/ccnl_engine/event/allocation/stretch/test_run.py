@@ -787,3 +787,13 @@ def test_the_hours_worked_beside_a_sickness_are_paid(
     assert _of(result, "0_abs", "1") == _amounts(
         "762.12" if levels[0] == "4" else "921.46", expected
     )
+
+
+@pytest.mark.parametrize(
+    ("day", "expected"), [(11, "71.46"), (18, "35.73")], ids=["before", "after"]
+)
+def test_a_day_off_at_the_hours_of_its_day(day: int, expected: str) -> None:
+    """From 40 to 20 hours on the 16th: a 26th of 1,858.00, then of 929.00."""
+    event = AbsenceEvent(_day(day), Decimal(4), working_days=1)
+
+    assert _of(_run(_REDUCED, event), "0") == _amounts(expected)

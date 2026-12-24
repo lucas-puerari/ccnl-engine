@@ -8,10 +8,13 @@ twelfth a month, 26 / 12 = 2.1666... in June and nothing in August.
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.events import AbsenceEvent
 from ccnl_engine.inputs import WeeklyHours, WorkPattern
 from ccnl_engine.leave.types import LeaveBucket
 from tests.knowledge.ccnl_engine.turismo_cases import run
@@ -69,3 +72,35 @@ def test_the_two_ways_to_state_half_a_year_mature_the_same_hours(
 
     assert twelfths[LeaveBucket.FERIE] / 12 * day == Decimal(104)
     assert twelfths[LeaveBucket.ROL] / 12 == Decimal(52)
+
+
+def _day_off(hours: int, day: int) -> Decimal:
+    result = run(
+        "regular",
+        3,
+        events=(
+            AbsenceEvent(
+                date(2026, 3, 11), Decimal(day), working_days=1, no_pay_due=True
+            ),
+        ),
+        employment={
+            "weekly_hours": WeeklyHours(Decimal(hours)),
+            "full_time_weekly_hours": WeeklyHours(Decimal(40)),
+            "work_pattern": _FIRST_HALF,
+        },
+    )
+    return sum(
+        (i.amount for i in result.pay_items if i.kind == "absence_deduction"),
+        Decimal(0),
+    )
+
+
+def test_a_day_off_in_a_month_of_full_weeks_takes_a_twenty_sixth() -> None:
+    """The months not worked change no week worked: 1,660.69 / 26 = 63.87."""
+    assert _day_off(40, 8) == Decimal("63.87")
+
+
+def test_a_day_off_of_shorter_weeks_beside_the_months_is_refused() -> None:
+    """20 hours in the months worked: the pattern does not say on how many days."""
+    with pytest.raises(MissingRuleError, match="the day of a vertical part time"):
+        _day_off(20, 4)
