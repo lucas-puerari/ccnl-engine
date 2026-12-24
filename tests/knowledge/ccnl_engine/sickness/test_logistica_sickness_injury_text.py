@@ -41,8 +41,7 @@ Staff, level 3, in March: INAIL 1946.84 / 168 * 40 / 6 * 31 * 60% = 1436.95;
 top-up 1946.84 - 1436.95 = 509.89 (383.69 under c. 14).  In May the junior one
 gets half, below the 75% of INAIL: no top-up; over five years, 2019.65 /
 168 * 40 / 6 * 31 * 75% = 1863.37 and 156.28.  Travelling, level C3, in March:
-INAIL on 2021.61, 1492.14, not advanced on the payslip; top-up 529.47 (413.79
-under c. 14).
+INAIL on 2021.61, 1492.14; top-up 529.47 (413.79 under c. 14).
 """
 
 from __future__ import annotations
@@ -186,10 +185,10 @@ def test_the_staff_injury_takes_the_treatment_of_the_sickness() -> None:
 
 @pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 def test_the_travelling_injury_takes_the_treatment_of_the_sickness() -> None:
-    """B c. 5 bis, March: the top-up on the INAIL indemnity INAIL pays."""
-    top_up = _paid(_TRAVEL, "C3", 3, _JUNIOR, _INJURY)[1]
+    """B cc. 5 bis and 10, March: the INAIL indemnity advanced, and the top-up."""
+    paid = _paid(_TRAVEL, "C3", 3, _JUNIOR, _INJURY)
 
-    assert top_up == Decimal("529.47")
+    assert paid == _amounts("1492.14", "529.47")
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
@@ -198,6 +197,37 @@ def test_the_staff_injury_over_five_years_is_in_full_to_day_150() -> None:
     paid = _paid(_STAFF, "3", 5, _SENIOR, _INJURY)
 
     assert paid == _amounts("1863.37", "156.28")
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "base", "insurer", "top_up"),
+    [
+        (_STAFF, "3", "1946.84", "1568.13", "267.55"),
+        (_TRAVEL, "C3", "2021.61", "1628.36", "284.77"),
+    ],
+    ids=[_STAFF, _TRAVEL],
+)
+def test_the_month_of_the_half_pay_is_compared_by_its_days(
+    ccnl: str, level: str, base: str, insurer: str, top_up: str
+) -> None:
+    """Ill from 18 March: June has days 76-90 in full, then 15 at half.
+
+    INPS pays 12 of the first 15 days.  Staff: 1946.84 / 2 = 973.42 less
+    1916.84 / 24 * 12 * 66.66% / 0.9051 = 705.87; travelling: 1010.81 less
+    1971.61 / 24 * 12 * 66.66% / 0.9051 = 726.04.  The half is below INPS.
+    A c. 13 read on the whole month (the other reading): 22.5 thirtieths less
+    25 days of INPS, nothing for the staff and 3.63 for the travelling.
+    """
+    ill = SicknessEpisode(
+        "S1",
+        date(2026, 3, 18),
+        date(2026, 12, 31),
+        hospital_stays=(),
+        serious_illness=False,
+        inps_base=InpsSicknessBase(Decimal(base), Decimal(0), paid_days=24),
+    )
+
+    assert _paid(ccnl, level, 6, _JUNIOR, ill) == _amounts(insurer, top_up)
 
 
 @pytest.mark.parametrize("ccnl", [_STAFF, _TRAVEL], ids=[_STAFF, _TRAVEL])

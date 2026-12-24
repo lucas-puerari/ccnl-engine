@@ -8464,7 +8464,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "02199676e100b201d1ff19204eba097787b4d76bd9b0a55131999b578bdf3bc6",
+    "source_hash": "f827f731ff7f2f6b704bcd6443215601c183a440386395d8f9aa17e9251c0e9d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9059,9 +9059,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T01:28:09Z",
+              "extraction_timestamp": "2026-12-24T01:37:24Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T01:28:09Z",
+              "verified_at": "2026-12-24T01:37:24Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-minor-clauses"
             }
@@ -10182,17 +10182,17 @@
             "published_on": "2025-09-25",
             "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
           },
-          "page": "88",
-          "section": "Art. 63 A) c. 7, 8, 12 (Sezione prima)",
-          "quote": "corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni"
+          "page": "66, 88",
+          "section": "Art. 63 A) c. 7, 8, 12 (Sezione prima); Art. 54 bis c. 4",
+          "quote": "corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni [...] per il quarto evento di malattia che inizia il giorno precedente o successivo a giornate non lavorative, l’integrazione a carico dell’azienda sarà del 75%; - per il quinto evento [...] del 50%; - per il sesto evento [...] del 25%; - dal settimo evento l’azienda non sarà tenuta ad alcuna integrazione."
         },
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T01:28:09Z",
+          "extraction_timestamp": "2026-12-24T01:37:24Z",
           "verification_status": "verified",
           "effective_from": "2023-05-01",
-          "verified_at": "2026-12-24T01:28:09Z",
+          "verified_at": "2026-12-24T01:37:24Z",
           "review_id": "2026-12-24-ai-logistica-trasporto-confetra-minor-clauses",
           "verified_by": "claude-opus-5-6"
         },
@@ -10824,17 +10824,17 @@
               "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
             },
             "page": "88-89",
-            "section": "Parte speciale, sezione prima, Art. 63, lettera B), commi 5 bis, 9-10, and lettera A) c. 12",
-            "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il trattamento complessivo di cui comma 12 della precedente lettera A)."
+            "section": "Parte speciale, sezione prima, Art. 63, lettera B), commi 5 bis, 9-10, and lettera A) c. 12; lettera B cc. 8-10",
+            "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il trattamento complessivo di cui comma 12 della precedente lettera A). [...] La parte di indennità afferente i ratei di 13a e 14a mensilità, anche quella afferente le ferie e i riposi compensativi, sarà trattenuta dall'azienda in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento e/o fruizione. [...] qualora la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione sia maggiore del trattamento previsto dal presente articolo e anticipato dall’Azienda, l’intera indennità risulterà acquisita dal lavoratore e da parte dell’azienda non si farà luogo a ritenute. [...] è data facoltà di recuperare l’anticipazione corrisposta, in occasione del secondo periodo di retribuzione mensile successivo a quello in cui la medesima è avvenuta"
           },
           "transformation": "Section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240); 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. The employer advances the INAIL indemnity and may recover it (B c. 10). Section two (art. 77) and the cooperative section are not modelled here. Two readings of the INAIL share set against the top-up. (1) The whole indemnity: B c. 5 bis recalls only 'il trattamento complessivo di cui comma 12' and letter B has its own rules on the indemnity (cc. 8 and 9). (2) Only the part of A c. 14, grossed up by the worker's contributions: B c. 9 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione', without naming the contribution increase. The text is ambiguous: reading (1) is applied, the more favourable to the worker (general criterion of 2026-12-06). Top-up of a full month, level 3 in March 2026, INAIL 1436.95: 509.89 on the whole indemnity, 383.69 under c. 14. C. 8, the parts of the indemnity for the 13th, the 14th, the ferie and the rests: the employer keeps them, 'in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento'. They are not paid on the days the treatment is above INAIL, and nothing is withheld later. C. 9 leaves the whole indemnity to the worker where it is above the treatment: on the half-pay days, at 60% or 75%, INAIL is always above the half, and those parts are paid with it (whole_indemnity_kept), on the daily amounts the employer entered in the claim (WorkInjuryEvent.inail_extra_months_pay and inail_ferie_pay, the second with the festività and the rests). The comparison is by the band of the day, as for the top-up.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T01:28:09Z",
+            "extraction_timestamp": "2026-12-24T01:37:24Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T01:28:09Z",
+            "verified_at": "2026-12-24T01:37:24Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-logistica-trasporto-confetra-minor-clauses"
           }
@@ -11075,18 +11075,18 @@
             "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
             "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
           },
-          "page": "95-96",
-          "section": "Parte speciale, Sezione seconda, Art. 77 - Trattamento di malattia e infortunio, cc. 7-8",
-          "quote": "In caso di interruzione del servizio dovuto a malattia, il lavoratore non in prova, ha diritto alla conservazione del posto per un periodo di 15 mesi. L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie. Il lavoratore non in prova, ha diritto all'intera retribuzione di fatto netta, comprensiva dell'indennità di turno continuativamente corrisposta, per i primi 6 mesi e metà di essa per i successivi 6 mesi. [...] Il trattamento economico sopra stabilito cesserà qualora il lavoratore con più periodi di malattia e di infortunio non sul lavoro, raggiunga, in complesso, durante 30 mesi consecutivi i 12 mesi di malattia o di infortunio non sul lavoro."
+          "page": "66, 95-96",
+          "section": "Parte speciale, Sezione seconda, Art. 77 - Trattamento di malattia e infortunio, cc. 7-8; Art. 54 bis c. 4",
+          "quote": "In caso di interruzione del servizio dovuto a malattia, il lavoratore non in prova, ha diritto alla conservazione del posto per un periodo di 15 mesi. L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie. Il lavoratore non in prova, ha diritto all'intera retribuzione di fatto netta, comprensiva dell'indennità di turno continuativamente corrisposta, per i primi 6 mesi e metà di essa per i successivi 6 mesi. [...] Il trattamento economico sopra stabilito cesserà qualora il lavoratore con più periodi di malattia e di infortunio non sul lavoro, raggiunga, in complesso, durante 30 mesi consecutivi i 12 mesi di malattia o di infortunio non sul lavoro. [...] per il quarto evento di malattia che inizia il giorno precedente o successivo a giornate non lavorative, l’integrazione a carico dell’azienda sarà del 75%; - per il quinto evento [...] del 50%; - per il sesto evento [...] del 25%; - dal settimo evento l’azienda non sarà tenuta ad alcuna integrazione."
         },
         "transformation": "Employer of section two (EmployerProfile.legacy_section_applicable): the net pay in full for days 1-180 and at half for days 181-360, months of 30 days, counted over 30 months; the job is kept 450 days (15 months) within 30 months. The holiday top-up of art. 71 c. 5 is the one of the general rules. Section one keeps art. 63. Art. 54 bis c. 4 (p. 66): from the fourth sickness of a calendar year that starts on the day before or after a non-working day, the first three days are paid at 75%, then 50%, 25% and nothing from the seventh (cumulation.short_absences). The measure needs a check with the unions in the company (c. 3), and covers the drivers, the staff who move the goods and the workshops (c. 1). It leaves out the hospital stays, the diseases of INPS circular 95/2016 and the first prognosis of at least 7 days. The caller states whether an event is out, for any of these reasons, with SicknessEpisode.short_absence_exempt: true where the company has made no check. Not stated, the event is paid whole with a missing-fact notice, only when three others of the year are not known to be out. No length sets an event apart (max_days is the whole year): the text looks at the first prognosis, not at the days in the end.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T01:28:09Z",
+          "extraction_timestamp": "2026-12-24T01:37:24Z",
           "effective_from": "2025-09-25",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T01:28:09Z",
+          "verified_at": "2026-12-24T01:37:24Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-logistica-trasporto-confetra-minor-clauses"
         }
@@ -12873,7 +12873,7 @@
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 41, 54 bis and 63 A c. 13 and B cc. 8-10, PDF pages 58, 66, 88 and 89, on the page images.",
+        "scope": "Arts. 41, 54 bis and 63 A cc. 12-14 and B cc. 8-10, PDF pages 58, 66, 88 and 89, on the page images.",
         "independence": "same_process",
         "checked": [
           "work_rules.sickness_rules",
