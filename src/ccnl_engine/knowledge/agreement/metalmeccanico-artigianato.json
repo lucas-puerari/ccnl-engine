@@ -482,7 +482,26 @@
           "review_id": "2026-11-08-ai-metalmeccanico-artigianato-fsba"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2024-11-19",
+        "tables_from": "2024-12-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-area-meccanica-artigianato-2024",
+            "title": "Accordo di rinnovo del CCNL Area Meccanica artigianato 19 novembre 2024 e verbale integrativo 25 novembre 2024 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf",
+            "published_on": "2024-11-25",
+            "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1"
+          },
+          "page": "27",
+          "section": "Settore Metalmeccanica ed Installazione di Impianti, 'Retribuzione tabellare dal 1° dicembre 2024', row 2 bis; signed on 19 November 2024 (p. 1)",
+          "quote": "2 bis 1773,08"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3070,7 +3089,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "12d48a0e578d675bf68c581284ba0b40fc4da2848346e295df6adf60e96b16bf",
+    "source_hash": "b125807b2edf74ac5a168d457fe637ce466617d7f33e6492f8169f3d0f8440c2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4274,6 +4293,181 @@
           "review_id": "2026-12-22-ai-metalmeccanico-artigianato-notice-tfr"
         }
       }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "day_from": 151,
+            "rate": "1",
+            "open_point": "The text sets no limit for the sector Metalmeccanica ed installazione di impianti (art. 58: \"fino alla guarigione clinica\") and 150 days for orafi, argentieri and for odontotecnica (arts. 71 and 86). The bundle does not hold those sectors: the top-up goes on; for them it ends on the 150th day."
+          }
+        ],
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-meccanica-artigianato-ebna-2026",
+              "title": "CCNL Area Meccanica artigianato, EBNA print of 2026 of the CCNL renewed on 19 November 2024",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "189-190",
+            "section": "Art. 58, Trattamento in caso di malattia e infortunio (operai, Metalmeccanica ed installazione di impianti); arts. 71 and 86 (pp. 210, 230); art. 50 (p. 178)",
+            "quote": "le imprese artigiane dovranno garantire ai lavoratori dipendenti l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione di fatto netta. Tale integrazione verrà corrisposta, a partire dal quarto giorno compreso, e fino alla guarigione clinica [...] per le giornate di carenza rientranti nel normale orario di lavoro aziendale, l'impresa garantirà l'integrazione economica di quanto previsto dalle norme di legge vigenti fino al 100% della retribuzione che il lavoratore avrebbe percepito se avesse lavorato. [...] L'integrazione di cui sopra sarà corrisposta per la durata massima di 150 giorni."
+          },
+          "transformation": "The whole net pay from the first day after the injury to the recovery. The 150 days follow the sentence on the sickness and the injury has its own end, \"fino alla guarigione clinica\": no limit in this sector. Orafi and odontotecnica print \"Le integrazioni di cui sopra\" and no recovery: 150 days for the injury too. The bundle does not hold those sectors, so a run past the 150th day says it. Art. 50 only commits the parties to ask INAIL whether the firm may advance its indemnity: INAIL pays the worker. A worker in the probation is not left out: \"non in prova\" is said of the job retention in a sickness alone. The same words are arts. 61 and 73 of the CCNL of 17 December 2021.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-metalmeccanico-artigianato-work-injury-pay"
+          }
+        }
+      }
+    },
+    "injury_rules_by_category": {
+      "impiegato": {
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 2,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 6,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 8,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-meccanica-artigianato-ebna-2026",
+              "title": "CCNL Area Meccanica artigianato, EBNA print of 2026 of the CCNL renewed on 19 November 2024",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "198-200",
+            "section": "Art. 65, Trattamento di malattia ed infortunio (impiegati)",
+            "quote": "Per le anzianità di cui al punto a): intera retribuzione globale per i primi 2 mesi, metà per i 4 mesi successivi; per le anzianità di cui al punto b): intera retribuzione globale per i primi 3 mesi, metà retribuzione globale per i 5 mesi successivi. [...] L'impiegato soggetto all'assicurazione obbligatoria per gli infortuni sul lavoro e malattie professionali, fermo restando il trattamento economico sopra indicato, avrà diritto alla conservazione del posto [...] Per l'eventuale periodo di infortunio e di malattia professionale eccedente quelli di cui ai punti a) e b) l'impiegato percepirà il normale trattamento assicurativo. [...] non si farà luogo al cumulo tra il trattamento previsto dal presente contratto e quello assicurativo, riconoscendo in ogni caso all'impiegato il trattamento più favorevole."
+          },
+          "transformation": "The pay of the sickness holds for the injury (\"fermo restando il trattamento economico sopra indicato\"): whole for two months up to five years of service and three beyond, half for four and five more, then INAIL alone. The two are not added up, so the firm pays the difference; half the pay is below INAIL's 60% and 75% and adds nothing. \"Non in prova\" is said of the job retention in a sickness: the pay is due in the probation too; on the other reading the law alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-metalmeccanico-artigianato-work-injury-pay"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 2,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 6,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 8,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-meccanica-artigianato-ebna-2026",
+              "title": "CCNL Area Meccanica artigianato, EBNA print of 2026 of the CCNL renewed on 19 November 2024",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "198-200",
+            "section": "Art. 65, Trattamento di malattia ed infortunio (impiegati)",
+            "quote": "Per le anzianità di cui al punto a): intera retribuzione globale per i primi 2 mesi, metà per i 4 mesi successivi; per le anzianità di cui al punto b): intera retribuzione globale per i primi 3 mesi, metà retribuzione globale per i 5 mesi successivi. [...] L'impiegato soggetto all'assicurazione obbligatoria per gli infortuni sul lavoro e malattie professionali, fermo restando il trattamento economico sopra indicato, avrà diritto alla conservazione del posto [...] Per l'eventuale periodo di infortunio e di malattia professionale eccedente quelli di cui ai punti a) e b) l'impiegato percepirà il normale trattamento assicurativo. [...] non si farà luogo al cumulo tra il trattamento previsto dal presente contratto e quello assicurativo, riconoscendo in ogni caso all'impiegato il trattamento più favorevole."
+          },
+          "transformation": "The pay of the sickness holds for the injury (\"fermo restando il trattamento economico sopra indicato\"): whole for two months up to five years of service and three beyond, half for four and five more, then INAIL alone. The two are not added up, so the firm pays the difference; half the pay is below INAIL's 60% and 75% and adds nothing. \"Non in prova\" is said of the job retention in a sickness: the pay is due in the probation too; on the other reading the law alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-metalmeccanico-artigianato-work-injury-pay"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -4916,6 +5110,50 @@
         "findings": [
           "Art. 67 counts the notice paid in lieu in the service for the TFR and art. 62 does not: the indemnity of the impiegati and quadri enters the TFR base, that of the operai stays out.",
           "Art. 68 leaves the TFR to art. 2120 c.c. and excludes the overtime alone: nothing in it keeps the indemnity out."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-artigianato-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf",
+            "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The table of April 2024 holds the AFAC 'riconosciuti con accordo del 21 dicembre 2023', signed before the window: they are part of the minimo before the renewal."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-artigianato-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 58, Trattamento in caso di malattia e infortunio (operai, Metalmeccanica ed installazione di impianti); arts. 71 and 86 (pp. 210, 230); art. 50 (p. 178), PDF pp. 189-190; 198-200, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.injury_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          }
+        ],
+        "findings": [
+          "Art. 58 pays the operai the whole net pay of a work injury to the recovery and art. 65 the impiegati the whole pay for two or three months: neither was in the file, and a work injury was paid the measures of the law alone."
         ]
       }
     ],

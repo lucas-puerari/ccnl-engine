@@ -3,10 +3,12 @@
 Signed PDF pp. 23 and 25: up to five years, full monthly pay for three
 months and half for five, summed over 24 months;
 above five years full for five months and half for seven over 30 months.
-INPS/INAIL benefits are subtracted, not added. The engine converts each
-contractual month to 30 days. With illustrative €100 daily remuneration,
-a fresh ten-day episode totals €1,000; after 90 counted days within the
-window a further ten-day episode totals €500, including any INPS benefit.
+INPS/INAIL benefits are subtracted, not added.  The months of one illness are of
+the calendar: from 1 July three months are 92 days, from 1 February 89.  With
+another illness in the window each is 365/12 days: 91 and 243, 152 and 365.
+With illustrative EUR 100 of daily remuneration, a fresh ten-day episode totals
+EUR 1,000; after 90 counted days within the window a further ten-day episode
+totals EUR 550, one day whole and nine at half, including any INPS benefit.
 
 The top-up, art. 23 D cc. 2-5, of a worker of level 4 hired on 4 November 2024
 and sick for the whole of June 2026.  The month is 1509.81 (22 days of 68.63).
@@ -27,7 +29,8 @@ days at 50% and at 66.66% each to the cent.
 Art. 41 c. 14 (p. 44): the comporto of a fixed-term worker is "un terzo della
 durata del contratto a termine con un minimo di 60 giorni" and the pay of the
 company "cessa alla scadenza del periodo di comporto": 60 days for a contract of
-six months, 70 for seven, 120 for twelve, 30 of them at half.
+six months, 70 for seven, 120 for twelve, 30 of them at half.  The cap stays in
+days: from 1 July a year of contract has 92 days in full and 28 at half.
 
 Level 4, one illness from 10 April to 30 June 2026: 8 June is day 60.  INPS pays
 the 30 days of June at 66.66%, 1174.17.  For six months of contract the company
@@ -70,7 +73,7 @@ from ccnl_engine.sickness.models import SicknessEpisode
 
 @pytest.mark.census("autoscuole-unasca")
 def test_level_one_first_episode_and_earlier_illness_in_window() -> None:
-    """The first ninety 30-day-convention days are full, later days half."""
+    """The first 91 days of illnesses that add up are full, later days half."""
     ccnl = load_ccnl("autoscuole-unasca")
     assert any(level.code == "1" for level in ccnl.levels)
     rules = ccnl.work_rules
@@ -93,14 +96,14 @@ def test_level_one_first_episode_and_earlier_illness_in_window() -> None:
     assert sum(
         (following.day(i, date(2026, 4, 9 + i)).rate * base for i in range(1, 11)),
         Decimal(0),
-    ) == Decimal(500)
-    assert (following.band.full_pay_days, following.band.comporto_days) == (90, 240)
+    ) == Decimal(550)
+    assert (following.band.full_pay_days, following.band.comporto_days) == (91, 243)
     assert following.band.window_months == 24
     senior = SicknessWorker(
         seniority=SeniorityFact(72, date(2026, 4, 10), SenioritySource.PAYSLIP)
     )
     longer = CumulativeTreatment(sick, sick.cumulation, first, (earlier,), senior)
-    assert (longer.band.full_pay_days, longer.band.comporto_days) == (150, 360)
+    assert (longer.band.full_pay_days, longer.band.comporto_days) == (152, 365)
     assert longer.band.window_months == 30
     assert longer.day(1, first.started_on).rate * base == Decimal(100)
 
@@ -154,7 +157,11 @@ def test_the_overtime_of_the_month_before_stays_with_the_worker() -> None:
 
 @pytest.mark.census("autoscuole-unasca")
 def test_the_days_of_tuberculosis_stay_out_of_the_counts() -> None:
-    """Ninety days of tuberculosis leave the following illness at full pay."""
+    """Ninety days of tuberculosis leave the following illness at full pay.
+
+    Its months stay of the calendar: from 10 April to 9 July, 91 days, and to 9
+    December, 244.
+    """
     rules = load_ccnl("autoscuole-unasca").work_rules
     assert rules is not None
     assert rules.sickness_rules is not None
@@ -173,20 +180,22 @@ def test_the_days_of_tuberculosis_stay_out_of_the_counts() -> None:
     )
     after = CumulativeTreatment(sick, sick.cumulation, illness, (tuberculosis,), worker)
     assert after.day(1, illness.started_on).rate == 1
+    assert (after.band.full_pay_days, after.band.comporto_days) == (91, 244)
 
 
-#: The rates of the days of one illness from 1 January 2026, 0 past the comporto.
-def _term_rates(months: int, days: tuple[int, ...]) -> list[Decimal]:
+#: The rates of the days of one illness from ``first``, 0 past the comporto.
+def _term_rates(
+    months: int | None, days: tuple[int, ...], first: date = date(2026, 1, 1)
+) -> list[Decimal]:
     rules = load_ccnl("autoscuole-unasca").work_rules
     assert rules is not None
     assert rules.sickness_rules is not None
     sick = rules.sickness_rules
     assert sick.cumulation is not None
-    first = date(2026, 1, 1)
     episode = SicknessEpisode("one", first, first + timedelta(days=days[-1] - 1))
     worker = SicknessWorker(
         seniority=SeniorityFact(12, first, SenioritySource.PAYSLIP),
-        fixed_term=True,
+        fixed_term=months is not None,
         contract_months=months,
     )
     treatment = CumulativeTreatment(sick, sick.cumulation, episode, (), worker)
@@ -209,6 +218,28 @@ def test_the_pay_of_a_fixed_term_ends_with_its_comporto(
 ) -> None:
     """A third of the contract, at least 60 days."""
     assert _term_rates(months, days) == [Decimal(r) for r in rates]
+
+
+@pytest.mark.census("autoscuole-unasca")
+@pytest.mark.parametrize(
+    ("months", "first", "days", "rates"),
+    [
+        (None, date(2026, 7, 1), (92, 93, 243, 244), ("1", "0.5", "0.5", "0")),
+        (None, date(2026, 2, 1), (89, 90, 242, 243), ("1", "0.5", "0.5", "0")),
+        (12, date(2026, 7, 1), (92, 93, 120, 121), ("1", "0.5", "0.5", "0")),
+        (8, date(2026, 7, 1), (80, 81), ("1", "0")),
+    ],
+    ids=["from-july", "from-february", "a-year-of-contract", "eight-months"],
+)
+def test_the_months_of_one_illness_are_of_the_calendar(
+    months: int | None, first: date, days: tuple[int, ...], rates: tuple[str, ...]
+) -> None:
+    """Three and eight months: to 30 September and 28 February 2027 from 1 July.
+
+    From 1 February to 30 April and 30 September.  The third of a fixed-term
+    contract still ends the pay, 80 days for eight months.
+    """
+    assert _term_rates(months, days, first) == [Decimal(r) for r in rates]
 
 
 _TWELVE_DAYS = SicknessEpisode("S1", date(2026, 6, 1), date(2026, 6, 12))

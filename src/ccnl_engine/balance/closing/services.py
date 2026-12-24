@@ -261,6 +261,7 @@ def _closing_cash(
             + _sum_ledger(entries, AccountKind.EMPLOYEE_CONTRIBUTIONS),
             pension_deducted=op.earnings.pension_deducted
             + (_ZERO if amounts.pension is None else amounts.pension.deductible),
+            renewal_taxed=op.earnings.renewal_taxed + events.renewal_taxed,
         ),
         fringe=FringeYtd(
             value=op.fringe.value + events.fringe_value,

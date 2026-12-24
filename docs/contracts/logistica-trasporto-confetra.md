@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -138,6 +138,9 @@ minimo contrattuale.
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 5 (p. 16), cc. 1 and 4-6: the pay of an employment that ends in the probation. | corrected | The pay to the half or to the end of the month of an impiegato dismissed in the probation past the first month was missing: the run paid the days served. Added.<br>The quadri are read with the impiegati: c. 5 names their term of two months, which has no other use. The reading without them is declared in the provenance. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 45 (p. 61) with arts. 37 c. 2, 38 c. 5 and 61 c. 1: the substitute allowance of the special transports. | corrected | The 9.80% of the minimo owed by the firms of the special transports was missing: added on every level, paid on the employer's choice.<br>The declaration limits the base to the minimo, so the EPA is out.<br>Three readings are declared in the provenance with the amounts of the other one: the 14 payments a year, the TFR base that keeps it in and the sickness that leaves its part of the INPS indemnity to the worker. The CCNL of 1 March 1991, which art. 37 c. 2 cites, was not found. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Overtime and premiums in the TFR base: Art. 37 c. 2 - Trattamento di fine rapporto (p. 54). | corrected | Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.<br>Art. 37 c. 2 is a closed list ('tassativamente') and names neither the overtime nor the premiums of arts. 9, 10, 12, 13 and 56: all out, regular or not. The 'indennità di lavoro notturno a norma del precedente art. 16' of the list is the 0.93 of the travelling staff (p. 40), paid and counted by TravelAllowanceEvent, not the night premium of art. 12. |
+| 2026-12-23 | claude-opus-5-6 (ai) | EDR of 18 May 2021 (p. 83), arts. 21 c. 4, 26 c. 3, 31 c. 1 and 54 c. 2. Whether the element is owed in a month wholly without pay. | corrected | EDR_2021: a month wholly without pay still paid it, 7.58 to 12.80 by level. The clauses on the unpaid leaves give no pay of any kind: it is not owed. The other reading is declared. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 20 cc. 2-6, 36 c. 6, 61 c. 3 and 73 c. 5: the deduction of an absence of hours. | corrected | An absence of hours without the hourly rate of the caller was refused, while the CCNL states the hourly quota: 1/168. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The working week and the hourly divisor, PDF pages 27, 86 and 94, on the page images. | corrected | The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 39 hours. |
 
 ## Salary table
 
@@ -245,7 +248,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 

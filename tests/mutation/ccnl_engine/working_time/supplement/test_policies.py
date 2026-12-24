@@ -54,6 +54,21 @@ def _bands() -> tuple[SupplementBand, ...]:
     return rules.time_supplements.supplement_bands
 
 
+def _role_bands() -> tuple[SupplementBand, ...]:
+    """Reserve the 10% Sunday band to a role instead of a sub-sector.
+
+    Returns:
+        The bands of every sub-sector and the one of the role.
+    """
+    return tuple(
+        band.model_copy(update={"role": "motorway", "subsectors": ()})
+        if band.code == "TDS_DOMENICA_AUTOSTRADE"
+        else band
+        for band in _bands()
+        if not band.subsectors or band.code == "TDS_DOMENICA_AUTOSTRADE"
+    )
+
+
 def _terms(ccnl: CCNL = _COMMERCIO, **changes: object) -> HourlyTerms:
     values: dict[str, object] = {"ccnl": ccnl, "chain": _CHAIN, "roles": frozenset()}
     values.update(changes)
@@ -65,8 +80,8 @@ def _sunday() -> HolidayWorkEvent:
 
 
 def test_the_role_band_applies_to_its_role() -> None:
-    """Art. 157: 10% at the motorway fuel stations."""
-    terms = _terms(roles=frozenset({"impianto_carburante_autostradale"}))
+    """10% for the holder of the role."""
+    terms = _terms(_with_bands(_role_bands()), roles=frozenset({"motorway"}))
 
     pay = resolve_supplement(_sunday(), terms)
 
@@ -76,22 +91,22 @@ def test_the_role_band_applies_to_its_role() -> None:
 
 def test_without_the_role_the_plain_band_applies() -> None:
     """Art. 153: 30% for a worker holding none of the roles."""
-    assert resolve_supplement(_sunday(), _terms()).amount == Decimal("24.00")
+    terms = _terms(_with_bands(_role_bands()))
+
+    assert resolve_supplement(_sunday(), terms).amount == Decimal("24.00")
 
 
 def test_unknown_roles_leave_the_band_open() -> None:
     """A role band and unstated roles: the caller states the amount."""
     with pytest.raises(InvalidInputError, match=r"Employment\.roles is not") as error:
-        resolve_supplement(_sunday(), _terms(roles=None))
+        resolve_supplement(_sunday(), _terms(_with_bands(_role_bands()), roles=None))
 
     assert error.value.field == "Employment.roles"
 
 
 def test_a_band_of_roles_only_needs_one_of_them() -> None:
     """Without a plain band, a worker holding no role has none."""
-    only_role = tuple(
-        b for b in _bands() if b.code not in {"TDS_DOMENICA", "TDS_DOMENICA_20"}
-    )
+    only_role = tuple(b for b in _role_bands() if b.code != "TDS_DOMENICA")
 
     with pytest.raises(MissingRuleError, match="only for the roles"):
         resolve_supplement(_sunday(), _terms(_with_bands(only_role)))

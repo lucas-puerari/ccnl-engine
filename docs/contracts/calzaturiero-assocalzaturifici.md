@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 52 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 53 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-17 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-08-01 |
 
 ## Review history
@@ -68,6 +68,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Art. 58 B (renewal of 17 July 2024, PDF pp. 16-17, OCR) and arts. 86 and 108 (text of 2013, PDF pp. 143 and 158): comporto of one illness and the pay past the sixth month. | corrected | The sickness_rules provenance said 'comporto 13 mesi (390 giorni); usato 270 giorni come stima conservativa' from a commercial page; the clause sets 394 days ('pari a 394 giorni di calendario') for one illness and within 909 days for several, hospital stays out of both. Provenance repointed to the renewal of 2024 with the quote.<br>max_duration_days 270 cut the integration at day 270; now 909, so the hospital-excluded window of 394 days decides the comporto of one illness too.<br>The pay was 100% to the end of the comporto; arts. 86 (operai) and 108 (impiegati, quadri) pay 50% past the sixth month: added the tier of 50% from month 7.<br>Not modelled, recorded in the note: the operai rates of the first 16 days of a short illness, the 60 more days of a certified disability, the aspettativa.<br>The coverage note of the comporto named operai pay bands the file does not hold: reworded. |
 | 2026-12-10 | gpt-6 (ai) | Art. 86 of CNEL 1299 p. 143 and art. 58 B of CNEL 194333 pp. 16-17: worker sickness pay and certified disability. | corrected | Operai: 50% for days 1-3, 90% for days 4-16, 100% from day one if the episode exceeds 16 days; otherwise 100% from day 17.<br>The renewal states 60 extra days but explicitly calls the extended 394-day limit 455 days, not 454; use 455. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Previmoda: Protocollo n. 2 (PDF pp. 150-152) and art. 43 of the CCNL 2024 text, with the enrolment fee of the fund's nota informativa in force from 1 July 2026 (p. 8). | corrected | The fund was not modelled: employer 2.00% plus 0.24% of insurance, worker 1.50%, and the one-off fee of 5 EUR each. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 44 and 78 of the CCNL of 17 July 2024 (PDF pp. 96 and 122, page image of p. 96), on the deduction of an unpaid absence; Arts. 55, 85, 97 and 107 (PDF pp. 100, 125, 133 and 140, page images), on the daily quota of a sick or injured day. | corrected | The file held 1/26 without a source and no clause of the CCNL states it: an unpaid absence was refused.<br>Art. 44 divides the monthly pay by the working hours of the month, weekday holidays included.<br>The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.<br>Art. 55 tops the INAIL indemnity up to the whole net pay from the first day: the file has no injury rule yet. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 55, Infortunio sul lavoro e malattie professionali (PDF pp. 100-101), on the page images: the pay of a work injury. | corrected | The top-up of the INAIL indemnity to the whole net pay was not in the file: a work injury was paid the measures of the law alone. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: arts. 34 (PDF pp. 87-88), 41 and 42 (PDF p. 94), page images. | corrected | The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50% by day, 60% at night. |
 
 ## Salary table
 
@@ -128,7 +131,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 

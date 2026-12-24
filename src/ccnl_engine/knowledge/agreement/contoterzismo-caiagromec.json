@@ -312,6 +312,31 @@
           "The yearly amounts were stored as monthly ones with one payment a year, a value the monthly run does not read: it paid 50, 150 or 180 EUR every month. Now a twelfth of the yearly amount each month.",
           "The premium also entered the hourly base of the overtime and the daily quota of the absences; art. 19 measures them on the pay of its first comma, where the premium is not."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-contoterzismo-caiagromec-month-without-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 20 bis on the premio di continuità (p. 22), from the quote stored in the file. Whether each is owed in a month wholly without pay.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances PREMIO_CONTINUITA_5YR",
+          "levels[*].fixed_allowances PREMIO_CONTINUITA_10YR",
+          "levels[*].fixed_allowances PREMIO_CONTINUITA_15YR"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+          }
+        ],
+        "findings": [
+          "PREMIO_CONTINUITA_5YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 4.17. The document is a scan: its clause on unpaid leave was not looked for.",
+          "PREMIO_CONTINUITA_10YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 12.50. The document is a scan: its clause on unpaid leave was not looked for.",
+          "PREMIO_CONTINUITA_15YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 15.00. The document is a scan: its clause on unpaid leave was not looked for."
+        ]
       }
     ]
   },
@@ -594,7 +619,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 4.17. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -606,7 +631,8 @@
             }
           },
           "service_months_until": 120,
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         },
         {
           "code": "PREMIO_CONTINUITA_10YR",
@@ -663,7 +689,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 12.50. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -675,7 +701,8 @@
             }
           },
           "service_months_until": 180,
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         },
         {
           "code": "PREMIO_CONTINUITA_15YR",
@@ -732,7 +759,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 15.00. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -743,7 +770,8 @@
               "review_id": "2026-12-22-ai-contoterzismo-caiagromec-continuity-premium"
             }
           },
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         }
       ],
       "provenance": {
@@ -950,7 +978,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 4.17. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -962,7 +990,8 @@
             }
           },
           "service_months_until": 120,
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         },
         {
           "code": "PREMIO_CONTINUITA_10YR",
@@ -1019,7 +1048,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 12.50. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -1031,7 +1060,8 @@
             }
           },
           "service_months_until": 180,
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         },
         {
           "code": "PREMIO_CONTINUITA_15YR",
@@ -1088,7 +1118,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 15.00. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -1099,7 +1129,8 @@
               "review_id": "2026-12-22-ai-contoterzismo-caiagromec-continuity-premium"
             }
           },
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         }
       ],
       "provenance": {
@@ -1306,7 +1337,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 4.17. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -1318,7 +1349,8 @@
             }
           },
           "service_months_until": 120,
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         },
         {
           "code": "PREMIO_CONTINUITA_10YR",
@@ -1375,7 +1407,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 12.50. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -1387,7 +1419,8 @@
             }
           },
           "service_months_until": 180,
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         },
         {
           "code": "PREMIO_CONTINUITA_15YR",
@@ -1444,7 +1477,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 15.00. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -1455,7 +1488,8 @@
               "review_id": "2026-12-22-ai-contoterzismo-caiagromec-continuity-premium"
             }
           },
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         }
       ],
       "provenance": {
@@ -1662,7 +1696,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 4.17. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -1674,7 +1708,8 @@
             }
           },
           "service_months_until": 120,
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         },
         {
           "code": "PREMIO_CONTINUITA_10YR",
@@ -1731,7 +1766,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 12.50. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -1743,7 +1778,8 @@
             }
           },
           "service_months_until": 180,
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         },
         {
           "code": "PREMIO_CONTINUITA_15YR",
@@ -1800,7 +1836,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 15.00. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -1811,7 +1847,8 @@
               "review_id": "2026-12-22-ai-contoterzismo-caiagromec-continuity-premium"
             }
           },
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         }
       ],
       "provenance": {
@@ -2018,7 +2055,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 4.17. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -2030,7 +2067,8 @@
             }
           },
           "service_months_until": 120,
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         },
         {
           "code": "PREMIO_CONTINUITA_10YR",
@@ -2087,7 +2125,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 12.50. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -2099,7 +2137,8 @@
             }
           },
           "service_months_until": 180,
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         },
         {
           "code": "PREMIO_CONTINUITA_15YR",
@@ -2156,7 +2195,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 15.00. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -2167,7 +2206,8 @@
               "review_id": "2026-12-22-ai-contoterzismo-caiagromec-continuity-premium"
             }
           },
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         }
       ],
       "provenance": {
@@ -2374,7 +2414,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 4.17. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -2386,7 +2426,8 @@
             }
           },
           "service_months_until": 120,
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         },
         {
           "code": "PREMIO_CONTINUITA_10YR",
@@ -2443,7 +2484,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 12.50. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -2455,7 +2496,8 @@
             }
           },
           "service_months_until": 180,
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         },
         {
           "code": "PREMIO_CONTINUITA_15YR",
@@ -2512,7 +2554,7 @@
               "section": "Art. 20 bis - Premio di continuità professionale",
               "quote": "A partire dal 1°gennaio 2018 viene istituito un premio annuo collegato alla continuità professionale del lavoratore presso la stessa azienda con importo pari a: - euro 50 al raggiungimento dei 5 anni di anzianità; - euro 150 al raggiungimento dei 10 anni di anzianità; - euro 180 al raggiungimento dei 15 anni di anzianità."
             },
-            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base.",
+            "transformation": "One yearly premium by the seniority reached: 50 from 5 years, 150 from 10, 180 from 15, each replacing the one before. Paid 'mese per mese', a twelfth a month (months_per_year 12), the first of the two ways the clause gives. Art. 19 (p. 21) measures the extra months, the overtime and the other institutes on the national pay and the second-level pay alone: the premium is out of the 13th, the 14th, the hourly base and the daily quota of an absence. Art. 26 leaves the TFR to L. 297/1982: it is in the base. It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 15.00. The document is a scan: its clause on unpaid leave was not looked for.",
             "note": "Read on the page image (scan). 'Tale somma potrà essere liquidata mese per mese o in cifra unica nel mese di settembre'; a territorial premium is paid only above it.",
             "extraction": {
               "method": "ai",
@@ -2523,7 +2565,8 @@
               "review_id": "2026-12-22-ai-contoterzismo-caiagromec-continuity-premium"
             }
           },
-          "absence_relevant": false
+          "absence_relevant": false,
+          "owed_without_pay": true
         }
       ],
       "provenance": {
@@ -2553,7 +2596,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
     "verification_status": "unverified",
-    "source_hash": "b3879d23b12b5aa487364b229928b3caf67ea8454c54ab9a771fb402a2a14532",
+    "source_hash": "39585f062b8a54590b3ad53e4c7d1e8e612ecfca0395b14c6916c897cf4c7645",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

@@ -26,7 +26,10 @@ from ccnl_engine.absence.insured.parental.inputs import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
-from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+from ccnl_engine.absence.insured.permit.inputs import (
+    DisabilityPermitEvent,
+    InsuredPermitKind,
+)
 from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
@@ -140,12 +143,14 @@ from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.arrears.inputs import ArrearsEvent
 from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
+from ccnl_engine.variable_pay.crew.inputs import AbsentTeammateEvent
 from ccnl_engine.variable_pay.inputs import (
     BilateralFundEvent,
     BonusEvent,
     FringeEvent,
     WelfareEvent,
 )
+from ccnl_engine.variable_pay.piecework.inputs import PieceworkEvent
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.withholding.assistance.inputs import (
     Form730Kind,
@@ -208,6 +213,7 @@ _EVENTS: dict[type, WorkEvent] = {
             (_DAY,), (LeaveHours(_DAY + timedelta(days=1), Decimal(4)),)
         ),
         DisabilityPermitEvent((_DAY,), (LeaveHours(date(2026, 3, 3), Decimal("1.5")),)),
+        DisabilityPermitEvent((_DAY,), kind=InsuredPermitKind.MARRIAGE),
         ExtraordinaryLeaveEvent(_DAY, _DAY, Decimal("2000.00")),
         MilitaryRecallEvent(_DAY, _DAY, Decimal("1000.00"), 1),
         NursingRestEvent((LeaveHours(_DAY, Decimal(2)),), date(2026, 1, 15)),
@@ -225,6 +231,15 @@ _EVENTS: dict[type, WorkEvent] = {
             _DAY, Decimal(8), ("galleria_fronte",), {"galleria_fronte": Decimal("0.4")}
         ),
         TrainingHoursEvent(_DAY, Decimal(6)),
+        PieceworkEvent(
+            _DAY,
+            Decimal(20),
+            Decimal(1),
+            guarantee="settling",
+            average_profit=Decimal("0.5"),
+            already_paid=Decimal(3),
+        ),
+        AbsentTeammateEvent(_DAY, Decimal(90), 3),
         PollingDutyEvent((date(2026, 3, 8),), compensatory_rest=False),
         StudyPermitEvent(_DAY, StudyPermitKind.RIGHT_TO_STUDY, Decimal(6), Decimal(10)),
         HourlyParentalLeaveEvent(

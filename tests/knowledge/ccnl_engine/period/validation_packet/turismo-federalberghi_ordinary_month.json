@@ -70,7 +70,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 148.77 = 1581 x 9.41%, engine 154.25 = 1581 x 9.75667%. The 0.34667% (5.48) is in rates later than the 2019 row of the provider, which has the FIS at 0.65% and no CIGS. INPS circ. 117/2022, allegato 1, pp. 1-2 (terziario): 'FIS - oltre 5 dipendenti 0,80 % (di cui 0,27 % a carico del dipendente)' and 'CIGS 0,90% (di cui 0,30 % a carico del dipendente)': the worker owes 0.30% of CIGS and 0.26667% of FIS against 0.22%."
+      "explanation": "Provider 148.77 = 1581 x 9.41%, engine 154.25 = 1581 x 9.75667%. The 0.34667% (5.48) is in rates later than the 2019 row of the provider, which has the FIS at 0.65% and no CIGS. Both are of the law, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015, Normattiva, text in force on 23 December 2026). FIS, art. 29 c. 8: 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1). CIGS above fifteen employees, art. 23 c. 1-bis: 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'. INPS prints the same two rates in circ. 117/2022, allegato 1, p. 1, a table for another employer outside the CIGO (the civilian staff of the NATO bases): 'FIS ** - oltre 5 dipendenti 0,80 % (di cui 0,27 % a carico del dipendente)', 'CIGS ** 0,90% (di cui 0,30 % a carico del dipendente)': the worker owes 0.30% of CIGS and 0.26667% of FIS against 0.22%."
     },
     {
       "output": "employer_contributions",
@@ -79,7 +79,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 464.97 = 1581 x 29.41%, engine 476.09 = 1581 x 30.11333%. The 0.70333% (11.12) is in the same later rates. INPS circ. 117/2022, allegato 1, pp. 1-2 (terziario): 'FIS - oltre 5 dipendenti 0,80 % (di cui 0,27 % a carico del dipendente)' and 'CIGS 0,90% (di cui 0,30 % a carico del dipendente)': the employer owes 0.60% of CIGS and 0.53333% of FIS against 0.43%. Neither side has INAIL."
+      "explanation": "Provider 464.97 = 1581 x 29.41%, engine 476.09 = 1581 x 30.11333%. The 0.70333% (11.12) is in the same later rates. Both are of the law, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015, Normattiva, text in force on 23 December 2026). FIS, art. 29 c. 8: 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1). CIGS above fifteen employees, art. 23 c. 1-bis: 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'. INPS prints the same two rates in circ. 117/2022, allegato 1, p. 1, a table for another employer outside the CIGO (the civilian staff of the NATO bases): 'FIS ** - oltre 5 dipendenti 0,80 % (di cui 0,27 % a carico del dipendente)', 'CIGS ** 0,90% (di cui 0,30 % a carico del dipendente)': the employer owes 0.60% of CIGS and 0.53333% of FIS against 0.43%. Neither side has INAIL."
     },
     {
       "output": "tax",
