@@ -442,6 +442,28 @@
         "findings": [
           "4 October searched on 23 December 2026: the coordinated text of the renewal of 4 December 2025 (PDF p. 39, sha256 2d18f9e2...) has a closed list of holidays without it."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-sistemazioni-idraulico-forestali-operai-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: arts. 10 and 11 (PDF p. 39) and 50 (PDF pp. 86-87) of the CCNL 2025-2028, page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Idraulico-Forestale-2025-2028.pdf",
+            "sha256": "2d18f9e215d4d51cfee66aa514c1c83a7d60e1d7c48b1b1f1a9764f00658e1e6"
+          }
+        ],
+        "findings": [
+          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50%, at night 66%.",
+          "The overtime at night on a festive day had no rate: row 9 of art. 50 pays 66%."
+        ]
       }
     ]
   },
@@ -1333,7 +1355,7 @@
     "source": "https://redigo.info/",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "b6d66e8454f24ca72418d54fffeed47f9c1d0caae2758019f93c896d4437e7da",
+    "source_hash": "c4614efd0a0cf5db5855bbcd3eff3aa0cd053537fee356445ceca7db17f6759c",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -1445,7 +1467,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -1466,12 +1489,58 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "effective_from": "2026-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
-              "review_id": "2026-12-06-ai-sistemazioni-idraulico-forestali-operai-completeness"
+              "review_id": "2026-12-23-ai-sistemazioni-idraulico-forestali-operai-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive: art. 11 (PDF p. 39 of the text 2025-2028) 'Sono considerati giorni festivi tutte le domeniche', art. 50 (PDF p. 86) refers to it, and art. 10 gives the rest on another day to who works on a Sunday. Same rates in that text (PDF p. 87)."
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO",
+          "description": "Lavoro festivo notturno straordinario",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.66"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-idraulico-forestale-2025-2028",
+                "title": "CCNL per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 2025-2028",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Idraulico-Forestale-2025-2028.pdf",
+                "sha256": "2d18f9e215d4d51cfee66aa514c1c83a7d60e1d7c48b1b1f1a9764f00658e1e6"
+              },
+              "page": "87",
+              "section": "Art. 50 - Lavoro straordinario, notturno e festivo, row 9",
+              "quote": "9) lavoro festivo notturno straordinario 66%"
+            },
+            "transformation": null,
+            "note": "The Sundays are festive days for art. 11 (PDF p. 39), whatever the day of the rest.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
+              "verification_status": "verified",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
+              "review_id": "2026-12-23-ai-sistemazioni-idraulico-forestali-operai-sunday-rest"
             }
           }
         }

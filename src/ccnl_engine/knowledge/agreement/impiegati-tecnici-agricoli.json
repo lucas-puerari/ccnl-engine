@@ -563,6 +563,30 @@
         "findings": [
           "The provenance read the indemnity as without the rateo of the extra months, while the run pays it (14 payments over 12). The amount is right and stays; the text now says why."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: artt. 19, 20 and 21, PDF p. 26 and 27 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
+            "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
+          }
+        ],
+        "findings": [
+          "Overtime on a holiday was 50%, the rate of the ordinary holiday work: art. 20 d) has 60%.",
+          "Overtime on a Sunday took the weekday or the night rate: art. 21 gives it the 60% and the 65% of the holiday.",
+          "30%, 50% and 65% match the text.",
+          "Not modelled: the Banca delle ore, by option of the worker, with the premiums paid at once."
+        ]
       }
     ]
   },
@@ -1487,7 +1511,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "04517a6679a964185a3947f56602b76ecde300fc18e38c4a25e5d97b7fa9d908",
+    "source_hash": "41b1b1502cdfdae2e2d9098596fcfaaf371281873cea50c123a10b5c07b53e38",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1497,7 +1521,7 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1513,27 +1537,35 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-agricoltura-impiegati-2022",
-                "title": "CCNL Agricoltura Impiegati e Quadri (Confagricoltura) 2022-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/ccnl/a021/"
+                "document_id": "https-pub-44429b7b330a431e94aea589bd6b8bed-r2-dev-a021-216332-pdf",
+                "title": "216332",
+                "kind": "associazione",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
+                "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
               },
-              "section": "Art. straordinario — maggiorazione 30%"
+              "page": "27",
+              "section": "Art. 20",
+              "quote": "a) lavoro straordinario 30%"
             },
+            "transformation": "Overtime: 30%; the free Saturday is not festivo (art. 19, p. 26).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:43Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "description": "Straordinario notturno",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1552,60 +1584,77 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-agricoltura-impiegati-2022",
-                "title": "CCNL Agricoltura Impiegati e Quadri (Confagricoltura) 2022-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/ccnl/a021/"
+                "document_id": "https-pub-44429b7b330a431e94aea589bd6b8bed-r2-dev-a021-216332-pdf",
+                "title": "216332",
+                "kind": "associazione",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
+                "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
               },
-              "section": "Art. straordinario — maggiorazione notturno 50%"
+              "page": "27",
+              "section": "Art. 20",
+              "quote": "a) lavoro straordinario 30% b) lavoro notturno 50%"
             },
+            "transformation": "The article has no rate for overtime at night: the larger of the two, 50%. The rates it prints for two reasons together (60% and 65%) are not sums. The other reading adds them, 80%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:43Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Straordinario festivo, domenica compresa",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.5,
+                "value": "0.60",
                 "provenance": null,
                 "valid_until": null
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-agricoltura-impiegati-2022",
-                "title": "CCNL Agricoltura Impiegati e Quadri (Confagricoltura) 2022-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/ccnl/a021/"
+                "document_id": "https-pub-44429b7b330a431e94aea589bd6b8bed-r2-dev-a021-216332-pdf",
+                "title": "216332",
+                "kind": "associazione",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
+                "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
               },
-              "section": "Art. straordinario — maggiorazione festivo 50%"
+              "page": "27",
+              "section": "Artt. 20 e 21",
+              "quote": "d) lavoro straordinario festivo 60% [...] Ove nella giornata della domenica l'impiegato effettuasse ore straordinarie o notturne, verranno corrisposte le rispettive percentuali di maggiorazione previste per il lavoro straordinario festivo e per il lavoro festivo notturno."
             },
+            "transformation": "Overtime on a holiday or on a Sunday: 60%, also with the weekly rest on another day.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:43Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo",
+          "description": "Straordinario notturno in un giorno festivo o di domenica",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1618,24 +1667,33 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-agricoltura-impiegati-2022",
-                "title": "CCNL Agricoltura Impiegati e Quadri (Confagricoltura) 2022-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/ccnl/a021/"
+                "document_id": "https-pub-44429b7b330a431e94aea589bd6b8bed-r2-dev-a021-216332-pdf",
+                "title": "216332",
+                "kind": "associazione",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
+                "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
               },
-              "section": "Art. straordinario — notturno festivo 65%"
+              "page": "27",
+              "section": "Artt. 20 e 21",
+              "quote": "e) lavoro festivo notturno 65% [...] Ove nella giornata della domenica l'impiegato effettuasse ore straordinarie o notturne, verranno corrisposte le rispettive percentuali di maggiorazione previste per il lavoro straordinario festivo e per il lavoro festivo notturno."
             },
+            "transformation": "65% at night on a holiday or on a Sunday; the article has no higher rate when the hours are overtime.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:43Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         }

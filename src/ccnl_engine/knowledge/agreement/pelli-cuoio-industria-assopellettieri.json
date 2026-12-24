@@ -96,6 +96,25 @@
       {
         "kind": "info",
         "text": "TERMINATION NOTICE (artt. 81, 89, 98 of the CCNL of 26 May 2023, definitive text 22 December 2023): operai of levels 4 and 4S 4, 5, 6 weeks, of levels 2 and 3 2, 3, 4 weeks, up to 5, 10, over 10 years of service, from any day, for dismissal and resignation; intermedi (role 'intermedio') of levels 5, 4S, 4 one month and a half, 2, 2 and a half; impiegati of level 6 (and quadri) 2, 3, 4 months, of levels 5, 4S, 4 one month and a half, 2, 3 and a half, of levels 3 and 2 1, 1 and a half, 2, from the middle or the end of the month, dismissal only: their resignation is not stated."
+      },
+      {
+        "kind": "simplification",
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "text": "RENEWAL 2026-2029: Assopellettieri, Filctem, Femca and Uiltec signed an ipotesi on 9 November 2026, 1 April 2026 to 31 March 2029, which raises the minimi in three steps, the first in December 2026 (joint press release of the three unions, 10 November 2026, https://uiltec.it/wp-content/uploads/2026/11/com-st-ccnl-pelli-10_11_2026.pdf, sha256 7d18beb3629277dec5fcab02ef99d51174de403231ac42793522535808c83338). The signed text was not published when this ruleset was checked (23 December 2026): the CNEL archive for D111 stops at the CCNL of 26 May 2023, and the pages of the parties hold no copy. The minimi here are those of December 2025, so a pay from December 2026 is too low. Other clauses (leave, permits, time bank, welfare, funds) change too and are not modelled.",
+        "limitation": {
+          "variant": "renewal_2026_2029",
+          "applies_when": {
+            "trigger": "run",
+            "effective_from": "2026-12-01"
+          },
+          "remediation": "Read the signed ipotesi of 9 November 2026 when the parties or the CNEL publish it: minimi of pelletteria and ombrelli from December 2026, then every other clause it changes, with page and hash.",
+          "status": "awaiting_publication",
+          "awaited": {
+            "publication": "The signed ipotesi of 9 November 2026 of Assopellettieri, Filctem CGIL, Femca CISL and Uiltec UIL for the CCNL D111, 2026-2029, on a site of the parties or in the CNEL archive",
+            "expected_by": "2027-02-28"
+          }
+        }
       }
     ]
   },
@@ -2487,7 +2506,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "e52c4523ef6cc9af5a3cebcb9f34d6abf5eab895447b66d993e4c19ea6f3879b",
+    "source_hash": "7be9e50b2c1fe1b2f7d035026eb108f8c24bf87ba055a9590a92a2ddea0a1c67",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -4545,6 +4564,28 @@
         ],
         "findings": [
           "The review of 2026-12-05 wrote the two increases of level 1 in the note and not in the data, which stayed at 1,311.66: 1,345.76 from 1 December 2024 and 1,379.86 from 1 December 2025."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pelli-renewal-2026-notice",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Search for the signed text of the renewal of 9 November 2026: the sites of Assopellettieri, Filctem, Femca and Uiltec, and the CNEL archive for D111.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltec.it/wp-content/uploads/2026/11/com-st-ccnl-pelli-10_11_2026.pdf",
+            "sha256": "7d18beb3629277dec5fcab02ef99d51174de403231ac42793522535808c83338"
+          }
+        ],
+        "findings": [
+          "No signed text found: the renewal is declared as awaited, no amount is written.",
+          "The minimi are those of December 2025 and are too low from December 2026."
         ]
       },
       {

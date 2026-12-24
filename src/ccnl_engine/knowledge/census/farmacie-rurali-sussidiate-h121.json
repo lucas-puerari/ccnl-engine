@@ -469,9 +469,11 @@
       "discriminant": "holiday_30",
       "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.time_supplements.overtime_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 18."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[rurali-holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_night_40",
@@ -484,9 +486,12 @@
       "discriminant": "night_40",
       "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.time_supplements.overtime_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 18."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_a_superminimo_enters_the_hour_and_not_its_premium[rurali-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[rurali-night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_noncumulative_night_holiday",
@@ -497,11 +502,13 @@
         "section": "Art. 18"
       },
       "discriminant": "noncumulative_night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.overtime_bands",
       "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Engine working_time/overtime/models.py reads the night_holiday band, but its 75% conflicts with Art. 18's noncumulative 30%/40%; correct the bundle and collect an exact rural night-holiday overtime calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[rurali-night-holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_weekday_20",
@@ -514,9 +521,12 @@
       "discriminant": "weekday_20",
       "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.time_supplements.overtime_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 18."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_a_superminimo_enters_the_hour_and_not_its_premium[rurali-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[rurali-weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_ex_holidays_32",

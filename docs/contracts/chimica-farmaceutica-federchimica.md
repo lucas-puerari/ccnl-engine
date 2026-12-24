@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 189 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 190 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -85,6 +85,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The two days art. 32 of the renewal of 15 April 2025 adds to the compulsory paternity leave, PDF pp. 1 and 38 (page images). | corrected | The file had no rule for the two days.<br>The clause gives no start date of its own: the start of the renewal, 1 July 2025. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 15 B 2 on the EDR, from the quote stored in the file (renewal of 19 July 2018, p. 14). Whether each is owed in a month wholly without pay. | corrected | EDR: The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The minimo before the renewal of 15 April 2025 of every level and sub-sector: tranche of June 2025 in the tables of the renewal of 13 June 2022, pp. 31, 33, 35 and 37, read on the page images. | corrected | Only D1 of the chemical sector had its minimo before the renewal, and a D1 of the fibre and abrasivi sectors was measured against it: increment of March 2026 41.00 instead of 96.00 (fibre) and 0.00 instead of 88.00 (abrasivi). Every level and sub-sector now has its own. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: art. 9 (PDF p. 49) and art. 11 (PDF p. 55) of the text of 19 July 2018, page images. | corrected | The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50%, 70% from the 45th hour of the week.<br>The ordinary hours of that Sunday had no rate out of the 3x7 cycle: 50%, art. 9 point 3. |
 
 ## Salary table
 

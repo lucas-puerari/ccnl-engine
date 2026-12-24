@@ -402,6 +402,54 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-quadri-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime of the levels 6 and 7, now C3, C4 and D1: art. 26, nota a verbale, PDF p. 74 (page image), and art. 30, p. 81 to 83.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+          }
+        ],
+        "findings": [
+          "Levels C3, C4 and D1 were paid every overtime hour with its premium: the note to art. 26 gives them no pay past the normal hours.",
+          "Not corrected here: the overtime rates of art. 30 c. 11 (p. 82) differ from the bands of the other levels: holiday 55% and not 50%, night on a holiday 75% (65% in shifts) and not 70%, daytime 30% after the first two hours, night 40% and 45% in shifts."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-table",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime table of art. 30 c. 11 with its definitions (cc. 1 to 10) and the time bank, PDF p. 81 to 83; art. 26 cc. 3, 6 and 12, p. 73 to 75; art. 29 c. 2, p. 80 (page images). Same table in the 2020 text, p. 62.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bank_share"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+          }
+        ],
+        "findings": [
+          "The bands had 25% for every daytime hour, 50% on holidays, 70% at night on holidays and one rate at night: the table has 30% after two hours, 55%, 75% (65% on shifts), and 40% and 45% at night on shifts.",
+          "The festive overtime with a compensatory rest had no band and took the weekday or the night rate: 35%, and 55% at night (50% on shifts).",
+          "The festive overtime with rest of a worker on shifts is a reading of the table (derived): arts. 29 c. 2 and 30 c. 8 point to the weekday rates.",
+          "Added: half of the premium on the hours put in the time bank (p. 83) and the 15% past 45 hours of a multi-week schedule (art. 26 c. 3, p. 73). The supplementary hours of c. 2 take the same table.",
+          "Not encoded: the account of the banked hours, and the part-time supplementary hours of art. 18 c. 8."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-telecomunicazioni-asstel-maternity-length",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -442,28 +490,6 @@
         ],
         "findings": [
           "Art. 37 c. 3 pays a work injury the whole pay for 180 days and half for 185, less what INAIL pays: the file held the waiting days alone, never topped up the INAIL indemnity, and gave the waiting days to the fixed-term workers and in the probation too, whom the clause leaves out."
-        ]
-      },
-      {
-        "id": "2026-12-23-ai-quadri-overtime",
-        "date": "2026-12-23",
-        "reviewer": "claude-opus-5-6",
-        "reviewer_kind": "ai",
-        "scope": "Overtime of the levels 6 and 7, now C3, C4 and D1: art. 26, nota a verbale, PDF p. 74 (page image), and art. 30, p. 81 to 83.",
-        "independence": "same_process",
-        "checked": [
-          "work_rules.time_supplements.overtime_bands"
-        ],
-        "outcome": "corrected",
-        "sources": [
-          {
-            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
-          }
-        ],
-        "findings": [
-          "Levels C3, C4 and D1 were paid every overtime hour with its premium: the note to art. 26 gives them no pay past the normal hours.",
-          "Not corrected here: the overtime rates of art. 30 c. 11 (p. 82) differ from the bands of the other levels: holiday 55% and not 50%, night on a holiday 75% (65% in shifts) and not 70%, daytime 30% after the first two hours, night 40% and 45% in shifts."
         ]
       }
     ]
@@ -2276,7 +2302,7 @@
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
     "verification_status": "unverified",
-    "source_hash": "69f25328c516fcf7590cbdde6dc19914c7f751aba5360fbbf6b40e8b735eb09d",
+    "source_hash": "5a63338d55c9ad4a1c0f26e8bf87f25d8b79a06d4f1e74bf680cd175c14cb554",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2286,15 +2312,14 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario diurno, prime due ore della giornata",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2020-01-01",
-                "value": 0.25,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.25"
               }
             ]
           },
@@ -2302,21 +2327,183 @@
             "weekday"
           ],
           "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "82",
+              "section": "Art. 30 c. 11",
+              "quote": "Lavoro straordinario diurno prime due ore 25% 25%"
+            },
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:37:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
+            }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "code": "OT_DIURNO_EXTRA",
+          "description": "Straordinario diurno, ore successive nella stessa giornata",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "82",
+              "section": "Art. 30 c. 11",
+              "quote": "Lavoro straordinario diurno ore successive nella stessa giornata 30% 30%"
+            },
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:37:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
+            }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ],
+          "hour_threshold_per_day": 2
+        },
+        {
+          "code": "OT_FESTIVO",
+          "description": "Straordinario festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "82",
+              "section": "Art. 30 c. 11",
+              "quote": "Lavoro straordinario festivo 55% 55%"
+            },
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:37:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
+            }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "code": "OT_FESTIVO_RIPOSO",
+          "description": "Straordinario festivo con riposo compensativo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday"
+          ],
+          "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-telecomunicazioni-asstel-2017",
-                "title": "CCNL Telecomunicazioni ASSTEL",
-                "kind": "tabella_retributiva",
-                "url": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/"
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "82",
+              "section": "Art. 30 c. 11",
+              "quote": "Lavoro straordinario festivo con riposo compensativo 35% 35%"
             },
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:37:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
             }
           },
           "levels": [
@@ -2330,15 +2517,14 @@
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno",
+          "description": "Straordinario notturno, restante personale",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2020-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
@@ -2346,21 +2532,29 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-telecomunicazioni-asstel-2017",
-                "title": "CCNL Telecomunicazioni ASSTEL",
-                "kind": "tabella_retributiva",
-                "url": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/"
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "82",
+              "section": "Art. 30 c. 11",
+              "quote": "Lavoro straordinario notturno prime due ore 40% 50%"
             },
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62): 50% for the first two hours and for the later ones.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:37:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
             }
           },
           "levels": [
@@ -2370,41 +2564,49 @@
             "B2",
             "C1",
             "C2"
-          ]
+          ],
+          "shift_workers": false
         },
         {
-          "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "code": "OT_NOTTURNO_TURNI",
+          "description": "Straordinario notturno a turni avvicendati, prime due ore",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2020-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.40"
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-telecomunicazioni-asstel-2017",
-                "title": "CCNL Telecomunicazioni ASSTEL",
-                "kind": "tabella_retributiva",
-                "url": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/"
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "82",
+              "section": "Art. 30 c. 11",
+              "quote": "Lavoro straordinario notturno prime due ore 40% 50%"
             },
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:37:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
             }
           },
           "levels": [
@@ -2414,19 +2616,72 @@
             "B2",
             "C1",
             "C2"
-          ]
+          ],
+          "shift_workers": true
         },
         {
-          "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo",
+          "code": "OT_NOTTURNO_TURNI_EXTRA",
+          "description": "Straordinario notturno a turni avvicendati, ore successive",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2020-01-01",
-                "value": 0.7,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "82",
+              "section": "Art. 30 c. 11",
+              "quote": "Lavoro straordinario notturno ore successive 45% 50%"
+            },
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:37:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
+            }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ],
+          "shift_workers": true,
+          "hour_threshold_per_day": 2
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno festivo, restante personale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.75"
               }
             ]
           },
@@ -2434,21 +2689,238 @@
             "night_holiday"
           ],
           "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "82",
+              "section": "Art. 30 c. 11",
+              "quote": "Lavoro straordinario notturno festivo 65% 75%"
+            },
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:37:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
+            }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ],
+          "shift_workers": false
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_TURNI",
+          "description": "Straordinario notturno festivo a turni avvicendati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "82",
+              "section": "Art. 30 c. 11",
+              "quote": "Lavoro straordinario notturno festivo 65% 75%"
+            },
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:37:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
+            }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ],
+          "shift_workers": true
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_RIPOSO",
+          "description": "Straordinario notturno festivo con riposo compensativo, restante personale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday"
+          ],
+          "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-telecomunicazioni-asstel-2017",
-                "title": "CCNL Telecomunicazioni ASSTEL",
-                "kind": "tabella_retributiva",
-                "url": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/"
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "82",
+              "section": "Art. 30 c. 11",
+              "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
             },
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:37:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
+            }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ],
+          "shift_workers": false
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_RIPOSO_TURNI",
+          "description": "Straordinario notturno festivo con riposo compensativo a turni avvicendati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "82",
+              "section": "Art. 30 c. 11",
+              "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
+            },
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:37:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
+            }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ],
+          "shift_workers": true
+        },
+        {
+          "code": "OT_PLURI",
+          "description": "Orario plurisettimanale: ore fino alla 45ª settimanale, nessuna maggiorazione",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale",
+            "plurisettimanale_sabato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "73",
+              "section": "Art. 26 c. 3",
+              "quote": "In tali casi, le prestazioni eccedenti il normale orario di lavoro giornaliero e settimanale non daranno luogo a compensi per lavoro supplementare/straordinario sino a concorrenza degli orari da compensare."
+            },
+            "transformation": "The hours above the normal week are in the monthly pay and take nothing up to 45 a week.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:49:46Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:49:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
             }
           },
           "levels": [
@@ -2459,6 +2931,59 @@
             "C1",
             "C2"
           ]
+        },
+        {
+          "code": "OT_PLURI_OLTRE_45",
+          "description": "Orario plurisettimanale: ore oltre le 45 settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale",
+            "plurisettimanale_sabato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "73",
+              "section": "Art. 26 c. 3",
+              "quote": "Per le prestazioni eventualmente eccedenti le 45 ore settimanali sarà riconosciuta una maggiorazione della retribuzione nella misura onnicomprensiva del 15% da computare sugli elementi utili al calcolo delle maggiorazioni per lavoro straordinario."
+            },
+            "transformation": "The 15% alone, on the hours of the week past 45 (OvertimeEvent.weekly_hours_before): the pay of the hour is in the month. The levels C3, C4 and D1 take nothing past the normal hours, by the note of p. 74.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:49:46Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:49:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
+            }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ],
+          "hour_threshold_per_week": 45
         },
         {
           "code": "OT_FUNZIONI_DIRETTIVE",
@@ -2475,9 +3000,13 @@
           },
           "applies_to_kinds": [
             "weekday",
+            "sunday",
             "night",
+            "night_sunday",
             "holiday",
-            "night_holiday"
+            "night_holiday",
+            "plurisettimanale",
+            "plurisettimanale_sabato"
           ],
           "provenance": {
             "status": "derived",
@@ -2950,7 +3479,34 @@
             }
           }
         }
-      ]
+      ],
+      "overtime_bank_share": "0.50",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+          },
+          "page": "83",
+          "section": "Art. 30 - Banca ore",
+          "quote": "Per le ore di straordinario che confluiscono nella banca ore verrà corrisposta la maggiorazione onnicomprensiva pari al 50% di quella prevista per il lavoro straordinario nelle varie modalità di esplicazione, computata sugli elementi utili al calcolo delle maggiorazioni per lavoro straordinario, notturno e festivo."
+        },
+        "transformation": "Half of the premium of the band of the hours (OvertimeEvent.banked); the hour itself is taken as rest, as the conto ore of art. 26 c. 12 (p. 75). The hours are not credited to a permit account: the file has no permits yet.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T12:49:46Z",
+          "effective_from": "2020-11-12",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T12:49:46Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-overtime-table"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
