@@ -10,10 +10,11 @@ Level IV with two scatti: 1,257.46 + 524.22 + 2 x 20.66 = 1,823.00 a month,
 Art. 193 (p. 138), injured on Monday 2 March 2026.  The day of the injury is
 paid whole; 3 to 5 March, the carenza, at 60%: 3 x 1,823 / 26 = 210.35 come
 off and 126.21 are paid.  From 6 to 14 March, days 5 to 13, INAIL pays 60% of
-1,823 / 168 x 40 / 6 = 72.34 a day, 9 days, 390.64.  The employer reaches 90%
-of the net pay of the 8 working days: 0.9 x 560.92 = 504.828 less 390.64 /
-(1 - 0.0975667) = 432.874 leaves 71.95.  Worker's INPS rate: 9.19%, 0.30% of
-the CIGS and a third of the 0.80% of the FIS.
+1,823 / 168 x 40 / 6 x 14 / 12 for the 13th and 14th, without rounding
+its daily pay: 9 days give 455.75. The employer's target for the 8 working
+days is 0.9 x 560.92 = 504.828; 455.75 / (1 - 0.0975667) exceeds it, so
+there is no top-up. Worker's INPS rate: 9.19%, 0.30% of the CIGS and a
+third of the 0.80% of the FIS.
 
 "Per il periodo successivo al 180° giorno resta esclusa la maturazione della
 retribuzione e di tutti gli istituti contrattuali e di legge": injured on
@@ -89,10 +90,10 @@ def test_the_carenza_of_an_injury() -> None:
 
 @pytest.mark.census("terziario-confesercenti")
 def test_the_top_up_of_an_injury() -> None:
-    """Days 5 to 13 at 90% of the net pay."""
+    """Days 5 to 13: INAIL alone exceeds 90% of the net pay."""
     injury = WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 14))
 
-    assert _march(injury, "_intg") == [Decimal("71.95")]
+    assert _march(injury, "_intg") == []
 
 
 @pytest.mark.census("terziario-confesercenti")

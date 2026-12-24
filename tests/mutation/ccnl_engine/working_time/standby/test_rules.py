@@ -115,6 +115,13 @@ def test_a_level_that_may_be_a_manager_is_asked_the_roles() -> None:
         "the CCNL pays no standby to the role 'manager', which a worker of level "
         "B may hold: state Employment.roles; the standby is paid meanwhile"
     )
+    assert issue.blocks is True
+    rules = _rules()
+    assert rules.managers is not None
+    unnamed = rules.managers.model_copy(update={"identified": False})
+    (notice,) = standby_issues(_event(), _rules(managers=unnamed), _hourly("B"))
+    assert notice.message == issue.message
+    assert notice.blocks is False
     assert standby_issues(_event(), _rules(), _hourly("B", frozenset())) == []
     assert standby_issues(_event(), _rules(), _hourly("C")) == []
     assert standby_issues(_event(), _rules(managers=None), _hourly("B")) == []

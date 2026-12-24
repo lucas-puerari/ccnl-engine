@@ -14,6 +14,8 @@ art. 66, medical check art. 87.  Confapi Aniem (text of 15 April 2025, PDF
 
 Level 5 without scatti is 2,179.29, 2,166.62 and 2,271.20 a month; an hour is a
 hundred and seventy-third.  INAIL pays 60%, and 75% from the 91st day.
+Its daily base is monthly pay / 173 x 40 / 6 x 14 / 12 for the 13th and 14th.
+The employer pays the target less the whole INAIL indemnity, not below zero.
 """
 
 from __future__ import annotations
@@ -118,16 +120,16 @@ def _gross(result: PeriodResult) -> Decimal:
 @pytest.mark.parametrize(
     ("ccnl_id", "paid"),
     [
-        pytest.param(_CNA, ("302.32", "50.39", "50.39"), id="cna"),
-        pytest.param(_CONFAPI, ("300.57", "50.10", "50.10"), id="confapi"),
-        pytest.param(_COOP, ("315.08", "52.51", "52.52"), id="coop"),
+        pytest.param(_CNA, ("302.32", "58.79", "41.99"), id="cna"),
+        pytest.param(_CONFAPI, ("300.57", "58.44", "41.76"), id="confapi"),
+        pytest.param(_COOP, ("315.08", "61.27", "43.76"), id="coop"),
     ],
 )
 def test_the_injury_is_paid_whole(ccnl_id: str, paid: tuple[str, str, str]) -> None:
     """Hurt on a Monday: three waiting days whole, 40% of the Friday on top.
 
-    Artisans: 12.597 an hour, 24 hours are 302.33 and 8 are 100.78, of which
-    INAIL pays 50.39 on a sixth of the week (12.597 x 40 / 6 x 60%).
+    Artisans: 2,179.29 / 173 an hour, the waiting days pay 302.32 and
+    8 hours give 100.78. INAIL pays 58.79 on Friday; the top-up is 41.99.
     """
     assert _injury(_payslip(ccnl_id, _WEEK)) == paid
 
@@ -142,9 +144,9 @@ def test_a_quadro_is_paid_like_a_clerk() -> None:
 @pytest.mark.parametrize(
     ("ccnl_id", "within", "past"),
     [
-        pytest.param(_CNA, "289.73", "0.00", id="cna"),
-        pytest.param(_CONFAPI, "288.05", "0.00", id="confapi"),
-        pytest.param(_COOP, "301.95", "0.00", id="coop"),
+        pytest.param(_CNA, "0.00", "0.00", id="cna"),
+        pytest.param(_CONFAPI, "0.00", "0.00", id="confapi"),
+        pytest.param(_COOP, "0.00", "0.00", id="coop"),
     ],
 )
 def test_past_six_months_the_rate_goes_down(
@@ -152,9 +154,9 @@ def test_past_six_months_the_rate_goes_down(
 ) -> None:
     """April of an injury of 31 December, then May of one of 15 October.
 
-    In the fourth month the whole pay is above the 75% of INAIL (artisans:
-    2,179.29 - 1,889.56); from the 15th of April, in the seventh, half of it is
-    not, and the firm owes nothing.
+    In the fourth month even the whole pay is below INAIL (artisans:
+    2,179.29 - 2,204.48); from the 15th of April, in the seventh, half
+    of the target is below INAIL too, and the firm owes nothing.
     """
     fourth = WorkInjuryEvent(date(2025, 12, 31), date(2026, 4, 30))
     seventh = WorkInjuryEvent(date(2025, 10, 15), date(2026, 5, 31))

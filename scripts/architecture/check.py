@@ -1,6 +1,6 @@
 """Enforce the dependency tiers of the concepts and the size of a module.
 
-Two gates over ``src/ccnl_engine``:
+Gates over ``src/ccnl_engine``, the last over the docs, scripts and tests too:
 
 - Import gate: every module belongs to the concept of its first path
   segment (``sickness/day/rules.py`` to ``sickness``, ``api.py`` to
@@ -20,6 +20,8 @@ Two gates over ``src/ccnl_engine``:
   the package root by a root module (``ROOT_MODULES``).  The modules named
   otherwise are listed in ``names.json``; a new one fails, and so does a
   listed one that is gone or now named by a role.
+- Marker gate: no file of the folders of ``MERGED`` holds a line a merge
+  opens or closes a conflict with.
 
 The script uses the standard library only, so CI can run it without
 installing the project.
@@ -82,6 +84,9 @@ ROLES = frozenset({
 #: The modules of the package root besides the roles.
 ROOT_MODULES = frozenset({"api", "events", "errors", "version"})
 _SECTION = "## Dependency tiers"
+#: The folders searched for the markers of a merge conflict.
+MERGED = ("docs", "scripts", "src", "tests")
+_MARKER = re.compile(rb"^(?:<{7}|>{7}) ", re.MULTILINE)
 _CODE = re.compile(r"`([^`]+)`")
 
 
@@ -400,6 +405,29 @@ def update_names(source: Path, path: Path) -> list[str]:
     return errors
 
 
+def check_markers(root: Path) -> list[str]:
+    """Return every file of ``root`` a merge left a conflict marker in.
+
+    The line between the two sides is a table rule in some docstrings: only
+    the markers that open and close a conflict are looked for.
+
+    Returns:
+        One message per file of :data:`MERGED` with a marker, with the line of
+        the first.
+    """
+    errors: list[str] = []
+    for path in sorted(p for name in MERGED for p in (root / name).rglob("*")):
+        if not path.is_file() or path.suffix == ".pyc":
+            continue
+        content = path.read_bytes()
+        found = _MARKER.search(content)
+        if found is not None:
+            line = content.count(b"\n", 0, found.start()) + 1
+            name = path.relative_to(root).as_posix()
+            errors.append(f"{name}:{line}: a merge conflict is not resolved")
+    return errors
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run both gates, or rewrite the baseline.
 
@@ -415,11 +443,12 @@ def main(argv: list[str] | None = None) -> int:
         errors = check_imports(SOURCE, CONTRACT.read_text(encoding="utf-8"))
         errors += check_sizes(SOURCE, load_baseline(BASELINE))
         errors += check_names(SOURCE, load_names(NAMES))
+        errors += check_markers(ROOT)
     for error in errors:
         print(error)
     if errors:
         return 1
-    print("Architecture check passed: dependency tiers, module sizes and names.")
+    print("Architecture check passed: tiers, module sizes, names and merge markers.")
     return 0
 
 

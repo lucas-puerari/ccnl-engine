@@ -16,11 +16,12 @@ netta".
 Level C2, 1,706.59 a month, 65.6381 a day over 26.
 
 - Hurt on Monday 7 September 2026, away to the 30th: three days at 60%, 118.15,
-  or whole, 196.91.  INAIL, 1,706.59 / 172 x 40 / 6 x 60% = 39.6882 a calendar
-  day, twenty days: 793.76.  Seventeen days Monday to Saturday from the 11th,
-  1,115.85, less 793.76: 322.09.  Travel firms on their own table, 1,686.59,
-  64.87 a day: 116.77, and INAIL 39.2230 a day, 784.46.
-- 8 December in an injury of a hotel: 65.6381 - 39.6882 = 25.95.
+  or whole, 196.91.  INAIL, 1,706.59 / 172 x 40 / 6 x 14 / 12 for the 13th
+  and 14th x 60% = 46.3028 a calendar day, twenty days: 926.06.  Seventeen
+  days Monday to Saturday from the 11th, 1,115.85, less 926.06: 189.79.
+  Travel firms on their own table, 1,686.59, 64.87 a day: 116.77, and INAIL
+  45.7602 a day, 915.20 for twenty days.
+- 8 December in an injury of a hotel: 65.6381 - 46.3028 = 19.34.
 - Maternity from 1 July after a month paid 1,000.00: INPS 933.33, over 1 less
   the 9.7565% of the worker 1,034.24; 1,706.59 - 1,034.24 = 672.35 for
   November, the fifth month.  Sunday 1 November reaches a whole day: 65.64 -
@@ -50,9 +51,9 @@ if TYPE_CHECKING:
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
-_PLAIN = {"crnz": "118.15", "inail": "793.76"}
-_TRAVEL = {"crnz": "116.77", "inail": "784.46"}
-_FULL = {"crnz": "196.91", "inail": "793.76", "intg": "322.09"}
+_PLAIN = {"crnz": "118.15", "inail": "926.06"}
+_TRAVEL = {"crnz": "116.77", "inail": "915.20"}
+_FULL = {"crnz": "196.91", "inail": "926.06", "intg": "189.79"}
 
 
 def _paid(event: WorkEvent, month: int, subsector: str | None = None) -> dict[str, str]:
@@ -101,7 +102,7 @@ def test_each_section_pays_its_own_injury(subsector: str, paid: dict[str, str]) 
 def test_a_holiday_in_an_injury_is_a_whole_day() -> None:
     """8 December, the INAIL share of the day netted."""
     injury = WorkInjuryEvent(date(2026, 12, 2), date(2026, 12, 8))
-    assert _paid(injury, 12, "strutture_alberghiere")["intg"] == "25.95"
+    assert _paid(injury, 12, "strutture_alberghiere")["intg"] == "19.34"
 
 
 def test_the_maternity_is_topped_up_for_five_months() -> None:

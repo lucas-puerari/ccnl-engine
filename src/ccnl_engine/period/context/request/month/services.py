@@ -13,14 +13,11 @@ from ccnl_engine.compensation.change.rules import (
     blended_segments,
     segment_shares,
 )
+from ccnl_engine.compensation.change.stretch.models import MonthChains
 from ccnl_engine.employment.contract.types import Permanent
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.context.request.chain import (
-    base_chain,
-    with_change,
-    with_segments,
-)
+from ccnl_engine.period.context.request.chain import base_chain, with_change
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
@@ -38,7 +35,7 @@ def training_stretch(
     contract: RunContract,
     worker_category: WorkerCategory | None,
     kind: RunKind,
-) -> tuple[MonthlyPayChain, MonthlyPayChain] | None:
+) -> MonthChains | None:
     """Return the chains of a month the apprenticeship training ends inside.
 
     The days up to the end are paid as an apprentice, the days after it at
@@ -48,7 +45,7 @@ def training_stretch(
     without a daily quota keeps the whole month as an apprentice.
 
     Returns:
-        The chain and the full-time chain; ``None`` when the training does
+        The chains of the month; ``None`` when the training does
         not end inside the month of a regular or termination run, or the
         month already has stretches of its own.
     """
@@ -67,22 +64,21 @@ def training_stretch(
     except InvalidInputError:
         return None
     qualified = replace(request, contract_type=Permanent())
-    chains = []
-    for part_time in (True, False):
-        parts = (
-            (
-                base_chain(request, contract, worker_category, part_time=part_time)[0],
-                shares[0],
-            ),
-            (
-                base_chain(qualified, contract, worker_category, part_time=part_time)[
-                    0
-                ],
-                shares[1],
-            ),
+    pairs = [
+        tuple(
+            base_chain(terms, contract, worker_category, part_time=part_time)[0]
+            for terms in (request, qualified)
         )
-        chains.append(blended_segments(parts))
-    return chains[0], chains[1]
+        for part_time in (True, False)
+    ]
+    month, full_time = (
+        blended_segments(((before, shares[0]), (after, shares[1])))
+        for before, after in pairs
+    )
+    before, after = pairs[0]
+    return MonthChains(
+        month, full_time, ((first, before), (segments[1].starts_on, after))
+    )
 
 
 def training_end_in_month(
@@ -108,13 +104,77 @@ def training_end_in_month(
     return end if end is not None and first <= end < last else None
 
 
+def with_segments(
+    request: PeriodCalculationRequest,
+    contract: RunContract,
+    worker_category: WorkerCategory | None,
+    training_end: date | None = None,
+) -> MonthChains:
+    """Return the chain and the full-time chain of a month paid by stretches.
+
+    Each stretch of ``request.month_segments`` is priced at its level and
+    weekly hours and weighs its share of the payable days of the month
+    (:func:`~ccnl_engine.compensation.change.rules.segment_shares`).  An
+    apprenticeship whose training ends on ``training_end`` adds a stretch
+    from the next day, unless one starts on it, and every stretch from it
+    is priced as an ordinary employment (D.Lgs. 81/2015 art. 42 c. 4).
+
+    Returns:
+        The chains of the month.
+    """
+    if training_end is not None:
+        request = replace(
+            request,
+            month_segments=_with_stretch(
+                request.month_segments, training_end + timedelta(days=1)
+            ),
+        )
+    shares = segment_shares(request, contract.ccnl)
+    parts, full, stretches = [], [], []
+    shared = zip(request.month_segments, shares, strict=True)  # pragma: no mutate
+    for segment, share in shared:
+        qualified = training_end is not None and segment.starts_on > training_end
+        terms = replace(
+            request,
+            level_code=segment.level_code,
+            weekly_hours=segment.weekly_hours,
+            contract_type=Permanent() if qualified else request.contract_type,
+        )
+        level = replace(contract, level=contract.ccnl.level_by_code(segment.level_code))
+        chain, _ = base_chain(terms, level, worker_category)
+        parts.append((chain, share))
+        stretches.append((segment.starts_on, chain))
+        full.append((
+            base_chain(terms, level, worker_category, part_time=False)[0],
+            share,
+        ))
+    month, full_time = (blended_segments(tuple(p)) for p in (parts, full))
+    return MonthChains(month, full_time, tuple(stretches))
+
+
+def _with_stretch(
+    segments: tuple[MonthSegment, ...], day: date
+) -> tuple[MonthSegment, ...]:
+    """Return ``segments`` with one starting on ``day``, at the terms of that day.
+
+    Returns:
+        The segments in day order; unchanged when one already starts on
+        ``day``.
+    """
+    if any(s.starts_on == day for s in segments):
+        return segments
+    current = [s for s in segments if s.starts_on < day][-1]
+    added = replace(current, starts_on=day)
+    return tuple(sorted((*segments, added), key=lambda s: s.starts_on))
+
+
 def month_chains(
     request: PeriodCalculationRequest,
     contract: RunContract,
     worker_category: WorkerCategory | None,
     month: tuple[MonthChange | None, RunKind],
     chains: tuple[MonthlyPayChain, MonthlyPayChain],
-) -> tuple[MonthlyPayChain, MonthlyPayChain]:
+) -> MonthChains:
     """Return the chain and full-time chain of a month paid by stretches.
 
     The stretches the request states, split again on the day after the
@@ -124,7 +184,7 @@ def month_chains(
     ``chains`` when the terms hold the whole month.
 
     Returns:
-        The chain and the full-time chain of the month.
+        The chains of the month, with the one of each stretch.
     """
     change, kind = month
     if request.month_segments:
@@ -133,4 +193,4 @@ def month_chains(
     if change is not None:
         return with_change(request, contract, worker_category, change, chains)
     stretch = training_stretch(request, contract, worker_category, kind)
-    return chains if stretch is None else stretch
+    return MonthChains(*chains) if stretch is None else stretch

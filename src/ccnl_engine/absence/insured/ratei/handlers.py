@@ -4,9 +4,11 @@ The INAIL base of a worker paid by the month holds the 13th ("Tredicesima
 mensilità") and the "Altre mensilità aggiuntive", each as a percentage or an
 amount the employer enters in the claim (INAIL, Manuale utente "Dati
 retributivi per il calcolo dell'indennità giornaliera", lavoratore a tempo
-pieno, version 2.0, p. 16 fig. 16).  They are the employer's figures, never
-derived: ``WorkInjuryEvent.inail_extra_months_pay``, and ``inail_ferie_pay``
-for the "Ferie (comprensive di festività e riposi compensativi)".
+pieno, version 2.0, p. 16 fig. 16).  The ratei
+are a twelfth of the daily pay for each extra month of the CCNL, unless
+``WorkInjuryEvent.inail_extra_months_pay`` states the amount of the claim; the
+"Ferie (comprensive di festività e riposi compensativi)" are the employer's
+figure, ``inail_ferie_pay``, never derived.
 """
 
 from __future__ import annotations
@@ -15,6 +17,10 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.inail.earnings.rules import (
+    daily_ratei,
+    monthly_daily,
+)
 from ccnl_engine.absence.insured.injury_integration import tops_up
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
@@ -26,33 +32,13 @@ if TYPE_CHECKING:
 
     from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
     from ccnl_engine.absence.insured.models import InjuryRates, InjuryRules
-    from ccnl_engine.absence.insured.rules import InsuredPay
+    from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
     from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 __all__ = ["with_injury_ratei"]
 
 _ZERO = Decimal(0)
-
-
-def _unknown(name: str, part: str, effect: str) -> CalculationIssue:
-    """Return the notice of a part of the INAIL base not stated.
-
-    Returns:
-        The missing-fact notice of ``WorkInjuryEvent.<name>``.
-    """
-    return CalculationIssue(
-        code="missing_fact",
-        message=(
-            f"The CCNL {effect}, and the run does not know it: the indemnity is of "
-            "the monthly pay alone. State "
-            f"WorkInjuryEvent.{name}, the daily pay of {part} in the INAIL base."
-        ),
-        status=CalculationStatus.PROVISIONAL,
-        fact=name,
-        capability="workplace_injury",
-        blocks=False,
-    )
 
 
 def _paid_days(
@@ -85,26 +71,33 @@ def _above_treatment(
     return tuple(kept)
 
 
-def _notices(event: WorkInjuryEvent, *, withheld: bool) -> list[CalculationIssue]:
-    """Return the notice of each part of the INAIL base not stated.
+def _notice(event: WorkInjuryEvent, *, withheld: bool) -> list[CalculationIssue]:
+    """Return the notice of the ferie in the INAIL base when not stated.
 
     Returns:
-        At most one for the ratei and one for the ferie.
+        At most one: the ratei of the extra months are derived.
     """
+    if event.inail_ferie_pay is not None:
+        return []
+    effect = (
+        "withholds the part of the INAIL indemnity for the ferie when they are taken"
+        if withheld
+        else "leaves the worker the part of the INAIL indemnity for the ferie on the "
+        "days it is above the treatment"
+    )
     return [
-        _unknown(
-            name,
-            part,
-            f"withholds the part of the INAIL indemnity for {part} when they are {when}"
-            if withheld
-            else f"leaves the worker the part of the INAIL indemnity for {part} on "
-            "the days it is above the treatment",
+        CalculationIssue(
+            code="missing_fact",
+            message=(
+                f"The CCNL {effect}, and the run does not know it: the indemnity "
+                "holds none. State WorkInjuryEvent.inail_ferie_pay, the daily pay "
+                "of the ferie in the INAIL base."
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            fact="inail_ferie_pay",
+            capability="workplace_injury",
+            blocks=False,
         )
-        for name, part, when in (
-            ("inail_extra_months_pay", "the ratei", "paid"),
-            ("inail_ferie_pay", "the ferie", "taken"),
-        )
-        if getattr(event, name) is None
     ]
 
 
@@ -121,6 +114,18 @@ def _indemnity(
     return money(
         sum((rates.rate_on((day - injury_on).days) * daily for day in days), _ZERO)
     )
+
+
+def _ratei_pay(event: WorkInjuryEvent, terms: InsuredTerms, pay: MonthPay) -> Decimal:
+    """Return the daily pay of the extra months in the INAIL base.
+
+    Returns:
+        The amount the event states, else the derived one.
+    """
+    daily = monthly_daily(
+        pay, terms.hourly_divisor, terms.weekly_hours, terms.rates.injury
+    )
+    return daily_ratei(daily, pay.extra_months, event.inail_extra_months_pay)
 
 
 def with_injury_ratei(
@@ -145,7 +150,7 @@ def with_injury_ratei(
     pays them only on the days INAIL is above the treatment, and records none;
     INAIL pays them itself when the employer does not advance the indemnity.
     """
-    if rules is None or not pay.days:
+    if rules is None or terms.pay is None or not pay.days:
         return
     if not (rules.extra_months_withheld or rules.whole_indemnity_kept):
         return
@@ -156,11 +161,11 @@ def with_injury_ratei(
         if not (paid and advanced):
             return
     withheld = rules.extra_months_withheld
-    effect.issues.extend(_notices(event, withheld=withheld))
+    effect.issues.extend(_notice(event, withheld=withheld))
     kept = [day for day in paid if withheld and day in pay.topped_up]
     (ratei, kept_ratei), (ferie, kept_ferie) = (
         [_indemnity(event.injury_on, daily, days, rates) for days in (paid, kept)]
-        for daily in (event.inail_extra_months_pay, event.inail_ferie_pay)
+        for daily in (_ratei_pay(event, terms, terms.pay), event.inail_ferie_pay)
     )
     if advanced:
         units, kind = Decimal(pay.days), "work_injury_item"

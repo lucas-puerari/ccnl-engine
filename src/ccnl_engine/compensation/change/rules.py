@@ -7,10 +7,8 @@ livello superiore ha diritto alla retribuzione contrattuale del nuovo
 livello").  No text read says how the month is split: the engine shares the
 monthly pay of the run between the two levels by the payable days of the
 CCNL daily quota (its unpaid-absence rule) on each side of the promotion,
-so the two stretches always make one month of the employed days.  The
-chain of the run is the chain of each level times its share, component by
-component, as the maintainer decided on 2026-11-15 (the resolved
-engine limitation ``mid_month_level_change``).
+so the two stretches always make one month of the employed days, and the
+chain of the run is the one of each level times its share.
 """
 
 from __future__ import annotations
@@ -56,10 +54,12 @@ class MonthChange:
         from_level: Level code before the promotion.
         share: Payable days from the promotion over the payable days the
             employment covers in the month.
+        starts_on: Day of the promotion.
     """
 
     from_level: str
     share: Decimal
+    starts_on: date
 
 
 @dataclass(frozen=True)
@@ -160,8 +160,7 @@ def month_change(
 
     Returns:
         The level before and the share of the days from the promotion;
-        ``None`` for an extra-month run or a promotion on the first day of
-        a month or outside the month.
+        ``None`` for an extra-month run or a promotion on the first of a month.
     """
     seniority = request.seniority
     promotion = None if seniority is None else seniority.promotion
@@ -181,7 +180,8 @@ def month_change(
     after = payable_days(method, max(first, promotion.effective_on), last, rest)
     if not total:
         _reject("the employment covers no payable day of the month")
-    return MonthChange(promotion.from_level, Decimal(after) / Decimal(total))
+    share = Decimal(after) / Decimal(total)
+    return MonthChange(promotion.from_level, share, promotion.effective_on)
 
 
 def _changed(segments: tuple[MonthSegment, ...]) -> tuple[str, str]:

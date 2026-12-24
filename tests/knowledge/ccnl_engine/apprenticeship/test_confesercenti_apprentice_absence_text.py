@@ -16,10 +16,10 @@ An apprentice for level IV in the fifteenth month is paid at level VI: 1,019.94
 - In hospital from 5 to 14 March, nine working days: 9 x 0.60 x 59.2192 =
   319.78; at home the employer pays nothing past the third day.
 - Injured from 2 to 14 March: from 6 March INAIL pays 9 x 0.60 x 1,539.70 / 168
-  x 40 / 6 = 329.94.  The employer reaches 80% of the eight working days, 0.80 x
-  473.75 = 379.00, less 329.94 / (1 - 0.0640667) = 352.52: 26.48.  Worker's
-  rate of an apprentice: 5.84%, 0.30% of the CIGS, a third of the 0.80% of the
-  FIS.
+  x 40 / 6 x 14 / 12 = 384.93. The employer's target for eight working days is
+  0.80 x 473.75 = 379.00; 384.93 / (1 - 0.0640667) = 411.28 exceeds it,
+  so the top-up is zero. Worker's rate of an apprentice: 5.84%, 0.30% of the
+  CIGS, a third of the 0.80% of the FIS.
 """
 
 from __future__ import annotations
@@ -82,4 +82,4 @@ def test_the_injury_of_art_193() -> None:
     injury = WorkInjuryEvent(_FIRST, _LAST)
 
     assert _paid(injury, "crnz") == [Decimal("106.60")]
-    assert _paid(injury, "intg") == [Decimal("26.48")]
+    assert _paid(injury, "intg") == []
