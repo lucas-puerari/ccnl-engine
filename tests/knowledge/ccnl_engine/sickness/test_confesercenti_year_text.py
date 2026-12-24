@@ -80,7 +80,7 @@ def _paid(episode: SicknessEpisode, month: int) -> dict[str, Decimal]:
 
 @pytest.mark.parametrize(
     ("month", "last", "paid"),
-    [(1, 31, "486.51"), (2, 28, "421.44"), (3, 31, None)],
+    [(1, 31, "486.49"), (2, 28, "421.44"), (3, 31, None)],
     ids=["january", "february", "march"],
 )
 def test_the_year_of_art_190(month: int, last: int, paid: str | None) -> None:

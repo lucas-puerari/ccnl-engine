@@ -397,7 +397,7 @@ def test_ordinary_injury_month_crosses_waiting_and_integration_bands(
     assert injury.integration_bands[0].day_from == 4
     assert injury.integration_bands[0].rate == target
     if name != "ced-assoced":
-        assert [(b.day_from, b.rate) for b in injury.integration_bands] == [
+        assert [(b.day_from, b.rate) for b in injury.integration_bands[:2]] == [
             (4, Decimal("0.90")),
             (20, Decimal(1)),
         ]

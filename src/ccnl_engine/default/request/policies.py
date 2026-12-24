@@ -30,6 +30,9 @@ _CURRENT_YEAR = requires_fact(
     "has a missing_fact current_year blocker; the INPS base of other "
     "employments stays unknown unless the opening state states it",
 )
+_UNION_DUES = requires_fact(
+    "union_dues", "union_dues_amount", _REPORTED, "amount of the delegation not stated"
+)
 _OPENING_STATE = requires_fact(
     "irpef",
     "opening_state",
@@ -146,6 +149,7 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     "Employment.individual_elements": absence_is_fact("no element above the minimo"),
     "Employment.personal_withholdings": absence_is_fact("no order notified"),
     "Employment.union_dues_from": absence_is_fact("no union delegation signed"),
+    "Employment.union_dues_amount": _UNION_DUES,
     "Employment.tax_returns": absence_is_fact("no 730-4 statement received"),
     "Employment.impatriati": absence_is_fact("no impatriati regime requested"),
     "ImpatriatiRegime.minor_child": requires_fact(

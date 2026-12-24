@@ -5092,7 +5092,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "c959e539332a9c63fdf7f20de964afae8635e5ba65e9dfea7db18b27e7b83bdd",
+    "source_hash": "ccbc0f580f38cb2744e4ae1825e554aa98305900e9682349f790c48f33ed390a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5625,6 +5625,154 @@
             "Q"
           ],
           "hour_paid": false
+        },
+        {
+          "code": "OT_DOMENICA_PREPOSTI",
+          "description": "Managers below quadro: the 30% alone on the Sunday hours (art. 149)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-22",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, edizione Confcommercio 2026 (Allegato apprendistato n. 1, accordo 31 ottobre 2024)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "110-111, 179",
+              "section": "Art. 115 - Classificazione; Art. 149 - Disposizioni speciali",
+              "quote": "capo di servizio e di ufficio tecnico, amministrativo, commerciale (vendita o acquisti), marketing, legale; gestore o gerente di negozio, di filiale [...] capo di reparto o settore anche se non addetto ad operazioni di vendita [...] Al personale preposto alla direzione tecnica o amministrativa dell’azienda o di un reparto di essa con la diretta responsabilità dell’andamento dei servizi - e cioè i gerenti, i direttori tecnici o amministrativi, i capi ufficio ed i capi reparto [...] non è dovuto alcun compenso speciale salvo per i servizi di notte o nei giorni festivi [...] la sola maggiorazione del 30% [...] per le ore prestate di domenica"
+            },
+            "transformation": "The managers art. 149 names, at the levels where art. 115 places them: the capo ufficio and the gerente at level 1, the capo reparto at level 2. The caller states the duties with the role preposto_direzione (Employment.roles); without the roles the overtime is that of any worker, with a notice. OT_DIURNO_PREPOSTI and OT_DIURNO_EXTRA_PREPOSTI pay nothing for the weekday hours, before and past the 48th; OT_DOMENICA_PREPOSTI the 30% without the hour; the holiday (hour and 30%) and night (hour and 50%) overtime are those of the other levels. DECLARED READING: the clause names duties and no level; a manager placed at a lower level has no band here and keeps the ordinary overtime (general criterion of 2026-12-06, worker-favourable). The FIMAA agreement of the agenti immobiliari has its own art. 8 with no exception for the managers: their bands stay, as for the quadri.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:30:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-commercio-confcommercio-managers-overtime"
+            }
+          },
+          "levels": [
+            "1",
+            "2"
+          ],
+          "hour_paid": false,
+          "role": "preposto_direzione"
+        },
+        {
+          "code": "OT_DIURNO_PREPOSTI",
+          "description": "Managers below quadro: no special pay for weekday overtime (art. 149)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-22",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, edizione Confcommercio 2026 (Allegato apprendistato n. 1, accordo 31 ottobre 2024)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "110-111, 179",
+              "section": "Art. 115 - Classificazione; Art. 149 - Disposizioni speciali",
+              "quote": "capo di servizio e di ufficio tecnico, amministrativo, commerciale (vendita o acquisti), marketing, legale; gestore o gerente di negozio, di filiale [...] capo di reparto o settore anche se non addetto ad operazioni di vendita [...] Al personale preposto alla direzione tecnica o amministrativa dell’azienda o di un reparto di essa con la diretta responsabilità dell’andamento dei servizi - e cioè i gerenti, i direttori tecnici o amministrativi, i capi ufficio ed i capi reparto [...] non è dovuto alcun compenso speciale salvo per i servizi di notte o nei giorni festivi [...] la sola maggiorazione del 30% [...] per le ore prestate di domenica"
+            },
+            "transformation": "The managers art. 149 names, at the levels where art. 115 places them: the capo ufficio and the gerente at level 1, the capo reparto at level 2. The caller states the duties with the role preposto_direzione (Employment.roles); without the roles the overtime is that of any worker, with a notice. OT_DIURNO_PREPOSTI and OT_DIURNO_EXTRA_PREPOSTI pay nothing for the weekday hours, before and past the 48th; OT_DOMENICA_PREPOSTI the 30% without the hour; the holiday (hour and 30%) and night (hour and 50%) overtime are those of the other levels. DECLARED READING: the clause names duties and no level; a manager placed at a lower level has no band here and keeps the ordinary overtime (general criterion of 2026-12-06, worker-favourable). The FIMAA agreement of the agenti immobiliari has its own art. 8 with no exception for the managers: their bands stay, as for the quadri.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:30:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-commercio-confcommercio-managers-overtime"
+            }
+          },
+          "levels": [
+            "1",
+            "2"
+          ],
+          "hour_paid": false,
+          "role": "preposto_direzione"
+        },
+        {
+          "code": "OT_DIURNO_EXTRA_PREPOSTI",
+          "description": "Managers below quadro: no special pay past the 48th hour (art. 149)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-22",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, edizione Confcommercio 2026 (Allegato apprendistato n. 1, accordo 31 ottobre 2024)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "110-111, 179",
+              "section": "Art. 115 - Classificazione; Art. 149 - Disposizioni speciali",
+              "quote": "capo di servizio e di ufficio tecnico, amministrativo, commerciale (vendita o acquisti), marketing, legale; gestore o gerente di negozio, di filiale [...] capo di reparto o settore anche se non addetto ad operazioni di vendita [...] Al personale preposto alla direzione tecnica o amministrativa dell’azienda o di un reparto di essa con la diretta responsabilità dell’andamento dei servizi - e cioè i gerenti, i direttori tecnici o amministrativi, i capi ufficio ed i capi reparto [...] non è dovuto alcun compenso speciale salvo per i servizi di notte o nei giorni festivi [...] la sola maggiorazione del 30% [...] per le ore prestate di domenica"
+            },
+            "transformation": "The managers art. 149 names, at the levels where art. 115 places them: the capo ufficio and the gerente at level 1, the capo reparto at level 2. The caller states the duties with the role preposto_direzione (Employment.roles); without the roles the overtime is that of any worker, with a notice. OT_DIURNO_PREPOSTI and OT_DIURNO_EXTRA_PREPOSTI pay nothing for the weekday hours, before and past the 48th; OT_DOMENICA_PREPOSTI the 30% without the hour; the holiday (hour and 30%) and night (hour and 50%) overtime are those of the other levels. DECLARED READING: the clause names duties and no level; a manager placed at a lower level has no band here and keeps the ordinary overtime (general criterion of 2026-12-06, worker-favourable). The FIMAA agreement of the agenti immobiliari has its own art. 8 with no exception for the managers: their bands stay, as for the quadri.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:30:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-commercio-confcommercio-managers-overtime"
+            }
+          },
+          "levels": [
+            "1",
+            "2"
+          ],
+          "hour_paid": false,
+          "role": "preposto_direzione",
+          "hour_threshold_per_week": 48
         },
         {
           "code": "OT_SUPPLEMENTARE_PT",
@@ -9507,17 +9655,18 @@
             "section": "Protocollo aggiuntivo 1 - Operatori di vendita - Art. 22, point 3",
             "quote": "multa in misura non eccedente l’importo di mezza giornata di retribuzione"
           },
-          "transformation": "Half of one day of pay: the monthly pay of the hourly base (fisso, scatti, contingenza, third element and individual elements) over the 26 of art. 214, the day an unjustified absence is deducted at. The commissions, which art. 15 counts in the retribuzione as a twelve-month average, are not in it. The four hours of art. 7 c. 4 L. 300/1970 still hold: the lower of the two caps applies. The fines of an unjustified absence are those of art. 7 ('Fermo restando quanto previsto dal precedente art. 7 per le assenze ingiustificate').",
+          "transformation": "Half of one day of pay: the monthly pay of the hourly base (fisso, scatti, contingenza, third element and individual elements) over the 26 of art. 214, the day an unjustified absence is deducted at. For an operatore paid by commission too the day holds the average of the commissions of the twelve months before (HourlyTerms.commission): art. 15 of the protocol (PDF p. 503), 'per retribuzione si intende la media mensile dei guadagni globali percepiti nei dodici mesi precedenti'. Both caps, of art. 22 and of art. 7, are a share of that retribuzione. The four hours of art. 7 c. 4 L. 300/1970 still hold: the lower of the two caps applies. The fines of an unjustified absence are those of art. 7 ('Fermo restando quanto previsto dal precedente art. 7 per le assenze ingiustificate').",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-22T19:00:00Z",
+            "extraction_timestamp": "2026-12-24T12:00:00Z",
             "effective_from": "2024-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T19:00:00Z",
+            "verified_at": "2026-12-24T12:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-22-ai-commercio-sales-operators-fine-diaria"
-          }
+            "review_id": "2026-12-24-ai-commercio-managers-dues-fine"
+          },
+          "note": "DECLARED READING: the day of pay of arts. 7 and 22 holds the commissions, because art. 15 defines the retribuzione with no limit. The other reading leaves them out: OV1 without the third element and with 1,000.00 of average commissions, 33.02 and 6.60 and not 40.88 (the limit of the law) and 10.45. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
         }
       },
       {
@@ -9711,6 +9860,34 @@
           "verified_at": "2026-12-23T11:38:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-commercio-end-of-employment"
+        }
+      }
+    },
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "57",
+          "section": "Art. 35 - Trattenuta contributi sindacali",
+          "quote": "La lettera di delega conterrà l’indicazione dell’ammontare del contributo da trattenere e l’Organizzazione Sindacale a cui l’azienda dovrà versarlo."
+        },
+        "transformation": "The CCNL sets no share: the delegation states the amount, which the caller gives (Employment.union_dues_amount), from its first month (union_dues_from); without the amount the run asks for it. DECLARED READING: the clause does not say on how many payments; the amount is withheld on the twelve monthly payslips. The other reading withholds it on the tredicesima and the quattordicesima too, twice more a year.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T22:30:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T22:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-commercio-confcommercio-union-dues"
         }
       }
     }
@@ -11949,6 +12126,48 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-commercio-confcommercio-managers-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The overtime of the managers below quadro: arts. 115 and 149 (p. 110-111, 179).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The gerenti, capi ufficio and capi reparto of levels 1 and 2 had the weekday overtime and the Sunday hour the clause does not owe them."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-confcommercio-union-dues",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The union dues: Art. 35 - Trattenuta contributi sindacali (p. 57).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.union_dues"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "A signed delegation withheld nothing and the run did not say so."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-commercio-denied-sickness-suspension",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -12203,6 +12422,58 @@
           "Part 7 finds ambiguous whether every Sunday is a 'giorno festivo' for the overtime of the estate agents: 30%, or 15% if not. The file takes 30%, because L. 260/1949 art. 2 counts the Sundays among the giorni festivi.",
           "Part 8: 'in un anno solare' of art. 190 is 365 days and not the year from 1 January; an illness from 1 September 2025 reaches the 180th day on 27 February 2026, and after 180 days from 16 June 2025 a sick day on 15 June 2026 is the 181st. It leaves open how a later year opens, and whether the ruling reaches art. 89: both declared in the note.",
           "The holiday in a suspension: confirms nothing is owed in an unjustified absence or in another absence imputable to the worker; leans against the exclusion of the 4 November, declared in the note with 71.46."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-commercio-managers-dues-fine",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 7, 15 and 22 of the protocol of the operatori di vendita (PDF pp. 495, 503 and 505): the pay the caps of the fines are a share of.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.fine_caps"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Wrong: the caps left out the commissions, which art. 15 counts in the retribuzione as the average of twelve months."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-commercio-managers-dues-fine-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 35, 115 and 149 (PDF pp. 57, 110-111 and 179) and arts. 7, 15 and 22 of the protocol of the operatori di vendita (pp. 495, 503 and 505), read blind on the page images: the prompt asked open questions and showed no value of the file.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.union_dues",
+          "work_rules.fine_caps"
+        ],
+        "rechecks": [
+          "2026-12-23-ai-commercio-confcommercio-managers-overtime",
+          "2026-12-23-ai-commercio-confcommercio-union-dues",
+          "2026-12-24-ai-commercio-managers-dues-fine"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Art. 149: the managers have no special pay outside the normal hours; on Sunday the 30% alone; on holidays and at night the hour with 30% and 50%, as the other workers.",
+          "Art. 115: the gerente and the capo ufficio are at level 1, the capo reparto at level 2. The technical and administrative directors of art. 149 are not named there: the caller states the role.",
+          "Art. 35: the letter of the worker states the amount and the union; silent on the first month and on the number of payments, which the file declares as a reading.",
+          "Arts. 7 and 22: a tenth of a day of pay and half a day. Whether they hold the commissions of art. 15 is not said in so many words: the reader finds yes better supported ('per retribuzione si intende', with no limit). The other reading leaves them out: OV1 with 1,000.00 of average commissions, 33.02 and 6.60 and not 40.88 and 10.45."
         ]
       }
     ],

@@ -13,16 +13,17 @@ integrativa di quella a carico dell'INPS [...] in modo da raggiungere
 complessivamente il 100% (cento per cento) della quota giornaliera della
 retribuzione di fatto".
 
-Level IV at 1,823.00 a month in 2026.
+Level IV at 1,823.00 a month in 2026: paga base 1,257.46, contingenza 524.22 and
+two scatti 41.32, each rounded to the cent on its own.
 
 - April has 22 days from Monday to Friday.  The first 90 days are the last pay
   with its ratei of the 13th and 14th, by the calendar day: 22 x 1,823.00 x
   14 / 12 / 30 = 1,559.68.  From the 91st the employer pays the current pay,
-  22 x 1,823.00 / 26 = 1,542.54.
-- 2 June, a Tuesday: the quota is 1,823.00 / 26 = 70.12.
+  22 / 26 of it: 1,064.00 + 443.57 + 34.96 = 1,542.53.
+- 2 June, a Tuesday: the quota is 48.36 + 20.16 + 1.59 = 70.11.
   In the maternity INPS pays 1,701.47 for the 30 days, 56.72 a day, already
-  above the net pay: no ordinary top-up, and 70.12 - 56.72 = 13.40 for the
-  holiday.  In the optional leave INPS pays 638.05, 21.27 a day: 48.85.
+  above the net pay: no ordinary top-up, and 70.11 - 56.72 = 13.39 for the
+  holiday.  In the optional leave INPS pays 638.05, 21.27 a day: 48.84.
 """
 
 from __future__ import annotations
@@ -59,7 +60,7 @@ _PARENTAL = ParentalLeaveEvent(
     ("before", "kind", "amount"),
     [
         (0, "maternity_item", "1559.68"),
-        (90, "absence_integration_item", "1542.54"),
+        (90, "absence_integration_item", "1542.53"),
     ],
     ids=["first-90", "further-90"],
 )
@@ -109,10 +110,10 @@ def test_the_maternity_top_up_of_art_201() -> None:
 
 @pytest.mark.census("terziario-confesercenti")
 def test_the_last_month_of_the_five() -> None:
-    """Leave from 10 January to 10 June 2026: nine paid days, 15.46.
+    """Leave from 10 January to 10 June 2026: nine paid days, 15.44.
 
-    The five calendar months end on 9 June; 150 days ended on 8 June and paid
-    15.20.
+    The five calendar months end on 9 June; 150 days ended on 8 June, a day of
+    pay less.
     """
     result = commercio_run(
         MaternityLeaveEvent(date(2026, 1, 10), date(2026, 6, 10)),
@@ -123,13 +124,13 @@ def test_the_last_month_of_the_five() -> None:
     )
     employer = [i.amount for i in result.pay_items if i.item_id.endswith("_intg")]
 
-    assert employer == [Decimal("15.46")]
+    assert employer == [Decimal("15.44")]
 
 
 @pytest.mark.census("terziario-confesercenti")
 @pytest.mark.parametrize(
     ("leave", "top_up"),
-    [(_MATERNITY, "13.40"), (_PARENTAL, "48.85")],
+    [(_MATERNITY, "13.39"), (_PARENTAL, "48.84")],
     ids=["compulsory", "optional"],
 )
 def test_the_holidays_of_art_204(

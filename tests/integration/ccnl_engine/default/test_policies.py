@@ -310,6 +310,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/fund/health/test_opt_in.py shows its "
         "missing_fact"
     ),
+    "Employment.union_dues_amount": (
+        "read only under a signed delegation of a CCNL that sets no share "
+        "(Commercio, Terziario Confesercenti, DMO), which no registry pair "
+        "states; tests/knowledge/ccnl_engine/personal_withholding/"
+        "test_delegated_union_dues_text.py shows its missing_fact"
+    ),
     "Employment.funds_joined_before": (
         "read only for a fee owed at the first enrolment in a fund, by a worker "
         "hired in the month of the run, which no registry pair states; "

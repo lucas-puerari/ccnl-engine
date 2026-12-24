@@ -71,12 +71,15 @@ pytestmark = pytest.mark.census("commercio-confcommercio")
 
 _END = date(2026, 3, 31)
 _ACT = date(2026, 3, 1)
+_COMMERCIO = "commercio-confcommercio"
 _NO_SALES = CommissionFacts(twelve_month_average=Decimal(0))
 
 
-def _employment(period: EmploymentPeriod, level: str = "4") -> Employment:
+def _employment(
+    period: EmploymentPeriod, level: str = "4", ccnl_id: str = _COMMERCIO
+) -> Employment:
     return Employment(
-        ccnl_id="commercio-confcommercio",
+        ccnl_id=ccnl_id,
         level_code=level,
         contract_type=Permanent(),
         seniority=SeniorityFact.since(
@@ -88,12 +91,21 @@ def _employment(period: EmploymentPeriod, level: str = "4") -> Employment:
     )
 
 
-def notice(hired: date, months: int | None, *, resigned: bool = False) -> Decimal:
+def notice(
+    hired: date,
+    months: int | None,
+    *,
+    resigned: bool = False,
+    employment: tuple[str, str] = (_COMMERCIO, "4"),
+) -> Decimal:
     """Return the notice indemnity of an end on 31 March 2026.
+
+    ``employment`` is the CCNL and the level.
 
     Returns:
         What the employer owes, or the worker who resigns.
     """
+    ccnl_id, level = employment
     cause = TerminationCause.RESIGNATION if resigned else TerminationCause.DISMISSAL
     act = NoticeIndemnityEvent(
         _END,
@@ -105,7 +117,9 @@ def notice(hired: date, months: int | None, *, resigned: bool = False) -> Decima
             run=PayrollRun.regular(2026, 3),
             payment_date=date(2026, 3, 27),
             employment=_employment(
-                EmploymentPeriod(hired, _END, ended_by=cause, just_cause=False)
+                EmploymentPeriod(hired, _END, ended_by=cause, just_cause=False),
+                level,
+                ccnl_id,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
             facts=PeriodFacts(events=(act,)),
@@ -221,7 +235,10 @@ def test_a_late_tfr_without_the_rate_has_a_notice(paid_on: date, notices: int) -
 
 
 def extra_month(
-    hired: date, kind: str, events: tuple[WorkEvent, ...] | None = None
+    hired: date,
+    kind: str,
+    events: tuple[WorkEvent, ...] | None = None,
+    ccnl_id: str = _COMMERCIO,
 ) -> Decimal:
     """Return the base pay of an extra month of 2026 of level OV1.
 
@@ -237,7 +254,7 @@ def extra_month(
     year = ENGINE.calculate_competence_year(
         CompetenceYearPlan(
             year=2026,
-            employment=_employment(EmploymentPeriod(hired), "OV1"),
+            employment=_employment(EmploymentPeriod(hired), "OV1", ccnl_id),
             employer=EMPLOYER,
             current_year=employment_only(),
             default_facts=PeriodFacts(commission=_NO_SALES),

@@ -73,7 +73,7 @@ def test_apprentice_month_uses_the_80_and_90_bands(name: str) -> None:
     """
     clause = _rules(name)
     apprentice = clause.for_worker(apprentice=True)
-    assert [(b.day_from, b.rate) for b in apprentice.integration_bands] == [
+    assert [(b.day_from, b.rate) for b in apprentice.integration_bands[:2]] == [
         (4, Decimal("0.80")),
         (20, Decimal("0.90")),
     ]

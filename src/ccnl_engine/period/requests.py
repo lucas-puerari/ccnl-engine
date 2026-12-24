@@ -120,8 +120,7 @@ class PeriodCalculationRequest:
         presence_days: Days present at work in the month, ``site_presence_days``
             those at the work site; ``None`` means the count is missing, not zero.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
-        hourly_pay_elements: Additional hourly remuneration elements (permits,
-            a territorial extra rate), not monthly pay; ``None`` is unknown.
+        hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
         commission: Fixed part and averages of a worker paid by commission;
             ``agreed_diaria_*``, ``service_percentage_*``: PeriodFacts.
         category: Worker category declared on the employment.  ``None``
@@ -159,14 +158,13 @@ class PeriodCalculationRequest:
             and the closing state keeps them in ``PeriodState.uncomputed_runs``.
         tfr_fund: TFR fund on 31 December before; ``tfr_treasury_fund``: to Tesoreria.
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
-        una_tantum_reduced_months: Full-time months of an una tantum period
-            lost to absences, part time and reduced hours; ``None`` unknown.
+        una_tantum_reduced_months: Full-time months of an una tantum period lost.
         elastic_clause_allowance: Yearly allowance in place of clause premiums.
         prior_extra_month_amount: Extra monthly pay already received beyond
             the thirteenth at entry, merit bonuses out; zero none, ``None`` unknown.
         erc_amount: Annual ERC of the CCNL grafici editoriali, if known;
             ``public_end_of_service`` the regime of a public employee.
-        union_dues_from: First month of the signed union delegation.
+        union_dues_from: First month of the union delegation, of ``union_dues_amount``.
         tax_returns: The 730-4 statements the payslips settle; the exemptions
             of the contributions and the other employment facts as on
             :class:`~ccnl_engine.employment.inputs.Employment`.
@@ -234,6 +232,7 @@ class PeriodCalculationRequest:
     public_end_of_service: PublicEndOfService | None = None
     personal_withholdings: tuple[PersonalWithholding, ...] = ()
     union_dues_from: date | None = None
+    union_dues_amount: Decimal | None = None
     tax_returns: tuple[Form730Settlement, ...] = ()
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None
@@ -259,6 +258,7 @@ class PeriodCalculationRequest:
             "holiday_company_offset",
             "una_tantum_reduced_months",
             "elastic_clause_allowance",
+            "union_dues_amount",
         ):
             require_decimal(
                 getattr(self, name),
