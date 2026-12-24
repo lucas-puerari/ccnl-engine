@@ -1044,6 +1044,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1375,6 +1376,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1706,6 +1708,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2038,6 +2041,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2369,6 +2373,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2700,6 +2705,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3207,6 +3213,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3673,6 +3680,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4004,6 +4012,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4336,6 +4345,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4777,6 +4787,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5216,6 +5227,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5658,6 +5670,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6097,6 +6110,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6539,6 +6553,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6978,6 +6993,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7324,7 +7340,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "6ccad981456a004e7bafd0fbb918b379b92979064e90f257ce53d23add614385",
+    "source_hash": "225f242c68bd0dbc7c0b303d559a6d4118fd30124410b38a9eadf7e56f4bc091",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8651,7 +8667,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf, sha256 3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440)."
       }
     },
     "capability_basis": {
@@ -9490,6 +9506,28 @@
         "findings": [
           "The top-up ended on the 179th day after the injury: 'dal 1° giorno di assenza e fino al 180° giorno' covers the 180th.",
           "RSA Aiop, with the same words, ends after the 180th day too."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-cooperative-sociali-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "Art. 81 (p. 111): who 'effettua normalmente maneggio di denaro con onere per errori'. The job lists of art. 47 name no cashier and no job that takes money, at any category.",
+          "At the levels A1, A2, B, C1, C2, C3, D1, D2, D3, E1, E2, E2Q, F1, F1Q, F2, F2Q a run without the roles has a notice in place of a block. No amount changes."
         ]
       },
       {

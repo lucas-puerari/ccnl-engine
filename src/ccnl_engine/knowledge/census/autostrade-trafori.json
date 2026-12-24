@@ -585,11 +585,15 @@
         "section": "Art. 35 c. 1"
       },
       "discriminant": "shift_divisor_170",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#parameters.hourly_divisor",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Hourly-divisor engine reads bundle value 167 for all employees; Art. 35 requires 170 for shift workers. Add shift-specific 170 and extra-month shares in overtime base, and collect exact autostrade-trafori shift/non-shift overtime tests (loader test_i192_hourly_divisor only checks 167)."
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.time_supplements.hourly_variants",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_overtime_hour_of_autostrade[off-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_overtime_hour_of_autostrade[on-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_overtime_hour_of_autostrade[part-time]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_childcare_grandparent_2027",
