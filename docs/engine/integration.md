@@ -49,6 +49,7 @@ decided:
 | `EmploymentPeriod.uninterrupted_service_started_on` | service uninterrupted since the hire | a conventional seniority or a break |
 | `SeniorityFact.career_months` | the service months | a career-gated allowance or loyalty award |
 | `EmployerProfile.patron_saint_day` | no local holiday | sickness or leave across the patron saint's day, and a CCNL that pays it on a Sunday (the run then gives a notice) |
+| `PeriodFacts.holidays_as_permit` | each holiday on a Sunday paid | the worker takes one as a paid permit where the CCNL gives the choice (Cooperative sociali, 4 November; FISM; Formazione professionale) |
 | `EmployerProfile.flexibility_programme_month` | calendar-year permits | a programme of flexibility |
 | `FixedTerm.peak_period` | not a peak-period contract | a fixed term under a CCNL that spares them (Pubblici esercizi art. 114 c. 5) |
 
