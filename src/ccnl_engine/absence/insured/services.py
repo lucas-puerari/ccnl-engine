@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.compensation.hourly.absence.rules import absence_terms, contract_week
 from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
-from ccnl_engine.employment.full_time.rules import part_time_ratio
+from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
 from ccnl_engine.sickness.services import sickness_terms
@@ -276,7 +276,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         injury_by_category=_injury_by_category(work),
         sector=ccnl.meta.tax_sector,
         monthly_payments=sick.monthly_payments,
-        vertical=ctx.request.work_pattern is not None,
+        vertical=is_vertical(ctx.request.work_pattern, ctx.request.full_time_week_days),
         employer=ctx.request.employer,
         paid_by_the_hour=sick.paid_by_the_hour,
         absence=absence_terms(ctx),

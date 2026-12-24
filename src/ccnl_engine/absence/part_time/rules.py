@@ -9,8 +9,12 @@ the hourly quota or the proportion of the clauses, and there it is the reading
 of the engine, declared with the amount of the other one in the files read for it.
 
 A vertical part-timer works fewer days, each worth more: his day is refused
-when the pattern is stated (:mod:`~ccnl_engine.absence.unit.rules`).  When none
-is, the day is taken as horizontal and :func:`absence_notices` says so.
+when the pattern is stated (:mod:`~ccnl_engine.absence.unit.rules`).  A pattern
+with hours on every day of the full-time week is that of a horizontal part time
+(:func:`~ccnl_engine.employment.full_time.rules.is_vertical`), also when they are
+uneven: a long day and a short one deduct the same quota, as for a full-timer.
+When none is stated, the day is taken as horizontal and :func:`absence_notices`
+says so.
 """
 
 from __future__ import annotations
@@ -57,19 +61,21 @@ def absence_notices(
 
     Returns:
         The notice of the month on the days stated, and that of a part-timer
-        whose days deduct a daily quota: with a pattern they are refused, so
-        none is stated.
+        without a pattern whose days deduct a daily quota.
     """
     found = terms.deduction
     notices = () if found is None or found.notice is None else (found.notice,)
-    if not terms.part_time or not _by_the_day(event, terms):
+    if not terms.part_time or terms.pattern is not None:
+        return notices
+    if not _by_the_day(event, terms):
         return notices
     message = (
         f"the absence from {event.event_date} deducts {event.working_days} daily "
         "quotas of the pay at the hours of the worker, as for a horizontal part "
         "time on the days of the full-time week, and no work pattern is stated: a "
-        "day of a vertical or mixed part time is worth more; for one state "
-        "Employment.work_pattern, and the rate in AbsenceEvent.hourly_rate"
+        "day of a vertical or mixed part time is worth more; state the hours of "
+        "each weekday in Employment.work_pattern (WorkPattern.weekday_hours), and "
+        "for such a part time the rate in AbsenceEvent.hourly_rate"
     )
     issue = CalculationIssue(
         code=DAY_TAKEN_AS_HORIZONTAL,

@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.seasonal.rules import seasonal_worker
+from ccnl_engine.employment.full_time.rules import is_vertical
 from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.working_time.inputs import (
     HolidayWorkEvent,
@@ -157,7 +158,9 @@ class CCNLOvertimeBands:
         ).placing(
             ctx.request.events, ctx.request.weekly_rest_day, _week_left(ctx.request)
         )
-        bands = replace(bands, patterned=ctx.request.work_pattern is not None)
+        request = ctx.request
+        vertical = is_vertical(request.work_pattern, request.full_time_week_days)
+        bands = replace(bands, patterned=vertical)
         rules = ctx.contract.ccnl.work_rules
         supplements = None if rules is None else rules.time_supplements
         if supplements is None:
