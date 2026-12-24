@@ -4500,7 +4500,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "73af9f67a3d53dc54c5c2d3fd782ea9b24dcce0306ba875581f2d4138a6a265e",
+    "source_hash": "25365b4bde8088084d763713cb294bb2b267dc3e48a366b4803660b55b12c900",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14958,22 +14958,27 @@
             "published_on": "2024-03-01",
             "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
           },
-          "page": "117",
-          "section": "Art. 51 lett. A - Mensilizzazione b)",
-          "quote": "dell’orario contrattuale, saranno calcolate dividendo per 173 la retribuzione mensile e da"
+          "page": "116-117",
+          "section": "Art. 51 Lettera A, Trattamento Economico Minimo and Mensilizzazione b)",
+          "quote": "il T.E.M. si compone: a) Minimi Tabellari (paga base); b) Ex indennità di contingenza (art. 52); c) E.D.R. (art.52). [...] La retribuzione normale ai lavoratori sarà corrisposta in misura mensile sulla base della tabella di cui sopra ed eventuali elementi retributivi accessori. [...] b) le quote relative alle ore normali non lavorate o comunque non retribuibili nell’ambito dell’orario contrattuale, saranno calcolate dividendo per 173 la retribuzione mensile e da questa detratte."
         },
-        "transformation": "Unworked normal hours are deducted at the monthly pay divided by 173; a day is 8 hours of the 40-hour week on 5 days (Art. 30).",
+        "transformation": "Unworked normal hours are deducted at the monthly pay divided by 173; a day is 8 hours of the 40-hour week on 5 days (Art. 30). The monthly pay is the table and the accessory elements: the EDR and the monthly allowance of the quadri are in, although art. 31 (p. 85) leaves them out of the overtime premiums. Out (base_excluded): the IAR, which \"incide esclusivamente su tredicesima, quattordicesima e T.F.R.\" (p. 118; 3.95 for a day at level 3); the element of art. 51 bis, which has no effect on any institute (p. 119); the premio di campagna of art. 51 ter (p. 120), a fixed monthly sum whose clause is silent on absences. Our reading for the last one: the other deducts 3.73 more for a day at level 3.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-13T07:32:46Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:32:06Z",
           "effective_from": "2023-12-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-13T07:32:46Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:32:06Z",
           "verification_status": "verified",
-          "review_id": "2026-10-13-ai-production"
+          "review_id": "2026-12-24-ai-alimentari-federalimentare-absence-base"
         }
-      }
+      },
+      "base_excluded": [
+        "IAR",
+        "MANCATA_CONTRATTAZIONE",
+        "PREMIO_CAMPAGNA"
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -17113,6 +17118,28 @@
         "findings": [
           "The clause says five months and the file counted 150 days: the top-up ended up to three days early.",
           "The page of the clause is PDF p. 107: the file gave the printed one, 106."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-alimentari-federalimentare-absence-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The pay an unpaid absence divides, apart from the base of the overtime premiums.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          }
+        ],
+        "findings": [
+          "Art. 51 lettera A b) (p. 117) divides \"la retribuzione mensile\" by 173, made of the table and of the accessory elements (pp. 116-117, page images). The quota of an absence took the base of the overtime premiums of art. 31, which has neither the EDR nor the allowance of the quadri. Both are now in; the IAR, the element of art. 51 bis and the premio di campagna stay out.",
+          "Level 3 with increments, one day in March 2026: 103.30 before, 103.77 now. Quadro 1S: 165.26 before, 170.36 now."
         ]
       }
     ],
