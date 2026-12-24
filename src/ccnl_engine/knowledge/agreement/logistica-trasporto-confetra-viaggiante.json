@@ -10675,7 +10675,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "ec79ba712e3217684efb992304a488eaa3a4c15ee9446f399673a7a1a38c86e6",
+    "source_hash": "2585f2b29f4010a737ee560ce3bbca91332e875a1eeec2100a5016a417e32675",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15176,6 +15176,159 @@
         ],
         "findings": [
           "The hours of training outside the working time had no band and could only be stated as overtime at 30%."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-viaggiante-blind-reading",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The testo unico (PDF pages 15-117, those of the clauses encoded), the Priamo note and the FSBA regulation, on the page images alone, in four parts.",
+        "independence": "separate_model",
+        "checked": [
+          "entry_pay",
+          "levels[*].fixed_allowances[INDENNITA_MENSA_SEZIONE_SECONDA]",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO]",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO_SEZIONE_SECONDA]",
+          "levels[I110].transition_to",
+          "levels[L110].transition_to",
+          "levels[L116].transition_to",
+          "levels[].fixed_allowances[EDR_2021].indemnity_relevant",
+          "parameters.employer_funds",
+          "parameters.employer_options.patron_permits",
+          "parameters.fourteenth_payment_day",
+          "parameters.health_funds.ebna",
+          "parameters.health_funds[ebilog]",
+          "parameters.health_funds[sanilog]",
+          "parameters.hourly_divisor",
+          "parameters.seniority_increments.counted_after",
+          "parameters.seniority_increments.frozen_cohort",
+          "parameters.thirteenth_payment_day",
+          "work_rules.absence_rules",
+          "work_rules.damage_charge",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.holiday.provenance",
+          "work_rules.insured_absence.legacy_section_injury.holiday.provenance",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.insured_absence.maternity",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules.termination",
+          "work_rules.leave_rules.termination.provenance",
+          "work_rules.legacy_section_absence_rules",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.cumulation.fixed_term_whole",
+          "work_rules.sickness_rules.holiday.provenance",
+          "work_rules.study_permits",
+          "work_rules.subsector_rules.artigianato.monthly_extra_months",
+          "work_rules.subsector_rules.artigianato.notice",
+          "work_rules.subsector_rules.artigianato.other_entry_pay",
+          "work_rules.subsector_rules.cooperazione_soci.accrual_by_hour",
+          "work_rules.subsector_rules.cooperazione_soci.injury_rules",
+          "work_rules.subsector_rules.cooperazione_soci.sickness_rules",
+          "work_rules.sunday_holidays.excluded",
+          "work_rules.sunday_holidays.legacy_section.excluded",
+          "work_rules.supplement_tfr",
+          "work_rules.supplement_tfr.second_level_bonus",
+          "work_rules.thermal_cure",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.normal_week",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_AUMENTO]",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_COLLOCAZIONE]",
+          "work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.supplementary_excess",
+          "work_rules.travel",
+          "work_rules.travel_allowance",
+          "work_rules.travel_allowance.relocation_share",
+          "work_rules.travel_allowance.trip_agreement"
+        ],
+        "rechecks": [
+          "2026-12-16-ai-logistica-viaggiante-notice",
+          "2026-12-16-ai-logistica-viaggiante-extra-month-days",
+          "2026-12-18-ai-logistica-sanilog-apprentices",
+          "2026-12-18-ai-logistica-travel-six-hours",
+          "2026-12-18-ai-logistica-part-time",
+          "2026-12-18-ai-logistica-travelling-maternity",
+          "2026-12-19-ai-logistica-rider-steps",
+          "2026-12-22-ai-logistica-trasporto-confetra-viaggiante-priamo-fund",
+          "2026-12-22-ai-logistica-viaggiante-edr-2021-indemnities",
+          "2026-12-22-ai-logistica-viaggiante-indemnity-share",
+          "2026-12-23-ai-logistica-viaggiante-injury-indemnity",
+          "2026-12-23-ai-logistica-viaggiante-cash-handling",
+          "2026-12-23-ai-logistica-viaggiante-section-leave-options",
+          "2026-12-23-ai-logistica-viaggiante-section-day",
+          "2026-12-23-ai-logistica-viaggiante-holiday-law",
+          "2026-12-23-ai-logistica-viaggiante-common-part",
+          "2026-12-23-ai-logistica-viaggiante-relocation",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-supplement-tfr",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-hours-of-absence",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-riders-travel",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-overtime-rates",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-contract-week",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-blind-comparison",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-craft-notice-marriage",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-damages",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bank-and-cures",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bonus-tfr",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-trips",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-ratei",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-training-hours"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          {
+            "url": "https://www.fondopriamo.it/cms/resource/1422/fondo-priamo-139-nota-informativa-integrale-cda-29102026(1).pdf",
+            "sha256": "97d9ae1b88f2d9265ef743fe05c3fd76bd97cc838f40fadb33eee26d1a94f182"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          }
+        ],
+        "findings": [
+          "The model answered 64 questions on the page images alone, without the data or our reasoning. Its answers were then compared with the data field by field: every number it reads on a page is the one in the data.",
+          "It leaves these points open, and the data hold our reading of each: the notice of a rider and of a driver of qualifica 1 (6 working days, as the operai); the pay past the paid months of an injury; the days before the first paid day of the second, third and fourth sickness event of a cooperative member; the days art. 5 L. 260/1949 gives to a worker paid by the month; what kind of worker the last sentence of art. 5 c. 5 on the probation covers.",
+          "The incentives of art. 4 bis bring forward the ROL and the ex festività: the page does not name the 4.5 days, which the data bring forward too as the reading better for the worker, declared in the note.",
+          "Art. 48 c. 5 prints five months of leave for gender violence. The split of three months on INPS and two on the employer comes from the law, not from the page.",
+          "Not seen on its pages: art. 55 c. 11, art. 32 B c. 1, art. 48 cc. 1-4. The entries of 18 December name parameters.pension_funds[PRIAMO] and work_rules.travel, now parameters.employer_funds and work_rules.travel_allowance: the comparison is on the present fields."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-recheck-tables",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The tables of the minimi and of the EPA, and of the EDR of 2021, PDF pages 80-83, every level and date, by script on the text layer with the values in view: not a blind reading. The values were written by another model, claude-opus-5-5.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances"
+        ],
+        "rechecks": [
+          "2026-12-19-ai-logistica-epa-apprentices"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "All 89 amounts of the two files agree, and so does the EDR of 2021 of every level (pp. 82-83). The EPA is paid whole to an apprentice: the tables of art. 57 (p. 75) reduce the minimo alone, as the blind reading of the same day says too."
         ]
       }
     ],
