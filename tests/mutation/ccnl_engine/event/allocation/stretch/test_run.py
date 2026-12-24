@@ -27,6 +27,7 @@ from ccnl_engine.event.allocation.stretch.services import MEAN_PAY
 from ccnl_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
+    ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
     MaternityLeaveEvent,
     MilitaryRecallEvent,
@@ -67,6 +68,8 @@ if TYPE_CHECKING:
 
 _FULL = WeeklyHours(Decimal(40))
 _HALF = WeeklyHours(Decimal(20))
+_COMMERCIO = "commercio-confcommercio"
+_LOGISTICA = "logistica-trasporto-confetra"
 type _Terms = tuple[str, WeeklyHours]
 _REDUCED = (("4", _FULL), ("4", _HALF))
 _RAISED = (("4", _HALF), ("4", _FULL))
@@ -233,8 +236,7 @@ def test_a_month_without_a_day_worked() -> None:
     assert noted[0].message == (
         "the pay changes inside the month: the days from 2026-11-01 to "
         "2026-11-15 are deducted and paid at the mean pay of the month, not each "
-        "at its own, because no day is worked or the leave has no pay from the "
-        "employer"
+        "at its own, because no day is worked"
     )
     assert noted[0].status is CalculationStatus.PROVISIONAL
     assert noted[0].cause is IssueCause.CONDITION
@@ -474,20 +476,69 @@ def test_the_hours_of_travel_of_a_trip(day: int, expected: str) -> None:
     assert _of(result, "0") == _amounts(expected)
 
 
-def test_a_leave_without_employer_pay_keeps_the_mean() -> None:
-    """Parental leave, five days: 264.41, a notice, and none for the sickness.
+@pytest.mark.parametrize(
+    ("first", "last", "terms", "expected"),
+    [
+        (2, 6, _REDUCED, ("357.31", "289.02", "356.33")),
+        (23, 27, _REDUCED, ("178.66", "144.51", "178.16")),
+        (23, 27, _RAISED, ("357.31", "289.02", "356.33")),
+        (2, 14, _REDUCED, ("857.54", "751.46", "926.45")),
+    ],
+)
+def test_a_leave_without_employer_pay(
+    first: int, last: int, terms: tuple[_Terms, ...], expected: tuple[str, ...]
+) -> None:
+    """Parental at 80% and extraordinary leave, five days or thirteen, 71.461538 each.
 
-    The month bounds what such a leave deducts, and it is priced on the mean.
+    INPS pays a thirtieth of 1,858.00 x 14 / 12 a day, or a 365th of the pay
+    of fourteen months.
     """
-    result = _run(
-        _REDUCED,
-        SicknessEpisode("e", _day(23), _day(24)),
-        ParentalLeaveEvent(_day(2), _day(6), _BORN, _TAKEN),
-    )
-    noted = [i.capability for i in result.issues if i.code == MEAN_PAY]
+    parental = ParentalLeaveEvent(_day(first), _day(last), _BORN, _TAKEN)
+    extraordinary = ExtraordinaryLeaveEvent(_day(first), _day(last))
+    result, other = _run(terms, parental), _run(terms, extraordinary)
 
-    assert _of(result, "1_abs") == _amounts("264.41")
-    assert noted == ["parental_leave"]
+    assert _of(result, "0_abs", "0_inps") == _amounts(*expected[:2])
+    assert _of(other, "0_abs", "0_inps") == _amounts(expected[0], expected[2])
+    assert MEAN_PAY not in {i.code for i in (*result.issues, *other.issues)}
+
+
+def test_a_leave_without_employer_pay_across_the_change() -> None:
+    """9 to 20 November: six days at 71.461538 and five at 35.730769.
+
+    INPS pays seven days of the calendar and five.
+    """
+    result = _run(_REDUCED, ParentalLeaveEvent(_day(9), _day(20), _BORN, _TAKEN))
+
+    assert _items(result) == {
+        "0_abs": Decimal("428.77"),
+        "0_inps": Decimal("404.63"),
+        "0_from_16_abs": Decimal("178.66"),
+        "0_from_16_inps": Decimal("144.51"),
+    }
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "expected"), [(2, 14, "918.03"), (16, 27, "459.02")]
+)
+def test_a_long_leave_is_not_cut(first: int, last: int, expected: str) -> None:
+    """Logistica, level 3 from 40 to 20 hours: ten working days, 91.802273 each.
+
+    The eleven days left take 504.91, not eleven days at the mean of the month.
+    """
+    leave = ParentalLeaveEvent(_day(first), _day(last), _BORN, _TAKEN)
+    result = _run((("3", _FULL), ("3", _HALF)), leave, ccnl_id=_LOGISTICA)
+
+    assert _of(result, "0_abs") == _amounts(expected)
+
+
+def test_a_month_of_leave_takes_off_all_its_pay() -> None:
+    """The 1st to the 30th: the 1,374.92 of the month, at the mean, and a notice."""
+    result = _run(_REDUCED, ParentalLeaveEvent(_day(1), _day(30), _BORN, _TAKEN))
+
+    assert _of(result, "0_abs") == _amounts("1374.92")
+    assert [i.capability for i in result.issues if i.code == MEAN_PAY] == [
+        "parental_leave"
+    ]
 
 
 def test_a_month_of_one_pay() -> None:
@@ -606,8 +657,6 @@ def test_a_marriage_leave_across_the_change() -> None:
 _LEVEL_2 = (("4", _FULL), ("2", _FULL))
 _UP = (("3", _FULL), ("2", _FULL))
 _DOWN = (("2", _FULL), ("3", _FULL))
-_COMMERCIO = "commercio-confcommercio"
-_LOGISTICA = "logistica-trasporto-confetra"
 
 
 def _off(first: int, last: int) -> AbsenceEvent:
@@ -676,3 +725,20 @@ def test_an_absence_takes_the_rest_beside_a_sickness(
     result = _run(terms, sick, _off(16, 30), ccnl_id=ccnl_id)
 
     assert _of(result, "0_abs", "1") == _amounts(*expected)
+
+
+def test_the_days_worked_beside_an_absence_keep_their_quota() -> None:
+    """Calzaturiero, level 4 to 8: sick 2 to 12, absent 16 to 27, four days left.
+
+    2,288.74 less two days at 77.150385 and two at 97.917308 is 1,938.60, less
+    the 771.50 of ten sick days.  The 80 hours of the absence are worth more at
+    level 8, 1,212.31, and less at the mean of the month.
+    """
+    result = _run(
+        (("4", _FULL), ("8", _FULL)),
+        SicknessEpisode("s", _day(2), _day(12)),
+        _off(16, 27),
+        ccnl_id="calzaturiero-assocalzaturifici",
+    )
+
+    assert _of(result, "0_abs", "1") == _amounts("771.50", "1167.10")
