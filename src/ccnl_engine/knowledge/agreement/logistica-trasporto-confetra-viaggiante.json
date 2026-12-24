@@ -10051,7 +10051,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "bde1222100599e9ef500606e912f66474f68a905fa9c59cbc3ffcdb081826e65",
+    "source_hash": "83934d9461784ecff1f9022588893bbc231318622bba00f908efb917fa7dd856",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12129,6 +12129,119 @@
             }
           }
         }
+      },
+      "cooperazione_soci": {
+        "sickness_rules": {
+          "carenza_integration_rate": "1",
+          "full_pay_integration_rate": "1",
+          "max_duration_days": 913,
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 365,
+              "window_months": 30,
+              "cases_left_out": {
+                "convalescence_max_days": 7
+              }
+            }
+          ],
+          "event_pay": {
+            "events": [
+              {
+                "rate": "1",
+                "from_day": 1
+              },
+              {
+                "rate": "0.90",
+                "from_day": 2
+              },
+              {
+                "rate": "0.80",
+                "from_day": 3
+              },
+              {
+                "rate": "0.70",
+                "from_day": 4
+              }
+            ],
+            "year_days": 180,
+            "exempt_days": 240,
+            "normal_pay": true
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "100-101",
+              "section": "Sezione terza, Cooperazione, Art. 63 A cc. 11-15",
+              "quote": "per il primo evento un’integrazione dell’indennità a carico di INPS del 100% della retribuzione giornaliera di cui all’art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6, a partire dal primo giorno di malattia; per il secondo evento un’integrazione dell’indennità a carico di INPS del 90% [...] a partire dal secondo giorno di malattia; per il terzo evento [...] del 80% [...] a partire dal terzo giorno di malattia; a partire dal quarto evento [...] del 70% [...] a partire dal 4 giorno"
+            },
+            "transformation": "The section replaces art. 63 for the 'socio lavoratore' alone: the sub-sector cooperazione_soci states a member of a cooperative, whose other employees keep art. 63. The points 1, 2, 3, 4 and 6 of art. 61 c. 1 are the minimo, the scatti and the individual increases: the EPA and the EDR are not in the pay reached. Each rate is the pay the indemnity is brought up to, not a share added to it: added, the INPS share and 100% would pass the whole pay. The days before the first paid one are unpaid, INPS paying none of the first three. The whole INPS indemnity is set against the pay reached, as the text brings 'l'indennità' up to it; counted only for its part of the minimo and the scatti, as art. 63 A c. 14 does for the other employees, the reading better for the worker, would top a C3 ill for ten days from Monday 5 October 2026, on the first event, up by 220.61 in place of 174.40. The cases of c. 15 (hospital, day hospital, dialysis, the diseases of INPS circular 95/2016) are in full for 240 days and are neither an event of the year nor a day of the 180: 'il precedente comma non trova applicazione'. An illness over the new year keeps the number of the event it started as. The comporto leaves out the same diseases, the hospital stays, seven days of each convalescence and the days of a certified disability the caller states (cc. 12-13).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T02:43:53Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T02:43:53Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members"
+            }
+          }
+        },
+        "injury_rules": {
+          "waiting_shares": [
+            "1",
+            "0.90",
+            "0.90"
+          ],
+          "normal_pay": true,
+          "integration_bands": [
+            {
+              "day_from": 1,
+              "rate": "0.90"
+            },
+            {
+              "day_from": 5,
+              "rate": "1"
+            }
+          ],
+          "net_basis": false,
+          "advanced": true,
+          "whole_indemnity_kept": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "101",
+              "section": "Sezione terza, Cooperazione, Art. 63 B cc. 4-6",
+              "quote": "la Cooperativa anticipa al socio lavoratore assente per inabilità temporanea assoluta derivante da infortunio sul lavoro le indennità di infortunio a carico dell’INAIL e le integrerà, compresa la carenza, fino a raggiungere: per il primo giorno successivo a quello dell’infortunio, il 100 % della retribuzione giornaliera [...]; dal 2 al 4 giorno successivi a quello dell’infortunio; il 90% [...]; dal 5° giorno successivo a quello dell’infortunio alla fine dell’evento il 100%"
+            },
+            "transformation": "The section replaces art. 63 for the 'socio lavoratore' alone: the sub-sector cooperazione_soci states a member of a cooperative, whose other employees keep art. 63. The points 1, 2, 3, 4 and 6 of art. 61 c. 1 are the minimo, the scatti and the individual increases: the EPA and the EDR are not in the pay reached. The day of the injury is whole by the law (DPR 1124/1965 art. 73), the EPA with it. The INAIL indemnity of the days it pays in the month is set against the sum of the pay reached on them, as in art. 63 B; what INAIL pays above it stays with the worker (c. 6).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T02:43:53Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T02:43:53Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members"
+            }
+          }
+        }
       }
     }
   },
@@ -13465,6 +13578,29 @@
           "The reduced pay of a driver over 29 hired by a craft firm had no rule beside art. 11 ter.",
           "The notice a fixed-term worker of a craft firm owes had no rule: six days for an operaio who does not travel, twenty for the others.",
           "The seven days INPS owes on the marriage leave of an operaio were not offset: the employer bore the contributions of the whole month."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Cooperative section arts. 9, 11 and 63, PDF pages 97 to 101.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.cooperazione_soci.sickness_rules",
+          "work_rules.subsector_rules.cooperazione_soci.injury_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The sickness of a member of a cooperative was paid by art. 63: since 1 January 2025 it follows the number of the event in the calendar year.",
+          "The work injury of a member was paid by art. 63 B: the second, third and fourth day after it reach 90%."
         ]
       }
     ],

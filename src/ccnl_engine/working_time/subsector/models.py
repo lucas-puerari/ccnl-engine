@@ -43,6 +43,8 @@ class SubsectorRules(BaseModel):
             the sub-sector, in place of the CCNL's by category (Tessile-moda
             artigianato art. 118: the impiegati of the occhialeria to the
             recovery); empty to keep them.
+        injury_rules: Injury rules of every worker of the sub-sector, in
+            place of the CCNL's and of its legacy section's.
         hourly_divisor_by_category: Hourly divisor of the workers of a
             category, in place of the CCNL's.
         hourly_minimum_by_level: Directly quoted hourly minimums, not monthly
@@ -91,6 +93,7 @@ class SubsectorRules(BaseModel):
     injury_rules_by_category: dict[WorkerCategory, InjuryRules] = Field(
         default_factory=dict
     )
+    injury_rules: InjuryRules | None = None
     hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )

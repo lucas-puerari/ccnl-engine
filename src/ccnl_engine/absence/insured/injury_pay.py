@@ -18,6 +18,7 @@ from ccnl_engine.absence.insured.injury_integration import (
 )
 from ccnl_engine.absence.insured.payer.rules import advanced_part
 from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
+from ccnl_engine.absence.insured.waiting.rules import waiting_pay
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -67,11 +68,9 @@ def injury_pay(
     units, deduction = pay.deducted(after, last)
     waiting_end = injury_on + timedelta(days=rates.carenza_days)
     carenza_units, _ = pay.deducted(after, min(last, waiting_end))
-    carenza_rate = rates.carenza_rate
-    if rules is not None and rules.carenza_rate is not None:
-        carenza_rate = max(rules.carenza_rate, carenza_rate)
-    owed_waiting = pay.owed(after, min(last, waiting_end))
-    carenza = money(carenza_rate * owed_waiting)
+    waiting = after, min(last, waiting_end)
+    owed_waiting = pay.owed(*waiting)
+    carenza = money(waiting_pay(rules, rates.carenza_rate, pay, injury_on, waiting))
     indemnified_from = max(after, waiting_end + timedelta(days=1))
     daily = pay.monthly / hourly_divisor * weekly_hours / Decimal(rates.weekly_days)
     days = _days(indemnified_from, last)

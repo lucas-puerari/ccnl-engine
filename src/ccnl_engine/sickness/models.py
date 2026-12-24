@@ -52,7 +52,8 @@ class SicknessEpisode:
             Logistica, Art. 54 bis: a first prognosis of at least 7 days, a
             hospital stay, the listed diseases, a start not next to a
             non-working day, a worker the article does not name, or a company
-            without the check with the unions); ``None``
+            without the check with the unions, and for a member of a
+            cooperative, art. 63 A c. 15: a day hospital or dialysis); ``None``
             when not stated.  Read only by a CCNL that reduces short
             absences or the carenza by event, when the reduction could
             apply.

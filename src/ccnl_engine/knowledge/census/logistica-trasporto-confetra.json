@@ -1256,11 +1256,14 @@
         "section": "Cooperazione art. 63"
       },
       "discriminant": "cooperative_events",
-      "rule": "ccnl/logistica-trasporto-confetra:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.cooperazione_soci.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/cooperative_events per Cooperazione art. 63 (text 0 p. 101), including eligibility, formula and a collected variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_cooperative_sickness_text.py::test_the_events_of_the_year_of_an_operaio",
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_cooperative_sickness_text.py::test_a_hospital_stay_of_an_operaio"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sickness_legacy_warehouse_six_plus_six",
@@ -1665,11 +1668,13 @@
         "section": "Cooperazione art. 63"
       },
       "discriminant": "cooperative",
-      "rule": "ccnl/logistica-trasporto-confetra:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.cooperazione_soci.injury_rules",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/cooperative per Cooperazione art. 63 (text 0 p. 101), including eligibility, formula and a collected variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_cooperative_injury_text.py::test_the_injury_of_an_operaio"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "workplace_injury_inail_above_treatment",

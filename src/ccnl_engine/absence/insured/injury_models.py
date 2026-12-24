@@ -127,6 +127,10 @@ class InjuryRules(BaseModel):
     Attributes:
         carenza_rate: Share of the pay the employer pays for the days of
             the waiting period, ``None`` for the statutory 60%.
+        waiting_shares: That share on each day after the injury day, the last
+            for the rest, in place of ``carenza_rate``.
+        normal_pay: Whether those shares and the ``integration_bands`` are of
+            the minimum, the seniority and the individual increases alone.
         integration_rate: Share of the pay the employer tops the INAIL
             indemnity up to, ``None`` for no top-up.
         integration_bands: The top-up by day, in place of one
@@ -183,6 +187,8 @@ class InjuryRules(BaseModel):
     extra_months_withheld: bool = False
     whole_indemnity_kept: bool = False
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
+    waiting_shares: tuple[Decimal, ...] = ()
+    normal_pay: bool = False
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
     apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()
@@ -216,6 +222,9 @@ class InjuryRules(BaseModel):
                 "injury seniority bands replace the top-up, from 0 months up; "
                 f"got {starts}"
             )
+            raise ValueError(msg)
+        if self.waiting_shares and self.carenza_rate is not None:
+            msg = "the waiting days have a carenza_rate or waiting_shares, not both"
             raise ValueError(msg)
         self._check_extra_months()
         self._check_advance()

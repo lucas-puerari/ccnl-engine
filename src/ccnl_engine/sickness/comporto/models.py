@@ -17,6 +17,7 @@ from ccnl_engine.sickness.window.rules import (
 __all__ = [
     "ApprenticeWindow",
     "ComportoBand",
+    "ComportoCases",
     "ComportoExclusions",
     "ComportoWindow",
     "HospitalComportoRule",
@@ -147,6 +148,25 @@ class ComportoBand(BaseModel):
         return (day_after_months(first, self.comporto_months or 0) - first).days
 
 
+class ComportoCases(BaseModel):
+    """Cases a comporto leaves out whatever their length.
+
+    Logistica, cooperative section art. 63 A cc. 12-13 (p. 100): the diseases
+    of INPS circular 95/2016, the hospital stays, "certificati di
+    convalescenza post ospedaliera nella misura massima di 7 (sette) giorni"
+    and the illnesses of a certified disability
+    (``SicknessEpisode.excluded_comporto_days``).
+
+    Attributes:
+        convalescence_max_days: Days of each convalescence after a stay left
+            out, from its first one.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    convalescence_max_days: int = Field(ge=0)
+
+
 class ComportoWindow(ComportoBand):
     """Comporto summed over the sick days of the months that end on the day.
 
@@ -181,6 +201,7 @@ class ComportoWindow(ComportoBand):
             when an illness runs over it, its earlier days left in the arc
             before (maintainer decision of 2026-12-06, general criterion:
             worker-favourable reading; the texts are silent).
+        cases_left_out: Whole cases left out of the sum, if any.
         exclusions: Days left out of the sum up to a maximum each
             (Igiene ambientale art. 43 B cc. 3-4), if any.
         apprentice: The comporto of an apprentice
@@ -194,6 +215,7 @@ class ComportoWindow(ComportoBand):
     window_days: int | None = Field(default=None, ge=1)
     serious_window_months: int | None = Field(default=None, ge=1)
     anchored: bool = False
+    cases_left_out: ComportoCases | None = None
     exclusions: ComportoExclusions | None = None
     apprentice: ApprenticeWindow | None = None
 

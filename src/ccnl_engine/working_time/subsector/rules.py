@@ -284,4 +284,11 @@ def _own_work_rules(
         "absence_rules": absence,
         "leave_rules": None if flex is None else leave,
     }
-    return work.model_copy(update={k: v for k, v in own.items() if v is not None})
+    update: dict[str, object] = {k: v for k, v in own.items() if v is not None}
+    if rules.sickness_rules is not None:
+        update["legacy_section_sickness_rules"] = None
+    if rules.injury_rules is not None and work.insured_absence is not None:
+        update["insured_absence"] = work.insured_absence.model_copy(
+            update={"injury": rules.injury_rules, "legacy_section_injury": None}
+        )
+    return work.model_copy(update=update)

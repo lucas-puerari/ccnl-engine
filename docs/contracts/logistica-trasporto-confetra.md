@@ -145,6 +145,7 @@ minimo contrattuale.
 | 2026-12-24 | claude-opus-5-6 (ai) | Craft section, art. 5, PDF page 108. | corrected | The reduced pay of a hire over 29 by a craft firm, 85% to 95% of the minimo in the first five years, had no rule.<br>The clause was suspended for the contracts of 1 August 2023 to 31 March 2024: such a hire is refused the reduced pay. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Art. 70 and craft section, art. 1, PDF pages 92, 93 and 103-107. | corrected | The note of the EBNA said that the FSBA is not modelled: it is, as a solidarity fund.<br>Art. 70 c. 3: the 17% of the hours over the 40th of a week in the monthly shift programme of the section two had no rule and no census row. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Craft section art. 6 F and art. 20 cc. 7-8, PDF pages 43 and 110. | corrected | The notice a fixed-term worker of a craft firm owes had no rule: six days for an operaio who does not travel, twenty for the others.<br>The seven days INPS owes on the marriage leave of an operaio were not offset: the employer bore the contributions of the whole month. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Cooperative section arts. 9, 11 and 63, PDF pages 97 to 101. | corrected | The sickness of a member of a cooperative was paid by art. 63: since 1 January 2025 it follows the number of the event in the calendar year.<br>The work injury of a member was paid by art. 63 B: the second, third and fourth day after it reach 90%. |
 
 ## Salary table
 

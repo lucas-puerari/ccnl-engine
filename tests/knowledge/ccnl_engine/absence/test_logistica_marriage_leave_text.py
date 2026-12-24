@@ -88,7 +88,7 @@ def test_the_marriage_leave_the_employer_bears() -> None:
         ),
     ):
         assert paid(result, "_inps") == Decimal(0)
-        assert result.net_pay == plain.net_pay
+        assert result.period_net == plain.period_net
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
