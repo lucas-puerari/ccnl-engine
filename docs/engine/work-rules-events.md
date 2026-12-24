@@ -99,6 +99,14 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   `disability_permit_hours_underived`. The two daily hours of art. 33 cc. 2
   and 6 (and art. 42 c. 1 D.Lgs. 151/2001), to which art. 33 c. 4 applies
   the same artt. 43 and 44, are passed as `DisabilityPermitEvent.hours`;
+- the ten hours a year of L. 106/2025 art. 2 (`InsuredPermitKind.MEDICAL`), one event for each person
+  ill: INPS pays 66.66% of the average hour of the month before, `permit_base_pay` (circ. 152/2025);
+  the CCNL rule `medical_permit` tops it up. The illness and the ten hours over the year are not checked;
+- marriage leave (`InsuredPermitKind.MARRIAGE`, every day in `days`, passed to each run it touches):
+  with the CCNL rule `marriage_leave` INPS owes an operaio seven days (msg. 2951/2023), offset in the
+  run of the first day, and the employer the rest; an impiegato is paid whole by the employer. With
+  `net_basis` the allowance, free of contributions, stands for a higher gross pay. An employer without
+  the family-allowance contribution (CUAF) states no event;
 - daily rests of the first year of a child (D.Lgs. 151/2001 artt. 39-41:
   two rests of an hour a day, one under six hours of work, half an hour
   with a nursery of the employer, doubled for a multiple birth; the event

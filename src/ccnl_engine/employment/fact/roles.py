@@ -7,13 +7,23 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.element.supplement.rules import role_supplements
 from ccnl_engine.compensation.holiday_bonus.services import bonus_needs_roles
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from ccnl_engine.event.facade import (
+    HolidayWorkEvent,
+    NightShiftEvent,
+    OvertimeEvent,
+    PieceworkEvent,
+    ShiftWorkEvent,
+)
 
 if TYPE_CHECKING:
+    from ccnl_engine.event.types import WorkEvent
     from ccnl_engine.period.context.services import RunContext
 
 ROLES_FACT = "roles"
 #: Notice of an allowance of a role few workers hold, the roles not stated.
 UNCOMMON_ROLE_UNSTATED = "uncommon_role_unstated"
+#: Notice of premiums that may miss the minimum profit of a pieceworker.
+PIECEWORKER_ROLE_UNSTATED = "pieceworker_role_unstated"
 
 
 def roles_issue(ctx: RunContext) -> CalculationIssue | None:
@@ -120,5 +130,59 @@ def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
         status=CalculationStatus.PROVISIONAL,
         cause=IssueCause.CONDITION,
         fact=ROLES_FACT,
+        blocks=False,
+    )
+
+
+def _derived_premium(event: WorkEvent) -> bool:
+    """Return whether the run computes a premium of the hours of ``event``.
+
+    Returns:
+        ``False`` when the caller states the hourly rate or the amount.
+    """
+    if isinstance(event, OvertimeEvent):
+        return event.hourly_rate is None
+    premiums = (NightShiftEvent, HolidayWorkEvent, ShiftWorkEvent)
+    return isinstance(event, premiums) and event.supplement_amount is None
+
+
+def pieceworker_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of premiums in a month with hours of piecework.
+
+    The CCNL measures the premiums of who normally works by piecework on the
+    hour raised by the minimum profit, and the run reads that from a role.
+
+    Returns:
+        A notice that does not block when the run has both and does not state
+        the roles, else ``None``: roles stated, even as an empty set, answer
+        for a worker who takes piecework now and then.  ``None`` too when the
+        CCNL has no such rule or no minimum profit for the level.
+    """
+    work = ctx.contract.ccnl.work_rules
+    rules = None if work is None else work.piecework
+    if (
+        rules is None
+        or rules.premium_role is None
+        or ctx.request.roles is not None
+        or rules.minimum_of(ctx.contract.level.code) is None
+    ):
+        return None
+    events = ctx.request.events
+    if not any(isinstance(e, PieceworkEvent) for e in events) or not any(
+        _derived_premium(e) for e in events
+    ):
+        return None
+    return CalculationIssue(
+        code=PIECEWORKER_ROLE_UNSTATED,
+        capability="piecework",
+        message=(
+            "the month has hours of piecework and overtime, night, holiday or "
+            "shift premiums: for a worker who normally works by piecework the "
+            "CCNL measures them on the hour raised by the minimum profit, and "
+            f"the amounts shown do not; state {rules.premium_role!r} in "
+            "Employment.roles if it is the case, or an empty set if not"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        cause=IssueCause.CONDITION,
         blocks=False,
     )

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from ccnl_engine.event.facade import (
     AbsenceEvent,
+    AbsentTeammateEvent,
     ArrearsEvent,
     BilateralFundEvent,
     BoardLodgingEvent,
@@ -22,6 +23,7 @@ from ccnl_engine.event.facade import (
     HolidayWorkEvent,
     HolidayWorkKind,
     HourlyParentalLeaveEvent,
+    InsuredPermitKind,
     IntermittentAvailabilityEvent,
     LeaveBucket,
     LeaveHours,
@@ -38,6 +40,7 @@ from ccnl_engine.event.facade import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     PaternityLeaveEvent,
+    PieceworkEvent,
     PollingDutyEvent,
     PresenceWorkEvent,
     ShiftKind,
@@ -63,6 +66,7 @@ from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 
 __all__ = [
     "AbsenceEvent",
+    "AbsentTeammateEvent",
     "AgriculturalDays",
     "ArrearsEvent",
     "BilateralFundEvent",
@@ -80,6 +84,7 @@ __all__ = [
     "HolidayWorkKind",
     "HourlyParentalLeaveEvent",
     "InpsSicknessBase",
+    "InsuredPermitKind",
     "IntermittentAvailabilityEvent",
     "LeaveBucket",
     "LeaveHours",
@@ -97,6 +102,7 @@ __all__ = [
     "ParentalLeaveTaken",
     "PaternityLeaveEvent",
     "PeriodId",
+    "PieceworkEvent",
     "PollingDutyEvent",
     "PresenceWorkEvent",
     "SeriousIllnessKind",

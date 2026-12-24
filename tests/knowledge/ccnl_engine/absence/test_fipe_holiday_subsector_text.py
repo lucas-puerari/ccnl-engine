@@ -8,12 +8,13 @@ its own: "dovrà essere corrisposta una giornata di retribuzione contrattuale".
 Level 4 in November 2026: a day is 1,692.69 / 26 = 65.1035, 65.10; the 28% is
 65.1035 x 0.28 = 18.229, 18.23.  Sick from Sunday 1 to Wednesday 4 November, the
 fourth day after the three of the waiting period.  The base of INPS is 65.1035 +
-1,692.69 x 2 / 300 = 76.388, its 80% 61.11.
+1,692.69 x 2 / 300 = 76.388, its half 38.19 (art. 250 c. 1 a): "pari al 50 per
+cento della retribuzione per i giorni di malattia dal quarto al ventesimo").
 
-- Recognized: 61.11 + 18.23 = 79.34, more than the day: nothing to add.
+- Recognized: 38.19 + 18.23 = 56.42, less than the day: the employer pays 65.10 -
+  38.19 = 26.91.
 - Denied: 65.10, the employer alone.  Before, nothing.
-- Not stated: 61.11 and what the day still lacks, 65.10 - 61.11 = 3.99; the 28%
-  is left out as on the other days.
+- Not stated: the same 38.19 and 26.91, the day being above INPS and the 28%.
 """
 
 from __future__ import annotations
@@ -28,7 +29,7 @@ from ccnl_engine.inputs import WorkerCategory
 from tests.knowledge.ccnl_engine.fipe_cases import run
 
 #: The INPS indemnity of the day: the one amount that hangs on its rate.
-_INPS = Decimal("61.11")
+_INPS = Decimal("38.19")
 _DAY = Decimal("65.10")
 _SHARE = Decimal("18.23")
 _BASE = InpsSicknessBase(

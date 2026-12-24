@@ -1,0 +1,133 @@
+"""Medical permits and marriage leaves the CCNL or the facts leave open.
+
+Edilizia PMI has no rule on either.  An impiegato of level 1 in March 2026 has
+1,087.99 of minimo, 513.46 of contingenza and 10.33 of EDR: 1,611.78.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from ccnl_engine.absence.insured.issue.rules import NOT_MODELLED
+from ccnl_engine.absence.insured.permit.allowance.handlers import (
+    MARRIAGE_CATEGORY_UNKNOWN,
+    MEDICAL_HOURS_UNDERIVED,
+)
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.events import DisabilityPermitEvent, InsuredPermitKind, LeaveHours
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+from ccnl_engine.period.repositories import BundledKnowledgeRepository
+from tests.mutation.ccnl_engine.absence.insured.permit.test_handlers import (
+    NO_HOURLY_BASE,
+    NoHourlyBase,
+)
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.results import PeriodResult
+
+_HIRED = date(2025, 1, 1)
+_FEDERMECCANICA = ("metalmeccanico-federmeccanica", "C3")
+_MEDICAL = DisabilityPermitEvent(
+    (),
+    (LeaveHours(date(2026, 3, 3), Decimal(4)),),
+    kind=InsuredPermitKind.MEDICAL,
+)
+_MARRIAGE = DisabilityPermitEvent(
+    tuple(date(2026, 3, day) for day in range(2, 17)), kind=InsuredPermitKind.MARRIAGE
+)
+
+
+def _run(
+    event: DisabilityPermitEvent,
+    ccnl: tuple[str, str] = NO_HOURLY_BASE,
+    *,
+    category: WorkerCategory | None = WorkerCategory.IMPIEGATO,
+    repo: BundledKnowledgeRepository | None = None,
+) -> PeriodResult:
+    engine = PayrollEngine(repository=repo or BundledKnowledgeRepository())
+    return engine.calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id=ccnl[0],
+                level_code=ccnl[1],
+                category=category,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, None),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(events=(event,)),
+        )
+    )
+
+
+def _posted(result: PeriodResult) -> dict[str, Decimal]:
+    return {
+        i.item_id.rsplit("_", 1)[-1]: i.amount
+        for i in result.pay_items
+        if "_evt" in i.item_id
+    }
+
+
+def _codes(result: PeriodResult) -> set[str]:
+    return {issue.code for issue in result.issues}
+
+
+def test_a_medical_permit_without_a_rule_has_the_inps_share_alone() -> None:
+    """Four hours are 1,601.45 x 4 / 173 = 37.03, not topped up.
+
+    INPS: 1,611.78 / 30 and two extra months, 1,611.78 x 2 / 360, are 62.6803
+    a day; / 8 x 4 x 66.66% = 20.89.
+    """
+    result = _run(_MEDICAL)
+
+    assert _posted(result) == {
+        "abshours": Decimal("37.03"),
+        "inpshours": Decimal("20.89"),
+    }
+    assert NOT_MODELLED in _codes(result)
+
+
+def test_the_hours_of_an_unsourced_base_post_nothing() -> None:
+    """An hour with no sourced value is not deducted, and the run says so."""
+    result = _run(_MEDICAL, repo=NoHourlyBase())
+
+    assert _posted(result) == {}
+    assert MEDICAL_HOURS_UNDERIVED in _codes(result)
+
+
+def test_a_marriage_leave_without_a_rule_is_not_offset() -> None:
+    """The month is paid whole and the missing CCNL rule is declared."""
+    result = _run(_MARRIAGE)
+
+    assert _posted(result) == {}
+    assert NOT_MODELLED in _codes(result)
+
+
+def test_a_marriage_leave_asks_for_the_category() -> None:
+    """INPS owes the seven days to an operaio alone: none without it."""
+    result = _run(_MARRIAGE, _FEDERMECCANICA, category=None)
+
+    assert _posted(result) == {}
+    assert MARRIAGE_CATEGORY_UNKNOWN in _codes(result)

@@ -375,7 +375,7 @@
         "sources": [
           {
             "url": "https://www.gazzettaufficiale.it/eli/gu/2025/10/10/236/sg/pdf",
-            "sha256": "8a28793ab75e1c7aa626cb0e1240fc91bf87c78821c7b7d6c41d3f6661ec28b59a335b9"
+            "sha256": "8a28793ab75e1c7aa626cb0e1240fc91bf87c78821c7b7d6c41d3f7f2da5107a"
           }
         ],
         "findings": [
@@ -405,6 +405,28 @@
         ],
         "findings": [
           "The 2026 signed text supersedes the older source."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-istituzioni-servizi-socio-assistenziali-anaste-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The later agreement of 16 September 2026 is also in the window: its tranches are measured on the minimo before the first of the two."
         ]
       },
       {
@@ -650,7 +672,26 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-07-23",
+        "tables_from": "2025-08-01",
+        "source": {
+          "source_document": {
+            "document_id": "istituzioni-servizi-socio-assistenziali-anaste-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro ANASTE per il personale dipendente delle strutture territoriali 1° gennaio 2023 - 31 dicembre 2025 (Testo ufficiale, 3 novembre 2025, versione consolidata al verbale di accordo del 23 luglio 2025)",
+            "kind": "associazione",
+            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+            "published_on": "2025-11-03",
+            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+          },
+          "page": "55",
+          "section": "Art. 69, tabellare aggiornato, row 5; signed on 23 July 2025 (p. 3)",
+          "quote": "5 1.547,98 € 89,08 € 1.637,06 €"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3047,7 +3088,7 @@
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
     "verification_status": "verified",
-    "source_hash": "0014cd75214a139abc71c222e145ed03dcaeb50fbbe0a06d5290262b4030a039",
+    "source_hash": "eab7a2d8ac3548ffe606b98d81af924c05b6100b33677136f7f05340105b5698",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

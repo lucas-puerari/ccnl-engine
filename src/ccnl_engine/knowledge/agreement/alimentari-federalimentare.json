@@ -708,6 +708,48 @@
         },
         "group": "bilateralita"
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-03-01",
+        "tables_from": "2023-12-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-industria-alimentare-2024-03-01",
+            "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "published_on": "2024-03-01",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          },
+          "page": "116",
+          "section": "Art. 51 lett. A, 'Nuovi minimi dal 01/12/2023', row 3A; signed 'Roma, 1° marzo 2024' (p. 1)",
+          "quote": "3A 145 1561,62 226,50 21,17 1582,79"
+        },
+        "minimum_before": {
+          "6": "1077.00",
+          "5": "1184.70",
+          "4": "1292.37",
+          "3": "1400.10",
+          "3A": "1561.62",
+          "2": "1777.03",
+          "1": "2153.93",
+          "1S": "2477.05"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "ccnl-industria-alimentare-2024-03-01",
+            "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "published_on": "2024-03-01",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          },
+          "page": "116",
+          "section": "Art. 51 lett. A, column 'Vecchi minimi al 30/11/2023'",
+          "quote": "3A 145 1561,62"
+        }
+      }
     ]
   },
   "levels": [
@@ -4458,7 +4500,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "41ec74ebee78fc533c2166acda6c55f4a81751ee6fd2f1b889aa5ac1cfac58e9",
+    "source_hash": "6fa2c29871fa61ce1d239bb4e11ab22963b9157e41a078c8f75992388d8747c1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17027,6 +17069,28 @@
         "findings": [
           "The review of 1 November 2026 read the start of 1 January 2027 for the whole table and left December 2023 to December 2026 without the element. The text of 2020 pays 50.37 (1S) to 21.90 (6) from 1 January 2023, the column 'fino al 31/12/2026' of 2024 prints them again, and the signed agreement of 2024 ties the date of 2027 to the new amounts only: they are now paid.",
           "The element has no effect on the other institutes: absence_relevant and indemnity_relevant are now false. The clause does not name the absences, and the other reading is declared."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-alimentari-federalimentare-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The first tranche runs from 1 December 2023, before the signature: the minimo before the renewal is the column of 30 November 2023. The rise of the IAR (p. 118), paid in the extra months and the TFR, is not part of the measured increment."
         ]
       }
     ],
