@@ -23,6 +23,7 @@ from scripts.quality.mutation.check import (
     record,
     shard_modules,
     source_paths,
+    survivors,
 )
 
 
@@ -58,6 +59,13 @@ def test_only_changed_modules_of_the_perimeter_are_selected() -> None:
     assert changed_modules("HEAD", source_paths()) == ()
 
 
+def test_a_module_that_enters_the_perimeter_is_selected() -> None:
+    """Its file did not change, but no campaign has measured it."""
+    entering = "src/ccnl_engine/ledger/models.py"
+
+    assert changed_modules("HEAD", (*source_paths(), entering)) == (entering,)
+
+
 def _meta(root: Path, module: str, codes: dict[str, int | None]) -> None:
     path = root / f"{module}.meta"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -80,6 +88,16 @@ def test_the_counts_come_from_each_mutant_of_the_modules(tmp_path: Path) -> None
         "total": 4,
     }
     assert compute_score(stats) == pytest.approx(50.0)
+
+
+def test_the_mutants_no_test_killed_are_named(tmp_path: Path) -> None:
+    """The survivor and the timeout; not the killed, the equivalent, the not run."""
+    codes = {"a__1": 1, "a__2": 0, "a__3": 36, "a__4": 0, "a__5": None}
+    _meta(tmp_path, "src/a.py", codes)
+
+    names = survivors(("src/a.py",), tmp_path, frozenset({"a__4"}))
+
+    assert names == ["a__2", "a__3"]
 
 
 def test_a_module_without_results_is_an_error(tmp_path: Path) -> None:

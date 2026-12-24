@@ -111,20 +111,32 @@ def source_paths(pyproject: Path = ROOT / "pyproject.toml") -> tuple[str, ...]:
     return tuple(config["tool"]["mutmut"]["source_paths"])
 
 
-def changed_modules(ref: str, perimeter: tuple[str, ...]) -> tuple[str, ...]:
-    """Return the modules of ``perimeter`` that changed since ``ref``.
+def _git(*args: str) -> str:
+    """Return the output of a git command run in the repository.
 
     Returns:
-        The changed modules, in perimeter order.
+        Its standard output.
     """
-    diff = subprocess.run(  # noqa: S603
-        ["git", "diff", "--name-only", f"{ref}...HEAD"],  # noqa: S607
+    return subprocess.run(  # noqa: S603
+        ["git", *args],  # noqa: S607
         capture_output=True,
         text=True,
         check=True,
         cwd=ROOT,
-    ).stdout.split()
-    return tuple(path for path in perimeter if path in diff)
+    ).stdout
+
+
+def changed_modules(ref: str, perimeter: tuple[str, ...]) -> tuple[str, ...]:
+    """Return the modules of ``perimeter`` that changed since ``ref``.
+
+    Returns:
+        The changed modules and those that enter the perimeter, whose score
+        no campaign has measured yet, in perimeter order.
+    """
+    diff = _git("diff", "--name-only", f"{ref}...HEAD").split()
+    before = tomllib.loads(_git("show", f"{ref}:pyproject.toml"))
+    measured = before["tool"]["mutmut"]["source_paths"]
+    return tuple(path for path in perimeter if path in diff or path not in measured)
 
 
 def mutant_glob(module: str) -> str:
@@ -398,6 +410,26 @@ def _perimeter(args: argparse.Namespace) -> tuple[str, ...]:
     return modules
 
 
+def survivors(
+    modules: tuple[str, ...],
+    mutants: Path = _MUTANTS,
+    equivalent: frozenset[str] = frozenset(),
+) -> list[str]:
+    """Return the mutants of ``modules`` that no test killed.
+
+    Returns:
+        Their mutmut names, those classified as equivalent left out.
+    """
+    return [
+        name
+        for module in modules
+        for name, code in json.loads(
+            (mutants / f"{module}.meta").read_text(encoding="utf-8")
+        )["exit_code_by_key"].items()
+        if code is not None and code not in _KILLED and name not in equivalent
+    ]
+
+
 def evaluate(
     perimeter: tuple[str, ...],
     floors: dict[str, float],
@@ -438,12 +470,13 @@ def main() -> None:
     """
     args = _parser().parse_args()
     perimeter = _perimeter(args)
+    equivalent = frozenset(load_equivalent())
     try:
         scores, failures = evaluate(
             perimeter,
             load_floors(),
             args.min_score,
-            equivalent=frozenset(load_equivalent()),
+            equivalent=equivalent,
         )
     except (FileNotFoundError, json.JSONDecodeError, KeyError) as exc:
         print(f"ERROR: cannot read the mutmut results: {exc}", file=sys.stderr)
@@ -462,6 +495,8 @@ def main() -> None:
             f"Partial run: {len(perimeter)} of {len(source_paths())} modules; "
             f"{RECORD.name} left unchanged."
         )
+        names = survivors(perimeter, equivalent=equivalent)
+        print("Not killed:\n  " + "\n  ".join(names) if names else "All killed.")
     if failures:
         print("FAIL:\n  " + "\n  ".join(failures), file=sys.stderr)
         sys.exit(1)

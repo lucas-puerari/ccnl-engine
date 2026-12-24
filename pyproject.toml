@@ -318,6 +318,19 @@ source_paths = [
     "src/ccnl_engine/sickness/variant/rules.py",
     "src/ccnl_engine/sickness/counting/rules.py",
     "src/ccnl_engine/sickness/cumulation/handlers.py",
+    # The unpaid absences: the units and the quota deducted, and the most a
+    # month of them takes off, alone or beside a sickness or a leave.
+    "src/ccnl_engine/absence/policies.py",
+    "src/ccnl_engine/absence/unit/rules.py",
+    "src/ccnl_engine/absence/month/policies.py",
+    "src/ccnl_engine/absence/month/rules.py",
+    "src/ccnl_engine/absence/month/services.py",
+    "src/ccnl_engine/absence/month/limit/rules.py",
+    "src/ccnl_engine/absence/month/room/models.py",
+    "src/ccnl_engine/absence/month/room/rules.py",
+    "src/ccnl_engine/absence/month/room/services.py",
+    "src/ccnl_engine/absence/month/room/validators.py",
+    "src/ccnl_engine/absence/month/room/quota/rules.py",
     # The INPS-insured absences: the daily base, the days and hours paid,
     # and the indemnity of maternity, paternity and parental leave.
     "src/ccnl_engine/absence/insured/rules.py",
