@@ -728,7 +728,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/dmo-federdistribuzione",
       "ruleset_version": "2026.2",
-      "source_hash": "2a31b2ba40038b9f6b5317968d2410c529c0f1a12691ee2224711b2bb49f095b",
+      "source_hash": "2a3477aad9288fad845445f15b8e6f1f107c8f7ed0d7c0018a95ba297b73c9e2",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/dmo-federdistribuzione.json.gz"
