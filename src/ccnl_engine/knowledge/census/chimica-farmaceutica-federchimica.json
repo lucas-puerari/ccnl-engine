@@ -268,11 +268,14 @@
         "section": "Art.16(2)"
       },
       "discriminant": "hourly_divisor_175_daily_25_restricted",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#parameters.hourly_divisor; work_rules.sunday_holidays.divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#parameters.hourly_divisor",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes 175 hourly and 25 for Sunday holiday match; test daily divisor restriction. Link a collected clause-specific pytest node; no test established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[day-10]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_holidays_text.py::test_a_holiday_on_a_sunday_is_a_25th[D1-None-96.81]"
+      ],
+      "remediation": "Recheck art. 16 (PDF pp. 71-72): 1/175 an hour (173 for the Abrasivi), 1/25 a day."
     },
     {
       "id": "base_salary_interruption_first_60_minutes_pay",
@@ -298,11 +301,13 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 259"
       },
       "discriminant": "lub_gpl_overtime_divisor_175",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.time_supplements.hourly_base_provenance",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use 175 divisor and defined pay basis. Implement subsection-specific logic and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_lubrificanti[day-30]"
+      ],
+      "remediation": "Recheck arts. 9/10 A (PDF p. 259): minimo, merit and excess pay over 175."
     },
     {
       "id": "base_salary_nonabsorbable_increase",
@@ -615,11 +620,14 @@
         "section": "Settori Lubrificanti e GPL artt. 15/17/41, p. 269"
       },
       "discriminant": "lub_gpl_quadro_ear_180_158",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:fixed_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#levels",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EAR 180 EUR Q1 and 158 EUR Q2 subject to individual superminimo absorption. Implement subsector calculation and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ear_of_each_month[Q1-lubrificanti-EAR-180.00]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ear_of_each_month[Q2-lubrificanti-EAR-158.00]"
+      ],
+      "remediation": "Recheck art. 15 B 3 of the Lubrificanti e GPL (PDF p. 269)."
     },
     {
       "id": "fixed_allowance_lub_gpl_shift_exit_retention_age_service",
@@ -814,11 +822,13 @@
         "section": "Art.9(H)"
       },
       "discriminant": "night_shift_fibre",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.fibre.time_supplements",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm fibre 5 EUR shift allowance and subsequent 2027 increase against current text; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_night_shift_of_the_fibre_has_its_own_amount"
+      ],
+      "remediation": "Recheck art. 9 H, Fibre (PDF p. 51); 6 EUR from 1 July 2027 (renewal of 2025, p. 47)."
     },
     {
       "id": "night_work_night_watchman_10_percent",
@@ -844,11 +854,15 @@
         "section": "Art.9 A(5)"
       },
       "discriminant": "shift_34_46_day_4",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.supplement_bands (CHIM_TURNO_DIURNO/CHIM_TURNO_NOTTURNO/CHIM_TURNO_NOTTURNO_3X7)",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle: work_rules.time_supplements.supplement_bands (CHIM_TURNO_DIURNO/CHIM_TURNO_NOTTURNO/CHIM_TURNO_NOTTURNO_3X7); 4/34/46% match p.49. Collect a variant-specific test; no matching collected node established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[day-shift]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[night-shift]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[night-shift-3x7]"
+      ],
+      "remediation": "Recheck art. 9 A 5 and H (PDF pp. 49-50); the amount in cifra is 15.50 EUR from 1 July 2027."
     },
     {
       "id": "night_work_shift_average_in_leave_sickness_thirteenth",
@@ -874,11 +888,16 @@
         "section": "Abrasivi Art.9(B)"
       },
       "discriminant": "abrasivi_impiegati_41_44_26_then_30",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.abrasivi.time_supplements",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Apply 26% on weekly hours 41-44 and 30% thereafter for abrasive-sector clerical/special qualification. Bundle implementation and exact collected test not established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_abrasivi[impiegati-26]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_abrasivi[impiegati-44-30]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_abrasivi[impiegati-night-70]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_abrasivi[impiegati-festive]"
+      ],
+      "remediation": "Recheck the chapter Abrasivi, art. 9 B (PDF p. 212)."
     },
     {
       "id": "overtime_abrasivi_operai_over_48_hours_30_percent",
@@ -889,11 +908,24 @@
         "section": "Abrasivi Art.9(A)"
       },
       "discriminant": "abrasivi_operai_over_48_hours_30_percent",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.abrasivi.time_supplements",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Apply abrasive-sector operai 30% overtime over 48 weekly hours, versus 26% over 40. Bundle implementation and exact collected test not established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_abrasivi[operai-26]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_abrasivi[operai-44-26]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_abrasivi[operai-48-30]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_abrasivi[operai-night-55]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_abrasivi[operai-night-70]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_abrasivi[operai-festive-55]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_abrasivi[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_abrasivi[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_abrasivi[two-shifts-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_abrasivi[three-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_abrasivi[two-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_abrasivi[cycle]"
+      ],
+      "remediation": "Recheck the chapter Abrasivi, art. 9 A (PDF p. 211)."
     },
     {
       "id": "overtime_continuous_cycle_10_25_35",
@@ -964,11 +996,16 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 258"
       },
       "discriminant": "lub_gpl_excess_5_overtime_30",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "5% excess 37h45–40h; 30% above 40h. Implement subsection-specific logic and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_lubrificanti[excess-5]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_lubrificanti[day-30]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_lubrificanti[day-48-30]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_lubrificanti[programme]"
+      ],
+      "remediation": "Recheck arts. 9/10 A 1-2 (PDF p. 258)."
     },
     {
       "id": "overtime_lub_gpl_holiday_night_tiers",
@@ -979,11 +1016,18 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 258"
       },
       "discriminant": "lub_gpl_holiday_night_tiers",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.time_supplements",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Noncumulative holiday/night overtime 50/60/70/65%. Implement subsection-specific logic and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_lubrificanti[festive-60]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_lubrificanti[night-65]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_lubrificanti[festive-night-70]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_lubrificanti[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_lubrificanti[holiday-3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_lubrificanti[night]"
+      ],
+      "remediation": "Recheck arts. 9/10 A 3-8 (PDF pp. 258-259)."
     },
     {
       "id": "overtime_lub_gpl_multiperiod_extra_10",
@@ -1039,11 +1083,18 @@
         "section": "Art.9 A(8)"
       },
       "discriminant": "night_50_60_75",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.overtime_bands (OT_NOTTURNO/OT_NOTTURNO_45/OT_NOTTURNO_49)",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle: work_rules.time_supplements.overtime_bands (OT_NOTTURNO/OT_NOTTURNO_45/OT_NOTTURNO_49); 50/60/75% match p.49. Collect a variant-specific test; no matching collected node established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[night-50]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[night-60]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[night-75]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[festive-night-50]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[festive-night-70]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[festive-night-75]"
+      ],
+      "remediation": "Recheck art. 9 A 7-8 and the summary table (PDF pp. 49 and 52)."
     },
     {
       "id": "overtime_noncumulative_except_shift_holiday",
@@ -1054,11 +1105,13 @@
         "section": "Art.9 D"
       },
       "discriminant": "noncumulative_except_shift_holiday",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply maximum of overlapping supplements except cumulative shift+holiday premium. Compare existing engine rule and collect variant-specific pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_a_shift_on_a_sunday_adds_the_two_premiums"
+      ],
+      "remediation": "Recheck art. 9 D (PDF p. 50): the greater premium absorbs the lesser, one event per hour; the shift and the Sunday or holiday are two events and add up."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",
@@ -1087,11 +1140,16 @@
         "section": "Art.9 A(1)-(2)"
       },
       "discriminant": "weekday_5_10_25_35",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.overtime_bands (OT_ECCEDENTE/OT_DIURNO_WEEKLY/OT_DIURNO_EXTRA/OT_DIURNO_OLTRE_48)",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle: work_rules.time_supplements.overtime_bands (OT_ECCEDENTE/OT_DIURNO_WEEKLY/OT_DIURNO_EXTRA/OT_DIURNO_OLTRE_48); 5/10/25/35% match p.49. Collect a variant-specific test; no matching collected node established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[excess-5]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[day-10]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[day-25]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[day-35]"
+      ],
+      "remediation": "Recheck art. 9 A 1-2 (PDF p. 49)."
     },
     {
       "id": "paid_leave_bone_marrow_donor",
@@ -1479,11 +1537,14 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 259"
       },
       "discriminant": "lub_gpl_day_2_night_6_excluded_tfr",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:shift_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 2% day and 6% night, excluded from TFR. Implement subsection-specific logic and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_lubrificanti[day-shift]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_lubrificanti[night-shift]"
+      ],
+      "remediation": "Recheck arts. 9/10 B (PDF p. 259)."
     },
     {
       "id": "shift_work_lub_gpl_ordinary_shift_11_5_10_5_4_5",
@@ -1509,11 +1570,15 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 261"
       },
       "discriminant": "lub_gpl_three_shift_2_2_15",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:shift_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 2% day and 15% night, excluded from TFR. Implement subsection-specific logic and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_lubrificanti[day-shift-3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_lubrificanti[night-shift-3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_tfr_takes_the_shift_premium_alone[lub]"
+      ],
+      "remediation": "Recheck arts. 9/10 C (PDF p. 261)."
     },
     {
       "id": "sickness_fixed_term_apprentice_30_45_60_75_days",
@@ -1614,11 +1679,15 @@
         "section": "Art.9 A(3),(6)"
       },
       "discriminant": "holiday_50_sunday_33",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.supplement_bands (CHIM_FESTIVO/CHIM_DOMENICA_3X7)",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle: work_rules.time_supplements.supplement_bands (CHIM_FESTIVO/CHIM_DOMENICA_3X7); 50/33% match p.49. Collect a variant-specific test; no matching collected node established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[sunday-3x7]"
+      ],
+      "remediation": "Recheck art. 9 A 3 and 6 (PDF p. 49)."
     },
     {
       "id": "sunday_holiday_lub_gpl_dec_24_31_after_four_hours",
@@ -1689,11 +1758,14 @@
         "section": "Art.11"
       },
       "discriminant": "worked_holiday_hours_50",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay hours worked on holidays in addition to salary, with 50% premium unless compensatory rest taken. Compare existing bundle/rule and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[rest]"
+      ],
+      "remediation": "Recheck art. 11 (PDF p. 55): the hours and 50%, or 50% alone with a compensatory rest."
     },
     {
       "id": "sunday_work_ordinary_hours_with_rest",
@@ -1827,11 +1899,19 @@
         "section": "Art.42"
       },
       "discriminant": "enumerated_components",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute TFR on listed monthly components, EAR and qualifying shift/housing/meal allowances; exclude others. Compare existing bundle/rule and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_tfr_takes_the_shift_premium_alone[shift]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_tfr_takes_the_shift_premium_alone[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_tfr_takes_the_shift_premium_alone[overtime]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_tfr_takes_the_shift_premium_alone[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_tfr_takes_the_shift_premium_alone[abrasivi]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_tfr_takes_the_shift_premium_alone[lub]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_elemento_perequativo_stays_out_of_the_tfr"
+      ],
+      "remediation": "Recheck art. 42 (PDF p. 98) and the chapter Abrasivi, art. 9 (p. 213)."
     },
     {
       "id": "termination_tfr_quadri_ownership_change_one_third_notice",

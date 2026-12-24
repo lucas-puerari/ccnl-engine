@@ -21,8 +21,10 @@ from decimal import Decimal
 
 import pytest
 
-from tests.knowledge.ccnl_engine.chimica_cases import CCNL, month
+from tests.knowledge.ccnl_engine.chimica_cases import month
 from tests.knowledge.ccnl_engine.turismo_cases import amount
+
+pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 
 _SECTORS = [
     ("D1", None, "2360.26", "2420.26"),
@@ -33,7 +35,6 @@ _SECTORS = [
 ]
 
 
-@pytest.mark.census(CCNL)
 @pytest.mark.parametrize(
     ("level", "sector", "quota"),
     [
@@ -53,7 +54,6 @@ def test_a_holiday_on_a_sunday_is_a_25th(
     assert amount(result, "sunday_holiday_2026-11-regular") == Decimal(quota)
 
 
-@pytest.mark.census(CCNL)
 def test_the_abrasivi_have_the_patron_saint_too() -> None:
     """20 September 2026, a Sunday: 2,166.50 / 25 = 86.66 (art. 11 c) 8)."""
     result = month(9, "D1", "abrasivi", employer={"patron_saint_day": "09-20"})

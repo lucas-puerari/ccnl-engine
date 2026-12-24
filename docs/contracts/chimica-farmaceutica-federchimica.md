@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 190 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 250 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -88,6 +88,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: art. 9 (PDF p. 49) and art. 11 (PDF p. 55) of the text of 19 July 2018, page images. | corrected | The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50%, 70% from the 45th hour of the week.<br>The ordinary hours of that Sunday had no rate out of the 3x7 cycle: 50%, art. 9 point 3. |
 | 2026-12-24 | claude-opus-5-6 (ai) | How long the maternity top-up lasts: Art. 32 - Trattamento per maternità e paternità, p. 38. | corrected | The clause says five months and the file counted 150 days: the top-up ended up to three days early.<br>The file cited art. 41 of the text of 2006: the renewal of 15 April 2025 has the clause at art. 32 (PDF p. 38). |
 | 2026-12-24 | claude-opus-5-6 (ai) | The holidays paid on a Sunday, Easter and the ex 4 November: arts. 11, 12 and 16 of the text of 19 July 2018 (PDF pp. 55-56, 71-72), its Abrasivi chapter (p. 214) and Lubrificanti e GPL chapter (p. 262), and the renewal of 15 October 2015 (PDF p. 12, page image). | corrected | Easter paid 1/25 of the monthly pay, abolished from 1 March 2017: a D1 was paid 94.41 EUR too much in April 2026.<br>August paid 8/173 of the monthly pay for the ex 4 November: a D1 was paid 111.92 EUR too much every year, a D1 of the Abrasivi 100.18. In the text of 2018 the clause is of the Abrasivi alone and ends with 2016.<br>The Abrasivi lacked the patron saint day among the holidays paid on a Sunday: they take the general art. 11. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The premiums of the Fibre (PDF p. 51), the festive night overtime of the general table (p. 52), of the Abrasivi (pp. 211-213) and of the Lubrificanti e GPL (pp. 258-262), the EAR of the quadri of the Lubrificanti e GPL (p. 269) and the elemento perequativo of the Abrasivi (p. 132), text of 19 July 2018. | corrected | The three sectors were paid the premiums of the chemical one. A night shift of 8 hours: Fibre D1 50.12 EUR instead of 41.62; Abrasivi D1 47.17 instead of 35.06; Lubrificanti e GPL D 52.12 instead of 6.82, or 17.04 on the 3x7.<br>The overtime of the Lubrificanti e GPL was refused at every level but F, which took the chemical 10%; two hours beyond the 40th are 30%.<br>The EAR of the quadri Q1 and Q2, 180 and 158 EUR a month, was missing.<br>Left open: the monthly shift premiums of the Lubrificanti e GPL (18.5%, 11.5%, 10.5%, 4.5% of the pay), and the allowances of the levels the sectors share: an Abrasivi of category B is paid the EAR of 100 EUR its table does not have.<br>Overtime that is both festive and at night was refused in every sector: the summary table of p. 52 pays 50% to the 44th weekly hour, 70% to the 48th and 75% beyond. |
+| 2026-12-24 | claude-opus-5-6 (ai) | What enters the TFR base: art. 42 (PDF p. 98) and art. 9 H (p. 50), text of 19 July 2018. | corrected | The shift premiums of 4%, 34% and 46% were out of the TFR base, which lists the indennità di turno.<br>The elemento perequativo was in the TFR base and is not in the closed list. |
 
 ## Salary table
 
@@ -158,7 +160,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: multi-period bands; the premio presenza abolished from 31/12/2016 (review of 2026-12-07).
 
 !!! note "chimica-farmaceutica-federchimica/night_shift_indemnity · base_salary · impact yes · resolved"
-    Art. 9 H (renewal of 2009 p. 64, of 2018 p. 16, of 2025 p. 47): the night-shift indemnity in cifra for the night-shift hours actually worked, on top of the 34%/46% supplement and outside the TFR base: 13.50 EUR per 8 hours from 1/4/2019, 15.50 from 1/7/2027. Modelled as the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour (the 8-hour amount over 8) (outside the TFR base, as every time supplement of the engine).
+    Art. 9 H (renewal of 2009 p. 64, of 2018 p. 16, of 2025 p. 47): the night-shift indemnity in cifra for the night-shift hours actually worked, on top of the 34%/46% supplement and outside the TFR base: 13.50 EUR per 8 hours from 1/4/2019, 15.50 from 1/7/2027. Modelled as the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour (the 8-hour amount over 8), outside the TFR base.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
@@ -409,7 +411,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     SENIORITY INCREMENTS abolished from 1 January 2010 (renewal 18/12/2009 p. 37); the amounts accrued by 31/12/2009 are a frozen, non-absorbable personal element, passed as Employment.individual_elements (IndividualElement with absorbable false). maximum_count=0 and amount_by_level={}.
     
-    HOURLY DIVISOR: 175 (art. 20 punto 4) for the general chemical table and Fibre; Ceramica and Abrasivi use 173 in the 2006 text, still unmodelled for Abrasivi.
+    HOURLY DIVISOR: 175 (art. 16, PDF p. 71); the Abrasivi divide by 173 (p. 72), read from the category of the worker: a run that does not state Employment.category takes 175.
+    
+    PREMIUMS BY SECTOR (text of 19 July 2018): the Fibre take the general table with a night-shift indemnity of 5 EUR a shift (p. 51); the Abrasivi (pp. 211-213) and the Lubrificanti e GPL (pp. 258-262) their own tables, in subsector_rules. An Abrasivi night in two shifts is ShiftWorkEvent.service due_turni; without it the 35% of three shifts, the 45% of the continuous cycle with the role turno_3x7. The monthly shift premiums of the Lubrificanti e GPL (18.5%, 11.5%, 10.5%, 4.5% of the pay) are not modelled: state them as an individual element.
+    
+    TFR BASE (art. 42, p. 98): a closed list. The shift premiums of art. 9 point 5 are in, as indennita di turno; overtime, night, festive and Sunday premiums, the night-shift indemnity in cifra, the EDR and the elemento perequativo are out. The Abrasivi put in only the night of the continuous cycle and the 1.5% of two shifts (p. 213).
     
     ADDITIONAL MONTHS: 13, tredicesima paid on Christmas Eve (art. 21); the Lubrificanti e GPL sector 14, with a quattordicesima at the end of June (Capitolo XIV art. 21, subsector lubrificanti).
     
