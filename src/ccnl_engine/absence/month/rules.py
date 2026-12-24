@@ -49,7 +49,8 @@ Limits:
   less than the quotas alone would leave: 14 days of absence of 27 leave nine
   quotas for 13 days worked;
 - a CCNL that deducts each hour not worked (Chimica art. 20) keeps the hours,
-  the pay alone being the limit: no day is counted there.
+  the pay alone being the limit: no day is counted there, nor for the hours a
+  daily divisor deducts at the hourly quota (Logistica art. 61 c. 3).
 """
 
 from __future__ import annotations
@@ -73,6 +74,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "deduction_limit",
+    "hours_deducted",
     "month_in_kind",
     "month_method",
     "month_pay",
@@ -155,6 +157,26 @@ def deduction_limit(pay: Decimal, quota: Decimal, left: int, month: int) -> Deci
         deducts all its quotas, and the deduction never falls as it grows.
     """
     return min(pay, max(pay - left * quota, month // 2 * quota))
+
+
+def hours_deducted(
+    absences: Iterable[AbsenceEvent], amounts: tuple[Decimal, ...]
+) -> Decimal:
+    """Return what the absences of hours deduct, beside the limit on the days.
+
+    A day short of some hours is worked for the rest, which its own hours
+    leave paid: the quota :func:`deduction_limit` keeps for it does not limit
+    them.
+
+    Args:
+        absences: The absences of the month.
+        amounts: What each deducts, in the same order.
+
+    Returns:
+        The sum of the amounts of the absences without ``working_days``.
+    """
+    pairs = zip(absences, amounts, strict=True)
+    return sum((a for event, a in pairs if event.working_days is None), Decimal(0))
 
 
 def paid_quotas(left: int, *, per_day: bool) -> int:

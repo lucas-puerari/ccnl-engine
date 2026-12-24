@@ -564,3 +564,26 @@ def _terms(method: DailyDivisorMethod, *, part_time: bool = False) -> HourlyTerm
         part_time=part_time,
         employed=(date(2026, 7, 1), date(2026, 7, 31)),
     )
+
+
+@pytest.mark.parametrize(
+    ("hours", "deducted"), [(120, "1517.37"), (168, "2124.32"), (200, "2124.32")]
+)
+def test_hours_at_the_hourly_quota_have_the_pay_as_a_limit(
+    hours: int, deducted: str
+) -> None:
+    """Logistica, 2,124.32 / 168 an hour: 1,517.37 for 120, the pay for 200."""
+    event = replace(_off(1, 31, None), hours=_D(hours))
+    assert _deducted(_run(_LOGISTICA, event)) == _D(deducted)
+
+
+def test_hours_come_on_top_of_the_limit_of_the_days() -> None:
+    """15 days leave 8 of 23: 2,124.32 - 8 x 96.56 = 1,351.84; 30 h 379.34."""
+    hours = replace(_off(22, 31, None), hours=_D(30))
+    assert _deducted(_run(_LOGISTICA, _off(1, 21, 15), hours)) == _D("1731.18")
+
+
+def test_the_clause_of_one_quota_a_day_holds_for_the_hours() -> None:
+    """Commercio: 168 hours without a whole day leave one 26th, 70.91."""
+    event = replace(_off(1, 31, None), hours=_D(168))
+    assert _deducted(_run(_COMMERCIO, event)) == _D("1772.75")

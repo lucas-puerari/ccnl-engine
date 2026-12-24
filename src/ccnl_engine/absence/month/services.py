@@ -1,9 +1,8 @@
 """The unpaid absences of a run, deducted against the pay of the month.
 
 :func:`month_deductions` reads all of them before the first is posted, and
-:func:`priced_absence` returns each as deducted.  Only the absences without
-the caller's ``hourly_rate`` are considered: an amount the caller states is
-posted as stated, and rejected when it exceeds the pay.
+:func:`priced_absence` returns each as deducted.  An amount the caller states
+(``hourly_rate``) is posted as stated, and rejected when it exceeds the pay.
 """
 
 from __future__ import annotations
@@ -19,6 +18,7 @@ from ccnl_engine.absence.month.policies import five_day_notice
 from ccnl_engine.absence.month.room.rules import held_days
 from ccnl_engine.absence.month.rules import (
     deduction_limit,
+    hours_deducted,
     month_in_kind,
     month_method,
     month_pay,
@@ -149,8 +149,7 @@ def _by_quota(
     """Return the deductions the quotas of the CCNL do not settle alone.
 
     Returns:
-        Every absence, with its amount when together they exceed the
-        :func:`deduction_limit`; empty when the quotas hold without a notice.
+        Every absence, with its amount above the limit; empty when none.
     """
     first = next(iter(derived.values())).event_date
     quotas = {i: resolve_absence(event, terms) for i, event in derived.items()}
@@ -164,16 +163,17 @@ def _by_quota(
     divided = _quota_pay(one, terms)
     day = _day_quota(one, method, terms, first)
     per_day = rules.quota_per_absent_day
-
-    def limit_with(more: int) -> Decimal:
-        paid = paid_quotas(left - more, per_day=per_day)
-        return min(money(deduction_limit(divided, day, paid, of_month)), pay)
-
-    limit = limit_with(0)
     amounts = tuple(
         money(q.amount * (1 - paid_share_of(derived[i], terms)))
         for i, q in quotas.items()
     )
+    hours = _ZERO if per_day else hours_deducted(derived.values(), amounts)
+
+    def limit_with(more: int) -> Decimal:
+        paid = paid_quotas(left - more, per_day=per_day)
+        return min(money(deduction_limit(divided, day, paid, of_month)) + hours, pay)
+
+    limit = limit_with(0)
     over = sum(amounts, _ZERO) > limit
     notices = five_day_notice(derived, quotas, limit_with, month[-1])
     if not over and not notices:

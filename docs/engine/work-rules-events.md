@@ -437,7 +437,8 @@ unpaid absences of the run together, those without `hourly_rate`:
   covered, and never less than half of the month deducts. Logistica, 3rd
   Super, July 2026, 23 Mondays to Fridays, 2,124.32 a month at 1/22: 22 days of
   absence deduct 2,027.76, not 2,124.32. A CCNL that deducts by the hour has
-  only the pay as a limit.
+  only the pay as a limit, and so have the hours a daily divisor deducts at
+  the hourly quota (Logistica art. 61 c. 3): 120 hours are 120/168.
 - **A clause of one quota for each day of absence comes first**
   (`quota_per_absent_day`: Commercio, Turismo Federalberghi and its small
   hotels, Pubblici esercizi and Ristorazione collettiva, Terziario and Turismo
