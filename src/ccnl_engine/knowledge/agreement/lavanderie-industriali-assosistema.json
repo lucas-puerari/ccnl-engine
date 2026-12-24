@@ -5011,7 +5011,7 @@
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
     "verification_status": "unverified",
-    "source_hash": "7e2e8a9f4d545a433156ec6f5cadc7ac475e8ff749303b0229e8ed3f5adff3db",
+    "source_hash": "9baf5020bf08744af172d99ec37aa47d2485929918643b36c63a05eb5e6acd27",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5647,7 +5647,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://a, sha256 cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7; https://w, sha256 ca406f812daeb8e4233803b60d74681ae5c10aa713e845de8fb5ab0145dd91b0)."
+        "transformation": "Art. 79 c. 13 (renewal of 19 May 2026, p. 9) sets only the notice of a leave by the hour, 5 days. It does not say how many hours make a day of leave, so the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245789, sha256 d89fae548ce6726b536d5fa0a220dbc2bfa2f04eb61fbb343b958d0e9575a5cb; https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795, sha256 cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7; https://www.assosistema.it/wp-content/uploads/2023/04/Ipotesi-di-rinnovo_CCNL-Lavanderie-industriali-2023-2025.pdf, sha256 ca406f812daeb8e4233803b60d74681ae5c10aa713e845de8fb5ab0145dd91b0)."
       }
     },
     "capability_basis": {

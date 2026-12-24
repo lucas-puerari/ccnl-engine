@@ -84,13 +84,8 @@ def test_a_hire_after_the_in_service_day_needs_no_roles(
 def test_an_allowance_of_no_in_service_day_needs_the_roles_of_any_hire() -> None:
     """Confesercenti IND_CASSA has no in_service_on: a 2026 hire is still gated."""
     ccnl = load_ccnl("terziario-confesercenti")
-    level = next(
-        lv.code
-        for lv in ccnl.levels
-        if any(a.role == "cassiere" for a in lv.fixed_allowances)
-    )
 
-    issue = roles_issue(_context(ccnl, level, date(2026, 1, 1)))
+    issue = roles_issue(_context(ccnl, "IV", date(2026, 1, 1)))
 
     assert issue is not None
     assert issue.code == "roles_unknown"
@@ -192,10 +187,10 @@ def test_a_stated_category_settles_the_role_of_the_quadri_alone(
 
 
 def test_an_allowance_of_the_quadri_alone_is_not_among_those_asked() -> None:
-    """ANCE 7: the function allowance is settled, the cash one is not."""
+    """ANCE 7: the function allowance is settled, that of the direttivi is not."""
     ccnl = load_ccnl("edilizia-ance-impiegati")
     issue = roles_issue(_context(ccnl, "7", None, WorkerCategory.QUADRO))
 
     assert issue is not None
-    assert "CASH_HANDLING" in issue.message
+    assert "DIRETTIVO" in issue.message
     assert "QUADRI_FUNZIONE" not in issue.message

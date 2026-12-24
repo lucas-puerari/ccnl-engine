@@ -577,7 +577,7 @@
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
     "verification_status": "unverified",
-    "source_hash": "23eeb8ede6dfbf56ee670e71a267670c83f02cc52a0743e1757a131d2a341a03",
+    "source_hash": "3a617f75cdaeb8d68865d084c16469dad6d83161d064b3668054f2812994270f",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -846,7 +846,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://t, sha256 174396efca00e37411fc07385de883dc47c1a6d713be8bd8f45fefc746b8585f; https://w, sha256 fef8a5549daeb9364f52d43d8bf296ce971b687d42a5f4aea9bf925668d67d81)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf, sha256 174396efca00e37411fc07385de883dc47c1a6d713be8bd8f45fefc746b8585f; https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf, sha256 d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57; https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf, sha256 928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef; https://www.aranagenzia.it/wp-content/uploads/2024/09/Area-I-_Raccolta-sistematica_Gennaio-2017.pdf, sha256 fef8a5549daeb9364f52d43d8bf296ce971b687d42a5f4aea9bf925668d67d81)."
       }
     },
     "sunday_holidays": {

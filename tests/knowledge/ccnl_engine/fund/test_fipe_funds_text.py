@@ -118,13 +118,13 @@ def test_the_quas_of_the_quadri() -> None:
         ("pubblici-esercizi-fipe-angem", set(), "129.91", "66.11"),
         (
             "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
-            {"fondo_est"},
+            {"ebt", "fondo_est"},
             "124.91",
             "63.57",
         ),
         (
             "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
-            set(),
+            {"ebt"},
             "126.12",
             "64.18",
         ),
@@ -146,7 +146,7 @@ def test_the_elements_are_in_the_hour_and_in_the_day(
     Without the bilateral body 1,692.69 + 10.16 = 1,702.85: over 172, at
     130%, for ten hours 128.70; over 26, 65.49.  Without Fondo Est 1,708.69:
     129.15 and 65.72.  Without both 1,718.85: 129.91 and 66.11.  Catering
-    1,652.69 + 16 = 1,668.69: 126.12 and 64.18.
+    without Fondo Est 1,652.69 + 16 = 1,668.69: 126.12 and 64.18.
     """
     result = run(
         "regular",

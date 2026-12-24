@@ -407,6 +407,27 @@
           "30%, 50%, 65% and 85% match the text.",
           "The ordinary hours of a Sunday with the rest on another day were paid again with 65%: art. 36 c. 2 makes it a working day. Removed on 2026-12-02 and brought back by mistake on 2026-12-05."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-anas-hour-of-holiday-work",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 102 c. 1, p. 147, and art. 99 c. 2, p. 146: the hour of the ordinary work on a holiday.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+          }
+        ],
+        "findings": [
+          "The ordinary hours of a holiday and their premium were on the hour of art. 99 c. 1: art. 102 c. 1 names that of c. 2, with 1/12 of the 13th."
+        ]
       }
     ]
   },
@@ -2379,7 +2400,7 @@
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "3e73cded573f4f2fb4340e493492c67db6c733323aeec460ebf213de95f2601e",
+    "source_hash": "fd4b50657ddcadfc7eb09cb78d5e7bb052d53bf2be269045fab4a74c9fc3c53f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2660,7 +2681,7 @@
           "section": "Art. 99 cc. 1-2",
           "quote": "indennità integrativa speciale (contingenza); retribuzione individuale di anzianità; arricchimento esperienza professionale; elemento distinto della retribuzione; ulteriori posizioni organizzative ed economiche oltre i minimi tabellari è dividendo tale importo per 156. n.9 2. Ai fini del calcolo del lavoro straordinario la retribuzione oraria di cui al comma precedente è determinata sui valori in vigore al momento dell'effettuazione della prestazione ed è maggiorata di 1/12 di tredicesima diviso per 156,"
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The overtime hour holds 1/12 of the 13th too (c. 2): 13 yearly payments. The clause of the ordinary holiday hours (art. 102 c. 1) takes the same hour and is not modelled so.",
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The overtime hour holds 1/12 of the 13th too (c. 2): 13 yearly payments. The ordinary holiday hours of art. 102 c. 1 take the same hour.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -2728,6 +2749,7 @@
             ]
           },
           "hours_paid_apart": true,
+          "on_overtime_hour": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2742,16 +2764,16 @@
               "section": "Art. 102 c. 1 lett. a",
               "quote": "Ognioradi lavoro festivo viene compensata con la retribuzione oraria di cui all'art. 99, comma 2, maggiorata delle percentuali sotto riportate: a. diurno 65%; b. nottumo 85%."
             },
-            "transformation": "Lavoro festivo ordinario diurno; retribuzione oraria art. 99 c. 2, con rateo tredicesima.",
+            "transformation": "Lavoro festivo ordinario diurno; retribuzione oraria art. 99 c. 2, con rateo tredicesima. The hour is that of the overtime.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2025-12-18",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:55:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-29-ai-anas-time-supplements"
+              "review_id": "2026-12-24-ai-anas-hour-of-holiday-work"
             }
           }
         },
@@ -2769,6 +2791,7 @@
             ]
           },
           "hours_paid_apart": true,
+          "on_overtime_hour": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2783,16 +2806,16 @@
               "section": "Art. 102 c. 1 lett. b",
               "quote": "Ognioradi lavoro festivo viene compensata con la retribuzione oraria di cui all'art. 99, comma 2, maggiorata delle percentuali sotto riportate: a. diurno 65%; b. nottumo 85%."
             },
-            "transformation": "Lavoro festivo ordinario notturno; retribuzione oraria art. 99 c. 2.",
+            "transformation": "Lavoro festivo ordinario notturno; retribuzione oraria art. 99 c. 2. The hour is that of the overtime.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2025-12-18",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:55:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-29-ai-anas-time-supplements"
+              "review_id": "2026-12-24-ai-anas-hour-of-holiday-work"
             }
           }
         },

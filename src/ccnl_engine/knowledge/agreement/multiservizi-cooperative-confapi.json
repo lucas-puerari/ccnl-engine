@@ -8879,7 +8879,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
     "verification_status": "unverified",
-    "source_hash": "57535d17a2581f1963026f3409d51bd39c5dce0730653d07c2fa0e602d73827d",
+    "source_hash": "0c0956c39075d3a52d1ea9bf317103c4178654964f6599e565fea935f85cad18",
     "published_at": "2026-12-23",
     "source_type": "official_primary"
   },
@@ -9960,7 +9960,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://a, sha256 4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167; https://w, sha256 ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f). The renewal of 13 June 2025 (sha256 c48ac1d2..., read whole) sets none either."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292, sha256 4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167; https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0, sha256 ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f). The renewal of 13 June 2025 (sha256 c48ac1d2..., read whole) sets none either."
       }
     },
     "capability_basis": {

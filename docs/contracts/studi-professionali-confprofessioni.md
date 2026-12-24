@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-02-16 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -96,6 +96,7 @@ formativo e dell’anzianità di servizio. |
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | - R1 — **MISMATCH**: checked `permits_hourly=false` versus current JSON `true`; daily ex-festività and ferie /26 otherwise supported. - R2 — **MATCH**: 40h five-day ROL, ramp, 32h/4 days ex-festività, hourly ROL; month boundaries inferred. - R3 — **MATCH**: both notice tables, calendar starts, TFR exclusion. - R4 — **MATCH**: six-day 66h ROL and 26-day ferie. - R5 — **MATCH**: 100% sickness-holiday target. - R6 — **MATCH**: compulsory maternity/paternity holiday 100%; Sunday/patron inferred. - R7 — **MATCH**: injury-holiday 100% net of INAIL/ordinary integration; Sunday detail uncertain. - R8 — **MATCH**: ordinary/serious sickness bands and exclusions; conditional INPS entitlement matters. - R9 — **MATCH**: patron day is a covered holiday for sickness and injury. - R10 — **MATCH**: €15/€30 brackets and single 10% reduction. - R11 — **MATCH**: historical extra-month offset and merit exemption. - R12 — **MATCH** for patron top-ups; **UNVERIFIABLE** for separate Sunday maternity stacking. - R13 — **MATCH**: exact rolling 365-day lookback. - R14 — **MATCH**: ROL/ex-festività deadline 31 July following year. - R15 — **MATCH** against contract holiday clauses; full 2026 statutory calendar not established by CCNL. - R16 — **MATCH**: 44/48-hour bands, six-month deadline, 15% premium. - R17 — **UNVERIFIABLE** for rest-day 30% (no percentage in Art. 97(F)); festive 30% matches.<br>Corrected: STUDI_RIPOSO is a derived reading (art. 97 F gives no rate; read as the 30% of art. 95), no longer verified. permits_hourly is true in the data, as the hourly ROL needs; the label of the earlier entry was stale. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Fon.Te. enrolment fee: art. 18 c. 1 d) of the CCNL of 16 February 2024 (p. 12) and the fund's operating instructions of 28 November 2025 (p. 11). | corrected | The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker, was not modelled; art. 18 c. 1 d) refers it to the fund. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The month served in part of the ferie and of the permits: Art. 130, PDF p. 68, and the clause of the permits, PDF p. 47 (page images). | corrected | Art. 130 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The base of the work injury top-up (art. 123 with art. 124, PDF p. 118 of the April 2026 text). | corrected | The 75% was measured on the 26ths of the working days and compared with an INAIL indemnity of every calendar day: the top-up of a month was nearly nothing. It is 75% of the average daily pay of INAIL, on the days INAIL pays. |
 
 ## Salary table
 

@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.working_time.hourly.models import HourlyVariants
 from ccnl_engine.working_time.overlap import rules as overlap
 from ccnl_engine.working_time.overtime.day.rules import DailyCount
 from ccnl_engine.working_time.overtime.elastic.models import ElasticAllowance
@@ -167,8 +168,8 @@ class TimeSupplements(BaseModel):
     istituto contrattuale"; ``seniority``: Edilizia artigianato art. 57).
     ``hourly_base_yearly_payments`` adds to the base of the overtime hour
     the rateo of the further monthly payments, the monthly elements times
-    the payments over 12 (Sanità art. 47 c. 7); the maggiorazioni of night,
-    holiday and shift work stay on the monthly elements.
+    the payments over 12 (Sanità art. 47 c. 7), and to a supplement band that
+    says so; ``hourly_variants`` are the hours of shifts and part-time staff.
     ``overtime_bank_share`` is the fraction of the ordinary overtime premium
     paid immediately when the worker elects rest instead of payment; it does
     not value the deferred base hours or track a rest balance. Its provenance
@@ -200,6 +201,7 @@ class TimeSupplements(BaseModel):
     individual_elements: IndividualElementsRule | None = None
     hourly_base_excluded: tuple[str, ...] = Field(default=())
     hourly_base_yearly_payments: int | None = Field(default=None, ge=13, le=16)
+    hourly_variants: HourlyVariants | None = None
     overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     long_week_overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     overtime_bank_share: Decimal | None = Field(
@@ -223,9 +225,8 @@ class TimeSupplements(BaseModel):
             The validated instance.
 
         Raises:
-            ValueError: When ``week_divisors`` names
-                ``hourly_divisor_weekly_hours`` or a week twice for the same
-                worker.
+            ValueError: When ``week_divisors`` names a week twice for the same
+                worker, or ``hourly_divisor_weekly_hours``.
         """
         weeks = [w.weekly_hours for w in self.week_divisors]
         if not weeks:
@@ -282,8 +283,7 @@ class TimeSupplements(BaseModel):
             The validated bands unchanged.
 
         Raises:
-            ValueError: When two bands of one work, role and service share
-                a level.
+            ValueError: When two bands of one work, role and service share one.
         """
         groups: dict[tuple[object, ...], list[SupplementBand]] = {}
         for band in bands:

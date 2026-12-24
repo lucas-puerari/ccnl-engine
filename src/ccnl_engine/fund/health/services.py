@@ -43,6 +43,7 @@ from ccnl_engine.fund.health.default import (
 )
 from ccnl_engine.fund.health.enrolment.rules import enrolment_fee
 from ccnl_engine.fund.health.fixed_term.rules import idle_months
+from ccnl_engine.fund.health.reduced.rules import owes_reduced_shares
 from ccnl_engine.fund.health.rules import (
     cassa_edile_inps_delta,
     fund_rate_base,
@@ -210,7 +211,7 @@ def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
     if ctx.run_kind in _EXTRA_KINDS and not fund.extra_months:
         return ExtraMonthSettlement()
     share = yearly_share(fund, ctx)
-    reduced = _reduced(ctx, fund)
+    reduced = owes_reduced_shares(fund, ctx.request)
     employer_share = fund.reduced_employer if reduced else None
     employee_share = fund.reduced_employee if reduced else None
     employer = _monthly(ctx, fund, employer_share or fund.employer, share=share)
@@ -272,17 +273,6 @@ def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
         inps_base=cassa_edile_inps_delta(employer, employee, fund.inps_base_share),
         irpef_base=-employee if fund.employee_deductible else _ZERO,
     )
-
-
-def _reduced(ctx: RunContext, fund: ContractualFund) -> bool:
-    """Return whether the reduced shares of short part time apply.
-
-    Returns:
-        True when the fund sets ``reduced_up_to_weekly_hours`` and the
-        worker works at most that many hours a week.
-    """
-    limit, hours = fund.reduced_up_to_weekly_hours, ctx.request.weekly_hours
-    return limit is not None and hours is not None and Decimal(hours.value) <= limit
 
 
 def _welfare(

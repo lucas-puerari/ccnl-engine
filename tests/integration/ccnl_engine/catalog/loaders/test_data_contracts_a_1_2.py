@@ -237,7 +237,8 @@ class TestLoadCooperativeSociali:
         """E2Q/F1Q/F2Q carry one unconditional IND_FUN and their level's role ones.
 
         Art. 47 (p. 86): a quadro is paid as its position "oltre che" the
-        function allowance, so the role allowances of E2, F1 and F2 apply.
+        function allowance, so the role allowances of E2, F1 and F2 apply.  Those
+        levels hold the function allowance for a worker stated as quadro.
         """
         ccnl = load_ccnl("cooperative-sociali")
         expected = {"E2Q": "77.47", "F1Q": "154.94", "F2Q": "232.41"}
@@ -248,10 +249,10 @@ class TestLoadCooperativeSociali:
             assert [a.code for a in unconditional] == ["IND_FUN"]
             val = unconditional[0].monthly.value_at(date(2026, 1, 1))
             assert val == Decimal(amount)
-            roles = sorted((a.code, a.role) for a in lv.fixed_allowances if a.role)
-            assert roles == sorted(
-                (a.code, a.role) for a in base.fixed_allowances if a.role
-            )
+            roles = {(a.code, a.role) for a in lv.fixed_allowances if a.role}
+            of_base = {(a.code, a.role) for a in base.fixed_allowances if a.role}
+            assert of_base - roles == {("IND_FUN", "quadro")}
+            assert roles < of_base
 
     def test_cooperative_sociali_tax_sector(self) -> None:
         """CCNL must declare tax_sector TERZIARIO."""

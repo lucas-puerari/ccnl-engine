@@ -1680,6 +1680,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2015,6 +2016,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4058,6 +4060,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5111,7 +5114,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "cb3776177baec6b5c4d4a0959b7ca439eee0e1e543f083e0398108a53c419382",
+    "source_hash": "a52755b1c65f50af4feb737194ad3dd6aa81604131241148d11b2c9927e46a0c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8255,7 +8258,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://u, sha256 76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf, sha256 980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001; https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf, sha256 76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016)."
       }
     },
     "travel_allowance": {
@@ -12187,6 +12190,28 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-commercio-confcommercio-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
+            "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+          }
+        ],
+        "findings": [
+          "Art. 218 (p. 200): who is 'normalmente adibito ad operazioni di cassa con carattere di continuità'. Art. 113 names the cassiere principale at level 2 (p. 111), sellers who take the payments at level 3 (pp. 114-115), the cassiere comune at level 4 (p. 116) and the 'funzioni di incasso' at level 5 (p. 121). Level 6 has the 'portapacchi con o senza facoltà di esazione' (p. 122). The block stays at these levels.",
+          "At the levels Q, 1, 7 a run without the roles has a notice in place of a block. No amount changes."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-commercio-denied-sickness-suspension",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -12547,6 +12572,32 @@
         "findings": [
           "The page confirms the base and the rate: 5% of the 'paga base nazionale conglobata' (art. 218). In the tables of 1 April 2023, 1 April 2024 and 1 March 2025 'Altri el.' and 'Contingenza + EDR' do not change at any level: the renewal raises the paga base alone.",
           "OPEN: the circular does not name an allowance measured on the minimo. For the 5%: the allowance rises with the minimo, it is monthly pay, and it is not on the list of what is excluded. Against: the circular speaks of increases 'previsti dai rinnovi contrattuali interessati', and the renewal does not state this one. The reader calls the 5% on the share of the renewal plausible and not certain."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-commercio-confcommercio-cash-role-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The jobs that handle money at each level, on the text of the pages alone, without the data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "rechecks": [
+          "2026-12-23-ai-commercio-confcommercio-cash-role"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
+            "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+          }
+        ],
+        "findings": [
+          "MATCH: none at level 1, and jobs that take money at the levels 2 to 5.",
+          "MISMATCH, corrected: at level 6 the 'portapacchi con o senza facoltà di esazione' (no. 9) can take money. The first reading named the pompista alone. The run asks for the roles there, as before.",
+          "Levels Q and 7 were not among the pages. Level 7 read again by the first process, p. 123: 'addetto alle pulizie' and 'garzone' alone."
         ]
       }
     ],

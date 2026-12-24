@@ -42,6 +42,13 @@ def test_the_subsectors_of_the_levels_are_accepted() -> None:
     }
 
 
+def test_the_subsector_of_a_reduced_share_is_accepted() -> None:
+    """Fondo Est names the school canteens for their part time alone."""
+    canteens = load_ccnl("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
+
+    assert subsectors_of(canteens) == {"ristorazione_scolastica"}
+
+
 def test_the_subsectors_of_the_funds_are_accepted() -> None:
     """The funds of one sub-sector and those that leave it out both name it."""
     logistica = load_ccnl("logistica-trasporto-confetra")

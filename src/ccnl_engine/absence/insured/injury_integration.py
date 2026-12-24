@@ -50,38 +50,6 @@ def worker_rules(
     return on_injury_base(probation_rules(rules, terms, injury_on), terms.pay)
 
 
-def netted_apart(rules: InjuryRules, rates: InjuryRates) -> tuple[InjuryRules, ...]:
-    """Return the bands of ``rules`` whose top-ups are netted apart.
-
-    A half, two thirds or three quarters of the pay that include the INAIL
-    indemnity are not above the 75% INAIL pays from the 91st day.  No CCNL text
-    settles whether the difference is by band or by month: by the general
-    criterion, what INAIL pays above them is not set against the top-up of the
-    full-pay days of the same month.  The month as a whole would give none.
-
-    Returns:
-        ``rules`` alone, or the bands above the highest INAIL rate and the
-        others, each with the other ones at ``0``.
-    """
-    highest = max(b.rate for b in rates.bands)
-    bands = rules.integration_bands
-    if not rules.inail_indemnity or not any(_ZERO < b.rate <= highest for b in bands):
-        return (rules,)
-    return tuple(
-        rules.model_copy(
-            update={
-                "integration_bands": tuple(
-                    b
-                    if (b.rate <= highest) is below
-                    else b.model_copy(update={"rate": _ZERO})
-                    for b in bands
-                )
-            }
-        )
-        for below in (False, True)
-    )
-
-
 def integration_target(
     rules: InjuryRules,
     pay: MonthPay,
@@ -195,7 +163,8 @@ def holiday_extra(
             already = rate * quota
         else:
             insurer = rates.rate_on((day - injury_on).days) * daily
-            ordinary = integration_target(rules, pay, injury_on, day, day, quota)
+            base = daily if rules.average_pay else quota
+            ordinary = integration_target(rules, pay, injury_on, day, day, base)
             integration = (
                 _ZERO
                 if ordinary is None
