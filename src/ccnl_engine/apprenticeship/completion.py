@@ -77,8 +77,13 @@ def training_end(
     tracks = [
         t
         for t in ccnl.apprenticeship
-        if isinstance(t, ApprenticeshipUnderClassification)
-        and (t.training_months is not None or apprentice.training_ends_on is not None)
+        if (
+            t.training_months is not None
+            or (
+                isinstance(t, ApprenticeshipUnderClassification)
+                and apprentice.training_ends_on is not None
+            )
+        )
         and level.code in t.destination_levels
         and (apprentice.track is None or apprentice.track == t.name)
     ]

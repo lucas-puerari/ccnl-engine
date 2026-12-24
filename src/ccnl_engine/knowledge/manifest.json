@@ -609,7 +609,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-sociali",
       "ruleset_version": "2026.2",
-      "source_hash": "225f242c68bd0dbc7c0b303d559a6d4118fd30124410b38a9eadf7e56f4bc091",
+      "source_hash": "5cd90110e1e40161d5ecfcc459d9459bd83c1d9097a94adf5afef16a3d850799",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-sociali.json.gz"
@@ -1003,7 +1003,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/formazione-professionale",
       "ruleset_version": "2026.1",
-      "source_hash": "e8ccb428cf6959ba9def6c9fcfdf37c7acbf050a6978ed48bfa7e90da41da6fe",
+      "source_hash": "9874a062a6dd06fe7426640fcc9227db791bf90729a36155bc0eba39769a1941",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/formazione-professionale.json.gz"
@@ -1938,7 +1938,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-materne-fism",
       "ruleset_version": "2026.2",
-      "source_hash": "6f2d466136e457435549c8eef21d4fbe94d94a5672dc619561b03cc4930a866c",
+      "source_hash": "75bfdc5eb5c410e5b0897fd01c28ec9105aaf9faff75237a0f1f8fb77145f994",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-materne-fism.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/studi-professionali-confprofessioni",
       "ruleset_version": "2026.2",
-      "source_hash": "f199f169eded8c1b5b7419f21030a4a7e895f391b99723514cc532bc8c514c1b",
+      "source_hash": "093fe678984e39dea2310b4b062473dd2abcf5a95022ed04498a4b9ff58085a6",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/studi-professionali-confprofessioni.json.gz"
@@ -3138,7 +3138,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "37c330cb70b16fcd316c999057b5e6731a075328e1faa93da9eac9e0e4ca31be",
+      "source_hash": "91bf27ef1723ac5afebf674a6ca014ddd8a6c893c61212d4ffb5112eb0ba7d71",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/cooperative-sociali.json.gz",
@@ -4798,7 +4798,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "53a7ad13ff2847a693985abcde97a217df9e85a3d6c7000e3355b306cf4acc09",
+      "source_hash": "8ace209d120255d87a3c28b1f18078fd6cc6fec016e29d28ad176f1fa23f5c36",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/studi-professionali-confprofessioni.json.gz",
