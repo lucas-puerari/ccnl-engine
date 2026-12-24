@@ -57,13 +57,22 @@ def test_logistica_holiday_is_not_topped_up_outside_its_section() -> None:
 
 
 def test_cinema_sickness_only_holiday_top_up() -> None:
-    """Seven paid days: 341.57 / 7 = 48.80; 170.79 + 24.40 = 195.19."""
+    """Seven paid days of 48.80, days 213-220: INPS 80%, 273.26.
+
+    92 days of 2025 leave INPS its 180 of 2026.  With k = 1 - 9.757% the
+    holiday has 48.80 - 39.04 / k = 5.54, the other six days half of
+    292.77 - 234.22 / k = 33.23: 16.62.  5.54 + 16.62 = 22.16.
+    """
     assert _may(
         "esercizi-cinematografici-anec",
         "2",
         WorkerCategory.IMPIEGATO,
         start_year=2025,
-    ) == {"abs": Decimal("341.57"), "intg": Decimal("195.19")}
+    ) == {
+        "abs": Decimal("341.57"),
+        "inps": Decimal("273.26"),
+        "intg": Decimal("22.16"),
+    }
 
 
 def test_confapi_illness_within_the_breve_is_half_paid_in_may() -> None:

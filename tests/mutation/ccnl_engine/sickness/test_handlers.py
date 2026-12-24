@@ -360,11 +360,11 @@ class _OneTwentyFifth(BundledKnowledgeRepository):
     def load_ccnl(self, ccnl_id: str) -> CCNL:
         ccnl = load_ccnl(ccnl_id)
         assert ccnl.work_rules is not None
-        assert ccnl.work_rules.absence_rules is not None
-        absence = ccnl.work_rules.absence_rules.model_copy(
+        assert ccnl.work_rules.sickness_rules is not None
+        sickness = ccnl.work_rules.sickness_rules.model_copy(
             update={"daily_divisor_method": DailyDivisorMethod.BY_25}
         )
-        rules = ccnl.work_rules.model_copy(update={"absence_rules": absence})
+        rules = ccnl.work_rules.model_copy(update={"sickness_rules": sickness})
         return ccnl.model_copy(update={"work_rules": rules})
 
 
@@ -381,11 +381,11 @@ def test_a_quota_of_one_25th_counts_the_mondays_to_saturdays() -> None:
 
 
 def test_month_hours_quota_counts_the_working_days_of_the_month() -> None:
-    """Concia (``by_month_hours``, Art. 51 b): March 2026 has 22 working days.
+    """Pelli (``by_month_hours``, letter F): March 2026 has 22 working days.
 
     Carenza 9-11 March: 3 days; 12-13 March: 2 days, each 1/22 of the pay.
     """
-    request = _req(3, _MARCH, slug="concia-unic", level="D2")
+    request = _req(3, _MARCH, slug="pelli-cuoio-industria-assopellettieri", level="4")
     inputs = _decision(
         calculate_period(
             request, repo=bundled_repository(), resolver=bundled_policies()

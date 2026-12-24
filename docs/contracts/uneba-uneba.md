@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 40 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 41 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-01-24 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2026-03-01 |
 
 ## Review history
@@ -62,6 +62,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Art. 22 apprenticeship pay of the CCNL UNEBA 2023-2025 (PDF p. 32), text layer; the 2025 accordo (OCR, 30 pages) does not touch it. | corrected | The apprentice bands are 85% and 90% split at half of the duration, not 90/95/100% in three thirds: apprentices were overpaid. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night_shift], bands[1:night], bands[2:sunday], bands[3:holiday_compensatory_rest], bands[5:night_holiday_compensatory_rest].<br>Left out: bands[4:holiday]: quote quote_not_in_file; travel: kind share applied by hand. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 73 notice, the dismissal supplement for levels 4–6 and first-or-sixteenth start; checked the later signed renewal for changes. | confirmed | The later signed 2025 renewal cited in the agreement does not replace art. 73. The older source includes the former seventh level although it is not present in the current agreement level list; the notice table retains the source's row without inventing pay for that level. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 69, PDF pp. 75-76, on the page images: the sickness pay. | corrected | The file paid 100% from the first day; the text gives 90% to the 17th day and 100% from the 18th. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 69, Malattia ed infortunio (printed pp. 74-75), PDF pp. 75-76, on the page images: the pay of a work injury. | corrected | Art. 69 pays a work injury 90% and then 100% of the pay to the 180th day and has 80% of the INAIL indemnity advanced: neither was in the file, and a work injury was paid the measures of the law alone. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The working week and the hourly divisor, PDF pages 52 and 57, on the page images. | corrected | The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours. |
 
 ## Salary table
 
@@ -130,7 +133,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 

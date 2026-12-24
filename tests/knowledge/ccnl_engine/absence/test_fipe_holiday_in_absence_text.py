@@ -16,6 +16,8 @@ November.
   operaio nothing on a national holiday, so the employer pays the whole 63.57.
 - Sick from 1 to 4 November, no longer a national holiday: INPS pays 80% of its
   base, 0.8 x (65.1035 + 1,692.69 x 2 / 300) = 61.11, the employer 3.99, 65.10.
+- The same two sicknesses denied by INPS: the employer owes the whole day, 63.57
+  and 65.10, and INPS nothing.
 - Hurt on 31 October, absent to 4 November: 65.10 in all.
 - Suspended from 1 to 3 November: Ognissanti, a Sunday, owes nothing; 4 November
   on the rest day of a suspension stays paid, art. 133 having no such comma.
@@ -69,6 +71,30 @@ def test_a_holiday_in_a_sickness_is_a_whole_day(
         Decimal(inps),
         Decimal(employer),
     )
+
+
+@_CCNLS
+@pytest.mark.parametrize(
+    ("first", "last", "employer"),
+    [
+        (date(2026, 4, 3), date(2026, 4, 6), "63.57"),
+        (date(2026, 11, 1), date(2026, 11, 4), "65.10"),
+    ],
+    ids=["easter-monday", "fourth-of-november"],
+)
+def test_a_holiday_in_a_denied_sickness_is_a_whole_day(
+    ccnl: str, first: date, last: date, employer: str
+) -> None:
+    """Without the INPS indemnity the employer owes the twenty-sixth alone."""
+    episode = SicknessEpisode("s", first, last, inps_recognized=False)
+    result = run(first.month, ccnl=ccnl, events=(episode,), employment=_OPERAIO)
+    paid = {
+        i.item_id.rsplit("_", 1)[1]: i.amount
+        for i in result.pay_items
+        if "_evt0_" in i.item_id
+    }
+    assert "inps" not in paid
+    assert paid["intg"] == Decimal(employer)
 
 
 @_CCNLS

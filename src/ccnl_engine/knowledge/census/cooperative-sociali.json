@@ -1711,10 +1711,12 @@
       },
       "discriminant": "divisor_165",
       "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: working_hours",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes working_hours_divisor_165 at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.hourly_divisor; collect a variant-specific test and confirm text values."
+      "calculation": "src/ccnl_engine: workplace_injury, overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_cooperative_sociali"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "working_hours_dressing_15min",
@@ -1741,10 +1743,12 @@
       },
       "discriminant": "hourly_divisor_165",
       "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: working_hours",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes working_hours_hourly_divisor_165 at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.hourly_divisor; collect a variant-specific test and confirm text values."
+      "calculation": "src/ccnl_engine: workplace_injury, overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_cooperative_sociali"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "working_hours_weekly_38",
@@ -1755,11 +1759,13 @@
         "section": "Art. 51"
       },
       "discriminant": "weekly_38",
-      "rule": "ccnl/cooperative-sociali:working_hours",
-      "calculation": "working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle against Art. 51; implement weekly_38 where missing; collect a variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_cooperative_sociali"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "workplace_injury_100_percent_to_180_days",
@@ -1772,9 +1778,11 @@
       "discriminant": "full_pay_to_180_days",
       "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes workplace_injury_100_percent_to_180_days at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.injury; collect a variant-specific test and confirm text values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_top_up_text.py::test_the_last_day_of_cooperative_sociali"
+      ],
+      "remediation": "Recheck art. 72 at the next renewal"
     },
     {
       "id": "workplace_injury_retention_and_seniority",

@@ -40,7 +40,7 @@ from ccnl_engine.event.facade import (
     ShiftWorkEvent,
 )
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.hourly.policies import BASE_PATH
+from ccnl_engine.working_time.hourly.policies import BASE_PATH, PIECEWORK
 from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
 from ccnl_engine.working_time.inputs import ShiftKind
 from ccnl_engine.working_time.supplement.bands import band_for
@@ -129,10 +129,10 @@ class SupplementPay:
 
     @property
     def apart(self) -> Decimal:
-        """Hours paid on top of the monthly pay at the base; zero otherwise."""
+        """Hours paid on top of the monthly pay, without a piecework minimum."""
         if not self.band.paid_apart or self.base is None:
             return Decimal(0)
-        return money(self.base.hour_rate * self.hours)
+        return money(self.base.without({PIECEWORK}).hour_rate * self.hours)
 
     @property
     def posted(self) -> bool:

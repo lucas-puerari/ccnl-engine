@@ -4,7 +4,8 @@
 the una tantum of the month as arrears; the run also records its own
 decision, so the capability ``una_tantum`` is traced.  It is final, or
 incomplete when the run does not state the employment period that settles
-the months owed, or the months of the covered period its clause takes off.
+the months owed, the months of the covered period its clause takes off, or
+the sub-sector whose table it pays.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.una_tantum.rules import (
     reductions_missing,
+    subsector_missing,
     una_tantum_events,
 )
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
@@ -36,11 +38,14 @@ def _status(
     """Return the status of the decision and the reason that overrides it.
 
     Returns:
-        Incomplete, with its reason, when the employment period or the
-        months the covered period lost are not stated; final otherwise.
+        Incomplete, with its reason, when the employment period, the
+        sub-sector of the table or the months the covered period lost are
+        not stated; final otherwise.
     """
     if request.employment_period is None:
         return CalculationStatus.INCOMPLETE, "una_tantum_employment_period_missing"
+    if subsector_missing(request, met):
+        return CalculationStatus.INCOMPLETE, "una_tantum_subsector_missing"
     if reductions_missing(request, met):
         return CalculationStatus.INCOMPLETE, "una_tantum_reduced_months_missing"
     return CalculationStatus.FINAL, None

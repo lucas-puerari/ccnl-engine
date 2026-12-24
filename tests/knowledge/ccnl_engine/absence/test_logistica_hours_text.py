@@ -1,0 +1,99 @@
+"""Logistica, an unpaid absence of hours.
+
+Testo unico of 25 September 2025 (PDF 99d743d09249):
+
+- art. 20 c. 3 (p. 42): "permessi fino al limite di 20 ore all'anno [...] con
+  facoltà di non corrispondere la retribuzione"; ten of them are paid for
+  medical visits;
+- art. 36 c. 6 (p. 54): two hours a day to look for work, paid "nel caso di
+  licenziamento" only;
+- art. 61 c. 3 (p. 86) and art. 73 c. 5 (p. 94, Sezione seconda): the hour is
+  1/168 of the month.
+
+July 2026, no increments, without the EDR of 2021 that enters no institute
+(p. 83): C3 2,021.61 / 168 = 12.0334; 3rd Super 2,000.37 / 168 = 11.9070.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from ccnl_engine.events import AbsenceEvent
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    WorkerCategory,
+)
+
+_START = date(2025, 1, 1)
+_STAFF, _DRIVERS = (
+    "logistica-trasporto-confetra",
+    "logistica-trasporto-confetra-viaggiante",
+)
+
+
+def _deducted(ccnl_id: str, event: AbsenceEvent, *, legacy: bool = False) -> Decimal:
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 7),
+            payment_date=date(2026, 7, 31),
+            facts=PeriodFacts(events=(event,)),
+            employment=Employment(
+                ccnl_id=ccnl_id,
+                roles=frozenset(),
+                category=WorkerCategory.OPERAIO,
+                level_code="3S" if ccnl_id == _STAFF else "C3",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_START, None),
+                seniority=SeniorityFact.since(_START, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(
+                headcount=Headcount(20), legacy_section_applicable=legacy
+            ),
+        )
+    )
+    assert result.unpaid_absence_deduction is not None
+    return result.unpaid_absence_deduction
+
+
+def _hours(hours: int) -> AbsenceEvent:
+    return AbsenceEvent(date(2026, 7, 14), Decimal(hours))
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+@pytest.mark.parametrize("legacy", [False, True])
+def test_the_unpaid_hours_of_a_driver(legacy: bool) -> None:
+    """2 and 4 hours at 1/168: 24.07 and 48.13."""
+    assert _deducted(_DRIVERS, _hours(2), legacy=legacy) == Decimal("24.07")
+    assert _deducted(_DRIVERS, _hours(4), legacy=legacy) == Decimal("48.13")
+
+
+@pytest.mark.census("logistica-trasporto-confetra")
+@pytest.mark.parametrize("legacy", [False, True])
+def test_the_unpaid_hours_of_the_staff(legacy: bool) -> None:
+    """2 and 4 hours at 1/168: 23.81 and 47.63."""
+    assert _deducted(_STAFF, _hours(2), legacy=legacy) == Decimal("23.81")
+    assert _deducted(_STAFF, _hours(4), legacy=legacy) == Decimal("47.63")
+
+
+def test_a_day_keeps_the_daily_quota() -> None:
+    """One working day of the staff: 2,000.37 / 22 = 90.93."""
+    day = AbsenceEvent(date(2026, 7, 14), Decimal(8), working_days=1)
+    assert _deducted(_STAFF, day) == Decimal("90.93")

@@ -102,7 +102,7 @@
       "discriminant": "the est clauses of the text",
       "rule": "ccnl/commercio-confcommercio:parameters.health_funds",
       "calculation": "assistance_contribution",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_a_quadro_or_fixed_term_worker_is_not_enrolled[fixed_term]",
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_a_quadro_or_fixed_term_worker_is_not_enrolled[quadro]",
@@ -110,9 +110,10 @@
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_omitted_quota_pays_16_euro_on_14_months[thirteenth]",
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker[4]",
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker[OV1]",
-        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker[OV2]"
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker[OV2]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[fondo-est]"
       ],
-      "remediation": "Open: the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked tests against art. 106 when the text changes or the Fondo EST quota is renewed. The one-off quota of 30 EUR is due since 1 March 2011 only from an employer enrolling its workers in the fund for the first time, a fact of the employer outside the run: the employer posts it"
+      "remediation": "Recheck the linked tests against art. 106 when the text changes or the Fondo EST quota is renewed. The one-off quota of 30 EUR is due since 1 March 2011 only from an employer enrolling its workers in the fund for the first time: the run charges it in the month EmployerProfile.funds_joined_on states"
     },
     {
       "id": "assistance_contribution_lazio",
@@ -125,15 +126,16 @@
       "discriminant": "the lazio clauses of the text",
       "rule": "ccnl/commercio-confcommercio:parameters.health_funds",
       "calculation": "assistance_contribution",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_quota_of_the_work_in_lazio[rome_paid]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[fondo-est]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_an_unstated_province_posts_nothing_with_a_notice",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_element_is_paid_on_the_extra_months",
         "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_quota_of_the_work_in_lazio[latina_omitted]",
         "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_quota_of_the_work_in_lazio[milan]",
-        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_element_is_paid_on_the_extra_months",
-        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_an_unstated_province_posts_nothing_with_a_notice"
+        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_quota_of_the_work_in_lazio[rome_paid]"
       ],
-      "remediation": "Open: the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked tests against art. 108 and the Fondo Est circular on the Lazio quota when either changes; the work province stands for the seat of the firm"
+      "remediation": "Recheck the linked tests against art. 108 and the Fondo Est circular on the Lazio quota when either changes; the work province stands for the seat of the firm"
     },
     {
       "id": "assistance_contribution_quadri",
@@ -146,11 +148,12 @@
       "discriminant": "Employment.category quadro",
       "rule": "ccnl/commercio-confcommercio:assistance_contribution",
       "calculation": "assistance_contribution",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[quas]",
         "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_quas_fee_of_art_107"
       ],
-      "remediation": "Open: the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked test against art. 107 when the text changes; a quadro promoted after the hiring owes the fee in the month of the promotion, which the caller posts"
+      "remediation": "Recheck the linked test against art. 107 when the text changes; a quadro promoted after the hiring owes the fee in the month of the promotion, which the caller posts"
     },
     {
       "id": "base_salary_all",
@@ -293,11 +296,12 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:bilateral_funds",
       "calculation": "bilateral_funds",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[ebt]",
         "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_13th_pays_the_ebt_and_both_elements"
       ],
-      "remediation": "Open: the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked test against art. 24 when the text changes"
+      "remediation": "Recheck the linked test against art. 24 when the text changes"
     },
     {
       "id": "board_lodging_all",
@@ -953,7 +957,9 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_an_institute_of_the_month_holds_its_window[overtime]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_the_supplementary_hours_of_a_part_time_worker",
         "tests/knowledge/ccnl_engine/working_time/test_commercio_flexible_hours_text.py::test_the_hours_left_are_paid_with_the_overtime_premium",
-        "tests/mutation/ccnl_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]"
+        "tests/mutation/ccnl_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-38]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]"
       ],
       "remediation": "Recheck the linked supplements test against art. 152 when the text changes. Arts. 140 and 143: the hours not recovered are paid as overtime"
     },
@@ -1317,9 +1323,22 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_denied_and_suspended_text.py::test_a_hospital_stay_without_dependants",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_denied_and_suspended_text.py::test_the_illness_inps_denies[easter-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_denied_and_suspended_text.py::test_the_illness_inps_denies[march]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_365_days_end_on_the_sick_day[day-365]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_365_days_end_on_the_sick_day[day-366]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_365_days_end_on_the_sick_day[leap-day-365]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_365_days_end_on_the_sick_day[leap-day-366]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_carenza_by_event_of_art_191",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_comporto_of_art_190",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_measures_of_art_191",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_relapses_of_an_illness_spread_over_more_than_365_days",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_sickness_of_the_year_before_is_asked_when_it_matters[168-days-unknown]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_sickness_of_the_year_before_is_asked_when_it_matters[169-days-unknown]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_sickness_of_the_year_before_is_asked_when_it_matters[all-known]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_sickness_of_the_year_before_is_asked_when_it_matters[july]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_sickness_of_the_year_before_is_asked_when_it_matters[march]",
         "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-dirigente-commercio-confcommercio-False]",
         "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-impiegato-commercio-confcommercio-True]",
         "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-operaio-commercio-confcommercio-True]"
@@ -1339,9 +1358,11 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_text.py::test_the_sickness_of_art_55"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_text.py::test_the_sickness_of_art_55",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_sickness_of_the_audit_apprentice[audit]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_sickness_of_the_audit_apprentice[general]"
       ],
-      "remediation": "Recheck the linked test against art. 55 when the text changes"
+      "remediation": "Recheck the linked test against art. 55 when the text changes. The annexes on the revisione legale and the consulenza specialistica (PDF pp. 461-463, 469-471) have tracks of their own."
     },
     {
       "id": "sickness_operatori_vendita",
@@ -1383,7 +1404,7 @@
         "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_a_half_time_worker_takes_half_of_every_amount[sickness]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_the_horizontal_comporto_is_180_days"
       ],
-      "remediation": "Recheck the linked tests against arts. 88-90 (PDF p. 94) when the text changes; the vertical and mixed part time is sickness_part_time_vertical"
+      "remediation": "Recheck the linked tests against arts. 88-90 (PDF p. 95) when the text changes; the vertical and mixed part time is sickness_part_time_vertical"
     },
     {
       "id": "sickness_part_time_vertical",
@@ -1400,7 +1421,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_the_vertical_comporto_is_half_the_agreed_days"
       ],
-      "remediation": "Recheck the linked test against art. 89 c. 3 (PDF p. 94) when the text changes; the aspettativa of a serious illness (arts. 196-197) stays counted in calendar days"
+      "remediation": "Recheck the linked test against art. 89 c. 3 (PDF p. 95) when the text changes; the aspettativa of a serious illness (arts. 196-197) stays counted in calendar days"
     },
     {
       "id": "sickness_patologie_gravi",
@@ -1460,7 +1481,7 @@
       "calculation": "special_supplement",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Protocol 2 art. 4 (PDF p. 512) and the nota a verbale of art. 7 (PDF p. 514) keep two ad personam amounts of the workers hired before 1 January 2000: the monetised difference between their former 120 hours of permits and those of the CCNL, and a superminimo of EUR 41.32 for the responsabili di agenzia of level 2. Both are 'retribuzione di fatto' and not absorbable: a historical cohort that the caller states as an IndividualElement of the worker (maintainer decision of 2026-12-06, general criterion: rare or historical cases through the closest existing input)"
+      "remediation": "Protocol 2 art. 4 (PDF p. 513) and the nota a verbale of art. 7 (PDF p. 515) keep two ad personam amounts of the workers hired before 1 January 2000: the monetised difference between their former 120 hours of permits and those of the CCNL, and a superminimo of EUR 41.32 for the responsabili di agenzia of level 2. Both are 'retribuzione di fatto' and not absorbable: a historical cohort that the caller states as an IndividualElement of the worker (maintainer decision of 2026-12-06, general criterion: rare or historical cases through the closest existing input)"
     },
     {
       "id": "special_supplement_operatori_vendita",
@@ -1586,7 +1607,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_commercio_sunday_text.py::test_the_sunday_work_of_arts_156_and_160[TDS_DOMENICA_AUTOSTRADE-0.10]"
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sunday_text.py::test_the_sunday_work_of_arts_156_and_160[TDS_DOMENICA_AUTOSTRADE-0.10]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sunday_text.py::test_an_ordinary_sunday_at_a_motorway_station"
       ],
       "remediation": "Recheck the linked test against art. 160 when the text changes"
     },
@@ -1637,8 +1659,11 @@
       "rule": "ccnl/commercio-confcommercio:sunday_holiday",
       "calculation": "sunday_holiday",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Open: 'Nulla è dovuto' for a holiday in a suspension from pay and service for a disciplinary measure, an unjustified absence or another cause imputable to the worker; the reason of an absence is not an input yet."
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_denied_and_suspended_text.py::test_the_holidays_of_a_disciplinary_suspension[suspended]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_denied_and_suspended_text.py::test_the_holidays_of_a_disciplinary_suspension[another-reason]"
+      ],
+      "remediation": "Open: 'Nulla è dovuto' also for a holiday in an unjustified absence or another absence imputable to the worker (art. 157, PDF p. 185): AbsenceEvent.reason has no value for them and the holiday is paid. The disciplinary suspension is tested."
     },
     {
       "id": "sunday_holiday_sosta_parcheggi",
@@ -1670,6 +1695,7 @@
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_end_of_the_employment_holds_it",
         "tests/knowledge/ccnl_engine/termination/test_commercio_early_end_text.py::test_a_notice_worked_to_its_end_leaves_nothing",
         "tests/knowledge/ccnl_engine/termination/test_commercio_early_end_text.py::test_the_employer_pays_the_days_it_took_off",
         "tests/knowledge/ccnl_engine/termination/test_commercio_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-Q-60-60]",
@@ -1679,7 +1705,7 @@
         "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-1-61-90-60]",
         "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-2-121-60-45]"
       ],
-      "remediation": "Open: the conventional seniority of Allegato 6 (PDF p. 294) is not an input; the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked tables test against arts. 251 and 256 when the text changes"
+      "remediation": "Open: the conventional seniority of Allegato 6 (PDF p. 294) is not an input. Tested so far: Recheck the linked tables test against arts. 251 and 256 when the text changes"
     },
     {
       "id": "termination_notice_operatori_vendita",
@@ -1755,14 +1781,15 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:termination_residual_leave",
       "calculation": "termination_residual_leave",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_end_of_the_employment_holds_it",
         "tests/knowledge/ccnl_engine/leave/test_commercio_leave_text.py::test_the_ferie_of_art_162",
         "tests/knowledge/ccnl_engine/leave/test_commercio_month_fraction_text.py::test_the_residual_leave_of_a_worker_who_leaves_on_the_twentieth",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_the_ratei_at_the_end_hold_the_averages[level-4]",
         "tests/mutation/ccnl_engine/leave/settlement/test_services.py::test_commercio_leaves_the_ferie_out_of_the_tfr"
       ],
-      "remediation": "Open: the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked test against arts. 162 and 165 when the text changes. A month of 15 days or more counts whole (art. 208)"
+      "remediation": "Recheck the linked test against arts. 162 and 165 when the text changes. A month of 15 days or more counts whole (art. 208)"
     },
     {
       "id": "termination_tfr_all",
@@ -2192,6 +2219,13 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_category_text.py::test_the_first_level_pay_of_art_70",
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_category_text.py::test_the_tabella_b_tracks_of_art_69",
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_text.py::test_the_tracks_of_arts_54_and_65",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[audit-2-years-0]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[audit-2-years-23]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[audit-2-years-end]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[audit-3-years-17]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[audit-3-years-18]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[consulting-2-years-0]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[consulting-2-years-end]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_training_end_text.py::test_a_long_illness_moves_the_end_of_the_training[20-and-20]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_training_end_text.py::test_a_long_illness_moves_the_end_of_the_training[30-days]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_training_end_text.py::test_a_long_illness_moves_the_end_of_the_training[60-days]",
@@ -2200,7 +2234,7 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_training_end_text.py::test_the_halfway_step_does_not_move",
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_training_end_text.py::test_the_notice_at_the_end_of_the_training"
       ],
-      "remediation": "Recheck the linked tests against arts. 54, 65, 69 and 70 when the text changes; arts. 48-50, 52 and 63-64 set who may be hired as an apprentice and do not change the payslip. Art. 50: a suspension over 30 days moves the end of the training, and the notice at that end is of 30 days"
+      "remediation": "Recheck the linked tests against arts. 54, 65, 69 and 70 when the text changes; arts. 48-50, 52 and 63-64 set who may be hired as an apprentice and do not change the payslip. Art. 50: a suspension over 30 days moves the end of the training, and the notice at that end is of 30 days. The annexes on the revisione legale and the consulenza specialistica (PDF pp. 461-463, 469-471) have tracks of their own."
     },
     {
       "id": "worker_category_distribuzione_farmaco",
@@ -2394,7 +2428,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_a_half_time_worker_takes_half_of_every_amount[injury]"
       ],
-      "remediation": "Recheck the linked test against arts. 88-90 and 192 (PDF pp. 94 and 209) when the text changes; the top-up ends after the 180th day of the injury (art. 193), the 13th and 14th ratei end with it, the leave after it still accrued"
+      "remediation": "Recheck the linked test against arts. 88-90 and 192 (PDF pp. 95 and 211) when the text changes; the top-up ends after the 180th day of the injury (art. 193), the 13th and 14th ratei end with it, the leave after it still accrued"
     }
   ]
 }
