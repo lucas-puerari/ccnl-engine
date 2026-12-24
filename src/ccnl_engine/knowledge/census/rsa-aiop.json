@@ -379,11 +379,13 @@
         "section": "arts 9-11"
       },
       "discriminant": "weekly_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",
-      "calculation": "src/ccnl_engine",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific quoted rule/amount to the rsa-aiop bundle and connect it to the engine, then collect a CCNL-specific test; existing level codes, general overtime bands and monthly divisor do not supply this distinct clause."
+      "rule": "src/ccnl_engine/knowledge/agreement/rsa-aiop.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_rsa_aiop"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "board_lodging_lodging",

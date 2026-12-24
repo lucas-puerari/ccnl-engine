@@ -483,6 +483,21 @@
       "remediation": "Pay 5 percent base wage to staff continuously and fully responsible for cash differences. Collect a variant-specific test."
     },
     {
+      "id": "contract_renewal_arrears_vacancy",
+      "institute": "contract_renewal_arrears",
+      "variant": "vacancy",
+      "source": {
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 4"
+      },
+      "discriminant": "vacancy",
+      "rule": "ccnl/terziario-confesercenti:contract_renewal_arrears",
+      "calculation": "contract_renewal_arrears",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 4 (pp. 17-18) owes the indennità di vacanza contrattuale only from 1 October 2027 (six months after the expiry of 31 March 2027) and only without a renewal: no run before that day owes it. The limitation vacancy_allowance_2027 marks the runs from 1 October 2027; past 30 September 2027 it is open work again and the census takes a row for it."
+    },
+    {
       "id": "deposits_employee_bond",
       "institute": "deposits",
       "variant": "employee_bond",
@@ -493,9 +508,11 @@
       "discriminant": "employee_bond",
       "rule": "ccnl/terziario-confesercenti:deposits",
       "calculation": "deposits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Account for worker-owned bond and interest; validate whether engine scope includes payroll deduction. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/period/test_confesercenti_other_clauses_text.py::test_the_premium_of_the_policy_is_taken_from_the_net"
+      ],
+      "remediation": "Recheck the linked test against art. 226 (p. 154) when the text changes. The bond itself is a sum of the worker, no pay of the month. The premium of a guarantee policy the employer pays, 'rivalendosi sulla retribuzione', is a PersonalWithholding of kind employer_advance."
     },
     {
       "id": "disciplinary_fine_four_hours",
@@ -925,6 +942,23 @@
       "remediation": "Accrue 56/72 annual paid leave hours by employer size plus four abolished holidays. Collect a variant-specific test."
     },
     {
+      "id": "leave_polling_duty",
+      "institute": "leave",
+      "variant": "polling_duty",
+      "source": {
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 170"
+      },
+      "discriminant": "polling_duty",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/period/test_confesercenti_other_clauses_text.py::test_the_days_of_rest_at_a_polling_station"
+      ],
+      "remediation": "Recheck the linked test against art. 170 (p. 124) when the text changes: 'I giorni di assenza [...] sono considerati, a tutti gli effetti, giorni di attività lavorativa'. A working day stays in the month's pay; a day of rest is a PollingDutyEvent (L. 69/1992)."
+    },
+    {
       "id": "leave_post_2011_hire",
       "institute": "leave",
       "variant": "post_2011_hire",
@@ -1000,6 +1034,23 @@
       "remediation": "Suspend pay and service accrual during training leave up to eleven months. Collect a variant-specific test."
     },
     {
+      "id": "leave_unpaid_aspettativa",
+      "institute": "leave",
+      "variant": "unpaid_aspettativa",
+      "source": {
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Artt. 31, 170, 172, 179, 196, 198, 203, 205"
+      },
+      "discriminant": "unpaid_aspettativa",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/period/test_confesercenti_other_clauses_text.py::test_the_days_of_an_aspettativa_are_not_paid"
+      ],
+      "remediation": "Recheck the linked tests against arts. 31, 170 c. 3, 172, 179, 196, 198, 203 and 205 when the text changes. The caller states the leave as an AbsenceEvent with no_pay_due and suspends_accrual; the aspettative for an illness and an injury count in the seniority (arts. 196 and 193), those of art. 172 do not, a fact of SeniorityFact."
+    },
+    {
       "id": "legal_costs_executive",
       "institute": "legal_costs",
       "variant": "executive",
@@ -1027,6 +1078,7 @@
       "calculation": "insured_absence",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_last_month_of_the_five",
         "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_maternity_top_up_of_art_201"
       ],
       "remediation": "Recheck the linked test against art. 201 when the text changes."
@@ -1778,9 +1830,15 @@
       "discriminant": "comporto_180",
       "rule": "ccnl/terziario-confesercenti:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track 180-day yearly sickness protection and tenure for notice/TFR. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[False-180-False-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[False-181-True-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_year_of_art_190[february]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_year_of_art_190[january]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_year_of_art_190[march]"
+      ],
+      "remediation": "Recheck the linked tests against art. 190 when the text changes, or when a ruling reads 'anno solare' in this CCNL."
     },
     {
       "id": "sickness_holiday",
@@ -1811,9 +1869,17 @@
       "discriminant": "inps_topup",
       "rule": "ccnl/terziario-confesercenti:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Advance INPS 50/66.67 percent and top up to 100/75/100 percent net daily wage across intervals. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[abs-771.27]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[crnz-210.35]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[inps-280.46]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[intg-109.91]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_top_up_grows_from_day_21",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_illness_inps_denies[easter-monday]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_illness_inps_denies[march]"
+      ],
+      "remediation": "Recheck the linked tests against art. 191 when the text changes."
     },
     {
       "id": "sickness_part_time_comporto",
@@ -1826,9 +1892,12 @@
       "discriminant": "part_time_comporto",
       "rule": "ccnl/terziario-confesercenti:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track 180 calendar days for horizontal and half of agreed yearly working days for vertical/mixed. Collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_comporto_of_art_89[horizontal]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_comporto_of_art_89[vertical]"
+      ],
+      "remediation": "Recheck the linked tests against art. 89 when the text changes."
     },
     {
       "id": "sickness_recurrence",
@@ -1841,9 +1910,12 @@
       "discriminant": "recurrence",
       "rule": "ccnl/terziario-confesercenti:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply 100/100/66/50/zero percent waiting-period employer top-up per illness event in calendar year. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_carenza_of_five_events[exempt]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_carenza_of_five_events[ordinary]"
+      ],
+      "remediation": "Recheck the linked tests against art. 191 when the text changes."
     },
     {
       "id": "sickness_sales_operator",
@@ -1871,9 +1943,13 @@
       "discriminant": "serious_illness_60",
       "rule": "ccnl/terziario-confesercenti:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay first 60 extension days at 100 percent for serious long-term illness. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[True-181-False-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[True-240-False-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[True-241-True-1]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 196 and 197 when the text changes."
     },
     {
       "id": "sickness_trieste_gorizia_1976",
@@ -2054,6 +2130,23 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Include extra-month accruals in pay in lieu of notice. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_just_cause_resignation",
+      "institute": "termination_notice",
+      "variant": "just_cause_resignation",
+      "source": {
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 246"
+      },
+      "discriminant": "just_cause_resignation",
+      "rule": "ccnl/terziario-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/period/test_confesercenti_other_clauses_text.py::test_a_resignation_for_just_cause_is_paid_the_notice"
+      ],
+      "remediation": "Recheck the linked test against arts. 246 (p. 161) and 252 when the text changes."
     },
     {
       "id": "termination_notice_part_time",

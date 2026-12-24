@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.named.rules import with_named_leaves
 from ccnl_engine.calendar.schedule.models import PayrollSchedule
+from ccnl_engine.employment.category.models import parse_worker_category
 from ccnl_engine.employment.change.services import hours_ratio, month_segments
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.balance.models import window_days
@@ -29,6 +30,7 @@ from ccnl_engine.extra_month.qualification.services import (
 )
 from ccnl_engine.period.inputs import PeriodInput
 from ccnl_engine.period.request.opening_state import with_other_employers
+from ccnl_engine.sickness.variant.rules import with_sickness_variant
 from ccnl_engine.year.competence.run.accrual.services import PlanRatei
 from ccnl_engine.year.competence.run.validators import (
     reject_facts_of_unpaid_runs,
@@ -160,7 +162,17 @@ def plan_year(
     opening = plan.opening_state
     windows = () if opening is None else opening.accrual.extra_month_windows
     stated, unstated = window_days(windows)
-    non_accruing = non_accruing_days(events, ccnl, plan.employment.seniority) | stated
+    recorded = () if opening is None else opening.accrual.sickness_episodes
+    worker = plan.employment
+    own_rules = ccnl and with_sickness_variant(
+        ccnl,
+        parse_worker_category(worker.category),
+        worker.contract_type,
+        worker.level_code,
+    )
+    non_accruing = (
+        non_accruing_days(events, own_rules, worker.seniority, recorded) | stated
+    )
     unknown_days = unknown_accrual_days(events) | unstated
     kind_days = kind_non_accruing(parental, events)
     return YearPlan(

@@ -166,6 +166,14 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     "StandbyEvent.calls": absence_is_fact(
         "no call followed by an intervention; each is a fact of the standby log"
     ),
+    "StandbyEvent.travel_hours": requires_fact(
+        "standby",
+        "event.travel_hours",
+        FactEnforcement.REPORTED,
+        "calls without their hours of travel, for a CCNL that pays them "
+        "(Federmeccanica art. 6: 85% of the hour): the run has a missing_fact "
+        "travel_hours blocker; other CCNLs do not read them",
+    ),
     "TerminationTFREvent.amount": absence_is_fact(
         "the engine computes the TFR due: the fund, the quotas of the year and "
         "the revaluation (art. 2120 c.c.)"

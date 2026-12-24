@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -9,7 +10,7 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.sickness.variant.rules import section_issue, with_sickness_variant
 
 if TYPE_CHECKING:
@@ -58,6 +59,55 @@ def test_the_leave_of_the_level_then_of_the_category(
     assert varied is not None
     assert varied.leave_rules is not None
     assert varied.leave_rules.default_annual_days == days
+
+
+@pytest.mark.parametrize(
+    ("track", "carenza", "excluded"),
+    [
+        ("revisione_legale_24_mesi", "0.9", False),
+        ("consulenza_24_mesi", "0.6", True),
+        (None, "0.6", True),
+    ],
+)
+def test_the_sickness_of_the_track_the_apprentice_names(
+    track: str | None, carenza: str, *, excluded: bool
+) -> None:
+    """A track of qualified sickness takes the general rules, apprentices in."""
+    work = _COMMERCIO.work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    general = work.sickness_rules.model_copy(
+        update={
+            "carenza_integration_rate": Decimal("0.9"),
+            "apprentices_excluded": True,
+        }
+    )
+    ccnl = _with(
+        sickness_rules=general,
+        apprentice_sickness_rules=general.model_copy(
+            update={"carenza_integration_rate": Decimal("0.6")}
+        ),
+    )
+
+    varied = with_sickness_variant(ccnl, None, Apprentice(3, track=track), "2")
+
+    assert varied.work_rules is not None
+    assert varied.work_rules.sickness_rules is not None
+    rules = varied.work_rules.sickness_rules
+    assert rules.carenza_integration_rate == Decimal(carenza)
+    assert rules.apprentices_excluded is excluded
+
+
+def test_a_track_of_qualified_sickness_without_general_rules() -> None:
+    """With no general rule the apprentice keeps the one of the apprentices."""
+    ccnl = _with(sickness_rules=None)
+    apprentice = Apprentice(3, track="revisione_legale_24_mesi")
+
+    varied = with_sickness_variant(ccnl, None, apprentice, "2").work_rules
+
+    assert varied is not None
+    assert ccnl.work_rules is not None
+    assert varied.sickness_rules == ccnl.work_rules.apprentice_sickness_rules
 
 
 def test_the_unstated_section_names_its_fact() -> None:

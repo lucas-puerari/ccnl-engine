@@ -326,11 +326,13 @@
         "section": "Art. 29 II"
       },
       "discriminant": "weekly_36_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.absence_rules",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the 36-hour/156-hour divisor and collect a collected test."
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_poste"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "bonus_pdr_company_regional",
@@ -931,9 +933,14 @@
       "discriminant": "four_rates",
       "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "15/30/30/50 rates match Art. 74; verify inclusion of 13th and 14th accrual and ex-category wage in hourly base and collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_minimum_callout_hour",

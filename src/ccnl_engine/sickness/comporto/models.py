@@ -8,7 +8,11 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.sickness.window.rules import months_after, window_start
+from ccnl_engine.sickness.window.rules import (
+    day_after_months,
+    months_after,
+    window_start,
+)
 
 __all__ = [
     "ApprenticeWindow",
@@ -106,10 +110,11 @@ class ComportoBand(BaseModel):
             illness (ABI Art. 66 c. 4 or Studi Art. 120).
         oncological_comporto_days: Different oncological limit when the
             agreement distinguishes it from other serious diagnoses (ABI).
-        vertical_agreed_share: Share of the working days agreed in the
-            calendar year that is the comporto of a vertical or mixed part
-            time, in place of ``comporto_days`` (Commercio Art. 89: "la
-            metà delle giornate lavorative concordate"); ``None`` for none.
+        vertical_agreed_share: Share of the working days agreed in the 365
+            days that end on the sick day, the comporto of a vertical or
+            mixed part time in place of ``comporto_days`` (Commercio Art.
+            89: "la metà delle giornate lavorative concordate"); ``None``
+            for none.
         comporto_months: The comporto of one illness in calendar months, from
             its first day, in place of ``comporto_days`` (Commercio protocol
             2 art. 9: "fino ad un massimo di mesi 10"): the CCNL states no
@@ -140,7 +145,7 @@ class ComportoBand(BaseModel):
         """
         if self.comporto_days is not None:
             return self.comporto_days
-        return (months_after(first, self.comporto_months or 0) - first).days
+        return (day_after_months(first, self.comporto_months or 0) - first).days
 
 
 class ComportoWindow(ComportoBand):

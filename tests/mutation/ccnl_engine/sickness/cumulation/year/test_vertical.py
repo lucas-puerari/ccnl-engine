@@ -12,6 +12,7 @@ Hand oracle, 2026, national holidays left out:
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -86,12 +87,54 @@ def _treatment(
     )
 
 
-def test_an_episode_of_the_year_before_counts_nothing() -> None:
-    """Sick all of 2025, the 2026 count starts at zero: Monday 5 January is in."""
-    before = SicknessEpisode("before", date(2025, 1, 1), date(2025, 12, 31))
-    january = SicknessEpisode("january", date(2026, 1, 5), date(2026, 1, 5))
+@pytest.mark.parametrize(
+    ("start", "day", "past"),
+    [
+        (date(2026, 7, 8), date(2026, 7, 8), True),
+        (date(2026, 7, 8), date(2026, 7, 9), True),
+        (date(2026, 7, 10), date(2026, 7, 10), False),
+        (date(2026, 7, 10), date(2026, 7, 11), False),
+        (date(2026, 7, 11), date(2026, 7, 11), False),
+    ],
+)
+def test_the_year_is_the_365_days_that_end_on_the_day(
+    start: date, day: date, *, past: bool
+) -> None:
+    """Art. 89: 152 agreed days in the 365, half of them 76.
 
-    assert vertical_beyond(_treatment(january, (before,)), january.started_on) is False
+    Three days in 365 are 157, less 15 August, 8 and 26 December, 6 April and
+    1 May.  Sick from 9 July 2025 to 7 January 2026, the 76 agreed days: the
+    8 July 2026 is the 77th; the 365 days to 10 July leave out 9 July 2025.
+    Thursday and Saturday take the count of the agreed day before.
+    """
+    before = SicknessEpisode("before", date(2025, 7, 9), date(2026, 1, 7))
+    treatment = _treatment(SicknessEpisode("july", start, day), (before,))
+
+    assert vertical_beyond(treatment, day) is past
+
+
+@pytest.mark.parametrize(
+    ("known_from", "hired", "past"),
+    [
+        (None, None, False),
+        (date(2025, 12, 29), None, False),
+        (date(2025, 12, 30), None, True),
+        (date(2025, 12, 30), date(2025, 7, 11), True),
+        (date(2025, 12, 30), date(2025, 7, 12), False),
+    ],
+)
+def test_the_days_not_known_count_as_sick(
+    known_from: date | None, hired: date | None, *, past: bool
+) -> None:
+    """Six agreed days from 29 June 2026 and 70 before 29 December are the 76.
+
+    The 365 days to 10 July 2026 begin on Friday 11 July 2025.
+    """
+    july = SicknessEpisode("july", date(2026, 6, 29), date(2026, 7, 10))
+    treatment = _treatment(july, ())
+    treatment = replace(treatment, worker=replace(treatment.worker, hired_on=hired))
+
+    assert vertical_beyond(treatment, july.ended_on, known_from) is past
 
 
 def test_a_serious_illness_keeps_the_calendar_count() -> None:

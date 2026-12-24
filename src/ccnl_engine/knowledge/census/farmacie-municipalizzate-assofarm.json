@@ -236,11 +236,14 @@
         "section": "Art. 22 c. 2"
       },
       "discriminant": "holiday overtime from September 2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO].rate.periods (0.30 since 2022; missing 0.40 from September 2026)",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Correct the bundle's festive overtime rate from 30% to 40% effective September 2026; collect exact CCNL tests for 40% festive, 20% weekday and 40% night."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_municipalizzate_overtime_text.py::test_overtime_by_kind_of_day[holiday-before]",
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_municipalizzate_overtime_text.py::test_overtime_by_kind_of_day[holiday-renewal]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_civil_union",
@@ -526,6 +529,23 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test automatic promotion 2026-10-01 and preservation of old scatti 19.63 EUR each."
+    },
+    {
+      "id": "workplace_injury_top_up",
+      "institute": "workplace_injury",
+      "variant": "top_up",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 32 cc. 6, 7 and 9"
+      },
+      "discriminant": "top_up",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_top_up_text.py::test_farmacie"
+      ],
+      "remediation": "Recheck art. 32 at the next renewal"
     }
   ]
 }

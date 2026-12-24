@@ -1,13 +1,10 @@
 """The funds posted only when the employer names them, Commercio art. 259.
 
-Level 4 hired in 2025, 1257.46 + 524.22 = 1,781.68 a month.  The contributo
-di assistenza contrattuale takes 1.20% of the gross pay from the employer,
-21.38, and 0.10% from the worker, 1.78.  In Bolzano each pays 0.40% of paga
-base and contingenza, 7.13.  In Lazio the 1.20% and the 0.10% are of paga base,
-contingenza and terzo elemento: a superminimo of 200 EUR leaves them at 21.38
-and 1.78, where the gross pay gives 23.78 and 1.98.  The worker's share comes
-off the net pay after the tax: 1,525.43 with EBT and Fondo Est alone, 1,523.65
-with it.
+The contract prints no rate of the contributo di assistenza contrattuale:
+the rates below are examples an employer could state.  Level 4 hired in 2025,
+1257.46 + 524.22 = 1,781.68 a month: 1.20% is 21.38, 0.10% is 1.78, 0.40% is
+7.13.  The worker's share comes off the net pay after the tax: 1,525.43 with
+EBT and Fondo Est alone, 1,523.65 with it.
 """
 
 from __future__ import annotations
@@ -29,11 +26,16 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.fund.health.default import ON_STATEMENT, by_default, statement_notice
 from ccnl_engine.fund.health.models import ContractualFund
+from ccnl_engine.fund.health.stated.rules import RATE_UNSTATED, with_stated_rates
 from ccnl_engine.inputs import (
     EmploymentPeriod,
+    FundRate,
+    FundRateBase,
     IndividualElement,
     NoPensionFund,
     Permanent,
@@ -46,13 +48,14 @@ if TYPE_CHECKING:
 
 _HIRED = date(2025, 1, 1)
 _NATIONAL = "ascom_covelco"
-_BOLZANO = "ascom_covelco_bolzano"
-_LAZIO = "ascom_covelco_lazio"
+_GROSS = FundRate(Decimal("0.012"), Decimal("0.001"), FundRateBase.MONTHLY_PAY)
+_MINIMUM = FundRate(Decimal("0.012"), Decimal("0.001"), FundRateBase.MINIMUM)
 _USUAL = frozenset({"ebt", "fondo_est"})
 
 
 def _run(
     funds: frozenset[str] | None,
+    rate: FundRate | None = None,
     province: str | None = "IT-MI",
     run: PayrollRun | None = None,
     elements: tuple[IndividualElement, ...] = (),
@@ -72,7 +75,11 @@ def _run(
                 tfr_treasury_fund=False,
                 individual_elements=elements,
             ),
-            employer=EmployerProfile(headcount=Headcount(20), contractual_funds=funds),
+            employer=EmployerProfile(
+                headcount=Headcount(20),
+                contractual_funds=funds,
+                fund_rates={} if rate is None else {_NATIONAL: rate},
+            ),
             facts=PeriodFacts(work_province=province),
         )
     )
@@ -92,20 +99,21 @@ def _fund(code: str) -> ContractualFund:
 
 
 @pytest.mark.census("commercio-confcommercio")
-def test_the_named_contribution_takes_both_shares() -> None:
-    """1.20% and 0.10% of 1,781.68; the worker's share is off the net pay."""
-    plain, named = _run(_USUAL), _run(_USUAL | {_NATIONAL})
+def test_the_worker_share_is_off_the_net_pay() -> None:
+    """1.20% and 0.10% of 1,781.68; the gross pay stays."""
+    plain, named = _run(_USUAL), _run(_USUAL | {_NATIONAL}, _GROSS)
 
     assert _shares(named) == {"er": Decimal("21.38"), "emp": Decimal("1.78")}
     assert plain.period_net == Decimal("1525.43")
     assert named.period_net == Decimal("1523.65")
     assert named.period_gross == plain.period_gross
+    assert RATE_UNSTATED not in {i.code for i in named.issues}
 
 
 @pytest.mark.census("commercio-confcommercio")
 def test_the_contribution_on_the_thirteenth() -> None:
     """The extra months are gross pay of the worker too."""
-    result = _run(_USUAL | {_NATIONAL}, run=PayrollRun.thirteenth(2026, 12))
+    result = _run(_USUAL | {_NATIONAL}, _GROSS, run=PayrollRun.thirteenth(2026, 12))
 
     assert _shares(result) == {
         "er": (result.period_gross * Decimal("0.012")).quantize(Decimal("0.01")),
@@ -114,58 +122,88 @@ def test_the_contribution_on_the_thirteenth() -> None:
 
 
 @pytest.mark.census("commercio-confcommercio")
-def test_the_shares_of_bolzano() -> None:
-    """0.40% each of paga base and contingenza, in that province only."""
-    named = _USUAL | {_BOLZANO}
-
-    assert _shares(_run(named, "IT-BZ")) == {
-        "er": Decimal("7.13"),
-        "emp": Decimal("7.13"),
-    }
-    assert _shares(_run(named)) == {}
-
-
-@pytest.mark.census("commercio-confcommercio")
 @pytest.mark.parametrize(
-    ("code", "expected"),
-    [(_LAZIO, ("21.38", "1.78")), (_NATIONAL, ("23.78", "1.98"))],
-    ids=["lazio", "gross-pay"],
+    ("rate", "expected"),
+    [
+        (_GROSS, {"er": Decimal("23.78"), "emp": Decimal("1.98")}),
+        (_MINIMUM, {"er": Decimal("21.38"), "emp": Decimal("1.78")}),
+        (
+            FundRate(Decimal("0.004"), Decimal(0), FundRateBase.MINIMUM),
+            {"er": Decimal("7.13")},
+        ),
+    ],
+    ids=["gross-pay", "minimum", "employer-alone"],
 )
-def test_the_base_of_lazio(code: str, expected: tuple[str, str]) -> None:
-    """The superminimo is in the gross pay and not in the base of Lazio."""
+def test_the_stated_rate(rate: FundRate, expected: dict[str, Decimal]) -> None:
+    """A superminimo of 200 is in the gross pay, 1,981.68, not in the minimum."""
     superminimo = IndividualElement(
         "superminimo", Decimal(200), absorbable=True, as_of=date(2026, 1, 1)
     )
-    result = _run(_USUAL | {code}, "IT-RM", elements=(superminimo,))
+    result = _run(_USUAL | {_NATIONAL}, rate, elements=(superminimo,))
 
-    assert _shares(result) == dict(
-        zip(("er", "emp"), map(Decimal, expected), strict=True)
-    )
+    assert _shares(result) == expected
 
 
 @pytest.mark.census("commercio-confcommercio")
-@pytest.mark.parametrize(
-    ("province", "listed"),
-    [
-        ("IT-MI", _NATIONAL),
-        ("IT-BZ", f"{_NATIONAL}, {_BOLZANO}"),
-        ("IT-RM", f"{_NATIONAL}, {_LAZIO}"),
-    ],
-    ids=["milano", "bolzano", "roma"],
-)
-def test_unnamed_it_is_a_notice(province: str, listed: str) -> None:
-    """No funds stated: nothing is withheld and a notice names the funds."""
-    result = _run(None, province)
+def test_named_without_a_rate_it_is_a_notice() -> None:
+    """Nothing is posted; the notice asks for the rate and does not block."""
+    result = _run(_USUAL | {_NATIONAL})
+
+    assert _shares(result) == {}
+    (notice,) = [i for i in result.issues if i.code == RATE_UNSTATED]
+    assert not notice.blocks
+    assert notice.status is CalculationStatus.PROVISIONAL
+    assert notice.cause is IssueCause.FACT
+    assert (notice.fact, notice.capability) == ("fund_rates", "contractual_funds")
+    assert notice.message == (
+        "the CCNL prints no rate of ascom_covelco, which the employer names: "
+        "nothing is posted; state the rate and the base of the agreement it "
+        "applies in EmployerProfile.fund_rates"
+    )
+
+
+def test_two_funds_without_a_rate_are_named() -> None:
+    """One notice for all; a fund with its own amount stays."""
+    fund, usual = _fund(_NATIONAL), _fund("fondo_est")
+    other = fund.model_copy(update={"code": "other"})
+
+    ready, (notice,) = with_stated_rates((fund, usual, other), {})
+
+    assert ready == (usual,)
+    assert "no rate of ascom_covelco, other, which" in notice.message
+
+
+def test_a_rate_of_a_fund_with_its_amount_is_rejected() -> None:
+    """The CCNL prints the quota of Fondo Est."""
+    with pytest.raises(InvalidInputError) as error:
+        with_stated_rates((_fund("fondo_est"),), {"fondo_est": _GROSS})
+    assert "the CCNL prints the amount of fondo_est: state no rate" in str(error.value)
+    assert error.value.field == "EmployerProfile.fund_rates"
+    assert error.value.feature == "employer"
+
+
+def test_a_fund_without_a_measure_is_named_by_the_employer() -> None:
+    """Without on_statement the engine would owe an amount nobody states."""
+    data = _fund(_NATIONAL).model_dump() | {"on_statement": False}
+    with pytest.raises(ValidationError, match="ascom_covelco: a fund without a meas"):
+        ContractualFund.model_validate(data)
+
+
+@pytest.mark.census("commercio-confcommercio")
+def test_unnamed_it_is_a_notice() -> None:
+    """No funds stated: nothing is withheld and a notice names the fund."""
+    result = _run(None, _GROSS)
 
     assert _shares(result) == {}
     (notice,) = [i for i in result.issues if i.code == ON_STATEMENT]
     assert not notice.blocks
     assert notice.fact == "contractual_funds"
     assert notice.message == (
-        f"the CCNL provides for {listed} and the measure or the payment depends "
-        "on facts the run does not hold (a provincial agreement, the refusal of "
-        "the worker): nothing is posted; name it in "
-        "EmployerProfile.contractual_funds if the employer pays it"
+        "the CCNL provides for ascom_covelco and the measure or the payment "
+        "depends on facts the run does not hold (a provincial agreement, the "
+        "refusal of the worker): nothing is posted; name it in "
+        "EmployerProfile.contractual_funds if the employer pays it, with its "
+        "rate in EmployerProfile.fund_rates"
     )
 
 
@@ -183,7 +221,7 @@ def test_the_province_notice_leaves_it_out() -> None:
     messages = " ".join(i.message for i in result.issues)
 
     assert "sanimpresa are owed only in some provinces" in messages
-    assert _BOLZANO not in messages
+    assert _NATIONAL not in messages
 
 
 def test_the_selection_of_the_funds() -> None:

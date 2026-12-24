@@ -51,8 +51,8 @@ def test_ebnt_nonpayment_owes_060_percent_edr() -> None:
 def test_ebnt_is_split_020_percent_each() -> None:
     """EBNT costs 0.20% of base pay each for employer and employee."""
     fund = _fund("ebnt")
-    if fund.employee is None:
-        pytest.fail("missing EBNT employee share")
+    if fund.employer is None or fund.employee is None:
+        pytest.fail("missing EBNT share")
     employer, employee = fund.employer.rate, fund.employee.rate
     if employer is None or employee is None:
         pytest.fail("missing EBNT rates")
@@ -80,8 +80,8 @@ def test_fast_nonpayment_owes_14_euros_per_month() -> None:
 def test_fast_monthly_shares_and_15_euro_enrolment() -> None:
     """FAST takes 10 + 2 EUR monthly in 2026 and a 15 EUR employer entry fee."""
     fund = _fund("fast")
-    if fund.employee is None:
-        pytest.fail("missing FAST employee share")
+    if fund.employer is None or fund.employee is None:
+        pytest.fail("missing FAST share")
     employer, employee, fee = (
         fund.employer.monthly,
         fund.employee.monthly,
@@ -99,7 +99,8 @@ def test_fast_monthly_shares_and_15_euro_enrolment() -> None:
 @pytest.mark.census("turismo-federalberghi")
 def test_quas_employer_annual_share_is_380_euros() -> None:
     """The quadro QUAS employer share is 380 EUR annually in 2026."""
-    annual = _fund("quas").employer.annual
+    share = _fund("quas").employer
+    annual = None if share is None else share.annual
     if annual is None:
         pytest.fail("missing QUAS annual contribution")
     assert annual.value_at(date(2026, 1, 1)) == Decimal(380)

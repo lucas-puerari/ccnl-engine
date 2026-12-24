@@ -20,10 +20,6 @@ from ccnl_engine.compensation.legacy_holiday.services import legacy_holiday_paym
 from ccnl_engine.compensation.loyalty.notice import loyalty_award
 from ccnl_engine.compensation.meal.services import meal_benefit_decisions
 from ccnl_engine.compensation.raccordo.services import erc_settlement
-from ccnl_engine.compensation.renewal_minimum.services import (
-    renewal_minimum,
-    renewal_settlement,
-)
 from ccnl_engine.compensation.season_end.services import season_end_bonus
 from ccnl_engine.compensation.second_level.rules import second_level_decisions
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
@@ -148,7 +144,6 @@ def run_events(ctx: RunContext) -> RunEvents:
         erc,
         reduction,
         hourly,
-        renewal_settlement(ctx),
         run_funds(ctx).settlement,
         leave,
         sunday_holiday(ctx),
@@ -223,8 +218,7 @@ def run_tfr_settlement(
     """Add the TFR settlements the engine computes to the events of the run.
 
     A settlement without a caller payout needs the TFR the run accrues, so
-    it follows the amounts; it changes none of them (the TFR is taxed
-    apart from the ordinary IRPEF of the run).
+    it follows the amounts; it changes none of them (it is taxed apart).
 
     Returns:
         ``events`` with the items, entries, decisions and issues of the
@@ -234,7 +228,8 @@ def run_tfr_settlement(
     whole = tfr.to_pension_fund and not tfr.kept_amount
     quota = _NO_QUOTA if whole else tfr.kept_amount
     effect = pay_tfr(ctx, quota, run_to_pension_fund=whole)
-    end = termination_charges(ctx, events.items, run.amounts.apart_inps, effect.rate)
+    items = events.items + effect.items
+    end = termination_charges(ctx, items, run.amounts.apart_inps, effect.rate)
     if not effect.decisions and not end.decisions and not end.issues:
         return events
     totals = events.totals
@@ -244,7 +239,7 @@ def run_tfr_settlement(
             decisions=totals.decisions + effect.decisions + end.decisions,
             issues=totals.issues + effect.issues + end.issues,
         ),
-        events.items + effect.items + end.items,
+        items + end.items,
         events.entries + effect.entries + end.entries,
     )
 
@@ -268,7 +263,6 @@ def run_decisions(
     assistance = assistance_decision(contract.ccnl, amounts.assistance, year)
     ivs = run.ivs_ceiling
     ivs_decision = () if ivs is None else (ivs_ceiling_decision(ctx, ivs),)
-    renewal = renewal_minimum(ctx)
     return (
         base_stage_decisions(ctx, totals, run)
         + ivs_decision
@@ -278,7 +272,7 @@ def run_decisions(
         + ((pension,) if pension is not None else ())
         + ((assistance,) if assistance is not None else ())
         + tfr_revaluation_decisions(ctx)
-        + (() if renewal is None else (renewal.decision,))
+        + (() if totals.renewal is None else (totals.renewal,))
         + run_funds(ctx).decisions
         + individual_element_decisions(ctx)
         + second_level_decisions(ctx)

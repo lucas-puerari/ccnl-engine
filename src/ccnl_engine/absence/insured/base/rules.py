@@ -22,7 +22,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.sickness.base.inputs import InpsSicknessBase
 
-__all__ = ["LeaveBase", "leave_base", "run_daily_base"]
+__all__ = ["LeaveBase", "leave_base", "payments_before", "run_daily_base"]
 
 _MONTHS = 12
 
@@ -43,7 +43,7 @@ class LeaveBase:
     limitations: tuple[str, ...] = ()
 
 
-def _payments_before(terms: InsuredTerms, started_on: date) -> Decimal | None:
+def payments_before(terms: InsuredTerms, started_on: date) -> Decimal | None:
     """Return the monthly payments of the CCNL in the month before the leave.
 
     Returns:
@@ -84,7 +84,7 @@ def leave_base(
     if terms.inps_direct:
         return LeaveBase(Decimal(0))
     rmgg, computable = maternity_daily_base(
-        base, terms.category, _payments_before(terms, started_on)
+        base, terms.category, payments_before(terms, started_on)
     )
     if rmgg is not None:
         return LeaveBase(rmgg)

@@ -48,6 +48,7 @@ from ccnl_engine.event.facade import (
 )
 from ccnl_engine.event.types import WORK_EVENT_TYPES
 from ccnl_engine.events import (
+    AbsentTeammateEvent,
     BoardLodgingEvent,
     BoardTakenEvent,
     DisabilityPermitEvent,
@@ -66,6 +67,7 @@ from ccnl_engine.events import (
     NursingRestEvent,
     ParentalLeaveEvent,
     PaternityLeaveEvent,
+    PieceworkEvent,
     PollingDutyEvent,
     PresenceWorkEvent,
     SicknessEpisode,
@@ -304,21 +306,21 @@ def test_shift_without_kind_compares_with_every_shift_band() -> None:
 
 @pytest.mark.parametrize(
     ("rest_day", "amount"),
-    [(Weekday.SUNDAY, "176.71"), (Weekday.MONDAY, "171.23")],
+    [(Weekday.SUNDAY, "178.90"), (Weekday.MONDAY, "171.23")],
     ids=["sunday", "monday"],
 )
 def test_a_caller_rate_follows_the_tiers_of_the_rest_day(
     rest_day: Weekday, amount: str
 ) -> None:
-    """Termali art. 24, 10 h at EUR 10 on a Sunday: 8 at 65% and 2 at 90%.
+    """Termali art. 24, 10 h at EUR 10 on a Sunday night: 8 at 65%, 2 at 100%.
 
     The premium is on the quota of c. XII, not on the caller's hour: 100 +
-    10.9586 x (8 x 0.65 + 2 x 0.90).  For a worker who rests on Monday the
-    hours worked on Sunday are not known: the caller's SUNDAY takes the first
-    tier alone, 65%.
+    10.9586 x (8 x 0.65 + 2 x 1.00).  For a worker who rests on Monday the
+    hours worked before are not known: NIGHT_HOLIDAY takes the first tier
+    alone, 65%.
     """
     event = OvertimeEvent(
-        date(2026, 3, 15), Decimal(10), Decimal(10), kind=OvertimeKind.SUNDAY
+        date(2026, 3, 15), Decimal(10), Decimal(10), kind=OvertimeKind.NIGHT_HOLIDAY
     )
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -419,6 +421,8 @@ _FACTS_ONLY = frozenset({
     DisciplinaryFineEvent,
     TfrAdvanceEvent,
     PresenceWorkEvent,
+    PieceworkEvent,
+    AbsentTeammateEvent,
 })
 
 

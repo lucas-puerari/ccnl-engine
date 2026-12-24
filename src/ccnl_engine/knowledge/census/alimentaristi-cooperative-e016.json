@@ -485,11 +485,17 @@
         "section": "Art. 5 C"
       },
       "discriminant": "no_second_level_2026",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels[*].fixed_allowances[code=MANCATA_CONTRATTAZIONE]",
       "calculation": "src/ccnl_engine: equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for equalisation_element/no_second_level_2026 (Art. 5 C); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_food_guarantee_element.py::test_a_firm_without_the_premium_pays_the_element[alimentaristi-cooperative-e016-2026]",
+        "tests/knowledge/ccnl_engine/compensation/test_food_guarantee_element_text.py::test_the_eight_amounts[alimentaristi-cooperative-e016-2026]",
+        "tests/mutation/ccnl_engine/compensation/test_food_guarantee_element.py::test_the_premium_replaces_the_element[alimentaristi-cooperative-e016]",
+        "tests/mutation/ccnl_engine/compensation/test_food_guarantee_element.py::test_an_unstated_premium_blocks_the_month[alimentaristi-cooperative-e016]",
+        "tests/mutation/ccnl_engine/compensation/test_food_guarantee_element.py::test_the_thirteenth_does_not_pay_it[alimentaristi-cooperative-e016]"
+      ],
+      "remediation": "None: the eight amounts, the start, the 12 months, the TFR exclusion and the condition on the premio per obiettivi are tested. A payment with the same function absorbs the element only through the caller, who then states second_level_premium true."
     },
     {
       "id": "equalisation_element_no_second_level_2027",
@@ -500,11 +506,15 @@
         "section": "Art. 5 C"
       },
       "discriminant": "no_second_level_2027",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels[*].fixed_allowances[code=MANCATA_CONTRATTAZIONE]",
       "calculation": "src/ccnl_engine: equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for equalisation_element/no_second_level_2027 (Art. 5 C); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_food_guarantee_element.py::test_a_firm_without_the_premium_pays_the_element[alimentaristi-cooperative-e016-2027]",
+        "tests/knowledge/ccnl_engine/compensation/test_food_guarantee_element_text.py::test_the_eight_amounts[alimentaristi-cooperative-e016-2027]",
+        "tests/mutation/ccnl_engine/compensation/test_food_guarantee_element.py::test_the_premium_replaces_the_element[alimentaristi-cooperative-e016]"
+      ],
+      "remediation": "None: the eight amounts, the start, the 12 months, the TFR exclusion and the condition on the premio per obiettivi are tested. A payment with the same function absorbs the element only through the caller, who then states second_level_premium true."
     },
     {
       "id": "flexibility_eighty_eight_hours_20",

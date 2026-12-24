@@ -23,9 +23,6 @@ import datetime as dt
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.sunday_holiday.absence.rules import (
-    sunday_in_absence_issue,
-)
 from ccnl_engine.compensation.sunday_holiday.coincidence import (
     PATRON,
     patron_day,
@@ -226,8 +223,7 @@ def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...
 
     Returns:
         The patron option and day, the section, the weekdays worked, the
-        reason of an absence and a Sunday lost in a sickness, each ``None``
-        where absent.
+        reason of an absence, each ``None`` where absent.
     """
     suspension = (
         None
@@ -242,5 +238,4 @@ def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...
         _section_issue(ctx),
         _weekdays_issue(ctx),
         suspension,
-        sunday_in_absence_issue(ctx),
     )

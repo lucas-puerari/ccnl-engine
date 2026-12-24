@@ -11,7 +11,8 @@
   patron is 8 November (214.38).  A patron on 4 October (Bologna) is a
   second holiday of the list on that Sunday: 140.23;
 - art. 156 (PDF p. 184): ordinary work on a Sunday at 30%, all-inclusive;
-- art. 160 (PDF p. 185): 10% at a motorway fuel station.
+- art. 160 (PDF p. 186): 10% at a motorway fuel station.  Four hours at
+  1,823.00 / 168 = 10.8512: 4 x 0.10 x 10.8512 = 4.34, in place of 13.02.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ import pytest
 
 from ccnl_engine import EmployerProfile, Headcount
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.events import HolidayWorkEvent, HolidayWorkKind
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 _WORK = load_ccnl("commercio-confcommercio").work_rules
@@ -88,3 +90,25 @@ def test_the_sunday_work_of_arts_156_and_160(code: str, rate: str) -> None:
     band = next(b for b in bands if b.code == code)
 
     assert band.rate.value_at(_DAY) == Decimal(rate)
+
+
+@pytest.mark.census("commercio-confcommercio")
+def test_an_ordinary_sunday_at_a_motorway_station() -> None:
+    """10% for the sub-sector of the employer, 30% elsewhere, with no role."""
+    paid = {
+        subsector: amounts(
+            commercio_run(
+                HolidayWorkEvent(
+                    date(2026, 3, 8), hours=Decimal(4), kind=HolidayWorkKind.SUNDAY
+                ),
+                employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
+            ),
+            "2026-03-regular_evt0",
+        )
+        for subsector in (None, "distribuzione_carburanti_autostradale")
+    }
+
+    assert paid == {
+        None: [Decimal("13.02")],
+        "distribuzione_carburanti_autostradale": [Decimal("4.34")],
+    }
