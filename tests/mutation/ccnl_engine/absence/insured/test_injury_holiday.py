@@ -97,6 +97,7 @@ def test_holiday_only_clause_nets_waiting_pay_and_inail(name: str) -> None:
     )
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_studi_ordinary_integration_is_netted_on_each_holiday() -> None:
     """The employer integration is 155.00 after holiday extras.
 
