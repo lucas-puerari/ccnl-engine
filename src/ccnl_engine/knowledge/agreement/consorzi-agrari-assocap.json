@@ -553,6 +553,28 @@
           "The hour held the indennità di funzione, which art. 23 c. 13 leaves out.",
           "Overtime on a holiday at night had no rate and was refused: 50%. Overtime on a Sunday with the rest on another day stays that of a working day: open question."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-consorzi-agrari-assocap-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+            "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+          }
+        ],
+        "findings": [
+          "Art. 35 (p. 34): the 'cassiere della sede centrale e delle sedi periferiche'. The job lists name a cassiere at levels 3 super and 3 (p. 18) and the cassiere/commesso di punto vendita at level 4 (p. 19). The block stays there.",
+          "At the levels Q, 1, 2, 4S, 5, 6 a run without the roles has a notice in place of a block. No amount changes."
+        ]
       }
     ]
   },
@@ -1009,6 +1031,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1234,6 +1257,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1459,6 +1483,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2041,6 +2066,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2429,6 +2455,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2623,6 +2650,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2679,7 +2707,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "08d3facd17ec732febdc3eff1e20ef040653fd84fdc55e3606b5369447839354",
+    "source_hash": "4bd06c38c75801de1c4e83439278acd23ded67b6aa31c8e9d822beb996fa6097",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
