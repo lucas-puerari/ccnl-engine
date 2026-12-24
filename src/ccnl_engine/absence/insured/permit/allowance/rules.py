@@ -12,6 +12,7 @@ from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+    from ccnl_engine.absence.insured.permit.models import MarriageLeaveRates
     from ccnl_engine.absence.insured.rules import MonthPay
     from ccnl_engine.absence.insured.services import InsuredTerms
 
@@ -19,7 +20,6 @@ __all__ = ["PERMIT_BASE_UNKNOWN", "marriage_allowance", "medical_base"]
 
 #: A medical permit without the pay of the month before.
 PERMIT_BASE_UNKNOWN = "permit_base_pay_unknown"
-_ONE = Decimal(1)
 #: Divisor of the pay of the run while the month before is not stated.
 _MONTH_DAYS = 30
 #: Working days of a week the worker does not state.
@@ -62,19 +62,19 @@ def medical_base(
 
 
 def marriage_allowance(
-    pay: MonthPay, days: int, *, net_basis: bool
+    pay: MonthPay, rates: MarriageLeaveRates, *, net_basis: bool
 ) -> tuple[Decimal, Decimal, Decimal]:
     """Return the INPS allowance of a marriage leave and the pay it replaces.
 
-    A day is a payable unit of the CCNL (a twenty-sixth): eight consecutive
-    days hold the seven of the allowance beside a Sunday.
+    A day is a twenty-sixth of the month: eight consecutive days hold the
+    seven of the allowance beside a Sunday.
 
     Returns:
-        ``(units, allowance, replaced)``: the payable units, their pay, and
+        ``(days, allowance, replaced)``: the days paid, their pay, and
         the gross pay the allowance stands for: itself, or on a net basis the
         pay that leaves as much after the worker's contributions.
     """
-    units = min(days * (pay.quota.daily_hours or _ONE), pay.quota.divisor)
-    allowance = money(pay.monthly * units / pay.quota.divisor)
+    days = Decimal(rates.paid_days)
+    allowance = money(pay.monthly * days / rates.month_days)
     replaced = min(money(pay.grossed(allowance, net_basis=net_basis)), pay.monthly)
-    return units, allowance, replaced
+    return days, allowance, replaced

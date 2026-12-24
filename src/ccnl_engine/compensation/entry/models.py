@@ -42,6 +42,12 @@ class EntryPay(BaseModel):
             craft section Art. 5: "per i contratti stipulati a far data dal 1°
             agosto 2023"); ``None`` when it never was.
         suspended_until: Last hire day of the suspension.
+        clause: Name the caller gives the clause in
+            ``Permanent.entry_pay_clause``; ``None`` where the CCNL has one
+            clause only.
+        alternative: The other clause of a CCNL with two for one worker, paid
+            when the caller names it (Logistica, a craft firm that hires a
+            driver: Art. 11 ter, and Art. 5 of the craft section).
         provenance: Source of the clause.
     """
 
@@ -51,7 +57,31 @@ class EntryPay(BaseModel):
     excluded_levels: tuple[str, ...] = ()
     suspended_from: date | None = None
     suspended_until: date | None = None
+    clause: str | None = Field(default=None, min_length=1)
+    alternative: "EntryPay | None" = None
     provenance: RuleProvenance | None = None
+
+    @model_validator(mode="after")
+    def _check_alternative(self) -> Self:
+        other = self.alternative
+        if other is not None and (
+            self.clause is None or other.clause in {None, self.clause}
+        ):
+            msg = "two entry pay clauses need a name each, and not the same one"
+            raise ValueError(msg)
+        return self
+
+    def named(self, clause: str | None) -> "EntryPay | None":
+        """Return the clause the caller names.
+
+        Returns:
+            This clause when none is named, ``None`` when the CCNL has no
+            clause of that name.
+        """
+        if clause is None or clause == self.clause:
+            return self
+        other = self.alternative
+        return other if other is not None and other.clause == clause else None
 
     @model_validator(mode="after")
     def _check_suspension(self) -> Self:

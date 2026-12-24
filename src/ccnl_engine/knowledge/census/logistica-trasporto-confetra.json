@@ -927,9 +927,13 @@
       "discriminant": "birth_and_marriage",
       "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 20 cc. 7-8 (p. 43): two paid days for a birth beyond those of the law and 15 calendar days for the marriage, 'con decorrenza della retribuzione': the pay of the month runs on whole. Open: the assegno per congedo matrimoniale of INPS to the operai of the industry and craft employers, seven days of pay the employer advances and offsets (INPS message 2951 of 14 August 2023, UniEmens codes L051 and L052), which the engine does not split from the pay"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_marriage_leave_text.py::test_the_marriage_leave_of_an_operaio",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_marriage_leave_text.py::test_the_marriage_leave_the_employer_bears",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_marriage_leave_text.py::test_the_days_of_a_birth_leave_the_month_whole"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_gender_violence",
@@ -1447,9 +1451,13 @@
       "discriminant": "artisan_fixed_term",
       "rule": "ccnl/logistica-trasporto-confetra:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/artisan_fixed_term per Sezione artigiana art. 6 (text 0 p. 110), including eligibility, formula and a collected variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_craft_fixed_term_notice_text.py::test_an_operaio_owes_six_days",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_craft_fixed_term_notice_text.py::test_an_impiegato_owes_twenty_days",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_craft_fixed_term_notice_text.py::test_the_notice_ends_with_the_term"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "termination_notice_impiegati_tenure",

@@ -21,14 +21,19 @@ _FIELD = "Permanent.entry_pay"
 
 
 def entry_level(
-    ccnl: CCNL, level: Level, chosen: bool, hired_on: date | None, as_of: date
+    ccnl: CCNL,
+    level: Level,
+    chosen: bool,
+    hired_on: date | None,
+    as_of: date,
+    clause: str | None = None,
 ) -> Level:
     """Return the level the month of a permanent hire is paid at.
 
     A hire on the entry pay is paid the levels below of the period the
     months from the hire reach, never below the lowest level; past the last
     period, at the level.  A period with a percentage pays that share of the
-    minimo, the other elements whole.
+    minimo, the other elements whole.  ``clause`` names one of two clauses.
 
     Returns:
         ``level`` itself without the entry pay or past its periods, else
@@ -37,15 +42,16 @@ def entry_level(
 
     Raises:
         InvalidInputError: When the entry pay is chosen on a CCNL without
-            one, at a level it excludes, without the hire date, or for a
-            hire of the days the clause was suspended.
+            one or without the one named, at a level it excludes, without the
+            hire date, or for a hire of the days the clause was suspended.
     """
     if not chosen:
         return level
-    rule = ccnl.entry_pay
+    rule = None if ccnl.entry_pay is None else ccnl.entry_pay.named(clause)
     problem = None
     if rule is None:
-        problem = f"{ccnl.meta.ccnl_id} has no entry pay"
+        named = "" if clause is None else f" clause {clause!r}"
+        problem = f"{ccnl.meta.ccnl_id} has no entry pay{named}"
     elif level.code in rule.excluded_levels:
         problem = f"the entry pay of {ccnl.meta.ccnl_id} excludes level {level.code}"
     elif hired_on is None:

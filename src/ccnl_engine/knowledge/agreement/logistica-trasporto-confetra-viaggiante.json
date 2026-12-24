@@ -10051,7 +10051,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "89b756ba4be6d2ffc6e1e8afd7c9e94a56e7cb6b810788740bcca4fca06145de",
+    "source_hash": "bde1222100599e9ef500606e912f66474f68a905fa9c59cbc3ffcdb081826e65",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11488,6 +11488,35 @@
             "review_id": "2026-12-23-ai-logistica-viaggiante-common-part"
           }
         }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "43",
+            "section": "Art. 20 c. 8",
+            "quote": "Ai lavoratori sarà concesso un permesso di giorni 15 di calendario, con decorrenza della retribuzione, per contrarre matrimonio. Tale permesso non sarà computato nel periodo delle ferie annuali, salvo migliori condizioni definite a livello aziendale"
+          },
+          "transformation": "The pay runs on for the fifteen days: the month is whole. For an operaio of an employer INPS classifies in industry or craft, INPS owes seven days of it (INPS msg. 2951/2023), which the employer advances and offsets; an employer of the terziario pays all of them. The clause does not name the allowance: it stands for an equal part of the gross pay, the reading better for the worker, and being free of contributions it leaves the net pay higher. On the net pay, the other reading, the 544.28 of a C3 in June 2026 would stand for 601.35 of gross pay, 57.07 less for the worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T02:28:34Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T02:28:34Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-craft-notice-marriage"
+          }
+        }
       }
     },
     "travel_allowance": {
@@ -11908,6 +11937,197 @@
           "verified_at": "2026-12-23T07:09:02Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-supplement-tfr"
+        }
+      }
+    },
+    "subsector_rules": {
+      "artigianato": {
+        "other_entry_pay": {
+          "periods": [
+            {
+              "months_from": 0,
+              "months_until": 12,
+              "levels_below": 0,
+              "percentage": "0.85"
+            },
+            {
+              "months_from": 12,
+              "months_until": 36,
+              "levels_below": 0,
+              "percentage": "0.90"
+            },
+            {
+              "months_from": 36,
+              "months_until": 60,
+              "levels_below": 0,
+              "percentage": "0.95"
+            }
+          ],
+          "suspended_from": "2023-08-01",
+          "suspended_until": "2024-03-31",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "108",
+              "section": "Sezione artigiana, Articolo 5 - Occupazione e reinserimento al lavoro",
+              "quote": "i lavoratori che abbiano più di 29 anni di età potranno essere assunti con il contratto di lavoro a tempo indeterminato di seguito disciplinato. Nei primi 5 anni di rapporto la retribuzione sarà calcolata applicando le seguenti percentuali riferite al livello di inquadramento: 1° anno 85% 2° anno 90% 3° anno 90% 4° anno 95% 5° anno 95% [...] L'efficacia del presente articolo è temporaneamente sospesa per i contratti stipulati a far data dal 1° agosto 2023 e sino alla data di scadenza del CCNL fissata al 31 marzo 2024 e riprenderà gli effetti dal 1° aprile 2024."
+            },
+            "transformation": "The share is of the minimo of the level alone, the EPA, the EDR and the scatti whole: the clause does not say which elements the 'retribuzione' holds, and this is the reading better for the worker. On the minimo and the EPA, the other reading, a C3 of the first year would lose 7.50 a month more. The caller states with Permanent.entry_pay that the worker is over 29, hired in writing a tempo indeterminato, has not worked over five years in the same professionalism nor in the same activity at the company, and that the unit had no collective dismissal in the last six months nor a suspension or reduction of hours for the same tasks. The hire day stands for the day of the contract. A driver may meet art. 11 ter too: the caller names the clause (Permanent.entry_pay_clause), and art. 11 ter, whose share is never the lower one, is paid when none is named.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T02:28:34Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T02:28:34Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-craft-notice-marriage"
+            }
+          },
+          "clause": "craft_art_5"
+        },
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "A3",
+                "B3",
+                "C3"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 20,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "D2",
+                "E2",
+                "F2"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 15,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "G1",
+                "H1",
+                "I110",
+                "I116",
+                "L110",
+                "L116",
+                "L119"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 6,
+              "working_days": true,
+              "categories": [
+                "operaio"
+              ]
+            }
+          ],
+          "starts": "day_after",
+          "tfr_base": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confetra-testo-unico-logistica-2025",
+                "title": "CCNL logistica, trasporto merci e spedizione, testo unico firmato 25 settembre 2025 (Confetra)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24",
+                "published_on": "2025-09-25"
+              },
+              "page": "53-54",
+              "section": "Art. 36 (preavviso di licenziamento e di dimissioni)",
+              "quote": "d) Per gli operai non in prova, sei giorni lavorativi, decorrenti da qualsiasi giorno della settimana. e) Per il personale viaggiante non in prova inquadrato alla qualifica 3 parametri A, B, C, venti giorni di calendario decorrenti da qualsiasi giorno della settimana, e per il personale viaggiante non in prova inquadrato alla qualifica 2 parametri D, E, F quindici giorni di calendario"
+            },
+            "transformation": "Art. 36 c. 1 (e): travelling staff of qualifica 3 (A, B, C) 20 calendar days, of qualifica 2 (D, E, F) 15 calendar days; c. 1 (d): the other operai, qualifica 1 (G, H) and the riders (I, L, every parameter), six working days. From any day of the week (the day after the act), the same for dismissal and resignation: the halving and the 1st/16th start are for the impiegati only. Art. 36 c. 4 counts the notice, even when paid in lieu, for the TFR. The renewal of 6 December 2024 does not change art. 36.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-16T10:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-logistica-viaggiante-notice",
+              "effective_from": "2025-09-25"
+            },
+            "note": "Not modelled: the receiving party may end the employment at once (c. 5); job-search permits during the notice (c. 6)."
+          },
+          "fixed_term_resignation": {
+            "bands": [
+              {
+                "levels": [
+                  "I110",
+                  "L110",
+                  "I116",
+                  "L116",
+                  "L119",
+                  "G1",
+                  "H1",
+                  "D2",
+                  "E2",
+                  "F2",
+                  "A3",
+                  "B3",
+                  "C3"
+                ],
+                "causes": [
+                  "resignation"
+                ],
+                "days": 20
+              }
+            ],
+            "within_term": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-logistica-testo-unico-2025",
+                  "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                  "kind": "associazione",
+                  "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                  "published_on": "2025-09-25",
+                  "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+                },
+                "page": "110",
+                "section": "Sezione artigiana, Articolo 6, F) Recesso",
+                "quote": "In caso di recesso non sorretto da giusta causa il lavoratore con contratto di lavoro a tempo determinato dovrà rispettare un preavviso di 20 giorni di calendario, 6 giorni per il personale operaio non viaggiante, in assenza dei quali il datore di lavoro può trattenere il corrispondente importo della retribuzione per i giorni di mancato preavviso. Sono fatti salvi diversi accordi individuali."
+              },
+              "transformation": "Twenty calendar days for every worker of this file: the six are of the operai who do not travel. Silent on a term nearer than the notice: the notice never runs past it, because no pay is due after the end of the contract; the other reading would withhold the whole notice. The notice runs from the day after the act. An individual agreement on another notice is the caller's fact.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T02:28:34Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T02:28:34Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-craft-notice-marriage"
+              }
+            }
+          }
         }
       }
     }
@@ -13220,6 +13440,32 @@
         "findings": [
           "The note of the EBNA said that the FSBA is not modelled: it is, as a solidarity fund."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-craft-notice-marriage",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Craft section arts. 5 and 6 F and art. 20 cc. 7-8, PDF pages 43, 108 and 110.",
+        "independence": "same_process",
+        "checked": [
+          "entry_pay",
+          "work_rules.subsector_rules.artigianato.other_entry_pay",
+          "work_rules.subsector_rules.artigianato.notice",
+          "work_rules.insured_absence.marriage_leave"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The reduced pay of a driver over 29 hired by a craft firm had no rule beside art. 11 ter.",
+          "The notice a fixed-term worker of a craft firm owes had no rule: six days for an operaio who does not travel, twenty for the others.",
+          "The seven days INPS owes on the marriage leave of an operaio were not offset: the employer bore the contributions of the whole month."
+        ]
       }
     ],
     "review_due": "2027-06-01"
@@ -13254,7 +13500,7 @@
         "section": "Art. 11 ter - Nuove assunzioni di personale viaggiante",
         "quote": "Ai lavoratori neopatentati, titolari di patente di guida da meno di tre anni, assunti con contratto di lavoro a tempo indeterminato sarà applicato il seguente trattamento economico: 90% della retribuzione tabellare per il primo anno, 90% della retribuzione tabellare per il secondo anno, 95% della retribuzione tabellare per il terzo anno, 100% della retribuzione tabellare dal quarto anno"
       },
-      "transformation": "The share is of the minimo tabellare alone: art. 61 c. 1 names the EPA, the scatti and the other elements apart, and they are paid whole. On the minimo and the EPA, the other reading, a C3 would lose 5.00 a month more. The caller states with Permanent.entry_pay that the worker is a neopatentato hired a tempo indeterminato and that the company meets the conditions: no reduction of staff in the last year and the check with the unions. The clause names no level it leaves out.",
+      "transformation": "The share is of the minimo tabellare alone: art. 61 c. 1 names the EPA, the scatti and the other elements apart, and they are paid whole. On the minimo and the EPA, the other reading, a C3 would lose 5.00 a month more. The caller states with Permanent.entry_pay that the worker is a neopatentato hired a tempo indeterminato and that the company meets the conditions: no reduction of staff in the last year and the check with the unions. The clause names no level it leaves out. At a craft firm art. 5 of its section may apply in its place: the caller names the clause.",
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-6",
@@ -13264,6 +13510,7 @@
         "verification_status": "verified",
         "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses"
       }
-    }
+    },
+    "clause": "art_11_ter"
   }
 }

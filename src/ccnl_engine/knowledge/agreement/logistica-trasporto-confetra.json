@@ -8908,7 +8908,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "0933a2f8ad22b5648af95d93e19cb36489e4f873af9f6136d3e8738ba7440f20",
+    "source_hash": "8635f944b6acc1ac7d30e4badcc0ae19e41ec1e40813a8c2b92982c30955c43b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11638,6 +11638,35 @@
             "review_id": "2026-12-22-ai-logistica-flexibility-study-artisan"
           }
         }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "43",
+            "section": "Art. 20 c. 8",
+            "quote": "Ai lavoratori sarà concesso un permesso di giorni 15 di calendario, con decorrenza della retribuzione, per contrarre matrimonio. Tale permesso non sarà computato nel periodo delle ferie annuali, salvo migliori condizioni definite a livello aziendale"
+          },
+          "transformation": "The pay runs on for the fifteen days: the month is whole. For an operaio of an employer INPS classifies in industry or craft, INPS owes seven days of it (INPS msg. 2951/2023), which the employer advances and offsets; an employer of the terziario pays all of them. The clause does not name the allowance: it stands for an equal part of the gross pay, the reading better for the worker, and being free of contributions it leaves the net pay higher. On the net pay, the other reading, the 524.15 of a level 3 in June 2026 would stand for 579.11 of gross pay, 54.96 less for the worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T02:28:34Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T02:28:34Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-craft-notice-marriage"
+          }
+        }
       }
     },
     "parental_hourly": {
@@ -11982,6 +12011,481 @@
               "verified_at": "2026-12-24T02:05:40Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-craft-reinsertion"
+            }
+          }
+        },
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "Q"
+              ],
+              "categories": [
+                "quadro"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "months": 2,
+              "days": 15
+            },
+            {
+              "levels": [
+                "Q"
+              ],
+              "categories": [
+                "quadro"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "months": 3,
+              "days": 15
+            },
+            {
+              "levels": [
+                "Q"
+              ],
+              "categories": [
+                "quadro"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 4,
+              "days": 15
+            },
+            {
+              "levels": [
+                "1"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "months": 2,
+              "days": 15
+            },
+            {
+              "levels": [
+                "1"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "months": 3,
+              "days": 15
+            },
+            {
+              "levels": [
+                "1"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 4,
+              "days": 15
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "months": 1,
+              "days": 15
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "months": 2,
+              "days": 0
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 2,
+              "days": 15
+            },
+            {
+              "levels": [
+                "3S",
+                "3",
+                "4",
+                "5"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "months": 1,
+              "days": 0
+            },
+            {
+              "levels": [
+                "3S",
+                "3",
+                "4",
+                "5"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "months": 1,
+              "days": 15
+            },
+            {
+              "levels": [
+                "3S",
+                "3",
+                "4",
+                "5"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 2,
+              "days": 0
+            },
+            {
+              "levels": [
+                "Q"
+              ],
+              "categories": [
+                "quadro"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 1,
+              "days": 7
+            },
+            {
+              "levels": [
+                "Q"
+              ],
+              "categories": [
+                "quadro"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 1,
+              "days": 22
+            },
+            {
+              "levels": [
+                "Q"
+              ],
+              "categories": [
+                "quadro"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 2,
+              "days": 7
+            },
+            {
+              "levels": [
+                "1"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 1,
+              "days": 7
+            },
+            {
+              "levels": [
+                "1"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 1,
+              "days": 22
+            },
+            {
+              "levels": [
+                "1"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 2,
+              "days": 7
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 0,
+              "days": 22
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 1,
+              "days": 0
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 1,
+              "days": 7
+            },
+            {
+              "levels": [
+                "3S",
+                "3",
+                "4",
+                "5"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 0,
+              "days": 15
+            },
+            {
+              "levels": [
+                "3S",
+                "3",
+                "4",
+                "5"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 0,
+              "days": 22
+            },
+            {
+              "levels": [
+                "3S",
+                "3",
+                "4",
+                "5"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 1,
+              "days": 0
+            },
+            {
+              "levels": [
+                "6J",
+                "6",
+                "5",
+                "4J",
+                "4",
+                "3",
+                "3S",
+                "2",
+                "1"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 6,
+              "working_days": true,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            }
+          ],
+          "starts": "first_or_sixteenth",
+          "tfr_base": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "logistica-trasporto-confetra-notice-text",
+                "title": "CCNL text with the notice clause (Art. 36, lett. a–d; artt. 18–19)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "53–54 (art. 36); 42 (artt. 18–19)",
+              "section": "Art. 36, lett. a–d; artt. 18–19",
+              "quote": "Per gli impiegati che, avendo superato il periodo di prova, non hanno superato i cinque anni di servizio: mesi due e quindici giorni per i quadri e gli impiegati del 1° livello; mesi uno e quindici giorni per gli impiegati del 2° livello; mesi uno per gli impiegati degli altri livelli. Per gli impiegati che hanno superato i cinque anni di servizio e non dieci: mesi tre e quindici giorni per i quadri e gli impiegati del 1° livello; mesi due per gli impiegati del 2° livello; mesi uno e quindici giorni per gli impiegati degli altri livelli. Per gli impiegati che hanno superato i dieci anni di servizio: mesi quattro e quindici giorni per i quadri e gli impiegati del 1° livello; mesi due e quindici giorni per gli impiegati del 2° livello; mesi due per gli impiegati degli altri livelli. Il periodo di preavviso decorre dal giorno 1 o dal giorno 16 di ciascun mese. Nel caso di dimissioni da parte dell’impiegato i termini di preavviso sono ridotti della metà. La tredicesima mensilità va computata agli effetti del T.F.R. e della indennità sostitutiva di preavviso. La quattordicesima mensilità viene computata ai soli effetti del T.F.R. e dell’indennità sostitutiva del preavviso."
+            },
+            "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice. Arts. 18 c. 3 and 19 c. 3 (p. 42) count the 13th and the 14th for the 'indennità sostitutiva del preavviso': the run pays the ratei of both. Levels 4J and 6 hold operai only (art. 6, pp. 23-25): they are left out of the impiegato bands. Art. 36 c. 1: the resignation of an impiegato is half the dismissal term, a half day rounded down (worker-favourable reading, general criterion of 2026-12-06): half of 2 months and 15 days is 1 month and 7 days. Operai (c. 1 d): six working days from any day of the week, for dismissal and resignation. Art. 36 c. 4 counts the notice, even when paid in lieu, for the TFR: the indemnity is in the TFR base. The opposite reading: art. 36 c. 4 counts the period and not the pay, and art. 37 c. 2 (p. 54) makes the TFR pay 'composta tassativamente' of a list without the indemnity. The first is kept (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-01T18:19:31Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-logistica-trasporto-confetra-notice-tfr"
+            }
+          },
+          "fixed_term_resignation": {
+            "bands": [
+              {
+                "levels": [
+                  "6J",
+                  "6",
+                  "5",
+                  "4J",
+                  "4",
+                  "3",
+                  "3S",
+                  "2",
+                  "1"
+                ],
+                "causes": [
+                  "resignation"
+                ],
+                "days": 6,
+                "categories": [
+                  "operaio"
+                ],
+                "starts": "day_after"
+              },
+              {
+                "levels": [
+                  "6J",
+                  "6",
+                  "5",
+                  "4J",
+                  "4",
+                  "3",
+                  "3S",
+                  "2",
+                  "1",
+                  "Q"
+                ],
+                "causes": [
+                  "resignation"
+                ],
+                "days": 20,
+                "categories": [
+                  "quadro",
+                  "impiegato"
+                ],
+                "starts": "day_after"
+              }
+            ],
+            "within_term": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-logistica-testo-unico-2025",
+                  "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                  "kind": "associazione",
+                  "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                  "published_on": "2025-09-25",
+                  "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+                },
+                "page": "110",
+                "section": "Sezione artigiana, Articolo 6, F) Recesso",
+                "quote": "In caso di recesso non sorretto da giusta causa il lavoratore con contratto di lavoro a tempo determinato dovrà rispettare un preavviso di 20 giorni di calendario, 6 giorni per il personale operaio non viaggiante, in assenza dei quali il datore di lavoro può trattenere il corrispondente importo della retribuzione per i giorni di mancato preavviso. Sono fatti salvi diversi accordi individuali."
+              },
+              "transformation": "Six days for an operaio, twenty for the others. The six are calendar days as the twenty they follow in the sentence, the reading better for the worker, who owes them: as working days, the six of art. 36, a level 3 operaio would owe eight calendar days. Silent on a term nearer than the notice: the notice never runs past it, because no pay is due after the end of the contract; the other reading would withhold the whole notice. The notice runs from the day after the act. An individual agreement on another notice is the caller's fact.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T02:28:34Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T02:28:34Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-logistica-trasporto-confetra-craft-notice-marriage"
+              }
             }
           }
         }
@@ -13746,6 +14250,29 @@
         "findings": [
           "The note of the EBNA said that the FSBA is not modelled: it is, as a solidarity fund.",
           "Art. 70 c. 3: the 17% of the hours over the 40th of a week in the monthly shift programme of the section two had no rule and no census row."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-craft-notice-marriage",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Craft section art. 6 F and art. 20 cc. 7-8, PDF pages 43 and 110.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.artigianato.notice",
+          "work_rules.insured_absence.marriage_leave"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The notice a fixed-term worker of a craft firm owes had no rule: six days for an operaio who does not travel, twenty for the others.",
+          "The seven days INPS owes on the marriage leave of an operaio were not offset: the employer bore the contributions of the whole month."
         ]
       }
     ],

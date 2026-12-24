@@ -75,6 +75,9 @@ class SubsectorRules(BaseModel):
         entry_pay: The entry pay of the sub-sector, in place of the CCNL's
             (Logistica, craft section Art. 5: 85% of the minimo in the first
             year of a hire over 29).
+        other_entry_pay: A second entry pay clause of the sub-sector, beside
+            the CCNL's, which the caller names (Logistica, a driver of a
+            craft firm); ``None`` when it has none.
         crew_cover: The pay of an absent member the crew shares in the
             sub-sector (Federmeccanica, steel plants, art. 9).
     """
@@ -104,4 +107,16 @@ class SubsectorRules(BaseModel):
     standby_rules: StandbyRules | None = None
     leave_flexibility: FlexibilityPermits | None = None
     entry_pay: EntryPay | None = None
+    other_entry_pay: EntryPay | None = None
     crew_cover: CrewCover | None = None
+
+    def entry_pay_beside(self, general: EntryPay | None) -> EntryPay | None:
+        """Return the entry pay of the sub-sector on a CCNL that pays ``general``.
+
+        Returns:
+            :attr:`entry_pay`, else ``general`` with :attr:`other_entry_pay`
+            as its alternative.
+        """
+        if self.entry_pay is not None or general is None:
+            return self.entry_pay
+        return general.model_copy(update={"alternative": self.other_entry_pay})

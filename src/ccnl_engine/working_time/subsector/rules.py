@@ -251,7 +251,7 @@ def _with_sector_rules(
     }
     if work is not None and rules is not None:
         update["work_rules"] = _own_work_rules(work, rules, category)
-        update["entry_pay"] = rules.entry_pay or ccnl.entry_pay
+        update["entry_pay"] = rules.entry_pay_beside(ccnl.entry_pay)
     return ccnl.model_copy(update=update)
 
 

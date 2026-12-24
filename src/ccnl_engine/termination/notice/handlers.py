@@ -84,7 +84,7 @@ def _check(
         raise InvalidInputError(
             msg, field="Employment.employment_period", feature=_FEATURE
         )
-    if not terms.permanent:
+    if not terms.permanent and not terms.regime_unknown:
         msg = "the notice of art. 2118 c.c. ends an open-ended contract only"
         raise InvalidInputError(msg, field="Employment.contract_type", feature=_FEATURE)
     if (ctx.cp.year, ctx.cp.month) != (ended.year, ended.month):

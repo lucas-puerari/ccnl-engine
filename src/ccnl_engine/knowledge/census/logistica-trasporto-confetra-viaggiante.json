@@ -81,11 +81,15 @@
         "section": "Artigiana Art. 5"
       },
       "discriminant": "artisan_reinsertion_over_29 (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_artisan_reinsertion_over_29 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.artigianato.other_entry_pay",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_craft_drivers_text.py::test_the_named_craft_clause",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_craft_drivers_text.py::test_the_clause_is_asked_with_a_notice",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_craft_drivers_text.py::test_the_other_clause_named"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "base_salary_bilateral_nonmember_ear",
@@ -967,11 +971,14 @@
         "section": "Art. 20 c. 7-8"
       },
       "discriminant": "birth_marriage (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_birth_marriage in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_marriage_leave_text.py::test_the_marriage_leave_of_a_driver",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_marriage_leave_text.py::test_the_days_of_a_birth_of_a_driver_leave_the_month_whole"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_cooperative_hourly_accrual",
@@ -1711,11 +1718,13 @@
         "section": "Artigiana Art. 6 F"
       },
       "discriminant": "artisan_fixed_term (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for termination_notice_artisan_fixed_term in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.artigianato.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_craft_fixed_term_notice_text.py::test_a_driver_owes_twenty_days"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "termination_notice_probation",
