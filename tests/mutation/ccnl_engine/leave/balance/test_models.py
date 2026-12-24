@@ -146,3 +146,60 @@ def test_empty_balance_of_an_unknown_year() -> None:
     assert LeaveAccount().balance(LeaveBucket.ROL, 2026) == LeaveBalance(
         LeaveBucket.ROL, 2026, Decimal(0), Decimal(0)
     )
+
+
+def test_the_hours_of_the_days_are_kept_with_the_ratio_of_the_month() -> None:
+    """A month at full time and one at half; without a ratio they are lost."""
+    account = LeaveAccount().credited(
+        LeaveBucket.FERIE, 2026, Decimal(22), exact=True, ratio=Decimal(1)
+    )
+    both = account.credited(
+        LeaveBucket.FERIE, 2026, Decimal(22), exact=True, ratio=Decimal("0.5")
+    )
+
+    assert both.balance(LeaveBucket.FERIE, 2026).hours_twelfths == Decimal(33)
+    lost = both.credited(LeaveBucket.FERIE, 2026, Decimal(22), exact=True)
+    assert lost.balance(LeaveBucket.FERIE, 2026).hours_twelfths is None
+
+
+def test_a_balance_imported_without_its_hours_does_not_start_to_keep_them() -> None:
+    """The days it holds are not known, so neither is their mean."""
+    account = LeaveAccount((_ferie(2026, 22),)).credited(
+        LeaveBucket.FERIE, 2026, Decimal(22), exact=True, ratio=Decimal(1)
+    )
+
+    assert account.balance(LeaveBucket.FERIE, 2026).hours_twelfths is None
+
+
+def test_the_days_taken_leave_with_their_hours() -> None:
+    """Two days of an earlier year whole and half of ten worth 7.5."""
+    old = LeaveBalance(
+        LeaveBucket.FERIE,
+        2025,
+        Decimal(24),
+        Decimal(0),
+        hours_twelfths=Decimal(24),
+    )
+    own = LeaveBalance(
+        LeaveBucket.FERIE,
+        2026,
+        Decimal(120),
+        Decimal(0),
+        hours_twelfths=Decimal(90),
+    )
+    account = LeaveAccount((old, own)).taken(LeaveBucket.FERIE, 2026, Decimal(7))
+
+    assert [b.hours_twelfths for b in account.balances] == [Decimal(0), Decimal(45)]
+
+
+def test_the_hours_of_a_balance_are_never_negative() -> None:
+    """The field is checked as the others, and may be left out."""
+    with pytest.raises(InvalidInputError) as error:
+        LeaveBalance(
+            LeaveBucket.FERIE,
+            2026,
+            Decimal(0),
+            Decimal(0),
+            hours_twelfths=Decimal(-1),
+        )
+    assert error.value.field == "LeaveBalance.hours_twelfths"

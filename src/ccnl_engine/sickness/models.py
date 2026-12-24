@@ -116,6 +116,8 @@ class SicknessEpisode:
             the illness started; ``None`` when there were none.  Read only by
             a CCNL that reduces its treatment by them (Edilizia ANCE Art. 26:
             1/173 of the treatment for each hour).
+        thermal_cure: Whether the absence is a prescribed cycle of thermal
+            cures, which the CCNL pays apart (Logistica art. 63 E: 90%).
         missed_check_on: Day of a medical check that did not find the worker
             at home, without a justified reason; read by a CCNL that takes
             the treatment away for it (Edilizia ANCE art. 98), an error for
@@ -156,6 +158,7 @@ class SicknessEpisode:
     contractual_daily_wage_by_year: dict[int, Decimal] | None = None
     certified_until: date | None = None
     unjustified_absence_hours_before: Decimal | None = None
+    thermal_cure: bool = False
     missed_check_on: date | None = None
     checked_until: date | None = None
 

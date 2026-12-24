@@ -22,11 +22,15 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.fund.health.association.rules import association_notice
 from ccnl_engine.fund.health.enrolment.rules import first_enrolment_notice
 from ccnl_engine.fund.health.fixed_term.rules import idle_year_notice
+from ccnl_engine.fund.health.probation.rules import arrears_notice
+from ccnl_engine.fund.health.solidarity.rules import solidarity_notice
 
 if TYPE_CHECKING:
     from ccnl_engine.fund.health.models import ContractualFund
+    from ccnl_engine.pay_item.models import PayItem
     from ccnl_engine.period.context.services import RunContext
 
 __all__ = [
@@ -138,15 +142,21 @@ def default_notice(
 
 
 def fund_notices(
-    ctx: RunContext, funds: _Funds, stated: frozenset[str] | None
+    ctx: RunContext,
+    funds: _Funds,
+    stated: frozenset[str] | None,
+    items: tuple[PayItem, ...],
 ) -> tuple[CalculationIssue, ...]:
-    """Return the notices of the funds of the run.
+    """Return the notices of the funds of the run, whose ``items`` are posted.
 
     Returns:
         Those of :func:`default_notice`, :func:`statement_notice`,
         :func:`idle_notice`, :func:`province_notice`,
-        :func:`~ccnl_engine.fund.health.enrolment.rules.first_enrolment_notice`
-        and :func:`~ccnl_engine.fund.health.fixed_term.rules.idle_year_notice`,
+        :func:`~ccnl_engine.fund.health.enrolment.rules.first_enrolment_notice`,
+        :func:`~ccnl_engine.fund.health.fixed_term.rules.idle_year_notice`,
+        :func:`~ccnl_engine.fund.health.probation.rules.arrears_notice` and
+        :func:`~ccnl_engine.fund.health.solidarity.rules.solidarity_notice`,
+        :func:`~ccnl_engine.fund.health.association.rules.association_notice`,
         the funds of the CCNL ``on_statement`` that cover the work province
         and the level and are charged in the month included.
     """
@@ -169,6 +179,9 @@ def fund_notices(
         *idle_notice(funds, ctx.proration.idle),
         *first_enrolment_notice(funds, ctx),
         *idle_year_notice(paid, ctx),
+        *arrears_notice(funds, ctx),
+        *solidarity_notice(funds, items, ctx.run_id),
+        *association_notice(funds, ctx.request.employer.options),
         *province_notice(listed, province),
     )
 

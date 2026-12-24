@@ -51,10 +51,7 @@ def tfr_quotas_unknown(tree: object) -> object:
 def _leave_unknown(tree: object) -> object:
     """Add the leave account to a schema 15 state: unknown, no balance.
 
-    Schema 16 carries the leave balances in the competence state.  A state
-    of schema 15 was written before the engine accrued leave, so the leave
-    of its employment is not known: the run that closes the employment pays
-    no residual and blocks, as for balances imported without it.
+    The run that closes the employment pays no residual and blocks.
 
     Returns:
         The state tree of schema 16.
@@ -161,9 +158,7 @@ def _extra_month_windows_unknown(tree: object) -> object:
 def _no_leave_fractions(tree: object) -> object:
     """Add the fraction days of schema 22 to the leave balances of schema 21.
 
-    A state of schema 21 summed no fractions of month: every balance holds
-    none, as the months it credited were whole or under a rule that does
-    not cumulate.
+    Schema 21 summed no fractions of month: every balance holds none.
 
     Returns:
         A copy of ``tree`` whose leave balances hold zero fraction days.
@@ -240,9 +235,8 @@ def _nothing_settled(tree: object) -> object:
 def _insurer_parts_unknown(tree: object) -> object:
     """Add the insurer ratei and ferie of schema 27 to a schema 26 state.
 
-    A state of schema 26 kept no part of the INPS and INAIL indemnities for
-    the ratei and the ferie: not known, so the run that pays them, or in which
-    the ferie are taken, withholds nothing.
+    Not known: the run that pays the ratei, or in which the ferie are taken,
+    withholds nothing of the INPS and INAIL indemnities.
 
     Returns:
         A copy of ``tree`` whose windows and leave account hold ``None``.
@@ -258,9 +252,8 @@ def _insurer_parts_unknown(tree: object) -> object:
 def _no_renewal_taxed(tree: object) -> object:
     """Add the renewal pay of schema 28 to a schema 27 state: none.
 
-    A state of schema 27 did not count the increments it taxed at 5%: the
-    trattamento integrativo of the next runs is tested without them, as
-    before.
+    The trattamento integrativo of the next runs is tested without the
+    increments taxed at 5%, as before.
 
     Returns:
         A copy of ``tree`` whose earnings hold no renewal increment.
@@ -268,6 +261,20 @@ def _no_renewal_taxed(tree: object) -> object:
     migrated: Any = copy.deepcopy(tree)
     earnings = migrated["fields"]["cash"]["fields"]["earnings"]
     earnings["fields"]["renewal_taxed"] = {"$decimal": "0"}
+    return migrated
+
+
+def _leave_hours_unknown(tree: object) -> object:
+    """Add the hours weight of schema 29 to the leave balances of schema 28.
+
+    Returns:
+        A copy of ``tree`` whose balances hold ``None``: the days left are
+        worth the pay in force, as before.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    leave = migrated["fields"]["accrual"]["fields"]["leave"]["fields"]
+    for balance in leave["balances"]["$tuple"]:
+        balance["fields"]["hours_twelfths"] = None
     return migrated
 
 
@@ -289,4 +296,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     25: _nothing_settled,
     26: _insurer_parts_unknown,
     27: _no_renewal_taxed,
+    28: _leave_hours_unknown,
 })

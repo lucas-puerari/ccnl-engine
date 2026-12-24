@@ -55,6 +55,7 @@ from ccnl_engine.event.facade import (
     MaternityLeaveEvent,
     MealIndennityEvent,
     MilitaryRecallEvent,
+    MonthlyRateiEvent,
     NightShiftEvent,
     NoticeIndemnityEvent,
     NursingRestEvent,
@@ -80,6 +81,7 @@ from ccnl_engine.event.handlers import (
     EventEffect,
     _EventHandlerCtx,
 )
+from ccnl_engine.extra_month.monthly.handlers import _handle_monthly_ratei
 from ccnl_engine.leave.flexibility.handlers import _handle_flexibility_week
 from ccnl_engine.leave.handlers import _handle_leave_taken
 from ccnl_engine.leave.study.handlers import _handle_study_permit
@@ -155,4 +157,5 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     StudyPermitEvent: _handle_study_permit,
     PieceworkEvent: _handle_piecework,
     AbsentTeammateEvent: _handle_absent_teammate,
+    MonthlyRateiEvent: _handle_monthly_ratei,
 }

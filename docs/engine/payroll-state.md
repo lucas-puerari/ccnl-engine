@@ -83,7 +83,7 @@ when:
 An extra month paid after the end of the employment is liquidated on the
 run that pays the termination month (its regular run, or a termination run
 when the regular is not closed), on the window of the next payment counted
-up to the termination date: extra-month earnings `ratei at termination:
+up to the termination date: extra-month earnings `ratei:
 n/12`. Chained `calculate_period` runs pay what a competence year pays, and
 an extra-month run of a liquidated kind in or after that month is refused.
 Two cases block the run instead of settling it: an extra month of the window

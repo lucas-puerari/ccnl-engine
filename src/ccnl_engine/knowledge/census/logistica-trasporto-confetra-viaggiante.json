@@ -268,6 +268,21 @@
       "remediation": "Art. 23 (p. 45), operai only. Hours lost but kept at the disposal of the firm (c. 1 n. 1), and the first day of a suspension not warned in time (n. 2), are paid whole: no event. Hours warned in time (n. 3), and those after the first day of n. 2, 'non sarà dovuta alcuna retribuzione': AbsenceEvent, at the hourly quota. The hours recovered are 'a salario normale' (c. 4): in the same month the caller states only those not recovered, in a later one OvertimeEvent with multiplier 1, which the run flags as different from the 30% of the overtime. Recheck at the next renewal"
     },
     {
+      "id": "base_salary_late_payment_interest",
+      "institute": "base_salary",
+      "variant": "late_payment_interest",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 61 c. 5"
+      },
+      "discriminant": "late_payment_interest (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 61 c. 5 (p. 86): over 5 working days of delay the interest runs at the 'tasso ufficiale di sconto maggiorato di due punti'. It follows from the day the employer pays, after the run, which computes the pay due, as for the final pay (termination_tfr_late_interest)"
+    },
+    {
       "id": "base_salary_licence_suspension",
       "institute": "base_salary",
       "variant": "licence_suspension",
@@ -569,11 +584,13 @@
         "section": "Art. 32 B c. 13"
       },
       "discriminant": "agreed_75 (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for damage_deduction_agreed_75 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.damage_charge",
+      "calculation": "src/ccnl_engine: personal_withholding.damage",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_logistica_damages_text.py::test_a_small_damage_signed_for"
+      ],
+      "remediation": "Recheck art. 32 B at the next renewal"
     },
     {
       "id": "damage_deduction_vehicle_weight",
@@ -584,11 +601,15 @@
         "section": "Art. 32 B c. 2"
       },
       "discriminant": "vehicle_weight (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for damage_deduction_vehicle_weight in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.damage_charge",
+      "calculation": "src/ccnl_engine: personal_withholding.damage",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_logistica_damages_text.py::test_the_charge_by_the_vehicle",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_damages_text.py::test_the_first_damages_of_the_year",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_damages_text.py::test_the_end_takes_the_rest"
+      ],
+      "remediation": "Recheck art. 32 B at the next renewal"
     },
     {
       "id": "equalisation_element_no_agreement",
@@ -606,6 +627,36 @@
         "tests/knowledge/ccnl_engine/compensation/test_logistica_section_elements_text.py::test_no_territorial_agreement_owes_the_equalisation_element[logistica-trasporto-confetra-viaggiante]"
       ],
       "remediation": "Open in the text: 'Trascorso tale termine l'importo diventerà definitivo e non riassorbibile' names no day the engine can compute; the caller keeps the option equalisation_element no_agreement while the element is owed"
+    },
+    {
+      "id": "fixed_allowance_company_licence_allowance",
+      "institute": "fixed_allowance",
+      "variant": "company_licence_allowance",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 c. 13"
+      },
+      "discriminant": "company_licence_allowance (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 11 c. 13 (p. 32): 'potrà essere concordato a livello aziendale'. The clause only lets a company agreement set it and fixes no amount; one agreed is stated by the caller as an IndividualElement"
+    },
+    {
+      "id": "fixed_allowance_local_zones",
+      "institute": "fixed_allowance",
+      "variant": "local_zones",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 28"
+      },
+      "discriminant": "local_zones (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 28 (p. 47): the malarial zone, the high mountain and the distance of over 30 km from a town without public transport give an allowance 'da concordarsi fra le Associazioni sindacali territoriali competenti'. The national text fixes no amount, so it owes none by itself; an amount agreed locally is stated by the caller as an IndividualElement"
     },
     {
       "id": "fourteenth_month_all",
@@ -635,11 +686,13 @@
         "section": "Artigiana Art. 8"
       },
       "discriminant": "artisan_monthly (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for fourteenth_month_artisan_monthly in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.artigianato.monthly_extra_months",
+      "calculation": "src/ccnl_engine: extra_month.monthly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_monthly_ratei_text.py::test_the_months_of_the_driver"
+      ],
+      "remediation": "Recheck art. 8 of the craft section at the next renewal"
     },
     {
       "id": "health_fund_sanarti",
@@ -842,6 +895,23 @@
       "remediation": "Art. 11 c. 8 b) (p. 32): 'I valori di forfettizzazione saranno determinati a livello aziendale'. The national text gives a method and leaves the values to the agreements: it owes no amount by itself. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a); under one, the caller states its amounts"
     },
     {
+      "id": "overtime_commission_worker_base",
+      "institute": "overtime",
+      "variant": "commission_worker_base",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 c. 8"
+      },
+      "discriminant": "commission_worker_base (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.hourly_base_method",
+      "calculation": "src/ccnl_engine: working_time.overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_the_hour_of_the_driver_paid_by_commission"
+      ],
+      "remediation": "The hour is of the monthly pay of the CCNL and of the fixed part agreed over it (an individual element); the commissions of the month stay out. Recheck art. 13 c. 8 at the next renewal"
+    },
+    {
       "id": "overtime_cooperative_quarter",
       "institute": "overtime",
       "variant": "cooperative_quarter",
@@ -897,11 +967,13 @@
         "section": "Allegato linee guida A"
       },
       "discriminant": "flat_trip (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Linee guida per forfettizzazione, A (pp. 116-117): 'stabiliscono il numero delle ore di lavoro straordinario che, durante il mese si rendono necessarie', with 'un compenso non inferiore al 75 per cento circa del compenso che riceverebbe per l'attività prestata nella misura massima consentita'. Open: that floor, because no input states the agreed pay of the trips. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a)"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.trip_agreement",
+      "calculation": "src/ccnl_engine: variable_pay.travel.trip",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_trips_text.py::test_the_overtime_the_trips_hold"
+      ],
+      "remediation": "Recheck the linee guida at the next renewal"
     },
     {
       "id": "overtime_night_holiday",
@@ -939,6 +1011,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-viaggiante-VIAG_DOMENICA]"
       ],
       "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
+    },
+    {
+      "id": "overtime_training_outside_hours",
+      "institute": "overtime",
+      "variant": "training_outside_hours",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 c. 13"
+      },
+      "discriminant": "training_outside_hours (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands[OT_FORMAZIONE]",
+      "calculation": "src/ccnl_engine: working_time.overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_a_training_hour_of_the_driver"
+      ],
+      "remediation": "Recheck art. 13 c. 13 at the next renewal"
     },
     {
       "id": "overtime_weekday_day",
@@ -1016,11 +1105,13 @@
         "section": "Sezione III Art. 61"
       },
       "discriminant": "cooperative_hourly_accrual (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_cooperative_hourly_accrual in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.cooperazione_soci.accrual_by_hour",
+      "calculation": "src/ccnl_engine: working_time.subsector.accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_cooperative_accrual_text.py::test_the_month_of_the_driver"
+      ],
+      "remediation": "Recheck art. 61 of the cooperative section at the next renewal"
     },
     {
       "id": "paid_leave_donated",
@@ -1184,11 +1275,13 @@
         "section": "Art. 13 Banca ore"
       },
       "discriminant": "time_bank (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_time_bank in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "src/ccnl_engine: leave.bank",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_bank_text.py::test_the_bank_of_the_driver"
+      ],
+      "remediation": "Recheck art. 13 at the next renewal"
     },
     {
       "id": "paid_leave_union_over_15",
@@ -1254,6 +1347,24 @@
         "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_elastic_hours_take_15[logistica-trasporto-confetra-viaggiante-elastica_aumento]"
       ],
       "remediation": "Recheck art. 56 cc. 13, 16 and 17 at the next renewal"
+    },
+    {
+      "id": "part_time_prorated_months",
+      "institute": "part_time",
+      "variant": "prorated_months",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 56 c. 22"
+      },
+      "discriminant": "prorated_months",
+      "rule": "ccnl/logistica-trasporto-confetra-viaggiante:work_rules.leave_rules.period_hours",
+      "calculation": "src/ccnl_engine: leave.hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_hours_of_the_period_text.py::test_the_leave_a_driver_is_paid_at_the_end",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_hours_of_the_period_text.py::test_the_extra_month_of_a_driver"
+      ],
+      "remediation": "Recheck art. 56 c. 22 at the next renewal"
     },
     {
       "id": "part_time_rider_minimum",
@@ -1339,6 +1450,38 @@
         "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_priamo_counts_the_canteen_of_the_drivers"
       ],
       "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. The terzo elemento is an individual element of the worker; the canteen allowance is that of art. 75 or an element with the code indennita_mensa."
+    },
+    {
+      "id": "reimbursement_garment_half_price",
+      "institute": "reimbursement",
+      "variant": "garment_half_price",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 35 c. 2"
+      },
+      "discriminant": "garment_half_price (contract worker facts)",
+      "rule": "",
+      "calculation": "src/ccnl_engine: personal_withholding",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_the_garment_kept_by_the_driver"
+      ],
+      "remediation": "Art. 35 c. 2: a relationship that ends within three months from the assignment leaves the garment to the worker for half its price, which the employer alone knows and states as a PersonalWithholding. Recheck at the next renewal"
+    },
+    {
+      "id": "reimbursement_leave_recall",
+      "institute": "reimbursement",
+      "variant": "leave_recall",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 24 c. 9"
+      },
+      "discriminant": "leave_recall (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 24 c. 9 (p. 45): 'rimborso spese (comprovate documentariamente)' of a worker called back from the ferie. It is a refund of a cost the worker bore, not pay: no run posts it"
     },
     {
       "id": "reimbursement_mission",
@@ -1708,11 +1851,13 @@
         "section": "Art. 63 E c. 1"
       },
       "discriminant": "thermal_cures (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for sickness_thermal_cures in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.thermal_cure",
+      "calculation": "src/ccnl_engine: sickness.cure",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_thermal_cures_text.py::test_the_cure_of_the_driver"
+      ],
+      "remediation": "Recheck art. 63 E at the next renewal"
     },
     {
       "id": "special_transport_substitute_9_8",
@@ -1883,7 +2028,8 @@
       "calculation": "src/ccnl_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_part_above_the_exemption_enters_the_tfr[logistica-trasporto-confetra-viaggiante]"
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_part_above_the_exemption_enters_the_tfr[logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_bonus_tfr_text.py::test_the_bonus_of_the_driver"
       ],
       "remediation": "Recheck arts. 16, 62 and 79 at the next renewal"
     },
@@ -1945,11 +2091,13 @@
         "section": "Artigiana Art. 8"
       },
       "discriminant": "artisan_monthly (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for thirteenth_month_artisan_monthly in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.artigianato.monthly_extra_months",
+      "calculation": "src/ccnl_engine: extra_month.monthly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_monthly_ratei_text.py::test_the_months_of_the_driver"
+      ],
+      "remediation": "Recheck art. 8 of the craft section at the next renewal"
     },
     {
       "id": "travel_allowance_cooperative_regulation",
@@ -2010,11 +2158,13 @@
         "section": "Allegato linee guida A"
       },
       "discriminant": "flat_trip (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Linee guida per forfettizzazione, A (pp. 116-117): under an agreement that pays by the trip, a day away is never paid less than the flat trasferta, 'che costituisce, il valore giornaliero minimo irriducibile'. Open: that floor, because no input states the agreed pay of the trips and the flat trasferta. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a)"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.trip_agreement",
+      "calculation": "src/ccnl_engine: variable_pay.travel.trip",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_trips_text.py::test_the_flat_trasferta_is_the_least"
+      ],
+      "remediation": "Recheck the linee guida at the next renewal"
     },
     {
       "id": "travel_allowance_foreign",

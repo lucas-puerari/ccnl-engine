@@ -392,7 +392,7 @@ class CumulativeTreatment:
             and serious.full_pay_days is not None
             and self.episode.serious_illness
         ):
-            if (day - self.episode.started_on).days < serious.full_pay_days:
+            if serious.in_full_on(self.episode.started_on, day):
                 return self.rules.full_pay_integration_rate
             return self.cumulation.reduced_integration_rate
         band = self.band

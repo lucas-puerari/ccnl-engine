@@ -101,7 +101,13 @@ def test_the_hours_within_the_normal_week_follow_the_premiums(
     kind: OvertimeKind,
 ) -> None:
     """Supplementary, elastic, multi-week and union hours are not overtime."""
-    normal = ("supplementare", "elastica", "plurisettimanale", "assemblea")
+    normal = (
+        "supplementare",
+        "elastica",
+        "plurisettimanale",
+        "assemblea",
+        "formazione",
+    )
     within = kind.value.startswith(normal)
     found = tfr_share(_ccnl(_EXCLUDED, _INCLUDED), _overtime(kind), _100, None)
     assert found == (_IN if within else _OUT)
