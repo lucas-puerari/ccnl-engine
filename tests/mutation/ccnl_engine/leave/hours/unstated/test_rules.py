@@ -101,7 +101,7 @@ def test_the_notice_names_the_balances_paid() -> None:
 def test_only_where_the_hours_can_matter(
     request_: PeriodCalculationRequest, *, told: bool
 ) -> None:
-    """Part time, a part-time stretch (not a new level), or ratei matured at fewer hours."""
+    """Part time, a part-time stretch and not a new level, or ratei at fewer hours."""
     account = _account()
 
     assert bool(hours_notice(request_, account, account.settled())) is told

@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 88 (Autotrasporto merci e logistica), level 3, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-24",
-    "independence": "Independent software with its own pay table, INPS row and tax tables, not derived from ccnl-engine: no amount was typed. Its table of this CCNL has the amounts of 1 January 2026, equal to the minimo of the bundle at all 10 levels of the staff; it has neither the EDR of 18 May 2021 nor the elements of the bilateral funds. INPS on its own row 1007, industry from 16 to 50 employees, impiegati (employee 9.49%, employer 29.06%), dated 2019, chosen by content and not changed.",
+    "independence": "Independent software with its own pay table, INPS row and tax tables, not derived from ccnl-engine: no amount was typed. Its table of this CCNL has the amounts of 1 January 2026, equal to the minimo of the bundle at nine of the ten levels of the staff (its 6° Junior stops at March 2024); it has neither the EDR of 18 May 2021 nor the elements of the bilateral funds. INPS on its own row 1007, industry from 16 to 50 employees, impiegati (employee 9.49%, employer 29.06%), dated 2019, chosen by content and not changed.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
