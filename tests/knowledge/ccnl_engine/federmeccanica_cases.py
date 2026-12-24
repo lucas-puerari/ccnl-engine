@@ -26,6 +26,7 @@ from ccnl_engine.inputs import (
     NoPensionFund,
     PensionFundEnrolment,
     Permanent,
+    PersonalWithholding,
     PriorYearTaxFacts,
     SeniorityFact,
     SenioritySource,
@@ -65,6 +66,8 @@ def run(
     company_premium: bool | None = None,
     subsector: str | None = None,
     qualifying_shifts: bool | None = None,
+    seniority: SeniorityFact | None = None,
+    withholdings: tuple[PersonalWithholding, ...] = (),
     income: Decimal | None = None,
 ) -> PeriodResult:
     """Calculate a run of a firm of 60 employees, of 2026 unless ``year`` says.
@@ -95,12 +98,16 @@ def run(
                     hired,
                     ended,
                     ended_by if ended else None,
-                    just_cause=False if ended else None,
+                    just_cause=None
+                    if ended is None or ended_by is TerminationCause.DEATH
+                    else False,
                     probation_until=probation_until,
                 ),
-                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                seniority=seniority
+                or SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=fund or NoPensionFund(),
                 tfr_treasury_fund=False,
+                personal_withholdings=withholdings,
                 sector=None if income is None else EmploymentSector.PRIVATE,
                 weekly_hours=WeeklyHours(Decimal(week[0])) if week else None,
                 full_time_weekly_hours=WeeklyHours(Decimal(week[1])) if week else None,

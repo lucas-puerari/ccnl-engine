@@ -74,6 +74,10 @@ class MonthCredit(StrEnum):
             cumulated: a seasonal fixed term extended by the rest of its
             overtime (Pubblici Esercizi art. 127 c. 3), never below the
             CCNL's own count; the balance keeps the days summed.
+        CALENDAR_DAYS: A month fraction accrues the share of a twelfth its
+            days served make of the days of the month (Metalmeccanica
+            industria art. 5: "in ragione di anno di servizio ed in misura
+            proporzionalmente ridotta per le frazioni di esso").
     """
 
     WHOLE_MONTH = "whole_month"
@@ -82,6 +86,7 @@ class MonthCredit(StrEnum):
     CUMULATED = "cumulated"
     TWENTY_SIXTHS = "twenty_sixths"
     TWENTY_SIXTHS_OR_CUMULATED = "twenty_sixths_or_cumulated"
+    CALENDAR_DAYS = "calendar_days"
 
     def credits(self, served_days: int, month_days: int) -> bool:
         """Return whether a month served ``served_days`` days accrues.
@@ -103,4 +108,5 @@ _BY_SHARE = frozenset({
     MonthCredit.CUMULATED,
     MonthCredit.TWENTY_SIXTHS,
     MonthCredit.TWENTY_SIXTHS_OR_CUMULATED,
+    MonthCredit.CALENDAR_DAYS,
 })
