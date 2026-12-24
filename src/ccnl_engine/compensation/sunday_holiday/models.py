@@ -144,6 +144,8 @@ class SundayHolidayPay(BaseModel):
         unpaid_reasons: The ``AbsenceEvent.reason`` codes of the absences those
             days are not paid in (Commercio art. 157: also an unjustified
             absence and any other cause imputable to the worker).
+        permit_on_request: Day codes whose further day the worker may take as a
+            paid permit instead (:mod:`~.permit.rules`; FISM art. 65).
         by_category: The clause of a worker category in place of this one
             (operai paid in hours, impiegati a 26th); on a CCNL that has it
             an unknown category reads no clause.
@@ -177,6 +179,7 @@ class SundayHolidayPay(BaseModel):
     unworked_day_levels: tuple[str, ...] = ()
     unpaid_in_suspension: tuple[str, ...] = ()
     unpaid_reasons: tuple[str, ...] = (DISCIPLINARY_SUSPENSION,)
+    permit_on_request: tuple[str, ...] = ()
     by_category: dict[WorkerCategory, SundayHolidayPay] = Field(default_factory=dict)
     legacy_section: SundayHolidayPay | None = None
     provenance: RuleProvenance

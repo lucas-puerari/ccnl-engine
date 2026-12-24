@@ -25,6 +25,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.hourly.base import holidays_by_the_hour
 from ccnl_engine.compensation.sunday_holiday.ccnl_days import clause_days
+from ccnl_engine.compensation.sunday_holiday.permit.rules import permit_days
 from ccnl_engine.compensation.sunday_holiday.posting import (
     CAPABILITY,
     SundayHoliday,
@@ -177,6 +178,20 @@ def _ex_november_fourth(
     return replace(found, limitations=frozenset({CLAUSE_LIMITATION}))
 
 
+def _permits(ctx: RunContext, days: list[tuple[str, dt.date]]) -> SundayHoliday:
+    """Return the record of the holidays taken as a permit, which pay nothing.
+
+    Returns:
+        A nil decision listing ``days``; nothing without any.
+    """
+    if not days:
+        return SundayHoliday()
+    listed = ",".join(f"{code}:{day.isoformat()}" for code, day in days)
+    return SundayHoliday(
+        decisions=(decision(ctx, "taken_as_permit", {"days": listed}, _ZERO),)
+    )
+
+
 def no_quota(ctx: RunContext) -> bool:
     """Return whether the run pays no holiday quota at all.
 
@@ -200,14 +215,17 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         applies), with a nil decision when nothing is paid; the
         earning, entry and decision of the paid holidays at the CCNL daily
         quota; with the pay of 4 November of a CCNL that carries it in a
-        month of its own.
+        month of its own; a nil decision of the holidays the worker takes
+        as a permit.
     """
     if no_quota(ctx):
         return SundayHoliday()
     rules = ctx.contract.ccnl.work_rules
     clause = clause_of(ctx)
-    ex = _ex_november_fourth(ctx, clause)
-    found = owed_days(clause, sundays(ctx), ctx.request.events)
+    owed = owed_days(clause, sundays(ctx), ctx.request.events)
+    permits = permit_days(clause, owed, ctx.request.holidays_as_permit)
+    found = [holiday for holiday in owed if holiday not in permits]
+    ex = _ex_november_fourth(ctx, clause).plus(_permits(ctx, permits))
     days = [
         d
         for code, d in found

@@ -40,6 +40,7 @@ def _paid(level: str, as_of: date, *, chosen: bool = True) -> str:
     return entry_level(_STUDI, _STUDI.level_by_code(level), chosen, _HIRED, as_of).code
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 @pytest.mark.parametrize(
     ("level", "as_of", "paid"),
     [
@@ -82,6 +83,7 @@ def test_an_entry_pay_that_cannot_apply_raises(
     )
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_a_run_pays_the_lower_level() -> None:
     """Level 3 hired January 2026, March 2026: the minimum of level 4."""
     result = PayrollEngine.bundled().calculate_period(

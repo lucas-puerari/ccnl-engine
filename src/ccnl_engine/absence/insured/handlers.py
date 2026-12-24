@@ -39,7 +39,10 @@ from ccnl_engine.absence.insured.payer.rules import (
     payer_inputs,
 )
 from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.insured.probation.rules import probation_issues
+from ccnl_engine.absence.insured.probation.rules import (
+    insurer_issues,
+    probation_issues,
+)
 from ccnl_engine.absence.insured.ratei.handlers import with_injury_ratei
 from ccnl_engine.absence.insured.rules import InsuredPay, maternity_pay
 from ccnl_engine.compensation.hourly.absence.handlers import post_absence
@@ -260,6 +263,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     effect.issues = [] if rules is not None else [not_modelled(INJURY)]
     effect.issues.extend(injury_issues(rules, terms, span, event.injury_on))
     effect.issues.extend((*asked, *probation_issues(rules, terms, event.injury_on)))
+    effect.issues.extend(insurer_issues(clause, rules, pay.indemnity))
     with_injury_ratei(effect, event, span, terms, rules, pay, ctx, advanced=advanced)
     days = span_days(span[0], span[1], event.injury_on, 0)
     post_absence(effect, terms.absence, "injury", days, None, ctx)

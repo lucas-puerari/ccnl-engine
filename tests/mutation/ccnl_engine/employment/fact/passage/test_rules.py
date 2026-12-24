@@ -15,6 +15,7 @@ import pytest
 
 from ccnl_engine.agreement.models import CCNL
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.entry.models import LevelPassage
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fact.passage.rules import passage_issues
@@ -23,7 +24,6 @@ from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.inputs import SeniorityFact, SenioritySource, TerminationCause
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.entry.models import LevelPassage
     from ccnl_engine.period.context.services import RunContext
 
 _CCNL = load_ccnl("metalmeccanico-federmeccanica")
@@ -167,3 +167,81 @@ def test_a_passage_goes_to_a_higher_level(to: str) -> None:
 
     with pytest.raises(ValueError, match="level D1 has a passage to no higher level"):
         CCNL.model_validate(data)
+
+
+def _closed_from(day: date) -> CCNL:
+    first = _CCNL.level_by_code("D1").passages[0]
+    return _with(
+        first.model_copy(
+            update={
+                "category": None,
+                "after_months": None,
+                "from_day": day,
+                "condition": "who do simple work",
+            }
+        )
+    )
+
+
+def test_a_level_closed_from_a_day() -> None:
+    """Without a known start; 194.43 more at D2, and the level stays."""
+    (issue,) = passage_issues(_context(_closed_from(date(2026, 6, 30))))
+
+    assert (issue.code, issue.capability) == ("level_closed", "base_salary")
+    assert issue.message == (
+        "the CCNL closes level D1 from 2026-06-30 to the workers who do simple "
+        "work, who belong to level D2. The minimo of D2 is 194.43 a month higher "
+        "at full time, and the amounts shown keep D1: state level D2 for such a "
+        "worker"
+    )
+    assert issue.status is CalculationStatus.FINAL
+    assert issue.cause is IssueCause.CONDITION
+    assert issue.blocks is False
+    assert issue.source is not None
+
+
+@pytest.mark.parametrize(
+    "context",
+    [
+        pytest.param(_context(_closed_from(date(2026, 7, 1))), id="not-yet"),
+        pytest.param(
+            _context(_closed_from(date(2020, 1, 1)), contract_type=Apprentice(3)),
+            id="apprentice",
+        ),
+    ],
+)
+def test_a_level_still_open(context: RunContext) -> None:
+    """After the run, and for an apprentice, whose level is the final one."""
+    assert passage_issues(context) == ()
+
+
+def test_a_passage_of_another_category_does_not_stop_the_next() -> None:
+    """An operaio passes the clause of the impiegati and meets the closure."""
+    first = _CCNL.level_by_code("D1").passages[0]
+    ccnl = _closed_from(date(2020, 1, 1))
+    closed = ccnl.level_by_code("D1").passages
+    levels = tuple(
+        lv.model_copy(update={"passages": (first, *closed)}) if lv.code == "D1" else lv
+        for lv in ccnl.levels
+    )
+    both = ccnl.model_copy(update={"levels": levels})
+    context = _context(
+        both, category=WorkerCategory.OPERAIO, period=EmploymentPeriod(_HIRED)
+    )
+
+    assert [i.code for i in passage_issues(context)] == ["level_closed"]
+
+
+@pytest.mark.parametrize(
+    ("months", "day"),
+    [pytest.param(None, None, id="neither"), pytest.param(18, "2026-01-01", id="both")],
+)
+def test_a_passage_has_one_time(months: int | None, day: str | None) -> None:
+    """After some months or from a day, never both nor none."""
+    data = _CCNL.level_by_code("D1").passages[0].model_dump(mode="json")
+    data |= {"after_months": months, "from_day": day}
+
+    with pytest.raises(
+        ValueError, match="Value error, a passage is after some months or from a day"
+    ):
+        LevelPassage.model_validate(data)
