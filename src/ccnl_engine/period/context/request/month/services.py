@@ -94,10 +94,9 @@ def training_end_in_month(
     """Return the last day of training of an apprentice when the month runs on.
 
     An employment that ends with the training, or before it, has no day at the
-    level attained: the notice paid after it follows the apprenticeship (Pulizia
-    artigianato art. 58 point 15, 2022: "Durante il periodo di preavviso
-    continua a trovare applicazione la disciplina del contratto di
-    apprendistato").
+    level attained: "Durante il periodo di preavviso continua a trovare
+    applicazione la disciplina del contratto di apprendistato" (D.Lgs. 81/2015
+    art. 42 c. 4; in the same words Pulizia artigianato art. 58 point 15, 2022).
 
     Returns:
         The day the training ends, when it ends inside the month of a
