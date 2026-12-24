@@ -200,5 +200,8 @@ def test_termination_in_a_month_not_worked_settles_the_months_worked() -> None:
     ]
 
     assert _base_salary(result)[1] == Decimal("0.00")
-    assert result.period_gross == _cents(_TEM_JULY * 6 / 12)
-    assert september.period_gross == result.period_gross
+    for run in (result, september):
+        (ratei,) = (
+            i.amount for i in run.pay_items if i.item_id.startswith("extra_month")
+        )
+        assert ratei == _cents(_TEM_JULY * 6 / 12)

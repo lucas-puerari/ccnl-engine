@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from collections.abc import Collection, Iterable
 from datetime import date
 from decimal import Decimal
 
@@ -20,14 +19,14 @@ _SUNDAY = 6
 class ExHolidayPay(BaseModel):
     """The pay of the ex holiday of 4 November in a month of the CCNL's own.
 
-    Chimica art. 13 pays, "in occasione del pagamento della retribuzione del
-    mese di agosto, a fronte della ex festività del 4 novembre", 8/173 of
+    Ceramica industria pays, "in occasione del pagamento della retribuzione
+    del mese di agosto a fronte della ex festività del 4 novembre", 8/173 of
     the monthly pay, in place of the treatment of a holiday on a Sunday.
 
     Attributes:
         month: The month whose pay carries it.
-        hours: The hours of hourly pay it is (Chimica: 8).
-        hourly_divisor: The divisor of the hourly pay (Chimica: 173).
+        hours: The hours of hourly pay it is (Ceramica: 8).
+        hourly_divisor: The divisor of the hourly pay (Ceramica: 173).
         provenance: The CCNL clause.
     """
 
@@ -78,20 +77,9 @@ class SundayHolidayPay(BaseModel):
             4 November, celebrated on the first Sunday of November (L.
             54/1977 art. 1 c. 2), paid with the same quota.
         divisor: The divisor of the daily pay the clause names (Chimica
-            art. 20 point 4: 25); ``None`` for the CCNL absence divisor.
+            art. 16 point 2: 25); ``None`` for the CCNL absence divisor.
         excluded: The allowance codes the clause leaves out of the monthly
             pay (Concia art. 46 lett. g: the quadri function allowance).
-        day_excluded: The codes a holiday leaves out in place of
-            ``excluded``, by day code (Chimica art. 12: Easter on the
-            "retribuzione globale di fatto", the other holidays on the pay
-            of art. 15 punto 1); ``11-04`` also sets the pay of
-            ``ex_november_fourth`` (art. 13: "8/173 della retribuzione di
-            fatto").
-        global_pay_days: The day codes whose quota also counts the night
-            and shift supplements of the month (``NightShiftEvent``,
-            ``ShiftWorkEvent``), as part of the "retribuzione globale di
-            fatto" (Chimica art. 12, Easter: maintainer decision of
-            2026-12-07, worker-favourable reading).
         ex_november_fourth: The pay of 4 November in another month and
             share, in place of the quota of ``11-04``.
         on_rest_day: The clause pays the holidays falling on the worker's
@@ -161,8 +149,6 @@ class SundayHolidayPay(BaseModel):
     added_from: tuple[AddedHolidays, ...] = ()
     divisor: Decimal | None = Field(default=None, gt=0)
     excluded: frozenset[str] = frozenset()
-    day_excluded: dict[str, frozenset[str]] = Field(default_factory=dict)
-    global_pay_days: frozenset[str] = frozenset()
     ex_november_fourth: ExHolidayPay | None = None
     on_rest_day: bool = False
     on_saturday: bool = False
@@ -197,22 +183,3 @@ class SundayHolidayPay(BaseModel):
             code for a in self.added_from if a.valid_from <= day for code in a.holidays
         )
         return frozenset((*self.holidays, *added))
-
-    def own_exclusions(
-        self, found: Iterable[tuple[str, date]], days: Collection[date]
-    ) -> dict[date, frozenset[str]]:
-        """Return the paid ``days`` of ``found`` that leave out codes of their own.
-
-        A code the clause does not pay on its day leaves nothing out: 4
-        November, celebrated on the first Sunday of November, falls on 1
-        November 2026, whose quota is the one of ``11-01``.
-
-        Returns:
-            Each of ``days`` of a code of :attr:`day_excluded` the clause pays
-            on it, with its codes.
-        """
-        return {
-            d: self.day_excluded[c]
-            for c, d in found
-            if c in self.day_excluded and d in days and c in self.holidays_on(d)
-        }

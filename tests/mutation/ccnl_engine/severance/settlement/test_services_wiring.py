@@ -166,21 +166,21 @@ def test_chimica_d1_terminated_in_october_2026_against_a_hand_oracle() -> None:
 
     By hand: each 2026 run accrues pay / 13.5 less 0.50% of the whole-euro
     INPS base (L. 297/1982 art. 3 c. 16): January-June 174.83 - 11.80 =
-    163.03, April with Easter, 1/25 of 2,360.26 = 94.41 (CCNL art. 12), so
-    2,454.67 / 13.5 = 181.83 less 12.28 = 169.55; July and September
-    179.28 - 12.10 = 167.18; August adds the ex
-    festività of 4 November, 8/173 of 2,420.26 = 111.92 (CCNL art. 13), so
-    2,532.18 / 13.5 = 187.57 less 12.66 = 174.91; October pays its month
+    163.03; July to September 179.28 - 12.10 = 167.18; October pays its month
     and the ratei of the tredicesima, 10/12 of 2,420.26 = 2,016.88, so
-    4,437.14 / 13.5 = 328.68 less 22.19 = 306.49.  Quotas of 2026 =
-    1,800.46; TFR paid = 4,384.62 + 1,800.46 = 6,185.08, without the
+    4,437.14 / 13.5 = 328.68.  October also pays the leave left (CCNL arts.
+    12-13), at 1/175 an hour: ten twelfths of 160 hours of ferie, 1,844.01, of
+    68 hours, 783.70, and of 40, 461.00; out of the TFR pay (art. 42) but in
+    the INPS base, 4,437.14 + 3,088.71 = 7,526 x 0.50% = 37.63, so 291.05.
+    Quotas of 2026 = 6 x 163.03 + 3 x 167.18 + 291.05 =
+    1,770.77; TFR paid = 4,384.62 + 1,770.77 = 6,155.39, without the
     revaluation of 2026 (art. 2120 c. 5), which needs the October 2026 FOI
-    index, not published on 2026-10-19.  Taxable = 6,185.08 - 41.17 =
-    6,143.91; 34 months of service; reference income = 6,143.91 x 12 /
-    (34 / 12) = 26,021.27, all in the 23% bracket, so the average rate is
-    23% and the tax 6,143.91 x 23% = 1,413.10, less the 51.93 of D.M. 20
-    March 2008 at that reference income (50 + 20 x 0.0965, the share of
-    1,978.73 over 20,500 taken to four decimals) = 1,361.17.
+    index, not published on 2026-10-19.  Taxable = 6,155.39 - 41.17 =
+    6,114.22; 34 months of service; reference income = 6,114.22 x 12 /
+    (34 / 12) = 25,895.52, all in the 23% bracket, so the average rate is
+    23% and the tax 6,114.22 x 23% = 1,406.27, less the 52.05 of D.M. 20
+    March 2008 at that reference income (50 + 20 x 0.1026, the share of
+    2,104.48 over 20,500 taken to four decimals) = 1,354.22.
     """
     fund = TfrFundBalance(2025, Decimal("4384.62"), Decimal("41.17"), Decimal(0))
     plan = year_plan(
@@ -200,16 +200,17 @@ def test_chimica_d1_terminated_in_october_2026_against_a_hand_oracle() -> None:
         events={10: (TerminationTFREvent(date(2026, 10, 31)),)},
     )
     first, july = Decimal("2360.26"), Decimal("2420.26")
-    april = first + _money(first / 25)
-    august = july + _money(july * 8 / 173)
     october = july + _money(july * 10 / 12)
-    quotas = 5 * _quota(first) + _quota(april) + 2 * _quota(july)
-    quotas += _quota(august) + _quota(october)
+    hours = (Decimal(year * 10) / 12 for year in (160, 68, 40))
+    leave = sum((_money(july / 175 * h) for h in hours), Decimal(0))
+    quotas = 6 * _quota(first) + 3 * _quota(july)
+    quotas += _money(october / Decimal("13.5"))
+    quotas -= _money(_euro(october + leave) * Decimal("0.005"))
     payout = fund.amount + quotas
     taxable = payout - Decimal("41.17")
     reference = taxable * 12 / (Decimal(34) / 12)
     rate = _irpef_2026(reference) / reference
-    tax = _money(taxable * rate) - Decimal("51.93")
+    tax = _money(taxable * rate) - Decimal("52.05")
 
     result = calculate_competence_year(
         plan, repo=bundled_repository(), resolver=bundled_policies()
@@ -217,9 +218,9 @@ def test_chimica_d1_terminated_in_october_2026_against_a_hand_oracle() -> None:
     due, separate = _settlement(result)
 
     assert (quotas, payout, tax) == (
-        Decimal("1800.46"),
-        Decimal("6185.08"),
-        Decimal("1361.17"),
+        Decimal("1770.77"),
+        Decimal("6155.39"),
+        Decimal("1354.22"),
     )
     assert (due.status, due.reason_code, due.amount) == (
         CalculationStatus.INCOMPLETE,

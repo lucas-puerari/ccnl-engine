@@ -43,6 +43,7 @@ if TYPE_CHECKING:
 #: A CCNL whose Sunday-holiday clause the test removes, absences by 26.
 _NO_CLAUSE = ("agenzie-viaggio-fiavet", "1")
 _CHIMICA = ("chimica-farmaceutica-federchimica", "D1")
+_CERAMICA = ("ceramica-industria-confindustria", "D1")
 _CONCIA = ("concia-unic", "D2")
 _ALIMENTARI = ("alimentari-federalimentare", "3")
 _EDILIZIA_OPERAI = ("edilizia-ance", "1")
@@ -399,7 +400,7 @@ def test_the_divisor_defaults_to_26() -> None:
 
 
 def test_the_clause_divisor_prevails() -> None:
-    """Chimica art. 20 point 4 divides by 25 despite its hourly absences."""
+    """Chimica art. 16 point 2 divides by 25 despite its hourly absences."""
     rules = load_ccnl("chimica-farmaceutica-federchimica").work_rules
     assert rules is not None
     assert rules.absence_rules is not None
@@ -434,12 +435,12 @@ def test_a_holiday_a_ccnl_adopted_by_declaration_is_paid() -> None:
 
 
 @pytest.mark.parametrize(
-    "ccnl", [_CHIMICA, _CONCIA], ids=["paid-in-august", "replaced-by-rest"]
+    "ccnl", [_CERAMICA, _CONCIA], ids=["paid-in-august", "replaced-by-rest"]
 )
 def test_four_november_paid_apart_or_not_adds_nothing_in_november(
     ccnl: tuple[str, str],
 ) -> None:
-    """Chimica pays it in August (art. 13), Concia with rest days (art. 41)."""
+    """Ceramica pays it in August, Concia with rest days (art. 41)."""
     result = _run(ccnl, 2027, 11)
 
     assert _decisions(result) == []
@@ -447,22 +448,21 @@ def test_four_november_paid_apart_or_not_adds_nothing_in_november(
 
 
 def test_the_ex_holiday_of_four_november_is_paid_in_august() -> None:
-    """Chimica art. 13: 8/173 of the pay of fact with the August pay.
+    """Ceramica industria: 8/173 of the pay of fact with the August pay.
 
-    The pay of fact counts the elemento perequativo, 31.00 for D1, paid by
-    default: 2451.26 * 8 / 173 = 113.3530.
+    D1 from July 2026: 1919.29 + 160.46 = 2079.75, * 8 / 173 = 96.1734.
     """
-    result = _run(_CHIMICA, 2026, 8)
-    monthly = _CHIMICA_MONTHLY + 31
+    result = _run(_CERAMICA, 2026, 8)
+    monthly = Decimal("2079.75")
     quota = (monthly * 8 / 173).quantize(Decimal("0.01"))
 
     assert _decisions(result) == [("ex_november_fourth", quota)]
-    assert quota == Decimal("113.35")
+    assert quota == Decimal("96.17")
     (item,) = (
         i for i in result.pay_items if i.item_id.startswith("ex_november_fourth")
     )
     assert item.amount == quota
-    assert item.source.startswith("Ex festività 4 novembre: Art. 13")
+    assert item.source.startswith("Ex festività 4 novembre: Riposi")
     (decision,) = (d for d in result.decisions if d.capability == CAPABILITY)
     assert dict(decision.inputs) == {
         "monthly": monthly,
@@ -470,7 +470,7 @@ def test_the_ex_holiday_of_four_november_is_paid_in_august() -> None:
         "hourly_divisor": Decimal(173),
     }
     assert not _limited(result)
-    assert _decisions(_run(_CHIMICA, 2026, 7)) == []
+    assert _decisions(_run(_CERAMICA, 2026, 7)) == []
 
 
 @pytest.mark.parametrize(
@@ -485,7 +485,7 @@ def test_a_part_year_ex_holiday_records_the_limitation(
     employment_period: EmploymentPeriod,
 ) -> None:
     """Paid "in ragione annua": the share of a part year is not sourced."""
-    result = _run(_CHIMICA, 2026, 8, employment_period=employment_period)
+    result = _run(_CERAMICA, 2026, 8, employment_period=employment_period)
 
     assert [reason for reason, _ in _decisions(result)] == ["ex_november_fourth"]
     assert _limited(result)
@@ -500,16 +500,16 @@ def test_a_whole_year_ex_holiday_records_nothing(
     employment_period: EmploymentPeriod | None,
 ) -> None:
     """An employment from 1 January to 31 December is paid in full."""
-    result = _run(_CHIMICA, 2026, 8, employment_period=employment_period)
+    result = _run(_CERAMICA, 2026, 8, employment_period=employment_period)
 
     assert not _limited(result)
 
 
 def test_a_public_employment_takes_the_ex_holiday_of_its_ccnl() -> None:
     """The clause of the CCNL applies to a public employment too."""
-    public = _run(_CHIMICA, 2026, 8, sector=EmploymentSector.PUBLIC)
+    public = _run(_CERAMICA, 2026, 8, sector=EmploymentSector.PUBLIC)
 
-    assert _decisions(public) == _decisions(_run(_CHIMICA, 2026, 8))
+    assert _decisions(public) == _decisions(_run(_CERAMICA, 2026, 8))
     assert _decisions(public)
 
 
@@ -539,22 +539,9 @@ def test_anec_pays_easter_sunday() -> None:
     assert decision.amount == (monthly / 26).quantize(Decimal("0.01"))
 
 
-def test_chimica_pays_easter_at_one_twenty_fifth() -> None:
-    """Chimica art. 12: Easter, Sunday 28 March 2027, at the global pay / 25.
-
-    D1 in March 2027: 2420.26 of art. 15 punto 1 and the elemento
-    perequativo 31.00 paid by default, 2451.26 / 25 = 98.05.
-    """
-    result = _run(_CHIMICA, 2027, 3)
-    (decision,) = (d for d in result.decisions if d.capability == CAPABILITY)
-
-    assert decision.inputs["days"] == "2027-03-28"
-    assert decision.amount == Decimal("98.05")
-
-
 @pytest.mark.parametrize(
     "ccnl",
-    [("metalmeccanico-federmeccanica", "C3"), _NO_CLAUSE],
+    [_CHIMICA, _NO_CLAUSE],
     ids=["clause", "none"],
 )
 def test_easter_sunday_is_no_holiday_elsewhere(ccnl: tuple[str, str]) -> None:
