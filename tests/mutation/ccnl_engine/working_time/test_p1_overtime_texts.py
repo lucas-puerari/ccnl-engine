@@ -31,7 +31,9 @@ def _bands(slug: str, subsector: str | None = None) -> dict[str, Decimal]:
         kind.value: Decimal(str(b.rate.periods[-1].value))
         for b in rules.time_supplements.overtime_bands
         for kind in b.applies_to_kinds
-        if b.hour_threshold_per_day is None and b.hour_threshold_per_week is None
+        if b.hour_threshold_per_day is None
+        and b.hour_threshold_per_week is None
+        and b.rate.periods[-1].value
     }
 
 

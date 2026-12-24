@@ -959,6 +959,17 @@
     },
     {
       "id": "overtime",
+      "variant": "quadri_self_managed",
+      "clause": "Art. 96",
+      "text": 0,
+      "page": 132,
+      "quote": "categoria e criteri di “autogestione” individuale che tengano conto delle esigenze",
+      "requirement_ids": [
+        "overtime_quadri_self_managed"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "saturday_30",
       "clause": "Art. 114 comma 15",
       "text": 0,
