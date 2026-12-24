@@ -47,6 +47,11 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
         "no amount of the claim stated: the INAIL base holds a twelfth of the "
         "daily pay for each extra month of the CCNL",
     ),
+    "WorkInjuryEvent.unjustified_absence_hours_before": absence_is_fact(
+        "no unjustified absence in the month before; its hours, which cut the "
+        "integration where the CCNL says so (Edilizia ANCE operai art. 27), are "
+        "a fact the event records"
+    ),
     "WorkInjuryEvent.inail_ferie_pay": requires_fact(
         "workplace_injury",
         "event.inail_ferie_pay",

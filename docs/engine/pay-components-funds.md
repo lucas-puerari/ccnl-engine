@@ -192,14 +192,27 @@ that month; a `welfare` fund (the flexible benefits of Federmeccanica) posts
 the employer amount as a non-cash benefit, an employer cost outside the pay,
 its bases and the TFR. A CCNL whose funds are not modelled
 yet keeps its open limitation; for those, pass the amounts due in the period
-as a `BilateralFundEvent`. The employee portion
+as a `BilateralFundEvent`.
+
+A provincial fund rate may have a least employer share for each worker and
+month (`floor`: the A.P.E. on 160 hours, whole for a part time, not owed for a
+hire after the 13th, an end before the 19th or 60 hours of absence), and a
+provincial table may count an allowance of the CCNL in its hourly percentages
+(`counted_allowances`: the EDR in the 4.95% and the 18.5% of Vicenza).
+
+The employee portion of an event
 reduces net pay; the employer portion increases employer cost. Under a CCNL
 with a Cassa Edile, 15% of both portions of an operaio's event joins the INPS
 base and the employee portion, withheld from a pay already in it, leaves it
 in full (L. 153/1969 art. 12 c. 6: the worker's sums paid to the Cassa enter
 at 15% only); state the quote di adesione contrattuale, and
 any line the provincial Cassa leaves out of its 15%, in an event of their own
-with `in_cassa_edile_share=False`. For the
+with `in_cassa_edile_share=False`. When the run pays that fund too (one of the
+CCNL or of the provincial table), name it in `fund` (`"quota_nazionale"`,
+`"sanedil"`, `"ape"`): the event then replaces what the run would charge. An
+event without a name raises the notice `bilateral_fund_event_unnamed` when the
+run pays funds, and a quota out of the 15% without a name is refused while the
+run withholds one by default. For the
 pension fund of the CCNL use the enrolment described in
 [Pension funds](#pension-funds-previdenza-complementare) instead.  A CCNL that
 fixes its contribution per paid hour in the bundle (the Cas.Sa.Colf of the
