@@ -47,6 +47,7 @@ from ccnl_engine.extra_month.decision.services import accrual_issue, run_accrual
 from ccnl_engine.extra_month.insurer.services import recorded_ratei
 from ccnl_engine.extra_month.liquidation.services import settlement_issues
 from ccnl_engine.extra_month.progress.services import run_extra_month_progress
+from ccnl_engine.fund.contractual.deferral.rules import deferral_issue
 from ccnl_engine.fund.health.run import run_funds
 from ccnl_engine.fund.solidarity.coverage import solidarity_coverage_issue
 from ccnl_engine.ledger.models import AccountKind
@@ -159,9 +160,8 @@ def _input_issues(
     """Return the issues of the facts and rules the run read.
 
     Returns:
-        The issues of the employment facts, the proration, the INPS amounts,
-        the opening state, the TFR revaluation and the renewal regime on the
-        minimo, in the order listed below, when raised.
+        The issues of the facts, the amounts, the opening state, the TFR
+        revaluation and the renewal regime, in the order below, when raised.
     """
     ivs = amounts.ivs_ceiling
     base = amounts.inps_base(ctx.monthly_gross + events.totals.inps_base)
@@ -173,6 +173,7 @@ def _input_issues(
         run_seniority(ctx).issue(),
         *fact_issues(ctx),
         pension_fund_issue(ctx),
+        deferral_issue(ctx),
         accrual_issue(ctx),
         ctx.proration.issue(),
         paid_holiday_issue(ctx),

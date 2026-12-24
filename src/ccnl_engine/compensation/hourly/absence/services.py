@@ -10,8 +10,9 @@ ed i contributi effettivi sugli accantonamenti sono detratti dall'impresa
 dagli accantonamenti stessi." (cooperative Allegato C, artigianato
 Allegato B).
 
-In such a run the absence handlers name each accrual in the decision of
-its percentage (:data:`~.handlers.ACCRUAL_ITEM`); once the run knows its
+In such a run the absence handlers name each accrual (as
+:mod:`~ccnl_engine.fund.contractual.end_sum.services` does for its sum) in the
+decision of its percentage (:data:`~.handlers.ACCRUAL_ITEM`); once the run knows its
 contributions and IRPEF, :func:`attribute_accruals` sets the accrual to the
 gross percentage less its real share of them, and the worker's net pay
 keeps the rest.  The share is pro rata (maintainer decision of 2026-12-07,
@@ -32,10 +33,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.hourly.absence.handlers import (
-    ACCRUAL_ITEM,
-    ACCRUED_ON_ABSENCE,
-)
+from ccnl_engine.compensation.hourly.absence.handlers import ACCRUAL_ITEM
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.types import FrozenDict
 
@@ -110,7 +108,7 @@ def _accrual(
         that names no accrual.
     """
     item_id = decision.inputs.get(ACCRUAL_ITEM)
-    if decision.reason_code != ACCRUED_ON_ABSENCE or not isinstance(item_id, str):
+    if not isinstance(item_id, str):
         return None
     gross = decision.amount or _ZERO
     contributions, irpef = run.shares(gross)

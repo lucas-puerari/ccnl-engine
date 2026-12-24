@@ -4,8 +4,7 @@ The ferie days of a year (:class:`LeaveRules`) are read by every CCNL file.
 A CCNL whose text was read for the accrual also states how the days accrue
 month by month (:class:`FerieAccrual`), the hours of each permit bucket
 (:class:`PermitRules`) and the basis of the indemnity for the leave left
-at the end of the employment (:class:`LeaveTermination`); a CCNL without
-them accrues nothing and pays no residual leave (fail closed).
+at the end (:class:`LeaveTermination`); without them nothing accrues nor is paid.
 """
 
 from __future__ import annotations
@@ -104,9 +103,10 @@ class LeaveTermination(BaseModel):
             over the hourly divisor of the CCNL).  ``False`` when the text
             read gives no basis for them: they are not paid.
         ferie_in_tfr: Whether the indemnity of the ferie enters the TFR base
-            by the CCNL (Commercio art. 253 leaves out the "indennità
-            sostitutiva di ferie", not that of the permits); ``None``
-            follows the policy of the pay item.
+            by the CCNL (Commercio art. 253 leaves it out, not the permits);
+            ``None`` follows the policy of the pay item.
+        permits_in_tfr: The same for the permits left, past a deadline too (ANCE
+            impiegati art. 72); a bank of hours follows its own ``in_tfr``.
         provenance: Source of the basis.
         excess_recovery: The clause that lets the employer withhold the ferie
             taken beyond the accrual at the end (Autoscuole art. 22 c. 7:
@@ -118,6 +118,7 @@ class LeaveTermination(BaseModel):
     ferie_divisor: Decimal | None = Field(default=None, gt=_ZERO)
     permits_hourly: bool
     ferie_in_tfr: bool | None = None
+    permits_in_tfr: bool | None = None
     provenance: RuleProvenance | None = None
     excess_recovery: RuleProvenance | None = None
 
@@ -287,13 +288,12 @@ class LeaveRules(BaseModel):
         """Return whether the indemnity for what is left of ``bucket`` is in the TFR.
 
         Returns:
-            The rule of :attr:`termination` for the ferie, of
-            :attr:`banked_overtime` for its bucket, when the CCNL states one,
-            else ``policy``, the treatment of the pay item.
+            The CCNL rule, else ``policy``, the treatment of the pay item.
         """
-        rule = None
-        if bucket is LeaveBucket.FERIE and self.termination is not None:
-            rule = self.termination.ferie_in_tfr
+        rule, end = None, self.termination
+        if end is not None:
+            permit = bucket is not LeaveBucket.FERIE
+            rule = end.permits_in_tfr if permit else end.ferie_in_tfr
         bank = self.banked_overtime
         if bank is not None and bucket is bank.bucket:
             rule = bank.in_tfr
