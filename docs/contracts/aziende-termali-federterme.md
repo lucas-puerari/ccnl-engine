@@ -396,6 +396,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     AGREED ALLOWANCES (arts. 50, 52 and 59 II; PDF pp. 58-60): the lodging where there is none, the worker's own vehicle and the operaio's own tools are paid 'una indennità da concordarsi': the CCNL sets no amount and the caller states it as an IndividualElement.
     
+    EXTRA AND SURROGA IN SICKNESS (art. 23-bis, PDF p. 39; art. 44, PDF pp. 53-54): this staff has the waiting days and the top-up of art. 44 on top of the hour, maintainer decision of 2026-12-24. The reading not taken: point V calls the hour 'compenso orario lordo omnicomprensivo', so it covers them and the INPS indemnity alone is due: 267.54 less (223.81 of waiting days and 43.73 of top-up, on an INPS base of 1,650.00 for 26 days) for an extra of level 4 sick from 8 to 14 June 2026. Point I hires this staff 'per una durata non superiore a tre giorni': an extra of level 4 who worked the first of three days and is sick for the other two has a difference of 149.21.
+    
 
 ## Raw data
 
