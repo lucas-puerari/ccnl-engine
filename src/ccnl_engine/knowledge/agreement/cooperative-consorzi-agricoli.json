@@ -2072,7 +2072,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "c6630eeb4b6fb1fc5d2ca1331d0d2e667b5acd2d71403dd76b42bdcabfaec9ba",
+    "source_hash": "997d1199e4d6c7f70bd885dcb80f8afa89878bf9f67e20e2fbc47915fbb6e0f8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2288,7 +2288,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "categories": [
             "operaio"
@@ -2311,13 +2312,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T15:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "effective_from": "2024-07-19",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T15:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
-              "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
-            }
+              "review_id": "2026-12-23-ai-cooperative-consorzi-agricoli-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive: art. 28 (PDF p. 67) 'Sono considerati giorni festivi tutte le domeniche'; art. 46 (impiegati, PDF p. 94) refers to it, and art. 58 (operai, PDF p. 107) names 'le domeniche'."
           },
           "premium_base": "minimo_tabellare"
         },
@@ -2335,7 +2337,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "categories": [
             "operaio"
@@ -2358,13 +2361,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T15:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "effective_from": "2024-07-19",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T15:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
-              "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
-            }
+              "review_id": "2026-12-23-ai-cooperative-consorzi-agricoli-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive: art. 28 (PDF p. 67) 'Sono considerati giorni festivi tutte le domeniche'; art. 46 (impiegati, PDF p. 94) refers to it, and art. 58 (operai, PDF p. 107) names 'le domeniche'."
           },
           "premium_base": "minimo_tabellare"
         },
@@ -2478,7 +2482,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "categories": [
             "impiegato"
@@ -2501,13 +2506,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T15:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "effective_from": "2024-07-19",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T15:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
-              "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
-            }
+              "review_id": "2026-12-23-ai-cooperative-consorzi-agricoli-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive: art. 28 (PDF p. 67) 'Sono considerati giorni festivi tutte le domeniche'; art. 46 (impiegati, PDF p. 94) refers to it, and art. 58 (operai, PDF p. 107) names 'le domeniche'."
           },
           "hour_base": "gross_incl_allowances",
           "premium_base": "gross_incl_allowances"
@@ -2526,7 +2532,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "categories": [
             "impiegato"
@@ -2549,13 +2556,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T15:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "effective_from": "2024-07-19",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T15:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
-              "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
-            }
+              "review_id": "2026-12-23-ai-cooperative-consorzi-agricoli-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive: art. 28 (PDF p. 67) 'Sono considerati giorni festivi tutte le domeniche'; art. 46 (impiegati, PDF p. 94) refers to it, and art. 58 (operai, PDF p. 107) names 'le domeniche'."
           },
           "hour_base": "gross_incl_allowances",
           "premium_base": "gross_incl_allowances"
@@ -3718,6 +3726,27 @@
         ],
         "findings": [
           "4 October searched on 23 December 2026: the print of July 2026 (PDF p. 67, sha256 2a3ccfd2...) has a closed list of holidays without it."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-cooperative-consorzi-agricoli-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: art. 28 (PDF p. 67), art. 46 (PDF p. 94) and art. 58 (PDF p. 107), page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+          }
+        ],
+        "findings": [
+          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50% for an operaio, 60% for an impiegato, at night 65%."
         ]
       }
     ],

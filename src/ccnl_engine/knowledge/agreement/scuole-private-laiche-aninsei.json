@@ -5636,7 +5636,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -5656,13 +5657,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "effective_from": "2024-09-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-02T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
-              "review_id": "2026-12-02-ai-aninsei-overtime"
-            }
+              "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive: art. 38 (PDF p. 67) 'È considerato lavoro festivo il lavoro prestato nelle domeniche e nei giorni di festività nazionali'."
           }
         },
         {
@@ -5679,7 +5681,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -5699,13 +5702,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "effective_from": "2024-09-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-02T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
-              "review_id": "2026-12-02-ai-aninsei-overtime"
-            }
+              "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive: art. 38 (PDF p. 67) 'È considerato lavoro festivo il lavoro prestato nelle domeniche e nei giorni di festività nazionali'."
           }
         }
       ],
@@ -6553,6 +6557,27 @@
         "findings": [
           "The clause computes the pay 'ai sensi dell'Art. 2121 CC' and does not name the 13th: its rateo rests on that article, which the model was not given.",
           "Silent on the indemnity in the TFR base: out of it, as the file has it by default."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-scuole-private-laiche-aninsei-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: art. 38 (PDF pp. 67-68), page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+            "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+          }
+        ],
+        "findings": [
+          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50%, at night 65%."
         ]
       },
       {
