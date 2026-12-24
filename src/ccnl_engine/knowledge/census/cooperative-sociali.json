@@ -11,11 +11,15 @@
         "section": "Art. 41"
       },
       "discriminant": "unpaid_lateness",
-      "rule": "ccnl/cooperative-sociali:absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
       "calculation": "absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle against Art. 41; implement unpaid_lateness where missing; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_an_unpaid_absence_loses_its_hours[delay]",
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_an_unpaid_absence_loses_its_hours[day-in-hours]",
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_an_unpaid_absence_loses_its_hours[day]"
+      ],
+      "remediation": "Recheck arts. 41, 59 and 75."
     },
     {
       "id": "annual_leave_annual_26_days",
@@ -165,11 +169,25 @@
         "section": "Art. 76"
       },
       "discriminant": "levels_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary.periods",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes base_salary_levels_2025 at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary.periods; collect a variant-specific test and confirm text values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[A1]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[A2]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[B]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C1]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C2]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C3]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[D1]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[D2]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[D3]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[E1]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[E2]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[F1]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[F2]"
+      ],
+      "remediation": "Recheck the table of art. 76 (PDF p. 106)."
     },
     {
       "id": "base_salary_promotion_difference",
@@ -240,11 +258,13 @@
         "section": "Verbale di accordo 26 gennaio 2024"
       },
       "discriminant": "tranche_dates",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary.periods",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare 2024-02, 2024-10, 2025-10 tranche start dates by level and collect a text-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C1]"
+      ],
+      "remediation": "Recheck the dates of the verbale of 26 January 2024 and of art. 76."
     },
     {
       "id": "base_salary_transfer_preservation",
@@ -604,11 +624,14 @@
         "section": "Art. 47(E)"
       },
       "discriminant": "additional_months_tfr",
-      "rule": "ccnl/cooperative-sociali:function_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances[IND_FUN]",
       "calculation": "function_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle against Art. 47(E); implement additional_months_tfr where missing; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/agreement/test_cooperative_sociali_quadri.py::test_the_function_allowance_is_in_the_extra_months_and_in_the_tfr[thirteenth]",
+        "tests/knowledge/ccnl_engine/agreement/test_cooperative_sociali_quadri.py::test_the_function_allowance_is_in_the_extra_months_and_in_the_tfr[fourteenth]"
+      ],
+      "remediation": "Recheck art. 47 E (PDF p. 87)."
     },
     {
       "id": "function_allowance_disadvantaged_mentor_50",
@@ -755,9 +778,14 @@
       "discriminant": "day_night_holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes overtime_day_night_holiday at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands; collect a variant-specific test and confirm text values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[festive]",
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[festive-night]"
+      ],
+      "remediation": "Recheck art. 53 when the text changes; it puts the premium on the minimi and is silent on the hour, paid whole."
     },
     {
       "id": "overtime_flexibility_unrecovered",
@@ -1027,11 +1055,13 @@
         "section": "Art. 26(E)"
       },
       "discriminant": "elastic_duration_gt30",
-      "rule": "ccnl/cooperative-sociali:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands[OT_CLAUSOLA_AUMENTO]",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle against Art. 26(E); implement elastic_duration_gt30 where missing; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_hours_of_a_part_time[added]"
+      ],
+      "remediation": "Recheck art. 26 E; past 30% the contract hours of the month are stated beside those added."
     },
     {
       "id": "part_time_elastic_schedule_gt30",
@@ -1042,11 +1072,13 @@
         "section": "Art. 26(D)"
       },
       "discriminant": "elastic_schedule_gt30",
-      "rule": "ccnl/cooperative-sociali:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands[OT_CLAUSOLA_COLLOCAZIONE]",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle against Art. 26(D); implement elastic_schedule_gt30 where missing; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_hours_of_a_part_time[moved]"
+      ],
+      "remediation": "Recheck art. 26 D; past 30% of the hours of the month the caller states all the contract hours of the month."
     },
     {
       "id": "part_time_supplemental_27_percent",
@@ -1057,11 +1089,14 @@
         "section": "Art. 26(C)"
       },
       "discriminant": "supplemental_27_percent",
-      "rule": "ccnl/cooperative-sociali:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle against Art. 26(C); implement supplemental_27_percent where missing; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_hours_of_a_part_time[supplementary]",
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_supplementary_hours_are_out_of_the_tfr"
+      ],
+      "remediation": "Recheck art. 26 C when the text changes."
     },
     {
       "id": "professional_allowance_health_profiles_and_director",
@@ -1106,9 +1141,14 @@
       "discriminant": "five_biennial_steps",
       "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments",
       "calculation": "src/ccnl_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes seniority_five_biennial_steps at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments; collect a variant-specific test and confirm text values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_a_scatto_starts_the_month_after_its_biennio[biennio-in-march]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_a_scatto_starts_the_month_after_its_biennio[biennio-in-february]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_a_scatto_starts_the_month_after_its_biennio[four]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_a_scatto_starts_the_month_after_its_biennio[five]"
+      ],
+      "remediation": "Recheck art. 80."
     },
     {
       "id": "seniority_military_service",
@@ -1136,9 +1176,23 @@
       "discriminant": "monthly_amounts_by_level_and_promotion",
       "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments.amount_by_level",
       "calculation": "src/ccnl_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Text 0 p. 111 lists C3 at € 20,63, but src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments.amount_by_level.C3 is € 20,66. Correct this conflict, independently verify all other levels and promotion behavior, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[A1]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[A2]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[B]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[C1]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[C2]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[C3]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[D1]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[D2]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[D3]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[E1]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[E2]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[F1]",
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[F2]"
+      ],
+      "remediation": "Recheck the table of art. 80 (PDF p. 111); C3, printed 20,63, is paid as D1 (nota esplicativa, p. 84). At a promotion the scatti take the amount of the new position and the biennio goes on: the caller changes level_code alone."
     },
     {
       "id": "seniority_transfer_preservation",
@@ -1245,9 +1299,11 @@
       "discriminant": "november_fourth",
       "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes sunday_holiday_november_fourth at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays; collect a variant-specific test and confirm text values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[None-1684.09]"
+      ],
+      "remediation": "Recheck art. 60; a permit agreed in its place is stated by the caller."
     },
     {
       "id": "sunday_holiday_public_holidays_and_restday_1_26",
@@ -1260,9 +1316,12 @@
       "discriminant": "public_holidays_and_restday_1_26",
       "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes sunday_holiday_public_holidays_and_restday_1_26 at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays; collect a variant-specific test and confirm text values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[None-1684.09]",
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[imputable_to_worker-1563.80]"
+      ],
+      "remediation": "Recheck art. 59; the quota is not added in an absence of the worker's choice or fault, declared reading."
     },
     {
       "id": "sunday_holiday_sunday_15",
@@ -1273,11 +1332,14 @@
         "section": "Art. 55"
       },
       "discriminant": "sunday_15",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_4]",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes sunday_holiday_sunday_15 at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands; collect a variant-specific test and confirm text values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_sunday_and_a_holiday_add_15_percent_of_the_minimo[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_sunday_and_a_holiday_add_15_percent_of_the_minimo[holiday]"
+      ],
+      "remediation": "Recheck art. 55."
     },
     {
       "id": "supplementary_health_employer_10_month_2025",
@@ -1348,11 +1410,14 @@
         "section": "Art. 42"
       },
       "discriminant": "unpaid",
-      "rule": "ccnl/cooperative-sociali:suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
       "calculation": "suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle against Art. 42; implement unpaid where missing; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_an_unpaid_absence_loses_its_hours[suspension]",
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[disciplinary_suspension-1563.80]"
+      ],
+      "remediation": "Recheck art. 42: the days of the suspension, four at most, are an unpaid absence of reason disciplinary_suspension."
     },
     {
       "id": "termination_notice_dismissal_for_cause",
@@ -1425,11 +1490,13 @@
         "section": "Art. 35"
       },
       "discriminant": "statutory",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.supplement_tfr",
       "calculation": "src/ccnl_engine: termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes termination_tfr_statutory at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.notice; collect a variant-specific test and confirm text values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_regular_work_is_in_the_tfr"
+      ],
+      "remediation": "Recheck art. 35, which leaves the base to L. 297/1982."
     },
     {
       "id": "thirteenth_month_annual_and_prorata",
