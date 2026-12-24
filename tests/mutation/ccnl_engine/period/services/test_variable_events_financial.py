@@ -214,7 +214,7 @@ class TestArrearsEventAccounting:
         assert _sep_tax(result) > Decimal(0)
 
     def test_separate_tax_amount_correct(self) -> None:
-        """SEPARATE_TAX equals amount * rate, rounded, remitted under 1002.
+        """(2,000.00 - 189.80 of INPS) x 23% = 416.35, remitted under 1002.
 
         1002 is "RITENUTE SU EMOLUMENTI ARRETRATI" (Allegato 1 to the AdE
         provvedimento of 31 January 2025).
@@ -224,8 +224,7 @@ class TestArrearsEventAccounting:
             repo=bundled_repository(),
             resolver=bundled_policies(),
         )
-        expected = (Decimal("2000.00") * Decimal("0.23")).quantize(Decimal("0.01"))
-        assert _sep_tax(result) == expected
+        assert _sep_tax(result) == Decimal("416.35")
         assert _codes(result, AccountKind.SEPARATE_TAX) == {"1002"}
 
     def test_inps_increases_with_arrears(self) -> None:
@@ -671,10 +670,10 @@ _ARREARS = "it/earning/arrears"
             "separate_taxation",
             "final",
             "2025-06",
-            "460.00",
+            "416.35",
             True,
         ),
-        (None, "reference_period_unknown", "incomplete", "unknown", "460.00", True),
+        (None, "reference_period_unknown", "incomplete", "unknown", "416.35", True),
     ],
     ids=["this_year", "earlier_year", "unknown_year"],
 )
@@ -689,7 +688,7 @@ def test_arrears_trace_their_year_tax_and_policy(
     """Art. 17 c. 1 lett. b TUIR: only arrears of earlier years are taxed apart."""
     entries = {AccountKind.CASH_EARNINGS: (Decimal("2000.00"), _ARREARS)}
     if taxed:
-        entries[AccountKind.SEPARATE_TAX] = (Decimal("460.00"), _ARREARS)
+        entries[AccountKind.SEPARATE_TAX] = (Decimal("416.35"), _ARREARS)
 
     assert _arrears_trail(_arrears_of(reference)) == (
         reason,
@@ -704,6 +703,8 @@ def test_arrears_trace_their_year_tax_and_policy(
                     "separate_tax_rate": Decimal("0.23"),
                     "rate_source": "caller",
                     "unused_deductions": Decimal(0),
+                    "employee_inps": Decimal("189.80"),
+                    "taxable": Decimal("1810.20"),
                 }
                 if taxed
                 else {}
@@ -716,7 +717,11 @@ def test_arrears_trace_their_year_tax_and_policy(
 
 
 def test_arrears_of_the_year_are_ordinary_income_with_their_contributions() -> None:
-    """All arrears bear INPS; only those of the year enter the IRPEF base."""
+    """All arrears bear INPS; only those of the year enter the IRPEF base.
+
+    The 189.80 follow the arrears: 1,810.20 more of ordinary taxable, and
+    none with the arrears of an earlier year.
+    """
     base = calculate_period(
         _base(), repo=bundled_repository(), resolver=bundled_policies()
     )
@@ -735,7 +740,9 @@ def test_arrears_of_the_year_are_ordinary_income_with_their_contributions() -> N
 
     assert contributions(this_year) == contributions(earlier) > contributions(base)
     taxable = this_year.closing_state.cash.earnings.taxable
-    assert taxable - earlier.closing_state.cash.earnings.taxable == Decimal("2000.00")
+    apart = earlier.closing_state.cash.earnings.taxable
+    assert taxable - apart == Decimal("1810.20")
+    assert apart == base.closing_state.cash.earnings.taxable
 
 
 def test_arrears_of_an_unknown_year_name_the_event_in_their_issue() -> None:

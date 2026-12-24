@@ -7,8 +7,8 @@
       "institute": "absence_deduction",
       "variant": "lateness",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 236"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 240"
       },
       "discriminant": "lateness",
       "rule": "ccnl/terziario-confesercenti:absence_deduction",
@@ -22,8 +22,8 @@
       "institute": "absence_deduction",
       "variant": "unjustified",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 235"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 239"
       },
       "discriminant": "unjustified",
       "rule": "ccnl/terziario-confesercenti:absence_deduction",
@@ -37,7 +37,7 @@
       "institute": "annual_leave",
       "variant": "betting_pre2000",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo scommesse art. 5"
       },
       "discriminant": "betting_pre2000",
@@ -52,8 +52,8 @@
       "institute": "annual_leave",
       "variant": "commission_paid",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 161"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 164"
       },
       "discriminant": "commission_paid",
       "rule": "ccnl/terziario-confesercenti:annual_leave",
@@ -67,8 +67,8 @@
       "institute": "annual_leave",
       "variant": "part_time",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 92"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 94"
       },
       "discriminant": "part_time",
       "rule": "ccnl/terziario-confesercenti:annual_leave",
@@ -82,8 +82,8 @@
       "institute": "base_salary",
       "variant": "actual_wage_components",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 208"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 212"
       },
       "discriminant": "actual_wage_components",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -127,7 +127,7 @@
       "institute": "base_salary",
       "variant": "betting_pre2000_manager",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo scommesse art. 7"
       },
       "discriminant": "betting_pre2000_manager",
@@ -142,8 +142,8 @@
       "institute": "base_salary",
       "variant": "daily_divisor_26",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 210"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 214"
       },
       "discriminant": "daily_divisor_26",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -157,8 +157,8 @@
       "institute": "base_salary",
       "variant": "employer_suspension",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 202"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 206"
       },
       "discriminant": "employer_suspension",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -172,8 +172,8 @@
       "institute": "base_salary",
       "variant": "general_levels_2017",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 213"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 217"
       },
       "discriminant": "general_levels_2017",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -187,8 +187,8 @@
       "institute": "base_salary",
       "variant": "hourly_divisors",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 211"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 215"
       },
       "discriminant": "hourly_divisors",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -217,8 +217,8 @@
       "institute": "base_salary",
       "variant": "nonabsorbable_merit",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 216"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 220"
       },
       "discriminant": "nonabsorbable_merit",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -232,8 +232,8 @@
       "institute": "base_salary",
       "variant": "part_time_divisors",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 88-89"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 90-91"
       },
       "discriminant": "part_time_divisors",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -247,8 +247,8 @@
       "institute": "base_salary",
       "variant": "promotion_personal_allowance",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 118"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 121"
       },
       "discriminant": "promotion_personal_allowance",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -262,8 +262,8 @@
       "institute": "base_salary",
       "variant": "quadri_allowance",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 129"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 132"
       },
       "discriminant": "quadri_allowance",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -277,8 +277,8 @@
       "institute": "base_salary",
       "variant": "renewal_2026_2027",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 213"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 217"
       },
       "discriminant": "renewal_2026_2027",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -292,7 +292,7 @@
       "institute": "base_salary",
       "variant": "sales_commission_basis",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 15"
       },
       "discriminant": "sales_commission_basis",
@@ -307,8 +307,8 @@
       "institute": "base_salary",
       "variant": "sales_commission_floor",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 217"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 221"
       },
       "discriminant": "sales_commission_floor",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -322,8 +322,8 @@
       "institute": "base_salary",
       "variant": "sales_operators",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 213"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 217"
       },
       "discriminant": "sales_operators",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -352,8 +352,8 @@
       "institute": "base_salary",
       "variant": "third_element_national",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 215"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 219"
       },
       "discriminant": "third_element_national",
       "rule": "ccnl/terziario-confesercenti:base_salary",
@@ -367,8 +367,8 @@
       "institute": "bilateral_funds",
       "variant": "nonmember_edr",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 23"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 24"
       },
       "discriminant": "nonmember_edr",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#health_funds[code=ebt].alternative",
@@ -382,8 +382,8 @@
       "institute": "bilateral_funds",
       "variant": "territorial",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 23"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 24"
       },
       "discriminant": "territorial",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#health_funds[code=ebt].employer.rate/employee.rate",
@@ -397,8 +397,8 @@
       "institute": "board_lodging",
       "variant": "meal_housing",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 229"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 233"
       },
       "discriminant": "meal_housing",
       "rule": "ccnl/terziario-confesercenti:board_lodging",
@@ -427,7 +427,7 @@
       "institute": "bonus_pdr",
       "variant": "company",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Art. 6 e 12"
       },
       "discriminant": "company",
@@ -457,7 +457,7 @@
       "institute": "bonus_pdr",
       "variant": "sales_company",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo vendite art. 27"
       },
       "discriminant": "sales_company",
@@ -472,8 +472,8 @@
       "institute": "cash_allowance",
       "variant": "cashiers_5_percent",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 218"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 222"
       },
       "discriminant": "cashiers_5_percent",
       "rule": "ccnl/terziario-confesercenti:cash_allowance",
@@ -487,8 +487,8 @@
       "institute": "deposits",
       "variant": "employee_bond",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 222"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 226"
       },
       "discriminant": "employee_bond",
       "rule": "ccnl/terziario-confesercenti:deposits",
@@ -502,8 +502,8 @@
       "institute": "disciplinary_fine",
       "variant": "four_hours",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 238"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 242"
       },
       "discriminant": "four_hours",
       "rule": "ccnl/terziario-confesercenti:disciplinary_fine",
@@ -517,8 +517,8 @@
       "institute": "disciplinary_suspension",
       "variant": "ten_days",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 238"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 242"
       },
       "discriminant": "ten_days",
       "rule": "ccnl/terziario-confesercenti:disciplinary_suspension",
@@ -532,7 +532,7 @@
       "institute": "equalisation_element",
       "variant": "sales_company_size",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo vendite art. 28"
       },
       "discriminant": "sales_company_size",
@@ -547,8 +547,8 @@
       "institute": "fourteenth_month",
       "variant": "general",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 221"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 225"
       },
       "discriminant": "general",
       "rule": "ccnl/terziario-confesercenti:fourteenth_month",
@@ -562,8 +562,8 @@
       "institute": "fourteenth_month",
       "variant": "part_time",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 97"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 99"
       },
       "discriminant": "part_time",
       "rule": "ccnl/terziario-confesercenti:fourteenth_month",
@@ -592,8 +592,8 @@
       "institute": "health_fund",
       "variant": "initial_enrolment",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 104"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 106"
       },
       "discriminant": "initial_enrolment",
       "rule": "ccnl/terziario-confesercenti:health_fund",
@@ -607,8 +607,8 @@
       "institute": "health_fund",
       "variant": "nonmember_edr",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 104"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 106"
       },
       "discriminant": "nonmember_edr",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=aster].alternative",
@@ -622,8 +622,8 @@
       "institute": "health_fund",
       "variant": "ordinary",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 104"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 106"
       },
       "discriminant": "ordinary",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=aster]",
@@ -637,8 +637,8 @@
       "institute": "health_fund",
       "variant": "ordinary_2026",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 104"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 106"
       },
       "discriminant": "ordinary_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=aster]",
@@ -652,8 +652,8 @@
       "institute": "health_fund",
       "variant": "quadri",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 106"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 108"
       },
       "discriminant": "quadri",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=quas]",
@@ -667,8 +667,8 @@
       "institute": "health_fund",
       "variant": "quadri_2026",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 106"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 108"
       },
       "discriminant": "quadri_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=quas]",
@@ -682,8 +682,8 @@
       "institute": "health_fund",
       "variant": "quadri_nonmember_edr",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 106"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 108"
       },
       "discriminant": "quadri_nonmember_edr",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=quas].alternative",
@@ -697,23 +697,26 @@
       "institute": "holiday_pay",
       "variant": "maternity",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 200"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 204"
       },
       "discriminant": "maternity",
-      "rule": "ccnl/terziario-confesercenti:holiday_pay",
-      "calculation": "holiday_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Top up maternity/parental holiday to full daily actual wage. Collect a variant-specific test."
+      "rule": "ccnl/terziario-confesercenti:work_rules.insured_absence.maternity.holiday",
+      "calculation": "insured_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_holidays_of_art_204[compulsory]",
+        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_holidays_of_art_204[optional]"
+      ],
+      "remediation": "Recheck the linked tests against art. 204 when the text changes."
     },
     {
       "id": "holiday_pay_part_time_sunday",
       "institute": "holiday_pay",
       "variant": "part_time_sunday",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 90"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 92"
       },
       "discriminant": "part_time_sunday",
       "rule": "ccnl/terziario-confesercenti:holiday_pay",
@@ -727,8 +730,8 @@
       "institute": "holiday_pay",
       "variant": "sunday_coincidence",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 154"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 157"
       },
       "discriminant": "sunday_coincidence",
       "rule": "ccnl/terziario-confesercenti:holiday_pay",
@@ -742,8 +745,8 @@
       "institute": "inventory_deductions",
       "variant": "shop_manager",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 225"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 229"
       },
       "discriminant": "shop_manager",
       "rule": "ccnl/terziario-confesercenti:inventory_deductions",
@@ -757,8 +760,8 @@
       "institute": "leave",
       "variant": "apprentice_rol",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 52"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 53"
       },
       "discriminant": "apprentice_rol",
       "rule": "ccnl/terziario-confesercenti:leave",
@@ -772,8 +775,8 @@
       "institute": "leave",
       "variant": "apprentice_training",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 60"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 61"
       },
       "discriminant": "apprentice_training",
       "rule": "ccnl/terziario-confesercenti:leave",
@@ -787,8 +790,8 @@
       "institute": "leave",
       "variant": "bereavement",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 168"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 171"
       },
       "discriminant": "bereavement",
       "rule": "ccnl/terziario-confesercenti:leave",
@@ -802,7 +805,7 @@
       "institute": "leave",
       "variant": "betting_pre2000_allowance",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo scommesse art. 4"
       },
       "discriminant": "betting_pre2000_allowance",
@@ -817,8 +820,8 @@
       "institute": "leave",
       "variant": "disability_inps",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 176"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 180"
       },
       "discriminant": "disability_inps",
       "rule": "ccnl/terziario-confesercenti:leave",
@@ -832,7 +835,7 @@
       "institute": "leave",
       "variant": "estate_flexibility",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo agenzie immobiliari art. 5"
       },
       "discriminant": "estate_flexibility",
@@ -847,8 +850,8 @@
       "institute": "leave",
       "variant": "flexibility_a_b",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 138-139"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 141-142"
       },
       "discriminant": "flexibility_a_b",
       "rule": "ccnl/terziario-confesercenti:leave",
@@ -858,12 +861,31 @@
       "remediation": "Add 45 or 70 minutes of paid leave per week of excess hours depending on agreed flexibility option. Collect a specific test."
     },
     {
+      "id": "leave_gender_violence",
+      "institute": "leave",
+      "variant": "gender_violence",
+      "source": {
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 17"
+      },
+      "discriminant": "GenderViolenceLeaveEvent",
+      "rule": "ccnl/terziario-confesercenti:work_rules.insured_absence.gender_violence",
+      "calculation": "insured_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_a_day_past_the_hundred_and_eightieth_is_refused",
+        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_further_ninety_days_of_art_17[first-90]",
+        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_further_ninety_days_of_art_17[further-90]"
+      ],
+      "remediation": "Recheck the 90 days more at 100% of art. 17 c. 6 when the text changes."
+    },
+    {
       "id": "leave_marriage",
       "institute": "leave",
       "variant": "marriage",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 170"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 173"
       },
       "discriminant": "marriage",
       "rule": "ccnl/terziario-confesercenti:leave",
@@ -877,8 +899,8 @@
       "institute": "leave",
       "variant": "nursing_inps",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 199"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 203"
       },
       "discriminant": "nursing_inps",
       "rule": "ccnl/terziario-confesercenti:leave",
@@ -892,8 +914,8 @@
       "institute": "leave",
       "variant": "paid_hours_56_72",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 158"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 161"
       },
       "discriminant": "paid_hours_56_72",
       "rule": "ccnl/terziario-confesercenti:leave",
@@ -907,8 +929,8 @@
       "institute": "leave",
       "variant": "post_2011_hire",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 158"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 161"
       },
       "discriminant": "post_2011_hire",
       "rule": "ccnl/terziario-confesercenti:leave",
@@ -922,7 +944,7 @@
       "institute": "leave",
       "variant": "sales_rol",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 6"
       },
       "discriminant": "sales_rol",
@@ -937,8 +959,8 @@
       "institute": "leave",
       "variant": "student_exam",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 166"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 169"
       },
       "discriminant": "student_exam",
       "rule": "ccnl/terziario-confesercenti:leave",
@@ -952,8 +974,8 @@
       "institute": "leave",
       "variant": "study_150_hours",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 171"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 174"
       },
       "discriminant": "study_150_hours",
       "rule": "ccnl/terziario-confesercenti:leave",
@@ -967,8 +989,8 @@
       "institute": "leave",
       "variant": "training_unpaid",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 172"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 176"
       },
       "discriminant": "training_unpaid",
       "rule": "ccnl/terziario-confesercenti:leave",
@@ -982,8 +1004,8 @@
       "institute": "legal_costs",
       "variant": "executive",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 227"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 231"
       },
       "discriminant": "executive",
       "rule": "ccnl/terziario-confesercenti:legal_costs",
@@ -997,22 +1019,24 @@
       "institute": "maternity",
       "variant": "inps_topup",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 197"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 201"
       },
       "discriminant": "inps_topup",
-      "rule": "ccnl/terziario-confesercenti:maternity",
-      "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Advance INPS 80 percent and employer top-up to 100 percent net monthly wage. Collect a variant-specific test."
+      "rule": "ccnl/terziario-confesercenti:work_rules.insured_absence.maternity",
+      "calculation": "insured_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_maternity_top_up_of_art_201"
+      ],
+      "remediation": "Recheck the linked test against art. 201 when the text changes."
     },
     {
       "id": "night_work_estate_company",
       "institute": "night_work",
       "variant": "estate_company",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo agenzie immobiliari art. 6"
       },
       "discriminant": "estate_company",
@@ -1027,8 +1051,8 @@
       "institute": "night_work",
       "variant": "ordinary",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 151"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 154"
       },
       "discriminant": "ordinary",
       "rule": "ccnl/terziario-confesercenti:night_work",
@@ -1042,7 +1066,7 @@
       "institute": "on_call",
       "variant": "parking_feriale",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo sosta art. 2"
       },
       "discriminant": "parking_feriale",
@@ -1057,7 +1081,7 @@
       "institute": "on_call",
       "variant": "parking_festivo",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo sosta art. 2"
       },
       "discriminant": "parking_festivo",
@@ -1087,8 +1111,8 @@
       "institute": "overtime",
       "variant": "commission_basis",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 149"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 152"
       },
       "discriminant": "commission_basis",
       "rule": "ccnl/terziario-confesercenti:overtime",
@@ -1102,7 +1126,7 @@
       "institute": "overtime",
       "variant": "estate_flex_bank",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo agenzie immobiliari art. 5"
       },
       "discriminant": "estate_flex_bank",
@@ -1117,7 +1141,7 @@
       "institute": "overtime",
       "variant": "estate_weekday",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo agenzie immobiliari art. 8"
       },
       "discriminant": "estate_weekday",
@@ -1132,8 +1156,8 @@
       "institute": "overtime",
       "variant": "flexibility_bank_expiry",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 140"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 143"
       },
       "discriminant": "flexibility_bank_expiry",
       "rule": "ccnl/terziario-confesercenti:overtime",
@@ -1147,8 +1171,8 @@
       "institute": "overtime",
       "variant": "holiday_30",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 149"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 152"
       },
       "discriminant": "holiday_30",
       "rule": "ccnl/terziario-confesercenti:overtime",
@@ -1162,8 +1186,8 @@
       "institute": "overtime",
       "variant": "managerial_exemption",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 146"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 149"
       },
       "discriminant": "managerial_exemption",
       "rule": "ccnl/terziario-confesercenti:overtime",
@@ -1177,8 +1201,8 @@
       "institute": "overtime",
       "variant": "night_50",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 149"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 152"
       },
       "discriminant": "night_50",
       "rule": "ccnl/terziario-confesercenti:overtime",
@@ -1192,8 +1216,8 @@
       "institute": "overtime",
       "variant": "reduced_schedule",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 135"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 138"
       },
       "discriminant": "reduced_schedule",
       "rule": "ccnl/terziario-confesercenti:overtime",
@@ -1207,8 +1231,8 @@
       "institute": "overtime",
       "variant": "weekly_41_48",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 149"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 152"
       },
       "discriminant": "weekly_41_48",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.time_supplements",
@@ -1222,23 +1246,23 @@
       "institute": "parental_leave",
       "variant": "inps_30",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 198"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 202"
       },
       "discriminant": "inps_30",
       "rule": "ccnl/terziario-confesercenti:parental_leave",
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay INPS-financed parental leave as legally updated in 2026 and exclude accrual of leave/extra months. Collect a variant-specific test."
+      "remediation": "Collect a test of the 30% of INPS and of the ratei. Art. 202 keeps ferie, 13th and 14th whole, and the permessi from 1 March 2026; the engine never reduces them. By law the ferie and the 13th were left out until 12 August 2022 and are kept from 13 August 2022 'salvo quanto diversamente previsto dalla contrattazione collettiva' (art. 34 c. 5 D.Lgs. 151/2001), and art. 198 of the text of 2019 left them out. The first year the engine computes is 2026: the runs before 13 August 2022, which would be too high, are never computed; January and February 2026 follow the worker-favourable reading."
     },
     {
       "id": "parental_leave_statutory_2026",
       "institute": "parental_leave",
       "variant": "statutory_2026",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 198"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 202"
       },
       "discriminant": "statutory_2026",
       "rule": "ccnl/terziario-confesercenti:parental_leave",
@@ -1252,68 +1276,78 @@
       "institute": "part_time",
       "variant": "elastic",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 95"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 97"
       },
       "discriminant": "elastic",
-      "rule": "ccnl/terziario-confesercenti:part_time",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute at least 36.5% for permanently increased hours under elastic clause. Collect a specific test."
+      "rule": "ccnl/terziario-confesercenti:work_rules.time_supplements.overtime_bands[OT_CLAUSOLA_AUMENTO]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[added]"
+      ],
+      "remediation": "Recheck the 36.5% of art. 97 when the text changes."
     },
     {
       "id": "part_time_elastic_renewal_2024",
       "institute": "part_time",
       "variant": "elastic_renewal_2024",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 95"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 97"
       },
       "discriminant": "elastic_renewal_2024",
-      "rule": "ccnl/terziario-confesercenti:part_time",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 36.5 percent increase for lasting elastic increases; verify bundle and collect test."
+      "rule": "ccnl/terziario-confesercenti:work_rules.time_supplements.overtime_bands[OT_CLAUSOLA_AUMENTO]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[added]"
+      ],
+      "remediation": "Recheck the 36.5% of art. 97 when the text changes."
     },
     {
       "id": "part_time_flexibility_allowance",
       "institute": "part_time",
       "variant": "flexibility_allowance",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 95"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 97"
       },
       "discriminant": "flexibility_allowance",
-      "rule": "ccnl/terziario-confesercenti:part_time",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Support alternative >= EUR 120 yearly paid monthly in place of 1.5% flexible/elastic premium. Collect a specific test."
+      "rule": "ccnl/terziario-confesercenti:work_rules.time_supplements.elastic_allowance",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_allowance_in_place_of_the_premium",
+        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[added-allowance]",
+        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[moved-allowance]"
+      ],
+      "remediation": "Recheck the 155 EUR a year of art. 97, in force from 1 January 2025 (120 before), when the text changes."
     },
     {
       "id": "part_time_flexible",
       "institute": "part_time",
       "variant": "flexible",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 95"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 97"
       },
       "discriminant": "flexible",
-      "rule": "ccnl/terziario-confesercenti:part_time",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 1.5% for changed scheduled hours. Collect a specific test."
+      "rule": "ccnl/terziario-confesercenti:work_rules.time_supplements.overtime_bands[OT_CLAUSOLA_COLLOCAZIONE]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[moved]"
+      ],
+      "remediation": "Recheck the 1.5% of art. 97 when the text changes."
     },
     {
       "id": "part_time_minimum_weekend",
       "institute": "part_time",
       "variant": "minimum_weekend",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 82"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 84"
       },
       "discriminant": "minimum_weekend",
       "rule": "ccnl/terziario-confesercenti:part_time",
@@ -1327,8 +1361,8 @@
       "institute": "part_time",
       "variant": "proportional",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 86"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 88"
       },
       "discriminant": "proportional",
       "rule": "ccnl/terziario-confesercenti:part_time",
@@ -1342,23 +1376,25 @@
       "institute": "part_time",
       "variant": "supplementary",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 94"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 96"
       },
       "discriminant": "supplementary",
-      "rule": "ccnl/terziario-confesercenti:part_time",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 35% premium on actual hourly wage inclusive of deferred institutes. Collect a specific test."
+      "rule": "ccnl/terziario-confesercenti:work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE_PT]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[supplementary]"
+      ],
+      "remediation": "Recheck the 35% of art. 96 when the text changes."
     },
     {
       "id": "pension_fund_apprentice",
       "institute": "pension_fund",
       "variant": "apprentice",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 57"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 58"
       },
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#employer_funds[code=FONTE].apprentice_rate",
@@ -1374,8 +1410,8 @@
       "institute": "pension_fund",
       "variant": "disadvantaged_fixed_term",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 79"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 81"
       },
       "discriminant": "disadvantaged_fixed_term",
       "rule": "ccnl/terziario-confesercenti:pension_fund",
@@ -1389,8 +1425,8 @@
       "institute": "pension_fund",
       "variant": "ordinary",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 107"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 109"
       },
       "discriminant": "ordinary",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#employer_funds[code=FONTE].rate/employee_min_rate",
@@ -1406,8 +1442,8 @@
       "institute": "relocation",
       "variant": "executive_rent",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 182"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 186"
       },
       "discriminant": "executive_rent",
       "rule": "ccnl/terziario-confesercenti:relocation",
@@ -1421,8 +1457,8 @@
       "institute": "relocation",
       "variant": "family",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 182"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 186"
       },
       "discriminant": "family",
       "rule": "ccnl/terziario-confesercenti:relocation",
@@ -1436,8 +1472,8 @@
       "institute": "relocation",
       "variant": "quadri",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 127"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 130"
       },
       "discriminant": "quadri",
       "rule": "ccnl/terziario-confesercenti:relocation",
@@ -1451,7 +1487,7 @@
       "institute": "relocation",
       "variant": "sales_operator",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 10"
       },
       "discriminant": "sales_operator",
@@ -1571,7 +1607,7 @@
       "institute": "sales_commission",
       "variant": "direct_and_indirect",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 16"
       },
       "discriminant": "direct_and_indirect",
@@ -1586,7 +1622,7 @@
       "institute": "seniority",
       "variant": "betting_pre2000",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo scommesse art. 6"
       },
       "discriminant": "betting_pre2000",
@@ -1601,8 +1637,8 @@
       "institute": "seniority",
       "variant": "category_change",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 118"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 121"
       },
       "discriminant": "category_change",
       "rule": "ccnl/terziario-confesercenti:seniority",
@@ -1616,8 +1652,8 @@
       "institute": "seniority",
       "variant": "month_rounding",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 204"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 208"
       },
       "discriminant": "month_rounding",
       "rule": "ccnl/terziario-confesercenti:seniority",
@@ -1631,7 +1667,7 @@
       "institute": "seniority",
       "variant": "sales_operator",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 14"
       },
       "discriminant": "sales_operator",
@@ -1646,8 +1682,8 @@
       "institute": "seniority",
       "variant": "triennial_levels",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 205"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 209"
       },
       "discriminant": "triennial_levels",
       "rule": "ccnl/terziario-confesercenti:seniority",
@@ -1661,8 +1697,8 @@
       "institute": "sickness",
       "variant": "apprentice_carenza",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 54"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 55"
       },
       "discriminant": "apprentice_carenza",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.apprentice_sickness_rules",
@@ -1676,8 +1712,8 @@
       "institute": "sickness",
       "variant": "apprentice_exclusion",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 187"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 191"
       },
       "discriminant": "apprentice_exclusion",
       "rule": "ccnl/terziario-confesercenti:sickness",
@@ -1691,8 +1727,8 @@
       "institute": "sickness",
       "variant": "apprentice_hospital",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 54"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 55"
       },
       "discriminant": "apprentice_hospital",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.apprentice_sickness_rules.hospital_employer_share",
@@ -1721,7 +1757,7 @@
       "institute": "sickness",
       "variant": "betting_pre2000",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo scommesse art. 9"
       },
       "discriminant": "betting_pre2000",
@@ -1736,8 +1772,8 @@
       "institute": "sickness",
       "variant": "comporto_180",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 186"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 190"
       },
       "discriminant": "comporto_180",
       "rule": "ccnl/terziario-confesercenti:sickness",
@@ -1751,8 +1787,8 @@
       "institute": "sickness",
       "variant": "holiday",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 191"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 195"
       },
       "discriminant": "holiday",
       "rule": "ccnl/terziario-confesercenti:work_rules.sickness_rules.holiday",
@@ -1769,8 +1805,8 @@
       "institute": "sickness",
       "variant": "inps_topup",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 187"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 191"
       },
       "discriminant": "inps_topup",
       "rule": "ccnl/terziario-confesercenti:sickness",
@@ -1784,8 +1820,8 @@
       "institute": "sickness",
       "variant": "part_time_comporto",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 87"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 89"
       },
       "discriminant": "part_time_comporto",
       "rule": "ccnl/terziario-confesercenti:sickness",
@@ -1799,8 +1835,8 @@
       "institute": "sickness",
       "variant": "recurrence",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 187"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 191"
       },
       "discriminant": "recurrence",
       "rule": "ccnl/terziario-confesercenti:sickness",
@@ -1814,7 +1850,7 @@
       "institute": "sickness",
       "variant": "sales_operator",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 12"
       },
       "discriminant": "sales_operator",
@@ -1829,8 +1865,8 @@
       "institute": "sickness",
       "variant": "serious_illness_60",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 193"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 197"
       },
       "discriminant": "serious_illness_60",
       "rule": "ccnl/terziario-confesercenti:sickness",
@@ -1859,7 +1895,7 @@
       "institute": "sunday_work",
       "variant": "betting",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo scommesse art. 8"
       },
       "discriminant": "betting",
@@ -1874,7 +1910,7 @@
       "institute": "sunday_work",
       "variant": "estate_tourist",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo agenzie immobiliari art. 3"
       },
       "discriminant": "estate_tourist",
@@ -1889,8 +1925,8 @@
       "institute": "sunday_work",
       "variant": "managerial",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 146"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 149"
       },
       "discriminant": "managerial",
       "rule": "ccnl/terziario-confesercenti:sunday_work",
@@ -1904,8 +1940,8 @@
       "institute": "sunday_work",
       "variant": "motorway_fuel_10",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 157"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 160"
       },
       "discriminant": "motorway_fuel_10",
       "rule": "ccnl/terziario-confesercenti:sunday_work",
@@ -1919,7 +1955,7 @@
       "institute": "sunday_work",
       "variant": "parking",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo sosta art. 3"
       },
       "discriminant": "parking",
@@ -1934,8 +1970,8 @@
       "institute": "sunday_work",
       "variant": "standard_30",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 153"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 156"
       },
       "discriminant": "standard_30",
       "rule": "ccnl/terziario-confesercenti:sunday_work",
@@ -1949,8 +1985,8 @@
       "institute": "sunday_work",
       "variant": "weekly_rest_30",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 156"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 159"
       },
       "discriminant": "weekly_rest_30",
       "rule": "ccnl/terziario-confesercenti:sunday_work",
@@ -1979,8 +2015,8 @@
       "institute": "termination_notice",
       "variant": "apprentice",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 49"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 50"
       },
       "discriminant": "apprentice",
       "rule": "ccnl/terziario-confesercenti:termination_notice",
@@ -1994,8 +2030,8 @@
       "institute": "termination_notice",
       "variant": "dismissal_level_tenure",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 247"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 251"
       },
       "discriminant": "dismissal_level_tenure",
       "rule": "ccnl/terziario-confesercenti:termination_notice",
@@ -2009,8 +2045,8 @@
       "institute": "termination_notice",
       "variant": "indemnity_extra_months",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 248"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 252"
       },
       "discriminant": "indemnity_extra_months",
       "rule": "ccnl/terziario-confesercenti:termination_notice",
@@ -2024,8 +2060,8 @@
       "institute": "termination_notice",
       "variant": "part_time",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 98"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 100"
       },
       "discriminant": "part_time",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.notice.starts",
@@ -2039,8 +2075,8 @@
       "institute": "termination_notice",
       "variant": "pregnancy_resignation",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 200"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 204"
       },
       "discriminant": "pregnancy_resignation",
       "rule": "ccnl/terziario-confesercenti:termination_notice",
@@ -2056,8 +2092,8 @@
       "institute": "termination_notice",
       "variant": "resignation_deduction",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 254"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 256"
       },
       "discriminant": "resignation_deduction",
       "rule": "ccnl/terziario-confesercenti:termination_notice",
@@ -2071,8 +2107,8 @@
       "institute": "termination_notice",
       "variant": "resignation_levels",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 254"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 256"
       },
       "discriminant": "resignation_levels",
       "rule": "ccnl/terziario-confesercenti:termination_notice",
@@ -2086,7 +2122,7 @@
       "institute": "termination_notice",
       "variant": "sales_operator",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo vendite art. 19"
       },
       "discriminant": "sales_operator",
@@ -2146,8 +2182,8 @@
       "institute": "termination_tfr",
       "variant": "deemed_absence_pay",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 249"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 253"
       },
       "discriminant": "deemed_absence_pay",
       "rule": "ccnl/terziario-confesercenti:termination_tfr",
@@ -2161,8 +2197,8 @@
       "institute": "termination_tfr",
       "variant": "excluded_components",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 249"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 253"
       },
       "discriminant": "excluded_components",
       "rule": "ccnl/terziario-confesercenti:termination_tfr",
@@ -2176,8 +2212,8 @@
       "institute": "termination_tfr",
       "variant": "late_payment_interest",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 253"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 255"
       },
       "discriminant": "late_payment_interest",
       "rule": "ccnl/terziario-confesercenti:termination_tfr",
@@ -2191,8 +2227,8 @@
       "institute": "termination_tfr",
       "variant": "military_service",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 177"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 181"
       },
       "discriminant": "military_service",
       "rule": "ccnl/terziario-confesercenti:termination_tfr",
@@ -2221,8 +2257,8 @@
       "institute": "termination_tfr",
       "variant": "probation",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 121"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 124"
       },
       "discriminant": "probation",
       "rule": "ccnl/terziario-confesercenti:termination_tfr",
@@ -2236,8 +2272,8 @@
       "institute": "thirteenth_month",
       "variant": "general",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 220"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 224"
       },
       "discriminant": "general",
       "rule": "ccnl/terziario-confesercenti:thirteenth_month",
@@ -2251,8 +2287,8 @@
       "institute": "thirteenth_month",
       "variant": "part_time",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 97"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 99"
       },
       "discriminant": "part_time",
       "rule": "ccnl/terziario-confesercenti:thirteenth_month",
@@ -2266,8 +2302,8 @@
       "institute": "training_fund",
       "variant": "quadri",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 109"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 111"
       },
       "discriminant": "quadri",
       "rule": "ccnl/terziario-confesercenti:training_fund",
@@ -2281,7 +2317,7 @@
       "institute": "travel_allowance",
       "variant": "sales_diaria",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 11"
       },
       "discriminant": "sales_diaria",
@@ -2296,7 +2332,7 @@
       "institute": "travel_allowance",
       "variant": "sales_missed_travel",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 11"
       },
       "discriminant": "sales_missed_travel",
@@ -2311,8 +2347,8 @@
       "institute": "travel_expenses",
       "variant": "furniture_transport",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 180"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 184"
       },
       "discriminant": "furniture_transport",
       "rule": "ccnl/terziario-confesercenti:travel_expenses",
@@ -2326,8 +2362,8 @@
       "institute": "travel_expenses",
       "variant": "goods_transport",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 181"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 185"
       },
       "discriminant": "goods_transport",
       "rule": "ccnl/terziario-confesercenti:travel_expenses",
@@ -2341,8 +2377,8 @@
       "institute": "travel_expenses",
       "variant": "mission_diaria",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 179"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 183"
       },
       "discriminant": "mission_diaria",
       "rule": "ccnl/terziario-confesercenti:travel_expenses",
@@ -2356,8 +2392,8 @@
       "institute": "travel_expenses",
       "variant": "offsite",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 143"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 146"
       },
       "discriminant": "offsite",
       "rule": "ccnl/terziario-confesercenti:travel_expenses",
@@ -2371,8 +2407,8 @@
       "institute": "travel_expenses",
       "variant": "return_after_transfer",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 183"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 187"
       },
       "discriminant": "return_after_transfer",
       "rule": "ccnl/terziario-confesercenti:travel_expenses",
@@ -2386,7 +2422,7 @@
       "institute": "travel_expenses",
       "variant": "sales_vehicle_damage",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo vendite art. 18"
       },
       "discriminant": "sales_vehicle_damage",
@@ -2401,8 +2437,8 @@
       "institute": "union_dues",
       "variant": "coresi",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 45"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 46"
       },
       "discriminant": "coresi",
       "rule": "ccnl/terziario-confesercenti:union_dues",
@@ -2416,8 +2452,8 @@
       "institute": "union_dues",
       "variant": "delegated",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 34"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 35"
       },
       "discriminant": "delegated",
       "rule": "ccnl/terziario-confesercenti:union_dues",
@@ -2431,8 +2467,8 @@
       "institute": "union_leave",
       "variant": "assembly",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 32"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 33"
       },
       "discriminant": "assembly",
       "rule": "ccnl/terziario-confesercenti:union_leave",
@@ -2461,8 +2497,8 @@
       "institute": "union_leave",
       "variant": "officers",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 24"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 25"
       },
       "discriminant": "officers",
       "rule": "ccnl/terziario-confesercenti:union_leave",
@@ -2476,8 +2512,8 @@
       "institute": "union_leave",
       "variant": "rsa",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 25"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 26"
       },
       "discriminant": "rsa",
       "rule": "ccnl/terziario-confesercenti:union_leave",
@@ -2491,8 +2527,8 @@
       "institute": "union_leave",
       "variant": "rsu",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 28-29"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 29-30"
       },
       "discriminant": "rsu",
       "rule": "ccnl/terziario-confesercenti:union_leave",
@@ -2536,7 +2572,7 @@
       "institute": "union_leave",
       "variant": "sales_assembly",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo vendite art. 23"
       },
       "discriminant": "sales_assembly",
@@ -2551,7 +2587,7 @@
       "institute": "union_leave",
       "variant": "sales_coordination",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo vendite art. 23"
       },
       "discriminant": "sales_coordination",
@@ -2566,7 +2602,7 @@
       "institute": "union_leave",
       "variant": "sales_officers",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo vendite art. 23"
       },
       "discriminant": "sales_officers",
@@ -2581,7 +2617,7 @@
       "institute": "union_leave",
       "variant": "sales_rsa",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo vendite art. 23"
       },
       "discriminant": "sales_rsa",
@@ -2596,8 +2632,8 @@
       "institute": "worker_category",
       "variant": "accounting_consultancy_profiles",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 115"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 117"
       },
       "discriminant": "accounting_consultancy_profiles",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -2611,8 +2647,8 @@
       "institute": "worker_category",
       "variant": "apprentice",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 53"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 54"
       },
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#apprenticeship[standard,sesto-livello].periods",
@@ -2641,8 +2677,8 @@
       "institute": "worker_category",
       "variant": "apprentice_duration",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 64"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 65"
       },
       "discriminant": "apprentice_duration",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#apprenticeship[standard,sesto-livello].periods",
@@ -2892,6 +2928,25 @@
       "remediation": "Classify press distribution and other non-food warehouse apprentices. Collect a variant-specific test."
     },
     {
+      "id": "worker_category_apprentice_parafarmacia",
+      "institute": "worker_category",
+      "variant": "apprentice_parafarmacia",
+      "source": {
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Accordo 31 ottobre 2024 (p. 255)"
+      },
+      "discriminant": "Apprentice.track farmacista_parafarmacia",
+      "rule": "ccnl/terziario-confesercenti:apprenticeship[farmacista_parafarmacia]",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_parafarmacia_text.py::test_the_farmacista_is_paid_at_the_second_level[first-half]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_parafarmacia_text.py::test_the_farmacista_is_paid_at_the_second_level[other-apprentice]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_parafarmacia_text.py::test_the_farmacista_is_paid_at_the_second_level[second-half]"
+      ],
+      "remediation": "Recheck the agreement when the text changes."
+    },
+    {
       "id": "worker_category_apprentice_part_time_minimum",
       "institute": "worker_category",
       "variant": "apprentice_part_time_minimum",
@@ -2956,8 +3011,8 @@
       "institute": "worker_category",
       "variant": "artisan_apprentice",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 68"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 69"
       },
       "discriminant": "artisan_apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#apprenticeship[tabella_b_48_mesi,tabella_b_42_mesi].periods",
@@ -2971,8 +3026,8 @@
       "institute": "worker_category",
       "variant": "assistant_sales_18_months",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 113"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 115"
       },
       "discriminant": "assistant_sales_18_months",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3016,7 +3071,7 @@
       "institute": "worker_category",
       "variant": "betting_agency_profiles",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo scommesse art. 1"
       },
       "discriminant": "betting_agency_profiles",
@@ -3061,8 +3116,8 @@
       "institute": "worker_category",
       "variant": "disadvantaged_fixed_term",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 79"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 81"
       },
       "discriminant": "disadvantaged_fixed_term",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3091,8 +3146,8 @@
       "institute": "worker_category",
       "variant": "dual_apprentice_postqualification",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 69"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 70"
       },
       "discriminant": "dual_apprentice_postqualification",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3121,8 +3176,8 @@
       "institute": "worker_category",
       "variant": "dual_apprentice_training",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 69"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 70"
       },
       "discriminant": "dual_apprentice_training",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#dual_apprenticeship[primo_livello].periods",
@@ -3136,7 +3191,7 @@
       "institute": "worker_category",
       "variant": "estate_profiles",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo agenzie immobiliari art. 1"
       },
       "discriminant": "estate_profiles",
@@ -3166,8 +3221,8 @@
       "institute": "worker_category",
       "variant": "higher_duties",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 116"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 119"
       },
       "discriminant": "higher_duties",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3183,8 +3238,8 @@
       "institute": "worker_category",
       "variant": "ict_ecf",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 115"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 117"
       },
       "discriminant": "ict_ecf",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3198,8 +3253,8 @@
       "institute": "worker_category",
       "variant": "ict_ecf_mapping",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 115"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 117"
       },
       "discriminant": "ict_ecf_mapping",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3213,8 +3268,8 @@
       "institute": "worker_category",
       "variant": "level_five_profiles",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 113"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 115"
       },
       "discriminant": "level_five_profiles",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3228,8 +3283,8 @@
       "institute": "worker_category",
       "variant": "level_four_profiles",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 113"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 115"
       },
       "discriminant": "level_four_profiles",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3243,8 +3298,8 @@
       "institute": "worker_category",
       "variant": "level_one_two_profiles",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 113"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 115"
       },
       "discriminant": "level_one_two_profiles",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3258,8 +3313,8 @@
       "institute": "worker_category",
       "variant": "level_six_seven_profiles",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 113"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 115"
       },
       "discriminant": "level_six_seven_profiles",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3273,8 +3328,8 @@
       "institute": "worker_category",
       "variant": "level_three_profiles",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 113"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 115"
       },
       "discriminant": "level_three_profiles",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3288,8 +3343,8 @@
       "institute": "worker_category",
       "variant": "level_two_profiles",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 113"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 115"
       },
       "discriminant": "level_two_profiles",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3303,8 +3358,8 @@
       "institute": "worker_category",
       "variant": "market_research_profiles",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 115"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 117"
       },
       "discriminant": "market_research_profiles",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3318,7 +3373,7 @@
       "institute": "worker_category",
       "variant": "parking_profiles",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo sosta art. 1"
       },
       "discriminant": "parking_profiles",
@@ -3333,8 +3388,8 @@
       "institute": "worker_category",
       "variant": "payroll_service_profiles",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 115"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 117"
       },
       "discriminant": "payroll_service_profiles",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3348,8 +3403,8 @@
       "institute": "worker_category",
       "variant": "pharma_warehouse",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 114"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 116"
       },
       "discriminant": "pharma_warehouse",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3363,8 +3418,8 @@
       "institute": "worker_category",
       "variant": "pharmacy_picking_level_five",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 114"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 116"
       },
       "discriminant": "pharmacy_picking_level_five",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3378,8 +3433,8 @@
       "institute": "worker_category",
       "variant": "renewed_dark_store_first_18_months",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 113"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 115"
       },
       "discriminant": "renewed_dark_store_first_18_months",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3393,8 +3448,8 @@
       "institute": "worker_category",
       "variant": "renewed_services_ict_profiles",
       "source": {
-        "document_id": "rinnovo-22-marzo-2024",
-        "section": "Art. 115"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 117"
       },
       "discriminant": "renewed_services_ict_profiles",
       "rule": "ccnl/terziario-confesercenti:worker_category",
@@ -3408,7 +3463,7 @@
       "institute": "worker_category",
       "variant": "sales_apprentice_first",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 3"
       },
       "discriminant": "sales_apprentice_first",
@@ -3423,7 +3478,7 @@
       "institute": "worker_category",
       "variant": "sales_apprentice_part_time",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 2"
       },
       "discriminant": "sales_apprentice_part_time",
@@ -3438,7 +3493,7 @@
       "institute": "worker_category",
       "variant": "sales_apprentice_second",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 3"
       },
       "discriminant": "sales_apprentice_second",
@@ -3453,7 +3508,7 @@
       "institute": "worker_category",
       "variant": "sales_operator_categories",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 1"
       },
       "discriminant": "sales_operator_categories",
@@ -3468,8 +3523,8 @@
       "institute": "working_time",
       "variant": "discontinuous",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 147"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 150"
       },
       "discriminant": "discontinuous",
       "rule": "ccnl/terziario-confesercenti:working_time",
@@ -3483,8 +3538,8 @@
       "institute": "working_time",
       "variant": "flexibility_standard",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 137"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 140"
       },
       "discriminant": "flexibility_standard",
       "rule": "ccnl/terziario-confesercenti:working_time",
@@ -3498,8 +3553,8 @@
       "institute": "working_time",
       "variant": "general_fuel",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 130"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 133"
       },
       "discriminant": "general_fuel",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.hourly_divisor; work_rules.time_supplements.week_divisors",
@@ -3513,8 +3568,8 @@
       "institute": "working_time",
       "variant": "reduced_39_38",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 133"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 136"
       },
       "discriminant": "reduced_39_38",
       "rule": "ccnl/terziario-confesercenti:working_time",
@@ -3528,8 +3583,8 @@
       "institute": "working_time",
       "variant": "retail_38",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 134"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 137"
       },
       "discriminant": "retail_38",
       "rule": "ccnl/terziario-confesercenti:working_time",
@@ -3558,8 +3613,8 @@
       "institute": "workplace_injury",
       "variant": "apprentice",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 189"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 193"
       },
       "discriminant": "apprentice",
       "rule": "ccnl/terziario-confesercenti:workplace_injury",
@@ -3573,8 +3628,8 @@
       "institute": "workplace_injury",
       "variant": "comporto_180",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 188"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 192"
       },
       "discriminant": "comporto_180",
       "rule": "ccnl/terziario-confesercenti:workplace_injury",
@@ -3588,7 +3643,7 @@
       "institute": "workplace_injury",
       "variant": "sales_insurance",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "document_id": "confesercenti-terziario-2026",
         "section": "Protocollo operatori vendita art. 12"
       },
       "discriminant": "sales_insurance",
@@ -3603,8 +3658,8 @@
       "institute": "workplace_injury",
       "variant": "topup",
       "source": {
-        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "section": "Art. 189"
+        "document_id": "confesercenti-terziario-2026",
+        "section": "Art. 193"
       },
       "discriminant": "topup",
       "rule": "ccnl/terziario-confesercenti:workplace_injury",

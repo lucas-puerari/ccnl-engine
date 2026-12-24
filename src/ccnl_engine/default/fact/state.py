@@ -28,6 +28,14 @@ STATE_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown hours of the imported ratei: they are paid at the hours of "
         "the run that pays the extra month, without a blocker",
     ),
+    "ImportedRatei.insurer_ratei": requires_fact(
+        "sickness",
+        "opening_balances.extra_month_windows.insurer_ratei",
+        FactEnforcement.REPORTED,
+        "unknown part of the INPS and INAIL indemnities for the imported ratei: "
+        "a CCNL that withholds it with the extra month withholds nothing, with "
+        "the notice insurer_ratei_unknown",
+    ),
     "PeriodState.accrual": absence_is_fact(
         "a state built by the caller starts from empty accrual accounts; the "
         "opening state of a run is classified on PeriodInput"

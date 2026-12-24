@@ -579,6 +579,28 @@
           "The bundle levels B, C, D and E hold impiegati (first declaratoria) and operai (second): the bands of those levels name the category.",
           "The renewal of 2022 strikes out the halving of the resignation notice of the operai; the text of 2020 alone would give 3, 4 and 5 days."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-laterizi-industria-f021-maternity-length",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: Art. 35 ter - Maternità Obbligatoria, PDF p. 10 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
+            "sha256": "dccfdf857610cec1aeabeddda4eaf60d8b0214a3f632c8fe87dd1464143a0bf6"
+          }
+        ],
+        "findings": [
+          "The file counted 150 days of leave, which the clause does not say: The clause sets no length: its title, \"Maternità Obbligatoria\", is the only words that say which leave it is for, and the part above the sentence is an \"Omissis\". The whole compulsory leave is our reading. The text of 12 February 2020 (PDF pp. 54-55) has no top-up.",
+          "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
+        ]
       }
     ]
   },
@@ -4549,7 +4571,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "8efbb7b812b206b2f8520686174bb55938dcb564e9f34a16df00d56c79d5d002",
+    "source_hash": "e42f0a443f52bee80dae9789d0c9f8aa6e5d93ea4a194be44da2d6af8914a306",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7176,7 +7198,7 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_whole_leave": true,
         "net_basis": false,
         "provenance": {
           "status": "verified",
@@ -7192,17 +7214,18 @@
             "section": "Art. 35 ter - Maternità Obbligatoria",
             "quote": "Art. 35 ter. - Maternità Obbligatoria. Omissis L’integrazione conto azienda viene erogata fino al raggiungimento del 100% della retribuzione ordinaria."
           },
-          "transformation": "The employer tops the INPS indemnity of the compulsory maternity leave up to 100% of the ordinary gross pay, for the whole leave (150 days). The clause sets no net measure, so the gross pay is the target.",
+          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. The clause sets no length: its title, \"Maternità Obbligatoria\", is the only words that say which leave it is for, and the part above the sentence is an \"Omissis\". The whole compulsory leave is our reading. The text of 12 February 2020 (PDF pp. 54-55) has no top-up. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. net_basis false: the clause measures the retribuzione without saying netta.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T23:45:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T13:43:42Z",
             "effective_from": "2022-05-31",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-19T23:45:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T13:43:42Z",
             "verification_status": "verified",
-            "review_id": "2026-12-19-ai-laterizi-maternity-top-up"
-          }
+            "review_id": "2026-12-23-ai-laterizi-industria-f021-maternity-length"
+          },
+          "note": "The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause."
         }
       }
     },

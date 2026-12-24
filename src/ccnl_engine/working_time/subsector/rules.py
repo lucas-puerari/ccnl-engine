@@ -259,7 +259,7 @@ def _own_work_rules(
     """Return the work rules with those the sub-sector sets in their place.
 
     Returns:
-        ``work`` with the sickness, Sunday-holiday, trasferta, time-supplement,
+        ``work`` with the sickness, injury, Sunday-holiday, trasferta, time-supplement,
         notice, standby and ``absence`` rules of ``rules`` that are set, and
         the leave rules with the flexibility of the sub-sector.
     """
@@ -270,6 +270,7 @@ def _own_work_rules(
     own = {
         "sickness_rules": rules.sickness_rules,
         "sickness_rules_by_category": rules.sickness_rules_by_category or None,
+        "injury_rules_by_category": rules.injury_rules_by_category or None,
         "sunday_holidays": rules.sunday_holidays,
         "travel_allowance": rules.travel_allowance,
         "time_supplements": rules.time_supplements,
