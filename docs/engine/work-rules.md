@@ -195,6 +195,10 @@ worker with individual elements under a CCNL without a `verified` or `derived`
 rule has no derived rate. A CCNL that sets `hourly_divisor_weekly_hours` (Turismo, Pubblici
 Esercizi, Terziario: 40) derives nothing for an employment whose stated
 full-time week differs, whose divisor is not modelled.
+Where the staff of one level has several normal weeks (`usual_levels` of
+`week_divisors`: FISM, 32 hours for the teachers and 35 for the educators),
+an hour priced without `full_time_weekly_hours` takes the CCNL divisor and
+raises the notice `full_time_week_default`, which does not block.
 
 A supplement band (`SupplementBand`) pays one work (`night`, `holiday`,
 `holiday_compensatory_rest`, `sunday`, `rest_day`, `day_shift`,

@@ -12,9 +12,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.average.rules import average_top_up
+from ccnl_engine.absence.insured.inail.rules import netted_apart
 from ccnl_engine.absence.insured.injury_integration import (
     holiday_extra,
-    netted_apart,
     part_integration,
 )
 from ccnl_engine.absence.insured.payer.rules import advanced_part
@@ -87,8 +87,12 @@ def injury_pay(
     rate = rules.integration_rate if rules is not None and rules.average_pay else None
     if rate is not None:
         integration, topped_up = average_top_up(rate, daily, shares)
-    by_quota = rules is not None and days and rate is None
-    for part in netted_apart(rules, rates) if rules is not None and by_quota else ():
+    parts = (
+        netted_apart(rules, rates, pay, injury_on, last)
+        if rules is not None and days and rate is None
+        else ()
+    )
+    for part in parts:
         amount, reached = part_integration(
             part,
             pay,

@@ -17,7 +17,10 @@ from the fifth; it bears no contribution, so it stands for the gross / 0.9051
   (p. 124) brings to "l'intera retribuzione globale", read as gross: INAIL
   50.5873 / 0.9051 - 50.5873 = 5.30; 516.46;
 - June: 2,241.07 - 1,943.12 / 0.9051 = 94.21;
-- the 80% runs from the 123rd day: in August 1,792.86, below the 2,007.90 of
+- the 80% runs from the 123rd day, 3 July: 1 and 2 July 172.39 less 129.54 /
+  0.9051 = 143.12: 29.27; from the 3rd INAIL's 75% on seven days of six is
+  96.7% of the gross, above the 80%, and is not set against the two days;
+- in August 1,792.86, below the 2,007.90 of
   INAIL, no top-up but for the holiday of 15 August: 86.20 - 64.77 = 21.43;
 - the 183 days end on 1 September: past them "il lavoratore percepirà il normale
   trattamento assicurativo", from INAIL itself, and the payslip holds one day of
@@ -59,10 +62,11 @@ _INJURED = date(2026, 3, 2)
         (3, 31, "1315.27", "398.12"),
         (4, 30, "1517.62", "516.46"),
         (6, 30, "1943.12", "94.21"),
+        (7, 31, "2007.90", "29.27"),
         (8, 31, "2007.90", "21.43"),
         (9, 30, "64.77", "0"),
     ],
-    ids=["march", "april", "june", "august-80", "september-past-183"],
+    ids=["march", "april", "june", "july-to-80", "august-80", "september-past-183"],
 )
 def test_the_top_up_reaches_the_net_pay(
     category: WorkerCategory, month: int, last: int, inail: str, top_up: str
