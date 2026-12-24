@@ -31,6 +31,14 @@ with its provenance:
   that deducts unworked hours in proportion to the working hours of the
   month. Sick days use the same divisor.
 
+These weeks end with a Sunday of rest. When `Employment.weekly_rest_day` is
+another day the week ends with that day: with the rest on Monday, Monday to
+Saturday becomes Tuesday to Sunday, and Monday to Friday becomes Tuesday to
+Saturday. No CCNL text names the second free day of such a week; the engine
+takes the day before the rest. The same days count in a hire, a termination, a
+promotion inside the month, a sickness, an injury and the leaves an insurer
+pays.
+
 Each pay component is prorated and rounded on its own, after the part-time
 ratio, and never above one monthly pay (2 March 2026, a Monday after a
 Sunday 1st, pays the whole of March). The `base_salary` decision has reason
