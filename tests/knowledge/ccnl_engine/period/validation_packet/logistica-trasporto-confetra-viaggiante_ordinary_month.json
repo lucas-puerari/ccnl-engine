@@ -83,21 +83,21 @@
     },
     {
       "output": "tax",
-      "value": "155.10",
+      "value": "108.50",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 155.17 against 155.10, both on the taxable 1846.05 (gross tax 424.59, ulteriore detrazione 1,000 x 31/365 = 84.93). Both measure the art. 13 TUIR work deduction on a presumed annual income, 31/365 of it in March. PagheOpen presumes 14 x 1846.054 = 25,844.76: deduction 2,172.18, 184.49 in March. The engine presumes 25,835.99 from its own year, without the EAR in the tredicesima and the quattordicesima, paid 'per dodici mensilità' (art. 52 c. 3): deduction 2,173.02, 184.56 in March. 0.07."
+      "explanation": "PagheOpen 155.17 against 108.50 (99.48 + substitute tax 9.02). The renewal of 6 December 2024 pays 180.49 of the month, 130.49 in the minimo (1971.61 - 1841.12) and the EPA of 50.00: with 30,000 of employment income in 2025 it is out of the IRPEF base and taxed at 5% (L. 199/2025 art. 1 c. 7). The payslip of the program has no substitute tax: 23% on the whole 1846.05. The provider figure recomputed by hand with the 180.49 left out: gross tax 383.08 on 1665.56, ulteriore detrazione 1,000 x 31/365 = 84.93, art. 13 TUIR work deduction on 14 x 1665.56 = 23,317.84, 2,338.52 a year, 198.61 in March; 99.53, with the substitute tax 108.55. The 0.05 left is the presumed income: the engine takes 23,310.02 from its own year, without the EAR in the tredicesima and the quattordicesima, paid 'per dodici mensilità' (art. 52 c. 3): deduction 2,339.23."
     },
     {
       "output": "net",
-      "value": "1690.95",
+      "value": "1737.55",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 1690.88 against 1690.95: the 0.07 of the tax output. Gross and INPS are equal."
+      "explanation": "PagheOpen 1690.88 against 1737.55: the 46.67 of the tax output. Gross and INPS are equal."
     },
     {
       "output": "tfr",
@@ -122,7 +122,8 @@
     "reviewer": "claude-opus-5-6",
     "date": "2026-12-24",
     "owner": "maintainer",
-    "review_by": "2027-06-24"
+    "review_by": "2027-06-24",
+    "rewritten_because": "The renewal of 6 December 2024 is listed: its increments in the minimo and the EPA are taxed at 5% (L. 199/2025 art. 1 c. 7)"
   },
   "versions": {
     "engine": "0.6.0",
@@ -156,7 +157,7 @@
     },
     "date": "2026-12-24",
     "reason": "Same synthetic inputs computed by an independent payroll program",
-    "closure_evidence": "Employee INPS equal on equal pay; employer INPS equal on the pay, the engine adding the Sanilog solidarity; TFR differs by the EAR the CCNL leaves out (art. 37 c. 2); tax and net by 0.07, the provider presuming fourteen whole months",
+    "closure_evidence": "Employee INPS equal on equal pay; employer INPS equal on the pay, the engine adding the Sanilog solidarity; TFR differs by the EAR the CCNL leaves out (art. 37 c. 2); tax and net by the 5% on the renewal increments, which the provider run does not apply (46.62), and by 0.05, the provider presuming fourteen whole months",
     "artifact_sha256": "880b5d01944a2fa2469b210e45a05def7859f16e026838d92cdca263a805768a",
     "provider_version": "PagheOpen 02.80.34"
   }
