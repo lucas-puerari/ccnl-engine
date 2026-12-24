@@ -203,7 +203,8 @@ def test_weekday_holidays_are_paid_days() -> None:
 
     1 and 6 January are public holidays on weekdays: they are paid, so the
     month pays 2,158.26 x 5 / 26 = 415.05, plus the 50.00 the caller
-    declares for the work on the holiday.
+    declares for the work on the holiday.  The permits of the 6 days are
+    settled apart.
     """
     period = EmploymentPeriod(date(2025, 1, 1), date(2026, 1, 6))
     holiday = HolidayWorkEvent(
@@ -213,8 +214,8 @@ def test_weekday_holidays_are_paid_days() -> None:
     plain = _run(1, _employment(period))
     worked = _run(1, _employment(period), PeriodFacts(events=(holiday,)))
 
-    assert plain.period_gross == Decimal("415.05")
-    assert worked.period_gross == Decimal("465.05")
+    assert _month_pay(plain) == Decimal("415.05")
+    assert _month_pay(worked) == Decimal("465.05")
 
 
 def test_sick_leave_adds_to_the_prorated_pay() -> None:

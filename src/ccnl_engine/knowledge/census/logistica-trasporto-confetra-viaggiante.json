@@ -1036,11 +1036,14 @@
         "section": "Art. 20 c. 3"
       },
       "discriminant": "medical (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_medical in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_a_driver[False]",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_a_driver[True]"
+      ],
+      "remediation": "Recheck art. 20 cc. 3-6 and art. 61 c. 3 at the next renewal. The paid hours and days leave the pay of the month whole; the unpaid hours are deducted at 1/168"
     },
     {
       "id": "paid_leave_new_hire",
@@ -1066,11 +1069,14 @@
         "section": "Art. 36 c. 6"
       },
       "discriminant": "notice_job_search (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_notice_job_search in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_a_driver[False]",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_a_driver[True]"
+      ],
+      "remediation": "Recheck art. 36 c. 6 and art. 61 c. 3 at the next renewal. The hours of a dismissal leave the pay of the month whole; those of a resignation are deducted at 1/168"
     },
     {
       "id": "paid_leave_patron_substitute",
@@ -1150,7 +1156,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_union_under_15 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 41 part II c. 1 (p. 58), up to fifteen employees: 'otto ore annue retribuite per assemblee da tenersi fuori dell’orario di lavoro'. Hours paid on top of the month, at the hourly pay. Open: it needs an event with the hours of assembly held outside the working time; the headcount is EmployerProfile.headcount and the eight hours a year need the hours already paid in the year"
     },
     {
       "id": "part_time_artisan_exception",
@@ -1943,11 +1949,22 @@
         "section": "Art. 6 Rider"
       },
       "discriminant": "rider_excluded (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for travel_allowance_rider_excluded in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[8-I110]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[8-I116]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[8-L110]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[8-L116]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[8-L119]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[20-I110]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[20-I116]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[20-L110]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[20-L116]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_riders_text.py::test_a_rider_has_no_trasferta[20-L119]"
+      ],
+      "remediation": "Recheck art. 6 (riders) at the next renewal"
     },
     {
       "id": "travel_allowance_waiting",

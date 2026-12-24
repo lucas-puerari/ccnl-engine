@@ -191,7 +191,7 @@ def test_the_index_is_printed_from_the_command_line() -> None:
     printed = json.loads(out)
 
     entry = printed["metalmeccanico-federmeccanica"]
-    assert entry["readiness"] == "reviewed"
+    assert entry["readiness"] == "production"
     assert {
         "file": "metalmeccanico-federmeccanica_c3_2026_observed.json",
         "verification": "verified",
