@@ -26,13 +26,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.days.rules import deducted_days
-from ccnl_engine.absence.insured.handlers import (
-    _INTEGRATION,
-    _decision,
-    _no_quota,
-    _span,
-)
+from ccnl_engine.absence.insured.handlers import _INTEGRATION, _decision, _span
 from ccnl_engine.absence.insured.hours.rules import hours_pay
+from ccnl_engine.absence.insured.issue.rules import no_quota
 from ccnl_engine.absence.insured.permit.allowance.handlers import (
     handle_marriage_leave,
     handle_medical_permit,
@@ -72,7 +68,7 @@ def _handle_disability_permit(
     terms = ctx.insured
     span = _span(event, terms, PERMITS)
     if terms is None or terms.pay is None:
-        return _no_quota(PERMITS)
+        return no_quota(PERMITS)
     if event.kind is InsuredPermitKind.MEDICAL:
         return handle_medical_permit(event, ctx, terms, terms.pay, span)
     if event.kind is InsuredPermitKind.MARRIAGE:

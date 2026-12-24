@@ -238,6 +238,7 @@ def _table_proration(
                 paid,
                 absent_past_half=worker_category in rules.half_month_categories
                 or _whole_month(paid),
+                rest_day=request.weekly_rest_day.number,
             ),
             rules=cited,
             source=source,
@@ -252,6 +253,7 @@ def _table_proration(
             paid,
             hourly_divisor=divisor,
             daily_hours=rules.daily_hours,
+            rest_day=request.weekly_rest_day.number,
         ),
         rules=(*cited, hourly),
         source=source,

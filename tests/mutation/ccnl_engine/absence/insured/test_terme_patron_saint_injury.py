@@ -46,6 +46,24 @@ def test_the_day_is_of_the_category_the_clause_names(
     assert all("workplace_injury" in repr(i) for i in issues)
 
 
+@pytest.mark.parametrize(
+    ("category", "paid", "asked"),
+    [(_O, True, 0), (_I, False, 0), (None, False, 1)],
+    ids=["operaio", "impiegato", "unknown"],
+)
+def test_a_worked_sunday_is_of_the_same_category(
+    category: WorkerCategory | None, paid: bool, asked: int
+) -> None:
+    """A holiday on a Sunday worked follows the category of the clause too."""
+    sunday = date(2026, 3, 22)
+    found, issues = injury_holidays(
+        _rules(), _SPAN, _WAITED, None, category, frozenset({sunday})
+    )
+
+    assert found == (frozenset({sunday}) if paid else frozenset())
+    assert [i.code for i in issues] == [HOLIDAY_CATEGORY_UNKNOWN] * asked
+
+
 def test_nothing_is_covered_without_the_clause_or_the_day() -> None:
     """No rules, no holiday clause or no employer: no day and no issue."""
     silent = _rules().model_copy(update={"holiday": None})

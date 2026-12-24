@@ -19,7 +19,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.absence.insured.handlers import NOT_MODELLED
+from ccnl_engine.absence.insured.issue.rules import NOT_MODELLED
 from ccnl_engine.absence.insured.permit.allowance.handlers import (
     MARRIAGE_CATEGORY_UNKNOWN,
     MEDICAL_HOURS_UNDERIVED,

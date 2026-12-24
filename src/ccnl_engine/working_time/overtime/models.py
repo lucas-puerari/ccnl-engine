@@ -61,6 +61,8 @@ class CCNLOvertimeBands:
         patterned: Whether the worker has a vertical or mixed part time.
         day: The work of the run, which places each overtime event among
             the hours of its day; empty for an event taken alone.
+        role_bands: The bands of a role at the level of the run, which name
+            the role to state when the roles are not.
     """
 
     bands: tuple[OvertimeBand, ...] = ()
@@ -77,6 +79,7 @@ class CCNLOvertimeBands:
     annual_limits: AnnualLimits | None = None
     patterned: bool = False
     day: DayEvents = field(default_factory=DayEvents)
+    role_bands: tuple[OvertimeBand, ...] = ()
 
     @classmethod
     def of(
@@ -152,6 +155,13 @@ class CCNLOvertimeBands:
         supplements = None if rules is None else rules.time_supplements
         if supplements is None:
             return bands
+        level = ctx.request.level_code
+        named = tuple(
+            b
+            for b in supplements.overtime_bands
+            if b.role is not None and (not b.levels or level in b.levels)
+        )
+        bands = replace(bands, role_bands=named)
         if supplements.overtime_bank_seasonal_only and not seasonal_worker(
             ctx.contract.ccnl,
             ctx.request.contract_type,
@@ -188,15 +198,17 @@ class CCNLOvertimeBands:
         """
         kind = event.kind.value
         if event.multiplier is None and kind in self.unstated_role_kinds:
+            found = {str(b.role) for b in self.role_bands if kind in b.applies_to_kinds}
+            names = ", ".join(sorted(found)) or "a role"
             msg = (
-                f"the CCNL ({self.ccnl_id}) pays {kind} overtime apart for a "
-                "role and Employment.roles is not stated"
+                f"the CCNL ({self.ccnl_id}) pays {kind} overtime apart for "
+                f"{names} and Employment.roles is not stated"
             )
             raise MissingRequiredFactError(
                 msg,
                 feature="overtime",
                 ruleset=self.ccnl_id,
-                remediation="State Employment.roles (an empty set for none).",
+                remediation=f"State Employment.roles: {names}, or an empty set.",
             )
 
     def rule_of(self, band: OvertimeBand) -> str:
