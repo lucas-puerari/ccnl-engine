@@ -282,24 +282,27 @@
                 "status": "derived",
                 "location": {
                   "source_document": {
-                    "document_id": "ccnl-edilizia-industria-2010-fillea",
-                    "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                    "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                    "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
                     "kind": "associazione",
-                    "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-                    "published_on": "2010-04-19",
-                    "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+                    "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                    "published_on": "2026-04-01",
+                    "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
                   },
-                  "page": "69",
-                  "section": "Art. 49 Aumenti periodici di anzianità, table",
-                  "quote": "Imp. 4ª 8,2"
+                  "page": "44",
+                  "section": "Art. 49 - Aumenti periodici di anzianità",
+                  "quote": "ad uno scatto biennale, per un massimo di cinque scatti, secondo i valori mensili sottoindicati per ciascuna categoria. [...] Imp. 4ª € 8,22"
                 },
-                "transformation": "The table prints 'Imp. 4ª 8,2' (EUR 8.20); the secondary tables print 8,22, which may be the full figure the print truncated. Level 1 (impiegati di 4ª primo impiego) has no row of its own: the amount of the 4ª categoria is taken. The testo coordinato of 24 March 2026 was not read.",
+                "transformation": "Level 1 (4ª categoria primo impiego) has no row of its own: it is a class of the 4ª categoria, whose amount it takes. Art. 77 (PDF p. 66) counts its seniority 'per la maturazione degli aumenti periodici di anzianità' from the hire.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-10-13T07:47:58Z",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T08:18:00Z",
                   "effective_from": "2025-02-01",
-                  "verification_status": "unverified"
+                  "verification_status": "unverified",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T08:18:00Z",
+                  "review_id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
                 }
               }
             }
@@ -315,24 +318,27 @@
                 "status": "derived",
                 "location": {
                   "source_document": {
-                    "document_id": "ccnl-edilizia-industria-2010-fillea",
-                    "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                    "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                    "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
                     "kind": "associazione",
-                    "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-                    "published_on": "2010-04-19",
-                    "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+                    "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                    "published_on": "2026-04-01",
+                    "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
                   },
-                  "page": "69",
-                  "section": "Art. 49 Aumenti periodici di anzianità, table",
-                  "quote": "Imp. 4ª 8,2"
+                  "page": "44",
+                  "section": "Art. 49 - Aumenti periodici di anzianità",
+                  "quote": "ad uno scatto biennale, per un massimo di cinque scatti, secondo i valori mensili sottoindicati per ciascuna categoria. [...] Imp. 4ª € 8,22"
                 },
-                "transformation": "The table prints 'Imp. 4ª 8,2' (EUR 8.20); the secondary tables print 8,22, which may be the full figure the print truncated. The testo coordinato of 24 March 2026 was not read.",
+                "transformation": "The monthly amount of an increment, as printed.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-10-13T07:47:58Z",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T08:18:00Z",
                   "effective_from": "2025-02-01",
-                  "verification_status": "unverified"
+                  "verification_status": "unverified",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T08:18:00Z",
+                  "review_id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
                 }
               }
             }
@@ -348,27 +354,28 @@
                 "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "ccnl-edilizia-industria-2010-fillea",
-                    "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                    "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                    "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
                     "kind": "associazione",
-                    "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-                    "published_on": "2010-04-19",
-                    "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+                    "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                    "published_on": "2026-04-01",
+                    "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
                   },
-                  "page": "69",
-                  "section": "Art. 49 Aumenti periodici di anzianità, table",
-                  "quote": "Imp. 3ª 8,99"
+                  "page": "44",
+                  "section": "Art. 49 - Aumenti periodici di anzianità",
+                  "quote": "ad uno scatto biennale, per un massimo di cinque scatti, secondo i valori mensili sottoindicati per ciascuna categoria. [...] Imp. 3ª € 8,99"
                 },
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-10-13T07:47:58Z",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T08:18:00Z",
                   "effective_from": "2025-02-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:47:58Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T08:18:00Z",
                   "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
-                }
+                  "review_id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
+                },
+                "transformation": "The monthly amount of an increment, as printed."
               }
             }
           ]
@@ -383,27 +390,28 @@
                 "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "ccnl-edilizia-industria-2010-fillea",
-                    "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                    "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                    "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
                     "kind": "associazione",
-                    "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-                    "published_on": "2010-04-19",
-                    "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+                    "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                    "published_on": "2026-04-01",
+                    "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
                   },
-                  "page": "69",
-                  "section": "Art. 49 Aumenti periodici di anzianità, table",
-                  "quote": "Imp. di quarto livello 9,62"
+                  "page": "44",
+                  "section": "Art. 49 - Aumenti periodici di anzianità",
+                  "quote": "ad uno scatto biennale, per un massimo di cinque scatti, secondo i valori mensili sottoindicati per ciascuna categoria. [...] Imp. di quarto livello € 9,62"
                 },
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-10-13T07:47:58Z",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T08:18:00Z",
                   "effective_from": "2025-02-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:47:58Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T08:18:00Z",
                   "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
-                }
+                  "review_id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
+                },
+                "transformation": "The monthly amount of an increment, as printed."
               }
             }
           ]
@@ -418,27 +426,28 @@
                 "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "ccnl-edilizia-industria-2010-fillea",
-                    "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                    "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                    "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
                     "kind": "associazione",
-                    "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-                    "published_on": "2010-04-19",
-                    "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+                    "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                    "published_on": "2026-04-01",
+                    "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
                   },
-                  "page": "69",
-                  "section": "Art. 49 Aumenti periodici di anzianità, table",
-                  "quote": "Imp. 2ª 10,46"
+                  "page": "44",
+                  "section": "Art. 49 - Aumenti periodici di anzianità",
+                  "quote": "ad uno scatto biennale, per un massimo di cinque scatti, secondo i valori mensili sottoindicati per ciascuna categoria. [...] Imp. 2ª € 10,46"
                 },
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-10-13T07:47:58Z",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T08:18:00Z",
                   "effective_from": "2025-02-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:47:58Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T08:18:00Z",
                   "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
-                }
+                  "review_id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
+                },
+                "transformation": "The monthly amount of an increment, as printed."
               }
             }
           ]
@@ -453,27 +462,28 @@
                 "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "ccnl-edilizia-industria-2010-fillea",
-                    "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                    "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                    "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
                     "kind": "associazione",
-                    "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-                    "published_on": "2010-04-19",
-                    "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+                    "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                    "published_on": "2026-04-01",
+                    "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
                   },
-                  "page": "69",
-                  "section": "Art. 49 Aumenti periodici di anzianità, table",
-                  "quote": "Imp. 1ª 12,85"
+                  "page": "44",
+                  "section": "Art. 49 - Aumenti periodici di anzianità",
+                  "quote": "ad uno scatto biennale, per un massimo di cinque scatti, secondo i valori mensili sottoindicati per ciascuna categoria. [...] Imp. 1ª € 12,85"
                 },
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-10-13T07:47:58Z",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T08:18:00Z",
                   "effective_from": "2025-02-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:47:58Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T08:18:00Z",
                   "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
-                }
+                  "review_id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
+                },
+                "transformation": "The monthly amount of an increment, as printed."
               }
             }
           ]
@@ -488,27 +498,28 @@
                 "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "ccnl-edilizia-industria-2010-fillea",
-                    "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                    "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                    "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
                     "kind": "associazione",
-                    "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-                    "published_on": "2010-04-19",
-                    "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+                    "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                    "published_on": "2026-04-01",
+                    "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
                   },
-                  "page": "69",
-                  "section": "Art. 49 Aumenti periodici di anzianità, table",
-                  "quote": "Imp. 1ª super 13,94"
+                  "page": "44",
+                  "section": "Art. 49 - Aumenti periodici di anzianità",
+                  "quote": "ad uno scatto biennale, per un massimo di cinque scatti, secondo i valori mensili sottoindicati per ciascuna categoria. [...] Imp. 1ª super € 13,94"
                 },
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-10-13T07:47:58Z",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T08:18:00Z",
                   "effective_from": "2025-02-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:47:58Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T08:18:00Z",
                   "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
-                }
+                  "review_id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
+                },
+                "transformation": "The monthly amount of an increment, as printed."
               }
             }
           ]
@@ -5027,7 +5038,8 @@
           "percentage_rate": "0.54",
           "percentage_base_allowances": [
             "CONTINGENZA",
-            "premio_produzione"
+            "premio_produzione",
+            "QUADRI_FUNZIONE"
           ],
           "percentage_include_individual": true,
           "percentage_include_seniority": true,
@@ -5046,15 +5058,15 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons. The function allowance of a quadro is in the base: art. 76 (coordinated text of 2025, PDF p. 55) makes it 'utile ai fini degli artt. 52, 53, 57'.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T08:18:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T08:18:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+              "review_id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
             }
           },
           "apprenticeship_pct_relevant": true,
@@ -5082,7 +5094,8 @@
           "percentage_rate": "0.72",
           "percentage_base_allowances": [
             "CONTINGENZA",
-            "premio_produzione"
+            "premio_produzione",
+            "QUADRI_FUNZIONE"
           ],
           "percentage_include_individual": true,
           "percentage_include_seniority": true,
@@ -5101,15 +5114,15 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons. The function allowance of a quadro is in the base: art. 76 (coordinated text of 2025, PDF p. 55) makes it 'utile ai fini degli artt. 52, 53, 57'.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T08:18:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T08:18:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+              "review_id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
             }
           },
           "apprenticeship_pct_relevant": true,
@@ -5136,7 +5149,8 @@
           "percentage_rate": "1.20",
           "percentage_base_allowances": [
             "CONTINGENZA",
-            "premio_produzione"
+            "premio_produzione",
+            "QUADRI_FUNZIONE"
           ],
           "percentage_include_individual": true,
           "percentage_include_seniority": true,
@@ -5155,15 +5169,15 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons. The function allowance of a quadro is in the base: art. 76 (coordinated text of 2025, PDF p. 55) makes it 'utile ai fini degli artt. 52, 53, 57'.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T08:18:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T08:18:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+              "review_id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
             }
           },
           "apprenticeship_pct_relevant": true,
@@ -5189,7 +5203,8 @@
           "percentage_rate": "1.80",
           "percentage_base_allowances": [
             "CONTINGENZA",
-            "premio_produzione"
+            "premio_produzione",
+            "QUADRI_FUNZIONE"
           ],
           "percentage_include_individual": true,
           "percentage_include_seniority": true,
@@ -5208,15 +5223,15 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons. The function allowance of a quadro is in the base: art. 76 (coordinated text of 2025, PDF p. 55) makes it 'utile ai fini degli artt. 52, 53, 57'.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T08:18:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T08:18:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+              "review_id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
             }
           },
           "apprenticeship_pct_relevant": true,
@@ -5485,7 +5500,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "3833a9b1f8a0a83661f9c1e42ed0e5b74bb120dfd5e9773fd215fff34fb8c3f0",
+    "source_hash": "a0c76f82b84b60abbde266768328f7226c983ae968911f534bed08e1f53415c8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6632,20 +6647,20 @@
             "published_on": "2026-04-01",
             "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
           },
-          "page": "47, 48, 54",
-          "section": "Arts. 56, 57 and 72",
-          "quote": "una indennità giornaliera del quindici per cento sull’ammontare delle spese di soggiorno (spese di vitto ed alloggio) [...] se senza familiari a carico: una indennità di trasferimento commisurata a mezza mensilità degli elementi di cui ai nn. 1, 2, 3, 4, 5 dell’art. 44 [...] Verrà inoltre corrisposta dall’impresa una indennità supplementare pari all’importo di cinque giornate degli elementi di cui sopra per ogni componente il nucleo familiare che con lui si trasferisce."
+          "page": "47, 48, 54, 55",
+          "section": "Arts. 56, 57, 72 and 76",
+          "quote": "una indennità giornaliera del quindici per cento sull’ammontare delle spese di soggiorno (spese di vitto ed alloggio) [...] se senza familiari a carico: una indennità di trasferimento commisurata a mezza mensilità degli elementi di cui ai nn. 1, 2, 3, 4, 5 dell’art. 44 [...] Verrà inoltre corrisposta dall’impresa una indennità supplementare pari all’importo di cinque giornate degli elementi di cui sopra per ogni componente il nucleo familiare che con lui si trasferisce. [...] Tale indennità è utile ai fini degli artt. 52, 53, 57, 62, 63, 64, 65, 66, 67, 68, 71, 72 e 99"
         },
-        "transformation": "Impiegati and quadri: 15% of the board and lodging expenses of each day with an overnight stay, 15% of the board of a whole day without one, the expenses refunded at cost; a flat amount agreed in their place is stated by the caller. Not in the TFR base: Art. 72 lists the elements of the TFR and no indemnity of trasferta. A transfer with a change of residence pays half a month of the elements 1 to 5 of art. 44 (minimo, superminimi, contingenza, premio di produzione; not the scatti nor the EDR), a month with dependants, and five days for each member of the family who moves along. A day is 8 hours at the hourly quota of art. 44 (1/173), which holds 'per i vari istituti contrattuali': the text sets no daily quota for it. The refund of the journey, of the furniture and of up to three months of rent is a cost the worker bore, not pay. The same event states the return within ten years of who is dismissed for no fault.",
+        "transformation": "Impiegati and quadri: 15% of the board and lodging expenses of each day with an overnight stay, 15% of the board of a whole day without one, the expenses refunded at cost; a flat amount agreed in their place is stated by the caller. Not in the TFR base: Art. 72 lists the elements of the TFR and no indemnity of trasferta. A transfer with a change of residence pays half a month of the elements 1 to 5 of art. 44 (minimo, superminimi, contingenza, premio di produzione; not the scatti nor the EDR) and, for the quadri, the function allowance, which art. 76 counts for art. 57, a month with dependants, and five days for each member of the family who moves along. A day is 8 hours at the hourly quota of art. 44 (1/173), which holds 'per i vari istituti contrattuali': the text sets no daily quota for it. The refund of the journey, of the furniture and of up to three months of rent is a cost the worker bore, not pay. The same event states the return within ten years of who is dismissed for no fault.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T07:06:06Z",
+          "extraction_timestamp": "2026-12-24T08:18:00Z",
           "effective_from": null,
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T07:06:06Z",
+          "verified_at": "2026-12-24T08:18:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-24-ai-edilizia-ance-impiegati-transfer"
+          "review_id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
         }
       },
       "relocation_months": {
@@ -6661,7 +6676,6 @@
           "CASSONE_10_16",
           "CASSONE_16_22",
           "CASSONE_OLTRE_22",
-          "QUADRI_FUNZIONE",
           "evr",
           "mensa",
           "trasporto",
@@ -7006,7 +7020,8 @@
             "verified_at": "2026-12-24T07:11:44Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-edilizia-ance-impiegati-sick-pay-base"
-          }
+          },
+          "note": "DECLARED READING: 'il 50% del trattamento economico stabilito nell’articolo stesso' past the months of art. 66 is half of the whole pay; the clause does not exclude half of the reduced pay of the last months, which is less for the worker."
         },
         "excluded": [
           "mensa",
@@ -8533,6 +8548,86 @@
           "A clerk who was ill kept the mensa, the trasporto and the indemnities of cash, tunnel and caisson: arts. 66 and 67 pay the elements 1 to 10 of art. 44 alone.",
           "The loss of the sick pay for a missed medical check had no input.",
           "The two or three normal hours for a sudden call after the working time had no input."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 76 of the coordinated text (PDF p. 55): the articles the function allowance of the quadri counts for; art. 49 (p. 44), the seniority increments.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance",
+          "levels[7].fixed_allowances[CASSONE_0_10]",
+          "levels[7].fixed_allowances[CASSONE_10_16]",
+          "levels[7].fixed_allowances[CASSONE_16_22]",
+          "levels[7].fixed_allowances[CASSONE_OLTRE_22]",
+          "parameters.seniority_increments"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The indemnity of a transfer left out the 140 euro of the quadri: art. 76 counts them for art. 57.",
+          "The percentages of the caissons left them out too: art. 76 counts them for art. 52.",
+          "The seven increments cited the text of 2010, and the note said the text of 2025 had not been read: same amounts, the text in force cited."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-edilizia-ance-impiegati-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the readings of the same-process reviews: 17 blind questions on page images of the coordinated text (PDF pp. 41-56, 66, 68-70, 77, 84, 91-92, 111, 292) and of the Prevedi accord of 4 July 2025, without the answers of the file.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules",
+          "parameters.seniority_increments",
+          "parameters.contractual_fund_contribution",
+          "levels[7].fixed_allowances[CASSONE_0_10]",
+          "levels[7].fixed_allowances[CASSONE_10_16]",
+          "levels[7].fixed_allowances[CASSONE_16_22]",
+          "levels[7].fixed_allowances[CASSONE_OLTRE_22]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250704_Accordo_Prevedi.pdf",
+            "sha256": "4326671b3a3c713fd7b7663b4652b6aa0b31fabd492c5070ca459f32d52a057c"
+          }
+        ],
+        "rechecks": [
+          "2026-12-22-ai-edilizia-ance-impiegati-seniority-threshold",
+          "2026-12-22-ai-ance-impiegati-notice",
+          "2026-12-22-ai-ance-impiegati-apprentice-end",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-edilizia-ance-impiegati-injury-top-up",
+          "2026-12-23-ai-edilizia-ance-impiegati-maternity",
+          "2026-12-24-ai-edilizia-ance-impiegati-leave",
+          "2026-12-24-ai-edilizia-ance-impiegati-prevedi",
+          "2026-12-24-ai-edilizia-ance-impiegati-hours",
+          "2026-12-24-ai-edilizia-ance-impiegati-tfr-elements",
+          "2026-12-24-ai-edilizia-ance-impiegati-probation-roles",
+          "2026-12-24-ai-edilizia-ance-impiegati-transfer",
+          "2026-12-24-ai-edilizia-ance-impiegati-sick-pay-base",
+          "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
+        ],
+        "findings": [
+          "MATCH: the seven minimi of the three dates of annex B; the notice by level and seniority; sickness (6 months; 6 and 3 at 50%; 6, 3 at 75% and 3 at 50%; the three extra months) on the elements 1 to 10; injury; 100% in maternity; 88 hours of permits over 173; ferie; increments; 150 hours of study; the percentages of arts. 43, 54 and 78 and their bases; probation; 5%, 8% and 10% of art. 77; trasferta and transfer.",
+          "CONFIRMED the correction of the quadri: the function allowance is in the base of arts. 52 and 57, and not of arts. 50 and 54.",
+          "OPEN in the text, kept as declared readings: the ten days of a missed check run from the first day of the illness; a 'giornata' of a transfer is 8 hours over 173; the elements of a normal hour of a call after the working time; the 50% of art. 67 is half of the whole pay.",
+          "OPEN: the EDR inside the tredicesima and the premio annuo stays in the TFR, as art. 72 lists the two payments whole. The 'superminimi ad personam di merito' of art. 72 are read as every individual superminimo: art. 44 n. 3 names no other.",
+          "OPEN in the accord of 4 July 2025, an employment of exactly three months: settled by point 3 of the addendum of 15 July 2025 (allegato 48, PDF p. 329), which was not shown to the model and is what the file has.",
+          "Not shown to the model: the percentages of the caissons of art. 20 C, the CNCE rules of the Prevedi contribution, the provincial tables. They rest on the earlier reviews."
         ]
       }
     ],
