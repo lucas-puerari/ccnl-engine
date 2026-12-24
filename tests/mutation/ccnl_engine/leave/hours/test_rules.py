@@ -50,16 +50,16 @@ def test_an_overdrawn_balance_has_no_weight() -> None:
 
 
 @pytest.mark.parametrize(
-    ("days", "held", "ratio", "own_year", "gap"),
+    ("days", "held", "ratio", "floored", "gap"),
     [
-        ("10", "7.5", "0.5", True, "5"),
-        ("10", "7.5", "1", True, "-2.5"),
         ("10", "7.5", "0.5", False, "5"),
-        ("10", "7.5", "1", False, "0"),
+        ("10", "7.5", "1", False, "-2.5"),
+        ("10", "7.5", "0.5", True, "5"),
+        ("10", "7.5", "1", True, "0"),
     ],
 )
 def test_the_gap_in_days_of_the_pay_in_force(
-    days: str, held: str, ratio: str, gap: str, *, own_year: bool
+    days: str, held: str, ratio: str, gap: str, *, floored: bool
 ) -> None:
-    """Below zero only for the days of the year itself."""
-    assert days_gap(_D(days), _D(held), _D(ratio), own_year=own_year) == _D(gap)
+    """Below zero only for days that may be worth less than the pay in force."""
+    assert days_gap(_D(days), _D(held), _D(ratio), floored=floored) == _D(gap)

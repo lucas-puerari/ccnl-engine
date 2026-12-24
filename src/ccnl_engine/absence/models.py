@@ -54,6 +54,10 @@ class WeekDaysMethod(BaseModel):
     provenance: RuleProvenance
 
 
+#: Days of the week whose hours ``by_month_hours`` counts.
+_WEEK_DAYS = 5
+
+
 class AbsenceRules(BaseModel):
     """Layer 3 rules for unpaid-absence (assenza non retribuita) deductions.
 
@@ -68,6 +72,8 @@ class AbsenceRules(BaseModel):
     * ``by_month_hours``: ``gross_monthly / Mondays to Fridays of the month``
       per Monday to Friday.
 
+    ``daily_hours`` also gives ``by_month_hours`` the hours of a full day, to
+    count the hours of the month an absence of hours is divided by;
     ``provenance`` links this rule to its source CCNL article;
     ``week_days_methods`` the methods of a stated full-time week;
     ``half_month_categories`` the worker categories whose partly employed
@@ -94,3 +100,20 @@ class AbsenceRules(BaseModel):
     reasons: tuple[AbsenceReason, ...] = ()
     hours_at_hourly_quota: bool = False
     quota_per_absent_day: bool = False
+
+    def hours_of_day(
+        self, week: Decimal | None, week_days: int | None
+    ) -> Decimal | None:
+        """Return the hours of a full-time day, Monday to Friday.
+
+        Args:
+            week: Full-time weekly hours, when stated.
+            week_days: Days of the full-time week, when stated.
+
+        Returns:
+            A fifth of ``week``, or ``daily_hours`` when it is not stated;
+            ``None`` without both, or for a week of other than five days.
+        """
+        if week_days not in {None, _WEEK_DAYS}:
+            return None
+        return self.daily_hours if week is None else week / _WEEK_DAYS

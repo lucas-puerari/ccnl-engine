@@ -1,0 +1,98 @@
+"""The hours of the month an absence of less than a day is divided by."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.absence.policies import resolve_absence
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.event.facade import AbsenceEvent
+from ccnl_engine.working_time.hourly.policies import HourlyTerms
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+
+_COMMERCIO = load_ccnl("commercio-confcommercio")
+_CHAIN = MonthlyPayChain(base=Decimal("1680.00"), seniority=Decimal(0), allowances=())
+_LATE = AbsenceEvent(date(2026, 3, 16), Decimal(4))
+
+
+def _month_hours(daily_hours: str | None) -> CCNL:
+    work = _COMMERCIO.work_rules
+    assert work is not None
+    assert work.absence_rules is not None
+    rules = work.absence_rules.model_copy(
+        update={
+            "daily_divisor_method": DailyDivisorMethod.BY_MONTH_HOURS,
+            "daily_hours": None if daily_hours is None else Decimal(daily_hours),
+        }
+    )
+    work = work.model_copy(update={"absence_rules": rules})
+    return _COMMERCIO.model_copy(update={"work_rules": work})
+
+
+@pytest.mark.parametrize(
+    ("daily_hours", "week", "days", "amount", "divisor"),
+    [
+        ("8", None, None, "38.18", "176"),
+        ("7.8", None, None, "39.16", "171.6"),
+        ("7.8", "40", None, "38.18", "176"),
+        ("8", None, 5, "38.18", "176"),
+        (None, "40", None, "38.18", "176"),
+    ],
+    ids=["rule", "week-of-39", "stated-week", "stated-days", "week-without-rule"],
+)
+@pytest.mark.parametrize("part_time", [False, True])
+def test_an_hour_of_the_month_hours(
+    daily_hours: str | None,
+    week: str | None,
+    days: int | None,
+    amount: str,
+    divisor: str,
+    part_time: bool,
+) -> None:
+    """4 h x 1680 over 22 weekdays of 8 h in March, or of a stated week / 5.
+
+    The hour of a part-time worker is the same: the full-time month over the
+    full-time hours.
+    """
+    terms = HourlyTerms(
+        ccnl=_month_hours(daily_hours),
+        chain=_CHAIN,
+        full_time_weekly_hours=None if week is None else Decimal(week),
+        full_time_week_days=days,
+        part_time=part_time,
+    )
+
+    quota = resolve_absence(_LATE, terms)
+
+    assert (quota.amount, quota.divisor) == (Decimal(amount), Decimal(divisor))
+    assert quota.units == Decimal(4)
+    assert (quota.hourly_rate * 4).quantize(Decimal("0.01")) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("daily_hours", "days"), [(None, None), ("8", 6)], ids=["no-week", "six-days"]
+)
+def test_the_hours_of_the_month_need_the_week(
+    daily_hours: str | None, days: int | None
+) -> None:
+    """Without a five-day week the hours of the month are not known."""
+    terms = HourlyTerms(
+        ccnl=_month_hours(daily_hours), chain=_CHAIN, full_time_week_days=days
+    )
+
+    with pytest.raises(
+        InvalidInputError,
+        match="deducts an absence by by_month_hours and the hours of a full",
+    ) as error:
+        resolve_absence(_LATE, terms)
+
+    assert error.value.field == "Employment.full_time_weekly_hours"

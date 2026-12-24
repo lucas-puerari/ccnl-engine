@@ -12,7 +12,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.models import MonthDeduction
+from ccnl_engine.absence.month.policies import hours_left
 from ccnl_engine.absence.month.room.models import MonthRoom, StretchQuota
 from ccnl_engine.absence.month.room.quota.rules import changed_limit, day_quota
 from ccnl_engine.absence.month.room.rules import (
@@ -35,6 +37,7 @@ from ccnl_engine.absence.month.rules import (
 )
 from ccnl_engine.absence.policies import paid_share_of, resolve_absence
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -99,13 +102,18 @@ def month_room(
     absent = {
         day for e in events if isinstance(e, AbsenceEvent) for day in held_days(e)
     }
-    left = payable(month - held - absent, quota.method, week)
+    taken: set[date] = set()
+    left: Decimal | int = payable(month - held - absent, quota.method, week)
+    if quota.method is DailyDivisorMethod.BY_HOURLY:
+        taken = {day for e in derived.values() for day in e.days}
+        full = payable(month - held - (absent - taken), quota.method, week)
+        left = hours_left(full, derived.values(), present(quota.daily_hours))
     of_month = payable(month, quota.method, week)
     paid = paid_quotas(left, per_day=quota_per_absent_day(terms))
-    limit = deduction_limit(pay, day_quota(insured.pay), paid, of_month)
+    limit = deduction_limit(pay, day_quota(insured.pay, terms), paid, of_month)
     if stretches:
         days = [day for day in month if payable((day,), quota.method, week)]
-        gone = tuple(day for day in days if day in held | absent)
+        gone = tuple(day for day in days if day in held | absent | taken)
         there = tuple(day for day in days if day not in held | absent)
         limit = changed_limit(pay, stretches, gone, there, paid)
     leaves = {i: e for i, e in enumerate(events) if isinstance(e, UNPAID_LEAVES)}

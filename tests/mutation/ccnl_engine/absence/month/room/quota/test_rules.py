@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -17,6 +19,10 @@ from ccnl_engine.absence.month.room.quota.rules import changed_limit, day_quota
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.sickness.term.rules import DailyQuota
 
+if TYPE_CHECKING:
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+
+_HOURLY = DailyQuota(DailyDivisorMethod.BY_HOURLY, Decimal(130), Decimal(8))
 _DAYS = tuple(d for d in (date(2026, 11, n) for n in range(1, 31)) if d.weekday() < 5)
 _STRETCHES = (
     StretchQuota(date(2026, 11, 1), Decimal(100)),
@@ -64,18 +70,46 @@ def test_the_deduction_is_never_above_the_pay() -> None:
 
 
 @pytest.mark.parametrize(
-    ("method", "divisor", "expected"),
-    [(DailyDivisorMethod.BY_26, 26, "100"), (DailyDivisorMethod.BY_HOURLY, 173, "0")],
+    ("paid", "pay", "expected"),
+    [
+        # Half a day left: 50 of the highest quota.
+        ("0.5", 1600, 1550),
+        # Two days and a half before the change.
+        ("2.5", 1600, 1350),
+        # Ten at 100 and one and a half at 50.
+        ("11.5", 1600, 525),
+        # More days than the month has: the pay less all of them.
+        ("30", 2000, 450),
+    ],
 )
-def test_the_quota_of_a_day(
-    method: DailyDivisorMethod, divisor: int, expected: str
+def test_the_hours_worked_keep_a_part_of_a_day(
+    paid: str, pay: int, expected: int
 ) -> None:
-    """2,600 over 26; none for a CCNL that deducts by the hour."""
-    pay = MonthPay(
-        MonthlyPayChain(Decimal(2600), Decimal(0), ()),
-        DailyQuota(method, Decimal(divisor)),
-        2,
-        Decimal(0),
-    )
+    """Absences of hours from 26 to 30 November: every day of the month may be paid."""
+    found = changed_limit(Decimal(pay), _STRETCHES, _DAYS[18:], _DAYS, Decimal(paid))
 
-    assert day_quota(pay) == Decimal(expected)
+    assert found == Decimal(expected)
+
+
+def test_the_days_of_the_hours_count_once_in_half_of_the_month() -> None:
+    """All 21 days in an absence of hours: ten at 100, not the 15 of 42 halved."""
+    found = changed_limit(Decimal(1600), _STRETCHES, _DAYS, _DAYS, Decimal(21))
+
+    assert found == Decimal(1000)
+
+
+@pytest.mark.parametrize(
+    ("quota", "part_time", "expected"),
+    [
+        (DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)), False, "100"),
+        (DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)), True, "100"),
+        (_HOURLY, False, "160"),
+        (_HOURLY, True, "0"),
+    ],
+)
+def test_the_quota_of_a_day(quota: DailyQuota, part_time: bool, expected: str) -> None:
+    """2,600 over 26, or 8 hours over 130; none for the day of a part-time worker."""
+    pay = MonthPay(MonthlyPayChain(Decimal(2600), Decimal(0), ()), quota, 2, Decimal(0))
+    terms = cast("HourlyTerms", SimpleNamespace(part_time=part_time))
+
+    assert day_quota(pay, terms) == Decimal(expected)

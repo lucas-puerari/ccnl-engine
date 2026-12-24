@@ -89,6 +89,7 @@ def _run(
     ccnl_id: str = "commercio-confcommercio",
     promotion: SeniorityPromotion | None = None,
     category: WorkerCategory = WorkerCategory.IMPIEGATO,
+    month: int = 11,
 ) -> PeriodResult:
     """Return the result of a month whose terms change on the 16th.
 
@@ -96,15 +97,15 @@ def _run(
         The run at the last of ``terms``; one of them holds the whole month.
     """
     segments = tuple(
-        MonthSegment(_day(first), *of)
+        MonthSegment(date(2026, month, first), *of)
         for first, of in zip((1, 16, 21), terms, strict=False)
     )
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(20)),
-            period_id=PeriodId(2026, 11),
-            payment_date=_day(30),
-            run=PayrollRun(RunKind.REGULAR, 11, 2026),
+            period_id=PeriodId(2026, month),
+            payment_date=date(2026, month, 30),
+            run=PayrollRun(RunKind.REGULAR, month, 2026),
             ccnl_id=ccnl_id,
             level_code=terms[-1][0],
             opening_state=PeriodState.zero(),
@@ -742,3 +743,47 @@ def test_the_days_worked_beside_an_absence_keep_their_quota() -> None:
     )
 
     assert _of(result, "0_abs", "1") == _amounts("771.50", "1167.10")
+
+
+@pytest.mark.parametrize(
+    ("levels", "last", "hours", "expected"),
+    [
+        (("4", "2"), 30, None, "977.09"),
+        (("4", "2"), 31, 100, "1023.17"),
+        (("2", "4"), 30, None, "818.68"),
+        (("2", "4"), 31, 92, "764.64"),
+        (("4", "4"), 30, None, "812.91"),
+    ],
+)
+def test_the_hours_worked_beside_a_sickness_are_paid(
+    levels: tuple[str, str], last: int, hours: int | None, expected: str
+) -> None:
+    """Terme art. 35, July 2026: sick 1 to 14, absent from the 15th, one day worked.
+
+    8/173.33 is 76.212 at level 4 (1,651.24) and 92.146 at level 2 (1,996.46);
+    the ten sick days take 762.12 or 921.46.  The month pays the mean:
+
+    - 4 to 2, the 31st worked: 1,831.36 - 92.146 - 762.12 = 977.09;
+    - 100 hours off in 13 days, half a day worked: 46.073 in place of 92.146;
+    - 2 to 4, the 31st worked: 1,816.35 - 76.212 - 921.46 = 818.68;
+    - 92 hours off, a day and a half: the 15th at 92.146 and half of 76.212;
+    - level 4 all month: 1,651.24 - 76.212 - 762.12 = 812.91.
+    """
+    absence = AbsenceEvent(
+        date(2026, 7, 15),
+        Decimal(hours or 96),
+        end_date=date(2026, 7, last),
+        working_days=None if hours else 12,
+        no_pay_due=hours is None,
+    )
+    result = _run(
+        ((levels[0], _FULL), (levels[1], _FULL)),
+        SicknessEpisode("s", date(2026, 7, 1), date(2026, 7, 14)),
+        absence,
+        ccnl_id="aziende-termali-federterme",
+        month=7,
+    )
+
+    assert _of(result, "0_abs", "1") == _amounts(
+        "762.12" if levels[0] == "4" else "921.46", expected
+    )

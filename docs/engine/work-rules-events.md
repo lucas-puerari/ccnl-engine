@@ -439,9 +439,14 @@ unpaid absences of the run together, those without `hourly_rate`:
   the absences deduct at most the pay less one quota for each payable day not
   covered, and never less than half of the month deducts. Logistica, 3rd
   Super, July 2026, 23 Mondays to Fridays, 2,124.32 a month at 1/22: 22 days of
-  absence deduct 2,027.76, not 2,124.32. A CCNL that deducts by the hour has
-  only the pay as a limit, and so have the hours a daily divisor deducts at
-  the hourly quota (Logistica art. 61 c. 3): 120 hours are 120/168. The hours
+  absence deduct 2,027.76, not 2,124.32. A CCNL that deducts by the hour
+  keeps one hourly quota for each hour worked, counted from the hours the
+  absences state. Terme, level 3, July 2026, 184 hours against 173.33: 176
+  hours of absence deduct 1,640.82, not 1,720.22, and leave the 8 hours worked.
+  The clauses price the hours lost and do not leave work unpaid; their letter
+  alone, the other reading, leaves nothing for that day.
+  The hours a daily divisor deducts at the hourly quota (Logistica art. 61
+  c. 3) have only the pay as a limit: 120 hours are 120/168. The hours
   leave one quota to each payable day no absence touches: 176 hours from 1 to
   30 July deduct 2,027.76 too, and the 31st is paid. More than 12 hours for
   each date of the absence do not tell the days: the pay is their only limit.
@@ -485,9 +490,8 @@ Limits:
 - in a month with fewer payable days than the divisor the days worked are
   paid more than their quota. February 2026 has 24 Mondays to Saturdays: 23
   days of absence leave 3/26 for the one day worked, 24 leave nothing;
-- a CCNL that deducts by the hour can leave a worked day unpaid in a month
-  with more hours than its divisor (184 against 173); so can a part-time
-  worker deducted by the hour;
+- a part-time worker deducted by the hour has only the pay as a limit: a day
+  worked can stay unpaid in a month with more hours than the divisor;
 - with a week of six days at 1/22 (Logistica, travelling staff), in a month of
   24 payable days or more and between half and about two thirds of it, the
   days worked are paid a little less than one quota each: in July 2026 14 days

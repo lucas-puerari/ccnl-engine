@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "46304d8b9a051e053c7813ca3589e62563768b6f5a89c915da8b94f60585319d",
+    "source_hash": "6a6f7696d1a0f8601130536de5ca0647b4f2f16469d83fec1cfc8a36f384de0f",
     "verification_status": "verified",
     "source_type": "contracting_party"
   },
@@ -3887,8 +3887,10 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-11T18:49:35Z",
           "review_id": "2026-10-11-ai"
-        }
-      }
+        },
+        "transformation": "The hours of the month are its Mondays to Fridays at 8 hours a day: Art. 31 a1) (PDF p. 56), \"L’orario settimanale del singolo lavoratore è di 40 ore e la settimana lavorativa è normalmente di 5 giorni\" An absence of less than a day deducts its hours over them; a stated full-time week takes the place of this one."
+      },
+      "daily_hours": "8"
     },
     "leave_rules": {
       "default_annual_days": "20",
@@ -4860,6 +4862,27 @@
         ],
         "findings": [
           "The periods of the apprentices came from a summary of 2017 and lasted 18, 17, 16 and 14 months. The signed table gives 12 months to every destination but E2, which has 10."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-concia-unic-hours-of-the-month",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 31 a1) (PDF p. 56): the hours of the full-time day, for an absence of less than a day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.daily_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          }
+        ],
+        "findings": [
+          "The hours of the month were not countable without the day: 8 hours by the clause. An absence of hours was refused."
         ]
       }
     ],
