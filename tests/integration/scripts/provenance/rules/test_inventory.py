@@ -46,6 +46,7 @@ def test_the_insured_absences_are_in_the_inventory() -> None:
         "disability_permit",
         "extraordinary_leave",
         "injury",
+        "wage_guarantee",
     }
 
 

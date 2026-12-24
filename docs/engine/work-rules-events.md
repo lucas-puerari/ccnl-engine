@@ -141,6 +141,19 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   open engine limitation `extraordinary_leave_daily_base`. The span accrues
   no leave and no 13th (c. 5-quinquies), and a month on leave takes no INPS
   minimum base (figurative contributions, c. 5-ter);
+- weather stops of a building site (`WeatherStopEvent`, one event a run; CCNL rule
+  `weather_stop`, Edilizia ANCE Artt. 8-9), for a worker paid by the hour, whose
+  hours of stop are not among those worked. The employer advances the wage
+  guarantee (D.Lgs. 148/2015): an hour is the lower of 80% of its pay and the
+  monthly maximum of building over the full-time hours of the month (INPS circ.
+  4/2026, msg. 17610/2012), less 5.84%, up to the hours of the CCNL (150, less
+  `pending_hours`), as a `maternity_item`. On a day past the hours of the CCNL (two)
+  it also pays, for the hours `on_site`, the rest of the pay as an
+  `absence_integration_item`, in the INPS base; unstated, a `missing_fact`
+  `weather_stop_on_site_unknown`. The TFR base takes the pay of all the hours. A year
+  without a published maximum posts nothing (`weather_stop_maximum_unknown`), nor
+  does a CCNL without the rule (`weather_stop_not_modelled`). The recovery of an
+  advance INPS refuses is not modelled;
 - work injury (D.P.R. 1124/1965 artt. 68, 73, 116-117): the injury day is
   paid in full and never deducted, the three days after it at the CCNL
   waiting-period rate (60% by law), from the fourth day the INAIL

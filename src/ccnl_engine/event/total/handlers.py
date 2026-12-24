@@ -47,6 +47,7 @@ from ccnl_engine.event.facade import (
     TfrAdvanceEvent,
     TrainingHoursEvent,
     TravelAllowanceEvent,
+    WeatherStopEvent,
     WelfareEvent,
     WorkInjuryEvent,
 )
@@ -88,6 +89,7 @@ EVENT_FEATURES: dict[type, str] = {
     PaternityLeaveEvent: "paternity_leave",
     GenderViolenceLeaveEvent: "gender_violence_leave",
     MilitaryRecallEvent: "military_recall",
+    WeatherStopEvent: "weather_stop",
     ParentalLeaveEvent: "parental_leave",
     DisabilityPermitEvent: "disability_permits",
     NursingRestEvent: "nursing_rests",
@@ -133,14 +135,12 @@ class _EventTotals:
 
     ``executed_features`` are the catalog features of the events whose
     handler had an effect (see :func:`_has_effect`).  ``separate_irpef_base``
-    is the part of ``irpef_base`` withheld apart from the pay of the period
-    (art. 23 c. 2 lett. b) DPR 600/1973); ``apart_inps_base`` the part of
-    ``inps_base`` taxed apart (art. 17 TUIR), ``apart_arrears`` the arrears
-    in it.  ``leave`` is the leave account after the run
+    is the part of ``irpef_base`` withheld apart (art. 23 c. 2 lett. b) DPR
+    600/1973); ``apart_inps_base`` the part of ``inps_base`` taxed apart (art.
+    17 TUIR), ``apart_arrears`` its arrears.  ``leave`` is the account after it
     (:func:`~ccnl_engine.leave.services.run_leave`), ``None`` unchanged.
-    ``paid_sick_gap`` is the deduction of the sick days the CCNL pays less
-    what is paid for them; ``insurer_ratei`` the part of the insurer
-    indemnities for the ratei of the extra months, ``insurer_ferie`` that
+    ``paid_sick_gap`` is the deduction of the paid sick days less their pay;
+    ``insurer_ratei`` the insurer's part for the extra months, ``insurer_ferie``
     for the ferie.  ``renewal_taxed`` are the renewal increments taxed at 5%
     (L. 199/2025 art. 1 c. 7), ``renewal`` the decision on the minimo.
     """

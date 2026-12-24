@@ -163,6 +163,20 @@
       "description": "Richiamo alle armi (L. 653/1940; CCNL): giorni trattenuti e tenuti nella base del TFR, ferie e mensilità aggiuntive sospese, indennità INPS anticipata dal datore alle categorie che l'INPS non paga direttamente"
     },
     {
+      "feature": "weather_stop",
+      "layer": "work_rules",
+      "implementation": "native",
+      "applies_when": "event",
+      "handler": "event",
+      "evidence": "derived",
+      "variants": [
+        "inps_indemnity",
+        "ccnl_top_up"
+      ],
+      "required_facts": [],
+      "description": "Sosta per cause meteorologiche in cantiere: integrazione salariale ordinaria anticipata dal datore (D.Lgs. 148/2015) e differenza a carico dell'impresa per le ore di permanenza in cantiere (CCNL edilizia artt. 8-9)"
+    },
+    {
       "feature": "parental_leave",
       "layer": "work_rules",
       "implementation": "native",

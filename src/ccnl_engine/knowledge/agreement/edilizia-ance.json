@@ -225,7 +225,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "NOT COMPUTED FOR THE OPERAI (coordinated text of 2025). Stop for the weather (Art. 8, p. 13): over two hours in the day the firm pays the difference between the wage integration and the pay for the hours the operaio is kept on the site; it needs the hours and the integration INPS owes for them, which the engine does not model (nor the advance of Art. 9, up to 150 hours). The A.P.E. contribution is owed on at least 160 hours a month from 1 October 2024 (Allegato 34, p. 296): the run reads it on the hours paid, so the cost of a shorter month is too low by the missing hours. The deductions the firm takes from the sums due to the Cassa for the sick and injury pay it advanced (Allegato E, p. 115) are settled with the Cassa and are not in the cost of the run."
+        "text": "NOT COMPUTED FOR THE OPERAI (coordinated text of 2025). The recovery of the wage integration the firm advanced for the weather when INPS refuses it, or when the employment ends before its answer (Art. 9, p. 13). The wage integration for any cause but the weather, whose advance the article does not set. The deductions the firm takes from the sums due to the Cassa for the sick and injury pay it advanced (Allegato E, p. 115) are settled with the Cassa and are not in the cost of the run. WEATHER STOPS (Artt. 8 and 9, p. 13): computed from WeatherStopEvent (work_rules.insured_absence.weather_stop); the advance of the integration, which INPS gives back, is in the employer cost of the run as the other INPS indemnities are."
       }
     ]
   },
@@ -3396,7 +3396,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "9136d01de3fd0b6eb71d7a684b8afa5cc086a9cbd4ecee674032ee289e338633",
+    "source_hash": "cf2fc459c58d52e53a3cf97b2ff2db5c9b0da398edc69b4ff9e9d07d18d476c2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4546,6 +4546,39 @@
             "verified_at": "2026-12-24T18:03:12Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-edilizia-ance-marriage-leave"
+          }
+        }
+      },
+      "weather_stop": {
+        "uncounted_hours": "0.5",
+        "whole_pay_over": "2",
+        "advanced_hours": "150",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2025-coordinato",
+              "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+              "kind": "associazione",
+              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+              "published_on": "2026-04-01",
+              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+            },
+            "page": "13",
+            "section": "Art. 8 — Soste di lavoro; Art. 9 — Sospensione e riduzione di lavoro",
+            "quote": "nel conteggio della retribuzione non si tiene conto delle soste medesime quando queste nel loro complesso non superino i 30 minuti nella giornata. [...] Qualora la sosta o le soste nel loro complesso superino le due ore nella giornata, per il periodo di permanenza in cantiere, comprese le prime due ore, l’impresa è tenuta a corrispondere all’operaio la differenza tra il trattamento di integrazione salariale e la retribuzione che avrebbe percepito se avesse lavorato. [...] Nel caso di sospensioni o riduzioni di orario determinate da cause meteorologiche, le imprese erogano acconti di importo corrispondente alle integrazioni salariali ordinarie dovute a norma di legge, contestualmente alla retribuzione del mese, sino ad un massimo, per il singolo operaio, di 150 ore di integrazione richieste e non ancora autorizzate dall’Inps."
+          },
+          "transformation": "The caller states the days with their hours of stop and those on the site (WeatherStopEvent). The integration is advanced net of the 5.84% up to 150 hours, less those of earlier months INPS has not authorised yet; on a day of more than two hours the firm pays, for the hours on the site, the pay of an hour less the integration, on a line of its own. At two hours exactly only the integration is due. A stop of at most 30 minutes in the day is refused: its time stays in the hours worked.",
+          "note": "Readings: (1) 'la retribuzione che avrebbe percepito se avesse lavorato' is every element of the hour with the 4.95%, the 18.5% and, for a railway worker, the 15%, paid to the worker: nothing is accrued with the Cassa Edile on the hours not worked. The same hour is the base of the 80%. (2) The difference is taken between gross amounts, before the 5.84%: the text does not say. (3) The TFR takes the whole pay of the hours (art. 2120 c. 3 c.c.). (4) An indemnity for hardship and the pay of a higher level are not in the hour. Not modelled: the recovery of the advance when INPS refuses the request or the employment ends before its answer (Art. 9), and the stops for other causes, whose hours on the site are ordinary hours.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:49:09Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:49:09Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-ance-weather-stops"
           }
         }
       }
@@ -7228,6 +7261,31 @@
         ],
         "findings": [
           "The clause was not computed: the month of a worker paid by the hour has one total of hours. The hours at each higher level are now an optional input."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-weather-stops",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Artt. 8 and 9 (PDF p. 13): the hours the weather stops the work",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.weather_stop"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://www.informazionefiscale.it/IMG/pdf/16539_circolare-numero-4-del-28-01-2026.pdf",
+            "sha256": "2bb466099b968b515e3a573b23662206697b48111d1b799700094f07d0b68568"
+          }
+        ],
+        "findings": [
+          "The stops for the weather and the advance of the wage guarantee were not computed: added as insured_absence.weather_stop."
         ]
       }
     ],

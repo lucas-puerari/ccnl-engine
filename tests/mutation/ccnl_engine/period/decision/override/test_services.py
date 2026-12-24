@@ -76,6 +76,7 @@ from ccnl_engine.events import (
     StandbyEvent,
     StudyPermitEvent,
     TrainingHoursEvent,
+    WeatherStopEvent,
     WorkInjuryEvent,
 )
 from ccnl_engine.inputs import NoPensionFund, Permanent, Weekday
@@ -405,6 +406,7 @@ _FACTS_ONLY = frozenset({
     PaternityLeaveEvent,
     GenderViolenceLeaveEvent,
     MilitaryRecallEvent,
+    WeatherStopEvent,
     MonthlyRateiEvent,
     ParentalLeaveEvent,
     DisabilityPermitEvent,

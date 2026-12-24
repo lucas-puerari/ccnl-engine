@@ -59,6 +59,16 @@ LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
         "computed on the pay of the run, with a missing_fact permit_base_pay "
         "blocker",
     ),
+    "WeatherStopDay.on_site": requires_fact(
+        "weather_stop",
+        "event.days[].on_site",
+        FactEnforcement.REPORTED,
+        "unknown hours on the site: the rest of the pay the employer owes for a "
+        "long stop is not paid, with a missing_fact on_site blocker",
+    ),
+    "WeatherStopEvent.pending_hours": absence_is_fact(
+        "no hour of integration of earlier months waits for INPS"
+    ),
     "MilitaryRecallEvent.military_pay": requires_fact(
         "military_recall",
         "event.military_pay",

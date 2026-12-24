@@ -90,6 +90,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
         "paternity_leave",
         "gender_violence_leave",
         "military_recall",
+        "weather_stop",
         "parental_leave",
         "disability_permits",
         "nursing_rests",
@@ -103,6 +104,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
         "paternity_leave",
         "gender_violence_leave",
         "military_recall",
+        "weather_stop",
         "workplace_injury",
     }),
     "absence_deduction": frozenset({

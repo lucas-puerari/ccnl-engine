@@ -5285,11 +5285,15 @@
         "section": "Art. 8 weather stoppage difference after two hours"
       },
       "discriminant": "operai: applicable schedule, work, role and date",
-      "rule": "",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Open. Art. 8 (PDF p. 13): over two hours of stop in the day the firm pays the difference between the wage integration and the pay for the hours on the site, the first two included. For level 3 in Vicenza, March 2026, the hour is worth 15.98 euro with the 4.95% and the 18.5%, and the integration 9.71 (80% is 12.79, over the seasonal weather maximum of 1,708.44 a month, INPS circular 4/2026, on 176 hours): 6.28 an hour, 25.10 for a stop of four hours. Missing: the hours of the stop on the site, and the integration of INPS (D.Lgs. 148/2015), which the engine does not model. Proposed input: an optional event with the hours of integration of a day and whether the operaio was kept on the site, which serves Art. 9 too.",
+      "rule": "ccnl/edilizia-ance:work_rules.insured_absence.weather_stop",
+      "calculation": "src/ccnl_engine: weather_stop",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ance_weather_stop_text.py::test_the_integration_is_advanced_and_the_firm_pays_the_rest[four-hours-on-site]",
+        "tests/knowledge/ccnl_engine/absence/test_ance_weather_stop_text.py::test_the_firm_pays_the_hour_of_the_province",
+        "tests/knowledge/ccnl_engine/absence/test_ance_weather_stop_text.py::test_hours_on_the_site_not_stated_leave_the_pay_of_the_firm_open"
+      ],
+      "remediation": "Art. 8 (PDF p. 13): on a day of more than two hours of stop the firm pays, for the hours on the site, the first two included, the pay of the hour less the wage integration, on a line of its own in the contributions. The hour is the one he would have worked, with the 4.95% and the 18.5%; at Vicenza, level 3, March 2026: 15.98 less 9.71, 25.10 for four hours. The two amounts are compared gross, before the 5.84% INPS takes, which the text does not say.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -6230,11 +6234,15 @@
         "section": "Art. 9 advances for weather-related CIG"
       },
       "discriminant": "operai: applicable schedule, work, role and date",
-      "rule": "",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Open. Art. 9 (PDF p. 13): the firm advances the integration of INPS with the month's pay, up to 150 hours not yet authorised for each operaio. For level 3 in Vicenza, March 2026, 9.71 euro an hour before the 5.84% (77.66 for a day of eight hours, 1,456.06 for 150 hours), an advance INPS gives back and no cost of the firm. Missing: the hours of integration, and its maximum and tax in the engine.",
+      "rule": "ccnl/edilizia-ance:work_rules.insured_absence.weather_stop",
+      "calculation": "src/ccnl_engine: weather_stop",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ance_weather_stop_text.py::test_the_integration_is_advanced_and_the_firm_pays_the_rest[sent-home]",
+        "tests/knowledge/ccnl_engine/absence/test_ance_weather_stop_text.py::test_the_first_level_is_under_the_maximum",
+        "tests/knowledge/ccnl_engine/absence/test_ance_weather_stop_text.py::test_the_advance_stops_at_150_hours[140-91.40]"
+      ],
+      "remediation": "Art. 9 (PDF p. 13): the firm advances with the pay of the month the integration of INPS, the lower of 80% of the hour and 1,708.44 over the hours of the month, less 5.84%, up to 150 hours not authorised yet. Not computed: the recovery of the advance when INPS refuses it or the employment ends before its answer; the maximum of 2027, which INPS publishes in January 2027 (a stop of 2027 posts nothing and says so).",
       "origin": "text",
       "links": {
         "limitations": [],

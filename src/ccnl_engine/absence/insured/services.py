@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.rules import MonthPay
+from ccnl_engine.absence.insured.weather.services import weather_terms
 from ccnl_engine.compensation.hourly.absence.rules import absence_terms, contract_week
 from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
 from ccnl_engine.employment.full_time.rules import part_time_ratio
@@ -24,6 +25,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.parental.hourly.models import (
         ParentalHourlyClause,
     )
+    from ccnl_engine.absence.insured.weather.services import WeatherTerms
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.types import TaxSector
     from ccnl_engine.agreement.validity.rules import TimeSeries
@@ -86,6 +88,7 @@ class InsuredTerms:
             top-up of the CCNL staying with the employer; ``None`` unknown.
         sunday_holidays: Holidays on a Sunday the injury clause pays to a
             worker who rests on another day (:func:`worked_sundays`).
+        weather: What a weather stop is paid with, ``None`` without the clause.
         injury_by_category: Whether the CCNL pays an injury by category.
         sector: INPS sector the run reads for the employer.
     """
@@ -117,6 +120,7 @@ class InsuredTerms:
     week_days: int | None = None
     seasonal_direct: bool | None = False
     sunday_holidays: frozenset[date] = frozenset()
+    weather: WeatherTerms | None = None
     injury_by_category: bool = False
     sector: TaxSector | None = None
 
@@ -285,4 +289,5 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         week_days=ctx.request.full_time_week_days,
         contract_hours=contract_week(ctx),
         sunday_holidays=_injury_sundays(ctx, rules),
+        weather=weather_terms(ctx),
     )

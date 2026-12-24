@@ -120,6 +120,10 @@ disability, or certified life-saving therapy related to either condition.
 
 ::: ccnl_engine.events.TravelAllowanceEvent
 
+::: ccnl_engine.events.WeatherStopDay
+
+::: ccnl_engine.events.WeatherStopEvent
+
 ::: ccnl_engine.events.WelfareEvent
 
 ::: ccnl_engine.events.WorkEvent

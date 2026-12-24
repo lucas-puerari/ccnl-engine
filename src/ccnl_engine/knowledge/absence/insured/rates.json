@@ -245,9 +245,9 @@
     "effective_from": "1965-10-28",
     "effective_until": null,
     "published_at": "2026-10-20",
-    "source": "D.Lgs. 151/2001 artt. 22-23 (maternity), 27-bis and 29 (paternity), D.Lgs. 80/2015 art. 24 (gender-violence leave), 34 (parental leave), 43-44 and L. 104/1992 art. 33 (disability permits), 42 c. 5 (extraordinary leave); D.P.R. 1124/1965 artt. 68, 73, 116-117 (work injury), Normattiva, texts in force read on 2026-10-20 and 2026-10-30; L. 653/1940 art. 1 (recall to arms); L. 106/2025 art. 2 (medical permits); INPS msg. 2951/2023 (marriage leave).",
+    "source": "D.Lgs. 151/2001 artt. 22-23 (maternity), 27-bis and 29 (paternity), D.Lgs. 80/2015 art. 24 (gender-violence leave), 34 (parental leave), 43-44 and L. 104/1992 art. 33 (disability permits), 42 c. 5 (extraordinary leave); D.P.R. 1124/1965 artt. 68, 73, 116-117 (work injury), Normattiva, texts in force read on 2026-10-20 and 2026-10-30; L. 653/1940 art. 1 (recall to arms); L. 106/2025 art. 2 (medical permits); INPS msg. 2951/2023 (marriage leave); D.Lgs. 148/2015 art. 3 and INPS circ. 4/2026 (wage guarantee).",
     "verification_status": "verified",
-    "source_hash": "5b1c73884ee21a498625c36edd408a201a9f9a739b045c7f50dc53fc9563888b",
+    "source_hash": "794937781a8116ff1da4be2d9538afe8c28ca2a62421a2bfa2305b6ccc7bddcb",
     "source_type": "official_primary",
     "verified_by": "claude-opus-5-5",
     "verified_at": "2026-10-20"
@@ -315,6 +315,49 @@
         "verified_at": "2026-12-23T20:10:42Z",
         "verification_status": "verified",
         "effective_from": null
+      }
+    }
+  },
+  "wage_guarantee": {
+    "rate": "0.80",
+    "weather_maximum": {
+      "periods": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_until": "2027-01-01",
+          "value": "1708.44"
+        },
+        {
+          "valid_from": "2027-01-01",
+          "valid_until": null,
+          "gap_kind": "missing"
+        }
+      ]
+    },
+    "worker_share": "0.0584",
+    "provenance": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "inps-circ-4-2026",
+          "title": "INPS, circolare 28 gennaio 2026 n. 4, importi massimi dei trattamenti di integrazione salariale (copy)",
+          "kind": "inps_circolare",
+          "url": "https://www.informazionefiscale.it/IMG/pdf/16539_circolare-numero-4-del-28-01-2026.pdf",
+          "sha256": "2bb466099b968b515e3a573b23662206697b48111d1b799700094f07d0b68568"
+        },
+        "section": "par. 2",
+        "quote": "indicato, rispettivamente, al lordo e al netto della riduzione prevista dall’articolo 26 della legge 28 febbraio 1986, n. 41, che, attualmente, è pari al 5,84%. [...] Tale importo massimo deve essere incrementato, in relazione a quanto disposto dall’articolo 2, comma 17, della legge 28 dicembre 1995, n. 549, nella misura del 20% per i trattamenti di integrazione salariale concessi in favore delle imprese del settore edile e lapideo per intemperie stagionali [...] Importo lordo (euro) 1.708,44 Importo netto (euro) 1.608,66"
+      },
+      "transformation": "The rate is D.Lgs. 148/2015 art. 3 c. 1 (Normattiva, read on 2026-12-24): 'Il trattamento di integrazione salariale ammonta all'80 per cento della retribuzione globale che sarebbe spettata al lavoratore per le ore di lavoro non prestate'. An hour is worth the lower of it and the maximum over the hours that can be worked in the month (INPS msg. 17610/2012 par. 2, https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%2017610%20del%2030-10-2012.pdf, sha256 69935f00a3b6c0be1bc573e459fe7a6c10a69dfdfaddaf726818ae572ff25536): the full-time hours for a part-timer, and for a worker hired or gone in the month a sixth of the week for every day but Sundays. A holiday on a weekday is one of those hours, as in the examples of INPS circ. 54/2020, Allegato 2 (20 days in November 2019, https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2054%20del%2016-04-2020_Allegato%20n%202.pdf, sha256 2a1bc4352fe292bcf9b6ae5f736e707e4e8b87efafb73920b7a3762444e7b3cf).",
+      "note": "The maximum of 2027 is published by INPS in January 2027: until it is added a stop of 2027 posts nothing and says so. The employer owes no additional contribution for a weather stop (D.Lgs. 148/2015 art. 13 c. 3).",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-24T19:49:09Z",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-24T19:49:09Z",
+        "verification_status": "verified",
+        "effective_from": "2026-01-01"
       }
     }
   }
