@@ -1428,7 +1428,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/marittimi-industria-armatoriale",
       "ruleset_version": "2026.2",
-      "source_hash": "6dfa97eb94809aaa7b1d213152575fbdd9796f085d15234deff8297b3d0737e2",
+      "source_hash": "8f1d0cfb0d7f26094e4f97fb4d765dac6bfcc49f8d28208852e6de25920c9c5e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/marittimi-industria-armatoriale.json.gz"
@@ -4078,7 +4078,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "ed373b4160bb565aebeff8dbcbf99143f4b6ed152556f8dc3c0bdebc053db63e",
+      "source_hash": "7c767f01dffc4310585cb8f4fcfef060cbb7e8c6e49356cbf32a5619ccf64cb4",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/marittimi-industria-armatoriale.json.gz",
