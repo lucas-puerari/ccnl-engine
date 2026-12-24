@@ -29,6 +29,15 @@ queste non raggiungono metà mese.  Si procede invece alla detrazione dal
 totale della retribuzione mensile delle quote giornaliere corrispondenti
 alle assenze in tutti gli altri casi").
 
+With ``less_hours`` a ``by_hourly`` month is paid the monthly pay less the
+hours of the days it does not cover (Chimica art. 16 point 1 b: "verrà
+detratta la retribuzione afferente le ore non lavorate"), what an unpaid
+absence of the same days leaves: up to half of the month off every hour is
+deducted, past it the hours worked keep one hourly quota each
+(:func:`ccnl_engine.absence.month.rules.deduction_limit`).  A worker hired on
+Monday 2 February has missed no hour and is paid the whole month; a span
+without a Monday to Friday is paid nothing.
+
 The weeks above end with a Sunday of rest.  For a worker who rests on another
 day (``rest_day``) the week ends with that day: Mondays to Saturdays are the
 six days that are not of rest, and Mondays to Fridays leave out the day before
@@ -52,6 +61,7 @@ __all__ = ["SUNDAY", "MonthProration", "month_working_days", "payable_days"]
 
 #: ``date.weekday()`` of the ordinary day of weekly rest.
 SUNDAY = 6
+_ZERO = Decimal(0)
 _ONE = Decimal(1)
 _WEEK = 7
 _COMMERCIAL_MONTH = 30
@@ -141,8 +151,10 @@ class MonthProration:
         daily_hours: Hours of one payable day, ``by_hourly`` only.
         absent_days: Payable days of the month the span does not cover,
             when they are deducted from the monthly pay instead (the span
-            covers at least half of them under ``absent_past_half``);
+            covers at least half of them under ``absent_past_half``, or
+            any number of them under ``less_hours``);
             ``None`` pays the days covered.
+        least: Units paid at least when the days not covered are deducted.
     """
 
     method: DailyDivisorMethod
@@ -152,6 +164,7 @@ class MonthProration:
     divisor: Decimal
     daily_hours: Decimal | None = None
     absent_days: int | None = None
+    least: Decimal = _ZERO
 
     @classmethod
     def of(
@@ -162,6 +175,7 @@ class MonthProration:
         hourly_divisor: Decimal | None = None,
         daily_hours: Decimal | None = None,
         absent_past_half: bool = False,
+        less_hours: bool = False,
         rest_day: int = SUNDAY,
     ) -> MonthProration | None:
         """Return the proration of ``span`` under ``method``.
@@ -173,6 +187,8 @@ class MonthProration:
             daily_hours: Hours of one day, read by ``by_hourly``.
             absent_past_half: Whether a span of half the payable days of
                 the month or more deducts the days it does not cover.
+            less_hours: Whether every span deducts the hours of the days
+                it does not cover, read by ``by_hourly``.
             rest_day: Weekly rest of the worker (:func:`payable_days`).
 
         Returns:
@@ -190,7 +206,11 @@ class MonthProration:
         days = payable_days(method, first, last, rest_day)
         month_end = first.replace(day=calendar.monthrange(first.year, first.month)[1])
         month = payable_days(method, first.replace(day=1), month_end, rest_day)
-        absent = month - days if absent_past_half and 2 * days >= month else None
+        by_absence = less_hours or (absent_past_half and 2 * days >= month)
+        least = _ZERO
+        if less_hours and daily_hours is not None:
+            half_off = divisor - month // 2 * daily_hours
+            least = min(days * daily_hours, half_off)
         return cls(
             method=method,
             first=first,
@@ -198,7 +218,8 @@ class MonthProration:
             days=days,
             divisor=divisor,
             daily_hours=daily_hours if hourly else None,
-            absent_days=absent,
+            absent_days=month - days if by_absence and days else None,
+            least=least,
         )
 
     @property
@@ -206,11 +227,19 @@ class MonthProration:
         """Payable days, or payable hours for ``by_hourly``.
 
         The divisor less the days not covered when those are deducted,
-        never below zero.
+        never below :attr:`least`.
         """
+        each = self.daily_hours or _ONE
         if self.absent_days is not None:
-            return max(self.divisor - self.absent_days, Decimal(0))
-        return Decimal(self.days) * (self.daily_hours or _ONE)
+            return max(self.divisor - self.absent_days * each, self.least)
+        return self.days * each
+
+    @property
+    def absent_hours(self) -> Decimal | None:
+        """Hours not worked the monthly pay loses, ``None`` for any other span."""
+        if self.absent_days is None or self.daily_hours is None:
+            return None
+        return self.divisor - self.units
 
     @property
     def full(self) -> bool:

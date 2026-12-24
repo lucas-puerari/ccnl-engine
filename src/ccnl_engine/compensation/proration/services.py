@@ -254,6 +254,7 @@ def _table_proration(
             paid,
             hourly_divisor=divisor,
             daily_hours=rules.daily_hours,
+            less_hours=rules.part_month_less_hours,
             rest_day=request.weekly_rest_day.number,
         ),
         rules=(*cited, hourly),

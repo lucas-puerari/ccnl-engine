@@ -2,8 +2,9 @@
 
 from decimal import Decimal
 from enum import StrEnum
+from typing import Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.paid import AbsenceReason
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -87,7 +88,13 @@ class AbsenceRules(BaseModel):
     (Commercio arts. 215 and 240: "le spettanze corrispondenti al ritardo");
     ``quota_per_absent_day`` whether a clause withholds one daily quota for
     each day of absence in any month (Turismo art. 150 c. 2): a month with
-    a day to pay keeps one quota (:mod:`ccnl_engine.absence.month.rules`).
+    a day to pay keeps one quota (:mod:`ccnl_engine.absence.month.rules`);
+    ``part_month_less_hours`` whether, under ``by_hourly``, a month the
+    employment covers in part is paid the monthly pay less the hours not
+    worked, as an unpaid absence of the same days (Chimica art. 16 point 1 b:
+    "Ai lavoratori che abbiano prestato la loro opera per un periodo
+    inferiore ad un mese [...] verrà detratta la retribuzione afferente le
+    ore non lavorate"), in place of the hours worked.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -100,6 +107,17 @@ class AbsenceRules(BaseModel):
     reasons: tuple[AbsenceReason, ...] = ()
     hours_at_hourly_quota: bool = False
     quota_per_absent_day: bool = False
+    part_month_less_hours: bool = False
+
+    @model_validator(mode="after")
+    def _less_hours_by_the_hour(self) -> Self:
+        if (
+            self.part_month_less_hours
+            and self.daily_divisor_method is not DailyDivisorMethod.BY_HOURLY
+        ):
+            msg = "part_month_less_hours needs the by_hourly method"
+            raise ValueError(msg)
+        return self
 
     def hours_of_day(
         self, week: Decimal | None, week_days: int | None

@@ -275,3 +275,51 @@ def test_the_days_not_covered_follow_the_rest_too() -> None:
     )
     assert proration is not None
     assert (proration.days, proration.absent_days) == (17, 10)
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "units"),
+    [
+        # 2-6 and 9-12 February are 9 of 20 weekdays: 175 less 11 x 8 = 87.
+        pytest.param(date(2026, 2, 1), date(2026, 2, 12), 87, id="short-month"),
+        # The month starts on a Sunday: no hour is missed.
+        pytest.param(date(2026, 2, 2), date(2026, 2, 28), 175, id="first-monday"),
+        # 16-31 July are 12 of 23 weekdays: 175 less 11 x 8 = 87, not 96.
+        pytest.param(date(2026, 7, 16), date(2026, 7, 31), 87, id="long-month"),
+        # 1-10 September are 8 of 22: 175 less 112 is 63, the 64 worked stay.
+        pytest.param(date(2026, 9, 1), date(2026, 9, 10), 64, id="hours-worked"),
+        # One weekday of July: 175 less 176 leaves nothing, its 8 hours stay.
+        pytest.param(date(2026, 7, 31), date(2026, 7, 31), 8, id="one-day"),
+        # 17-31 July are 11 of 23: 88 worked, half of the month off leaves 87.
+        pytest.param(date(2026, 7, 17), date(2026, 7, 31), 87, id="half-month"),
+        # A Sunday alone is no work, whatever the hours of the month.
+        pytest.param(date(2026, 2, 1), date(2026, 2, 1), 0, id="sunday-only"),
+    ],
+)
+def test_less_hours_deducts_the_hours_not_worked(
+    first: date, last: date, units: int
+) -> None:
+    """Chimica art. 16: the monthly pay less 1/175 for each hour not worked."""
+    proration = MonthProration.of(
+        _BY_HOURLY,
+        (first, last),
+        hourly_divisor=Decimal(175),
+        daily_hours=Decimal(8),
+        less_hours=True,
+    )
+
+    assert proration is not None
+    assert proration.units == units
+
+
+def test_hours_deducted_are_named() -> None:
+    """1-12 February 2026: 88 hours come off the monthly pay."""
+    span = (date(2026, 2, 1), date(2026, 2, 12))
+    hours = {"hourly_divisor": Decimal(175), "daily_hours": Decimal(8)}
+
+    deducted = MonthProration.of(_BY_HOURLY, span, **hours, less_hours=True)
+    worked = MonthProration.of(_BY_HOURLY, span, **hours)
+
+    assert deducted is not None
+    assert worked is not None
+    assert (deducted.absent_hours, worked.absent_hours) == (Decimal(88), None)

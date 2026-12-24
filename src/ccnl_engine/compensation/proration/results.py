@@ -149,8 +149,10 @@ class RunProration:
         proration = self.proration
         until = self.paid_until
         probation = {} if until is None else {"paid_until": until.isoformat()}
+        off = None if proration is None else proration.absent_hours
         return {
             **probation,
+            **({} if off is None else {"hours_deducted": off}),
             "employed_from": first.isoformat(),
             "employed_until": last.isoformat(),
             "divisor_method": _NONE if proration is None else proration.method.value,
