@@ -137,6 +137,10 @@ FONTUR (Terme) has the same clause (regulation art. 4 c. 4), so its shares of
 paid by 31 January and no clause gives an instalment back: a firm that has paid
 it bears 11.00 EUR for the month, the solidarity contribution included.
 
+ASTER (Terziario Confesercenti) suspends its 13.00 and 2.00 EUR too: the FAQ
+of the fund says so of its Regolamento, which is not published. Which leaves
+count is the reading of the table above.
+
 ### Enrolment fee of a health fund (*quota una tantum*)
 
 Some funds charge the employer a fee once (`ContractualFund.enrolment_fee`).

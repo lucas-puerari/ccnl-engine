@@ -805,6 +805,7 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_confesercenti_monthly_funds_text.py::test_an_unpaid_leave_suspends_aster",
         "tests/knowledge/ccnl_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[aster-apprentice]",
         "tests/knowledge/ccnl_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[aster]",
         "tests/knowledge/ccnl_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[no-aster-for-quadri]"

@@ -710,7 +710,7 @@
             "section": "Art. 106 - Fondo ASTER",
             "quote": "per il personale assunto a tempo pieno, 10 euro mensili per ciascun iscritto, con decorrenza dal 1° settembre 2005 [...] A decorrere dal 1° giugno 2011 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. A decorrere dal 1° gennaio 2012 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. A decorrere dal 1° aprile 2025 il contributo obbligatorio a favore del Fondo è incrementato di euro 3,00 mensile, a carico del datore di lavoro. [...] un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all'art. 212."
           },
-          "transformation": "Employer 10,00 a month and 13,00 from 1 April 2025, the part time as the full time from 1 January 2014; worker 1,00 from June 2011 and 2,00 from January 2012; the employer that omits them owes 16,00 for 14 months. Earlier texts with the same amounts: Testo Unico of 12 December 2019 and ipotesi of 22 March 2024 (CNEL 20260). The element 'rientra nella retribuzione di fatto, di cui all'art. 212': it is pay of the month like an allowance (alternative_in_pay), in the retribuzione di fatto the absences, the ferie and the notice are paid on. Art. 57 (p. 52): 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo di Assistenza Sanitaria Integrativa di categoria (ASTER)': the professionalising apprenticeship is a contract a tempo indeterminato (art. 41 D.Lgs. 81/2015), so an apprentice counts as permanent (apprentices_permanent). The operatori di vendita are enrolled too: art. 106 leaves out the quadri alone, and protocol 1 (p. 337) applies to them 'Tutti gli articoli compresi nel c.c.n.l 23 luglio 2008 escluso quanto espressamente previsto dal presente Protocollo aggiuntivo', which has no health fund of its own.",
+          "transformation": "Employer 10,00 a month and 13,00 from 1 April 2025, the part time as the full time from 1 January 2014; worker 1,00 from June 2011 and 2,00 from January 2012; the employer that omits them owes 16,00 for 14 months. Earlier texts with the same amounts: Testo Unico of 12 December 2019 and ipotesi of 22 March 2024 (CNEL 20260). The element 'rientra nella retribuzione di fatto, di cui all'art. 212': it is pay of the month like an allowance (alternative_in_pay), in the retribuzione di fatto the absences, the ferie and the notice are paid on. Art. 57 (p. 52): 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo di Assistenza Sanitaria Integrativa di categoria (ASTER)': the professionalising apprenticeship is a contract a tempo indeterminato (art. 41 D.Lgs. 81/2015), so an apprentice counts as permanent (apprentices_permanent). The operatori di vendita are enrolled too: art. 106 leaves out the quadri alone, and protocol 1 (p. 337) applies to them 'Tutti gli articoli compresi nel c.c.n.l 23 luglio 2008 escluso quanto espressamente previsto dal presente Protocollo aggiuntivo', which has no health fund of its own. suspended_in_unpaid_leave: FAQ of the fund (enteaster.it/faq.html, read on 24 December 2026, sha256 1d84e5d7...), 'Nei periodi di aspettativa non retribuita e in quelli di cassa integrazione e mobilità è dovuto il contributo all' Ente Aster? No, il Regolamento dell'Ente prevede che in tali periodi (salvo diverso accordo fra datore di lavoro e lavoratore) il pagamento del contributo viene sospeso': a month wholly in an unpaid leave posts neither share. LIMIT: the Regolamento itself is not published and was not read; which absences are such a leave is the reading of Fondo EST, whose regulation has the same rule. The FAQ keeps the contribution due in the anticipated maternity.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -745,7 +745,7 @@
                     "section": "Art. 106 - Fondo ASTER",
                     "quote": "È inoltre dovuta al Fondo una quota una tantum, a carico della azienda, pari a 30 euro per ciascun lavoratore di cui ai precedenti commi 2 e 3. Dal 1° marzo 2011 la quota una tantum individuata al precedente comma dovrà essere erogata esclusivamente dalle aziende che per la prima volta iscrivano i propri lavoratori al Fondo."
                   },
-                  "transformation": "Employer only, for the staff in force in the month the firm first joins the fund (EmployerProfile.funds_joined_on), full time and part time alike: a worker hired later by a firm of the fund owes none. The words are those of art. 106 of the Commercio text, for Fondo EST. Whether a worker another firm had enrolled before is left out is not in the article, and no regulation of ASTER was read: he is charged, 30.00 and the 3.00 of solidarity of L. 166/1991 art. 9-bis; the regulation of Fondo EST leaves him out. Not stated, the run of the month of hiring charges none, with a notice of the amount. The maintainer chose on 2026-12-23 to compute the first-enrolment fees.",
+                  "transformation": "Employer only, for the staff in force in the month the firm first joins the fund (EmployerProfile.funds_joined_on), full time and part time alike: a worker hired later by a firm of the fund owes none. The words are those of art. 106 of the Commercio text, for Fondo EST. A worker another firm had enrolled before is charged too: FAQ of the fund (enteaster.it/faq.html, read on 24 December 2026, sha256 1d84e5d7...), '30,00 per ogni dipendente in forza al momento dell'iscrizione [...] per i dipendenti che saranno assunti nei mesi successivi non sarà dovuta alcuna quota', with no exception for him; the regulation of Fondo EST leaves him out. The 3.00 of solidarity is ours, from L. 166/1991 art. 9-bis, as for every fund: the same FAQ says 'Il contributo di solidarietà non va versato sulle quote Una Tantum' and cites no rule. Not stated, the run of the month of hiring charges none, with a notice of the amount. The maintainer chose on 2026-12-23 to compute the first-enrolment fees.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -761,7 +761,8 @@
             ]
           },
           "firm_joining": true
-        }
+        },
+        "suspended_in_unpaid_leave": true
       },
       {
         "code": "quas",
@@ -5857,7 +5858,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "c76c5f20be44faa49ca68a1b03569674eb01bccf0f566f8fe544d76ba41de722",
+    "source_hash": "703125a5fe19e6c7e33964f97fe2de61d6ff40c7d513f1ff00969affaff428dd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12068,6 +12069,10 @@
           {
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
             "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          },
+          {
+            "url": "https://www.enteaster.it/faq.html",
+            "sha256": "1d84e5d74f540a1a7825346e3e2224a05ab5165b660ef7b7f8be4ec525b68725"
           }
         ],
         "findings": [
@@ -12076,7 +12081,8 @@
           "Missing: the 30 euro of a firm that first joins ASTER.",
           "Wrong: the 13th and the 14th of an operatore ran on past the comporto; art. 17 of the protocol stops them.",
           "Wrong: the fine caps of an operatore left the commissions out. OV1 with 1,000.00 of average commissions: a tenth of a day is 10.45 and not 6.60.",
-          "Wrong: the 180 and 270 days of Trieste and Gorizia started again on 1 January; they are those of the last 365, as in art. 190 (Cass. 5288/2023, applied because the clause is word for word that of Commercio)."
+          "Wrong: the 180 and 270 days of Trieste and Gorizia started again on 1 January; they are those of the last 365, as in art. 190 (Cass. 5288/2023, applied because the clause is word for word that of Commercio).",
+          "Wrong: a month of 2026 wholly in an unpaid leave charged the firm 13.00 for ASTER and 1.30 of solidarity. The FAQ of the fund says its Regolamento suspends the contribution: nothing is due."
         ]
       }
     ],

@@ -12,6 +12,10 @@
 
 The solidarity contribution is 10% of the employer's share of a health fund:
 1.30 and 3.25.
+
+FAQ of ASTER: "Nei periodi di aspettativa non retribuita [...] il Regolamento
+dell'Ente prevede che in tali periodi [...] il pagamento del contributo viene
+sospeso".
 """
 
 from __future__ import annotations
@@ -22,6 +26,8 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import EmployerProfile, Headcount
+from ccnl_engine.events import AbsenceEvent
+from ccnl_engine.fund.health.suspension.rules import SUSPENDED
 from ccnl_engine.inputs import Apprentice, EmploymentPeriod, Permanent
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
@@ -68,3 +74,26 @@ def test_the_month_of_each_fund(
     )
 
     assert amounts(result, fund) == [Decimal(a) for a in posted]
+
+
+def test_an_unpaid_leave_suspends_aster() -> None:
+    """The whole of March in an unpaid leave: no share, no solidarity."""
+    result = commercio_run(
+        AbsenceEvent(
+            date(2026, 3, 1),
+            Decimal(176),
+            end_date=date(2026, 3, 31),
+            working_days=26,
+            suspends_accrual=True,
+            no_pay_due=True,
+        ),
+        ccnl_id="terziario-confesercenti",
+        level_code="IV",
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        employer=EmployerProfile(
+            headcount=Headcount(20), contractual_funds=frozenset({"ebt", "aster"})
+        ),
+    )
+
+    assert amounts(result, "aster") == []
+    assert SUSPENDED in {i.code for i in result.issues}
