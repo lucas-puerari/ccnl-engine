@@ -115,6 +115,7 @@ def _settlement_terms(
     monthly, mean = (_monthly_pay(ctx, c) for c in (chains.closing, chains.month))
     ratio = part_time_ratio(ctx.request)
     kept = LeaveAccount() if account is None else account
+    clause = None if terms.rules is None else terms.rules.period_hours
     return SettlementTerms(
         leave=terms,
         monthly_pay=monthly,
@@ -122,7 +123,7 @@ def _settlement_terms(
         hourly_pay_elements=ctx.request.hourly_pay_elements,
         part_time_ratio=ratio,
         hours_shares=ferie_share(kept, monthly, mean, pays)
-        | hours_shares(kept, competence.year, ratio or Decimal(1)),
+        | hours_shares(kept, competence.year, ratio or Decimal(1), clause),
         competence_period=ctx.cp,
         payment_date=ctx.contract.tctx.payment,
         tag=ctx.run_id,

@@ -58,21 +58,19 @@ def hours_left(
     return held * (residual - used) / residual
 
 
-def days_gap(
-    days: Decimal, held: Decimal, ratio: Decimal, *, own_year: bool
-) -> Decimal:
+def days_gap(days: Decimal, held: Decimal, ratio: Decimal, *, floored: bool) -> Decimal:
     """Return the days of pay ``days`` of leave are worth on top of themselves.
 
     Args:
         days: Days of leave paid.
         held: Their weight.
         ratio: Part-time ratio they are paid at.
-        own_year: Whether they matured in the calendar year of the payment.
+        floored: Whether they are never worth less than the pay in force
+            (:meth:`~ccnl_engine.leave.hours.models.PeriodHours.floors`).
 
     Returns:
         The difference in days at ``ratio``, below zero for days matured at
-        fewer hours.  The clause is for the "relativo anno solare": days of an
-        earlier year are never worth less than the pay in force.
+        fewer hours unless ``floored``.
     """
     gap = held / ratio - days
-    return gap if own_year else max(gap, _ZERO)
+    return max(gap, _ZERO) if floored else gap

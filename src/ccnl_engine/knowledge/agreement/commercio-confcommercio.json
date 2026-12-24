@@ -5114,7 +5114,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "a52755b1c65f50af4feb737194ad3dd6aa81604131241148d11b2c9927e46a0c",
+    "source_hash": "1eb9ee383fe5d70cb731db840eabc0264685fc314f06b8db331417c1fbc840c1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7049,6 +7049,35 @@
             "verified_at": "2026-12-23T11:39:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-commercio-flexibility"
+          }
+        }
+      },
+      "period_hours": {
+        "part_time_only": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-ccnl-terziario-2026",
+              "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "96",
+            "section": "Art. 94, Ferie (tempo parziale)",
+            "quote": "La retribuzione relativa va commisurata alla prestazione di lavoro ordinario riferita al periodo di maturazione delle ferie."
+          },
+          "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. DECLARED READING: the clause speaks of 'i lavoratori a tempo parziale', so a worker now at full time is paid the days matured at part time at the pay in force; the other reading pays them less. The number of days does not change.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T16:58:39Z",
+            "effective_from": "1993-11-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T16:58:39Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-commercio-confcommercio-leave-hours-of-accrual"
           }
         }
       }
@@ -12598,6 +12627,53 @@
           "MATCH: none at level 1, and jobs that take money at the levels 2 to 5.",
           "MISMATCH, corrected: at level 6 the 'portapacchi con o senza facoltà di esazione' (no. 9) can take money. The first reading named the pompista alone. The run asks for the roles there, as before.",
           "Levels Q and 7 were not among the pages. Level 7 read again by the first process, p. 123: 'addetto alle pulizie' and 'garzone' alone."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-commercio-confcommercio-leave-hours-of-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 94, Ferie (tempo parziale), PDF page 96: the pay of the ferie of a part-time worker whose hours have changed.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.period_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The ferie matured at one working time and taken or paid at another took the pay in force. They now take the hours of the months they matured in."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-commercio-confcommercio-leave-hours-of-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "How the ferie of a part-time worker are paid when the hours have changed, on the text of the clause alone, without the data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.period_hours"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-commercio-confcommercio-leave-hours-of-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "MATCH: the pay follows the ordinary hours of the period the leave accrued in, not those of the day it is taken; ten days accrued at 20 hours and taken at 30 of 40 are paid at 20.",
+          "The text sets no limit to the current year and does not speak of permits nor of the indemnity at the end.",
+          "AMBIGUOUS in the text: whether a worker who was, or is now, at full time is covered. The file keeps the reading that pays more in both cases, declared in the rule."
         ]
       }
     ],
