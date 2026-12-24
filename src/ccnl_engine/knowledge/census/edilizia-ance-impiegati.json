@@ -512,9 +512,12 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Four weeks paid leave and unused vacation pay.; Four calendar weeks paid vacation per service year, with prorating and specified leave pay base.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.leave_rules",
       "calculation": "Verify engine application of work_rules.leave_rules to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at work_rules.leave_rules.default_annual_days, work_rules.leave_rules.entitlement_tiers. Missing or different: 20 workdays approximates four weeks; exclusion of holidays and possible 24-month deferral of two weeks not encoded. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/50.txt (Art. 62 FERIE): “L’impiegato ha diritto, per ogni anno di servizio, ad un periodo di riposo feriale pari a quattro settimane di” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/50.txt: “quattro settimane di\ncalendario escludendo dal computo i giorni festivi di cui al punto 3) dell’art. 61.”"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_ferie_left_at_the_end[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_ferie_left_at_the_end[six-days]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 44 and 62 when the text changes."
     },
     {
       "id": "office_leave_legacy_fifth_week",
@@ -542,9 +545,11 @@
       "discriminant": "Applicable part_time office-worker/quadri/apprentice facts and effective period; Contractual entitlements prorated for part-time impiegati.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model office_leave (part_time) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_a_part_time_worker_has_half_the_pay_of_a_day"
+      ],
+      "remediation": "Recheck the linked test against arts. 62 and 78 when the text changes."
     },
     {
       "id": "office_malaria_allowance_all",
@@ -617,9 +622,12 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; 88 paid leave hours annually; unused accrued hours paid.; Office staff accrue one paid hour per 20 normal worked hours, capped at 88 a year.; Unspent office paid hours are cashed out after use deadline.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model office_paid_rest (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_permits_left_at_the_end",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_permits_of_the_year_before_are_paid_in_june"
+      ],
+      "remediation": "Recheck the linked tests against art. 43-bis when the text changes. The hours are counted by the month, a declared reading."
     },
     {
       "id": "office_saturday_premium_all",
@@ -647,9 +655,17 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Five non-absorbable biennial seniority increments, with preserved legacy steps.; Office employees receive up to five grade-specific biennial increments.; Office increments start following completion of each biennium and cannot be offset against merit increases.; Office employee first-hire seniority increments accrue from hiring, not after two years at first-job grade.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.seniority_increments",
       "calculation": "Verify engine application of parameters.seniority_increments to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.seniority_increments.cadence_months, parameters.seniority_increments.maximum_count, parameters.seniority_increments.amount_by_level. Missing or different: Five biennial grade amounts encoded; cited first-employment clause says seniority begins on hiring, but this interaction is not represented. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/66.txt (Art. 77 CLASSIFICAZIONE DEI LAVORATORI IMPIEGATI DI 4ª CATEGORIA PRIMO IMPIEGO): “Resta inteso che l’anzianità utile per la maturazione degli aumenti periodici di anzianità decorre dalla data di\nassunzione.”"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[1]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[2]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[3]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[4]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[5]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[6]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[7]"
+      ],
+      "remediation": "Recheck the linked tests against art. 49 when the text changes."
     },
     {
       "id": "office_st_francis_holiday_all",
@@ -979,9 +995,9 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Paid 8/20/32 hours annually according to establishment size.; Office RLS gets 8/20/32 annual paid representative hours by workforce size.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model rls_paid_leave (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 87 (p. 74): 8, 20 or 32 paid hours a year of the RLS by the size of the firm: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "saturday_training_regular_pay_all",
@@ -1114,9 +1130,9 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Paid examination days for student employees.; Student office workers entitled to paid examination-day leave.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model student_exam_leave (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 90 A (p. 77): the students who sit exams have 'permessi giornalieri retribuiti': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "study_leave_all",
@@ -1129,9 +1145,11 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Paid study leave for eligible non-probationary employees.; 150 paid study hours within three years, subject to quota.; Eligible office workers may take up to 150 paid study hours per three years.; When courses coincide with suspended hours, worker retains statutory wage integration instead of study leave pay.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model study_leave (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_hours_of_study_are_150"
+      ],
+      "remediation": "Recheck the linked test against art. 90 B when the text changes. The share of workers absent at once is the choice of the employer."
     },
     {
       "id": "supplementary_hours_impiegati_2010",
@@ -1257,9 +1275,9 @@
       "discriminant": "Applicable internal office-worker/quadri/apprentice facts and effective period; Ten paid annual assembly hours in workplace.; Office staff have up to ten paid working hours yearly for internal union assemblies.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model union_assembly_leave (internal) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 104 A and C (pp. 94-95): ten hours a year of assembly in the working time at the 'normale retribuzione': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "union_assembly_leave_territorial",
@@ -1272,9 +1290,9 @@
       "discriminant": "Applicable territorial office-worker/quadri/apprentice facts and effective period; Eight paid hours for territorial assemblies in qualifying workplaces.; Office staff at qualifying small sites can attend territorial assemblies for up to eight paid hours.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model union_assembly_leave (territorial) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 104 B and C (p. 95): eight hours a year of territorial assembly at the 'normale retribuzione': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "union_dues_all",
@@ -1287,9 +1305,11 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Employer withholds union dues only if office employee personally authorises deduction.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model union_dues (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_dues_of_a_delegation"
+      ],
+      "remediation": "Recheck the linked test against art. 75 when the text changes. The twelve monthly payslips are a declared reading."
     },
     {
       "id": "union_dues_delegation",
@@ -1302,9 +1322,11 @@
       "discriminant": "Applicable delegation office-worker/quadri/apprentice facts and effective period; Authorized payroll withholding for union dues.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model union_dues (delegation) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_dues_of_a_delegation"
+      ],
+      "remediation": "Recheck the linked test against art. 75 when the text changes. The twelve monthly payslips are a declared reading."
     },
     {
       "id": "union_office_leave_all",
@@ -1317,9 +1339,9 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Up to eight paid monthly hours for qualifying union office holders.; Normal salary during authorized union leave.; Office union committee members may receive up to eight paid hours per month for meetings.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model union_office_leave (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 105 (p. 95): up to eight hours a month for the members of the union bodies at the 'normale retribuzione': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "variable_pay_territory",

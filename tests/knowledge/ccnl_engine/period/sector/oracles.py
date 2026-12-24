@@ -1567,10 +1567,18 @@ def _imp_june() -> tuple[Pay, ...]:
     ratei = _imp_pay(_run(6), 6, 6, extra=True)
     prevedi = _IMP_PREVEDI + _cents(_IMP_PREVEDI * 6 / 12)
     sanedil = _cents((month.gross + ratei.gross) * _IMP_SANEDIL)
+    #: Residual leave (testo coordinato 2025, sha256
+    #: 22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08): six
+    #: twelfths of 20 days of ferie (art. 62, p. 50), 10 days of 8 hours, and of
+    #: 88 hours of permits (art. 43-bis, p. 42), 44 hours, at the monthly pay
+    #: over 173 (art. 44, p. 43): 916.55 and 504.11 on 1,982.05.  Art. 72 (p.
+    #: 54) leaves the ferie out of the TFR; the permits stay in, a declared limit.
+    ferie = _cents(Decimal(10) * 8 * month.gross / 173)
+    permits = _cents(Decimal(44) * month.gross / 173)
     june = Pay(
         month.run_id,
-        month.gross + ratei.gross,
-        month.tfr_base + ratei.tfr_base,
+        month.gross + ratei.gross + ferie + permits,
+        month.tfr_base + ratei.tfr_base + permits,
         fund=prevedi + sanedil,
         solidarity=_cents(prevedi / 10) + _cents(sanedil / 10),
     )

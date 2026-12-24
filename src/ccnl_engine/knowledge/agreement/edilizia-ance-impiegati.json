@@ -277,7 +277,7 @@
             {
               "valid_from": "2025-02-01",
               "valid_until": null,
-              "value": "8.20",
+              "value": "8.22",
               "provenance": {
                 "status": "derived",
                 "location": {
@@ -310,7 +310,7 @@
             {
               "valid_from": "2025-02-01",
               "valid_until": null,
-              "value": "8.20",
+              "value": "8.22",
               "provenance": {
                 "status": "derived",
                 "location": {
@@ -518,27 +518,27 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-industria-2010-fillea",
-            "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+            "document_id": "ccnl-edilizia-industria-2025-coordinato",
+            "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
             "kind": "associazione",
-            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-            "published_on": "2010-04-19",
-            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "published_on": "2026-04-01",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
           },
-          "page": "69",
-          "section": "Art. 49 Aumenti periodici di anzianità",
-          "quote": "da qualsiasi aumento di merito, ad uno scatto biennale, per un massimo di cinque"
+          "page": "44-45",
+          "section": "Art. 49 - Aumenti periodici di anzianità",
+          "quote": "per ogni biennio di anzianità di servizio presso una stessa impresa o gruppo aziendale [...] ha diritto [...] ad uno scatto biennale, per un massimo di cinque scatti, secondo i valori mensili sottoindicati per ciascuna categoria. Imp. 1ª super € 13,94 Imp. 1ª € 12,85 Imp. 2ª € 10,46 Imp. di quarto livello € 9,62 Imp. 3ª € 8,99 Imp. 4ª € 8,22 [...] decorrono dal primo giorno del mese immediatamente successivo a quello in cui si compie il biennio"
         },
-        "transformation": "Five biennial scatti of the impiegati, by category, from the first day of the month after the biennio.",
+        "transformation": "Five biennial scatti by category, from the first day of the month after the biennio; the 4th category of first employment (level 1) takes the amount of the 4th. The text of 2010 prints '8,2' for the 4th category, a digit lost.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-13T07:47:58Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T16:00:00Z",
           "effective_from": "2025-02-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-13T07:47:58Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T16:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-10-13-ai-production"
+          "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
         }
       },
       "apprentice_level_amount": true
@@ -4930,7 +4930,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "1850a208dca140fc22eaa98bd57c681cd528bf15e8b3a7ad2456f771ef68645f",
+    "source_hash": "42771bd11516384238d6253fee9bc363a315273508b7537e58f325d337e08f54",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5520,37 +5520,205 @@
     },
     "leave_rules": {
       "default_annual_days": "20",
-      "entitlement_tiers": [
+      "entitlement_tiers": [],
+      "week_days_annual_days": [
         {
-          "service_months_min": 0,
-          "annual_days": "20"
+          "days": 6,
+          "annual_days": "24",
+          "ferie_divisor": "25.95",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                "kind": "associazione",
+                "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                "published_on": "2026-04-01",
+                "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+              },
+              "page": "50",
+              "section": "Art. 62 - Ferie",
+              "quote": "In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale settimanale è distribuito su cinque giorni; ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+            },
+            "transformation": "Four weeks of six working days are 24 days, each of 40 / 6 hours: 173 x 6 / 40 = 25.95.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T16:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T16:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
+            }
+          }
         }
       ],
       "provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-industria-2010-fillea",
-            "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+            "document_id": "ccnl-edilizia-industria-2025-coordinato",
+            "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
             "kind": "associazione",
-            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-            "published_on": "2010-04-19",
-            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "published_on": "2026-04-01",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
           },
-          "page": "76",
-          "section": "Art. 62 Ferie (impiegati)",
-          "quote": "pari a quattro settimane di calendario escludendo dal computo i giorni festivi di"
+          "page": "50",
+          "section": "Art. 62 - Ferie",
+          "quote": "L’impiegato ha diritto, per ogni anno di servizio, ad un periodo di riposo feriale pari a quattro settimane di calendario escludendo dal computo i giorni festivi di cui al punto 3) dell’art. 61. [...] In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale settimanale è distribuito su cinque giorni; ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
         },
-        "transformation": "Four calendar weeks; five working days count as a week on a five-day schedule: 20 days.",
+        "transformation": "Four weeks of five working days: 20 days.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-13T07:47:58Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T16:00:00Z",
           "effective_from": "2025-02-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-13T07:47:58Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T16:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-10-13-ai-production"
+          "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
+        }
+      },
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2025-coordinato",
+              "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+              "kind": "associazione",
+              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+              "published_on": "2026-04-01",
+              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+            },
+            "page": "50",
+            "section": "Art. 62 - Ferie",
+            "quote": "l’impiegato ha diritto a tanti dodicesimi di ferie quanti sono i mesi di anzianità di servizio maturati, considerando come mese intero la frazione di mese superiore ai 15 giorni"
+          },
+          "transformation": "A twelfth for each month; a month served for more than 15 days counts whole.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T16:00:00Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T16:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "88"
+            }
+          ],
+          "includes_ex_festivita": true,
+          "month_credit": "calendar_days",
+          "absences_by_day": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                "kind": "associazione",
+                "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                "published_on": "2026-04-01",
+                "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+              },
+              "page": "42-43",
+              "section": "Art. 43-bis - Permessi individuali",
+              "quote": "Gli impiegati hanno diritto ad usufruire di permessi individuali retribuiti che maturano in misura di un’ora ogni 20 ore di lavoro ordinario effettivamente prestato fino ad un massimo di 88 ore annue. Agli effetti di cui sopra si computano le ore di assenza per malattia e infortunio, debitamente certificate, nonché per congedo matrimoniale e per congedo di maternità o paternità. [...] La presente regolamentazione assorbe la disciplina relativa alle festività soppresse"
+            },
+            "transformation": "88 hours a year, a twelfth a month, in one pool with the abolished festivities. The month of a hire or of an end counts for its days, and an absence without pay takes off its share of the working days: the clause counts the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T16:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T16:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
+            },
+            "note": "DECLARED READING: one hour every 20 worked is counted by the month, 7.33 hours, because the hours of the 88 are those of a whole year: 1,760 hours, about 220 days of 8, are the working days of a year less the 20 of ferie, the 11 of permits and the holidays. In one month the count by the hour differs: January 2026 has 20 working days, 160 hours, and 8 hours of permit. The gap is within an hour in a month, 14.75 at level 6 with no scatti."
+          }
+        }
+      ],
+      "termination": {
+        "ferie_divisor": "21.625",
+        "permits_hourly": true,
+        "ferie_in_tfr": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2025-coordinato",
+              "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+              "kind": "associazione",
+              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+              "published_on": "2026-04-01",
+              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+            },
+            "page": "43, 50 and 54",
+            "section": "Art. 44, ultimo comma; art. 62; art. 43-bis; art. 72",
+            "quote": "Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per centosettantatre. [...] Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute. [...] Nel caso di mancato godimento dei permessi, all’impiegato è dovuto il trattamento economico sostitutivo, calcolato a norma dell’ultimo comma dell’art. 44."
+          },
+          "transformation": "An hour is the monthly pay over 173 and a day of ferie of the week on five days is 8 hours: 173 / 8 = 21.625. Art. 72 takes 'esclusivamente' the elements it lists for the TFR, and the indemnity of the ferie is not one.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T16:00:00Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T16:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
+          },
+          "note": "The 25 of art. 61 is the divisor of a holiday on a Sunday alone. The indemnity of the permits left is not in the list of art. 72 either, and the rules have no field that takes it out of the TFR base: 36.67 hours at level 6, 540.71, add 37.35 to the TFR."
+        }
+      },
+      "permit_deadline": {
+        "carry_until_month": 6,
+        "buckets": [
+          "rol"
+        ],
+        "carry_fixed": true,
+        "permits_hourly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2025-coordinato",
+              "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+              "kind": "associazione",
+              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+              "published_on": "2026-04-01",
+              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+            },
+            "page": "43",
+            "section": "Art. 43-bis - Permessi individuali",
+            "quote": "I permessi maturati entro il 31 dicembre di ciascun anno civile non possono essere goduti oltre il 30 giugno dell’anno successivo. Nel caso di mancato godimento dei permessi, all’impiegato è dovuto il trattamento economico sostitutivo, calcolato a norma dell’ultimo comma dell’art. 44."
+          },
+          "transformation": "The hours of a year still left at the end of June of the next year are paid with the June pay, at the monthly pay over 173.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T16:00:00Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T16:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
+          }
         }
       }
     },
@@ -6155,6 +6323,70 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-edilizia-ance-impiegati-injury-top-up"
           }
+        }
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2025-coordinato",
+              "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+              "kind": "associazione",
+              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+              "published_on": "2026-04-01",
+              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+            },
+            "page": "77 and 69",
+            "section": "Art. 90 - Diritto allo studio, lett. B; art. 78",
+            "quote": "Il lavoratore potrà richiedere permessi per un massimo di 150 ore in un triennio, usufruibili anche in un solo anno."
+          },
+          "transformation": "150 paid hours in three years, for a worker past the probation. Part time: 'La retribuzione diretta ed indiretta, nonché tutti gli istituti contrattuali, saranno proporzionati all’orario di lavoro concordato' (art. 78).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T16:00:00Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T16:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
+          }
+        }
+      }
+    },
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-edilizia-industria-2025-coordinato",
+            "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+            "kind": "associazione",
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "published_on": "2026-04-01",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          "page": "55",
+          "section": "Art. 75 - Quote sindacali",
+          "quote": "È in facoltà del singolo impiegato di autorizzare il proprio datore di lavoro, con delega individuale debitamente sottoscritta, ad operare sulla retribuzione trattenuta di importo definito per contributi a favore delle Organizzazioni sindacali."
+        },
+        "transformation": "The CCNL sets no share: the delegation states the amount, which the caller gives (Employment.union_dues_amount), from its first month (union_dues_from); without the amount the run asks for it. DECLARED READING: the clause does not say on how many payments; the amount is withheld on the twelve monthly payslips. The other reading withholds it on the tredicesima and the premio annuo too, twice more a year.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T16:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T16:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
         }
       }
     }
@@ -7371,6 +7603,33 @@
         ],
         "findings": [
           "The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-impiegati-leave",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 43-bis, 44, 49, 62, 72, 75, 78 and 90 of the testo coordinato of 2025, on the page images for the amounts (PDF pp. 42-44 and 50).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules",
+          "work_rules.study_permits",
+          "work_rules.union_dues",
+          "parameters.seniority_increments"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The 88 hours of permits of art. 43-bis were missing: neither the hours left on 30 June nor those left at the end were paid.",
+          "The ferie left at the end of the employment were not paid.",
+          "The scatto of the 4th category was 8.20: the text has 8.22.",
+          "Added: the 150 hours of study and the union dues of a delegation."
         ]
       }
     ],
