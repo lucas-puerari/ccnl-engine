@@ -5500,7 +5500,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "a0c76f82b84b60abbde266768328f7226c983ae968911f534bed08e1f53415c8",
+    "source_hash": "96483da0f60dea9c5848a503f177fe4876c7f0784c7e66c370a95449cea62622",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8583,16 +8583,33 @@
         "date": "2026-12-24",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Independent recheck, by a separate model, of the readings of the same-process reviews: 17 blind questions on page images of the coordinated text (PDF pp. 41-56, 66, 68-70, 77, 84, 91-92, 111, 292) and of the Prevedi accord of 4 July 2025, without the answers of the file.",
+        "scope": "Independent recheck, by a separate model, of the readings of the same-process reviews: 20 blind questions on page images of the coordinated text (PDF pp. 23, 41-56, 66, 68-70, 77, 84, 91-92, 111, 292, 329), of the Prevedi accord of 4 July 2025 and of the tables of ANCE Sassari and Ragusa, without the answers of the file.",
         "independence": "separate_model",
         "checked": [
-          "work_rules",
-          "parameters.seniority_increments",
-          "parameters.contractual_fund_contribution",
+          "levels.base_salary",
+          "levels.fixed_allowances",
           "levels[7].fixed_allowances[CASSONE_0_10]",
           "levels[7].fixed_allowances[CASSONE_10_16]",
           "levels[7].fixed_allowances[CASSONE_16_22]",
-          "levels[7].fixed_allowances[CASSONE_OLTRE_22]"
+          "levels[7].fixed_allowances[CASSONE_OLTRE_22]",
+          "parameters.accrual_rule",
+          "parameters.contractual_fund_contribution",
+          "parameters.seniority_increments",
+          "work_rules.absence_rules",
+          "work_rules.call_back",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.paid_training",
+          "work_rules.probation_exit",
+          "work_rules.sickness_rules",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.time_supplements",
+          "work_rules.travel_allowance",
+          "work_rules.union_dues"
         ],
         "outcome": "corrected",
         "sources": [
@@ -8603,6 +8620,14 @@
           {
             "url": "https://ance.it/wp-content/uploads/allegati/20250704_Accordo_Prevedi.pdf",
             "sha256": "4326671b3a3c713fd7b7663b4652b6aa0b31fabd492c5070ca459f32d52a057c"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/Tabella_retribuzioni_Edili_SS_-_OT_-_Decorrenza_1_febbraio_2025.pdf",
+            "sha256": "b681a3f867cd31d4cef09e5234d85a2b6f183a72c66054ed6ff8bd326d88f715"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/2026-TABELLA_RETRIBUZIONI_MARZO_2026.pdf",
+            "sha256": "29959db0aa086d2ca10e59a0aca6b6cbf59d686a741582320ff5a69ba5e0c07e"
           }
         ],
         "rechecks": [
@@ -8622,12 +8647,12 @@
           "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance"
         ],
         "findings": [
-          "MATCH: the seven minimi of the three dates of annex B; the notice by level and seniority; sickness (6 months; 6 and 3 at 50%; 6, 3 at 75% and 3 at 50%; the three extra months) on the elements 1 to 10; injury; 100% in maternity; 88 hours of permits over 173; ferie; increments; 150 hours of study; the percentages of arts. 43, 54 and 78 and their bases; probation; 5%, 8% and 10% of art. 77; trasferta and transfer.",
+          "MATCH: the seven minimi of the three dates of annex B; the notice by level and seniority; sickness (6 months; 6 and 3 at 50%; 6, 3 at 75% and 3 at 50%; the three extra months) on the elements 1 to 10; injury; 100% in maternity; 88 hours of permits over 173; ferie; increments; 150 hours of study; the percentages of arts. 43, 54 and 78 and their bases; probation; 5%, 8% and 10% of art. 77; trasferta and transfer; the contingenza and the EDR of the seven levels; 54, 72, 120 and 180% in the caissons; Prevedi, 10.00 to 20.00 a month by level and 14.00 at level 4, nothing for three months and four in the fourth.",
           "CONFIRMED the correction of the quadri: the function allowance is in the base of arts. 52 and 57, and not of arts. 50 and 54.",
           "OPEN in the text, kept as declared readings: the ten days of a missed check run from the first day of the illness; a 'giornata' of a transfer is 8 hours over 173; the elements of a normal hour of a call after the working time; the 50% of art. 67 is half of the whole pay.",
           "OPEN: the EDR inside the tredicesima and the premio annuo stays in the TFR, as art. 72 lists the two payments whole. The 'superminimi ad personam di merito' of art. 72 are read as every individual superminimo: art. 44 n. 3 names no other.",
-          "OPEN in the accord of 4 July 2025, an employment of exactly three months: settled by point 3 of the addendum of 15 July 2025 (allegato 48, PDF p. 329), which was not shown to the model and is what the file has.",
-          "Not shown to the model: the percentages of the caissons of art. 20 C, the CNCE rules of the Prevedi contribution, the provincial tables. They rest on the earlier reviews."
+          "An employment of exactly three months, left open by the accord of 4 July 2025, takes table A by the addendum of 15 July 2025 (allegato 48, PDF p. 329): as the file has it.",
+          "OPEN: no clause gives a daily divisor nor the deduction of an unpaid day; 8 hours over 173 is the value the text supports. Not shown to the model: the CNCE rules of the Prevedi contribution and the provincial tables of the other provinces, which rest on the earlier reviews."
         ]
       }
     ],
