@@ -32,12 +32,16 @@ def _terms(
     *,
     part_time: bool = True,
     week_days: int | None = None,
+    share: str = "1",
+    changes: tuple[tuple[date, Decimal], ...] = (),
 ) -> HourlyTerms:
     return HourlyTerms(
         ccnl=load_ccnl(ccnl_id),
         pattern=pattern,
         part_time=part_time,
         full_time_week_days=week_days,
+        day_share=_D(share),
+        hours_changes=changes,
     )
 
 
@@ -129,3 +133,50 @@ def test_who_has_the_notice(
 def test_half_of_the_pay_needs_no_hours() -> None:
     """No limit is below it."""
     assert hours_notices({0: _event()}, _terms(), _D(50), _D(100)) == {}
+
+
+_FULL_THEN_HALF = ((date(2026, 4, 1), _D(1)), (date(2026, 4, 8), _D("0.5")))
+_THREE_TERMS = (
+    (date(2026, 4, 1), _D("0.5")),
+    (date(2026, 4, 7), _D(1)),
+    (date(2026, 4, 10), _D("0.25")),
+)
+
+
+@pytest.mark.parametrize(
+    ("changes", "share", "expected"),
+    [
+        (_FULL_THEN_HALF, "0.5", "7"),
+        (_THREE_TERMS, "0.25", "15"),
+    ],
+)
+def test_a_day_before_a_change_has_its_own_hours(
+    changes: tuple[tuple[date, Decimal], ...],
+    share: str,
+    expected: str,
+) -> None:
+    """The week of 6 April, in days of the terms the month ends with.
+
+    Two whole days and three halves are 7 halves; 0.5 and 3 whole days and a
+    quarter are 15 quarters.
+    """
+    week = tuple(date(2026, 4, n) for n in range(6, 13))
+    terms = _terms(share=share, changes=changes)
+    method = DailyDivisorMethod.BY_HOURLY
+
+    assert days_worked(week, terms, method, _D(4)) == _D(expected)
+    assert days_worked(week, terms, method, None) == 5
+
+
+def test_a_month_that_ends_at_full_time_has_the_notice_too() -> None:
+    """The hours of its first days are not known, and cannot be stated."""
+    terms = _terms(part_time=False, changes=_THREE_TERMS)
+
+    (issue,) = hours_notices({0: _event()}, terms, _D(51), _D(100)).values()
+
+    assert issue.message == (
+        "the absences from 2026-04-08 deduct more than half of the pay of a "
+        "part-timer whose hours of each weekday are not stated: the days worked are "
+        "taken as those of the full-time week, all of the same hours; they cannot be "
+        "stated in a month whose weekly hours change"
+    )

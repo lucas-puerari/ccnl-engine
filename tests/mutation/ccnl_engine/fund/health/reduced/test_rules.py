@@ -47,6 +47,9 @@ def _days(hours: int, days: int = 5) -> tuple[Decimal, ...]:
 
 _SHORT_DAYS = WorkPattern(weekday_hours=(Decimal(5), *_days(5, 3)[:6]))
 _EVERY_DAY = WorkPattern(weekday_hours=_days(4))
+_ONE_FULL_DAY = WorkPattern(
+    weekday_hours=tuple(Decimal(h) for h in (8, 4, 4, 2, 2, 0, 0))
+)
 _FULL_DAYS = WorkPattern(weekday_hours=_days(8))
 _SCHOOL_MONTHS = WorkPattern(months=frozenset(set(range(1, 13)) - {7, 8}))
 
@@ -77,6 +80,7 @@ def _employment(hours: int, pattern: WorkPattern | None) -> Employment:
         (2027, 1, _SCHOOL, 40, _FULL_DAYS, "15.00"),
         (2027, 1, None, 20, _SHORT_DAYS, "15.00"),
         (2027, 1, _SCHOOL, 20, _EVERY_DAY, "15.00"),
+        (2027, 1, _SCHOOL, 20, _ONE_FULL_DAY, "15.00"),
     ],
     ids=[
         "before-the-rise",
@@ -87,6 +91,7 @@ def _employment(hours: int, pattern: WorkPattern | None) -> Employment:
         "full-time-by-day",
         "other-canteen",
         "horizontal-by-day",
+        "one-full-day",
     ],
 )
 def test_the_school_canteens_keep_twelve_euro(

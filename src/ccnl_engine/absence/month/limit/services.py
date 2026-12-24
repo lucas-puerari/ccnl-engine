@@ -29,16 +29,16 @@ def _day_of(
     """Return the hours of a day of the worker and what it is paid.
 
     Returns:
-        ``daily_hours`` at his ratio for a CCNL that deducts by the hour; the
-        mean of the days of a vertical part time that states them, at the rate
-        of its hours; otherwise no hours and the daily quota.
+        ``daily_hours`` at his ratio for a CCNL that deducts by the hour and the
+        mean of the days of a vertical part time that states them, both at the
+        rate of an hour; otherwise no hours and the daily quota.
     """
-    quota = day_quota(day_base(day, terms, rules), rules, day)
-    if rules.daily_divisor_method is DailyDivisorMethod.BY_HOURLY:
-        return present(rules.daily_hours) * terms.day_share, quota
     week = own_week(terms)
+    if rules.daily_divisor_method is DailyDivisorMethod.BY_HOURLY:
+        hours = present(rules.daily_hours) * terms.day_share
+        return hours, hours * rate
     if week is None or not terms.vertical:
-        return None, quota
+        return None, day_quota(day_base(day, terms, rules), rules, day)
     hours = sum(week, Decimal(0)) / sum(1 for h in week if h)
     return hours, hours * rate
 

@@ -27,14 +27,27 @@ from ccnl_engine.employment.fact.inputs import WeeklyHours
 from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.employment.fact.inputs import WorkPattern
     from ccnl_engine.period.context.agreement.services import RunContract
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["is_vertical", "part_time_ratio", "with_contract_full_time"]
+__all__ = [
+    "hours_changes",
+    "is_vertical",
+    "part_time_ratio",
+    "with_contract_full_time",
+]
 
 #: Days of the full-time week when the request does not state them.
 _WEEK_DAYS = 5
+
+
+def _ratio(weekly: WeeklyHours | None, full: WeeklyHours | None) -> Decimal | None:
+    if weekly is None or full is None or weekly.value >= full.value:
+        return None
+    return Decimal(weekly.value) / Decimal(full.value)
 
 
 def part_time_ratio(request: PeriodCalculationRequest) -> Decimal | None:
@@ -44,10 +57,26 @@ def part_time_ratio(request: PeriodCalculationRequest) -> Decimal | None:
         The ratio below one, ``None`` for a full-time worker or when either
         hours are not stated.
     """
-    weekly, full = request.weekly_hours, request.full_time_weekly_hours
-    if weekly is None or full is None or weekly.value >= full.value:
-        return None
-    return Decimal(weekly.value) / Decimal(full.value)
+    return _ratio(request.weekly_hours, request.full_time_weekly_hours)
+
+
+def hours_changes(
+    request: PeriodCalculationRequest,
+) -> tuple[tuple[date, Decimal], ...]:
+    """Return the weekly over the full-time hours from each day they change on.
+
+    Returns:
+        The first day of the month and the days of ``month_segments`` with other
+        hours, each with its ratio, one at full time; empty for a month whose
+        hours do not change.
+    """
+    found: list[tuple[date, Decimal]] = []
+    for segment in request.month_segments:
+        hours = segment.weekly_hours
+        share = _ratio(hours, request.full_time_weekly_hours) or Decimal(1)
+        if not found or share != found[-1][1]:
+            found.append((segment.starts_on, share))
+    return tuple(found) if len(found) > 1 else ()
 
 
 def is_vertical(pattern: WorkPattern | None, week_days: int | None) -> bool:

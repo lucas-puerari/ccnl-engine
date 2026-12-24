@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "6945e7ff116768afa0d03db9533825222a4012f6e5cd97439123ba82278247d5",
+      "source_hash": "ca6409530393a7e56ebc722c124c20490cb417772f355b64151f8a562d11ae46",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"

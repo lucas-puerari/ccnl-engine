@@ -59,14 +59,23 @@ def days_worked(
         hours: Hours of one day of the worker, ``None`` to count days alone.
 
     Returns:
-        The hours stated for ``days`` over ``hours``, to the sixth place;
-        the days the divisor counts when either is not known.
+        The hours stated for ``days`` over ``hours``, or in a month whose hours
+        change, where none can be stated, the days at the ratio in force on
+        each, to the sixth place; the days the divisor counts when all have the
+        same hours.
     """
-    week = own_week(terms)
-    if week is None or hours is None:
-        return payable(days, method, terms.full_time_week_days)
-    total = sum((week[day.weekday()] for day in days), Decimal(0))
-    return (total / hours).quantize(_SIXTH_PLACE)
+    full_week = terms.full_time_week_days
+    week, changes = own_week(terms), terms.hours_changes
+    if hours is None or (week is None and not changes):
+        return payable(days, method, full_week)
+    if week is not None:
+        total = sum((week[day.weekday()] for day in days), Decimal(0)) / hours
+        return total.quantize(_SIXTH_PLACE)
+    total = Decimal(0)
+    for day in days:
+        share = next(share for start, share in reversed(changes) if start <= day)
+        total += payable((day,), method, full_week) * share / terms.day_share
+    return total.quantize(_SIXTH_PLACE)
 
 
 def hours_notices(
@@ -91,17 +100,23 @@ def hours_notices(
     """
     first = min(absences)
     rules = verified_rules(terms, absences[first].event_date)
-    if not terms.part_time or own_week(terms) is not None or isinstance(rules, str):
+    part_time = terms.part_time or bool(terms.hours_changes)
+    if not part_time or own_week(terms) is not None or isinstance(rules, str):
         return {}
     by_hour = rules.daily_divisor_method is DailyDivisorMethod.BY_HOURLY
     in_days = any(event.working_days is not None for event in absences.values())
     if (in_days and not by_hour) or deducted * 2 <= pay:
         return {}
+    remedy = (
+        "; they cannot be stated in a month whose weekly hours change"
+        if terms.hours_changes
+        else "; state them in Employment.work_pattern (WorkPattern.weekday_hours)"
+    )
     message = (
         f"the absences from {absences[first].event_date} deduct more than half of "
         "the pay of a part-timer whose hours of each weekday are not stated: the "
         "days worked are taken as those of the full-time week, all of the same "
-        "hours; state them in Employment.work_pattern (WorkPattern.weekday_hours)"
+        f"hours{remedy}"
     )
     issue = CalculationIssue(
         code=DAY_HOURS_TAKEN_AS_EVEN,

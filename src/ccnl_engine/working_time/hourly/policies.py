@@ -100,6 +100,7 @@ class HourlyTerms:
         tfs: Whether the worker is under the TFS, without a TFR.
         part_time, apprentice: Whether the employment is one.
         day_share: Weekly hours of a part-timer over the full-time ones, else 1.
+        hours_changes: The same from each day the hours change on, if they do.
         pattern: Hours of each weekday and months worked, when stated.
         vertical: Whether they are of a vertical or mixed part time, whose day
             is not one of the days of the full-time month.
@@ -124,6 +125,7 @@ class HourlyTerms:
     part_time: bool = False
     vertical: bool = False
     day_share: Decimal = Decimal(1)
+    hours_changes: tuple[tuple[date, Decimal], ...] = ()
     pattern: WorkPattern | None = None
     apprentice: bool = False
     work_province: str | None = None

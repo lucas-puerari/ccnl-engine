@@ -15,7 +15,6 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Mapping
@@ -42,12 +41,9 @@ def day_quota(base: HourlyBase, rules: AbsenceRules, day: date) -> Decimal:
         day: A day of the month.
 
     Returns:
-        The daily quota, ``daily_hours`` at the hourly one for a CCNL that
-        deducts by the hour: the pay of a part-timer has them at his ratio.
+        The daily quota of a CCNL that deducts by the day.
     """
     method = rules.daily_divisor_method
-    if method is DailyDivisorMethod.BY_HOURLY:
-        return base.monthly / base.divisor * present(rules.daily_hours)
     if method is DailyDivisorMethod.BY_MONTH_HOURS:
         return base.monthly / month_working_days(day)
     return base.monthly / DAILY_DIVISORS[method]
