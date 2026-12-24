@@ -36,9 +36,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Limits of this contract** | absence, base_salary, disability_permits, gender_violence_leave, maternity_leave, parental_leave, paternity_leave, sickness |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+8 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 69 verified / 26 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 78 verified / 26 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:holiday_compensatory_rest], bands[3:day_shift], bands[4:night_shift], travel.<br>Left out: none.sunday: skipped; none.rest_day: skipped. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 53 cc. 4 and 9 (PDF pp. 80-81): the pay of the indemnity in lieu of notice, against arts. 2118 and 2121 c.c. and art. 2 c. 2 D.Lgs. 165/2001 (Normattiva). | corrected | The provenance did not say why the run pays the rateo of the 13th, which c. 9 does not name. The amount stays and the reason is written; the reading is worker-favourable and open to the opposite one, that 'retribuzione fissa' is the monthly pay alone. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Fixed monthly pay the file left out: CCNL 2.11.2022 arts. 24, 26-27, 31-33, 38, 92-93, 99, 106, 108-109, 111 and Tabelle H-K; CCNL 27.10.2025 arts. 2 c. 6, 22-23, 59-61; the RGS table of the advance of 2025; L. 207/2024 art. 1 c. 128 on Normattiva. | corrected | The professionisti had no base assignment allowance (1,000 a year), assistenti, operatori and supporto no qualification allowance (71.53 and 9.55 a month), no profile its specific allowance (Tabella J), the elevata qualificazione no position allowance (10,000 a year) and nobody the statutory advance (1% from July 2025).<br>The shift allowance of 2.07 started on 27 October 2025 instead of 1 January 2023.<br>The role infermiere of OPERATORI and ASSISTENTI held the puericultrice too, whose specific allowance is another. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Clauses of the census read against the two signed texts: CCNL 27.10.2025 arts. 12, 25, 27, 31, 35, 40-45, 51, 53, 57, 59-60, 67-68; CCNL 2.11.2022 arts. 19, 26, 47-48, 50-55, 62, 75, 84, 91-92 and Tabella E. | corrected | A day of parental leave by the hour was 6 hours for every worker: on a five-day week it is 7 hours and 12 minutes (art. 45 c. 4).<br>A work injury had the statutory pay alone (the 60% of the waiting days, nothing after them) in place of the whole pay (art. 42 c. 1).<br>The file held no notice for a resignation, no standby pay, no supplementary hours, no ferie accrual, and refused the overtime and the strike of a worker with a differenziale.<br>The overtime was paid to the elevata qualificazione too, whose position allowance absorbs it (art. 26 c. 9). It was paid to the holders of an incarico di elevata complessità as well, over the 5,000 a year that absorb it (CCNL 27.10.2025 art. 23 c. 6). |
 
 ## Salary table
 
@@ -97,6 +98,55 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `base_salary` applies; from 2025-01-01.
 
     **Remediation:** Model the 2025-2027 increases once the ipotesi is certified and signed.
+
+!!! warning "sanita-aran/maternity_paid_by_ente · maternity_leave · impact yes · open"
+    MATERNITY LEAVE. The ente pays the whole pay with every contribution (CCNL 27.10.2025 art. 44 c. 2, PDF p. 64). The run pays the INPS indemnity of the private sector, free of contributions: a nurse on leave for the whole of March 2026 has 2,070.18 in place of 2,298.21.
+
+    **Applies when:** `maternity_leave` applies.
+
+    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
+
+!!! warning "sanita-aran/paternity_paid_by_ente · paternity_leave · impact yes · open"
+    PATERNITY LEAVE. The ente pays the whole pay with every contribution (CCNL 27.10.2025 art. 44 c. 2, PDF p. 64). The run pays the INPS indemnity, free of contributions: five days of a nurse have 417.38 in place of 441.95.
+
+    **Applies when:** `paternity_leave` applies.
+
+    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
+
+!!! warning "sanita-aran/parental_paid_by_ente · parental_leave · impact yes · open"
+    PARENTAL LEAVE. The first thirty days have the whole pay (CCNL 27.10.2025 art. 44 c. 3, PDF p. 64), paid by the ente with every contribution. The run pays the INPS indemnity, free of contributions: the first week of a nurse has 333.90 in place of 441.95. The later days are paid as an INPS indemnity too.
+
+    **Applies when:** `parental_leave` applies.
+
+    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
+
+!!! warning "sanita-aran/violence_leave_paid_by_ente · gender_violence_leave · impact yes · open"
+    LEAVE OF THE VICTIMS OF VIOLENCE. The pay is that of the maternity leave (CCNL 2.11.2022 art. 53 c. 3, PDF p. 77), paid by the ente with every contribution. The run pays the INPS indemnity, free of contributions: five days of a nurse have 417.38 in place of 441.95.
+
+    **Applies when:** `gender_violence_leave` applies.
+
+    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
+
+!!! warning "sanita-aran/disability_permits_paid_by_ente · disability_permits · impact yes · open"
+    PERMITS OF L. 104/1992. The three days a month are paid by the ente (CCNL 27.10.2025 art. 39 c. 1, PDF p. 57), with every contribution. The run pays them as an INPS indemnity: the gross is right, but no contribution is withheld, and three days of a nurse have 18.59 of net too much.
+
+    **Applies when:** `disability_permits` applies.
+
+    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
+
+!!! warning "sanita-aran/child_sickness_deducted · absence · impact yes · open"
+    SICKNESS OF A CHILD. Thirty days a year up to the third year of the child have the whole pay (CCNL 27.10.2025 art. 44 c. 4, PDF p. 64). An AbsenceEvent of reason child_sickness is deducted as an unpaid absence: a week of a nurse loses 399.34 that is due. Without the reason the run cannot tell it from an unpaid absence.
+
+    **Applies when:** `absence` applies; the run takes the engine code path.
+
+    **Remediation:** Allow an absence reason the employer pays in full, and list child_sickness with it.
+
+!!! warning "sanita-aran/life_saving_therapy_counted · sickness · impact yes · open"
+    LIFE-SAVING THERAPY. The days of the therapies, of the hospital stays and of their side effects are out of the comporto and have the whole pay (CCNL 27.10.2025 art. 41 cc. 1 and 3, PDF pp. 61-62). The run counts them as sickness: past the ninth month a nurse has 229.82 a month less, past the twelfth 1,149.10 less. In the first nine months, when every day is paid in full, the pay is right.
+
+    **Applies when:** `sickness` applies; the run takes the engine code path.
+
+    **Remediation:** Pay in full the days stated as treatment days, and leave them out of the count.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
@@ -263,7 +313,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     PENSION FUND. Perseo Sirio (1% + 1% of the retribuzione utile ai fini del TFR). Enrolment is a fact: the silenzio-assenso of the hires from 2 January 2019 (accordo ARAN 16/09/2021) is not inferred, nor the three months a fixed term needs to enrol. The TFR conferred stays a notional INPS accrual.
     
-    SALARY TABLES: 1.1.2023-31.12.2023 CCNL 2.11.2022 Tabella D (new classification from 1.1.2023; elevata qualificazione art. 100: 35,000 a year with the tredicesima); from 1.1.2024 CCNL 27.10.2025 Tabella 2a. Monthly = annual / 12, the tredicesima paid apart. The old categories of November and December 2022 and the anticipation increments are not modelled. Overtime hourly base: art. 47 c. 7 counts the retribuzione base with the rateo of tredicesima over 156; the run takes the hourly rate the caller states.
+    SALARY TABLES: 1.1.2023-31.12.2023 CCNL 2.11.2022 Tabella D (new classification from 1.1.2023; elevata qualificazione art. 100: 35,000 a year with the tredicesima); from 1.1.2024 CCNL 27.10.2025 Tabella 2a. Monthly = annual / 12, the tredicesima paid apart. The old categories of November and December 2022 and the anticipation increments are not modelled. Overtime hourly base: the retribuzione base (tabellare and differenziali) with the rateo of tredicesima over 156 (art. 47 c. 7).
     
 
 ## Raw data
