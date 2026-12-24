@@ -2235,7 +2235,6 @@
         "CONTINGENZA",
         "its"
       ],
-      "rate_individual": true,
       "employee_rate": {
         "periods": [
           {

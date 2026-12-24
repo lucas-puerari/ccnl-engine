@@ -66,11 +66,12 @@ def test_the_funds_read_the_actual_pay(
     assert paid["sanedil_er"] == Decimal("13.62")
 
 
-def test_a_cassa_on_the_minimum_pay_leaves_the_superminimo_out() -> None:
-    """Bari publishes "Retribuzioni orarie minime utili" for its contributions."""
-    without = building_payslip(_WORKER, hours=176, province="IT-BA")
+@pytest.mark.parametrize("province", ["IT-BA", "IT-VI"])
+def test_a_cassa_on_the_minimum_pay_leaves_the_superminimo_out(province: str) -> None:
+    """Bari: "Retribuzioni orarie minime utili"; Vicenza: "paga base"."""
+    without = building_payslip(_WORKER, hours=176, province=province)
     with_it = building_payslip(
-        _WORKER, hours=176, province="IT-BA", individual=_element("superminimo", "200")
+        _WORKER, hours=176, province=province, individual=_element("superminimo", "200")
     )
     shares = [
         next(
