@@ -149,6 +149,27 @@ def test_the_permits_left_at_the_end() -> None:
     assert _leave(result)["rol"] == Decimal("540.71")
 
 
+def test_the_leave_left_is_out_of_the_tfr() -> None:
+    """Art. 72 lists its pay "esclusivamente": the quota falls by the 0.50%.
+
+    Four of the five twelfths of 983.12 and 540.71 are 1,219.06, in the INPS
+    base alone: 6.10.
+    """
+    period = EmploymentPeriod(_HIRED, _END)
+    none, left = (
+        sum(
+            (e.amount for e in run.ledger_entries if e.account == "tfr_accrual"),
+            Decimal(0),
+        )
+        for run in (
+            _run(5, period=period, left=_four_months(0, 0)),
+            _run(5, period=period, left=_four_months(20, 88)),
+        )
+    )
+
+    assert none - left == Decimal("6.10")
+
+
 def test_a_part_time_worker_has_half_the_pay_of_a_day() -> None:
     """Twenty hours of forty: the same days at half the pay, half the hours."""
     result = _run(

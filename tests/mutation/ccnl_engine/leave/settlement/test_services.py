@@ -77,19 +77,27 @@ def _account(*, exact: bool = True, known: bool = True) -> LeaveAccount:
 
 
 @pytest.mark.parametrize(
-    ("ferie_in_tfr", "expected"),
+    ("ferie_in_tfr", "permits_in_tfr", "expected"),
     [
-        (None, Decimal("913.65")),
-        (True, Decimal("913.65")),
-        (False, Decimal("113.25")),
+        (None, None, Decimal("913.65")),
+        (True, True, Decimal("913.65")),
+        (False, None, Decimal("113.25")),
+        (None, False, Decimal("800.40")),
+        (False, False, Decimal(0)),
     ],
 )
-def test_the_ccnl_may_leave_the_ferie_out_of_the_tfr(
-    ferie_in_tfr: bool | None, expected: Decimal
+def test_the_ccnl_may_leave_the_leave_out_of_the_tfr(
+    ferie_in_tfr: bool | None, permits_in_tfr: bool | None, expected: Decimal
 ) -> None:
-    """Commercio art. 253: 913.65 less the 800.40 of the ferie; the permits stay."""
+    """Commercio art. 253: 913.65 less the 800.40 of the ferie; the permits stay.
+
+    ANCE impiegati art. 72 leaves both out.
+    """
     termination = LeaveTermination(
-        ferie_divisor=Decimal(26), permits_hourly=True, ferie_in_tfr=ferie_in_tfr
+        ferie_divisor=Decimal(26),
+        permits_hourly=True,
+        ferie_in_tfr=ferie_in_tfr,
+        permits_in_tfr=permits_in_tfr,
     )
     rules = _RULES.model_copy(update={"termination": termination})
 

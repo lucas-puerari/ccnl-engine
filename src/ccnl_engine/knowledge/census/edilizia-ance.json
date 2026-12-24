@@ -2250,10 +2250,13 @@
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
-      "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Art. 110-bis Sanedil; verify scope and amount against the signed text and a worked payslip.",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_sanedil.py::test_the_operaio_share_and_its_solidarity",
+        "tests/mutation/ccnl_engine/fund/health/test_sanedil.py::test_the_floor_of_120_hours"
+      ],
+      "remediation": "Recheck the linked tests against art. 110-bis and the verbale of 18 July 2018 when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2349,11 +2352,14 @@
         "section": "Art. 110-bis employer SANEDIL contribution operai_2025"
       },
       "discriminant": "Art. 110-bis employer SANEDIL contribution operai_2025",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine and exact pytest node ID before changing state.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_sanedil.py::test_the_operaio_share_and_its_solidarity",
+        "tests/mutation/ccnl_engine/fund/health/test_sanedil.py::test_the_floor_of_120_hours"
+      ],
+      "remediation": "Recheck the linked tests against art. 110-bis and the verbale of 18 July 2018 when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -3614,10 +3620,15 @@
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.contractual_fund_contribution",
-      "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Art. 97 contributo Prevedi; verify scope and amount against the signed text and a worked payslip.",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_b[edilizia-ance-1-52]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_b[edilizia-ance-2-61]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_b[edilizia-ance-3-68]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_b[edilizia-ance-4-73]"
+      ],
+      "remediation": "Recheck the linked tests against table B of the accord of 4 July 2025 when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -3913,11 +3924,13 @@
         "section": "Allegato 48"
       },
       "discriminant": "Date, employee class, work duration and local eligibility as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine; implement applicable benefit and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.contractual_fund_contribution.deferral",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_operai_pay_the_first_months_on_their_hours"
+      ],
+      "remediation": "Recheck the linked tests against the accord of 4 July 2025 and its addendum (Allegato 48, PDF pp. 328-329) when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -3933,11 +3946,13 @@
         "section": "Allegato 48"
       },
       "discriminant": "Date, employee class, work duration and local eligibility as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine; implement applicable benefit and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.contractual_fund_contribution.deferral",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_operai_pay_the_first_months_on_their_hours"
+      ],
+      "remediation": "Recheck the linked tests against the accord of 4 July 2025 and its addendum (Allegato 48, PDF pp. 328-329) when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4053,11 +4068,15 @@
         "section": "Allegato 48"
       },
       "discriminant": "Date, employee class, work duration and local eligibility as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine; implement applicable benefit and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.contractual_fund_contribution.deferral",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_sum_of_the_operai_goes_to_the_cassa_net",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_sum_of_the_operai_needs_the_hours[earlier-hours]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_sum_of_the_operai_needs_the_hours[hours-of-the-month]"
+      ],
+      "remediation": "Recheck the linked tests against the accord of 4 July 2025 and its addendum (Allegato 48, PDF pp. 328-329) when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],

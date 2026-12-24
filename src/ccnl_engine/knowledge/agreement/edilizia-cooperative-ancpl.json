@@ -645,6 +645,27 @@
         "findings": [
           "The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-cooperative-ancpl-sanedil",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Sanedil: rate, base, minimum hours and start for operai and impiegati.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+            "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+          }
+        ],
+        "findings": [
+          "The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati."
+        ]
       }
     ]
   },
@@ -1245,7 +1266,118 @@
           }
         }
       ]
-    }
+    },
+    "health_funds": [
+      {
+        "code": "sanedil",
+        "description": "Sanedil, fondo nazionale di assistenza sanitaria integrativa del settore edile: operai (verbale 18 luglio 2018)",
+        "categories": [
+          "operaio"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "its"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-01-01",
+                "valid_until": null,
+                "value": "0.0060"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.10",
+        "default_paid": true,
+        "minimum_hours": "120",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "verbale-accordo-edilizia-2018-07-18-fillea",
+              "title": "Verbale di accordo del 18 luglio 2018 di rinnovo del CCNL edilizia industria e cooperative, Allegato 1 Protocollo per il rilancio del settore (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+              "published_on": "2018-07-18",
+              "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+            },
+            "page": "10",
+            "section": "Allegato 1, Fondo Sanitario",
+            "quote": "Le parti concordano che il Fondo sarà alimentato da un contributo a carico del datore di lavoro e a favore degli operai iscritti alle Casse Edili pari allo 0,60%, da versare su un minimo di 120 ore, sulle seguenti voci retributive: minimo; contingenza; edr; its; da versarsi in Cassa Edile, con le seguenti decorrenze: 0,35% dal 1° ottobre 2018; 0,60% complessivo (0,25% più 0,35%) dal 1° gennaio 2019."
+          },
+          "transformation": "Employer share 0.60% of the minimo, the ex contingenza, the EDR and the provincial indennità territoriale di settore of the hours paid, on at least 120 hours a month (below them, 120 hours of the full-time hourly elements: the accord states the floor without exceptions, so it holds in a month of absences and for a part-timer too; the rules of a Cassa Edile on justified absences are not read). No worker share. INPS solidarity 10% on the employer share (L. 166/1991 art. 9-bis, Sanedil named by Assimpredil ANCE). The accord makes it 'obbligatorio per tutte le imprese iscritte alle Casse Edili': paid by default with a non-blocking notice, and left out when the employer states EmployerProfile.contractual_funds without it (a Cassa Edile that collects it in its own rate), by the general criterion of 2026-12-06.",
+          "note": "The provincial element of the base (indennità territoriale di settore) enters it when the employer states it as a second-level element with the code its: no provincial table of this CCNL is in the bundle, and without it the contribution is on the national elements alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T18:30:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T18:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-sanedil"
+          }
+        }
+      },
+      {
+        "code": "sanedil",
+        "description": "Sanedil, fondo nazionale di assistenza sanitaria integrativa del settore edile: impiegati (verbale 18 luglio 2018)",
+        "categories": [
+          "impiegato",
+          "quadro"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "premio_produzione"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-10-01",
+                "valid_until": null,
+                "value": "0.0026"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "solidarity_rate": "0.10",
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "verbale-accordo-edilizia-2018-07-18-fillea",
+              "title": "Verbale di accordo del 18 luglio 2018 di rinnovo del CCNL edilizia industria e cooperative, Allegato 1 Protocollo per il rilancio del settore (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+              "published_on": "2018-07-18",
+              "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+            },
+            "page": "11",
+            "section": "Allegato 1, Fondo Sanitario",
+            "quote": "Per gli impiegati, la contribuzione è fissata nello 0,26% sulle seguenti voci retributive: minimo; contingenza; edr; premio di produzione; da versarsi dal 1° ottobre 2018. Le imprese potranno, a loro discrezione, versare detta contribuzione afferente gli impiegati o tramite Casse Edili o direttamente al Fondo sanitario."
+          },
+          "transformation": "Employer share 0.26% of the minimo, the ex contingenza, the EDR and the provincial premio di produzione of the run, on the tredicesima and the quattordicesima too, which pay the same elements (maintainer decision of 2026-12-07, general criterion: worker-favourable reading, the accord names the elements and no number of payments). No worker share. INPS solidarity 10% on the employer share (L. 166/1991 art. 9-bis, Sanedil named by Assimpredil ANCE). Paid by default with a non-blocking notice, and left out when the employer states EmployerProfile.contractual_funds without it, by the general criterion of 2026-12-06.",
+          "note": "The provincial element of the base (premio di produzione) enters it when the employer states it as a second-level element with the code premio_produzione: no provincial table of this CCNL is in the bundle, and without it the contribution is on the national elements alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T18:30:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T18:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-sanedil"
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -3482,7 +3614,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "278a0aaf8c7ccb70fa34e6160e1072b530cc478d86083fb2a31c8669ca65ec45",
+    "source_hash": "4ba7bde520cb39b2a774945ba0762adaec295aafb6bd8342e32b455f583905b0",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

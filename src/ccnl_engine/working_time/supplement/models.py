@@ -154,6 +154,11 @@ class SupplementBand(BaseModel):
             others than those of :attr:`TimeSupplements.hourly_base_method`
             (Pubblici Esercizi art. 130: paga base and contingenza only);
             ``None`` for the hourly base of the CCNL.
+        base_excluded: Allowances its hourly base leaves out, in place of
+            :attr:`TimeSupplements.hourly_base_excluded`, when the CCNL lists
+            other elements for it (Edilizia ANCE art. 43: the Saturday 8% on
+            the elements 1-5, 7 and 8 of art. 44, art. 54 on 1-5, 8 and 9);
+            ``None`` for those of the CCNL.
         hours_paid_apart: ``True`` when the CCNL also pays the hours
             themselves on top of the monthly pay ("oltre alla normale
             retribuzione, quella per le ore"), ``False`` when the monthly pay
@@ -210,6 +215,7 @@ class SupplementBand(BaseModel):
     shift_divisor: int | None = Field(default=None, ge=1)
     per_day: bool = False
     base: HourlyBaseMethod | None = None
+    base_excluded: tuple[str, ...] | None = None
     hours_paid_apart: bool | None
     service: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_]*$")
     role: str | None = None

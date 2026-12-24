@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 92 verified / 23 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 93 verified / 23 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -103,6 +103,8 @@ fessionalizzante è quello di un livello inferiore a quello della categoria per 
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 67, Trattamento in caso di infortunio o di malattia professionale; art. 66 (pp. 51-52) (PDF p. 52, page image), on the pay of a work injury. | corrected | The file had no injury rule: the run paid the waiting days at the 60% of the law and no top-up.<br>Art. 67 gives the treatment of art. 66 and, past its months, 50% to the recovery.<br>Art. 67 calls it an 'integrazione' of the INAIL indemnity and names no advance. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The maternity top-up: Art. 81 - Tutela della maternità e della paternità, PDF p. 73 (page image). | corrected | The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Arts. 43-bis, 44, 49, 62, 72, 75, 78 and 90 of the testo coordinato of 2025, on the page images for the amounts (PDF pp. 42-44 and 50). | corrected | The 88 hours of permits of art. 43-bis were missing: neither the hours left on 30 June nor those left at the end were paid.<br>The ferie left at the end of the employment were not paid.<br>The scatto of the 4th category was 8.20: the text has 8.22.<br>Added: the 150 hours of study and the union dues of a delegation. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The accord of 4 July 2025 on the Prevedi contribution, tables A and B on the page images, and the addendum of 15 July 2025. | corrected | The accord starts from the hires of 1 October 2025; a fixed term of up to three months of a worker hired before owed the contribution and paid none.<br>A permanent hire paid the contribution from the first month instead of the fourth, and the sum at the end of an employment of up to three months was not paid.<br>The indemnity of the permits left entered the TFR base: art. 72 does not list it. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Arts. 43, 43-bis, 54, 61 and 78 of the testo coordinato signed on 24 March 2026 (PDF pp. 42-43, 46, 49-50 and 68-70): hours, overtime, night, holidays and part time. | corrected | The 8% of the Saturday of a week on six days (art. 43) was missing. |
 
 ## Salary table
 

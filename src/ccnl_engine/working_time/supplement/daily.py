@@ -127,7 +127,12 @@ def day_pay(
             f"which the band {band.code} paid per day is not derived from",
         )
     base = terms.base(
-        day, field, feature, band.base, supplement=not band.premium_on_actual_pay
+        day,
+        field,
+        feature,
+        band.base,
+        excluded=band.base_excluded,
+        supplement=not band.premium_on_actual_pay,
     )
     if base.direct:
         reject_underived(

@@ -15,22 +15,25 @@ the clause gives no rule for pays the full amount and traverses
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from datetime import timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.decision.models import (
-    CalculationIssue,
-    CalculationStatus,
-    IssueCause,
-)
 from ccnl_engine.employment.inputs import Apprentice
+from ccnl_engine.fund.contractual.deferral.rules import deferred_ratei, new_hire
+from ccnl_engine.fund.contractual.models import (
+    CATEGORY_UNKNOWN,
+    EARLIER_HOURS_UNKNOWN,
+    FEATURE,
+    HOURS_UNKNOWN,
+    UNCOVERED,
+    ContractualRun,
+)
 from ccnl_engine.fund.contractual.policies import (
     contributing,
     not_permanent,
-    short_fixed_term,
     worked_days,
 )
 from ccnl_engine.fund.universal.rules import (
@@ -44,6 +47,7 @@ from ccnl_engine.run.models import RunKind
 if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.capability.rule.services import Rule
+    from ccnl_engine.fund.contractual.deferral.rules import NewHire
     from ccnl_engine.fund.models import (
         ContractualFundContribution,
     )
@@ -59,70 +63,13 @@ __all__ = [
 
 _ZERO = Decimal(0)
 _TWELVE = Decimal(12)
+_ONE = Decimal(1)
 _EURO = Decimal(1)
 _DAY = timedelta(days=1)
 #: Variant of the CCNL limitation a partial month or part time traverses.
 PARTIAL_VARIANT = "contractual_fund_partial"
 _PAYING_KINDS = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
 _EXTRA_KINDS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
-_FEATURE = "pension_fund_contribution"
-_CATEGORY_UNKNOWN = CalculationIssue(
-    code="contractual_fund_category_unknown",
-    capability=_FEATURE,
-    message=(
-        "the contractual fund contribution of the CCNL depends on the worker "
-        "category, which the level leaves open: the amounts shown leave it "
-        "out; state Employment.category"
-    ),
-    status=CalculationStatus.INCOMPLETE,
-    fact="category",
-)
-_HOURS_UNKNOWN = CalculationIssue(
-    code="contractual_fund_hours_unknown",
-    capability=_FEATURE,
-    message=(
-        "the contractual fund contribution of an operaio is an amount per "
-        "ordinary hour worked, which the run does not state: the amounts "
-        "shown leave it out; state PeriodFacts.ordinary_hours_worked"
-    ),
-    status=CalculationStatus.INCOMPLETE,
-    fact="ordinary_hours_worked",
-)
-_UNCOVERED = CalculationIssue(
-    code="contractual_fund_not_computed",
-    capability=_FEATURE,
-    message=(
-        "the CCNL owes its fund a contractual contribution for this worker "
-        "that the engine does not compute (e.g. the Prevedi amount per hour "
-        "worked of an operaio): the amounts shown leave it out"
-    ),
-    status=CalculationStatus.INCOMPLETE,
-    cause=IssueCause.RULE,
-)
-
-
-@dataclass(frozen=True)
-class ContractualRun:
-    """Contractual contribution of one run.
-
-    Attributes:
-        amount: Amount the run owes.
-        series: Amount series of the clause the run read, if any.
-        key: Key of ``series`` in the clause (``5``, ``apprentice``,
-            ``hourly[2]``...).
-        paths: Limitation paths the run traversed.
-        issue: Missing fact that leaves the amount out, if any.
-        not_enrolled: Series of the amount added for a worker not enrolled
-            voluntarily, when the run read it.
-    """
-
-    amount: Decimal = _ZERO
-    series: TimeSeries | None = None
-    paths: frozenset[str] = frozenset()
-    key: str = ""
-    issue: CalculationIssue | None = None
-    not_enrolled: TimeSeries | None = None
-
 
 _NONE = ContractualRun()
 
@@ -147,14 +94,15 @@ def _by_category(
 ) -> ContractualRun:
     category = ctx.worker_category
     if spec.categories is not None and category is None:
-        return ContractualRun(issue=_CATEGORY_UNKNOWN)
-    if short_fixed_term(spec, ctx) or not_permanent(spec, ctx):
+        return ContractualRun(issue=CATEGORY_UNKNOWN)
+    hire = new_hire(ctx)
+    if not_permanent(spec, ctx) or (hire is not None and hire.waiting):
         return _NONE
     if category in (spec.hourly_categories or ()):
-        return _NONE if extra else _hourly(spec, ctx)
+        return _NONE if extra else _hourly(spec, ctx, hire)
     if spec.categories and category not in spec.categories:
-        return ContractualRun(issue=_UNCOVERED)
-    return _by_month(spec, ctx, extra=extra)
+        return ContractualRun(issue=UNCOVERED)
+    return _by_month(spec, ctx, hire, extra=extra)
 
 
 def _universal(ctx: RunContext, *, extra: bool) -> ContractualRun:
@@ -166,29 +114,40 @@ def _universal(ctx: RunContext, *, extra: bool) -> ContractualRun:
 
 
 def _by_month(
-    spec: ContractualFundContribution, ctx: RunContext, *, extra: bool
+    spec: ContractualFundContribution,
+    ctx: RunContext,
+    hire: NewHire | None,
+    *,
+    extra: bool,
 ) -> ContractualRun:
     """Return the monthly amount of the level, or the ratei of an extra month.
+
+    The fourth month of a new hire adds the first three, and the ratei of the
+    extra months paid in them.
 
     Returns:
         The amount, an issue when the level has none.
     """
     key, series = _series(spec, ctx)
     if series is None:
-        return ContractualRun(issue=_UNCOVERED)
+        return ContractualRun(issue=UNCOVERED)
     added = spec.not_enrolled_monthly
     if contributing(ctx.request.pension_fund):
         added = None
-    with rule_scope(ruleset=ctx.contract.ccnl.meta.ccnl_id, feature=_FEATURE):
+    with rule_scope(ruleset=ctx.contract.ccnl.meta.ccnl_id, feature=FEATURE):
         day = ctx.contract.tctx.competence
         monthly = series.value_at(day)
         monthly += _ZERO if added is None else added.value_at(day)
+    monthly = _part_time(spec, ctx, monthly)
     if extra:
         months = _ZERO if ctx.accrual is None else Decimal(ctx.accrual.months)
         amount = money(monthly * months / _TWELVE)
         return ContractualRun(amount, series, key=key, not_enrolled=added)
     read = ContractualRun(series=series, key=key, not_enrolled=added)
     run = _monthly(spec, ctx, monthly, read)
+    if hire is not None and hire.catches_up:
+        ratei = money(monthly * deferred_ratei(ctx) / _TWELVE)
+        run = replace(run, amount=run.amount + monthly * hire.rule.months + ratei)
     if not spec.extra_months:
         return run
     # The ratei of the extra months settled at termination owe the amount
@@ -200,12 +159,15 @@ def _by_month(
     return replace(run, amount=run.amount + settled)
 
 
-def _hourly(spec: ContractualFundContribution, ctx: RunContext) -> ContractualRun:
+def _hourly(
+    spec: ContractualFundContribution, ctx: RunContext, hire: NewHire | None
+) -> ContractualRun:
     """Return the amount per ordinary hour worked of an hourly category.
 
     CNCE vademecum: "dovrà essere calcolato [...] con esclusivo riferimento
     [...] alle ore ordinarie effettivamente lavorate", the monthly amount
-    "arrotondato all'euro".
+    "arrotondato all'euro".  The fourth month of a new hire adds the amount
+    of each earlier one, on ``PeriodFacts.earlier_ordinary_hours``.
 
     Returns:
         The amount rounded to the euro, an issue without the hours or the
@@ -218,12 +180,20 @@ def _hourly(spec: ContractualFundContribution, ctx: RunContext) -> ContractualRu
         key, series = "hourly[apprentice]", spec.apprentice_hourly
     hours = ctx.request.ordinary_hours_worked
     if series is None:
-        return ContractualRun(issue=_UNCOVERED)
+        return ContractualRun(issue=UNCOVERED)
     if hours is None:
-        return ContractualRun(series=series, issue=_HOURS_UNKNOWN, key=key)
-    with rule_scope(ruleset=ctx.contract.ccnl.meta.ccnl_id, feature=_FEATURE):
+        return ContractualRun(series=series, issue=HOURS_UNKNOWN, key=key)
+    with rule_scope(ruleset=ctx.contract.ccnl.meta.ccnl_id, feature=FEATURE):
         rate = series.value_at(ctx.contract.tctx.competence)
-    amount = (rate * hours.value).quantize(_EURO, rounding=ROUND_HALF_UP)
+    paid = [hours.value]
+    if hire is not None and hire.catches_up:
+        earlier = ctx.request.earlier_ordinary_hours
+        if earlier is None:
+            return ContractualRun(series=series, issue=EARLIER_HOURS_UNKNOWN, key=key)
+        paid += earlier
+    amount = sum(
+        ((rate * h).quantize(_EURO, rounding=ROUND_HALF_UP) for h in paid), _ZERO
+    )
     return ContractualRun(amount, series, key=key)
 
 
@@ -263,9 +233,21 @@ def _monthly(
     paths = frozenset(
         {f"{ctx.contract.ccnl.meta.ccnl_id}/{PARTIAL_VARIANT}"} if unruled else ()
     )
-    if part_time and spec.part_time_proportional and hours and full:
-        monthly = money(monthly * hours.value / full.value)
     return replace(read, amount=monthly, paths=paths)
+
+
+def _part_time(
+    spec: ContractualFundContribution, ctx: RunContext, monthly: Decimal
+) -> Decimal:
+    """Return the monthly amount in proportion to the weekly hours.
+
+    Returns:
+        ``monthly`` of a full time and of a clause without the proportion.
+    """
+    hours, full = ctx.request.weekly_hours, ctx.request.full_time_weekly_hours
+    if not spec.part_time_proportional or hours is None or full is None:
+        return monthly
+    return money(monthly * min(hours.value / full.value, _ONE))
 
 
 def contractual_paths(ctx: RunContext) -> frozenset[str]:

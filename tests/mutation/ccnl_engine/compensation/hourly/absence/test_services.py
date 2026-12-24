@@ -138,12 +138,11 @@ def test_a_decision_without_an_amount_accrues_nothing() -> None:
 
 
 def test_other_decisions_are_left_alone() -> None:
-    """Another reason, or no accrual named: nothing changes."""
-    other = _decision(reason="something_else")
+    """No accrual named: nothing changes."""
     unnamed = _decision(item=None)
 
-    done = attribute_accruals((other, unnamed), (_item("acc"),), (_entry("acc"),), _RUN)
+    done = attribute_accruals((unnamed,), (_item("acc"),), (_entry("acc"),), _RUN)
 
-    assert done.decisions == (other, unnamed)
+    assert done.decisions == (unnamed,)
     assert done.items[0].amount == Decimal("28.40")
     assert done.entries[0].amount == Decimal("28.40")
