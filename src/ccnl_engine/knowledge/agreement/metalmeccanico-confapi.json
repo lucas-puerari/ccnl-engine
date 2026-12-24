@@ -4237,7 +4237,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "9b7642f6c897299ada55a9803fbdc6195facd475d2503bae325c942dc961db4f",
+    "source_hash": "2960faeb2d28f741dcccb6851b572e45d7a21a81793697dea1c795da1525eb0f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4881,6 +4881,138 @@
               "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
             }
           }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del part-time fino a 40 ore settimanali: 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "34",
+              "section": "Art. 4 B) - Lavoro a tempo parziale, Lavoro supplementare e straordinario",
+              "quote": "il lavoro supplementare è consentito fino al raggiungimento delle 40 ore settimanali e per una quantità annua non superiore al 50% della normale prestazione annua a tempo parziale ed è compensato con una maggiorazione onnicomprensiva del 10% da computare sugli elementi utili al calcolo delle maggiorazioni per lavoro straordinario, notturno e festivo. Per le prestazioni eccedenti tale limite annuo la maggiorazione onnicomprensiva sarà pari al 20%."
+            },
+            "transformation": "The hour is that of art. 29, over 173. Past the 40 hours, and for a vertical part time of 40 hours a week, the overtime of art. 29. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T15:19:14Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T15:19:14Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part-time, ore spostate per clausola elastica: 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "33-34",
+              "section": "Art. 4 B) - Lavoro a tempo parziale, Clausole elastiche",
+              "quote": "Nel caso di variazione della collocazione temporale della prestazione al lavoratore sarà corrisposta per le ore oggetto di modifica una maggiorazione della retribuzione nella misura onnicomprensiva pari al 10% da computare su gli elementi utili al calcolo delle maggiorazioni per lavoro straordinario, notturno e festivo."
+            },
+            "transformation": "The hours moved to another time are already in the pay: the band pays the 10% only. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T15:19:14Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T15:19:14Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Part-time, ore in aumento per clausola elastica: 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "34",
+              "section": "Art. 4 B) - Lavoro a tempo parziale, Clausole elastiche",
+              "quote": "per le ore di lavoro prestate in aumento dovrà essere corrisposta una maggiorazione della retribuzione nella misura onnicomprensiva pari al 15% da computare su gli elementi utili al calcolo delle maggiorazioni per lavoro straordinario, notturno e festivo."
+            },
+            "transformation": "The hours added under the clause are paid with the 15%. The limit of 25% of the normal annual part-time hours is not checked. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T15:19:14Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T15:19:14Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+            }
+          }
         }
       ],
       "supplement_bands": [
@@ -5465,7 +5597,46 @@
             }
           }
         }
-      ]
+      ],
+      "supplementary_excess": {
+        "share": "0.50",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2017-07-03",
+              "valid_until": null,
+              "value": "0.20"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-unionmeccanica-confapi-2017",
+              "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+              "published_on": "2017-07-03",
+              "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+            },
+            "page": "34",
+            "section": "Art. 4 B) - Lavoro a tempo parziale, Lavoro supplementare e straordinario",
+            "quote": "il lavoro supplementare è consentito fino al raggiungimento delle 40 ore settimanali e per una quantità annua non superiore al 50% della normale prestazione annua a tempo parziale ed è compensato con una maggiorazione onnicomprensiva del 10% da computare sugli elementi utili al calcolo delle maggiorazioni per lavoro straordinario, notturno e festivo. Per le prestazioni eccedenti tale limite annuo la maggiorazione onnicomprensiva sarà pari al 20%."
+          },
+          "transformation": "20% in place of 10% on the supplementary hours of the year past 50% of the normal annual part-time hours (OvertimeEvent.supplementary_hours_before and agreed_annual_hours). The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T15:19:14Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T15:19:14Z",
+            "verification_status": "verified",
+            "effective_from": "2017-07-03",
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -6603,6 +6774,128 @@
             ]
           }
         ]
+      },
+      "marriage_leave": {
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-unionmeccanica-confapi-2017",
+              "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+              "published_on": "2017-07-03",
+              "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+            },
+            "page": "140",
+            "section": "Art. 56 - Congedo matrimoniale",
+            "quote": "Durante il periodo di congedo matrimoniale le aziende riconosceranno una integrazione di quanto il lavoratore percepisce in forza di disposizioni legislative e/o di altre norme fino al raggiungimento del normale trattamento economico complessivo netto che il lavoratore avrebbe percepito se avesse lavorato."
+          },
+          "transformation": "Fifteen consecutive days, not in the probation, counted as service: the month is paid whole. For an operaio INPS owes seven days of it, free of contributions, and the employer pays what keeps the net pay of a month worked; an impiegato is paid whole by the employer (nota a verbale). The net pay is measured on the contributions alone, as for the sickness. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T15:19:14Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T15:19:14Z",
+            "verification_status": "verified",
+            "effective_from": "2017-07-03",
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+          }
+        }
+      },
+      "medical_permit": {
+        "integration_rate": "1",
+        "from_day": "2026-06-04",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionmeccanica-ipotesi-rinnovo-2026-06-04",
+              "title": "Ipotesi di accordo di rinnovo del CCNL Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil, Roma 4 giugno 2026 (signed)",
+              "kind": "associazione",
+              "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+              "published_on": "2026-06-04",
+              "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+            },
+            "page": "29",
+            "section": "Art. 55 bis - Disposizioni concernenti lavoratori affetti da malattie oncologiche, invalidanti e croniche",
+            "quote": "Per tali permessi sarà riconosciuta un'integrazione a carico azienda fino al raggiungimento della normale retribuzione che avrebbe percepito se avesse lavorato."
+          },
+          "transformation": "The ten hours a year of L. 106/2025 art. 2 are paid whole: 66.66% of the average daily pay by INPS, the rest by the employer. The article is new in the renewal of 4 June 2026, which gives it no earlier start: for the hours before that day the law stands alone. Other reading: from 1 January 2026, as the law.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T15:19:14Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T15:19:14Z",
+            "verification_status": "verified",
+            "effective_from": "2026-06-04",
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+          }
+        }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionmeccanica-ipotesi-rinnovo-2021-05-26",
+              "title": "Ipotesi di accordo di rinnovo del CCNL Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil, Roma 26 maggio 2021 (signed)",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/Ipotesi-CCNL-TESTO-firme-accordo-26-maggio-2021.pdf",
+              "published_on": "2021-05-26",
+              "sha256": "01ce99791070d03e4c00e9c4dfd498c8036ad6f3555b8a32aaeab71574805a8a"
+            },
+            "page": "14-15",
+            "section": "Art. 65 bis - Misure per le donne vittime di violenza di genere",
+            "quote": "le lavoratrici interessate hanno diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito della durata massima di 6 mesi fermo restando quanto stabilito per i primi 3 mesi di astensione dal lavoro dal comma 4 del citato articolo."
+          },
+          "transformation": "Six months: the first three are those of art. 24 D.Lgs. 80/2015, 90 working days INPS pays; the other three are 90 working days on the same measure (INPS circ. 65/2016 par. 1). The CCNL calls the whole period 'retribuito' and names no share and no other payer: the employer pays them whole. They may also be read on the ordinary pay, and not on the fixed items of art. 24: the two are the same for who has no variable pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T15:19:14Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T15:19:14Z",
+            "verification_status": "verified",
+            "effective_from": "2021-06-01",
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+          }
+        }
+      },
+      "military_recall": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-unionmeccanica-confapi-2017",
+              "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+              "published_on": "2017-07-03",
+              "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+            },
+            "page": "143",
+            "section": "Art. 59 - Servizio militare",
+            "quote": "La chiamata di leva o il richiamo alle armi non risolve il rapporto di lavoro. [...] Sia per quanto riguarda il richiamo alle armi sia per la chiamata per adempiere agli obblighi di leva, le norme stabilite dal presente articolo si intendono completate con quelle previste dalle leggi vigenti in materia."
+          },
+          "transformation": "The article names no pay and refers to the law: the indemnity is that of L. 653/1940. The employer advances it to every category and offsets it against the contributions: INPS pays directly only the impiegati of the commerce, the employees of property owners, professionals and artists, and the operai of agriculture ('Per tutte le altre categorie di lavoratori, l’indennità è anticipata dal datore di lavoro', INPS service page on the indemnity, updated 31 January 2025, sha256 54d42e8d2c9c51550e0fcacb696318fbb66494018cb47a84b899df66944da6a0). The days accrue no ferie and no thirteenth of the employer: the indemnity holds a twelfth of it. They stay in the TFR base, in favour of the worker: the CCNL does not say it. Other reading: art. 2120 c. 3 c.c. names the suspensions of art. 2110 alone, and a month of recall would leave the TFR. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T15:19:14Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T15:19:14Z",
+            "verification_status": "verified",
+            "effective_from": "2017-07-03",
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+          },
+          "note": "Who advances the indemnity rests on the INPS service page alone."
+        }
       }
     },
     "parental_hourly": {
@@ -8725,6 +9018,226 @@
       },
       "reference": "june",
       "payments": 13
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "hours": "3",
+        "of_minimum": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-unionmeccanica-confapi-2017",
+              "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+              "published_on": "2017-07-03",
+              "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+            },
+            "page": "167",
+            "section": "Art. 74 - Provvedimenti disciplinari, lett. c)",
+            "quote": "c) multa non superiore all’importo di tre ore di retribuzione globale (retribuzione base e contingenza);"
+          },
+          "transformation": "Three hours of 'retribuzione base e contingenza', which art. 38 joins in the minimi tabellari conglobati: the minimo of the level over 173, without the scatti and the EDR, below the four hours of base pay of art. 7 c. 4 L. 300/1970. Not computed: the fine of 5 to 15% of the pay of the hours not worked, for an absence without reason of a day at most (point C 2).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T15:19:14Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T15:19:14Z",
+            "verification_status": "verified",
+            "effective_from": "2017-07-03",
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+          }
+        }
+      }
+    ],
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-unionmeccanica-confapi-2017",
+            "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "published_on": "2017-07-03",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          "page": "171",
+          "section": "Art. 77 - Trattamento di fine rapporto, dichiarazione a verbale",
+          "quote": "Le Parti in attuazione di quanto previsto dal secondo comma dell’art. 2120 del c.c., convengono che la retribuzione, comprensiva delle relative maggiorazioni, afferente le prestazioni di lavoro effettuate oltre il normale orario di lavoro, è esclusa dalla base di calcolo del trattamento di fine rapporto."
+        },
+        "transformation": "The declaration keeps out the work beyond the normal hours with its premiums, 'straordinario festivo' included. It does not name the premiums on normal hours (night, shift, Sunday and holiday work, supplementary and elastic hours of a part time), so art. 2120 c. 2 c.c. puts them in when they are not occasional. Reading taken, a general criterion: 'onnicomprensiva', said of the premiums of the supplementary and elastic hours (p. 34), does not keep them out of the TFR. Other reading: the word means that the TFR is already in the rate; ten regular supplementary hours of a level 5 with one scatto are 145.34, 10.77 of TFR. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T15:19:14Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T15:19:14Z",
+          "verification_status": "verified",
+          "effective_from": "2017-07-03",
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+        }
+      }
+    },
+    "piecework": {
+      "minimum_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2017-07-03",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2017-07-03",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2017-07-03",
+              "valid_until": null,
+              "value": "0.011"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2017-07-03",
+              "valid_until": null,
+              "value": "0.011"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2017-07-03",
+              "valid_until": null,
+              "value": "0.012"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2017-07-03",
+              "valid_until": null,
+              "value": "0.012"
+            }
+          ]
+        }
+      },
+      "minimum_by_role": {
+        "oreficeria": {
+          "1": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0.013"
+              }
+            ]
+          },
+          "2": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0.013"
+              }
+            ]
+          },
+          "3": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0.013"
+              }
+            ]
+          },
+          "4": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0.015"
+              }
+            ]
+          },
+          "5": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0.015"
+              }
+            ]
+          }
+        }
+      },
+      "guarantees": {
+        "settling": {
+          "share": "1"
+        },
+        "average": {
+          "share": "1",
+          "with_minimum": false
+        }
+      },
+      "apprentices": false,
+      "premium_role": "cottimista",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-unionmeccanica-confapi-2017",
+            "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "published_on": "2017-07-03",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          "page": "109-112",
+          "section": "Art. 37 - Cottimo",
+          "quote": "Le tariffe di cottimo devono essere fissate dall’azienda in modo da garantire al lavoratore di normale capacità ed operosità il conseguimento di un utile di cottimo non inferiore alle seguenti percentuali dei minimi di paga base indicate accanto alle rispettive categorie: [...] Durante il periodo di assestamento sarà concessa al lavoratore una integrazione del guadagno di cottimo realizzato con le tariffe in corso di assestamento, in modo che il guadagno stesso non sia inferiore al guadagno di cottimo realizzato nel trimestre precedente alla variazione della lavorazione. [...] Il lavoratore adibito continuativamente a lavorazioni a cottimo trasferito temporaneamente nel corso della giornata, per esigenze dell’azienda ad un lavoro ad economia, ha diritto ad un utile di cottimo pari alla media dei suoi guadagni di cottimo dell’ultimo trimestre."
+        },
+        "transformation": "Point 2: 1% for categories 1 and 2, 1.1% for 3 and 4, 1.2% for 5 and 6 of the minimo over 173, for the hours worked by piecework; none from the 7th. The goldsmiths' firms (Premesse, part IV d) have their own table, of categories 1 to 5: 1.3%, 1.3%, 1.3%, 1.5% and 1.5%, from 1 April 2000, here the role oreficeria of Employment.roles; without stated roles the general table stands, with a notice. The minimum is a right of the worker: art. 14 (p. 86) calls it 'il diritto del lavoratore al minimo di cottimo' and point 3 guarantees it to the other forms of pay by output. So a profit under it is topped up, the reading more favourable to the worker (general criterion); the other reading binds the firm on the tariffs alone and leaves a low result as it is: at most 1.1% of the minimo, 22.10 a month at level 3. Point 10: while a tariff settles, the whole profit of the quarter before, or the minimum when higher. Point 19, and the ferie (p. 106) and the work by the hour in a trasferta (p. 41): the average whole. Point 15: the settled tariffs are counted together, without the hours of interruption that do not depend on the worker; point 16: the settling ones apart. Point 17: a long job is counted at its end, with advances of about 90%. P. 101: the premiums of overtime, night and holiday work of who normally works by piecework are on the hour with the 'percentuale media contrattuale di cottimo': read as the percentage of this table, the only one the contract sets; the other reading takes the average of the profits. An apprentice 'non potrà essere retribuito a cottimo' (p. 45). The renewal of 26 May 2021 (p. 3) says that the parties 'si incontreranno per riproporzionare le percentuali'; no later table was found and the renewal of 4 June 2026 prints none, so these stand.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T15:19:14Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T15:19:14Z",
+          "verification_status": "verified",
+          "effective_from": "2017-07-03",
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+        }
+      }
     }
   },
   "verification": {
@@ -9811,6 +10324,43 @@
           "The hours of travel, the 10% of the harsh sites and the ten days of illness of the trasferta were missing.",
           "The standby entered the TFR base, which art. 28 excludes.",
           "The cash handling allowance, the union dues and the closure of the first category were in no field."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Disciplinary fine, overtime and premiums in the TFR, supplementary and elastic hours, piecework, marriage leave, medical permits, gender-violence leave and recall to arms: arts. 4, 37, 56, 59, 74 and 77 of the CCNL of 3 July 2017, art. 65 bis of the renewal of 26 May 2021 and art. 55 bis of that of 4 June 2026.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.fine_caps",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.piecework",
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/Ipotesi-CCNL-TESTO-firme-accordo-26-maggio-2021.pdf",
+            "sha256": "01ce99791070d03e4c00e9c4dfd498c8036ad6f3555b8a32aaeab71574805a8a"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+            "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+          }
+        ],
+        "findings": [
+          "The cap of a fine was the four hours of the law, not the three of the minimo.",
+          "The premiums on regular night, shift and holiday hours were out of the TFR base, with a notice.",
+          "The supplementary and elastic hours of a part time and the piecework stopped the run for want of a rate.",
+          "The marriage leave of an operaio left the seven days of INPS to the employer, and the medical permits had no top-up.",
+          "The leave for gender violence ended with the 90 days of INPS, and a recall to arms had no pay of the law."
         ]
       }
     ],

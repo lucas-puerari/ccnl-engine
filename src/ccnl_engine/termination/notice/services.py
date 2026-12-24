@@ -251,7 +251,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     rules = _seasonal(ctx, None if work is None else work.notice)
     rules = housed_notice(rules, request.service_lodging)
     resigned = _fixed_term_resigned(ctx, rules)
-    chain = ctx.regular_chain
+    chain = ctx.month_chains.closing
     board = free_board_value(request.events, HourlyTerms(ccnl=ccnl, pay_chain=chain))
     payments = ccnl.parameters.additional_months.value_at(ctx.contract.tctx.competence)
     period = request.employment_period
