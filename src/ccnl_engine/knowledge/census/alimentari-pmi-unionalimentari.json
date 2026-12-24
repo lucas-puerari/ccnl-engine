@@ -821,11 +821,13 @@
         "section": "art. 12"
       },
       "discriminant": "first_five_months_full_net",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#",
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the signed-text maternity first five months full net eligibility, values and calculation to this bundle and the corresponding engine path; add a collected pytest test for this CCNL and clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_maternity_top_up_six_texts.py::test_the_top_up_lasts_five_months[alimentari-pmi-unionalimentari]"
+      ],
+      "remediation": "100% for five months of the calendar from the first day of the leave."
     },
     {
       "id": "meal_break_no_break_production_65_percent",
