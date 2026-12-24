@@ -1190,7 +1190,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/industria-turistica-federturismo",
       "ruleset_version": "2026.2",
-      "source_hash": "0a825b71d48f1501920bca1f13c0db22c53aca03b436a5594aaa10d6ff341367",
+      "source_hash": "f12e492a3d3d41b9c9feda0403f68fcb895d86723ee91acbb712809a089edfce",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/industria-turistica-federturismo.json.gz"
