@@ -100,13 +100,11 @@ class SicknessRules(BaseModel):
         carenza_first_day_min_days: The first waiting day is paid only when
             the sickness lasts more than this many calendar days, the others
             whatever the length (Turismo Art. 228 c. 5: "a carico del
-            lavoratore per il primo giorno [...] Nel caso però che la
-            malattia sia riconosciuta per il periodo eccedente i detti tre
-            giorni l'intero periodo di carenza sarà a carico del datore");
-            ``None`` pays it as the other waiting days.
+            lavoratore per il primo giorno"); ``None`` pays it as them.
         integration_follows_indemnity: No integration of an indemnity INPS
             denies, first waiting day included, nor of the part INPS does not
             pay in hospital (Turismo art. 228 cc. 4-5).
+        waiting_days_follow_indemnity: With it, no waiting day either.
         seasonal_advanced: Whether the employer advances the INPS indemnity to
             a seasonal worker too (:mod:`..seasonal.rules`); ``None``: not read.
         max_duration_days: Calendar days after which sick leave exceeds the
@@ -201,6 +199,7 @@ class SicknessRules(BaseModel):
     carenza_min_days: int | None = Field(default=None, ge=1)
     carenza_first_day_min_days: int | None = Field(default=None, ge=1)
     integration_follows_indemnity: bool = False
+    waiting_days_follow_indemnity: bool = False
     seasonal_advanced: bool | None = None
     max_duration_days: int = Field(default=_DEFAULT_MAX_DAYS, ge=1)
     cumulation: SicknessCumulation | None = None

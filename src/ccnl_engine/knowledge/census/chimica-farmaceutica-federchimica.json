@@ -765,11 +765,13 @@
         "section": "Art. 32"
       },
       "discriminant": "five_month_topup",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:maternity_leave",
-      "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Integrate statutory maternity/paternity to 100% actual normal pay for first five months. Collect a variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_five_months_maternity_text.py::test_the_fifth_month_is_topped_up_whole[chimica-farmaceutica-federchimica]"
+      ],
+      "remediation": "100% for five months of the calendar from the first day of absence."
     },
     {
       "id": "maternity_leave_parental_accrual_nine_months_first_two_years",
@@ -1057,6 +1059,24 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Apply maximum of overlapping supplements except cumulative shift+holiday premium. Compare existing engine rule and collect variant-specific pytest test."
+    },
+    {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "fulcservizi-2018-07-19",
+        "section": "Art. 9 points 7 and 8, PDF p. 49; art. 11, PDF p. 55"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[chimica-farmaceutica-federchimica]",
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_sunday_overtime_from_the_45th_hour_of_chimica"
+      ],
+      "remediation": "Recheck 50% and 70% from the 45th hour; at night the rates of point 8."
     },
     {
       "id": "overtime_weekday_5_10_25_35",
@@ -1674,6 +1694,24 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Pay hours worked on holidays in addition to salary, with 50% premium unless compensatory rest taken. Compare existing bundle/rule and collect a variant-specific test."
+    },
+    {
+      "id": "sunday_work_ordinary_hours_with_rest",
+      "institute": "sunday_work",
+      "variant": "ordinary_hours_with_rest",
+      "source": {
+        "document_id": "fulcservizi-2018-07-19",
+        "section": "Art. 9 points 3 and 6, PDF p. 49"
+      },
+      "discriminant": "HolidayWorkEvent.kind and Employment.roles",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_ordinary_sunday_of_chimica[point-3]",
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_ordinary_sunday_of_chimica[point-6]"
+      ],
+      "remediation": "Recheck 50%, and 33% in the 3x7 cycle, the premium alone."
     },
     {
       "id": "termination_notice_apprentice_15_days",

@@ -22,6 +22,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.fund.health.association.rules import association_notice
 from ccnl_engine.fund.health.enrolment.rules import first_enrolment_notice
 from ccnl_engine.fund.health.fixed_term.rules import idle_year_notice
 from ccnl_engine.fund.health.probation.rules import arrears_notice
@@ -155,6 +156,7 @@ def fund_notices(
         :func:`~ccnl_engine.fund.health.fixed_term.rules.idle_year_notice`,
         :func:`~ccnl_engine.fund.health.probation.rules.arrears_notice` and
         :func:`~ccnl_engine.fund.health.solidarity.rules.solidarity_notice`,
+        :func:`~ccnl_engine.fund.health.association.rules.association_notice`,
         the funds of the CCNL ``on_statement`` that cover the work province
         and the level and are charged in the month included.
     """
@@ -179,6 +181,7 @@ def fund_notices(
         *idle_year_notice(paid, ctx),
         *arrears_notice(funds, ctx),
         *solidarity_notice(funds, items, ctx.run_id),
+        *association_notice(funds, ctx.request.employer.options),
         *province_notice(listed, province),
     )
 

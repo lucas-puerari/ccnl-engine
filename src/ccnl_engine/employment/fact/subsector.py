@@ -1,4 +1,4 @@
-"""Missing sector or sub-sector: work premiums, the trasferta and the funds."""
+"""Missing sector or sub-sector: premiums, trasferta, sickness and funds."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.employment.fact.roles import ROLES_FACT
 from ccnl_engine.event.facade import OvertimeEvent
+from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.variable_pay.travel.agreed.rules import clause_of
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 
@@ -119,6 +120,45 @@ def travel_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
+def sickness_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of a sickness paid without the employer's sub-sector.
+
+    Industria turistica (arts. 183, 212, 220, 242, 248 and 288) and Turismo
+    Confesercenti (arts. 236, 322, 366, 387 and 412) set one treatment for each
+    section, and their general rule is the one of the hotels.
+
+    Returns:
+        A provisional notice that does not block the payment when the run pays
+        a sickness, the CCNL pays the sickness of some sub-sectors apart and
+        the employer states none; else ``None``.
+    """
+    work = ctx.contract.ccnl.work_rules
+    if work is None or ctx.request.employer.subsector is not None:
+        return None
+    apart = sorted(
+        name
+        for name, rules in work.subsector_rules.items()
+        if rules.sickness_rules is not None
+    )
+    sick = any(isinstance(e, SicknessEpisode) for e in ctx.request.events)
+    if not apart or not sick:
+        return None
+    return CalculationIssue(
+        code="sickness_subsector_default",
+        capability="sickness",
+        message=(
+            "the CCNL pays the sickness of some sub-sectors apart "
+            f"({', '.join(apart)}), with other amounts, and the employer states "
+            "none: the sickness is paid with the general rule of the CCNL, which "
+            "is wrong for those; an employer of one of them has to state it in "
+            "EmployerProfile.subsector"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact=SUBSECTOR_FACT,
+        blocks=False,
+    )
+
+
 def _agreed_issue(whose: str) -> CalculationIssue:
     """Return the notice of a diaria agreed outside the CCNL.
 
@@ -218,12 +258,13 @@ def subsector_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """Return the sub-sector issues of the run.
 
     Returns:
-        The premium issue, the trasferta notices and the issue of the funds,
-        ``None`` where absent.
+        The premium issue, the trasferta and sickness notices and the issue
+        of the funds, ``None`` where absent.
     """
     return (
         subsector_issue(ctx),
         travel_subsector_issue(ctx),
         travel_role_issue(ctx),
+        sickness_subsector_issue(ctx),
         fund_subsector_issue(ctx),
     )

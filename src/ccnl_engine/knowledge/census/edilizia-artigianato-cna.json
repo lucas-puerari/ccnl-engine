@@ -1415,11 +1415,13 @@
         "section": "Art. 46"
       },
       "discriminant": "probation_impiegati",
-      "rule": "No encoded Art. 46 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude probation sickness/injury pay. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_a_sickness_in_the_probation_is_not_paid[cna]"
+      ],
+      "remediation": "Recheck art. 66 at the next renewal."
     },
     {
       "id": "sickness_unjustified_control_absence",
@@ -1430,11 +1432,13 @@
         "section": "Art. 87"
       },
       "discriminant": "unjustified_control_absence",
-      "rule": "No encoded Art. 87 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 87 (sickness_unjustified_control_absence) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.sickness_rules.owed",
+      "calculation": "src/ccnl_engine/sickness/owed/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_a_missed_check_takes_the_pay_away[cna]"
+      ],
+      "remediation": "Impiegati and quadri. OPEN for the operai: the loss of art. 87 is not computed on their hourly coefficients, and a missed check stops their run."
     },
     {
       "id": "study_leave_paid_150_hours",
@@ -2111,11 +2115,14 @@
         "section": "Art. 67"
       },
       "discriminant": "impiegati",
-      "rule": "No encoded Art. 67 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.injury_rules_by_category.impiegato",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 50% extended injury pay and coverage until fit-to-work. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_the_injury_is_paid_whole[cna]",
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_past_six_months_the_rate_goes_down[cna]"
+      ],
+      "remediation": "Recheck arts. 66 and 67 at the next renewal."
     },
     {
       "id": "workplace_injury_operai_coefficients",

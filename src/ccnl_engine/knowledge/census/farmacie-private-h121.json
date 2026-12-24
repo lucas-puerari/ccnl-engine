@@ -413,11 +413,13 @@
         "section": "Art. 18"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "working_time overtime reads the stored 20%/30%/40% rates, but hourly_base_method=gross_incl_allowances does not establish Art. 18 actual hourly pay plus premium on NORMAL hourly pay. Correct two bases and add an exact holiday CCNL calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[private-holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_night",
@@ -428,11 +430,14 @@
         "section": "Art. 18"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO]",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "working_time overtime reads the stored 20%/30%/40% rates, but hourly_base_method=gross_incl_allowances does not establish Art. 18 actual hourly pay plus premium on NORMAL hourly pay. Correct two bases and add an exact night CCNL calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_a_superminimo_enters_the_hour_and_not_its_premium[private-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[private-night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_weekday",
@@ -443,11 +448,14 @@
         "section": "Art. 18"
       },
       "discriminant": "weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "working_time overtime reads the stored 20%/30%/40% rates, but hourly_base_method=gross_incl_allowances does not establish Art. 18 actual hourly pay plus premium on NORMAL hourly pay. Correct two bases and add an exact weekday CCNL calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_a_superminimo_enters_the_hour_and_not_its_premium[private-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[private-weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_bereavement",

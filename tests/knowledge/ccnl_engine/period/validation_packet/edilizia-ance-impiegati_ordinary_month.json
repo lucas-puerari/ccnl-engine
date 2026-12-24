@@ -1,14 +1,14 @@
 {
-  "_description": "edilizia-ance-impiegati impiegato level 4, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data.",
+  "_description": "edilizia-ance-impiegati impiegato level 4, province of Catania, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data, on the pay table of the program itself.",
   "artifact": {
-    "id": "pagheopen-02.80.34/edilizia-ance-impiegati/4-2026-03",
+    "id": "pagheopen-02.80.34/edilizia-ance-impiegati/catania-4-2026-03",
     "kind": "provider_output",
-    "sha256": "c1ed745003d79a9a852cbdcda5af58405d0ffd707d48557146e6cd6c6cdd09dc"
+    "sha256": "33ed1661f91527b29d3f006591f5c977b82b6e8f30884830a2ea6d84a0715dc0"
   },
   "provenance": {
-    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 1065 (Edilizia industria), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
-    "obtained_on": "2026-12-17",
-    "independence": "Independent software with its own minimum (1564.31 from March 2026, 1494.31 before), IRPEF and TFR, not derived from ccnl-engine. Entered by hand as facts of the case: the contingenza 521.25 and the EDR 10.33, missing from its contract table. Its own row for impiegati of the building industry (2023) has no CIGS, which art. 20 c. 1 lett. a) and art. 23 D.Lgs. 148/2015 owe by 'imprese industriali, comprese quelle edili e affini' with more than 15 employees: the run used that row plus the CIGS 0.60/0.30, so the INPS totals are not counted. The provider does not know Prevedi.",
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 419 (Impiegati edili Catania), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-24",
+    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from ccnl-engine. No amount of pay was entered by us: the four elements are rows of its table of 1 March 2026, updated on 13 April 2026 (minimo 1564.31, contingenza 521.25, EDR 10.33, premio di produzione of Catania 253.78). Its INPS row for the impiegati of the building industry on a permanent contract (area 284, 9.19% and 28.46%, valid from 1 January 2023) is used as it is. The tables of the engine come from the Cassa Edile of Catania and the CCNL.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
@@ -26,6 +26,7 @@
     "full_time_weekly_hours": 40,
     "regione": "IT-25",
     "comune_belfiore": "A005",
+    "work_province": "IT-CT",
     "prior_year_employment_income": "30000.00",
     "current_year_employment_only_on": "2026-01-01",
     "tfr_treasury_fund": false,
@@ -35,7 +36,6 @@
     "family_composition": "none",
     "employment_sector": "private",
     "contractual_funds": [],
-    "provincial_pay_element": false,
     "tfr_fund": {
       "year": 2025,
       "amount": "2000.00",
@@ -51,114 +51,126 @@
       "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending",
-      "explanation": "The provider payslip has one daily line for the whole monthly pay (80.61115 x 26), no base salary of its own."
+      "result": "match",
+      "explanation": "The minimo of the program is the same 1564.31: a row of its own pay table (contract detail 419 'Impiegati edili Catania', level 4, element 8, valid from 1 March 2026, updated on 13 April 2026), read in its database and not entered by us. The payslip prints one daily line for the whole monthly pay, 90.37192 x 26, so the minimo is not a line of its own there; the four rows of the table add up to that line."
     },
     {
       "output": "gross",
-      "value": "2095.89",
+      "value": "2349.67",
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "match",
-      "explanation": "Single daily line 80.61115 x 26 = 2095.89: its minimum 1564.31 and the contingenza 521.25 and EDR 10.33 entered by hand."
+      "explanation": "PagheOpen 2349.67, from its own table: 90.37192 x 26, the sum of 1564.31, 521.25, 10.33 and 253.78."
     },
     {
       "output": "employee_contributions",
-      "value": "198.91",
+      "value": "223.02",
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending",
-      "explanation": "Provider 198.91 on its own building-industry row plus the CIGS 0.30 the row lacks: not independent."
+      "result": "explained_difference",
+      "explanation": "PagheOpen 215.97 on its own row, 9.19% of 2350, against 223.02: the 7.05 of the CIGS, 0.30% of 2350. The CIGS is 0.90%, 0.60% on the employer and 0.30% on the worker, for every employer with more than 15 employees on average, as the 20 of the inputs are read, that no fund of arts. 26, 27 and 40 covers; the building industry has the CIGO (art. 10 lett. m) and those funds are for the sectors without it (art. 26 c. 1) (D.Lgs. 148/2015, art. 20 c. 3-bis and art. 23 c. 1-bis, in force from 1 January 2022, Normattiva read on 24 December 2026; art. 20 c. 1 lett. a), 'imprese industriali, comprese quelle edili e affini', applies until 31 December 2021 by c. 3-quater). INPS circ. 18/2022, par. 3.1 and 3.3.1: 'datori di lavoro del settore industriale' stay in, and 'l'aliquota del contributo ordinario rimane fissata nella misura dello 0,90% (0,60% a carico datore di lavoro e 0,30% a carico lavoratore)'. The clerks owe it too: art. 1 c. 1 leaves out only the dirigenti, and Table 2/2026 of Assimpredil ANCE prints the 0,90 on the IMPIEGATI row. The row of the program has none."
     },
     {
       "output": "employer_contributions",
-      "value": "610.50",
+      "value": "684.31",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending",
-      "explanation": "Provider 609.10 on its own building-industry row plus the CIGS 0.60 the row lacks: not independent. The engine adds 1.40, the 10% INPS solidarity contribution on the 14.00 Prevedi contractual contribution, which the provider does not know."
+      "result": "explained_difference",
+      "explanation": "PagheOpen 668.81 on its own row, 28.46% of 2350, against 684.31: the 14.10 of the CIGS, 0.60% of 2350, and the 1.40 of the 10% INPS solidarity contribution on the 14.00 of the Prevedi contractual contribution, which the provider does not know. The CIGS is 0.90%, 0.60% on the employer and 0.30% on the worker, for every employer with more than 15 employees on average, as the 20 of the inputs are read, that no fund of arts. 26, 27 and 40 covers; the building industry has the CIGO (art. 10 lett. m) and those funds are for the sectors without it (art. 26 c. 1) (D.Lgs. 148/2015, art. 20 c. 3-bis and art. 23 c. 1-bis, in force from 1 January 2022, Normattiva read on 24 December 2026; art. 20 c. 1 lett. a), 'imprese industriali, comprese quelle edili e affini', applies until 31 December 2021 by c. 3-quater). INPS circ. 18/2022, par. 3.1 and 3.3.1: 'datori di lavoro del settore industriale' stay in, and 'l'aliquota del contributo ordinario rimane fissata nella misura dello 0,90% (0,60% a carico datore di lavoro e 0,30% a carico lavoratore)'. The clerks owe it too: art. 1 c. 1 leaves out only the dirigenti, and Table 2/2026 of Assimpredil ANCE prints the 0,90 on the IMPIEGATI row. The row of the program has none."
     },
     {
       "output": "tax",
-      "value": "171.45",
+      "value": "197.79",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 172.43 against 171.45, both on the taxable 1896.98 (gross tax 436.31, ulteriore detrazione 84.93). Both measure the art. 13 TUIR work deduction on a presumed annual income, 31/365 of it in March. PagheOpen presumes 14 x 1896.98 = 26,557.71: deduction 2,107.03, 178.95 in March. The engine counts January and February as paid, on the minimum 1494.31 before the March 2026 increase, and projects the rest: 26,431.11, deduction 2,118.51, 179.93 in March. 0.98."
+      "explanation": "PagheOpen 236.05 against 197.79 (188.69 + substitute tax 9.10). The renewal of 21 February 2025 pays 182.00 of the month (1564.31 - 1382.31, the minimo of 1 July 2023): with 30,000 of employment income in 2025 it is out of the IRPEF base and taxed at 5% (L. 199/2025 art. 1 c. 7). The payslip of the program has no substitute tax: 23% on the whole 2133.71. The provider figure recomputed by hand with the 182.00 left out: gross tax 448.89 on 1951.71, ulteriore detrazione 1,000 x 31/365 = 84.93, art. 13 TUIR work deduction on its 13 months of pay, 25,372.23: 2,215.50 a year, 188.17 in March; 175.79, with the substitute tax 184.89. From there: -2.32 for the 7.05 of the CIGS of the worker, which lowers the taxable of the month and of the year; +15.11 because arts. 63 and 64 of the CCNL (PDF p. 51) pay a tredicesima and a premio annuo, 14 months in all and not 13; +0.11 because January and February were paid on the minimo of 1494.31 (Allegato B, PDF p. 111), with 6.64 less of INPS in each. 197.79."
     },
     {
       "output": "net",
-      "value": "1725.53",
+      "value": "1928.86",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 1724.55 against 1725.53: the 0.98 of the tax output. Gross and INPS are equal."
+      "explanation": "PagheOpen 1897.65 against 1928.86: the 38.26 less of the tax output and the 7.05 more of the CIGS. The gross is equal."
     },
     {
       "output": "tfr",
-      "value": "144.01",
+      "value": "161.53",
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 144.771 on the whole 2095.89 against 144.01: the engine leaves the EDR of 10.33 out of the TFR base, 2085.56 / 13.5 - 0.5% x 2095.89 = 144.01. Art. 72 of the CCNL lists 'esclusivamente' the elements of the TFR base of the impiegati, and the EDR (Protocollo 31 luglio 1992) is not among them; the provider counts the item entered by hand."
+      "explanation": "PagheOpen 162.30 on the whole 2349.67 against 161.53: the engine leaves the EDR of 10.33 out of the monthly base, 2339.34 / 13.5 - 0.5% x 2350 = 161.53. Art. 72 of the CCNL (PDF p. 54) lists 'esclusivamente' the elements of the TFR base of the impiegati, and the EDR (Protocollo 31 luglio 1992) is not among them."
     },
     {
       "output": "employer_cost",
-      "value": "2864.40",
+      "value": "3209.51",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending",
-      "explanation": "No independent provider total: the INPS row is completed by hand, and the provider computes neither INAIL nor Prevedi."
+      "result": "explained_difference",
+      "explanation": "Provider total by components 3180.78 = gross 2349.67 + INPS 668.81 + TFR 162.30: the sum is ours, as the program stores no employer cost, and it computes neither Prevedi nor INAIL. Engine 3209.51 = 2349.67 + 684.31 + 161.53 + 14.00 of Prevedi. INAIL is outside both: the inputs give no premium rate and the engine reports it as unknown. The 28.73 is 15.50 of INPS - 0.77 of TFR + 14.00 of Prevedi."
     }
   ],
   "review": {
-    "reviewer": "claude-opus-5-5",
-    "date": "2026-12-17",
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-24",
     "owner": "maintainer",
-    "review_by": "2027-06-17"
+    "review_by": "2027-06-24"
   },
   "versions": {
     "engine": "0.6.0",
     "bundle": "bundled",
-    "provider": "PagheOpen 02.80.34"
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
   },
   "provider_status": "reconciled",
   "provider": {
     "totals": {
-      "gross": "2095.89"
+      "base_salary": "1564.31",
+      "gross": "2349.67",
+      "employee_contributions": "215.97",
+      "employer_contributions": "668.81",
+      "tax": "236.05",
+      "net": "1897.65",
+      "tfr": "162.30"
     },
-    "pending": [
-      "base_salary",
-      "employee_contributions",
-      "employer_contributions",
-      "employer_cost"
-    ],
+    "pending": [],
     "progressivi": {
       "opening": "zero_balances_at_january",
       "jan_feb": "January and February computed in PagheOpen with the same inputs",
       "march": "compared run"
     },
     "excluded_items": [
-      "INPS totals computed on a row completed by hand with the CIGS",
-      "no Prevedi and no INAIL in the provider"
+      "no Prevedi and no INAIL in the provider payslip"
     ],
     "perimeter": {
-      "gross": "Gross pay of the run: every earning of the run before contributions and taxes"
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund"
     },
     "tolerances": {
-      "gross": "0.01"
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01"
     },
-    "date": "2026-12-17",
-    "reason": "Same synthetic inputs computed by an independent payroll program",
-    "closure_evidence": "Gross equal; TFR differs by the EDR art. 72 leaves out; tax and net by 0.98, the provider presuming fourteen months at the March pay",
-    "artifact_sha256": "c1ed745003d79a9a852cbdcda5af58405d0ffd707d48557146e6cd6c6cdd09dc",
-    "provider_version": "PagheOpen 02.80.34"
+    "date": "2026-12-24",
+    "reason": "Same synthetic inputs computed by an independent payroll program on its own pay table",
+    "closure_evidence": "Minimo and gross equal on the table of the program; the contributions differ by the CIGS its row lacks and by the solidarity contribution on Prevedi; the TFR by the EDR art. 72 leaves out; tax by the 5% on the renewal increment, which the program does not apply, the CIGS, the fourteenth month and the lower minimum of January and February; net by contributions and tax; the cost by contributions, TFR and Prevedi",
+    "artifact_sha256": "33ed1661f91527b29d3f006591f5c977b82b6e8f30884830a2ea6d84a0715dc0",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
   }
 }

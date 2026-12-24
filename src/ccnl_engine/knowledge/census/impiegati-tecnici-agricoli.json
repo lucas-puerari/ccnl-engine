@@ -319,11 +319,16 @@
         "section": "Art. 20"
       },
       "discriminant": "holiday",
-      "rule": "ccnl/impiegati-tecnici-agricoli:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/holiday from Art. 20 (PDF p. 27); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[night-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_weekday",
@@ -336,9 +341,11 @@
       "discriminant": "weekday",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_impiegati_agricoli_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_bereavement",

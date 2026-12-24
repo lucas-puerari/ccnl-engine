@@ -162,12 +162,16 @@ def test_named_without_a_rate_it_is_a_notice() -> None:
     )
 
 
+def _employer(rates: dict[str, FundRate]) -> EmployerProfile:
+    return EmployerProfile(headcount=Headcount(20), fund_rates=rates)
+
+
 def test_two_funds_without_a_rate_are_named() -> None:
     """One notice for all; a fund with its own amount stays."""
     fund, usual = _fund(_NATIONAL), _fund("fondo_est")
     other = fund.model_copy(update={"code": "other"})
 
-    ready, (notice,) = with_stated_rates((fund, usual, other), {})
+    ready, (notice,) = with_stated_rates((fund, usual, other), _employer({}))
 
     assert ready == (usual,)
     assert "no rate of ascom_covelco, other, which" in notice.message
@@ -176,7 +180,7 @@ def test_two_funds_without_a_rate_are_named() -> None:
 def test_a_rate_of_a_fund_with_its_amount_is_rejected() -> None:
     """The CCNL prints the quota of Fondo Est."""
     with pytest.raises(InvalidInputError) as error:
-        with_stated_rates((_fund("fondo_est"),), {"fondo_est": _GROSS})
+        with_stated_rates((_fund("fondo_est"),), _employer({"fondo_est": _GROSS}))
     assert "the CCNL prints the amount of fondo_est: state no rate" in str(error.value)
     assert error.value.field == "EmployerProfile.fund_rates"
     assert error.value.feature == "employer"

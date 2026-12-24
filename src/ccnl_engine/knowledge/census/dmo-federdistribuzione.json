@@ -759,9 +759,13 @@
       "discriminant": "reduced_workweek",
       "rule": "ccnl/dmo-federdistribuzione:leave_permits",
       "calculation": "leave_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Deduct 36 or 72 annual paid-permit hours for elected 39/38-hour schedules; apply sales-format 38-hour schedule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[38-hours]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[39-hours]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[large-shops]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 118 and 119 when the text changes."
     },
     {
       "id": "leave_permits_sales_operators",
@@ -1015,9 +1019,12 @@
       "discriminant": "reduced_workweek",
       "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Apply overtime premium to hours above contractual 38/39 until normal 40-hour threshold."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-38]",
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]"
+      ],
+      "remediation": "Recheck the linked tests against art. 120 when the text changes."
     },
     {
       "id": "overtime_sunday_holiday",

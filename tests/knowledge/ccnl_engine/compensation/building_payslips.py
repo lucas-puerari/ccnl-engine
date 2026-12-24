@@ -1,0 +1,88 @@
+"""One payslip of a building worker of 2026, for the text oracles."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from ccnl_engine.inputs import (
+    ContributableHours,
+    EmploymentPeriod,
+    EmploymentSector,
+    NoPensionFund,
+    Permanent,
+    PriorYearTaxFacts,
+    SeniorityFact,
+    SenioritySource,
+    WorkerCategory,
+)
+from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+
+if TYPE_CHECKING:
+    from ccnl_engine import PeriodResult
+    from ccnl_engine.compensation.second_level.inputs import SecondLevelElement
+    from ccnl_engine.events import WorkEvent
+
+__all__ = ["building_payslip"]
+
+_HIRED = date(2025, 5, 1)
+
+
+def building_payslip(
+    worker: str,
+    month: int = 3,
+    *,
+    run: PayrollRun | None = None,
+    hours: int | None = None,
+    events: tuple[WorkEvent, ...] = (),
+    elements: tuple[SecondLevelElement, ...] = (),
+) -> PeriodResult:
+    """Return the payslip of ``worker``: CCNL, level, category, then any role.
+
+    Hired on 1 May 2025, 25,000 of employment income in 2025; ``hours`` are the
+    ones worked by an operaio.
+
+    Returns:
+        The result of the run.
+    """
+    ccnl_id, level, category, *roles = worker.split()
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=run or PayrollRun.regular(2026, month),
+            payment_date=date(2026, month, 27),
+            employment=Employment(
+                ccnl_id=ccnl_id,
+                level_code=level,
+                category=WorkerCategory(category),
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, None),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                sector=EmploymentSector.PRIVATE,
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+                roles=frozenset(roles),
+                full_time_week_days=5,
+            ),
+            employer=EmployerProfile(
+                headcount=Headcount(20), second_level_elements=elements
+            ),
+            facts=PeriodFacts(
+                events=events,
+                ordinary_hours_worked=(
+                    None if hours is None else ContributableHours(Decimal(hours))
+                ),
+            ),
+            opening_state=fresh_tax_year(2026),
+            prior_year=PriorYearTaxFacts(employment_income=Decimal(25_000)),
+        )
+    )

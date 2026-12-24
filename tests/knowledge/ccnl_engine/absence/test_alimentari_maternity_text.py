@@ -10,8 +10,7 @@ paid 1500.00 over 26 days, so the INPS 80% (1678.77 a month) falls short of
 the net pay.  The INPS indemnity bears no contributions, so it is grossed up
 at the worker's 9.49% before the subtraction:
 - March: 2184.22 - 1678.77 / 0.9051 = 329.43;
-- July: the 150 days end on 28 July, (2184.22 - 1678.77 / 0.9051) x 28/31
-  = 297.55;
+- July: the five months end on 31 July, so 329.43 again;
 - August: nothing.
 On the pay of the run alone the INPS indemnity already exceeds the net pay
 and the top-up is nothing.
@@ -68,10 +67,10 @@ def _month(month: int, base: InpsSicknessBase | None) -> dict[str, object]:
 @pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
     ("month", "integration"),
-    [(3, Decimal("329.43")), (7, Decimal("297.55")), (8, Decimal(0))],
-    ids=["march", "july-to-day-150", "august"],
+    [(3, Decimal("329.43")), (7, Decimal("329.43")), (8, Decimal(0))],
+    ids=["march", "july", "august"],
 )
-def test_the_top_up_reaches_the_net_pay_for_150_days(
+def test_the_top_up_reaches_the_net_pay_for_five_months(
     month: int, integration: Decimal
 ) -> None:
     """100% of the net pay for the first five months, nothing after."""

@@ -179,7 +179,15 @@ first day of the leave) or `integration_whole_leave`, when the clause covers
 the compulsory leave with no length of its own. With the last one the top-up
 follows the dates of the event, so a late birth is topped up to its end. The
 run cannot tell why a leave is longer: an extension ordered under
-D.Lgs. 151/2001 art. 17 is topped up too when the event includes it.
+D.Lgs. 151/2001 art. 17 is topped up too when the event includes it. A
+following period at another rate has its own length, `next_integration_days` or
+`next_integration_months` (Logistica art. 64: half the pay for the sixth month,
+28 to 31 days).
+
+With `extra_months_withheld` (Tessile art. 95, nota a verbale n. 1) the part of
+the INPS indemnity for the 13th stays out of what is set against the top-up; the
+run records it, for the days with a top-up, and the run of the 13th withholds it
+as `insurer_ratei_<run>`, as for an illness.
 
 The bundle holds the CCNL treatment of turismo Federalberghi (art. 179:
 100% of the net pay for five months; art. 172: INAIL advanced to permanent
@@ -429,7 +437,10 @@ unpaid absences of the run together, those without `hourly_rate`:
   covered, and never less than half of the month deducts. Logistica, 3rd
   Super, July 2026, 23 Mondays to Fridays, 2,124.32 a month at 1/22: 22 days of
   absence deduct 2,027.76, not 2,124.32. A CCNL that deducts by the hour has
-  only the pay as a limit.
+  only the pay as a limit, and so have the hours a daily divisor deducts at
+  the hourly quota (Logistica art. 61 c. 3): 120 hours are 120/168. The hours
+  leave one quota to each payable day no absence touches: 176 hours from 1 to
+  30 July deduct 2,027.76 too, and the 31st is paid.
 - **A clause of one quota for each day of absence comes first**
   (`quota_per_absent_day`: Commercio, Turismo Federalberghi and its small
   hotels, Pubblici esercizi and Ristorazione collettiva, Terziario and Turismo

@@ -22,6 +22,13 @@ mensilità".
 - Metalmeccanica art. 11, 6% of the minimo: C3 from June 2026, 2,211.43 less
   2,158.26 = 53.17, and 3.19.  An apprentice at a percentage has the 6% of the
   whole minimo: the 3.19 stays whole.
+- Edilizia industria, impiegati, renewal of 21 February 2025 (allegato 10) and
+  minimi of 1 July 2023 (allegato 17 of the accord of 3 March 2022): level 4
+  from March 2026, 1,564.31 less 1,382.31 = 182.00.  Art. 50, 8% of the minimo
+  and the contingenza: 14.56.  Art. 77, 10% to the caposquadra: 18.20; 8% of
+  the minimo to the holder of a diploma, level 3, on 169.00: 13.52; 5% to the
+  graduate, level 5, on 195.00: 9.75.  Artt. 47 and 52 a) pay hours beyond the
+  normal ones and a condition of the work: their part stays under the IRPEF.
 """
 
 from __future__ import annotations
@@ -59,6 +66,7 @@ _COMMERCIO = "commercio-confcommercio"
 _AUTOSCUOLE = "autoscuole-unasca"
 _TERME = "aziende-termali-federterme"
 _MECC = "metalmeccanico-federmeccanica"
+_ANCE = "edilizia-ance-impiegati"
 _THIRTEENTH = PayrollRun.thirteenth(2026, 12)
 _HIRED = date(2025, 1, 1)
 
@@ -202,6 +210,26 @@ def test_an_apprentice_keeps_the_whole_share_of_the_six_per_cent() -> None:
     alone, _ = _taxed(_MECC, "C3", june, contract=apprentice)
     with_role, _ = _taxed(_MECC, "C3", june, "maneggio_denaro", apprentice)
     assert Decimal(with_role) - Decimal(alone) == Decimal("3.19")
+
+
+@pytest.mark.parametrize("run", [PayrollRun.regular(2026, 3), _THIRTEENTH], ids=str)
+@pytest.mark.parametrize(
+    ("level", "role", "expected"),
+    [
+        ("4", None, ("182.00", "9.10")),
+        ("4", "cash_handler_with_error_liability", ("196.56", "9.83")),
+        ("4", "caposquadra", ("200.20", "10.01")),
+        ("3", "diplomato_tecnico_amministrativo", ("182.52", "9.13")),
+        ("5", "laureato_tecnico_amministrativo", ("204.75", "10.24")),
+        ("4", "direttivo_senza_limitazione_orario", ("182.00", "9.10")),
+        ("4", "cassone_fino_10_metri", ("182.00", "9.10")),
+    ],
+)
+def test_the_building_clerks_percentages_for_ordinary_work_rise(
+    level: str, role: str | None, expected: tuple[str, str], run: PayrollRun
+) -> None:
+    """182.00 at level 4, with the share of the percentages that count."""
+    assert _taxed(_ANCE, level, run, role) == expected
 
 
 def test_every_allowance_a_renewal_names_is_paid_by_a_level() -> None:

@@ -133,9 +133,11 @@ for the hours beyond the threshold (a multiplier equal to a higher tier raises
 no difference issue). A tier paid although its clause leaves out a case no
 event states (metalmeccanico: 50% past two Saturday hours, repair and
 maintenance excepted) carries the notice `overtime_tier_exception_not_checked`,
-which does not block the run. Hours paid nothing only to a worker not on shifts
-(Energia: the weekday overtime of the quadri) carry the notice
-`overtime_shift_status_unknown` until `in_periodic_shift` is stated. A CCNL whose bands for the kind all start beyond a
+which does not block the run. Overtime of a
+CCNL with a rate of its own for the workers on shifts (Telecomunicazioni: 40% at
+night and not 50%; Energia: the weekday overtime of the quadri) is paid as that
+of a worker not on shifts, with the notice `overtime_shift_status_unknown`,
+until `in_periodic_shift` is stated. A CCNL whose bands for the kind all start beyond a
 threshold, or are not in force on the event date gives no multiplier. A
 kind with no percentage band but a band in EUR per hour (`indennita_per_hour`:
 the PA tables of fixed hourly amounts, e.g. the scuola ATA Tabella E1.7) is
@@ -420,7 +422,8 @@ the illness records that part in the window of each extra month
 last one of the employment, withholds it in one line (`insurer_ratei_<run>`),
 out of the INPS and IRPEF bases, not of the TFR. An illness after the extra
 month is paid is withheld by its own run. A part not known is a notice,
-`insurer_ratei_unknown`, and nothing is withheld.
+`insurer_ratei_unknown`, and nothing is withheld. A maternity leave does the same
+with `extra_months_withheld`.
 
 The closing state records each episode up to its last processed day
 (`EmploymentAccrualState.sickness_episodes`); `OpeningBalances` takes the

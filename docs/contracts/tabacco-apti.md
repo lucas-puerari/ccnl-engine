@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🧑 Manual | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 44 verified / 29 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 48 verified / 25 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟡 Needs review | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Articolo 16 - Riposo settimanale e giorni festivi; Articolo 15, PDF p. 31, 34-35. | corrected | Art. 16 lists the 'Festa del S. Patrono del luogo' and pays 'una delle sopraddette giornate festive' on a Sunday a 26th. |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the list of the holidays, text 2025-2028 of the renewal of 2 July 2025, PDF p. 35. | confirmed | 4 October searched on 23 December 2026: the text 2025-2028 of the renewal of 2 July 2025 (PDF p. 35, sha256 b52fa670...) has a closed list of holidays without it. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 6 (PDF pp. 23-24) and 12 (pp. 27-30) of the text 2025-2028, read on the images of the pages. | corrected | The apprentices counted A and B of categories 4 and 3 as two levels. The scale has seven categories and the table of art. 6 has one row for level 4 and one for level 3. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The overtime bands and the hourly base: arts. 16 and 17 (PDF pp. 35-37) and 24 and 25 (PDF p. 39) of the text 2025-2028, page images of pp. 36 and 39; arts. 16 and 23 (pp. 27 and 29) of the text 2017-2020. | corrected | The hourly base left out the contingenza: art. 24 lists it with the minimo and the seniority.<br>The four rates are confirmed: 30%, 45%, 50% and 55%. |
 
 ## Salary table
 

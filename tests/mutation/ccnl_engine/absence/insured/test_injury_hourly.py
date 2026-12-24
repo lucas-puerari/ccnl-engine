@@ -259,12 +259,15 @@ def test_a_month_of_injury_pays_the_coefficients(ccnl: str, intg: str) -> None:
     assert "insured_absence_ccnl_not_modelled" not in {i.code for i in result.issues}
 
 
-def test_an_impiegato_injury_stays_statutory() -> None:
-    """The coefficients are the operai's: an impiegato (level 7) takes none."""
-    result = _injury(_CNA, WorkerCategory.IMPIEGATO)
+def test_an_impiegato_injury_takes_its_own_clause() -> None:
+    """The coefficients are the operai's: an impiegato (level 7) takes art. 67.
 
-    assert "intg" not in _items(result)
-    assert "insured_absence_ccnl_not_modelled" in {i.code for i in result.issues}
+    The waiting days are whole (130.12) and INAIL is topped up to the whole pay:
+    2,732.44 taken off, less 130.12 and the 1,756.57 of INAIL, are 845.75.
+    """
+    items = _items(_injury(_CNA, WorkerCategory.IMPIEGATO))
+
+    assert (items["crnz"], items["intg"]) == (Decimal("130.12"), Decimal("845.75"))
 
 
 def test_ance_takes_the_provincial_its_into_the_base() -> None:
