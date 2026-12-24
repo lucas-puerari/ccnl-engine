@@ -155,21 +155,21 @@ class TestMaternity:
         }
 
     def test_chimica_tops_up_only_the_first_five_months(self) -> None:
-        """July: 150 days from 1 March end on 28 July, so 28 of 31 days.
+        """July: five months from 1 March end on 31 July.
 
         2420.26 deducted; INPS (2420.26 / 30 + 2420.26 / 360) * 0.80 * 31
-        = 2167.48; top-up (2420.26 - 2167.48) * 28 / 31 = 228.32.
+        = 2167.48; top-up 2420.26 - 2167.48 = 252.78.
         """
         result = _run(_CHIMICA, _LEAVE, 7)
 
         assert _lines(result) == {
             "abs": (Decimal("2420.26"), Decimal(175)),
             "inps": (Decimal("2167.48"), Decimal(31)),
-            "intg": (Decimal("228.32"), Decimal(31)),
+            "intg": (Decimal("252.78"), Decimal(31)),
         }
 
     def test_chimica_pays_no_top_up_after_five_months(self) -> None:
-        """August, past 28 July: INPS alone, 2167.48 as in July.
+        """August, past 31 July: INPS alone, 2167.48 as in July.
 
         The whole month is away: 2420.26 is deducted in full, though its 21
         working days hold 168 of the 175 monthly hours.
