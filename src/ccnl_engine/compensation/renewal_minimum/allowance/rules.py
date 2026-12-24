@@ -51,12 +51,12 @@ def allowance_increment(
     entries = tuple(named)
     codes = {entry.code for entry in entries}
     created = {entry.code for entry in entries if entry.created}
-    held: dict[str, Decimal] = {}
-    for allowance, paid in chain.allowances:
-        if allowance.code not in codes:
-            continue
-        if allowance.code in created:
-            held[allowance.code] = paid
+    held = {item.code: paid for item, paid in chain.allowances if item.code in created}
+    # A rate counts other allowances: theirs first, wherever the level lists them.
+    for allowance, paid in sorted(
+        chain.allowances, key=lambda pair: pair[0].percentage_rate is not None
+    ):
+        if allowance.code not in codes or allowance.code in held:
             continue
         increment, base = _measured_on(allowance, chain, minimum, held)
         held[allowance.code] = money(paid * increment / base) if base else _ZERO

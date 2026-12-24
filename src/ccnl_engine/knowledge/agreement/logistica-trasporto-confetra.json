@@ -1124,7 +1124,7 @@
               "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
               "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
             },
-            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and it rises with the minimo and the EPA the renewal set. The other reading keeps it under the ordinary IRPEF."
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and it rises with the minimo the renewal set. It stands in for the provincial agreements that c. 1 keeps out of these transports, not for extra work. The other reading keeps it under the ordinary IRPEF."
           },
           {
             "code": "INDENNITA_CASSA",
@@ -9554,7 +9554,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "3290a160bbab4b8d1a17b368ef66c614831ff0d3e08097310cd0995e1b1fdb1b",
+    "source_hash": "2af0f447753a4ab9121b41e0147f67f4c354bbb31f1798f300a058d39c9e24f0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15680,7 +15680,7 @@
           }
         ],
         "findings": [
-          "Every minimo before the renewal is the one in the data, but for level 6: the reader took the increase as 74.23, the text layer and the parameter (90.00 / 132 x 109) give 74.33.",
+          "Every minimo before the renewal is the one in the data, but for level 6: the reader took the increase as 74.23. The page image, read again, prints (+74,33): 1,592.38 - 74.33 = 1,518.05, the amount in the data.",
           "The EPA is part of the increase and has effect on every institute, so its increase is under the 5% in the twelve months, the 13th and the 14th. The reader notes that no page says it did not exist before: the increase of 120.00 at B3 and 90.00 at 3S against the same EPA in the last table answers it.",
           "OPEN: the circular does not name an allowance measured on the minimo. For the 5%: the allowance rises with the minimo, it is monthly pay, and it is not on the list of what is excluded. Against: the circular speaks of increases 'previsti dai rinnovi contrattuali interessati', and the renewal does not state this one. The reader calls the 5% on the share of the renewal plausible and not certain."
         ]

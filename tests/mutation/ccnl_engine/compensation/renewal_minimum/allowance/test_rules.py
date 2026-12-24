@@ -112,6 +112,23 @@ def test_a_percentage_counts_the_elements_of_its_base() -> None:
     assert _increment(((new, "40"), (old, "60"), (plain, "55.00")), *named) == _D(47)
 
 
+def test_the_order_of_the_allowances_does_not_matter() -> None:
+    """The percentage listed before the elements of its base.
+
+    OWN is 10% of the minimo, 100.00, a tenth of it an increment: 10.00.
+    5% of 1,000 + 40 + 100 = 57.00 holds 100 + 40 + 10 = 150 of 1,140: 7.50.
+    40 + 10 + 7.50 = 57.50.
+    """
+    pairs = (
+        (_allowance("CASH", "0.05", ("NEW", "OWN")), "57.00"),
+        (_allowance("OWN"), "100"),
+        (_allowance("NEW"), "40"),
+    )
+    named = (_entry("CASH"), _entry("OWN"), _entry("NEW", created=True))
+    assert _increment(pairs, *named) == _D("57.50")
+    assert _increment(pairs[::-1], *named) == _D("57.50")
+
+
 def test_an_increment_that_is_not_named_is_not_in_the_base() -> None:
     """5% of 1,040 = 52.00: 100 of 1,040 is 5.00."""
     pairs = (
