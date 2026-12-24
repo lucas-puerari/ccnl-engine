@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 93 verified / 33 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 122 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-17 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2029-12-01 |
 
 ## Review history
@@ -85,6 +85,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The tables of 2024 are tranches of the renewal of 27 October 2022 and are part of the minimo before the renewal. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The una tantum of the renewal of 17 December 2025, pp. 6-7, read on the page images. | corrected | The one-off of 2026 was missing: 52.00 in February and 52.00 in June, 36.40 to an apprentice, and the installments left with the last pay of a worker who leaves. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Whether the cash allowance belongs to a common job of the level. | corrected | Art. 62 (p. 36): handling cash, and collecting bills and invoices. The job lists (pp. 8-9) name no cashier and no collector, at any level.<br>At the levels 1, 2, 3S, 3, 4, 5, 6 a run without the roles has a notice in place of a block. No amount changes. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The amounts of 2022-2024 of every level, the special allowance, the function allowance, the category of the levels, the bilateral and health funds. | corrected | Art. 37: the verbale integrativo of 2 November 2022 (p. 4) prints the special allowance of every level. Levels 1, 2, 3S, 3 and 4 were too high: 127.92, 109.42, 105.52, 97.27 and 88.90 become 126.55, 108.58, 104.86, 96.81 and 88.73 from November 2022; 134.29, 115.25, 111.18, 102.74 and 94.06 become 131.55, 113.58, 109.86, 101.81 and 93.73 from December 2024. Levels 5 and 6 were right.<br>Art. 35: the same verbale (pp. 1-3) prints the 21 tabellari of 2022-2024. Two were a cent too high: 3S from November 2022 (1363.52, now 1363.51) and 3 from July 2023 (1349.60, now 1349.59).<br>Normativa quadri point 6: the 25.82 went to every worker of level 1; it goes to the quadri alone, and level 1 admits an impiegato.<br>Art. 16: level 3S is a foreman who works 'manualmente'; it was held as an impiegato and is an operaio.<br>Art. 18: the fixed terms of at least 12 months at the start are enrolled in SAN.ARTI. too.<br>Art. 39: the seven increments every 24 months are those of the signed table; no amount changes. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Clauses the file had no rule for: part-time extra hours, work injury, maternity, parental, marriage and gender-violence leave. | corrected | Art. 26: supplementary work of a part-timer had no band, so the run refused it; 22%, and 25% from 17 December 2025, on the tabellare.<br>Art. 25 d): the hours moved or added under an elastic clause take 10%, 15% with the short notice of an emergency, on the whole hourly pay.<br>Art. 44 (pp. 26-27): a work injury is paid at 100% of the net pay from the first day; the file had no rule, so the run paid the 60% of the law for three days and nothing after.<br>Art. 45: 25 April, 1 May and 4 November reach 100% in the maternity, paternity and parental leave.<br>Art. 12 bis: three more months at 70% after the leave for gender violence. Art. 57: the marriage leave INPS refunds in part. |
 
 ## Salary table
 
@@ -94,7 +96,7 @@ Latest effective values per level (monthly gross, EUR).
 |---|---|---:|:---:|
 | `1` | Quadri e impiegati direttivi | € 1,884.88 | 2029-12-01 |
 | `2` | Impiegati di concetto | € 1,727.83 | 2029-12-01 |
-| `3S` | Impiegati di concetto (superiore) | € 1,674.70 | 2029-12-01 |
+| `3S` | Capisquadra di più squadre (3° livello super) | € 1,674.70 | 2029-12-01 |
 | `3` | Impiegati d'ordine, operai specializzati | € 1,617.33 | 2029-12-01 |
 | `4` | Impiegati d'ordine, operai qualificati | € 1,528.89 | 2029-12-01 |
 | `5` | Operai comuni | € 1,479.97 | 2029-12-01 |
@@ -310,10 +312,11 @@ Each simplification below is a model limitation of the registry. An open limitat
 | Document | Kind | Date | URL |
 |---|---|---|---|
 | https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf | tabella_retributiva | 2022-10-27 | [↗](https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf) |
+| Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata) | tabella_retributiva | 2022-11-02 | [↗](https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf) |
 | https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf | tabella_retributiva | 2025-12-17 | [↗](https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf) |
 
 ??? note "Coverage notes"
-    Salary model: CONGLOBATO. Contingenza and EDR conglobated into the tabellare from 1 October 2014 (CCNL 18 settembre 2014, art. 35). The monthly pay of a level is the tabellare plus the indennità speciale of art. 37 (IND_SPECIALE), plus the quadri allowance at level 1.
+    Salary model: CONGLOBATO. Contingenza and EDR conglobated into the tabellare from 1 October 2014 (CCNL 18 settembre 2014, art. 35). The monthly pay of a level is the tabellare plus the indennità speciale of art. 37 (IND_SPECIALE), plus the indennità di funzione of the quadri at level 1.
     
     hourly_divisor: 173 — da sezione PARAMETRI E COEFFICIENTI CONTRATTUALI PDF 2022: 'Divisore orario 173, orario 40 ore su 5 giorni'.
     
@@ -323,13 +326,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     Identità CCNL K521: tabella Dec 2024 (PDF direzionelavoro.it 2022) + tranches rinnovo 2025 (Confartigianato) → tabella lug 2026 verificata su tutti e 7 i livelli con kitech CodiceCateg=83 (match al centesimo). Contratto Conflavoro PMI/Fesica Confsal del 26.7.2024 è un CCNL separato non confederale e non corrisponderebbe a questa struttura. FILCAMS dic 2025: livello 1 a regime (dic 2029) = 1884.88 EUR — confermato (ratio Dec2024_L1/Dec2024_L5 a 4 dec = 1.2736).
     
-    Reproportioning: the tranches of the renewal of 2025 are printed for every level. The 2022 tranches, printed for level 5 only, are reparametrised on the whole increase of each level between the signed tables of 1 March 2017 and 31 December 2025 (see the provenance of each tabellare).
+    The tranches of the renewal of 2025 and those of 2022 are printed for every level: the latter in the verbale integrativo of 2 November 2022 (pp. 1-3).
     
     Gap 2025: il vecchio CCNL scadeva 31.12.2024; il nuovo decorre economicamente dal 1.1.2026. La serie salariale ha un periodo senza aggiornamento 1.12.2024–31.12.2025 (valore costante). Dec 2029 incluso: accordo rinnovo indica esplicitamente il 7° scatto.
     
-    ART. 37 AND 62 (CCNL 18 settembre 2014, PDF pp. 22 and 36; accordo 27 ottobre 2022, pp. 27-28): the indennità speciale of art. 37 is paid to every level, out of the tredicesima, in ferie, sickness, injury and TFR, part time in proportion (IND_SPECIALE): level 5 83,17 from 1 November 2022 and 88,17 from 1 December 2024 as printed, the other levels their 2014 amount plus the level-5 increase reparametrised like the tabellare, never less than 5 euro (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). Art. 62 is distinct: 3% of the tabellare for normal cash handling with liability for errors (role maneggio_denaro) and 5% of the retribuzione base for normal collection with responsibility above lire 9.000 a day (role riscossione).
+    ART. 37 AND 62 (CCNL 18 settembre 2014, PDF pp. 22 and 36; verbale integrativo of 2 November 2022, p. 4): the indennità speciale of art. 37 is paid to every level, out of the tredicesima, in ferie, sickness, injury and TFR, part time in proportion (IND_SPECIALE): the amount of 2014 plus 5 euro from 1 November 2022 and 10 euro from 1 December 2024, as printed for each level. Art. 62 is distinct: 3% of the tabellare for normal cash handling with liability for errors (role maneggio_denaro) and 5% of the retribuzione base for normal collection with responsibility above lire 9.000 a day (role riscossione).
     
-    IND_FUN (EUR 25.82 a month, normativa quadri point 6, CCNL 18 settembre 2014, PDF p. 10): 'da computarsi su tutti gli istituti contrattuali', so it enters the tredicesima (art. 38: 'pari alla retribuzione mensile globale'); months_per_year 13.
+    IND_FUN (EUR 25.82 a month, normativa quadri point 6, CCNL 18 settembre 2014, PDF p. 10) goes to the quadri alone: a worker of level 1 with Employment.category quadro, or the role quadro. 'Da computarsi su tutti gli istituti contrattuali': it enters the tredicesima (art. 38: 'pari alla retribuzione mensile globale'); months_per_year 13.
     
     Apprenticeship percentages of art. 58 point 7 (accordo 27 ottobre 2022): the renewal of 17 December 2025 (PDF p. 5) reads 'Art. 58 — Apprendistato Professionalizzante omissis' and adds only point 7-bis (seniority increments of the apprentices), so the percentages stay.
     
@@ -337,7 +340,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate.
     
-    Fonte 2022 PDF: ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf (sha256 037e5a83...): the tranches of level 5 from November 2022 to December 2024 and the indennità speciale of level 5.
+    Fonti 2022: the renewal of 27 October 2022 (signed scan, informaimpresa.it, sha256 a6c14f9b...; a retyped copy at ce-mu.it, sha256 037e5a83...) and the verbale integrativo of 2 November 2022 with the pay tables of every level (signed scan, informaimpresa.it, sha256 1a90e1da...).
     
     Fonte accordo rinnovo 2025 (17 dicembre 2025, informaimpresa.it, sha256 4bef34ed...): the tabellare of every level at 31 December 2025 and the tranches from January 2026 to December 2029, read on the scanned pages.
     

@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
     from ccnl_engine.absence.insured.violence.models import GenderViolenceRules
 
-__all__ = ["DayShare", "agreed_pay", "split_leave"]
+__all__ = ["DayShare", "agreed_pay", "split_leave", "unaccrued_leave"]
 
 _ZERO = Decimal(0)
 _HALF = Decimal("0.5")
@@ -125,3 +125,20 @@ def agreed_pay(
         )
         month += part * (share.inps + share.employer * employer_rate) / share.leave
     return pay.agreed_share * min(month, Decimal(1))
+
+
+def unaccrued_leave(
+    event: GenderViolenceLeaveEvent,
+    statutory: int,
+    rules: GenderViolenceRules | None,
+) -> frozenset[date]:
+    """Return the days of the leave that accrue nothing.
+
+    Returns:
+        The days the employer alone pays, when the CCNL keeps them out of the
+        ferie, the extra months and the TFR; none otherwise.
+    """
+    if rules is None or not rules.no_accrual:
+        return frozenset()
+    shares = split_leave(event, statutory, rules)
+    return frozenset(s.day for s in shares if s.employer and not s.inps)

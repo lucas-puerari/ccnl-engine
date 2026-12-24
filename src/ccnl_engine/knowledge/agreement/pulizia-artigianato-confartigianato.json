@@ -30,6 +30,14 @@
         "published_on": "2022-10-27"
       },
       {
+        "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+        "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
+        "kind": "tabella_retributiva",
+        "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+        "pages": [],
+        "published_on": "2022-11-02"
+      },
+      {
         "document_id": "informaimpresa-it-wp-content-uploads-2025-12-rinnovo-ccnl-servizi-di-pulizie_17-",
         "title": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
         "kind": "tabella_retributiva",
@@ -52,7 +60,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "Salary model: CONGLOBATO. Contingenza and EDR conglobated into the tabellare from 1 October 2014 (CCNL 18 settembre 2014, art. 35). The monthly pay of a level is the tabellare plus the indennità speciale of art. 37 (IND_SPECIALE), plus the quadri allowance at level 1."
+        "text": "Salary model: CONGLOBATO. Contingenza and EDR conglobated into the tabellare from 1 October 2014 (CCNL 18 settembre 2014, art. 35). The monthly pay of a level is the tabellare plus the indennità speciale of art. 37 (IND_SPECIALE), plus the indennità di funzione of the quadri at level 1."
       },
       {
         "kind": "info",
@@ -72,7 +80,7 @@
       },
       {
         "kind": "info",
-        "text": "Reproportioning: the tranches of the renewal of 2025 are printed for every level. The 2022 tranches, printed for level 5 only, are reparametrised on the whole increase of each level between the signed tables of 1 March 2017 and 31 December 2025 (see the provenance of each tabellare)."
+        "text": "The tranches of the renewal of 2025 and those of 2022 are printed for every level: the latter in the verbale integrativo of 2 November 2022 (pp. 1-3)."
       },
       {
         "kind": "info",
@@ -80,12 +88,12 @@
       },
       {
         "kind": "info",
-        "text": "ART. 37 AND 62 (CCNL 18 settembre 2014, PDF pp. 22 and 36; accordo 27 ottobre 2022, pp. 27-28): the indennità speciale of art. 37 is paid to every level, out of the tredicesima, in ferie, sickness, injury and TFR, part time in proportion (IND_SPECIALE): level 5 83,17 from 1 November 2022 and 88,17 from 1 December 2024 as printed, the other levels their 2014 amount plus the level-5 increase reparametrised like the tabellare, never less than 5 euro (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). Art. 62 is distinct: 3% of the tabellare for normal cash handling with liability for errors (role maneggio_denaro) and 5% of the retribuzione base for normal collection with responsibility above lire 9.000 a day (role riscossione).",
+        "text": "ART. 37 AND 62 (CCNL 18 settembre 2014, PDF pp. 22 and 36; verbale integrativo of 2 November 2022, p. 4): the indennità speciale of art. 37 is paid to every level, out of the tredicesima, in ferie, sickness, injury and TFR, part time in proportion (IND_SPECIALE): the amount of 2014 plus 5 euro from 1 November 2022 and 10 euro from 1 December 2024, as printed for each level. Art. 62 is distinct: 3% of the tabellare for normal cash handling with liability for errors (role maneggio_denaro) and 5% of the retribuzione base for normal collection with responsibility above lire 9.000 a day (role riscossione).",
         "capability": "base_salary"
       },
       {
         "kind": "info",
-        "text": "IND_FUN (EUR 25.82 a month, normativa quadri point 6, CCNL 18 settembre 2014, PDF p. 10): 'da computarsi su tutti gli istituti contrattuali', so it enters the tredicesima (art. 38: 'pari alla retribuzione mensile globale'); months_per_year 13.",
+        "text": "IND_FUN (EUR 25.82 a month, normativa quadri point 6, CCNL 18 settembre 2014, PDF p. 10) goes to the quadri alone: a worker of level 1 with Employment.category quadro, or the role quadro. 'Da computarsi su tutti gli istituti contrattuali': it enters the tredicesima (art. 38: 'pari alla retribuzione mensile globale'); months_per_year 13.",
         "capability": "base_salary"
       },
       {
@@ -107,7 +115,7 @@
       },
       {
         "kind": "info",
-        "text": "Fonte 2022 PDF: ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf (sha256 037e5a83...): the tranches of level 5 from November 2022 to December 2024 and the indennità speciale of level 5."
+        "text": "Fonti 2022: the renewal of 27 October 2022 (signed scan, informaimpresa.it, sha256 a6c14f9b...; a retyped copy at ce-mu.it, sha256 037e5a83...) and the verbale integrativo of 2 November 2022 with the pay tables of every level (signed scan, informaimpresa.it, sha256 1a90e1da...)."
       },
       {
         "kind": "info",
@@ -721,6 +729,83 @@
           "Art. 62 (p. 36): handling cash, and collecting bills and invoices. The job lists (pp. 8-9) name no cashier and no collector, at any level.",
           "At the levels 1, 2, 3S, 3, 4, 5, 6 a run without the roles has a notice in place of a block. No amount changes."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The amounts of 2022-2024 of every level, the special allowance, the function allowance, the category of the levels, the bilateral and health funds.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances[IND_SPECIALE]",
+          "levels[1].fixed_allowances[IND_FUN]",
+          "levels[*].category",
+          "parameters.seniority_increments",
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+            "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
+          },
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/CCNL-Servizi-di-pulizia_rinnovo-27.10.2022.pdf",
+            "sha256": "a6c14f9bc53ca6e65acc54ce1624fac7156364001c2ef9301630cc5ca30a6d73"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2022/02/Accordo-interconfederale-Bilateralita-17-dicembre-2021.pdf",
+            "sha256": "68e8ad7ebba848813d96929ad290445b1933e2c9b4d65d9e07e40ed725912ecc"
+          }
+        ],
+        "findings": [
+          "Art. 37: the verbale integrativo of 2 November 2022 (p. 4) prints the special allowance of every level. Levels 1, 2, 3S, 3 and 4 were too high: 127.92, 109.42, 105.52, 97.27 and 88.90 become 126.55, 108.58, 104.86, 96.81 and 88.73 from November 2022; 134.29, 115.25, 111.18, 102.74 and 94.06 become 131.55, 113.58, 109.86, 101.81 and 93.73 from December 2024. Levels 5 and 6 were right.",
+          "Art. 35: the same verbale (pp. 1-3) prints the 21 tabellari of 2022-2024. Two were a cent too high: 3S from November 2022 (1363.52, now 1363.51) and 3 from July 2023 (1349.60, now 1349.59).",
+          "Normativa quadri point 6: the 25.82 went to every worker of level 1; it goes to the quadri alone, and level 1 admits an impiegato.",
+          "Art. 16: level 3S is a foreman who works 'manualmente'; it was held as an impiegato and is an operaio.",
+          "Art. 18: the fixed terms of at least 12 months at the start are enrolled in SAN.ARTI. too.",
+          "Art. 39: the seven increments every 24 months are those of the signed table; no amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Clauses the file had no rule for: part-time extra hours, work injury, maternity, parental, marriage and gender-violence leave.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/CCNL-Servizi-di-pulizia_rinnovo-27.10.2022.pdf",
+            "sha256": "a6c14f9bc53ca6e65acc54ce1624fac7156364001c2ef9301630cc5ca30a6d73"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          }
+        ],
+        "findings": [
+          "Art. 26: supplementary work of a part-timer had no band, so the run refused it; 22%, and 25% from 17 December 2025, on the tabellare.",
+          "Art. 25 d): the hours moved or added under an elastic clause take 10%, 15% with the short notice of an emergency, on the whole hourly pay.",
+          "Art. 44 (pp. 26-27): a work injury is paid at 100% of the net pay from the first day; the file had no rule, so the run paid the 60% of the law for three days and nothing after.",
+          "Art. 45: 25 April, 1 May and 4 November reach 100% in the maternity, paternity and parental leave.",
+          "Art. 12 bis: three more months at 70% after the leave for gender violence. Art. 57: the marriage leave INPS refunds in part."
+        ]
       }
     ]
   },
@@ -771,33 +856,30 @@
               "valid_until": null,
               "value": "30.47",
               "provenance": {
-                "status": "assumed",
+                "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "k521-ccnl-2022-cemu",
-                    "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+                    "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                    "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
                     "kind": "associazione",
-                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                    "pages": [],
-                    "published_on": "2022-11-02",
-                    "jurisdiction": "it"
+                    "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                    "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
                   },
-                  "page": null,
-                  "section": "Scatti di anzianità — tabella importi per livello",
-                  "quote": null
+                  "page": "22",
+                  "section": "Art. 39 Aumenti periodici di anzianità, tabella",
+                  "quote": "1° 30,47 EURO"
                 },
+                "note": "Read on the page image. The renewal of 27 October 2022 leaves art. 39 as it is, and that of 17 December 2025 (p. 5) still reads 'La frazione di biennio'.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-sonnet-4-6",
-                  "extraction_timestamp": "2026-09-12T00:00:00",
-                  "verified_by": null,
-                  "verified_at": null,
-                  "verification_status": "unverified",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:43:49Z",
                   "effective_from": "2022-11-01",
-                  "effective_until": "2025-12-16",
-                  "back_calculation": null
-                },
-                "note": null
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:43:49Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+                }
               }
             }
           ]
@@ -809,33 +891,30 @@
               "valid_until": null,
               "value": "26.85",
               "provenance": {
-                "status": "assumed",
+                "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "k521-ccnl-2022-cemu",
-                    "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+                    "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                    "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
                     "kind": "associazione",
-                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                    "pages": [],
-                    "published_on": "2022-11-02",
-                    "jurisdiction": "it"
+                    "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                    "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
                   },
-                  "page": null,
-                  "section": "Scatti di anzianità — tabella importi per livello",
-                  "quote": null
+                  "page": "22",
+                  "section": "Art. 39 Aumenti periodici di anzianità, tabella",
+                  "quote": "2° 26,85 EURO"
                 },
+                "note": "Read on the page image. The renewal of 27 October 2022 leaves art. 39 as it is, and that of 17 December 2025 (p. 5) still reads 'La frazione di biennio'.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-sonnet-4-6",
-                  "extraction_timestamp": "2026-09-12T00:00:00",
-                  "verified_by": null,
-                  "verified_at": null,
-                  "verification_status": "unverified",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:43:49Z",
                   "effective_from": "2022-11-01",
-                  "effective_until": "2025-12-16",
-                  "back_calculation": null
-                },
-                "note": null
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:43:49Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+                }
               }
             }
           ]
@@ -847,33 +926,30 @@
               "valid_until": null,
               "value": "23.76",
               "provenance": {
-                "status": "assumed",
+                "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "k521-ccnl-2022-cemu",
-                    "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+                    "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                    "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
                     "kind": "associazione",
-                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                    "pages": [],
-                    "published_on": "2022-11-02",
-                    "jurisdiction": "it"
+                    "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                    "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
                   },
-                  "page": null,
-                  "section": "Scatti di anzianità — tabella importi per livello",
-                  "quote": null
+                  "page": "22",
+                  "section": "Art. 39 Aumenti periodici di anzianità, tabella",
+                  "quote": "3° S 23,76 EURO"
                 },
+                "note": "Read on the page image. The renewal of 27 October 2022 leaves art. 39 as it is, and that of 17 December 2025 (p. 5) still reads 'La frazione di biennio'.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-sonnet-4-6",
-                  "extraction_timestamp": "2026-09-12T00:00:00",
-                  "verified_by": null,
-                  "verified_at": null,
-                  "verification_status": "unverified",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:43:49Z",
                   "effective_from": "2022-11-01",
-                  "effective_until": "2025-12-16",
-                  "back_calculation": null
-                },
-                "note": null
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:43:49Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+                }
               }
             }
           ]
@@ -885,33 +961,30 @@
               "valid_until": null,
               "value": "21.17",
               "provenance": {
-                "status": "assumed",
+                "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "k521-ccnl-2022-cemu",
-                    "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+                    "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                    "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
                     "kind": "associazione",
-                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                    "pages": [],
-                    "published_on": "2022-11-02",
-                    "jurisdiction": "it"
+                    "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                    "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
                   },
-                  "page": null,
-                  "section": "Scatti di anzianità — tabella importi per livello",
-                  "quote": null
+                  "page": "22",
+                  "section": "Art. 39 Aumenti periodici di anzianità, tabella",
+                  "quote": "3° 21,17 EURO"
                 },
+                "note": "Read on the page image. The renewal of 27 October 2022 leaves art. 39 as it is, and that of 17 December 2025 (p. 5) still reads 'La frazione di biennio'.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-sonnet-4-6",
-                  "extraction_timestamp": "2026-09-12T00:00:00",
-                  "verified_by": null,
-                  "verified_at": null,
-                  "verification_status": "unverified",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:43:49Z",
                   "effective_from": "2022-11-01",
-                  "effective_until": "2025-12-16",
-                  "back_calculation": null
-                },
-                "note": null
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:43:49Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+                }
               }
             }
           ]
@@ -923,33 +996,30 @@
               "valid_until": null,
               "value": "18.59",
               "provenance": {
-                "status": "assumed",
+                "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "k521-ccnl-2022-cemu",
-                    "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+                    "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                    "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
                     "kind": "associazione",
-                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                    "pages": [],
-                    "published_on": "2022-11-02",
-                    "jurisdiction": "it"
+                    "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                    "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
                   },
-                  "page": null,
-                  "section": "Scatti di anzianità — tabella importi per livello",
-                  "quote": null
+                  "page": "22",
+                  "section": "Art. 39 Aumenti periodici di anzianità, tabella",
+                  "quote": "4° 18,59 EURO"
                 },
+                "note": "Read on the page image. The renewal of 27 October 2022 leaves art. 39 as it is, and that of 17 December 2025 (p. 5) still reads 'La frazione di biennio'.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-sonnet-4-6",
-                  "extraction_timestamp": "2026-09-12T00:00:00",
-                  "verified_by": null,
-                  "verified_at": null,
-                  "verification_status": "unverified",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:43:49Z",
                   "effective_from": "2022-11-01",
-                  "effective_until": "2025-12-16",
-                  "back_calculation": null
-                },
-                "note": null
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:43:49Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+                }
               }
             }
           ]
@@ -961,33 +1031,30 @@
               "valid_until": null,
               "value": "17.04",
               "provenance": {
-                "status": "assumed",
+                "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "k521-ccnl-2022-cemu",
-                    "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+                    "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                    "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
                     "kind": "associazione",
-                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                    "pages": [],
-                    "published_on": "2022-11-02",
-                    "jurisdiction": "it"
+                    "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                    "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
                   },
-                  "page": null,
-                  "section": "Scatti di anzianità — tabella importi per livello",
-                  "quote": null
+                  "page": "22",
+                  "section": "Art. 39 Aumenti periodici di anzianità, tabella",
+                  "quote": "5° 17,04 EURO"
                 },
+                "note": "Read on the page image. The renewal of 27 October 2022 leaves art. 39 as it is, and that of 17 December 2025 (p. 5) still reads 'La frazione di biennio'.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-sonnet-4-6",
-                  "extraction_timestamp": "2026-09-12T00:00:00",
-                  "verified_by": null,
-                  "verified_at": null,
-                  "verification_status": "unverified",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:43:49Z",
                   "effective_from": "2022-11-01",
-                  "effective_until": "2025-12-16",
-                  "back_calculation": null
-                },
-                "note": null
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:43:49Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+                }
               }
             }
           ]
@@ -999,33 +1066,30 @@
               "valid_until": null,
               "value": "15.49",
               "provenance": {
-                "status": "assumed",
+                "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "k521-ccnl-2022-cemu",
-                    "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+                    "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                    "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
                     "kind": "associazione",
-                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                    "pages": [],
-                    "published_on": "2022-11-02",
-                    "jurisdiction": "it"
+                    "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                    "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
                   },
-                  "page": null,
-                  "section": "Scatti di anzianità — tabella importi per livello",
-                  "quote": null
+                  "page": "22",
+                  "section": "Art. 39 Aumenti periodici di anzianità, tabella",
+                  "quote": "6° 15,49 EURO"
                 },
+                "note": "Read on the page image. The renewal of 27 October 2022 leaves art. 39 as it is, and that of 17 December 2025 (p. 5) still reads 'La frazione di biennio'.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-sonnet-4-6",
-                  "extraction_timestamp": "2026-09-12T00:00:00",
-                  "verified_by": null,
-                  "verified_at": null,
-                  "verification_status": "unverified",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:43:49Z",
                   "effective_from": "2022-11-01",
-                  "effective_until": "2025-12-16",
-                  "back_calculation": null
-                },
-                "note": null
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:43:49Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+                }
               }
             }
           ]
@@ -1183,35 +1247,35 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
-              "title": "CCNL Pulizia artigianato, accordo di rinnovo 27 ottobre 2022",
+              "document_id": "accordo-interconfederale-artigianato-bilateralita-2021-12-17",
+              "title": "Accordo interconfederale artigianato sulla bilateralità, 17 dicembre 2021 (scansione firmata, copia CNA)",
               "kind": "associazione",
-              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-              "published_on": "2022-10-27",
-              "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+              "url": "https://www.cna.it/wp-content/uploads/2022/02/Accordo-interconfederale-Bilateralita-17-dicembre-2021.pdf",
+              "published_on": "2021-12-17",
+              "sha256": "68e8ad7ebba848813d96929ad290445b1933e2c9b4d65d9e07e40ed725912ecc"
             },
-            "page": "2",
-            "section": "Validità",
-            "quote": "L'Accordo Interconfederale del 17.12.2021 sottoscritto da Confartigianato Imprese, Cna, Casartigiani, Claai insieme a Cgil, Cisl e Uil si intende integralmente recepito all'interno del C.C.N.L. e pertanto ne costituisce parte integrante con decorrenza dall’1.11.2022."
+            "page": "2-3",
+            "section": "Accordo interconfederale, contribuzione alla bilateralità",
+            "quote": "la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad euro 11,65 mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese non aderenti alla Bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a € 30 lordi mensili per 13 mensilità"
           },
-          "transformation": "EUR 11.65 a month on 12 months from the employer, in full for part-time workers and apprentices; an employer outside the bilateralità owes the worker EUR 30 a month on 13 months, outside the TFR ('escluso il TFR'), in proportion to the hours of a part-timer. The FSBA (0.45% + 0.15% of the INPS base) is not modelled.",
-          "note": "The amounts are those of the interconfederal agreement of 17 December 2021 the renewal takes in from 1 November 2022: EUR 11.65 a month (EBNA resolution of 28 July 2022) and EUR 30 on 13 months to the worker of an employer outside the bilateralità, as the artisan Area Meccanica text states them (art. 11, p. 31).",
+          "transformation": "EUR 11.65 a month on 12 months from the employer, in full for part-time workers and apprentices. An employer outside the bilateralità owes the worker EUR 30 a month on 13 months: the verbale of 2 November 2022 prints it at every level (p. 5, 'Elemento aggiuntivo della retribuzione (E.A.R.)'). Art. 7 of the CCNL (2014, PDF p. 6) keeps it out of the TFR and in proportion to the hours of a part-timer. The FSBA is Parameters.solidarity_fund.",
+          "note": "The renewal of 27 October 2022 (PDF p. 2) takes the accordo in from 1 November 2022.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T19:30:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T20:43:49Z",
             "effective_from": "2022-11-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-05T19:30:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T20:43:49Z",
             "verification_status": "verified",
-            "review_id": "2026-11-05-ai-contractual-funds"
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
           }
         }
       },
       {
         "code": "sanarti",
         "description": "SAN.ARTI., assistenza sanitaria integrativa dell'artigianato",
-        "permanent_only": true,
+        "permanent_only": false,
         "employer": {
           "monthly": {
             "periods": [
@@ -1240,29 +1304,29 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-pulizia-artigianato-2014",
-              "title": "CCNL Pulizia artigianato 18 settembre 2014 (scansione firmata)",
+              "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+              "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
               "kind": "associazione",
-              "url": "https://www.informaimpresa.it/wp-content/uploads/2014/09/CCNL-Pulizie-18-sette-2014_Firmato-84b.pdf",
-              "published_on": "2014-09-18",
-              "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e"
+              "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+              "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
             },
             "page": "11",
             "section": "Art. 18 - SAN.ARTI.",
-            "quote": "Con pari decorrenza è attivato un contributo a carico dell'azienda pari a 10,42 euro mensili per 12 mensilità. [...] “elemento aggiuntivo della retribuzione” (E.A.R.) pari a 25€ lordi mensili per 13 mensilità cosi come previsto dal presente CCNL."
+            "quote": "sono iscritti al Fondo i dipendenti a tempo indeterminato a cui trova applicazione il presente CCNL, ivi compresi gli apprendisti. Sono altresì iscritti al Fondo anche i lavoratori a tempo determinato il cui rapporto ha una durata iniziale almeno pari a 12 mesi. [...] un contributo a carico dell'azienda pari a 10,42 euro mensili per 12 mensilità. [...] “elemento aggiuntivo della retribuzione” (E.A.R.) pari a 25€ lordi mensili per 13 mensilità così come previsto dal presente CCNL"
           },
-          "transformation": "EUR 10.42 a month on 12 months from the employer for the permanent workers, apprentices included, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis); an employer that does not enrol them owes an E.A.R. of EUR 25 a month on 13 months. The fixed-term workers hired for at least 12 months, also enrolled, are not modelled.",
+          "transformation": "EUR 10.42 a month on 12 months from the employer for the permanent workers, apprentices included, and for the fixed terms of at least 12 months at the start, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis). Until this review the fixed terms were left out. An employer that does not enrol them owes an E.A.R. of EUR 25 a month on 13 months. The other reading is 30: the clause says 'così come previsto dal presente CCNL', and the E.A.R. of art. 7 is 30 from 1 November 2022, printed under the bare name 'Elemento aggiuntivo della retribuzione (E.A.R.)' (verbale of 2 November 2022, p. 5). The 25 stays because no renewal amends art. 18 and the accordo of 17 December 2021 raises the element of the EBNA contribution alone.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T19:30:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T20:43:49Z",
             "effective_from": "2022-11-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-05T19:30:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T20:43:49Z",
             "verification_status": "verified",
-            "review_id": "2026-11-05-ai-contractual-funds"
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
           }
-        }
+        },
+        "minimum_fixed_term_months": 12
       }
     ],
     "solidarity_fund": {
@@ -1557,7 +1621,7 @@
       "code": "1",
       "order": 7,
       "description": "Quadri e impiegati direttivi",
-      "category": "quadro",
+      "category": null,
       "base_salary": {
         "periods": [
           {
@@ -1565,29 +1629,30 @@
             "valid_until": "2023-07-01",
             "value": "1534.64",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 60 euro a partire dall’1.11.2022,"
+                "page": "2",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° novembre 2022', row 1",
+                "quote": "1.458,22 € 76,42 € 1.534,64 €"
               },
-              "transformation": "Level 1: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.458,22) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.611,06) differ by 152.84; each date adds the same share of it as of the 120 of level 5 (60/120), rounded half up: 1534.64.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2022-11-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2022-11-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -1596,29 +1661,30 @@
             "valid_until": "2024-07-01",
             "value": "1572.85",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 30 euro dall’1.7.2023;"
+                "page": "2-3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2023', row 1",
+                "quote": "1.534,64 € 38,21 € 1.572,85 €"
               },
-              "transformation": "Level 1: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.458,22) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.611,06) differ by 152.84; each date adds the same share of it as of the 120 of level 5 (90/120), rounded half up: 1572.85.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2023-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2023-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -1627,29 +1693,30 @@
             "valid_until": "2024-12-01",
             "value": "1598.32",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 20 euro dall’1.7.2024;"
+                "page": "3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2024', row 1",
+                "quote": "1.572,85 € 25,47 € 1.598,32 €"
               },
-              "transformation": "Level 1: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.458,22) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.611,06) differ by 152.84; each date adds the same share of it as of the 120 of level 5 (110/120), rounded half up: 1598.32.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2024-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2024-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -1954,28 +2021,29 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
-                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia informaimpresa.it)",
+                "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
                 "kind": "associazione",
-                "url": "https://www.informaimpresa.it/wp-content/uploads/2014/09/CCNL-Pulizie-18-sette-2014_Firmato-84b.pdf",
-                "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e"
+                "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
               },
               "page": "10",
               "section": "Normativa quadri, punto 6",
               "quote": "6. A decorrere dalla data di riconoscimento della qualifica di quadro da parte dell'azienda verrà corrisposta ai lavoratori interessati una indennità di funzione di importo pari a euro 25,82 mensili lorde da computarsi su tutti gli istituti contrattuali."
             },
-            "transformation": "EUR 25.82 a month to the quadri, in every institute: the tredicesima too (13 months). Level 1 is the level of the quadri (category quadro); a level-1 worker not recognised as quadro states Employment.category impiegato and the employer does not pay it.",
+            "transformation": "EUR 25.82 a month to the quadri alone, in every institute: the tredicesima too (13 months). Level 1 holds the impiegati direttivi as well (p. 8), so the allowance goes by the category quadro of the employment, or by the role 'quadro'. Until this review it was paid to every worker of the level.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-              "effective_from": "2022-11-01"
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
             }
-          }
+          },
+          "role": "quadro"
         },
         {
           "code": "EDAR",
@@ -2055,40 +2123,42 @@
               {
                 "valid_from": "2022-11-01",
                 "valid_until": "2024-12-01",
-                "value": "127.92"
+                "value": "126.55"
               },
               {
                 "valid_from": "2024-12-01",
                 "valid_until": null,
-                "value": "134.29"
+                "value": "131.55"
               }
             ]
           },
           "months_per_year": 12,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                 "kind": "associazione",
-                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
               },
-              "page": "27-28",
-              "section": "Articolo 37 – Indennità speciale",
-              "quote": "A decorrere dall’1.11.2022 verrà corrisposto a titolo di indennità speciale un importo mensile differenziato per ciascun livello retributivo secondo gli importi e le scadenze indicate di seguito. L'importo mensile della suddetta indennità che non sarà considerata utile ai fini della 13ª mensilità, viene individuato nelle seguenti misure: [...] 5 83,17 [...] L'indennità speciale va corrisposta in caso di assenza dal lavoro per ferie ed entra nella base di calcolo per il trattamento di malattia e infortunio. In caso di rapporto di lavoro part-time l'indennità speciale va riproporzionata all'orario di lavoro effettivamente prestato. A far dall’1.12.2024 [...] 5 88,17"
+              "page": "4",
+              "section": "Tabelle indennità speciale, row 1",
+              "quote": "Importi in vigore dal 1° novembre 2022 1 126,55 € [...] Importi in vigore dal 1° dicembre 2024 1 131,55 €"
             },
-            "transformation": "The 2022 table prints the amounts of level 5 alone (+5 euro on the 78,17 of 2014 at each date). Level 1: its 2014 amount (1º 121,55 EURO) plus the level-5 increase reparametrised like the tabellare of art. 35 (ratio 1.273667 of the level's 2022 increase to the 120 of level 5), and never less than the 5 euro of level 5: 127.92 and 134.29. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). Paid to every worker of the level (CCNL 2014 art. 37, PDF p. 22, table of 1 October 2014), in ferie, in the sickness and injury base and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. The apprenticeship percentages apply to the tabellare (art. 58 point 7: 'percentuali sulla retribuzione tabellare'): an apprentice takes the allowance whole.",
+            "transformation": "The signed table of p. 4. Cross-check: the increase is flat, 126.55 and 131.55 are the 121.55 of 1 October 2014 (CCNL 18 settembre 2014, art. 37, PDF p. 22) plus 5.00 and 10.00, as at every level. Until this review the level had 127.92 and 134.29: the table of the renewal of 27 October 2022 (p. 27) prints level 5 alone, and its 5 euro had been scaled by level like the tabellare; the verbale of six days later prints them all. Paid to every worker of the level, in ferie, in the sickness and injury base (art. 37) and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. An apprentice takes it whole: art. 58 point 7 applies the percentages 'sulla retribuzione tabellare', and no clause scales this allowance; the other reading would pay 92.08 at 70%.",
+            "note": "Read twice on the page image: the scan has no text layer.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-              "effective_from": "2022-11-01"
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -2183,33 +2253,30 @@
         }
       ],
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "k521-ccnl-2022-cemu",
-            "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+            "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+            "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
             "kind": "associazione",
-            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-            "pages": [],
-            "published_on": "2022-11-02",
-            "jurisdiction": "it"
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
           },
-          "page": null,
-          "section": "Livelli contrattuali — livello 1",
-          "quote": null
+          "page": "8",
+          "section": "Art. 16 Inquadramento del personale, livello 1",
+          "quote": "Appartengono a questo livello i lavoratori che svolgono mansioni direttive con facoltà di decisione ed autonomia di iniziativa [...] Appartengono al 1° livello anche i lavoratori che svolgono con carattere di continuità, con un grado elevato di capacità gestionale, organizzativa, professionale, funzioni articolate di rilevante importanza [...] A questi lavoratori è attribuita la qualifica di \"quadro\""
         },
+        "transformation": "The level holds two kinds of worker: the impiegati direttivi and the quadri. The level alone does not tell which, so it fixes no category: Employment.category says quadro or impiegato, and only the quadro takes the indennità di funzione.",
         "extraction": {
           "method": "ai",
-          "model": "claude-sonnet-4-6",
-          "extraction_timestamp": "2026-09-12T00:00:00",
-          "verified_by": null,
-          "verified_at": null,
-          "verification_status": "unverified",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T20:43:49Z",
           "effective_from": "2022-11-01",
-          "effective_until": "2025-12-16",
-          "back_calculation": null
-        },
-        "note": null
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T20:43:49Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+        }
       }
     },
     {
@@ -2224,29 +2291,30 @@
             "valid_until": "2023-07-01",
             "value": "1406.78",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 60 euro a partire dall’1.11.2022,"
+                "page": "2",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° novembre 2022', row 2",
+                "quote": "1.336,73 € 70,05 € 1.406,78 €"
               },
-              "transformation": "Level 2: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.336,73) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.476,82) differ by 140.09; each date adds the same share of it as of the 120 of level 5 (60/120), rounded half up: 1406.78.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2022-11-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2022-11-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -2255,29 +2323,30 @@
             "valid_until": "2024-07-01",
             "value": "1441.80",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 30 euro dall’1.7.2023;"
+                "page": "2-3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2023', row 2",
+                "quote": "1.406,78 € 35,02 € 1.441,80 €"
               },
-              "transformation": "Level 2: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.336,73) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.476,82) differ by 140.09; each date adds the same share of it as of the 120 of level 5 (90/120), rounded half up: 1441.80.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2023-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2023-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -2286,29 +2355,30 @@
             "valid_until": "2024-12-01",
             "value": "1465.15",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 20 euro dall’1.7.2024;"
+                "page": "3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2024', row 2",
+                "quote": "1.441,80 € 23,35 € 1.465,15 €"
               },
-              "transformation": "Level 2: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.336,73) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.476,82) differ by 140.09; each date adds the same share of it as of the 120 of level 5 (110/120), rounded half up: 1465.15.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2024-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2024-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -2649,40 +2719,42 @@
               {
                 "valid_from": "2022-11-01",
                 "valid_until": "2024-12-01",
-                "value": "109.42"
+                "value": "108.58"
               },
               {
                 "valid_from": "2024-12-01",
                 "valid_until": null,
-                "value": "115.25"
+                "value": "113.58"
               }
             ]
           },
           "months_per_year": 12,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                 "kind": "associazione",
-                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
               },
-              "page": "27-28",
-              "section": "Articolo 37 – Indennità speciale",
-              "quote": "A decorrere dall’1.11.2022 verrà corrisposto a titolo di indennità speciale un importo mensile differenziato per ciascun livello retributivo secondo gli importi e le scadenze indicate di seguito. L'importo mensile della suddetta indennità che non sarà considerata utile ai fini della 13ª mensilità, viene individuato nelle seguenti misure: [...] 5 83,17 [...] L'indennità speciale va corrisposta in caso di assenza dal lavoro per ferie ed entra nella base di calcolo per il trattamento di malattia e infortunio. In caso di rapporto di lavoro part-time l'indennità speciale va riproporzionata all'orario di lavoro effettivamente prestato. A far dall’1.12.2024 [...] 5 88,17"
+              "page": "4",
+              "section": "Tabelle indennità speciale, row 2",
+              "quote": "Importi in vigore dal 1° novembre 2022 2 108,58 € [...] Importi in vigore dal 1° dicembre 2024 2 113,58 €"
             },
-            "transformation": "The 2022 table prints the amounts of level 5 alone (+5 euro on the 78,17 of 2014 at each date). Level 2: its 2014 amount (2º 103,58 EURO) plus the level-5 increase reparametrised like the tabellare of art. 35 (ratio 1.167417 of the level's 2022 increase to the 120 of level 5), and never less than the 5 euro of level 5: 109.42 and 115.25. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). Paid to every worker of the level (CCNL 2014 art. 37, PDF p. 22, table of 1 October 2014), in ferie, in the sickness and injury base and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. The apprenticeship percentages apply to the tabellare (art. 58 point 7: 'percentuali sulla retribuzione tabellare'): an apprentice takes the allowance whole.",
+            "transformation": "The signed table of p. 4. Cross-check: the increase is flat, 108.58 and 113.58 are the 103.58 of 1 October 2014 (CCNL 18 settembre 2014, art. 37, PDF p. 22) plus 5.00 and 10.00, as at every level. Until this review the level had 109.42 and 115.25: the table of the renewal of 27 October 2022 (p. 27) prints level 5 alone, and its 5 euro had been scaled by level like the tabellare; the verbale of six days later prints them all. Paid to every worker of the level, in ferie, in the sickness and injury base (art. 37) and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. An apprentice takes it whole: art. 58 point 7 applies the percentages 'sulla retribuzione tabellare', and no clause scales this allowance; the other reading would pay 79.51 at 70%.",
+            "note": "Read twice on the page image: the scan has no text layer.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-              "effective_from": "2022-11-01"
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -2777,70 +2849,68 @@
         }
       ],
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "k521-ccnl-2022-cemu",
-            "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+            "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+            "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
             "kind": "associazione",
-            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-            "pages": [],
-            "published_on": "2022-11-02",
-            "jurisdiction": "it"
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
           },
-          "page": null,
-          "section": "Livelli contrattuali — livello 2",
-          "quote": null
+          "page": "8",
+          "section": "Art. 16 Inquadramento del personale, livello 2",
+          "quote": "Appartengono a questo livello i lavoratori che svolgono mansioni di concetto di carattere tecnico amministrativo, che abbiano discrezionalità di potere e facoltà di iniziativa"
         },
+        "transformation": "Impiegati di concetto.",
         "extraction": {
           "method": "ai",
-          "model": "claude-sonnet-4-6",
-          "extraction_timestamp": "2026-09-12T00:00:00",
-          "verified_by": null,
-          "verified_at": null,
-          "verification_status": "unverified",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T20:43:49Z",
           "effective_from": "2022-11-01",
-          "effective_until": "2025-12-16",
-          "back_calculation": null
-        },
-        "note": null
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T20:43:49Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+        }
       }
     },
     {
       "code": "3S",
       "order": 5,
-      "description": "Impiegati di concetto (superiore)",
-      "category": "impiegato",
+      "description": "Capisquadra di più squadre (3° livello super)",
+      "category": "operaio",
       "base_salary": {
         "periods": [
           {
             "valid_from": "2022-11-01",
             "valid_until": "2023-07-01",
-            "value": "1363.52",
+            "value": "1363.51",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 60 euro a partire dall’1.11.2022,"
+                "page": "2",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° novembre 2022', row 3S",
+                "quote": "1.295,62 € 67,89 € 1.363,51 €"
               },
-              "transformation": "Level 3S: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.295,62) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.431,41) differ by 135.79; each date adds the same share of it as of the 120 of level 5 (60/120), rounded half up: 1363.52.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche. The value was 1363.52 until this review: the increase of level 5 had been reparametrised by hand, and the cent rounded apart.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2022-11-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2022-11-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -2849,29 +2919,30 @@
             "valid_until": "2024-07-01",
             "value": "1397.46",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 30 euro dall’1.7.2023;"
+                "page": "2-3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2023', row 3S",
+                "quote": "1.363,51 € 33,95 € 1.397,46 €"
               },
-              "transformation": "Level 3S: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.295,62) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.431,41) differ by 135.79; each date adds the same share of it as of the 120 of level 5 (90/120), rounded half up: 1397.46.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2023-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2023-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -2880,29 +2951,30 @@
             "valid_until": "2024-12-01",
             "value": "1420.09",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 20 euro dall’1.7.2024;"
+                "page": "3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2024', row 3S",
+                "quote": "1.397,46 € 22,63 € 1.420,09 €"
               },
-              "transformation": "Level 3S: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.295,62) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.431,41) differ by 135.79; each date adds the same share of it as of the 120 of level 5 (110/120), rounded half up: 1420.09.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2024-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2024-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -3243,40 +3315,42 @@
               {
                 "valid_from": "2022-11-01",
                 "valid_until": "2024-12-01",
-                "value": "105.52"
+                "value": "104.86"
               },
               {
                 "valid_from": "2024-12-01",
                 "valid_until": null,
-                "value": "111.18"
+                "value": "109.86"
               }
             ]
           },
           "months_per_year": 12,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                 "kind": "associazione",
-                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
               },
-              "page": "27-28",
-              "section": "Articolo 37 – Indennità speciale",
-              "quote": "A decorrere dall’1.11.2022 verrà corrisposto a titolo di indennità speciale un importo mensile differenziato per ciascun livello retributivo secondo gli importi e le scadenze indicate di seguito. L'importo mensile della suddetta indennità che non sarà considerata utile ai fini della 13ª mensilità, viene individuato nelle seguenti misure: [...] 5 83,17 [...] L'indennità speciale va corrisposta in caso di assenza dal lavoro per ferie ed entra nella base di calcolo per il trattamento di malattia e infortunio. In caso di rapporto di lavoro part-time l'indennità speciale va riproporzionata all'orario di lavoro effettivamente prestato. A far dall’1.12.2024 [...] 5 88,17"
+              "page": "4",
+              "section": "Tabelle indennità speciale, row 3S",
+              "quote": "Importi in vigore dal 1° novembre 2022 3S 104,86 € [...] Importi in vigore dal 1° dicembre 2024 3S 109,86 €"
             },
-            "transformation": "The 2022 table prints the amounts of level 5 alone (+5 euro on the 78,17 of 2014 at each date). Level 3S: its 2014 amount (3º Super 99,86 EURO) plus the level-5 increase reparametrised like the tabellare of art. 35 (ratio 1.131583 of the level's 2022 increase to the 120 of level 5), and never less than the 5 euro of level 5: 105.52 and 111.18. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). Paid to every worker of the level (CCNL 2014 art. 37, PDF p. 22, table of 1 October 2014), in ferie, in the sickness and injury base and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. The apprenticeship percentages apply to the tabellare (art. 58 point 7: 'percentuali sulla retribuzione tabellare'): an apprentice takes the allowance whole.",
+            "transformation": "The signed table of p. 4. Cross-check: the increase is flat, 104.86 and 109.86 are the 99.86 of 1 October 2014 (CCNL 18 settembre 2014, art. 37, PDF p. 22) plus 5.00 and 10.00, as at every level. Until this review the level had 105.52 and 111.18: the table of the renewal of 27 October 2022 (p. 27) prints level 5 alone, and its 5 euro had been scaled by level like the tabellare; the verbale of six days later prints them all. Paid to every worker of the level, in ferie, in the sickness and injury base (art. 37) and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. An apprentice takes it whole: art. 58 point 7 applies the percentages 'sulla retribuzione tabellare', and no clause scales this allowance; the other reading would pay 76.90 at 70%.",
+            "note": "Read twice on the page image: the scan has no text layer.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-              "effective_from": "2022-11-01"
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -3371,33 +3445,30 @@
         }
       ],
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "k521-ccnl-2022-cemu",
-            "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+            "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+            "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
             "kind": "associazione",
-            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-            "pages": [],
-            "published_on": "2022-11-02",
-            "jurisdiction": "it"
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
           },
-          "page": null,
-          "section": "Livelli contrattuali — livello 3S",
-          "quote": null
+          "page": "8",
+          "section": "Art. 16 Inquadramento del personale, livello 3S",
+          "quote": "Comprende il caposquadra che nell'ambito delle direttive ricevute, pur lavorando egli stesso manualmente, svolge di norma con autonomia operativa e con apporto di capacità tecniche, funzioni di coordinamento e di controllo dell'attività di più squadre"
         },
+        "transformation": "A foreman who works 'manualmente' is an operaio: art. 16 keeps 'la distinzione tra impiegati ed operai' for every law and clause that treats them apart, so the worker has the INPS sickness and maternity protection of an operaio and the employer owes its contribution. Art. 49 (p. 29) names the 3S beside the impiegati for the notice alone, in its title 'Impiegati e lavoratori inquadrati nel 3S': that would not be needed if the 3S were an impiegato. The level was held as impiegato until this review.",
         "extraction": {
           "method": "ai",
-          "model": "claude-sonnet-4-6",
-          "extraction_timestamp": "2026-09-12T00:00:00",
-          "verified_by": null,
-          "verified_at": null,
-          "verification_status": "unverified",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T20:43:49Z",
           "effective_from": "2022-11-01",
-          "effective_until": "2025-12-16",
-          "back_calculation": null
-        },
-        "note": null
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T20:43:49Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+        }
       }
     },
     {
@@ -3412,60 +3483,62 @@
             "valid_until": "2023-07-01",
             "value": "1316.81",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 60 euro a partire dall’1.11.2022,"
+                "page": "2",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° novembre 2022', row 3",
+                "quote": "1.251,24 € 65,57 € 1.316,81 €"
               },
-              "transformation": "Level 3: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.251,24) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.382,38) differ by 131.14; each date adds the same share of it as of the 120 of level 5 (60/120), rounded half up: 1316.81.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2022-11-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2022-11-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
           {
             "valid_from": "2023-07-01",
             "valid_until": "2024-07-01",
-            "value": "1349.60",
+            "value": "1349.59",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 30 euro dall’1.7.2023;"
+                "page": "2-3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2023', row 3",
+                "quote": "1.316,81 € 32,78 € 1.349,59 €"
               },
-              "transformation": "Level 3: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.251,24) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.382,38) differ by 131.14; each date adds the same share of it as of the 120 of level 5 (90/120), rounded half up: 1349.60.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche. The value was 1349.60 until this review: the increase of level 5 had been reparametrised by hand, and the cent rounded apart.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2023-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2023-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -3474,29 +3547,30 @@
             "valid_until": "2024-12-01",
             "value": "1371.45",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 20 euro dall’1.7.2024;"
+                "page": "3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2024', row 3",
+                "quote": "1.349,59 € 21,86 € 1.371,45 €"
               },
-              "transformation": "Level 3: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.251,24) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.382,38) differ by 131.14; each date adds the same share of it as of the 120 of level 5 (110/120), rounded half up: 1371.45.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2024-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2024-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -3837,40 +3911,42 @@
               {
                 "valid_from": "2022-11-01",
                 "valid_until": "2024-12-01",
-                "value": "97.27"
+                "value": "96.81"
               },
               {
                 "valid_from": "2024-12-01",
                 "valid_until": null,
-                "value": "102.74"
+                "value": "101.81"
               }
             ]
           },
           "months_per_year": 12,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                 "kind": "associazione",
-                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
               },
-              "page": "27-28",
-              "section": "Articolo 37 – Indennità speciale",
-              "quote": "A decorrere dall’1.11.2022 verrà corrisposto a titolo di indennità speciale un importo mensile differenziato per ciascun livello retributivo secondo gli importi e le scadenze indicate di seguito. L'importo mensile della suddetta indennità che non sarà considerata utile ai fini della 13ª mensilità, viene individuato nelle seguenti misure: [...] 5 83,17 [...] L'indennità speciale va corrisposta in caso di assenza dal lavoro per ferie ed entra nella base di calcolo per il trattamento di malattia e infortunio. In caso di rapporto di lavoro part-time l'indennità speciale va riproporzionata all'orario di lavoro effettivamente prestato. A far dall’1.12.2024 [...] 5 88,17"
+              "page": "4",
+              "section": "Tabelle indennità speciale, row 3",
+              "quote": "Importi in vigore dal 1° novembre 2022 3 96,81 € [...] Importi in vigore dal 1° dicembre 2024 3 101,81 €"
             },
-            "transformation": "The 2022 table prints the amounts of level 5 alone (+5 euro on the 78,17 of 2014 at each date). Level 3: its 2014 amount (3º 91,81 EURO) plus the level-5 increase reparametrised like the tabellare of art. 35 (ratio 1.092833 of the level's 2022 increase to the 120 of level 5), and never less than the 5 euro of level 5: 97.27 and 102.74. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). Paid to every worker of the level (CCNL 2014 art. 37, PDF p. 22, table of 1 October 2014), in ferie, in the sickness and injury base and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. The apprenticeship percentages apply to the tabellare (art. 58 point 7: 'percentuali sulla retribuzione tabellare'): an apprentice takes the allowance whole.",
+            "transformation": "The signed table of p. 4. Cross-check: the increase is flat, 96.81 and 101.81 are the 91.81 of 1 October 2014 (CCNL 18 settembre 2014, art. 37, PDF p. 22) plus 5.00 and 10.00, as at every level. Until this review the level had 97.27 and 102.74: the table of the renewal of 27 October 2022 (p. 27) prints level 5 alone, and its 5 euro had been scaled by level like the tabellare; the verbale of six days later prints them all. Paid to every worker of the level, in ferie, in the sickness and injury base (art. 37) and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. An apprentice takes it whole: art. 58 point 7 applies the percentages 'sulla retribuzione tabellare', and no clause scales this allowance; the other reading would pay 71.27 at 70%.",
+            "note": "Read twice on the page image: the scan has no text layer.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-              "effective_from": "2022-11-01"
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -3965,33 +4041,30 @@
         }
       ],
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "k521-ccnl-2022-cemu",
-            "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+            "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+            "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
             "kind": "associazione",
-            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-            "pages": [],
-            "published_on": "2022-11-02",
-            "jurisdiction": "it"
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
           },
-          "page": null,
-          "section": "Livelli contrattuali — livello 3",
-          "quote": null
+          "page": "8-9",
+          "section": "Art. 16 Inquadramento del personale, livello 3",
+          "quote": "Appartengono a questo livello i lavoratori adibiti ad operazioni per la cui esecuzione sono richieste specifiche conoscenze tecniche e/o particolari capacità tecnico-pratiche comunque acquisite. [...] impiegati tecnici e amministrativi aventi mansioni esecutive"
         },
+        "transformation": "The level holds operai and impiegati: Employment.category says which.",
         "extraction": {
           "method": "ai",
-          "model": "claude-sonnet-4-6",
-          "extraction_timestamp": "2026-09-12T00:00:00",
-          "verified_by": null,
-          "verified_at": null,
-          "verification_status": "unverified",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T20:43:49Z",
           "effective_from": "2022-11-01",
-          "effective_until": "2025-12-16",
-          "back_calculation": null
-        },
-        "note": null
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T20:43:49Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+        }
       }
     },
     {
@@ -4006,29 +4079,30 @@
             "valid_until": "2023-07-01",
             "value": "1244.80",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 60 euro a partire dall’1.11.2022,"
+                "page": "2",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° novembre 2022', row 4",
+                "quote": "1.182,82 € 61,98 € 1.244,80 €"
               },
-              "transformation": "Level 4: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.182,82) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.306,78) differ by 123.96; each date adds the same share of it as of the 120 of level 5 (60/120), rounded half up: 1244.80.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2022-11-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2022-11-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -4037,29 +4111,30 @@
             "valid_until": "2024-07-01",
             "value": "1275.79",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 30 euro dall’1.7.2023;"
+                "page": "2-3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2023', row 4",
+                "quote": "1.244,80 € 30,99 € 1.275,79 €"
               },
-              "transformation": "Level 4: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.182,82) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.306,78) differ by 123.96; each date adds the same share of it as of the 120 of level 5 (90/120), rounded half up: 1275.79.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2023-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2023-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -4068,29 +4143,30 @@
             "valid_until": "2024-12-01",
             "value": "1296.45",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 20 euro dall’1.7.2024;"
+                "page": "3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2024', row 4",
+                "quote": "1.275,79 € 20,66 € 1.296,45 €"
               },
-              "transformation": "Level 4: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.182,82) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.306,78) differ by 123.96; each date adds the same share of it as of the 120 of level 5 (110/120), rounded half up: 1296.45.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2024-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2024-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -4431,40 +4507,42 @@
               {
                 "valid_from": "2022-11-01",
                 "valid_until": "2024-12-01",
-                "value": "88.90"
+                "value": "88.73"
               },
               {
                 "valid_from": "2024-12-01",
                 "valid_until": null,
-                "value": "94.06"
+                "value": "93.73"
               }
             ]
           },
           "months_per_year": 12,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                 "kind": "associazione",
-                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
               },
-              "page": "27-28",
-              "section": "Articolo 37 – Indennità speciale",
-              "quote": "A decorrere dall’1.11.2022 verrà corrisposto a titolo di indennità speciale un importo mensile differenziato per ciascun livello retributivo secondo gli importi e le scadenze indicate di seguito. L'importo mensile della suddetta indennità che non sarà considerata utile ai fini della 13ª mensilità, viene individuato nelle seguenti misure: [...] 5 83,17 [...] L'indennità speciale va corrisposta in caso di assenza dal lavoro per ferie ed entra nella base di calcolo per il trattamento di malattia e infortunio. In caso di rapporto di lavoro part-time l'indennità speciale va riproporzionata all'orario di lavoro effettivamente prestato. A far dall’1.12.2024 [...] 5 88,17"
+              "page": "4",
+              "section": "Tabelle indennità speciale, row 4",
+              "quote": "Importi in vigore dal 1° novembre 2022 4 88,73 € [...] Importi in vigore dal 1° dicembre 2024 4 93,73 €"
             },
-            "transformation": "The 2022 table prints the amounts of level 5 alone (+5 euro on the 78,17 of 2014 at each date). Level 4: its 2014 amount (4º 83,73 EURO) plus the level-5 increase reparametrised like the tabellare of art. 35 (ratio 1.033000 of the level's 2022 increase to the 120 of level 5), and never less than the 5 euro of level 5: 88.90 and 94.06. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). Paid to every worker of the level (CCNL 2014 art. 37, PDF p. 22, table of 1 October 2014), in ferie, in the sickness and injury base and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. The apprenticeship percentages apply to the tabellare (art. 58 point 7: 'percentuali sulla retribuzione tabellare'): an apprentice takes the allowance whole.",
+            "transformation": "The signed table of p. 4. Cross-check: the increase is flat, 88.73 and 93.73 are the 83.73 of 1 October 2014 (CCNL 18 settembre 2014, art. 37, PDF p. 22) plus 5.00 and 10.00, as at every level. Until this review the level had 88.90 and 94.06: the table of the renewal of 27 October 2022 (p. 27) prints level 5 alone, and its 5 euro had been scaled by level like the tabellare; the verbale of six days later prints them all. Paid to every worker of the level, in ferie, in the sickness and injury base (art. 37) and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. An apprentice takes it whole: art. 58 point 7 applies the percentages 'sulla retribuzione tabellare', and no clause scales this allowance; the other reading would pay 65.61 at 70%.",
+            "note": "Read twice on the page image: the scan has no text layer.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-              "effective_from": "2022-11-01"
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -4559,33 +4637,30 @@
         }
       ],
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "k521-ccnl-2022-cemu",
-            "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+            "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+            "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
             "kind": "associazione",
-            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-            "pages": [],
-            "published_on": "2022-11-02",
-            "jurisdiction": "it"
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
           },
-          "page": null,
-          "section": "Livelli contrattuali — livello 4",
-          "quote": null
+          "page": "9",
+          "section": "Art. 16 Inquadramento del personale, livello 4",
+          "quote": "Appartengono a questo livello i lavoratori adibiti ad operazioni per la cui esecuzione sono richieste normali conoscenze e adeguate capacità tecnico-pratiche comunque acquisite, nonché i lavoratori adibiti ad attività polivalenti."
         },
+        "transformation": "The level holds operai and impiegati: Employment.category says which.",
         "extraction": {
           "method": "ai",
-          "model": "claude-sonnet-4-6",
-          "extraction_timestamp": "2026-09-12T00:00:00",
-          "verified_by": null,
-          "verified_at": null,
-          "verification_status": "unverified",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T20:43:49Z",
           "effective_from": "2022-11-01",
-          "effective_until": "2025-12-16",
-          "back_calculation": null
-        },
-        "note": null
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T20:43:49Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+        }
       }
     },
     {
@@ -4603,26 +4678,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 60 euro a partire dall’1.11.2022,"
+                "page": "2",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° novembre 2022', row 5",
+                "quote": "1.144,97 € 60,00 € 1.204,97 €"
               },
-              "transformation": "Level 5: the tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: '5 € 1.119,97 € 25,00 € 1.144,97') plus the tranches due by then (60 euro): 1204.97.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2022-11-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2022-11-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -4634,26 +4710,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 30 euro dall’1.7.2023;"
+                "page": "2-3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2023', row 5",
+                "quote": "1.204,97 € 30,00 € 1.234,97 €"
               },
-              "transformation": "Level 5: the tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: '5 € 1.119,97 € 25,00 € 1.144,97') plus the tranches due by then (90 euro): 1234.97.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2023-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2023-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -4665,26 +4742,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 20 euro dall’1.7.2024;"
+                "page": "3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2024', row 5",
+                "quote": "1.234,97 € 20,00 € 1.254,97 €"
               },
-              "transformation": "Level 5: the tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: '5 € 1.119,97 € 25,00 € 1.144,97') plus the tranches due by then (110 euro): 1254.97.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2024-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2024-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -5039,26 +5117,28 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                 "kind": "associazione",
-                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
               },
-              "page": "27-28",
-              "section": "Articolo 37 – Indennità speciale",
-              "quote": "A decorrere dall’1.11.2022 verrà corrisposto a titolo di indennità speciale un importo mensile differenziato per ciascun livello retributivo secondo gli importi e le scadenze indicate di seguito. L'importo mensile della suddetta indennità che non sarà considerata utile ai fini della 13ª mensilità, viene individuato nelle seguenti misure: [...] 5 83,17 [...] L'indennità speciale va corrisposta in caso di assenza dal lavoro per ferie ed entra nella base di calcolo per il trattamento di malattia e infortunio. In caso di rapporto di lavoro part-time l'indennità speciale va riproporzionata all'orario di lavoro effettivamente prestato. A far dall’1.12.2024 [...] 5 88,17"
+              "page": "4",
+              "section": "Tabelle indennità speciale, row 5",
+              "quote": "Importi in vigore dal 1° novembre 2022 5 83,17 € [...] Importi in vigore dal 1° dicembre 2024 5 88,17 €"
             },
-            "transformation": "Level 5: 83,17 from 1 November 2022 and 88,17 from 1 December 2024, as printed. Paid to every worker of the level (CCNL 2014 art. 37, PDF p. 22, table of 1 October 2014), in ferie, in the sickness and injury base and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. The apprenticeship percentages apply to the tabellare (art. 58 point 7: 'percentuali sulla retribuzione tabellare'): an apprentice takes the allowance whole.",
+            "transformation": "The signed table of p. 4. Cross-check: the increase is flat, 83.17 and 88.17 are the 78.17 of 1 October 2014 (CCNL 18 settembre 2014, art. 37, PDF p. 22) plus 5.00 and 10.00, as at every level. Paid to every worker of the level, in ferie, in the sickness and injury base (art. 37) and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. An apprentice takes it whole: art. 58 point 7 applies the percentages 'sulla retribuzione tabellare', and no clause scales this allowance; the other reading would pay 61.72 at 70%.",
+            "note": "Read twice on the page image: the scan has no text layer.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-              "effective_from": "2022-11-01"
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -5153,33 +5233,30 @@
         }
       ],
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "k521-ccnl-2022-cemu",
-            "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+            "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+            "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
             "kind": "associazione",
-            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-            "pages": [],
-            "published_on": "2022-11-02",
-            "jurisdiction": "it"
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
           },
-          "page": null,
-          "section": "Livelli contrattuali — livello 5",
-          "quote": null
+          "page": "9",
+          "section": "Art. 16 Inquadramento del personale, livello 5",
+          "quote": "Appartengono a questo livello i lavoratori adibiti ad operazioni per la cui esecuzione si richiede il possesso di semplici conoscenze pratiche e che svolgono attività per abilitarsi alle quali occorre un breve periodo di pratica."
         },
+        "transformation": "Operai.",
         "extraction": {
           "method": "ai",
-          "model": "claude-sonnet-4-6",
-          "extraction_timestamp": "2026-09-12T00:00:00",
-          "verified_by": null,
-          "verified_at": null,
-          "verification_status": "unverified",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T20:43:49Z",
           "effective_from": "2022-11-01",
-          "effective_until": "2025-12-16",
-          "back_calculation": null
-        },
-        "note": null
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T20:43:49Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+        }
       }
     },
     {
@@ -5194,29 +5271,30 @@
             "valid_until": "2023-07-01",
             "value": "1160.74",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 60 euro a partire dall’1.11.2022,"
+                "page": "2",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° novembre 2022', row 6",
+                "quote": "1.102,94 € 57,80 € 1.160,74 €"
               },
-              "transformation": "Level 6: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.102,94) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.218,54) differ by 115.60; each date adds the same share of it as of the 120 of level 5 (60/120), rounded half up: 1160.74.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2022-11-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2022-11-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -5225,29 +5303,30 @@
             "valid_until": "2024-07-01",
             "value": "1189.64",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 30 euro dall’1.7.2023;"
+                "page": "2-3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2023', row 6",
+                "quote": "1.160,74 € 28,90 € 1.189,64 €"
               },
-              "transformation": "Level 6: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.102,94) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.218,54) differ by 115.60; each date adds the same share of it as of the 120 of level 5 (90/120), rounded half up: 1189.64.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2023-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2023-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -5256,29 +5335,30 @@
             "valid_until": "2024-12-01",
             "value": "1208.91",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                  "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                  "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                  "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                  "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                  "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
                 },
-                "page": "26-27",
-                "section": "Articolo 35 – Retribuzione tabellare – Nuovo",
-                "quote": "Le Parti hanno convenuto un incremento retributivo a regime di euro 120,00 riferito al 5° livello, con le seguenti decorrenze: [...] - 20 euro dall’1.7.2024;"
+                "page": "3",
+                "section": "Tabelle retributive, column 'Retribuzione tabellare dal 1° luglio 2024', row 6",
+                "quote": "1.189,64 € 19,27 € 1.208,91 €"
               },
-              "transformation": "Level 6: the increase of 120 euro 'riferito al 5° livello' is reparametrised on the scale of the levels. The whole increase of the level is signed: its tabellare of 1 March 2017 (CCNL 2014, PDF p. 21: 1.102,94) and of 31 December 2025 (renewal of 17 December 2025, PDF p. 7: 1.218,54) differ by 115.60; each date adds the same share of it as of the 120 of level 5 (110/120), rounded half up: 1208.91.",
+              "note": "Read on the page image: the table equals the tabellare before it plus the printed tranche.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T17:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T17:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T20:43:49Z",
+                "effective_from": "2024-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T20:43:49Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-                "effective_from": "2024-07-01"
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
               }
             }
           },
@@ -5630,29 +5710,31 @@
           },
           "months_per_year": 12,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "pulizia-artigianato-accordo-2022-10-27",
-                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "document_id": "pulizia-artigianato-verbale-integrativo-2022-11-02",
+                "title": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL imprese artigiane di pulizia, 2 novembre 2022 (scansione firmata)",
                 "kind": "associazione",
-                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+                "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e"
               },
-              "page": "27-28",
-              "section": "Articolo 37 – Indennità speciale",
-              "quote": "A decorrere dall’1.11.2022 verrà corrisposto a titolo di indennità speciale un importo mensile differenziato per ciascun livello retributivo secondo gli importi e le scadenze indicate di seguito. L'importo mensile della suddetta indennità che non sarà considerata utile ai fini della 13ª mensilità, viene individuato nelle seguenti misure: [...] 5 83,17 [...] L'indennità speciale va corrisposta in caso di assenza dal lavoro per ferie ed entra nella base di calcolo per il trattamento di malattia e infortunio. In caso di rapporto di lavoro part-time l'indennità speciale va riproporzionata all'orario di lavoro effettivamente prestato. A far dall’1.12.2024 [...] 5 88,17"
+              "page": "4",
+              "section": "Tabelle indennità speciale, row 6",
+              "quote": "Importi in vigore dal 1° novembre 2022 6 76,97 € [...] Importi in vigore dal 1° dicembre 2024 6 81,97 €"
             },
-            "transformation": "The 2022 table prints the amounts of level 5 alone (+5 euro on the 78,17 of 2014 at each date). Level 6: its 2014 amount (6º 71,97 EURO) plus the level-5 increase reparametrised like the tabellare of art. 35 (ratio 0.963333 of the level's 2022 increase to the 120 of level 5), and never less than the 5 euro of level 5: 76.97 and 81.97. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). Paid to every worker of the level (CCNL 2014 art. 37, PDF p. 22, table of 1 October 2014), in ferie, in the sickness and injury base and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. The apprenticeship percentages apply to the tabellare (art. 58 point 7: 'percentuali sulla retribuzione tabellare'): an apprentice takes the allowance whole.",
+            "transformation": "The signed table of p. 4. Cross-check: the increase is flat, 76.97 and 81.97 are the 71.97 of 1 October 2014 (CCNL 18 settembre 2014, art. 37, PDF p. 22) plus 5.00 and 10.00, as at every level. Paid to every worker of the level, in ferie, in the sickness and injury base (art. 37) and in the TFR (art. 51 point 5), out of the tredicesima (12 months), in proportion to part time. An apprentice takes it whole: art. 58 point 7 applies the percentages 'sulla retribuzione tabellare', and no clause scales this allowance; the other reading would pay 57.38 at 70%.",
+            "note": "Read twice on the page image: the scan has no text layer.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
-              "effective_from": "2022-11-01"
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -5747,33 +5829,30 @@
         }
       ],
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "k521-ccnl-2022-cemu",
-            "title": "CCNL Pulizia Artigianato — Accordo di rinnovo 27 ottobre 2022 (ce-mu.it)",
+            "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+            "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
             "kind": "associazione",
-            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-            "pages": [],
-            "published_on": "2022-11-02",
-            "jurisdiction": "it"
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
           },
-          "page": null,
-          "section": "Livelli contrattuali — livello 6",
-          "quote": null
+          "page": "9",
+          "section": "Art. 16 Inquadramento del personale, livello 6",
+          "quote": "Appartengono a questo livello i lavoratori che svolgono attività manuali semplici per le quali non occorrono conoscenze professionali, nonché i lavoratori di cui al 5° livello, di prima assunzione del settore."
         },
+        "transformation": "Operai.",
         "extraction": {
           "method": "ai",
-          "model": "claude-sonnet-4-6",
-          "extraction_timestamp": "2026-09-12T00:00:00",
-          "verified_by": null,
-          "verified_at": null,
-          "verification_status": "unverified",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T20:43:49Z",
           "effective_from": "2022-11-01",
-          "effective_until": "2025-12-16",
-          "back_calculation": null
-        },
-        "note": null
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T20:43:49Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+        }
       }
     }
   ],
@@ -5785,7 +5864,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "358cd974b092c278e41ded89666b7f47b19f4fe2352e51bf91712bdca93bf112",
+    "source_hash": "3a7e709346638add4783c6db938f7034db4672aae73146b70477ee3e69b14bbf",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -5967,6 +6046,284 @@
             }
           },
           "premium_base": "minimo_tabellare"
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del part-time: 25% della retribuzione tabellare (22% fino al 16 dicembre 2025)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": "2025-12-17",
+                "value": "0.22",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                      "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                      "kind": "associazione",
+                      "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                      "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+                    },
+                    "page": "16",
+                    "section": "Art. 26 Lavoro supplementare",
+                    "quote": "Per il lavoro supplementare sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione tabellare che forfettariamente e convenzionalmente sono determinate nella misura del 22%. Le ore supplementari con la relativa maggiorazione, saranno utili ai fini del computo del t.f.r."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T20:43:49Z",
+                    "effective_from": "2014-09-18",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T20:43:49Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-12-17",
+                "valid_until": null,
+                "value": "0.25",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "pulizia-artigianato-rinnovo-2025",
+                      "title": "Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese artigiane dei servizi di pulizia, 17 dicembre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+                      "published_on": "2025-12-17",
+                      "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+                    },
+                    "page": "4",
+                    "section": "Art. 26 Lavoro supplementare",
+                    "quote": "Per il lavoro supplementare sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione tabellare che forfettariamente e convenzionalmente sono determinate nella misura del 25%."
+                  },
+                  "transformation": "In force from the signature: art. 3 of the CCNL has the renewal run from its date where a clause sets no other.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T20:43:49Z",
+                    "effective_from": "2025-12-17",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T20:43:49Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+                  }
+                }
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "premium_base": "minimo_tabellare",
+          "tfr": "included",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+              },
+              "page": "16",
+              "section": "Art. 26 Lavoro supplementare",
+              "quote": "Per il lavoro supplementare sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione tabellare che forfettariamente e convenzionalmente sono determinate nella misura del 22%. Le ore supplementari con la relativa maggiorazione, saranno utili ai fini del computo del t.f.r. La maggiorazione di cui sopra si riferisce alle ore di lavoro supplementare svolte nei limiti delle 8 ore giornaliere e delle 40 settimanali; per le ore svolte oltre i suddetti limiti del normale orario di lavoro, verrà riconosciuta una maggiorazione della retribuzione pari a quella prevista per i lavoratori a tempo pieno in caso di lavoro straordinario."
+            },
+            "transformation": "The hour at the global hourly pay (the monthly global pay of the full time over 173, art. 25 h), the premium on the hourly tabellare. The renewal of 17 December 2025 (PDF p. 4) raises it from 22% to 25%. The hours past 8 a day or 40 a week are overtime (OvertimeKind.WEEKDAY). The hours and the premium enter the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part time: ore spostate per clausola elastica, 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-27",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "pulizia-artigianato-accordo-2022-10-27",
+                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+              },
+              "page": "9",
+              "section": "Articolo 25, lettera d) - Clausole elastiche",
+              "quote": "Le variazioni della collocazione temporale, nonché le variazioni in aumento della prestazione, comportano, per il periodo in cui le stesse vengono effettuate, una maggiorazione retributiva del 10% da calcolarsi sulla retribuzione oraria globale di fatto. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15% da calcolarsi sulla retribuzione oraria globale di fatto."
+            },
+            "transformation": "On the 'retribuzione oraria globale di fatto': the whole hourly pay of the full time over 173, the individual elements included. The hours moved are inside the monthly pay: the premium alone is added.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-10-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE_BREVE",
+          "description": "Part time: ore spostate per clausola elastica con preavviso ridotto per emergenza, 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-27",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione_breve_preavviso"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "pulizia-artigianato-accordo-2022-10-27",
+                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+              },
+              "page": "9",
+              "section": "Articolo 25, lettera d) - Clausole elastiche",
+              "quote": "Le variazioni della collocazione temporale, nonché le variazioni in aumento della prestazione, comportano, per il periodo in cui le stesse vengono effettuate, una maggiorazione retributiva del 10% da calcolarsi sulla retribuzione oraria globale di fatto. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15% da calcolarsi sulla retribuzione oraria globale di fatto."
+            },
+            "transformation": "On the 'retribuzione oraria globale di fatto': the whole hourly pay of the full time over 173, the individual elements included. The hours moved are inside the monthly pay: the premium alone is added.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-10-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Part time: ore aggiunte per clausola elastica, 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-27",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "pulizia-artigianato-accordo-2022-10-27",
+                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+              },
+              "page": "9",
+              "section": "Articolo 25, lettera d) - Clausole elastiche",
+              "quote": "Le variazioni della collocazione temporale, nonché le variazioni in aumento della prestazione, comportano, per il periodo in cui le stesse vengono effettuate, una maggiorazione retributiva del 10% da calcolarsi sulla retribuzione oraria globale di fatto. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15% da calcolarsi sulla retribuzione oraria globale di fatto."
+            },
+            "transformation": "On the 'retribuzione oraria globale di fatto': the whole hourly pay of the full time over 173, the individual elements included. The hours added are paid, with the premium. The clause sets this rate beside the one of the supplementary work of art. 26, which is agreed hour by hour.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-10-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO_BREVE",
+          "description": "Part time: ore aggiunte per clausola elastica con preavviso ridotto per emergenza, 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-27",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento_breve_preavviso"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "pulizia-artigianato-accordo-2022-10-27",
+                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+              },
+              "page": "9",
+              "section": "Articolo 25, lettera d) - Clausole elastiche",
+              "quote": "Le variazioni della collocazione temporale, nonché le variazioni in aumento della prestazione, comportano, per il periodo in cui le stesse vengono effettuate, una maggiorazione retributiva del 10% da calcolarsi sulla retribuzione oraria globale di fatto. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15% da calcolarsi sulla retribuzione oraria globale di fatto."
+            },
+            "transformation": "On the 'retribuzione oraria globale di fatto': the whole hourly pay of the full time over 173, the individual elements included. The hours added are paid, with the premium. The clause sets this rate beside the one of the supplementary work of art. 26, which is agreed hour by hour.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-10-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+            }
+          }
         }
       ],
       "supplement_bands": [
@@ -6185,26 +6542,26 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "contratti-cms-magazine-uploads-pulizia-artigianato-accordo-rinnovo-27-10-22-pdf",
-            "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+            "document_id": "pulizia-artigianato-accordo-2022-10-27",
+            "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
             "kind": "associazione",
             "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
             "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
           },
           "page": "10",
-          "section": "Articolo 25, lettera h (solo quota oraria dei lavoratori a tempo parziale)",
+          "section": "Articolo 25, lettera h)",
           "quote": "h) Per i lavoratori a tempo parziale la quota oraria della retribuzione, si ottiene dividendo la retribuzione mensile globale che sarebbe spettata in caso di svolgimento del rapporto di lavoro a tempo pieno per il divisore 173."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "The hour is the monthly global pay over 173, for the full time too (CCNL 2014 art. 34, PDF p. 21); the premiums of art. 22 are on the tabellare (premium_base of each band).",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-05T00:00:00Z",
-          "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-05T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T20:43:49Z",
+          "effective_from": "2022-11-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T20:43:49Z",
           "verification_status": "verified",
-          "review_id": "2026-12-05-ai-pulizia-artigianato-confartigianato-time-supplements"
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
         }
       }
     },
@@ -6868,6 +7225,295 @@
           "verified_at": "2026-12-16T17:50:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-pulizia-artigianato-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          }
+        ],
+        "net_basis": true,
+        "advanced": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+              "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+              "kind": "associazione",
+              "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+              "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+            },
+            "page": "26-27",
+            "section": "Infortunio sul lavoro e malattia professionale, trattamento economico",
+            "quote": "l'azienda integra, a partire dal 1° giorno di assenza, l'indennità per inabilità temporanea erogata dall'INAIL ai sensi di legge, fino a raggiungere il 100% della retribuzione globale netta. Detto importo così determinato sarà corrisposto in base agli artt. 68 e 70 del D.P.R. n. 1124/1965. Qualora per qualsiasi motivo il lavoratore venisse in possesso di tale indennità, dovrà versarla immediatamente al datore di lavoro. Nel caso in cui l'indennità di infortunio a carico dell'INAIL fosse superiore alla normale retribuzione l'azienda corrisponderà al lavoratore l'eccedenza."
+          },
+          "transformation": "100% of the net global pay from the first day, the three waiting days included, with no last day: the place is kept 'fino alla guarigione clinica'. The employer advances the INAIL indemnity (art. 70 D.P.R. 1124/1965) and the worker hands it over if INAIL pays him; on the days it is above the pay the worker keeps the excess. The special allowance is in the base (art. 37). Until this review the file had no rule: the employer paid 60% of the waiting days and nothing after them.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T20:43:49Z",
+            "effective_from": "2014-09-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T20:43:49Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+          }
+        }
+      },
+      "maternity": {
+        "holiday": {
+          "rate": "1",
+          "excluded_days": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "06-02",
+            "08-15",
+            "10-04",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26"
+          ],
+          "added_days": [
+            "11-04"
+          ],
+          "includes_sundays": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "pulizia-artigianato-accordo-2022-10-27",
+                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+              },
+              "page": "16",
+              "section": "Articolo 45 – Normativa, festività",
+              "quote": "Ai sensi della legge 31.3.1954, n. 90, per le festività: 25 aprile, 1° maggio, 4 novembre, cadenti nel periodo di assenza per congedo di maternità, paternità e parentale, la lavoratrice ed il lavoratore hanno diritto a un'indennità integrativa di quella a carico dell'Inps, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% della quota giornaliera della retribuzione globale."
+            },
+            "transformation": "The three holidays of L. 90/1954 the clause names, topped up from the 80% of INPS to a whole daily quota; the others are left out. 4 November is named as a date, although the State holiday moved to the first Sunday: it is topped up on the day it falls. DECLARED READING: a named holiday on a Sunday is topped up too, one daily quota; a reading for the weekdays alone would leave the Sunday at the INPS indemnity.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-10-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+            }
+          }
+        },
+        "paternity_holiday": {
+          "rate": "1",
+          "excluded_days": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "06-02",
+            "08-15",
+            "10-04",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26"
+          ],
+          "added_days": [
+            "11-04"
+          ],
+          "includes_sundays": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "pulizia-artigianato-accordo-2022-10-27",
+                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+              },
+              "page": "16",
+              "section": "Articolo 45 – Normativa, festività",
+              "quote": "Ai sensi della legge 31.3.1954, n. 90, per le festività: 25 aprile, 1° maggio, 4 novembre, cadenti nel periodo di assenza per congedo di maternità, paternità e parentale, la lavoratrice ed il lavoratore hanno diritto a un'indennità integrativa di quella a carico dell'Inps, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% della quota giornaliera della retribuzione globale."
+            },
+            "transformation": "The same three holidays in the ten days of the father, which INPS pays at 100% of its own daily base: 4 November is a working day and may be one of them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-10-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+            }
+          }
+        },
+        "parental_holiday": {
+          "rate": "1",
+          "excluded_days": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "06-02",
+            "08-15",
+            "10-04",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26"
+          ],
+          "added_days": [
+            "11-04"
+          ],
+          "includes_sundays": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "pulizia-artigianato-accordo-2022-10-27",
+                "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+                "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+              },
+              "page": "16",
+              "section": "Articolo 45 – Normativa, festività",
+              "quote": "Ai sensi della legge 31.3.1954, n. 90, per le festività: 25 aprile, 1° maggio, 4 novembre, cadenti nel periodo di assenza per congedo di maternità, paternità e parentale, la lavoratrice ed il lavoratore hanno diritto a un'indennità integrativa di quella a carico dell'Inps, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% della quota giornaliera della retribuzione globale."
+            },
+            "transformation": "The same three holidays inside the parental leave: 'congedo per maternità, paternità e parentale'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:43:49Z",
+              "effective_from": "2022-10-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:43:49Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+            }
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "pulizia-artigianato-accordo-2022-10-27",
+              "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+              "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+            },
+            "page": "13",
+            "section": "Articolo 45 – Congedo di maternità e paternità",
+            "quote": "la lavoratrice/ore ha diritto ad una indennità, calcolata secondo quanto previsto dall'art. 23 del D.Lgs. 151/2001, pari all'80% della retribuzione, posta a carico dell'Inps [...] e anticipata dal datore di lavoro"
+          },
+          "transformation": "The employer advances the INPS indemnity and adds nothing to it but on the three holidays of p. 16. The compulsory leave counts for the tredicesima, the ferie and the TFR.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T20:43:49Z",
+            "effective_from": "2022-10-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T20:43:49Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+          }
+        }
+      },
+      "parental_none": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "pulizia-artigianato-accordo-2022-10-27",
+            "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+            "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+          },
+          "page": "14-15",
+          "section": "Articolo 45 – Congedo parentale",
+          "quote": "Per i periodi di congedo parentale alla lavoratrice ed al lavoratore è dovuta una indennità, calcolata secondo quanto previsto dall'art. 23 del D.Lgs. 151/2001, pari al 30% della retribuzione, posta a carico dell'Inps [...] e anticipata dal datore di lavoro [...] I periodi di congedo parentale sono computati nell'anzianità di servizio e non comportano riduzione di ferie, riposi e delle mensilità supplementari."
+        },
+        "transformation": "The clause gives the INPS indemnity alone and names no share of the employer but on the holidays of p. 16; a month the law pays at 80% is paid at 80%.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T20:43:49Z",
+          "effective_from": "2022-10-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T20:43:49Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+        }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "0.70",
+        "no_accrual": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "pulizia-artigianato-rinnovo-2025",
+              "title": "Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese artigiane dei servizi di pulizia, 17 dicembre 2025",
+              "kind": "associazione",
+              "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+              "published_on": "2025-12-17",
+              "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+            },
+            "page": "2-3",
+            "section": "Articolo 12 bis Congedi per le donne vittime di violenza di genere",
+            "quote": "Come condizione di miglior favore il contratto collettivo stabilisce, su richiesta della lavoratrice, ulteriori 3 mesi di aspettativa retribuiti con una indennità erogata dall'azienda, pari al 70% della retribuzione globale mensile. L'indennità di cui al periodo precedente non ha effetti sugli istituti indiretti e differiti."
+          },
+          "transformation": "70% of the pay of the days after the statutory 90. DECLARED READING: the '3 mesi' are measured as the clause measures those of the law beside them, '90 giorni lavorativi'; on the calendar they would be about 65 working days of a five-day week, as INPS circ. 65/2016 par. 1 equates the three months of the law to 90 working days. Those days accrue no ferie, tredicesima or TFR (no_accrual).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T20:43:49Z",
+            "effective_from": "2025-12-17",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T20:43:49Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+          }
+        }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "pulizia-artigianato-accordo-2022-10-27",
+              "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+              "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+            },
+            "page": "16-17",
+            "section": "Articolo 57 – Congedo matrimoniale/Unioni civili",
+            "quote": "compete ai lavoratori non in prova un periodo di congedo retribuito di 15 giorni lavorativi durante il quale il lavoratore è considerato a tutti gli effetti in servizio. [...] L'assegno relativo, nella misura della normale retribuzione, sarà corrisposto ai lavoratori interessati da parte delle rispettive aziende, per conto dell'istituto Nazionale della Previdenza Sociale, che ne rimborserà l'importo secondo le vigenti disposizioni"
+          },
+          "transformation": "The pay runs on unchanged. INPS owes the operai of craft seven days of it, which the employer advances and offsets; the rest is ordinary pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T20:43:49Z",
+            "effective_from": "2022-10-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T20:43:49Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+          }
         }
       }
     }

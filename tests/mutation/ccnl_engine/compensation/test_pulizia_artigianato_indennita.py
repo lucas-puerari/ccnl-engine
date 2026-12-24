@@ -1,10 +1,9 @@
-"""Hand oracle for Pulizia artigianato: tabellare 2022-2024 and art. 37, 62.
+"""Pulizia artigianato: tabellare 2022-2024 and arts. 37 and 62.
 
-Level 3 Super: 1 March 2017 1.295,62, 31 December 2025 1.431,41, so the
-2022 increase is 135,79 = 120 x 1,131583.  From 1 November 2022 it adds
-60/120 of it: 1.295,62 + 67,90 = 1.363,52.  Indennità speciale 2014 99,86
-plus 5 x 1,131583 = 5,66: 105,52; from December 2024 plus 11,32: 111,18.
-Level 6 (ratio 0,963333) keeps the 5 euro of level 5: 71,97 + 5 = 76,97.
+Verbale integrativo of 2 November 2022, pp. 1-4, which prints the amounts of
+every level.  Level 3 Super: the minimum of 1 March 2017 is 1.295,62 and the
+first tranche brings it to 1.363,51; the special allowance is 104,86, then
+109,86 from December 2024, 5 and 10 euro above the 99,86 of 2014.
 """
 
 from datetime import date
@@ -31,13 +30,13 @@ def _chain(
 @pytest.mark.parametrize(
     ("level", "day", "base", "special"),
     [
-        ("3S", date(2022, 11, 1), "1363.52", "105.52"),
-        ("3S", date(2023, 7, 1), "1397.46", "105.52"),
-        ("3S", date(2024, 7, 1), "1420.09", "105.52"),
-        ("3S", date(2025, 3, 1), "1431.41", "111.18"),
+        ("3S", date(2022, 11, 1), "1363.51", "104.86"),
+        ("3S", date(2023, 7, 1), "1397.46", "104.86"),
+        ("3S", date(2024, 7, 1), "1420.09", "104.86"),
+        ("3S", date(2025, 3, 1), "1431.41", "109.86"),
         ("5", date(2023, 7, 1), "1234.97", "83.17"),
         ("5", date(2025, 3, 1), "1264.97", "88.17"),
-        ("1", date(2022, 11, 1), "1534.64", "127.92"),
+        ("1", date(2022, 11, 1), "1534.64", "126.55"),
         ("6", date(2022, 11, 1), "1160.74", "76.97"),
         ("6", date(2025, 3, 1), "1218.54", "81.97"),
     ],
@@ -45,7 +44,7 @@ def _chain(
 def test_tabellare_and_special_allowance(
     level: str, day: date, base: str, special: str
 ) -> None:
-    """The reparametrised tranches and the indennità speciale of every level."""
+    """The printed tranches and the indennità speciale of every level."""
     chain = _chain(level, day)
     paid = {a.code: amount for a, amount in chain.allowances}
     assert (chain.base, paid["IND_SPECIALE"]) == (Decimal(base), Decimal(special))
@@ -78,5 +77,14 @@ def test_special_allowance_terms() -> None:
     assert work is not None
     supplements = work.time_supplements
     assert supplements is not None
-    assert {b.premium_base for b in supplements.overtime_bands} == {"minimo_tabellare"}
+    on_actual_pay = [b for b in supplements.overtime_bands if b.premium_on_actual_pay]
+    assert {b.premium_base for b in on_actual_pay} == {None}
+    assert {b.code for b in on_actual_pay} == {
+        "OT_ELASTICA_COLLOCAZIONE",
+        "OT_ELASTICA_COLLOCAZIONE_BREVE",
+        "OT_ELASTICA_AUMENTO",
+        "OT_ELASTICA_AUMENTO_BREVE",
+    }
+    others = {b.premium_base for b in supplements.overtime_bands} - {None}
+    assert others == {"minimo_tabellare"}
     assert {b.base for b in supplements.supplement_bands} == {"minimo_tabellare"}
