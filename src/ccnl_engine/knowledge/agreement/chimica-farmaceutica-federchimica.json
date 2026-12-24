@@ -13187,7 +13187,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "8ed219b430281a49881a49fc6a7101b67ddeed15c91416ec22ca7c603ba3e60a",
+    "source_hash": "2846099e2e49b13756c72734eae23803686a9e4286b05bded65ba247c608e200",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14878,7 +14878,7 @@
               "section": "Art. 27 B - Permessi parzialmente retribuiti",
               "quote": "Ove il lavoratore richiedente non abbia disponibilità di ferie nonché dei riposi a fronte delle ex festività e delle riduzioni di orario di cui all’art. 12, le imprese provvederanno a retribuire tali permessi in ragione del 30% e fino ad un massimo complessivo nell’anno pari a 3 giorni di retribuzione."
             },
-            "transformation": "An AbsenceEvent of reason family_need deducts 70% of the pay of its hours. The caller states it for the permits of art. 27 B alone, within three days a year and without ferie or permits left: the run checks none of the three.",
+            "transformation": "An AbsenceEvent of reason family_need deducts 70% of the pay of its hours. The caller states it for the permits of art. 27 B alone, without ferie or permits left, up to the limit of the year: the run checks none of them.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -14888,7 +14888,8 @@
               "verified_at": "2026-12-24T19:12:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-family-permits"
-            }
+            },
+            "note": "The limit 'pari a 3 giorni di retribuzione' is read as three days of pay, so ten days of permit at 30%: 331.92 EUR for D1 in September 2026. The other reading, three days of permit, stops at 99.57 EUR: ambiguous, the reading more favourable to the worker is taken."
           }
         }
       ]

@@ -19,12 +19,34 @@ from ccnl_engine.sickness.owed.rules import share_without
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.injury_models import InjuryRules
+    from ccnl_engine.absence.insured.injury_models import (
+        InjuryIntegrationBand,
+        InjuryRules,
+    )
     from ccnl_engine.absence.insured.rules import MonthPay
 
 __all__ = ["on_injury_base", "waiting_pay"]
 
 _ZERO = Decimal(0)
+
+
+def _lowered_after(
+    bands: tuple[InjuryIntegrationBand, ...], share: Decimal, days: int
+) -> tuple[InjuryIntegrationBand, ...]:
+    """Return ``bands`` with their rates lowered to ``share`` after ``days``.
+
+    Returns:
+        The bands that start within the ``days`` as they are, the last of
+        them lowered from the day after, and the later ones lowered.
+    """
+    whole = [b for b in bands if b.day_from is not None and b.day_from <= days]
+    later = [
+        b.model_copy(update={"rate": b.rate * share}) for b in bands if b not in whole
+    ]
+    if whole and all(b.day_from != days + 1 for b in later):
+        after = {"day_from": days + 1, "rate": whole[-1].rate * share}
+        later.insert(0, whole[-1].model_copy(update=after))
+    return (*whole, *later)
 
 
 def on_injury_base(rules: InjuryRules, pay: MonthPay | None) -> InjuryRules:
@@ -33,7 +55,7 @@ def on_injury_base(rules: InjuryRules, pay: MonthPay | None) -> InjuryRules:
     Returns:
         ``rules``, or a copy whose rates are lowered to the share of the normal
         pay in the monthly pay, for a ``normal_pay`` rule, or to that of the
-        elements it does not leave out.
+        elements it does not leave out, after its ``excluded_after_days``.
     """
     if pay is None or not (rules.normal_pay or rules.excluded):
         return rules
@@ -42,6 +64,11 @@ def on_injury_base(rules: InjuryRules, pay: MonthPay | None) -> InjuryRules:
         if rules.normal_pay
         else share_without(pay.chain, rules.excluded)
     )
+    if rules.excluded_after_days:
+        bands = _lowered_after(
+            rules.integration_bands, share, rules.excluded_after_days
+        )
+        return rules.model_copy(update={"integration_bands": bands})
     carenza = rules.carenza_rate
     if rules.excluded and carenza is not None:
         carenza *= share

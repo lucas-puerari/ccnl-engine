@@ -177,7 +177,7 @@ def test_the_edr_stops_in_a_month_without_pay() -> None:
 
 @pytest.mark.parametrize(("level", "ear"), [("A1", 190), ("B1", 100), ("C1", 0)])
 def test_the_ear_by_category(level: str, ear: int) -> None:
-    """In the month and in the thirteenth, and not twice with the overtime."""
+    """In the month and in the thirteenth."""
     for result in (month(9, level), month(12, level, kind="thirteenth")):
         assert sum(_amounts(result, "fixed_allowance_earning")) == ear
 

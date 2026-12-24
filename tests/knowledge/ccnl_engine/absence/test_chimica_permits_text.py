@@ -9,7 +9,7 @@
   stated for them.
 
 D1 in September 2026: eight hours are 2,420.26 x 8 / 175 = 110.64; 30% of them
-33.19, so 77.45 are deducted.
+33.19, so 77.45 are deducted.  Three days of pay are ten days of permit at 30%.
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ _DAY = date(2026, 9, 9)
 def test_a_permit_for_a_family_need_is_paid_at_thirty(
     reason: str | None, amount: str
 ) -> None:
-    """The caller states the reason of the three days of the year."""
+    """The caller states the reason, up to three days of pay a year."""
     absence = AbsenceEvent(_DAY, Decimal(8), no_pay_due=False, reason=reason)
     result = month(9, events=(absence,))
 

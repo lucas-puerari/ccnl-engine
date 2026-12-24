@@ -165,6 +165,7 @@ def test_november_fourth_is_not_a_weekday_holiday_supplement() -> None:
     assert _holiday_count(context) == 0
 
 
+@pytest.mark.census("metalmeccanico-confapi")
 def test_annual_december_only() -> None:
     """December 2026: EUR 2,256.20 / 173 x 670/60 = EUR 145.63."""
     roles = frozenset({"former_part_one_2008"})

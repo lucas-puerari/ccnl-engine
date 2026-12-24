@@ -189,8 +189,10 @@ class HealthFund:
 #: the flexible benefits of 250 EUR, made available by February in 2026
 #: (ipotesi 22 November 2025, p. 3).
 METASALUTE = HealthFund(Decimal(13), Decimal(250), 2)
-#: EBM Salute, 8 EUR a month from 2022 (accordo 4 June 2026, p. 22).
-EBM_SALUTE = HealthFund(Decimal(8))
+#: EBM Salute, 8 EUR a month from 2022 (accordo 4 June 2026, p. 22), and
+#: the welfare of art. 52, 200 EUR a year, made available by the end of
+#: February (ipotesi 26 May 2021; 250 by 1 June from 2028).
+EBM_SALUTE = HealthFund(Decimal(8), Decimal(200), 2)
 _SOLIDARITY = Decimal("0.10")
 
 

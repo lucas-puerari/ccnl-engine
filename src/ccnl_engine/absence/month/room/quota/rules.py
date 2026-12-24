@@ -10,44 +10,47 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
     from ccnl_engine.absence.insured.rules import MonthPay
     from ccnl_engine.absence.month.room.models import StretchQuota
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["changed_limit", "day_quota"]
 
 _ZERO = Decimal(0)
 
 
-def day_quota(pay: MonthPay) -> Decimal:
+def day_quota(pay: MonthPay, terms: HourlyTerms) -> Decimal:
     """Return the pay of a day worked.
 
     Returns:
-        The daily quota, 0 for a CCNL that deducts by the hour: the pay alone
-        limits its absences.
+        The daily quota, the hours of a day for a CCNL that deducts by the hour;
+        0 there for a part-time worker, whose day has other hours.
     """
-    if pay.quota.method is DailyDivisorMethod.BY_HOURLY:
+    if pay.quota.daily_hours is not None and terms.part_time:
         return _ZERO
-    return pay.monthly / pay.quota.divisor
+    return pay.monthly / pay.quota.divisor * (pay.quota.daily_hours or 1)
 
 
 def _highest(
-    days: Iterable[date], stretches: tuple[StretchQuota, ...], most: int
+    days: Iterable[date], stretches: tuple[StretchQuota, ...], most: Decimal | int
 ) -> Decimal:
     """Return the sum of the ``most`` highest quotas of ``days``.
 
     Returns:
-        The sum; of all the quotas when the days are fewer.
+        The sum, a part of a day at the next quota; of all the quotas when the
+        days are fewer.
     """
     quotas = [
         next(s.quota for s in reversed(stretches) if s.starts_on <= day) for day in days
     ]
-    return sum(sorted(quotas, reverse=True)[:most], _ZERO)
+    quotas.sort(reverse=True)
+    whole = int(most)
+    part = sum(quotas[whole : whole + 1], _ZERO) * (most - whole)
+    return sum(quotas[:whole], _ZERO) + part
 
 
 def changed_limit(
@@ -55,15 +58,16 @@ def changed_limit(
     stretches: tuple[StretchQuota, ...],
     absent: tuple[date, ...],
     left: tuple[date, ...],
-    paid: int,
+    paid: Decimal | int,
 ) -> Decimal:
     """Return the most the absences of a month whose terms change deduct.
 
     Args:
         pay: Pay of the month the absences reduce.
         stretches: The quota of a day on each stretch, in day order.
-        absent: Payable days an absence holds whole.
-        left: Payable days no absence covers.
+        absent: Payable days an absence holds, those of its hours too for a CCNL
+            that deducts by the hour.
+        left: Payable days no absence holds whole.
         paid: How many quotas the absences leave at least
             (:func:`~ccnl_engine.absence.month.rules.paid_quotas`).
 
@@ -72,6 +76,6 @@ def changed_limit(
         leaves one alone; never less than the absent days up to half of the
         month, the highest first, nor more than ``pay``.
     """
-    half = (len(absent) + len(left)) // 2
+    half = len({*absent, *left}) // 2
     kept = _highest(left, stretches, paid)
     return min(pay, max(pay - kept, _highest(absent, stretches, half)))

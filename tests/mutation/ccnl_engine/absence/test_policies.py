@@ -120,14 +120,6 @@ def test_a_day_of_the_month_hours_is_a_weekday_of_the_month() -> None:
     assert quota.method is DailyDivisorMethod.BY_MONTH_HOURS
 
 
-def test_the_month_hours_need_the_working_days() -> None:
-    """by_month_hours without working_days: the caller states them."""
-    terms = _terms(_with_method(DailyDivisorMethod.BY_MONTH_HOURS))
-
-    with pytest.raises(InvalidInputError, match="working_days is not stated"):
-        resolve_absence(_absence(), terms)
-
-
 def test_a_ccnl_without_work_rules_has_no_verified_rule() -> None:
     """No absence rule: status none."""
     bare = _COMMERCIO.model_copy(update={"work_rules": None})

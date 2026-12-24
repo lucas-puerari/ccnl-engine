@@ -96,8 +96,33 @@ def _balance(
     )
 
 
-def _shares(*balances: LeaveBalance, ratio: str = "1") -> dict[LeaveBucket, Decimal]:
-    return hours_shares(LeaveAccount(balances), 2026, _D(ratio))
+_CLAUSE = PeriodHours()
+_PART_TIMERS = PeriodHours(part_time_only=True)
+
+
+def _shares(
+    *balances: LeaveBalance, ratio: str = "1", clause: PeriodHours | None = _CLAUSE
+) -> dict[LeaveBucket, Decimal]:
+    return hours_shares(LeaveAccount(balances), 2026, _D(ratio), clause)
+
+
+def test_no_share_without_the_clause() -> None:
+    """Hours kept in the state of a CCNL that does not value them."""
+    assert _shares(_balance("10", "7.5"), ratio="0.5", clause=None) == {}
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+def test_a_clause_on_the_part_time_workers(year: int) -> None:
+    """Ten days matured at a quarter: 0.5 of a half-time day, in any year.
+
+    A worker now at full time is not a part-time one: the pay in force.  Ten
+    matured at full time are worth two of a half-time worker each.
+    """
+    few, whole = _balance("10", "2.5", year), _balance("10", "10", year)
+
+    assert _shares(few, ratio="0.5", clause=_PART_TIMERS) == {_FERIE: _D("0.5")}
+    assert _shares(few, clause=_PART_TIMERS) == {_FERIE: _D(1)}
+    assert _shares(whole, ratio="0.5", clause=_PART_TIMERS) == {_FERIE: _D(2)}
 
 
 def test_the_share_of_a_day_left() -> None:
@@ -150,7 +175,6 @@ def _terms(basis: LeaveTermination | None, ratio: str | None = None) -> Settleme
 
 
 _BASIS = LeaveTermination(ferie_divisor=_D(22), permits_hourly=True)
-_CLAUSE = PeriodHours()
 
 
 def _taken(
@@ -216,6 +240,22 @@ def test_the_days_of_an_earlier_year_lose_nothing() -> None:
     old = _balance("10", "5", 2025)
 
     assert taken_difference(_taken(old), _terms(_BASIS), _CLAUSE) is None
+
+
+def test_the_days_taken_under_a_clause_on_the_part_time_workers() -> None:
+    """Four days of 2025 matured at a quarter, 2,200 a month over 22.
+
+    At half time each is half a day of his, 50: four lose 100.  At full time
+    they lose nothing, those of the year included.
+    """
+    old, own = _balance("10", "2.5", 2025), _balance("10", "2.5")
+    half = _terms(_BASIS, "0.5")
+
+    paid = taken_difference(_taken(old, ratio="0.5"), half, _PART_TIMERS)
+    assert paid is not None
+    assert paid.items[0].amount == _D(-100)
+    for balance in (old, own):
+        assert taken_difference(_taken(balance), _terms(_BASIS), _PART_TIMERS) is None
 
 
 def test_days_in_advance_take_the_pay_in_force() -> None:

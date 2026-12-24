@@ -48,9 +48,15 @@ Limits:
   month the days worked are paid a little less than one quota each, never
   less than the quotas alone would leave: 14 days of absence of 27 leave nine
   quotas for 13 days worked;
-- a CCNL that deducts each hour not worked (Chimica art. 20) keeps the hours,
-  the pay alone being the limit: no day is counted there, nor for the hours a
-  daily divisor deducts at the hourly quota (Logistica art. 61 c. 3).
+- a CCNL that deducts each hour not worked (Chimica art. 20, Terme art. 35)
+  keeps one hourly quota for each hour worked, the day being its
+  ``daily_hours``: the 184 hours of July are over the 173 of the month, and 22
+  days off would leave nothing for the one worked.  The clauses price the hours
+  lost and do not say the hours worked are unpaid; the letter of the clause
+  alone, the other reading, leaves what the hours lost do not take;
+- the hours a daily divisor deducts at the hourly quota (Logistica art. 61
+  c. 3) come on top of the days (:mod:`~ccnl_engine.absence.month.limit.rules`);
+- a part-time worker has only the pay as limit: the day is another.
 """
 
 from __future__ import annotations
@@ -141,7 +147,9 @@ def month_method(
     return method
 
 
-def deduction_limit(pay: Decimal, quota: Decimal, left: int, month: int) -> Decimal:
+def deduction_limit(
+    pay: Decimal, quota: Decimal, left: Decimal | int, month: int
+) -> Decimal:
     """Return the most the absences of a month deduct.
 
     Args:
@@ -158,7 +166,7 @@ def deduction_limit(pay: Decimal, quota: Decimal, left: int, month: int) -> Deci
     return min(pay, max(pay - left * quota, month // 2 * quota))
 
 
-def paid_quotas(left: int, *, per_day: bool) -> int:
+def paid_quotas(left: Decimal | int, *, per_day: bool) -> Decimal | int:
     """Return how many daily quotas the absences of a month leave at least.
 
     Args:

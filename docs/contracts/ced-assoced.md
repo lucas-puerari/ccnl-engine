@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-28 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -86,6 +86,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The month served in part of the ferie and of the permits: Art. 161, PDF p. 104, and the clause of the permits, PDF p. 86 (page images). | corrected | Art. 161 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Sickness pay: arts. 144 and 145, p. 96, and art. 149, p. 97, on the page images; art. 33, p. 43; the agreement of 28 July 2025 read in full. | corrected | The file paid 100% of the gross pay from the first day for 180 days, from a web page. Art. 145 gives 100% on the three waiting days, 75% on days 4 to 20 and 100% from day 21, of the net pay.<br>The waiting days are paid at 50% in the fourth and fifth sickness of the year and not from the sixth: the file paid them whole every time.<br>The holiday of art. 149 is measured on the gross pay: without the flag the net measures of art. 145 would lower it.<br>An apprentice in hospital has the ordinary treatment, so 75% of the net pay on days 4 to 20: the engine still pays 100% there. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The una tantum of the renewal of 28 July 2025, p. 29, its day of effect, art. 273, p. 50, and the level of the apprentices, arts. 22-23 of the CCNL of 9 March 2022, pp. 40-41. | corrected | The one-off of September 2025 was missing: 120.00 for the quadri and levels 1 and 2, 80.00 for the others.<br>The sha256 of the Gazzetta Ufficiale n. 236 of 10 October 2025 had 70 characters: replaced with that of the file downloaded again, which starts with the same 54 characters. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Art. 96, Ferie (tempo parziale), PDF page 80: the pay of the ferie of a part-time worker whose hours have changed. | corrected | The ferie matured at one working time and taken or paid at another took the pay in force. They now take the hours of the months they matured in. |
+| 2026-12-24 | gpt-6-sol (ai) | How the ferie of a part-time worker are paid when the hours have changed, on the text of the clause alone, without the data nor our reading. | confirmed | MATCH: the pay follows the ordinary hours of the period the leave accrued in, not those of the day it is taken; ten days accrued at 20 hours and taken at 30 of 40 are paid at 20.<br>The text sets no limit to the current year and does not speak of permits nor of the indemnity at the end.<br>AMBIGUOUS in the text: whether a worker who was, or is now, at full time is covered. The file keeps the reading that pays more in both cases, declared in the rule. |
 
 ## Salary table
 

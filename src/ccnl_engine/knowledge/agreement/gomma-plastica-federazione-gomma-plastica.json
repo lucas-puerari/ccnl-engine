@@ -519,6 +519,27 @@
         "findings": [
           "The clause advances the indemnity with no end: it does not stop with the top-up."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-hours-of-the-month",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 20 c. 10 (p. 47): the hours of the full-time day, for an absence of less than a day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.daily_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "The hours of the month were not countable without the day: 8 hours by the clause. An absence of hours was refused."
+        ]
       }
     ]
   },
@@ -3569,7 +3590,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "5ac72c6d143e63d3e4c21bf041adeb60cc847231f7948c26dc4cf242e5854181",
+    "source_hash": "a01cd2cc13630f65ffdf2ad106ab3470544f4cfe6d3fda9a3a15652bf6df85b8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5145,7 +5166,7 @@
     },
     "absence_rules": {
       "daily_divisor_method": "by_month_hours",
-      "daily_hours": null,
+      "daily_hours": "8",
       "provenance": {
         "status": "verified",
         "location": {
@@ -5170,7 +5191,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-month-hours"
         },
-        "transformation": "An unworked hour is the hourly pay of art. 18 (the month over 173) times 173 over the working hours of the month, so the monthly pay over those hours: by_month_hours. Art. 20 c. 9 counts the hours of the whole schedule 'come se non ci fossero state assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included; art. 20 c. 7 b) applies it to a period shorter than a month too. A day is 8 hours of the 40-hour week on five days (art. 8): July 2026 has 23, February 20. The renewals of 26 January 2023 and of 10 December 2025 do not amend art. 20. It replaces a daily divisor of 26 no clause stated."
+        "transformation": "An unworked hour is the hourly pay of art. 18 (the month over 173) times 173 over the working hours of the month, so the monthly pay over those hours: by_month_hours. Art. 20 c. 9 counts the hours of the whole schedule 'come se non ci fossero state assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included; art. 20 c. 7 b) applies it to a period shorter than a month too. A day is 8 hours of the 40-hour week on five days (art. 8): July 2026 has 23, February 20. The renewals of 26 January 2023 and of 10 December 2025 do not amend art. 20. It replaces a daily divisor of 26 no clause stated. The hours of the month are its Mondays to Fridays at 8 hours a day: Art. 20 c. 10 (p. 47), \"la retribuzione normale mensile rimane ragguagliata all'orario di 40 ore settimanali\" An absence of less than a day deducts its hours over them; a stated full-time week takes the place of this one."
       }
     },
     "leave_rules": {

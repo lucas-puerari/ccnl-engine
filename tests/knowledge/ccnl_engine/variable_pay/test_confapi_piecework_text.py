@@ -95,3 +95,21 @@ def test_an_apprentice_is_not_paid_by_piecework() -> None:
     """P. 45: "L'apprendista non potrà essere retribuito a cottimo"."""
     with pytest.raises(InvalidInputError, match="apprentice"):
         run(9, _MONTH, apprentice=Apprentice(0, "professionalizzante_36"))
+
+
+@pytest.mark.parametrize(
+    ("day", "hours", "thirteenth", "amount"),
+    [
+        pytest.param(date(2026, 12, 20), "173", True, "86.50", id="thirteenth"),
+        pytest.param(date(2026, 8, 10), "40", False, "20.00", id="ferie"),
+    ],
+)
+def test_the_average_of_the_quarter_in_the_hours_not_worked(
+    day: date, hours: str, thirteenth: bool, amount: str
+) -> None:
+    """Arts. 33 (p. 106) and 42 (p. 119): the average of 0.50 an hour."""
+    event = PieceworkEvent(
+        day, Decimal(hours), Decimal(0), "average", average_profit=Decimal("0.50")
+    )
+    result = run(day.month, event, thirteenth=thirteenth, roles=frozenset())
+    assert paid(result, "_piecework_average") == Decimal(amount)

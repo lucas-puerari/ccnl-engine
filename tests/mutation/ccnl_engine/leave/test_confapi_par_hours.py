@@ -82,12 +82,15 @@ def test_unknown_shift_only_makes_relevant_accrual_inexact() -> None:
 
 @pytest.mark.parametrize(
     ("year", "subsector", "expected"),
-    [(2001, "informatics", "112"), (2026, "steel", "104")],
+    [(2001, "informatics", "112"), (2026, "steel", "152")],
 )
 def test_unknown_shift_outside_payable_clause(
     year: int, subsector: str, expected: str
 ) -> None:
-    """Before 2002 or in steel, no unknown shift leave: 104 (+ 8 in informatics)."""
+    """Before 2002 or in steel, no unknown shift leave.
+
+    104 + 8 in informatics; 104 + the six groups of 8 of art. 24 in steel.
+    """
     work = load_ccnl("metalmeccanico-confapi").work_rules
     assert work is not None
     assert work.leave_rules is not None

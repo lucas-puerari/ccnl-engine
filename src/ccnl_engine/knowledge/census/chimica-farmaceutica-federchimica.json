@@ -117,7 +117,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 3 D 15 b) (p. 24): 'dovrà essere riproporzionato in relazione alla prestazione concordata'. Engine work: a vertical part-time accrues the whole 20 days; on half of the year ten too many, 1,106.40 for D1. The permits accrue whole as well."
+      "remediation": "Art. 3 D 15 b) (p. 24): 'dovrà essere riproporzionato in relazione alla prestazione concordata'. A part-time by days of the week is right in value: 20 days of three fifths of a day are 12 whole ones. Engine work: a part-time by months accrues in the months not worked too: employed from January to June, ten days of ferie, 1,106.40 for D1, and 54 hours of permits, 746.82, too many a year."
     },
     {
       "id": "annual_leave_residual_indemnity_global_pay",
@@ -214,14 +214,11 @@
         "section": "Art.3 A(7)"
       },
       "discriminant": "apprentice_two_periods_no_ipo",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#apprenticeship",
+      "rule": "ccnl/chimica-farmaceutica-federchimica:base_salary",
       "calculation": "base_salary",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_two_halves_of_an_apprenticeship[first]",
-        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_two_halves_of_an_apprenticeship[second]"
-      ],
-      "remediation": "Recheck art. 3 A 7 (PDF p. 16)."
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 3 A 7 (PDF pp. 16-17). The two halves at the minimo without the IPO are tested (test_the_two_halves_of_an_apprenticeship). Left: 'per gli stessi non è previsto l’EDR', which the engine pays from July 2027, D1 26.00 a month: an allowance that leaves the apprentices out is needed."
     },
     {
       "id": "base_salary_category_transition_absorption",
@@ -599,13 +596,9 @@
       "discriminant": "ear_quadri_b",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_ear_by_category[A1-190]",
-        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_ear_by_category[B1-100]",
-        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_ear_by_category[C1-0]"
-      ],
-      "remediation": "Recheck art. 15 B 3 (PDF p. 70). The categories B of the Abrasivi, whose table (p. 221) names the quadri alone, still take the 100 EUR: an allowance cannot be limited to a sub-sector."
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Art. 15 B 3 (PDF p. 70). 190 EUR of A and 100 of B are tested (test_the_ear_by_category), and overtime of A and B is refused, so the two never add up. Left: the firm may absorb the EAR in the superminimo ('potranno essere assorbiti'), which it cannot state: up to 190.00 a month; and the B of the Abrasivi, whose table (p. 221) names the quadri alone, take 100.00 not due: an allowance by sub-sector is needed."
     },
     {
       "id": "fixed_allowance_edr_levels_2027",
@@ -1052,7 +1045,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 22 B (p. 78): plain hours to the 48th, 10% to the 60th, 35% past 60 or ten a day. Engine work, a role with its own bands: today the hours past 40 take 10 to 35%, D1 1.38 to 4.84 an hour too much up to the 48th."
+      "remediation": "Art. 22 B (p. 78): plain hours to the 48th, 10% to the 60th, 35% past 60 or ten a day. Engine work, a role with its own bands: today the hours past 40 take 10% and those past 44 take 25%, D1 1.38 and 3.46 an hour too much up to the 48th; from there 35% in place of 10%."
     },
     {
       "id": "overtime_excess_hours_payment_rest_options",
@@ -1248,9 +1241,9 @@
       "discriminant": "bone_marrow_donor",
       "rule": "ccnl/chimica-farmaceutica-federchimica:paid_leave",
       "calculation": "paid_leave",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 27 C of the renewal of 2025 (p. 34): 'hanno diritto a permessi retribuiti per il tempo occorrente': a paid permit of a monthly-paid worker: the pay of the month runs on unchanged, with no amount or rate of its own."
+      "remediation": "Art. 27 C of the renewal of 2025 (PDF p. 34): 'hanno diritto a permessi retribuiti per il tempo occorrente'. The pay of the month runs on unchanged. Left: whether L. 52/2001 gives the employer a refund, and by whom, was not read: it would change the cost of the employer."
     },
     {
       "id": "paid_leave_disciplinary_precautionary_suspension_pay",
@@ -1301,7 +1294,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_chimica_permits_text.py::test_a_permit_for_a_family_need_is_paid_at_thirty[family_need-77.45]"
       ],
-      "remediation": "Recheck art. 27 B (PDF p. 83). The caller keeps the reason within three days a year."
+      "remediation": "Recheck art. 27 B (PDF p. 83). The limit of the year is read as three days of pay, ten days at 30%; the caller keeps the reason within it."
     },
     {
       "id": "paid_leave_fonchim_assembly_extra_hour",
