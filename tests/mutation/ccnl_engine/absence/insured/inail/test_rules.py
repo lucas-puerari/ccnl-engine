@@ -43,14 +43,16 @@ def _grossed(insurer: Decimal, *, net_basis: bool) -> Decimal:
     return insurer / Decimal("0.9") if net_basis else insurer
 
 
-def _netted(rules: InjuryRules, day: int) -> tuple[InjuryRules, ...]:
+def _netted(
+    rules: InjuryRules, day: int, extra_months: int = 0
+) -> tuple[InjuryRules, ...]:
     """Return the parts of a run that ends ``day`` days after the injury.
 
     Returns:
         The result of :func:`netted_apart`, the worker paying 10% to INPS.
     """
     on = date(2026, 1, 9)
-    pay = cast("MonthPay", SimpleNamespace(grossed=_grossed))
+    pay = cast("MonthPay", SimpleNamespace(grossed=_grossed, extra_months=extra_months))
     return netted_apart(rules, _RATES, pay, on, on + timedelta(days=day))
 
 
@@ -72,6 +74,22 @@ def test_what_inail_covers_of_the_net_pay_is_more() -> None:
 
     assert len(_netted(apart, 120)) == 2
     assert _netted(together, 120) == (together,)
+
+
+def test_the_twelfths_of_the_extra_months_cover_more() -> None:
+    """With the 13th and the 14th 87.5% becomes 102.08%: 98% is apart."""
+    assert len(_netted(_rules("1", "0.98"), 120, 2)) == 2
+    assert len(_netted(_rules("1", "0.98"), 120)) == 1
+
+
+def test_the_whole_pay_is_never_netted_with_a_reduced_one() -> None:
+    """INAIL is above the whole pay too, whose days keep their own top-up."""
+    parts = _netted(_rules("1", "0.5"), 120, 2)
+
+    assert [[b.rate for b in p.integration_bands] for p in parts] == [
+        [Decimal(1), Decimal(0)],
+        [Decimal(0), Decimal("0.5")],
+    ]
 
 
 @pytest.mark.parametrize(("day", "parts"), [(90, 1), (91, 2)])

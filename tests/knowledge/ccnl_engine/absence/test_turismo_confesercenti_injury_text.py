@@ -10,17 +10,21 @@ retribuzione contrattuale"; c. 5: the same holidays in the compulsory maternity
 have "una indennità integrativa di quella a carico dell'INPS".
 
 Level 4, hurt on Monday 7 September 2026, absent to the 30th: 20 days from
-Monday to Saturday, three of carenza and 17 after; INAIL 60% of 40 / 6 hours of
-172 a month, that is of 1 / 25.8, for 20 calendar days.
+Monday to Saturday, three of carenza and 17 after; INAIL pays 60% of
+monthly pay / 172 x 40 / 6 x 14 / 12 for the 13th and 14th, for 20 covered
+calendar days. The employer's daily target is monthly pay / 26.
 
-- Hotels, 1,695.69 a month, 65.2188 a day: carenza 60% x 3 = 117.40; INAIL
-  788.69 and no top-up.
-- Pubblici esercizi and the like, 1,692.69, 65.1035 a day: carenza 195.31;
-  INAIL 787.30; 17 x 65.1035 - 787.30 = 319.46.
-- Agencies, 1,680.69: 116.36 and 781.72, no top-up.
+- Hotels, 1,695.69 a month, 65.2188 a target day: carenza 60% x 3 = 117.40;
+  INAIL 65.7244 x 60% x 20 x the extra-month factor = 920.14;
+  no top-up.
+- Pubblici esercizi and the like, 1,692.69, 65.1035 a target day:
+  carenza 195.31; INAIL 918.51; 17 x 65.1035 - 918.51 = 188.25.
+- Agencies, 1,680.69: carenza 116.36, INAIL 912.00, no top-up.
+- Small businesses, 1,689.32: carenza 194.92, INAIL 916.69;
+  17 x 1,689.32 / 26 - 916.69 = 187.87.
 
 Hotels, hurt on 2 December, absent to the 8th and then to the 7th: 8 December
-is worth 65.22, INAIL 39.43 and 25.79 of the employer.
+is worth 65.22, INAIL 46.01 and 19.21 of the employer.
 Maternity from 1 July: INPS pays 1,695.69 x 14 / 12 x 80% / 30 = 52.75 a day in
 November; Sunday 1 November is brought to 65.22: 12.47.  4 October and 8
 December 2026 are 12.47 each too.
@@ -38,8 +42,8 @@ from tests.knowledge.ccnl_engine.turismo_cases import run
 
 pytestmark = pytest.mark.census("turismo-confesercenti")
 
-_PUBLIC = {"crnz": "195.31", "inail": "787.30", "intg": "319.46"}
-_SMALL = {"crnz": "194.92", "inail": "785.73", "intg": "318.83"}
+_PUBLIC = {"crnz": "195.31", "inail": "918.51", "intg": "188.25"}
+_SMALL = {"crnz": "194.92", "inail": "916.69", "intg": "187.87"}
 
 
 def _paid(
@@ -62,8 +66,8 @@ def _paid(
 @pytest.mark.parametrize(
     ("subsector", "paid"),
     [
-        (None, {"crnz": "117.40", "inail": "788.69"}),
-        ("agenzie_viaggio", {"crnz": "116.36", "inail": "781.72"}),
+        (None, {"crnz": "117.40", "inail": "920.14"}),
+        ("agenzie_viaggio", {"crnz": "116.36", "inail": "912.00"}),
         ("pubblici_esercizi", _PUBLIC),
         ("ristorazione_collettiva", _PUBLIC),
         ("stabilimenti_balneari", _PUBLIC),

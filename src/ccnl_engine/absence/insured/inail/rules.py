@@ -6,6 +6,8 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.inail.earnings.rules import counted_daily
+
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.models import InjuryRates, InjuryRules
     from ccnl_engine.absence.insured.rules import MonthPay
@@ -13,6 +15,7 @@ if TYPE_CHECKING:
 __all__ = ["netted_apart"]
 
 _ZERO = Decimal(0)
+_WHOLE = Decimal(1)
 #: Days of the week INAIL pays: every day "fino a quando dura l'inabilità" (art. 68).
 _WEEK = Decimal(7)
 
@@ -66,9 +69,12 @@ def _covered(
 
     INAIL pays a sixth of the weekly earnings (art. 116 c. 2 D.P.R. 1124/1965)
     on each of the seven days of the week, Sundays included: at 75% it covers
-    87.5% of the week, and more of it on a net basis, since the worker pays no
-    INPS contribution on it.  Its rate is the one of the last day of the band
-    the run pays.
+    87.5% of the week, more with the twelfths of the extra months it counts
+    (:func:`counted_daily`) and on a net basis, since the worker pays no INPS
+    contribution on it.  Its rate is the one of the last day of the band
+    the run pays.  The whole pay is never covered: past the 90th day INAIL can
+    pay more than it over a week, but its days are the ones whose top-up the
+    criterion of :func:`netted_apart` keeps, whatever band comes after them.
 
     Returns:
         One flag for each band; ``False`` for one at ``0``.
@@ -82,6 +88,7 @@ def _covered(
             end = min(last, after.starts_on(injury_on) - timedelta(days=1))
         rate = rates.rate_on(max((end - injury_on).days, first_rate))
         week = rate * _WEEK / Decimal(rates.weekly_days)
+        week = counted_daily(rules, week, pay.extra_months, None)
         share = pay.grossed(week, net_basis=rules.net_basis)
-        flags.append(_ZERO < band.rate <= share)
+        flags.append(_ZERO < band.rate <= share and band.rate < _WHOLE)
     return tuple(flags)

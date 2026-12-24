@@ -151,18 +151,21 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   (`indemnity_paid_by_insurer`). The daily base is the monthly pay over the
   hourly divisor, times a sixth of the full-time week: the one stated, else that
   of the CCNL divisor (Calzaturiero: 169 for 39 hours) or its `normal_week` (38
-  in Elettrico, whose 168.60 holds for any week), else 40 hours. The top-up can
+  in Elettrico, whose 168.60 holds for any week), else 40 hours. It holds a twelfth
+  for each extra month of the CCNL, as the INAIL claim asks, or the amount stated
+  (`WorkInjuryEvent.inail_extra_months_pay`): where the CCNL is silent, the whole
+  indemnity is set against the top-up. The top-up can
   differ by worker category, also within a
   sub-sector (`injury_rules_by_category`), and a day from which the text
   leaves it open is told by the run (`injury_top_up_open`). Where the CCNL
   withholds the part of the indemnity for the 13th
-  and 14th when it pays them (`extra_months_withheld`), the caller states their
-  daily pay in the INAIL base (`WorkInjuryEvent.inail_extra_months_pay`) and
-  that of the ferie (`inail_ferie_pay`): the run pays those parts and records
+  and 14th when it pays them (`extra_months_withheld`), that part
+  stays out of the comparison, and the caller states the daily pay of the ferie
+  in the INAIL base (`inail_ferie_pay`): the run pays those parts and records
   them. The first is withheld with the extra months, the second as the ferie
   are taken, each day an equal share of the days left, and at the end of the
-  employment (`LeaveAccount.insurer_ferie`). The engine never derives them:
-  without them the run has a `missing_fact` notice and withholds nothing.
+  employment (`LeaveAccount.insurer_ferie`). The engine never derives the
+  ferie: without them the run has a `missing_fact` notice and withholds nothing.
   Where the employer keeps those parts at once and the worker has the whole
   indemnity only on the days it is above the treatment (`whole_indemnity_kept`,
   Logistica art. 63 B cc. 8-9), the run pays them on those days alone.
