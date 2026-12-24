@@ -47,6 +47,7 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
+    WorkPattern,
 )
 from ccnl_engine.sickness.term.rules import DailyQuota
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
@@ -411,21 +412,38 @@ def test_no_room_without_a_monthly_pay_and_a_quota() -> None:
 
 
 @pytest.mark.parametrize(
-    ("part_time", "off", "limit"),
-    [(False, None, "2479.77"), (False, "4", "2539.88"), (True, None, "2600.00")],
+    ("hours", "off", "limit"),
+    [
+        (None, None, "2479.77"),
+        (None, "4", "2539.88"),
+        ((), None, "2479.77"),
+        ((), "2", "2539.88"),
+        ((), "4", "2600.00"),
+        ((3, 3, 3, 3, 8, 0, 0), None, "2359.54"),
+        ((3, 3, 3, 3, 8, 0, 0), "6", "2539.88"),
+        ((5, 5, 5, 5, 0, 0, 0), None, "2600.00"),
+    ],
 )
 def test_a_month_by_the_hour_pays_the_hours_worked(
-    part_time: bool, off: str | None, limit: str
+    hours: tuple[int, ...] | None, off: str | None, limit: str
 ) -> None:
     """2,600 / 173 x 8 = 120.23 for the one weekday left, half with 4 hours off.
 
-    A part-time worker's day has other hours: the pay is the limit.
+    The same for the four hours of a part-timer paid 2,600 for half of them,
+    30.06 each: 2,359.54 with eight on Friday the 31st, 2,600 with none.
     """
     chain = MonthlyPayChain(_D(2600), _D(0), ())
     quota = DailyQuota(DailyDivisorMethod.BY_HOURLY, _D(173), _D(8))
     insured = _insured(MonthPay(chain, quota, 0, _D(0)))
     span = (_day(1, 7), _day(31, 7))
-    terms = HourlyTerms(pay_chain=chain, employed=span, part_time=part_time)
+    week = tuple(_D(h) for h in hours or ())
+    terms = HourlyTerms(
+        pay_chain=chain,
+        employed=span,
+        part_time=hours is not None,
+        day_share=_D(1) if hours is None else _D("0.5"),
+        pattern=WorkPattern(weekday_hours=week) if week else None,
+    )
     late = () if off is None else (AbsenceEvent(_day(31, 7), _D(off)),)
     room = month_room((_parental(1, 30), *late), terms, insured)
     assert room is not None

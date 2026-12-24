@@ -39,6 +39,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
     WorkerCategory,
+    WorkPattern,
 )
 from ccnl_engine.types import present
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
@@ -511,32 +512,94 @@ def test_an_absence_at_the_rate_of_the_caller_holds_its_days_too() -> None:
     assert month_deductions((event, rated), terms)[0].amount == _D("1600.00")
 
 
-def test_a_part_time_worker_of_an_hourly_ccnl_has_only_the_pay_as_limit() -> None:
-    """The day of a part-time worker is not of eight hours: 176 take the pay."""
-    terms = _terms(DailyDivisorMethod.BY_HOURLY, part_time=True)
-    event = AbsenceEvent(date(2026, 7, 1), _D(176), end_date=date(2026, 7, 30))
-    assert month_deductions((event,), terms)[0].amount == _D("1680.00")
+def _part_time(
+    method: DailyDivisorMethod,
+    hours: tuple[int, ...] | None,
+    *,
+    vertical: bool = False,
+) -> HourlyTerms:
+    half = MonthlyPayChain(base=_D("840.00"), seniority=_D(0), allowances=())
+    week = None if hours is None else tuple(_D(h) for h in hours)
+    return replace(
+        _terms(method, part_time=True),
+        pay_chain=half,
+        month_chain=half,
+        day_share=_D("0.5"),
+        pattern=None if week is None else WorkPattern(weekday_hours=week),
+        vertical=vertical,
+    )
 
 
-@pytest.mark.parametrize(("days", "expected"), [(1, "807.69"), (None, "840.00")])
+@pytest.mark.parametrize(
+    ("hours", "left", "expected"),
+    [
+        (None, 1, "800.00"),
+        ((4, 4, 4, 4, 4, 0, 0), 1, "800.00"),
+        ((8, 0, 8, 0, 4, 0, 0), 1, "800.00"),
+        ((0, 0, 8, 8, 4, 0, 0), 3, "720.00"),
+        ((6, 6, 6, 0, 0, 2, 0), 0, "840.00"),
+    ],
+)
+def test_a_part_timer_keeps_the_hours_worked(
+    hours: tuple[int, ...] | None, left: int, expected: str
+) -> None:
+    """88 hours at 1,680 / 168 are 880, above the pay of 840.
+
+    July has 23 weekdays, 92 hours at four a day: 40 of the four worked are
+    paid.  On Mondays, Wednesdays and half Fridays it has 4 x 8 + 5 x 8 +
+    5 x 4 = 92; on Wednesdays, Thursdays and half Fridays 100, twelve worked.
+    With 6 hours from Monday to Wednesday and 2 on Saturday it has 24 + 24 +
+    30 + 8 = 86, fewer than those absent: nothing is left.
+    """
+    terms = _part_time(DailyDivisorMethod.BY_HOURLY, hours)
+    event = AbsenceEvent(date(2026, 7, 1), _D(88), end_date=date(2026, 7, 30))
+
+    (found,) = month_deductions((event,), terms).values()
+
+    assert (found.amount, found.days_left) == (_D(expected), left)
+    assert (found.notice is not None) is (hours is None)
+
+
+@pytest.mark.parametrize(
+    ("days", "hours", "expected"),
+    [
+        (1, None, "807.69"),
+        (None, None, "807.69"),
+        (None, (4, 4, 4, 4, 4, 0, 0), "807.69"),
+        (None, (8, 0, 8, 0, 4, 0, 0), "800.00"),
+        (None, (0, 0, 10, 10, 0, 0, 0), "840.00"),
+    ],
+)
 def test_the_day_a_part_timer_worked_beside_hours_of_absence(
-    days: int | None, expected: str
+    days: int | None, hours: tuple[int, ...] | None, expected: str
 ) -> None:
     """88 hours at 1,680 / 168 are 880, more than the 840 of half the hours.
 
-    With the 1st off as a day the 31st is worked: 840 - 840 / 26 = 807.69.  With
-    absences in hours alone the pay is the only limit.
+    The 31st, a Friday, is worked: 840 - 840 / 26 = 807.69 on the days of the
+    full-time week, 840 - 4 x 10 on a vertical one with four hours on it, the
+    whole pay on one that does not work it.
     """
-    half = MonthlyPayChain(base=_D("840.00"), seniority=_D(0), allowances=())
-    terms = replace(
-        _terms(DailyDivisorMethod.BY_26, part_time=True),
-        pay_chain=half,
-        month_chain=half,
-    )
+    vertical = hours is not None and 0 in hours[:5]
+    terms = _part_time(DailyDivisorMethod.BY_26, hours, vertical=vertical)
     first = AbsenceEvent(date(2026, 7, 1), _D(4), working_days=days)
     event = AbsenceEvent(date(2026, 7, 2), _D(84), end_date=date(2026, 7, 30))
+
     found = month_deductions((first, event), terms)
+
     assert sum(present(d.amount) for d in found.values()) == _D(expected)
+    noticed = [i for i, d in found.items() if d.notice is not None]
+    assert noticed == ([0] if days is None and hours is None else [])
+
+
+def test_the_notice_on_the_hours_comes_without_a_limit() -> None:
+    """44 hours, 440 of 840: the days are all paid, and the pattern is asked."""
+    terms = _part_time(DailyDivisorMethod.BY_HOURLY, None)
+    event = AbsenceEvent(date(2026, 7, 1), _D(44), end_date=date(2026, 7, 15))
+
+    (found,) = month_deductions((event,), terms).values()
+
+    assert (found.amount, found.days_left) == (None, 12)
+    assert present(found.notice).code == "part_time_day_hours_taken_as_even"
 
 
 def _allowance(code: str, *, in_kind: bool = False) -> Allowance:
