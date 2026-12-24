@@ -315,10 +315,17 @@ def test_less_hours_deducts_the_hours_not_worked(
 def test_hours_deducted_are_named() -> None:
     """1-12 February 2026: 88 hours come off the monthly pay."""
     span = (date(2026, 2, 1), date(2026, 2, 12))
-    hours = {"hourly_divisor": Decimal(175), "daily_hours": Decimal(8)}
 
-    deducted = MonthProration.of(_BY_HOURLY, span, **hours, less_hours=True)
-    worked = MonthProration.of(_BY_HOURLY, span, **hours)
+    deducted, worked = (
+        MonthProration.of(
+            _BY_HOURLY,
+            span,
+            hourly_divisor=Decimal(175),
+            daily_hours=Decimal(8),
+            less_hours=less_hours,
+        )
+        for less_hours in (True, False)
+    )
 
     assert deducted is not None
     assert worked is not None
