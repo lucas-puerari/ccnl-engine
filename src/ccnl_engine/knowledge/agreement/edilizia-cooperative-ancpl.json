@@ -691,6 +691,105 @@
         "findings": [
           "The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end was not paid."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-cooperative-ancpl-renewal",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 21 February 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the page images of the two signed agreements.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          }
+        ],
+        "findings": [
+          "The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.",
+          "The minimo before is that of 1 July 2023. At each of the eight levels it adds up with the tranche of 1 February 2025 to the table in force from that day (level 4: 1,376.29 + 109.20 = 1,485.49). The quadri take the minimo of their level; the renewal does not touch their 170.00.",
+          "DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-cooperative-ancpl-sick-pay-elements",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The elements the sick pay of the impiegati and quadri is made of, read on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          }
+        ],
+        "findings": [
+          "Art. 99 measures it on nn. 1 to 9 of art. 80: the sick pay also held the mensa and the trasporto of a second-level agreement, which the clause leaves out.",
+          "DECLARED READING: the EDR is not in the list of the elements of pay nor in the one of what is left out; the sick pay keeps it, as the clause owes the 'intero trattamento economico'. The other reading takes 10.33 a month away.",
+          "OPEN, not encoded: no sick pay in probation, and its loss after a missed medical check (whole for ten days, half after), which this text also provides."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-cooperative-ancpl-tfr-edr",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The base of the TFR, art. 36, read on the images of PDF pp. 46 and 47 of the CCNL of 2000; the later accords searched for a change of it.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[EDR]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          {
+            "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+            "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/VERBALE-DI-ACCORDO-CCNL-COOPERATIVE.pdf",
+            "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/16814-01-07-14%20verbale%20di%20accordo.pdf",
+            "sha256": "7fe750482efa2bb4b273d512fb69b529b42660b7584f7c6e3616fa314f7a56c0"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+            "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          }
+        ],
+        "findings": [
+          "Art. 36: 'la retribuzione annua da prendere in considerazione agli effetti del TFR è costituita esclusivamente dai seguenti elementi'. Neither list, operai or impiegati, names the EDR, which art. 36 bis on the same page names for the pension fund: it was in the TFR base, about 0.77 a month too much.",
+          "The accords of 2008, 2010, 2014, 2018, 2022 and 2025 were searched, five of them scans read by OCR, for the TFR, the EDR and art. 36: none changes that list. The accord of 2004 was not found.",
+          "DECLARED READING: the 13th month and the premio annuo are on the list and enter the base whole, with the EDR they are made of. The other reading takes 10.33 off each, 0.77 of TFR a time."
+        ]
       }
     ]
   },
@@ -1402,6 +1501,50 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2025-02-21",
+        "tables_from": "2025-02-01",
+        "source": {
+          "source_document": {
+            "document_id": "ance-verbale-rinnovo-2025-02-21",
+            "title": "Verbale di accordo 21 febbraio 2025 di rinnovo del CCNL edilizia industria e cooperative, copia firmata (ANCE)",
+            "kind": "associazione",
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "published_on": "2025-02-21",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          "page": "31",
+          "section": "Allegato 10 - Aumenti retributivi e minimi di paga base e di stipendio, Cooperative, column 01/02/2025",
+          "quote": "IV 136,5 245,70 109,20 68,25 68,25 1.485,49 1.553,74 1.621,99"
+        },
+        "minimum_before": {
+          "1": "1005.21",
+          "2": "1149.52",
+          "3": "1280.21",
+          "4": "1376.29",
+          "5": "1536.76",
+          "6": "1809.34",
+          "7": "2106.90",
+          "7Q": "2106.90",
+          "8": "2512.99",
+          "8Q": "2512.99"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "fillea-verbale-rinnovo-2022-03-03",
+            "title": "Verbale di accordo 3 marzo 2022 di rinnovo del CCNL edilizia industria e cooperative, copia firmata (FILLEA CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "published_on": "2022-03-03",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          "page": "24",
+          "section": "Allegato 17 - Aumenti retributivi e minimi di paga base e di stipendio, Cooperative, column 01/07/2023",
+          "quote": "IV 136,5 125,58 70,98 54,60 1.321,69 1.376,29"
+        }
+      }
     ]
   },
   "apprenticeship": [
@@ -1622,7 +1765,7 @@
               "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello I",
               "quote": " I                1.135,21              513,73           10,33         1.659,27             9,59"
             },
-            "transformation": "Read from the signed text.",
+            "transformation": "Read from the signed text. Out of the TFR: art. 36 of the CCNL (PDF p. 47) makes its base 'esclusivamente' of a list that does not name the EDR, for operai and impiegati. The 13th month and the premio annuo are on the list and enter it whole, EDR included.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -1634,7 +1777,9 @@
               "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "provenance": {
@@ -1829,7 +1974,7 @@
               "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello II",
               "quote": "II                1.297,72              516,63           10,33         1.824,68            10,55"
             },
-            "transformation": "Read from the signed text.",
+            "transformation": "Read from the signed text. Out of the TFR: art. 36 of the CCNL (PDF p. 47) makes its base 'esclusivamente' of a list that does not name the EDR, for operai and impiegati. The 13th month and the premio annuo are on the list and enter it whole, EDR included.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -1841,7 +1986,9 @@
               "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "provenance": {
@@ -2036,7 +2183,7 @@
               "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello III",
               "quote": "III               1.445,31              519,54           10,33         1.975,18            11,42"
             },
-            "transformation": "Read from the signed text.",
+            "transformation": "Read from the signed text. Out of the TFR: art. 36 of the CCNL (PDF p. 47) makes its base 'esclusivamente' of a list that does not name the EDR, for operai and impiegati. The 13th month and the premio annuo are on the list and enter it whole, EDR included.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2048,7 +2195,9 @@
               "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "provenance": {
@@ -2243,7 +2392,7 @@
               "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello IV",
               "quote": "IV                1.553,74              521,70           10,33         2.085,77            12,06"
             },
-            "transformation": "Read from the signed text.",
+            "transformation": "Read from the signed text. Out of the TFR: art. 36 of the CCNL (PDF p. 47) makes its base 'esclusivamente' of a list that does not name the EDR, for operai and impiegati. The 13th month and the premio annuo are on the list and enter it whole, EDR included.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2255,7 +2404,9 @@
               "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "provenance": {
@@ -2450,7 +2601,7 @@
               "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello V",
               "quote": "V                 1.735,66              525,21           10,33         2.271,20            13,13"
             },
-            "transformation": "Read from the signed text.",
+            "transformation": "Read from the signed text. Out of the TFR: art. 36 of the CCNL (PDF p. 47) makes its base 'esclusivamente' of a list that does not name the EDR, for operai and impiegati. The 13th month and the premio annuo are on the list and enter it whole, EDR included.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2462,7 +2613,9 @@
               "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "provenance": {
@@ -2657,7 +2810,7 @@
               "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello VI",
               "quote": "VI                2.043,34              530,98           10,33         2.584,65"
             },
-            "transformation": "Read from the signed text.",
+            "transformation": "Read from the signed text. Out of the TFR: art. 36 of the CCNL (PDF p. 47) makes its base 'esclusivamente' of a list that does not name the EDR, for operai and impiegati. The 13th month and the premio annuo are on the list and enter it whole, EDR included.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2669,7 +2822,9 @@
               "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "provenance": {
@@ -2864,7 +3019,7 @@
               "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello VII",
               "quote": "VII               2.379,90              537,48           10,33         2.927,71"
             },
-            "transformation": "Read from the signed text.",
+            "transformation": "Read from the signed text. Out of the TFR: art. 36 of the CCNL (PDF p. 47) makes its base 'esclusivamente' of a list that does not name the EDR, for operai and impiegati. The 13th month and the premio annuo are on the list and enter it whole, EDR included.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2876,7 +3031,9 @@
               "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "provenance": {
@@ -3074,7 +3231,7 @@
               "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello VII",
               "quote": "VII               2.379,90              537,48           10,33         2.927,71"
             },
-            "transformation": "Read from the signed text.",
+            "transformation": "Read from the signed text. Out of the TFR: art. 36 of the CCNL (PDF p. 47) makes its base 'esclusivamente' of a list that does not name the EDR, for operai and impiegati. The 13th month and the premio annuo are on the list and enter it whole, EDR included.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3086,7 +3243,9 @@
               "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "INDENNITA_FUNZIONE",
@@ -3340,9 +3499,12 @@
               "extraction_timestamp": "2026-09-18T00:00:00",
               "verification_status": "unverified",
               "effective_from": "2025-02-01"
-            }
+            },
+            "transformation": "Out of the TFR: art. 36 of the CCNL (PDF p. 47) makes its base 'esclusivamente' of a list that does not name the EDR, for operai and impiegati. The 13th month and the premio annuo are on the list and enter it whole, EDR included."
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "provenance": {
@@ -3534,9 +3696,12 @@
               "extraction_timestamp": "2026-09-18T00:00:00",
               "verification_status": "unverified",
               "effective_from": "2025-02-01"
-            }
+            },
+            "transformation": "Out of the TFR: art. 36 of the CCNL (PDF p. 47) makes its base 'esclusivamente' of a list that does not name the EDR, for operai and impiegati. The 13th month and the premio annuo are on the list and enter it whole, EDR included."
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "INDENNITA_FUNZIONE",
@@ -3639,7 +3804,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "cb2f9b5372aa69be5f929bf5bb3e889a5d6054b2169864c58d74f90e3ce6078b",
+    "source_hash": "b8c3049b8dbc34151efea948caadea8b73477d5a97299d031ee3d29f1c747aaf",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4693,17 +4858,23 @@
           "section": "Art. 99 Trattamento in caso di malattia (impiegati)",
           "quote": "1) per l'anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per mesi 6; 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell'intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell'intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 per un periodo di 15 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
         },
-        "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
+        "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-07T18:00:00Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T20:00:12Z",
+          "verified_at": "2026-12-24T09:10:27Z",
           "verification_status": "verified",
-          "review_id": "2026-12-22-ai-edilizia-cooperative-ancpl-seniority-threshold"
+          "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-sick-pay-elements"
         }
+      },
+      "owed": {
+        "excluded": [
+          "mensa",
+          "trasporto"
+        ]
       }
     },
     "sickness_rules_by_category": {
@@ -4867,17 +5038,23 @@
             "section": "Art. 99 Trattamento in caso di malattia (impiegati)",
             "quote": "1) per l'anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per mesi 6; 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell'intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell'intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 per un periodo di 15 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
           },
-          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
+          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-12-07T18:00:00Z",
             "effective_from": "2025-02-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T20:00:12Z",
+            "verified_at": "2026-12-24T09:10:27Z",
             "verification_status": "verified",
-            "review_id": "2026-12-22-ai-edilizia-cooperative-ancpl-seniority-threshold"
+            "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-sick-pay-elements"
           }
+        },
+        "owed": {
+          "excluded": [
+            "mensa",
+            "trasporto"
+          ]
         }
       },
       "quadro": {
@@ -4945,17 +5122,23 @@
             "section": "Art. 99 Trattamento in caso di malattia (impiegati)",
             "quote": "1) per l'anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per mesi 6; 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell'intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell'intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 per un periodo di 15 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
           },
-          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
+          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-12-07T18:00:00Z",
             "effective_from": "2025-02-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T20:00:12Z",
+            "verified_at": "2026-12-24T09:10:27Z",
             "verification_status": "verified",
-            "review_id": "2026-12-22-ai-edilizia-cooperative-ancpl-seniority-threshold"
+            "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-sick-pay-elements"
           }
+        },
+        "owed": {
+          "excluded": [
+            "mensa",
+            "trasporto"
+          ]
         }
       }
     },
