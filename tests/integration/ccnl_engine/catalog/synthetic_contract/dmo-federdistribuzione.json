@@ -108,7 +108,7 @@
       "level_code": "VI",
       "track_name": "standard_VI",
       "months_elapsed": 13,
-      "expected_levels_below": 1
+      "expected_levels_below": 0
     },
     {
       "level_code": "VI",
@@ -119,8 +119,8 @@
     {
       "level_code": "II",
       "track_name": "standard_II_V",
-      "months_elapsed": 37,
-      "expected_levels_below": 0
+      "months_elapsed": 35,
+      "expected_levels_below": 1
     }
   ]
 }

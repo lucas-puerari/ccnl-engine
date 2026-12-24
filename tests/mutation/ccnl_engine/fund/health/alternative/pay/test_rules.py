@@ -122,8 +122,8 @@ def test_the_flags_of_the_fund_reach_the_line() -> None:
 
 def test_an_element_posted_apart_is_no_allowance() -> None:
     """Without the flag of the clause the fund posts it as before."""
-    dmo = load_ccnl("dmo-federdistribuzione")
-    assert set(_added(frozenset(), ccnl=dmo).values()) == {()}
+    studi = load_ccnl("studi-professionali-confprofessioni")
+    assert set(_added(frozenset(), ccnl=studi).values()) == {()}
 
 
 def test_a_level_not_yet_in_force_has_no_rate() -> None:
