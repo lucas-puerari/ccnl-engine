@@ -139,6 +139,9 @@ class NoticeRules(BaseModel):
             text was not read or does not say.
         service_from_hire: Whether the bands count the service of this
             employment alone (:func:`.own_service`).
+        hourly_elements: Whether the pay of the indemnity counts the elements
+            paid by the hour (Edilizia ANCE art. 24 n. 5: "ogni altro compenso
+            di carattere continuativo").
         provenance: Source of the clause.
     """
 
@@ -170,6 +173,7 @@ class NoticeRules(BaseModel):
     conventional_seniority_max_months: int | None = Field(default=None, ge=1)
     early_end_indemnity: bool = False
     service_from_hire: bool = False
+    hourly_elements: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")

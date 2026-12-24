@@ -20,10 +20,12 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     EmploymentSector,
     NoPensionFund,
+    PaidHolidayDays,
     Permanent,
     PriorYearTaxFacts,
     SeniorityFact,
     SenioritySource,
+    WeeklyHours,
     WorkerCategory,
 )
 from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
@@ -46,11 +48,15 @@ def building_payslip(
     hours: int | None = None,
     events: tuple[WorkEvent, ...] = (),
     elements: tuple[SecondLevelElement, ...] = (),
+    province: str | None = None,
+    holidays: int | None = None,
+    weekly: int | None = None,
 ) -> PeriodResult:
     """Return the payslip of ``worker``: CCNL, level, category, then any role.
 
     Hired on 1 May 2025, 25,000 of employment income in 2025; ``hours`` are the
-    ones worked by an operaio.
+    ones worked by an operaio and ``holidays`` the ones paid to him, ``province``
+    that of the work; ``weekly`` the hours of a part time, on a week of 40.
 
     Returns:
         The result of the run.
@@ -72,6 +78,10 @@ def building_payslip(
                 tfr_treasury_fund=False,
                 roles=frozenset(roles),
                 full_time_week_days=5,
+                weekly_hours=None if weekly is None else WeeklyHours(Decimal(weekly)),
+                full_time_weekly_hours=(
+                    None if weekly is None else WeeklyHours(Decimal(40))
+                ),
             ),
             employer=EmployerProfile(
                 headcount=Headcount(20), second_level_elements=elements
@@ -80,6 +90,10 @@ def building_payslip(
                 events=events,
                 ordinary_hours_worked=(
                     None if hours is None else ContributableHours(Decimal(hours))
+                ),
+                work_province=province,
+                paid_holiday_days=(
+                    None if holidays is None else PaidHolidayDays(holidays)
                 ),
             ),
             opening_state=fresh_tax_year(2026),

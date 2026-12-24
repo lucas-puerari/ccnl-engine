@@ -55,12 +55,12 @@ from ccnl_engine.working_time.hourly.components import (
     premium_divisor,
     rateo,
     week_mismatch,
+    with_hourly_rates,
 )
 from ccnl_engine.working_time.hourly.direct import direct_hourly_base
 from ccnl_engine.working_time.hourly.validators import reject_underived
 from ccnl_engine.working_time.supplement.models import (
     HourlyBaseMethod,
-    IndividualInBase,
 )
 
 if TYPE_CHECKING:
@@ -254,7 +254,10 @@ class HourlyTerms:
         _, chain, supplements, divisor = parts
         named = method or level_method(self.level, supplements.hourly_base_method)
         left_out = supplements.hourly_base_excluded if excluded is None else excluded
-        parts_of_base = components(chain, named, left_out)
+        elements = supplements.hourly_base_elements
+        parts_of_base = with_hourly_rates(
+            components(chain, named, left_out), chain, elements.by_hour, day, divisor
+        )
         personal = individual(chain)
         state = "none"
         if personal:
@@ -273,17 +276,10 @@ class HourlyTerms:
         if overtime:
             parts_of_base += rateo(parts_of_base, supplements, part_time=self.part_time)
         monthly = sum((v for _, v in parts_of_base), Decimal(0))
-        base = HourlyBase(
-            monthly / divisor, monthly, divisor, named, parts_of_base, state
-        )
+        rate = monthly / divisor
+        base = HourlyBase(rate, monthly, divisor, named, parts_of_base, state)
         if not supplement:
             return base
+        base = base.for_premium(elements.hour_only)
         base = base.plus(PIECEWORK, piecework_in_premiums(self, day))
         return base.over(premium_divisor(self.level, day))
-
-    @property
-    def hour_only(self) -> bool:
-        """Whether the maggiorazione leaves the individual elements out."""
-        supplements = self.supplements
-        rule = None if supplements is None else supplements.individual_elements
-        return rule is not None and rule.in_hourly_base is IndividualInBase.HOUR_ONLY

@@ -15,6 +15,11 @@ indiretti e differiti di legge e di contratto").
 The notice indemnity adds the ratei of the extra months: only those that pay
 the element.  An element paid twelve times a year, or an EDR paid in the
 13th and not in the 14th, has no rateo of the months it is left out of.
+
+An element paid by the hour (the indennità territoriale di settore, mensa and
+trasporto of the edilizia tables) has no monthly amount in the chain: the notice
+of a CCNL that names it (``NoticeRules.hourly_elements``) counts its rate
+(:func:`hourly_month`).
 """
 
 from __future__ import annotations
@@ -25,10 +30,12 @@ from typing import TYPE_CHECKING
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.compensation.allowance.models import Allowance
     from ccnl_engine.compensation.element.types import MonthlyPayChain
 
-__all__ = ["extra_months_unpaid", "indemnity_allowances"]
+__all__ = ["extra_months_unpaid", "hourly_month", "indemnity_allowances"]
 
 
 def indemnity_allowances(chain: MonthlyPayChain) -> Decimal:
@@ -45,6 +52,21 @@ def _read(allowance: Allowance) -> bool:
     return allowance.indemnity_relevant and (
         not allowance.in_kind or allowance.in_global_pay
     )
+
+
+def hourly_month(chain: MonthlyPayChain, day: date, hours: Decimal) -> Decimal:
+    """Return the month of the elements ``chain`` pays by the hour.
+
+    Returns:
+        Their rates on ``day`` times ``hours``, the hours of a month, less the
+        elements out of every institute (``tfr_relevant`` false: the EVR).
+    """
+    rates = (
+        a.hourly.value_at(day)
+        for a, _ in chain.allowances
+        if a.hourly is not None and a.tfr_relevant and _read(a)
+    )
+    return money(sum(rates, Decimal(0)) * hours)
 
 
 def extra_months_unpaid(chain: MonthlyPayChain, payments: Decimal) -> Decimal:

@@ -184,25 +184,26 @@ class TestLoadMetalmeccanicoConfapi:
     def test_confapi_fixed_allowances_of_each_level(
         self,
     ) -> None:
-        """The EDR (Protocollo 1992) and the cash handling (art. 46) on every level.
+        """The EDR (Protocollo 1992) and two percentages of the minimo on every level.
 
-        The quadri allowance of 8 and 9 is of art. 98.
+        The cash handling is of art. 46, the lines of art. 7 XI a); the quadri
+        allowance of 8 and 9 is of art. 98.
         """
-        cash = "MANEGGIO_DENARO"
+        rates = ("MANEGGIO_DENARO", "LINEE_ITINERANTI")
         ccnl = load_ccnl("metalmeccanico-confapi")
         codes = {
             level.code: tuple(a.code for a in level.fixed_allowances)
             for level in ccnl.levels
         }
         assert codes == {
-            **{str(n): ("EDR", cash) for n in range(1, 8)},
+            **{str(n): ("EDR", *rates) for n in range(1, 8)},
             "8": (
                 "EDR",
                 "IND_FUNZIONE_QUADRO",
                 "IND_FUNZIONE_QUADRO_OREFICERIA",
-                cash,
+                *rates,
             ),
-            "9": ("EDR", "IND_FUNZIONE_QUADRO", cash),
+            "9": ("EDR", "IND_FUNZIONE_QUADRO", *rates),
         }
 
 

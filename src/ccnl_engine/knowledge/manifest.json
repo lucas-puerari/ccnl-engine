@@ -337,7 +337,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/calzaturiero-assocalzaturifici",
       "ruleset_version": "2026.2",
-      "source_hash": "efbd57996f5b126e03db8fea86f23e8b77d3863ef6989b9478e04bce012346ae",
+      "source_hash": "544b8a6e90f6d4f5e155ebe8686ef6af636aa4669a0cfeaeda8bdbeb69d74552",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/calzaturiero-assocalzaturifici.json.gz"
@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "46304d8b9a051e053c7813ca3589e62563768b6f5a89c915da8b94f60585319d",
+      "source_hash": "6a6f7696d1a0f8601130536de5ca0647b4f2f16469d83fec1cfc8a36f384de0f",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
@@ -762,7 +762,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance",
       "ruleset_version": "2026.2",
-      "source_hash": "db92f20a4f34a26dd89d2ea1ab83ef5335ceb62933a73195aaebf4acb880406b",
+      "source_hash": "622ca3a35f6f97b5937b3d2a0b472ab1a9c3fc4cfd6076b85e1c0ba74c2bc68f",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance.json.gz"
@@ -1105,7 +1105,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gomma-plastica-federazione-gomma-plastica",
       "ruleset_version": "2026.2",
-      "source_hash": "5ac72c6d143e63d3e4c21bf041adeb60cc847231f7948c26dc4cf242e5854181",
+      "source_hash": "a01cd2cc13630f65ffdf2ad106ab3470544f4cfe6d3fda9a3a15652bf6df85b8",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gomma-plastica-federazione-gomma-plastica.json.gz"
@@ -1292,7 +1292,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavanderie-industriali-assosistema",
       "ruleset_version": "2026.2",
-      "source_hash": "9baf5020bf08744af172d99ec37aa47d2485929918643b36c63a05eb5e6acd27",
+      "source_hash": "2e0af206c0e97d0ef6d7bf65469dd3588e2b9f6e4e96768455e1d531ead45e47",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/lavanderie-industriali-assosistema.json.gz"
@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "e04fe778e6b9d3d64a0979a01b43e4e91b98ddcd1b5783992ac397d3c585b7aa",
+      "source_hash": "a73cdba9e5e204228c79fbe5ace87538f9b869e90c8ace8b4675c6ce067533e3",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "625495db2ec6de84d82b637e2033978b7e245f37e5f5640434e7290bc6a60f0f",
+      "source_hash": "400850a9c4981711a889e2556d7f8b3d494e9244cc881383a63e185904e3931e",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -1445,7 +1445,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/materiali-costruzione-lapidei-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "26a6cab71e11fc1412d944d5aee58fda85bc8b9b3744b1505b33873353f8980a",
+      "source_hash": "a9fda6a0d93a5a06c3c54b48776d81afe156738702781e0b383312f2cc7827ef",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/materiali-costruzione-lapidei-confapi.json.gz"
@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "2960faeb2d28f741dcccb6851b572e45d7a21a81793697dea1c795da1525eb0f",
+      "source_hash": "8d9d7abf5ca3985e29659d9888ae89e60fe133466c03c316a8093a6c133c9e9b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -1734,7 +1734,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pelli-cuoio-industria-assopellettieri",
       "ruleset_version": "2026.2",
-      "source_hash": "7be9e50b2c1fe1b2f7d035026eb108f8c24bf87ba055a9590a92a2ddea0a1c67",
+      "source_hash": "815b054eefbc1482465c3f5fa1c1a6b76a239ff3dce2105e5cc0a4399a08459b",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pelli-cuoio-industria-assopellettieri.json.gz"
@@ -2125,7 +2125,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "5ed90de1cdb02ea0e63ebc1aeb6000affb096a16c092f0125d28bf96e2a5138c",
+      "source_hash": "acaf0dd860d9b0fe19eec2958e3ce2052023b1551722376407283b0302adf454",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"
@@ -2142,7 +2142,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "95550835cc4e65169e62a3d28cc7428e2bd5fa125b9f28dc05455651e0693807",
+      "source_hash": "97a64c0c6e285d7cc6de6a3059cbd2e8ec1712b68806621f0eebaad4617003e8",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-smi.json.gz"
@@ -3318,7 +3318,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d4c6562bf02a745004e052a09056be3b53a79440ab4c79392f9a4d7c244eb4a3",
+      "source_hash": "d014c2e90dd4d108eaf7777d8ceb3024156e224e5b76dbbd04d1810d531ee49d",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/edilizia-ance.json.gz",
@@ -4158,7 +4158,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "de4f3527875af9bd001442bc593d3e0879e920ea30c00102877f9ecfaf0631f7",
+      "source_hash": "0a442c1087a87de86fd49ba336c03f2db9b46a1cf0f2ae62c2ecfc69acf1987f",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-confapi.json.gz",

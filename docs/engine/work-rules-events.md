@@ -439,9 +439,14 @@ unpaid absences of the run together, those without `hourly_rate`:
   the absences deduct at most the pay less one quota for each payable day not
   covered, and never less than half of the month deducts. Logistica, 3rd
   Super, July 2026, 23 Mondays to Fridays, 2,124.32 a month at 1/22: 22 days of
-  absence deduct 2,027.76, not 2,124.32. A CCNL that deducts by the hour has
-  only the pay as a limit, and so have the hours a daily divisor deducts at
-  the hourly quota (Logistica art. 61 c. 3): 120 hours are 120/168. The hours
+  absence deduct 2,027.76, not 2,124.32. A CCNL that deducts by the hour
+  keeps one hourly quota for each hour worked, counted from the hours the
+  absences state. Terme, level 3, July 2026, 184 hours against 173.33: 176
+  hours of absence deduct 1,640.82, not 1,720.22, and leave the 8 hours worked.
+  The clauses price the hours lost and do not leave work unpaid; their letter
+  alone, the other reading, leaves nothing for that day.
+  The hours a daily divisor deducts at the hourly quota (Logistica art. 61
+  c. 3) have only the pay as a limit: 120 hours are 120/168. The hours
   leave one quota to each payable day no absence touches: 176 hours from 1 to
   30 July deduct 2,027.76 too, and the 31st is paid. More than 12 hours for
   each date of the absence do not tell the days: the pay is their only limit.
@@ -485,9 +490,8 @@ Limits:
 - in a month with fewer payable days than the divisor the days worked are
   paid more than their quota. February 2026 has 24 Mondays to Saturdays: 23
   days of absence leave 3/26 for the one day worked, 24 leave nothing;
-- a CCNL that deducts by the hour can leave a worked day unpaid in a month
-  with more hours than its divisor (184 against 173); so can a part-time
-  worker deducted by the hour;
+- a part-time worker deducted by the hour has only the pay as a limit: a day
+  worked can stay unpaid in a month with more hours than the divisor;
 - with a week of six days at 1/22 (Logistica, travelling staff), in a month of
   24 payable days or more and between half and about two thirds of it, the
   days worked are paid a little less than one quota each: in July 2026 14 days
@@ -495,9 +499,17 @@ Limits:
   less than the quotas alone would leave (eight);
 - the pay of a holiday on a Sunday or a free Saturday stays in a month without
   pay: Logistica, 3rd Super, August 2026, 96.56 for Saturday 15 (art. 60),
-  beside the 10.00 of the EDR of 2021. In which absences that holiday is due is
-  a rule of its own (L. 260/1949, L. 90/1954 and the lists of the CCNLs) that
-  the engine does not apply here;
+  beside the 10.00 of the EDR of 2021. It is left out only in
+  an absence whose `AbsenceEvent.reason` the CCNL names in the holiday rule
+  (`unpaid_reasons`): with no reason stated the holiday is paid, with the
+  notice `holiday_absence_reason_unstated`;
+- a former general warehouse of Logistica (Sezione seconda, art. 78 c. 2) has
+  to state `reason="personal_or_family_leave"` for the unpaid leave it grants
+  for personal or family needs. The holiday on a Sunday is then not paid, and
+  the days leave the ratei of the thirteenth and the fourteenth, the ferie and
+  the TFR; when the leave ends inside the month the notice `leave_in_seniority`
+  asks for the seniority without it. The other firms of the CCNL have no such
+  clause: there the reason changes nothing;
 - the allowances no daily quota counts (the Logistica EDR of 2021, 10.00) stay
   in a month shared with a sickness or another suspension, as in a month wholly
   in one parental leave: only absences without pay on every day lose them;

@@ -543,6 +543,30 @@
           "4 October joins the holidays of art. 21.",
           "The increases since January 2024 are measured for the 5% tax of L. 199/2025 art. 1 c. 7."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-materiali-confapi-hours-of-absence",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 16 and 24, Disciplina Lapidei, and the ferie of the text signed on 9 September 2025 (PDF pp. 75, 88 and 91, page images), on the quota of an absence.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          }
+        ],
+        "findings": [
+          "A day of absence was 1/26 of the month, which no clause gives: it is 8/174, the hourly quota of art. 24 and the day of ferie of PDF p. 88.",
+          "Art. 51 is silent on the quota of a sick or injured day: it stays at 1/26, our reading. The other one is 8/174.",
+          "Art. 24 holds for the Disciplina Lapidei only: the Laterizi divide by the hours of the month, the operai of the Cemento by the same with 174/175 (PDF pp. 92 and 95), and this file does not hold them."
+        ]
       }
     ]
   },
@@ -3714,7 +3738,7 @@
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "26a6cab71e11fc1412d944d5aee58fda85bc8b9b3744b1505b33873353f8980a"
+    "source_hash": "a9fda6a0d93a5a06c3c54b48776d81afe156738702781e0b383312f2cc7827ef"
   },
   "work_rules": {
     "insured_absence": {
@@ -4404,10 +4428,10 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "8",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
@@ -4417,19 +4441,19 @@
             "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
           },
           "page": "91",
-          "section": "Art. 24 Disciplina Lapidei (quote orarie); nota a verbale sulle festività coincidenti con la domenica (PDF p. 86); art. 51 (PDF pp. 145-149)",
+          "section": "Art. 24, Disciplina Lapidei; Art. 16 (PDF p. 75); Art. 23 (PDF p. 88)",
           "quote": "Le quote orarie degli elementi mensilizzati della retribuzione si ottengono dividendo gli elementi stessi per 174."
         },
-        "transformation": "The CCNL sets no daily quota of an absence: art. 24 gives the hourly quota only, the 1/25 of the nota a verbale (p. 86) is the pay of a holiday on a Sunday, and art. 51 states the sickness pay as shares of the retribuzione. By maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26), a day of absence is the monthly pay over 26 working days.",
+        "transformation": "An hour not worked is the monthly elements over 174; a day is eight hours, the 40-hour week of art. 16 on five days and the \"8/174 della retribuzione mensile globale di fatto\" of a day of ferie not taken (PDF p. 88). No clause names the absence: extending the quota to it is our reading.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-06T12:43:42Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T15:43:07Z",
           "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-06T12:43:42Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T15:43:07Z",
           "verification_status": "verified",
-          "review_id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules"
+          "review_id": "2026-12-23-ai-materiali-confapi-hours-of-absence"
         }
       }
     },
@@ -4522,7 +4546,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules"
         }
-      }
+      },
+      "daily_divisor_method": "by_26"
     },
     "notice": {
       "bands": [

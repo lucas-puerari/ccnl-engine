@@ -30,6 +30,7 @@ class HourlyBase:
             are placeholders in that case and are not reported as inputs.
         hour_divisor: Divisor of the paid hour, when the rate is that of a
             maggiorazione with a divisor of its own; ``None`` for the same.
+        hour_only: Monthly pay of the hour a maggiorazione does not count.
     """
 
     rate: Decimal
@@ -40,13 +41,14 @@ class HourlyBase:
     individual: str = "none"
     direct: bool = False
     hour_divisor: Decimal | None = None
+    hour_only: Decimal = Decimal(0)
 
     @property
     def hour_rate(self) -> Decimal:
         """The rate the hour itself is paid at, apart from its maggiorazione."""
         if self.hour_divisor is None:
-            return self.rate
-        return self.monthly / self.hour_divisor
+            return self.rate + self.hour_only / self.divisor
+        return (self.monthly + self.hour_only) / self.hour_divisor
 
     def without(self, codes: Collection[str]) -> HourlyBase:
         """Return the base without the elements of ``codes``.
@@ -62,6 +64,15 @@ class HourlyBase:
         return replace(
             self, components=parts, monthly=monthly, rate=monthly / self.divisor
         )
+
+    def for_premium(self, codes: Collection[str]) -> HourlyBase:
+        """Return the base of a maggiorazione, ``codes`` kept for the hour alone.
+
+        Returns:
+            The base without them, their monthly pay in :attr:`hour_only`.
+        """
+        premium = self.without(codes)
+        return replace(premium, hour_only=self.monthly - premium.monthly)
 
     def over(self, premium_divisor: Decimal | None) -> HourlyBase:
         """Return the base of a maggiorazione with a divisor of its own.

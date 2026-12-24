@@ -8,7 +8,11 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.event.standard.handlers import _standard_event_gross
 from ccnl_engine.variable_pay.piecework.rules import piecework_in_premiums
-from ccnl_engine.working_time.hourly.components import on_shift, premium_divisor
+from ccnl_engine.working_time.hourly.components import (
+    holds_hour_only,
+    on_shift,
+    premium_divisor,
+)
 from ccnl_engine.working_time.hourly.policies import BASE_PATH
 
 #: Reason of the decision of an overtime hourly rate derived from the CCNL.
@@ -50,7 +54,7 @@ def _premium_apart(
 
     Returns:
         ``True`` with a divisor of the maggiorazioni for the level, or with
-        individual elements the CCNL counts in the hour only, or for a
+        elements the CCNL counts in the hour only, or for a
         pieceworker, whose minimum profit is in the maggiorazione; ``False`` when
         ``band`` puts the maggiorazione on the pay of the hour.
     """
@@ -58,7 +62,7 @@ def _premium_apart(
         return False
     if premium_divisor(hourly.level, day) or piecework_in_premiums(hourly, day):
         return True
-    return base.individual == "included" and hourly.hour_only
+    return holds_hour_only(hourly.supplements, base)
 
 
 def _by_commission(hourly: HourlyTerms, band: OvertimeBand | None) -> bool:

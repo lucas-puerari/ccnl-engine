@@ -86,8 +86,9 @@ def owed_treatment(
 ) -> DayTreatment:
     """Return ``treatment`` on the elements it counts, less a missed check.
 
-    The rates are lowered to :attr:`SickPayRules.pay_share`; a missed check
-    takes the employer's part alone, the indemnity of INPS is not of the CCNL.
+    The rates are lowered to :attr:`SickPayRules.pay_share`, after the days
+    that count every element (``excluded_after_days``); a missed check takes
+    the employer's part alone, the indemnity of INPS is not of the CCNL.
 
     Returns:
         The treatment of a day by its index and date.
@@ -95,11 +96,14 @@ def owed_treatment(
     missed = episode.missed_check_on is not None
     if not missed and rules.pay_share == _ONE:
         return treatment
+    clause = rules.ccnl.owed
+    whole_days = 0 if clause is None else clause.excluded_after_days
 
     def owed(index: int, day: date) -> CcnlDay:
         found = treatment(index, day)
-        rate = found.rate * rules.pay_share
-        waiting = found.carenza_rate * rules.pay_share
+        share = rules.pay_share if index > whole_days else _ONE
+        rate = found.rate * share
+        waiting = found.carenza_rate * share
         if missed:
             kept = _kept(episode, rules, index, day)
             insurer = rules.inps.band_rate(index) if rules.inps_cover else _ZERO

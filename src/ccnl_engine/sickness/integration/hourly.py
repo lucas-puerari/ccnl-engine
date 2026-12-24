@@ -66,11 +66,11 @@ class HourlyEmployerIntegration(BaseModel):
         waiting_days: Number of waiting days with an episode-length tier.
         waiting_tiers: Coefficients conditional on the complete episode length.
         day_bands: Employer coefficients for subsequent days.
-        absence_reduction_divisor: The treatment is reduced by one part in
-            this many for each hour of unjustified absence in the calendar
-            month before the illness (Edilizia ANCE Art. 26: "ridotto di
-            1/173 per ogni ora di assenza ingiustificata"); ``None`` when
-            the CCNL sets no reduction.
+        absence_reduction: Whether the treatment is reduced by one part in
+            the hourly divisor of the worker for each hour of unjustified
+            absence in the calendar month before the illness (Edilizia ANCE
+            Art. 26: "ridotto di 1/173 per ogni ora di assenza
+            ingiustificata", 1/208 for the operai discontinui).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -81,18 +81,18 @@ class HourlyEmployerIntegration(BaseModel):
     waiting_days: int = Field(ge=1)
     waiting_tiers: tuple[HourlyWaitingTier, ...] = ()
     day_bands: tuple[HourlySicknessBand, ...] = ()
-    absence_reduction_divisor: Decimal | None = Field(default=None, gt=0)
+    absence_reduction: bool = False
 
-    def reduction(self, hours: Decimal | None) -> Decimal:
+    def reduction(self, hours: Decimal | None, divisor: Decimal) -> Decimal:
         """Return the share of the treatment left after the absence reduction.
 
         Returns:
-            One less ``hours`` over the divisor, never below zero; one when
+            One less ``hours`` over ``divisor``, never below zero; one when
             the CCNL sets no reduction or no hour is stated.
         """
-        if self.absence_reduction_divisor is None or not hours:
+        if not self.absence_reduction or not hours:
             return Decimal(1)
-        return max(Decimal(0), 1 - hours / self.absence_reduction_divisor)
+        return max(Decimal(0), 1 - hours / divisor)
 
     def coefficient(self, index: int, length: int, inps_rate: Decimal) -> Decimal:
         """Return the direct employer multiplier for this episode day.
@@ -167,4 +167,4 @@ def hourly_employer_pay(
                 * spec.coefficient(index, length, segment.inps_rate)
             )
         day += timedelta(days=1)
-    return money(total * spec.reduction(absence_hours))
+    return money(total * spec.reduction(absence_hours, divisor))
