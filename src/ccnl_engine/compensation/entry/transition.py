@@ -8,6 +8,7 @@ from ccnl_engine.compensation.entry.service import Absences, past_service
 from ccnl_engine.compensation.entry.step.rules import (
     chain_entry,
     months_later,
+    months_on_level,
     steps_on_months,
 )
 from ccnl_engine.compensation.models import Level
@@ -16,7 +17,6 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.seniority.inputs import (
     EarnedIncrements,
     SeniorityFact,
-    SenioritySource,
 )
 
 #: No time out of effective service.
@@ -77,6 +77,8 @@ def require_preserved_seniority(
     Raises:
         InvalidInputError: If prior-level step amounts cannot be preserved.
     """
+    if _repriced_at_once(ccnl):
+        return
     if (
         level.transition_to is not None
         and months is not None
@@ -98,6 +100,19 @@ def require_preserved_seniority(
             "prior-level increments and unfinished biennium"
         )
         raise InvalidInputError(msg, field="Employment.seniority", feature="seniority")
+
+
+def _repriced_at_once(ccnl: CCNL) -> bool:
+    """Return whether the CCNL says a promotion reprices the matured steps.
+
+    Metalmeccanica artigianato art. 57: "il valore degli scatti già maturati
+    sarà rivalutato sul minimo tabellare della nuova categoria".
+
+    Returns:
+        False for a CCNL without the clause: its reading is not known.
+    """
+    rule = ccnl.parameters.seniority_increments.on_promotion
+    return rule is not None and not rule.at_next_increment and not rule.kept_fixed
 
 
 def transitioned_level(
@@ -186,10 +201,7 @@ def _waited_level(
         The level of the month: the entry one, the target or a later step.
     """
     level, target, wait = entry
-    elapsed = SeniorityFact.since(
-        started_on, SenioritySource.EMPLOYER_RECORDS
-    ).months_in_month(as_of.year, as_of.month)
-    if elapsed < wait:
+    if months_on_level(level, started_on, as_of) < wait:
         return level
     reached = ccnl.level_by_code(target)
     if not steps_on_months(reached):
