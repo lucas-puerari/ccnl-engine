@@ -28,10 +28,12 @@ stands for the gross / 0.9051 (the worker's INPS rate is 9.49%). Injured on
   thirty, 2,105.05 / 30 without rounding the daily pay = 70.17.
 
 Injured on 2 January, June is past the 122 days of two years of service and
-within the 214 of seven: with three scatti 2,300.35 a month, INAIL 2,300.35 /
-173 x 40 / 6 with the extra month, x 75% x 30 = 2,160.73. Even
-2,300.35 - 2,160.73 /
-0.9051 is below zero, so neither seniority has a top-up.
+within the 214 of seven.  With three scatti 2,300.35 a month, a day is 88.475
+and INAIL at 75% 72.0243.  From 1 to 6 June, six paid days:
+
+- whole: 530.85 - 432.15 / 0.9051 = 53.39;
+- at 80%, 424.68, below INAIL: nothing.  2 June is a national holiday of letter
+  a), which art. 9 does not bring to the whole pay.
 """
 
 from __future__ import annotations
@@ -100,11 +102,11 @@ def test_the_net_pay_of_a_whole_month_is_the_ordinary_one() -> None:
 @pytest.mark.census("metalmeccanico-federmeccanica")
 @pytest.mark.parametrize(
     ("hired", "top_up"),
-    [(date(2019, 1, 1), "0"), (date(2024, 1, 1), "0")],
+    [(date(2019, 1, 1), "53.39"), (date(2024, 1, 1), "0")],
     ids=["seven-years", "two-years"],
 )
 def test_the_whole_pay_lasts_by_seniority(hired: date, top_up: str) -> None:
-    """June 2026, days 150 to 179 of the injury."""
-    injury = WorkInjuryEvent(date(2026, 1, 2), date(2026, 6, 30))
+    """1 to 6 June 2026, days 150 to 155 of the injury."""
+    injury = WorkInjuryEvent(date(2026, 1, 2), date(2026, 6, 6))
 
     assert paid(run(6, injury, hired=hired), "_intg") == Decimal(top_up)
