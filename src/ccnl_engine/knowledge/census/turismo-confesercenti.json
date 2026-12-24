@@ -1907,9 +1907,14 @@
       "discriminant": "aster_2026_2027_employer_monthly",
       "rule": "ccnl/turismo-confesercenti:health_fund",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/aster_2026_2027_employer_monthly per Art. 163, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_contribution_of_art_169[2026]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_contribution_of_art_169[2027]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_fee_at_the_hiring[full-time]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_fee_at_the_hiring[part-time]"
+      ],
+      "remediation": "Recheck the linked tests against art. 169 (CNEL 246905, pp. 123-125) when the text changes."
     },
     {
       "id": "health_fund_aster_monthly_2027",
@@ -1922,9 +1927,11 @@
       "discriminant": "aster_monthly_2027",
       "rule": "ccnl/turismo-confesercenti:health_fund",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/aster_monthly_2027 per Art. 169, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_contribution_of_art_169[2027]"
+      ],
+      "remediation": "Recheck the linked tests against art. 169 (CNEL 246905, pp. 123-125) when the text changes."
     },
     {
       "id": "health_fund_aster_unpaid_sixteen_fourteen_months",
@@ -1937,9 +1944,12 @@
       "discriminant": "aster_unpaid_sixteen_fourteen_months",
       "rule": "ccnl/turismo-confesercenti:health_fund",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/aster_unpaid_sixteen_fourteen_months per Art. 163, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_element_of_an_employer_that_does_not_pay",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_element_is_paid_with_the_thirteenth"
+      ],
+      "remediation": "Recheck the linked tests against art. 169 (CNEL 246905, pp. 123-125) when the text changes."
     },
     {
       "id": "health_fund_quadri_2026",
