@@ -2303,6 +2303,25 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2021-06-08",
+        "tables_from": "2021-07-01",
+        "source": {
+          "source_document": {
+            "document_id": "cnel-multiservizi-139292",
+            "title": "CCNL Multiservizi, ipotesi di rinnovo 8 giugno 2021 (archivio CNEL, accordo 139292)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "published_on": "2021-06-08",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          },
+          "page": "32",
+          "section": "Art. 73, 'Con decorrenza 1 luglio 2021', row 3; signed on 8 June 2021 (p. 2)",
+          "quote": "3 118 43,30 € 756,94 € 515,42 € 1.272,36 € 10,33 €"
+        }
+      }
     ]
   },
   "levels": [
@@ -7832,7 +7851,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "c6adbb12fa9e94f121052f583ccfd20b469574f6adcbf05e5f33bc794b209c09",
+    "source_hash": "66ed8d60cf13c394bf61da6ae6c49c263648bbf4ba24d2e756baea2db443a076",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -8744,7 +8763,11 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_months": 4,
+        "integration_categories": [
+          "impiegato",
+          "quadro"
+        ],
         "net_basis": false,
         "provenance": {
           "status": "verified",
@@ -8758,18 +8781,18 @@
             },
             "page": "69",
             "section": "Articolo 52 - CONGEDO DI MATERNITA' E CONGEDO PARENTALE",
-            "quote": "Per le lavoratrici con mansioni impiegatizie si applica, qualora più favorevole rispetto a quanto\nprevisto dalla legge, il seguente trattamento:\ncorresponsione della retribuzione intera per i primi 4 mesi di assenza e di quanto previsto dalla\nnormativa di legge di cui al precedente comma nel mese successivo, fatta deduzione di quanto le\nlavoratrici percepiscono a titolo di indennità a carico dell'ente di previdenza, per disposizioni di\nlegge."
+            "quote": "Per le lavoratrici con mansioni impiegatizie si applica, qualora più favorevole rispetto a quanto previsto dalla legge, il seguente trattamento: corresponsione della retribuzione intera per i primi 4 mesi di assenza e di quanto previsto dalla normativa di legge di cui al precedente comma nel mese successivo, fatta deduzione di quanto le lavoratrici percepiscono a titolo di indennità a carico dell'ente di previdenza, per disposizioni di legge."
           },
-          "transformation": "Only the quoted contractual entitlement is encoded; qualifications and unmodelled distinctions are in notes. integration_days 150: the compulsory leave of art. 16 D.Lgs. 151/2001 (five months) the clause refers to; net_basis false: the clause measures the retribuzione without saying netta",
+          "transformation": "The whole pay for four months, from the first day of the leave, then the 80% of INPS alone (\"quanto previsto dalla normativa di legge [...] nel mese successivo\"), for the \"mansioni impiegatizie\": impiegati and quadri (L. 190/1985 art. 2 c. 3). The operai have the indemnity of the law: \"Per le lavoratrici con mansioni impiegatizie\" is the only treatment of the article. The basis is gross, the clause not saying \"netta\". The renewal of 8 June 2021 (CNEL 139292, p. 25) and that of 13 June 2025 (CNEL 234754, p. 11) go from art. 51 to art. 52 bis and leave the article unchanged.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T20:12:33Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T20:12:33Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-multiservizi-anip-insured-absence"
+            "review_id": "2026-12-23-ai-multiservizi-anip-maternity-category"
           }
         }
       },
@@ -10115,6 +10138,57 @@
         ],
         "findings": [
           "Art. 51 pays the operai 100% of the pay to the recovery and the impiegati the whole pay for five months and half for seven: the file held the waiting days alone, for everybody, and never topped up the INAIL indemnity."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-multiservizi-anip-maternity-category",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 52 of the text of 31 May 2011, PDF p. 69, on the page image, and the renewals of 2021 and 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
+            "sha256": "c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d"
+          }
+        ],
+        "findings": [
+          "The file topped up the maternity leave of everybody for 150 days; the clause is for the impiegate alone, for four months."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-multiservizi-anip-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          }
+        ],
+        "findings": [
+          "The renewal that set the tables in force was signed before the window of L. 199/2025 art. 1 c. 7: no 5% tax and no notice.",
+          "Signed before 1 January 2024: the tranches of July 2024 and July 2025 are taxed as usual. ANIP did not sign the renewal of 13 June 2025."
         ]
       }
     ]

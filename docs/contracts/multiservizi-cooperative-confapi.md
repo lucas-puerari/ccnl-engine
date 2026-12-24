@@ -61,6 +61,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | Date | Reviewer | Scope | Outcome | Findings |
 |---|---|---|---|---|
 | 2026-12-23 | claude-opus-5-6 (ai) | The renewal of 13 June 2025 (14 pages) and the agreement of 6 August 2025 (5 pages), read whole on the page images; for the rules they do not touch, the clauses of the texts of 2011, 2012 and 2021, whose signatories were checked first. | confirmed | The four associations signed the texts of 2011, 2012, 2021 and 2025; ANIP signed neither text of 2025.<br>Every printed tabellare is the one before plus the printed increase, and every scatto is 6.25% of the tabellare plus 279.60.<br>Art. 52-bis: the further 90 days are paid at 100%, 70% before.<br>Art. 51: the injury rule paid only the days before INAIL; the top-up of the INAIL indemnity to 100% until recovery is added.<br>The level descriptions of art. 10 were not read again: they stay unverified. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 51 of the renewal of 13 June 2025, pp. 9-10, and art. 52 of the text of 31 May 2011, PDF p. 69, on the page images. | corrected | The injury rule of the operai paid an impiegato too: the whole pay past the fifth month and in the probation, where the clause gives half and nothing.<br>The four months of whole pay of the impiegate in maternity were not in the file. |
 
 ## Salary table
 
@@ -335,7 +336,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     AFTER 2028 (arts. 72, 73, 73-bis, 73-ter): the contract ends on 31 December 2028 and goes on year by year unless denounced; from July 2029 the minimi follow the IPCA net of imported energy, on tabellare plus contingenza, and the period 2025-2028 has a balance like that of 2021. No amount is set yet.
     
-    MATERNITY, NOT MODELLED (art. 52, CNEL 105782 p. 69): the impiegate have the whole pay for the first four months and the law for the fifth, less the INPS indemnity; the operaie have the law only. The top-up of the file has no category, so none is held: the run pays the statutory amount and says it is provisional. An impiegata is paid 20% of the pay too little in the first four months; an operaia is paid right.
+    MATERNITY (art. 52, CNEL 105782 p. 69): the impiegate have the whole pay for the first four months and the law for the fifth, less the INPS indemnity; the operaie have the law only. The quadri are read with the impiegati; on the other reading they have the law only. A run that does not state the category pays the law and asks for it.
     
 
 ## Raw data

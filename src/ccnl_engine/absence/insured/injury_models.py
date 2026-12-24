@@ -52,6 +52,25 @@ class InjuryIntegrationBand(BaseModel):
         return injury_on + timedelta(days=self.day_from or 0)
 
 
+class InjuryAdvanceShare(BaseModel):
+    """Share of the INAIL indemnity the employer advances, from a day.
+
+    UNEBA art. 69 advances it "nella misura dell'80%", AIOP-ARIS art. 43 "il
+    60% della retribuzione": the whole 60% INAIL pays to the 90th day, 0.80 of
+    the 75% it pays from the 91st.  INAIL pays the worker the rest.
+
+    Attributes:
+        day_from: Day after the injury day (day 0) from which it holds, until
+            the next one.
+        share: Share of the indemnity.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    day_from: int = Field(ge=1)
+    share: Decimal = Field(gt=Decimal(0), le=Decimal(1))
+
+
 class InjurySeniorityBands(BaseModel):
     """The top-up bands of the workers of one seniority band.
 
@@ -124,6 +143,7 @@ class InjuryRules(BaseModel):
             payslip (and claims it back from INAIL).
         advanced_permanent_only: Whether it advances it to permanent
             workers only.
+        advanced_shares: The share it advances by day, in place of the whole.
         advanced_to_recovery: Whether it goes on advancing it after the last
             band, at ``0``, which else ends the advance too (Gomma art. 39,
             chiarimento 1: "L'azienda anticiperà ai lavoratori, anche se in
@@ -167,6 +187,7 @@ class InjuryRules(BaseModel):
     net_basis: bool = False
     advanced: bool = False
     advanced_permanent_only: bool = False
+    advanced_shares: tuple[InjuryAdvanceShare, ...] = ()
     advanced_to_recovery: bool = False
     not_fixed_term: bool = False
     provenance: RuleProvenance
@@ -192,6 +213,7 @@ class InjuryRules(BaseModel):
             )
             raise ValueError(msg)
         self._check_extra_months()
+        self._check_advance()
         for bands in (
             self.integration_bands,
             self.apprentice_bands,
@@ -202,6 +224,20 @@ class InjuryRules(BaseModel):
                 msg = f"injury integration bands must be in order; got {order}"
                 raise ValueError(msg)
         return self
+
+    def _check_advance(self) -> None:
+        starts = [s.day_from for s in self.advanced_shares]
+        if starts and (
+            not self.advanced
+            or self.extra_months_withheld
+            or starts != sorted(set(starts))
+            or starts[0] != 1
+        ):
+            msg = (
+                "injury advance shares need an advance with no part withheld later, "
+                f"from day 1 up; got {starts}"
+            )
+            raise ValueError(msg)
 
     def _check_extra_months(self) -> None:
         starts = [b.seniority_months_from for b in self.extra_month_bands]

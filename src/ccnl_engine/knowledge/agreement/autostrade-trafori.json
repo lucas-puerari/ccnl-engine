@@ -5586,6 +5586,25 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2026-06-26",
+        "tables_from": "2026-08-01",
+        "source": {
+          "source_document": {
+            "document_id": "autostrade-trafori-rinnovo-2026-06-26",
+            "title": "Accordo di rinnovo del CCNL Autostrade e Trafori 18 luglio 2023, 26 giugno 2026 (scansione firmata, FILT-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+            "published_on": "2026-06-26",
+            "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+          },
+          "page": "47",
+          "section": "Parte economica; signed 'Addì 26 giugno 2026' (p. 1)",
+          "quote": "Le Parti convengono un aumento dei minimi tabellari con riferimento al livello C della Sezione 1 in misura pari a € 250,00 con le seguenti decorrenze: € 65,00 con la retribuzione del mese di agosto 2026"
+        }
+      }
     ]
   },
   "apprenticeship": [
@@ -5663,7 +5682,7 @@
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
     "verification_status": "unverified",
-    "source_hash": "8d54f740a6f79c82beb8347f4de0b954308c252e815bff56b4934ef73b009b77",
+    "source_hash": "bf107f76f6bd9b36c8ff30dd0ffda6b3d087c638586a003d7af1ba411d49057d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6720,6 +6739,28 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.notice"
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autostrade-trafori-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+            "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The tables of 2024 and 2025 are tranches of the CCNL of 18 July 2023, signed before the window: no 5% tax before August 2026."
         ]
       },
       {

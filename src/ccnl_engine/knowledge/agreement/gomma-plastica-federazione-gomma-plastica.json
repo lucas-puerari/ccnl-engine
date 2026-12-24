@@ -478,6 +478,28 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The tables of 2024 and April 2025 are tranches of the CCNL of 26 January 2023 and are part of the minimo before the renewal."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-injury-advance",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -820,6 +842,25 @@
               "review_id": "2026-12-22-ai-gomma-plastica-federazione-gomma-plastica-fondo-fund"
             }
           }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2025-12-10",
+        "tables_from": "2026-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+            "title": "Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "published_on": "2025-12-11",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
+          },
+          "page": "1",
+          "section": "Art. 17, column '01/01/2026', row D; ipotesi signed 'Addì, 10 dicembre 2025' (signed scan of the renewal, sha256 0e54790b..., p. 1)",
+          "quote": "D 2.162,08 2.226,26 2.290,44 2.306,49"
         }
       }
     ]
@@ -3528,7 +3569,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "22ea5da029e1e4e19fa6fd3f8885c0f45f28a65208efc65eaf9c69c9b1d1e607",
+    "source_hash": "5ac72c6d143e63d3e4c21bf041adeb60cc847231f7948c26dc4cf242e5854181",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
