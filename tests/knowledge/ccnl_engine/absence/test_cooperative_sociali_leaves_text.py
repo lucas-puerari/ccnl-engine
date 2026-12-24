@@ -16,8 +16,9 @@ C1, March 2026, one scatto: 1,563.80 a month, 60.146 a 26th, 9.4776 an hour.
 - Art. 15 (p. 41): the permits of L. 104/1992 cut neither ferie nor 13th.
 - Art. 62 bis (p. 98): the leave of art. 24 D.Lgs. 80/2015, five days at the
   last pay with the ratei of 13.5 payments: 1,563.80 x 13.5 / 12 / 30 x 5.
-- Art. 64 (p. 99): the recall "ai soli fini del TFR e degli scatti", the
-  indemnity of INPS "viene anticipata": 1,563.80 x 13.5 / 12.
+- Art. 64 (p. 99): the indemnity of INPS "viene anticipata" in the recall:
+  1,563.80 x 13.5 / 12.  Its days count for the TFR and not for ferie and ratei,
+  as the clause says of the leva (declared reading).
 - Art. 69 (p. 102): 150 paid hours a year; a part time is not cut (declared).
 - Art. 71 (p. 104): 100% "fino al 180° giorno".  Past it the INPS share alone:
   60.14 x 2/3 a day.  From 15 September 2025 the 180th day is 13 March.

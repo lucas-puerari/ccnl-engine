@@ -7324,7 +7324,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "37641dfcac36e8e10aa2b0fefeaebb39b88286a1d4d64750bb4dbac17c0150bb",
+    "source_hash": "6ccad981456a004e7bafd0fbb918b379b92979064e90f257ce53d23add614385",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8549,16 +8549,16 @@
             },
             "page": "99",
             "section": "Art. 64 - Servizio militare, servizi assimilati e richiamo alle armi",
-            "quote": "con decorrenza dell’anzianità di servizio, (ai soli fini del TFR e degli scatti d’anzianità) [...] Per tutto il periodo di richiamo alle armi, al lavoratore viene anticipata un’indennità pari alla sua ordinaria retribuzione a carico dell’Inps."
+            "quote": "Per tutto il periodo di richiamo alle armi, al lavoratore viene anticipata un’indennità pari alla sua ordinaria retribuzione a carico dell’Inps."
           },
-          "transformation": "The recall days are deducted and kept in the TFR base; they accrue no ferie and no extra months, the period counting for the TFR and the scatti alone. The indemnity is that of L. 653/1940, borne by INPS: the clause has the employer advance it ('viene anticipata'), to every category, so no category is paid by INPS directly.",
+          "transformation": "The indemnity is that of L. 653/1940, borne by INPS: the clause has the employer advance it ('viene anticipata'), to every category, so no category is paid by INPS directly. DECLARED READING: the recall days accrue no ferie and no extra months and stay in the TFR base. The clause says it of the leva, 'con decorrenza dell’anzianità di servizio, (ai soli fini del TFR e degli scatti d’anzianità)', and gives the recalled workers the keeping of the post without another word on the service; the indemnity holds a share of the extra months already.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T12:57:19Z",
+            "extraction_timestamp": "2026-12-24T13:09:04Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T12:57:19Z",
+            "verified_at": "2026-12-24T13:09:04Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
           }

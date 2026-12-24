@@ -148,9 +148,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_pay_kept_by_an_unfit_worker_is_absorbed"
+        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_pay_kept_by_an_unfit_worker_waits_for_a_new_renewal"
       ],
-      "remediation": "Recheck art. 49 (PDF pp. 87-88): the caller states the pay kept as an absorbable element with the day it was fixed (IndividualElement.as_of)."
+      "remediation": "Recheck art. 49 (PDF pp. 87-88): the pay kept is an absorbable element of the caller. DECLARED READING: 'futuri rinnovi contrattuali' are the renewals signed after the new job, not the tranches of one already signed; so IndividualElement.as_of is the day of the last tranche in force of the renewal signed before, 1 October 2025 at the earliest. The other reading would absorb 27.90 a month at B."
     },
     {
       "id": "base_salary_disadvantaged_actual_duties",
@@ -484,7 +484,7 @@
       "calculation": "cooperative_member_pay",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "L. 142/2001 art. 6 c. 1 d) (p. 255): a crisis plan may cut 'i trattamenti economici integrativi' of art. 3 c. 2 b) alone, which the run does not post; the minimi of the CCNL are never cut."
+      "remediation": "L. 142/2001 art. 6 c. 1 d) and e) (p. 255): the assembly may resolve a crisis plan with 'la possibilità di riduzione temporanea dei trattamenti economici integrativi' and contributions of the members, and c. 2 (p. 256) lets those resolutions go below the minimum: a resolution of the cooperative, no amount of this contract. The run pays the CCNL whole; the caller states the withholding the assembly resolved."
     },
     {
       "id": "cooperative_member_pay_national_minimum",
@@ -1010,9 +1010,9 @@
       "discriminant": "november_fourth_company_option",
       "rule": "ccnl/cooperative-sociali:paid_leave",
       "calculation": "paid_leave",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 9 C (p. 28): the parties at the firm 'potranno anche definire la trasformazione della giornata del 4 novembre da giornata a retribuzione aggiuntiva in permesso retribuito aggiuntivo', and art. 60 (p. 97) lets the firm grant it to who asks: an option of an agreement or of the worker, not the rule. The run pays the day more of art. 60 (sunday_holiday_november_fourth) and has no input for the option: for who chose the permit the day more, 60.15 at C1, is to be taken off by hand."
+      "remediation": "Art. 60 (PDF p. 97): 'Su richiesta anticipata del lavoratore [...] la direzione aziendale potrà concedere in sostituzione della retribuzione aggiuntiva di cui al presente comma il corrispondente permesso retribuito', and art. 9 C (p. 28) for an agreement at the firm. The run always pays the day more (60.15 at C1) and has no input for a worker who chose the permit: an optional fact of the run is needed."
     },
     {
       "id": "paid_leave_professional_training_100h",
@@ -1228,7 +1228,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_recall_to_arms_is_advanced_and_kept_in_the_tfr"
       ],
-      "remediation": "Recheck art. 64 (PDF p. 99). The leva is suspended by L. 226/2004: the recall is what is left."
+      "remediation": "Recheck art. 64 (PDF p. 99). The leva is suspended by L. 226/2004: the recall is what is left, and its treatment on ferie and extra months is a declared reading."
     },
     {
       "id": "seniority_monthly_amounts_by_level_and_promotion",
@@ -1376,7 +1376,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[None-1684.09]"
       ],
-      "remediation": "Recheck art. 60; a permit agreed in its place is stated by the caller."
+      "remediation": "Recheck art. 60; the paid permit in its place is the row paid_leave_november_fourth_company_option, still open."
     },
     {
       "id": "sunday_holiday_public_holidays_and_restday_1_26",
@@ -1720,7 +1720,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
-      "remediation": "Recheck art. 67 (PDF p. 100)."
+      "remediation": "Recheck art. 67 (PDF p. 100). The leave is 'senza decorrenza dell'anzianità ad alcun effetto': the biennio of the scatti stops too, and the caller states the service without those months (SeniorityFact)."
     },
     {
       "id": "unpaid_leave_public_office_mandate",

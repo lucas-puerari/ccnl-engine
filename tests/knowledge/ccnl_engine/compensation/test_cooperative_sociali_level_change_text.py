@@ -14,7 +14,8 @@ March 2026: C1 1,545.21 and 18.59, D1 1,637.57 and 20.66, B 1,436.79 and 16.27.
   nuova posizione".
 - Art. 49 (p. 87): a worker unfit for his job follows "la nuova qualifica
   funzionale con il riassorbimento del trattamento già in godimento" at the
-  renewals: 106.32 kept from September 2025, 27.90 absorbed in October.
+  "futuri rinnovi contrattuali".  Declared reading: a tranche of a renewal
+  already signed absorbs nothing, so the pay kept is of 1 October 2025.
 - Art. 45 (p. 78): the driver put on other work has the pay of its level.
 - Art. 37 B (p. 70): a new contractor keeps the pay and "gli scatti di
   anzianità maturati".
@@ -152,18 +153,18 @@ def test_a_new_level_brings_its_minimo_and_its_scatti(level: str, pay: str) -> N
     assert _run(level).period_gross == Decimal(pay)
 
 
-def test_the_pay_kept_by_an_unfit_worker_is_absorbed() -> None:
-    """At B: 1,436.79 and 16.27, and 106.32 - 27.90 = 78.42 of the old pay."""
+def test_the_pay_kept_by_an_unfit_worker_waits_for_a_new_renewal() -> None:
+    """At B with the pay of C1: 1,436.79 and 108.42 make 1,545.21."""
     kept = IndividualElement(
         code="retribuzione_conservata",
-        monthly=Decimal("106.32"),
+        monthly=Decimal("108.42"),
         absorbable=True,
-        as_of=date(2025, 9, 1),
+        as_of=date(2025, 10, 1),
     )
     result = _run("B", individual_elements=(kept,))
 
-    assert amounts(result, "allowance") == [Decimal("78.42")]
-    assert result.period_gross == Decimal("1531.48")
+    assert amounts(result, "allowance") == [Decimal("108.42")]
+    assert result.period_gross == Decimal("1545.21") + Decimal("16.27")
 
 
 def test_a_new_contractor_keeps_the_scatti() -> None:

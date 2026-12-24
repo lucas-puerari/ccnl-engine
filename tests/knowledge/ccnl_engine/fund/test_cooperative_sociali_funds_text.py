@@ -51,21 +51,19 @@ def _run(*funds: str, fourteenth: bool = False) -> PeriodResult:
 
 
 @pytest.mark.parametrize(
-    ("enrolled", "expected"),
+    ("hired", "enrolled", "expected"),
     [
-        (date(2026, 3, 10), ("33.18", "15.45", "3.32")),
-        (date(2026, 2, 10), ("23.18", "15.45", "2.32")),
-        (date(2020, 5, 1), ("23.18", "15.45", "2.32")),
+        (date(2024, 9, 1), date(2026, 3, 10), ("33.18", "15.45", "3.32")),
+        (date(2024, 9, 1), date(2026, 2, 10), ("23.18", "15.45", "2.32")),
+        (date(2026, 3, 1), date(2020, 5, 1), ("23.18", "15.45", "2.32")),
     ],
     ids=["month-of-the-enrolment", "month-after", "enrolled-with-the-former-employer"],
 )
 def test_the_pension_fund_and_its_fee(
-    enrolled: date, expected: tuple[str, ...]
+    hired: date, enrolled: date, expected: tuple[str, ...]
 ) -> None:
-    """March 2026 of a worker hired on 1 March: the whole TFR to the fund."""
-    result = member_run(
-        _CCNL, "C1", _FUND, 3, enrolled, hired=min(date(2026, 3, 1), enrolled)
-    )
+    """March 2026: the whole TFR goes to the fund."""
+    result = member_run(_CCNL, "C1", _FUND, 3, enrolled, hired=hired)
 
     assert posted(result) == shares(*expected)
     assert [q.amount for q in result.closing_state.accrual.tfr_quotas] == [Decimal(0)]
