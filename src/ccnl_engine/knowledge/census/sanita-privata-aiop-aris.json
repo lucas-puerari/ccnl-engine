@@ -203,11 +203,14 @@
         "section": "Art. 58"
       },
       "discriminant": "daily_hourly_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.hourly_divisor.periods;work_rules.absence_rules",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Bundle gives 156 for all levels, but art. 58 requires 26 x 6 = 156 for 36h and 26 x 6.33 = 164.58 for 38h (D4/E etc). Implement level-dependent daily/hourly divisor, include RIA/individual allowances/higher-duty compensation, test both groups."
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/ccnl_engine: workplace_injury, overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_36_hours",
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_38_hours"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "base_salary_eadr_conglobated",

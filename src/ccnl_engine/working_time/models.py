@@ -24,6 +24,7 @@ from ccnl_engine.working_time.supplement.models import (
 )
 from ccnl_engine.working_time.tfr.models import SupplementTfr
 from ccnl_engine.working_time.week.divisor import WeekDivisor, overlapping
+from ccnl_engine.working_time.week.normal.models import NormalWeek
 
 
 class TimeSupplementKind(StrEnum):
@@ -156,7 +157,7 @@ class TimeSupplements(BaseModel):
     states the rate.  ``hourly_divisor_weekly_hours``, when set, is the
     full-time week of the divisor: another full-time week is not derived,
     unless ``week_divisors`` holds its divisor; unset, the divisor holds for
-    every week but those (Grafica: 156 on the night-shift week).
+    every week but those, ``normal_week`` being the contractual one.
     ``individual_elements`` says whether the worker's individual elements
     enter the base (:class:`IndividualElementsRule`).
     ``hourly_minimum_by_level`` holds direct hourly floors selected from a
@@ -195,6 +196,7 @@ class TimeSupplements(BaseModel):
     hourly_minimum_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
     hourly_divisor_weekly_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     week_divisors: tuple[WeekDivisor, ...] = Field(default=())
+    normal_week: NormalWeek | None = None
     individual_elements: IndividualElementsRule | None = None
     hourly_base_excluded: tuple[str, ...] = Field(default=())
     hourly_base_yearly_payments: int | None = Field(default=None, ge=13, le=16)

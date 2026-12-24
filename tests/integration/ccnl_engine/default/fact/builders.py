@@ -19,11 +19,13 @@ from ccnl_engine import (
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.events import (
     BoardTakenEvent,
+    DisabilityPermitEvent,
     DisciplinaryFineEvent,
     ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
     InpsSicknessBase,
+    InsuredPermitKind,
     LeaveHours,
     LeaveTakenEvent,
     MaternityLeaveEvent,
@@ -819,6 +821,23 @@ def _violence(base: InpsSicknessBase | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=(leave,)))
 
 
+def _medical_permit(base: InpsSicknessBase | None) -> PeriodInput:
+    """Return four hours of medical permit in March of an impiegata.
+
+    Returns:
+        The March run; the indemnity needs the pay of the month before.
+    """
+    permit = DisabilityPermitEvent(
+        (),
+        (LeaveHours(date(2026, 3, 3), Decimal(4)),),
+        kind=InsuredPermitKind.MEDICAL,
+        permit_base_pay=base,
+    )
+    run = _march(PeriodState.zero())
+    employment = replace(_EMPLOYMENT, category=WorkerCategory.IMPIEGATO)
+    return replace(run, employment=employment, facts=PeriodFacts(events=(permit,)))
+
+
 def _recall(military_pay: Decimal | None) -> PeriodInput:
     """Return March, the third month of a Commercio operaio's recall.
 
@@ -1357,6 +1376,13 @@ def sickness_cases[C](
                 _maternity(InpsSicknessBase(Decimal("2158.26"), Decimal(0))),
                 _maternity(None),
                 "maternity_base_pay",
+            ),
+        ),
+        "DisabilityPermitEvent.permit_base_pay": (
+            case(
+                _medical_permit(InpsSicknessBase(Decimal("2158.26"), Decimal(0))),
+                _medical_permit(None),
+                "permit_base_pay",
             ),
         ),
         "PaternityLeaveEvent.paternity_base_pay": (

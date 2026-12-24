@@ -120,3 +120,12 @@ def _collect_transition_dates(levels: list[Any]) -> set[date]:
     for lv in levels:
         all_dates.update(period.valid_from for period in lv.base_salary.periods)
     return all_dates
+
+
+def _check_passages(levels: list[Any]) -> None:
+    order = {level.code: level.order for level in levels}
+    for level in levels:
+        for passage in level.passages:
+            if order.get(passage.to, level.order) <= level.order:
+                msg = f"level {level.code} has a passage to no higher level"
+                raise ValueError(msg)
