@@ -479,6 +479,45 @@
           "The overtime apart from the normal hours (31% for two hours at least, 61% for three), the standby (7% and 10% an hour) and the work on a call were missing.",
           "The cash allowance is out of the normal pay (art. 115), so out of the thirteenth and of the hourly pay."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-unimatica-general-part",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "General part of the printed edition of 2021: union dues, study permits, fines, training certified by a maker of hardware or software (arts. 21, 50, 51, 61, 82), and the apprentices of the signed text of 2018 (pp. 38-41).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.union_dues",
+          "work_rules.fine_caps",
+          "work_rules.study_permits",
+          "work_rules.notice.training_extensions",
+          "apprenticeship",
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+            "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          }
+        ],
+        "findings": [
+          "The union dues of 1%, the cap of three hours of a fine, the 150 hours of the right to study and the calendar week of the students were missing.",
+          "The further two months of notice after a certified training paid by the firm were missing."
+        ]
       }
     ]
   },
@@ -3031,7 +3070,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "8ec865ffa6fcd466d6b58945e09bc1a87ff1bd473ac6ab5acd4f09c1a677f179",
+    "source_hash": "f00f9d72f0032da7da957039573f54a6781d917d13e2402c07180c764dddffc4",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4621,7 +4660,7 @@
             "quote": "corresponsione da parte dell'azienda, oltre l'intera retribuzione per la giornata nella quale è avvenuto l'infortunio, di un'integrazione, a partire dal giorno seguente l'infortunio e fino alla scadenza dell'anzidetto periodo di conservazione del posto, dell'indennità erogata dall'INAIL fino a raggiungere il 100% della retribuzione giornaliera normale di fatto (escluso l'eventuale compenso per lavoro straordinario)"
           },
           "transformation": "100% from the day after the injury for as long as INAIL pays, the waiting days included, for operai and impiegati alike. The measure is not net: the clause on the sickness beside it says netta and this one does not. The text does not make the employer advance the INAIL indemnity.",
-          "note": "Read in the OCR of the page; the same words are in art. 71 of the printed edition of 2021 (p. 115), which art. 79 extends to the impiegati.",
+          "note": "Read in the OCR of the page; the same words are in art. 71 of the printed edition of 2021 (p. 115), which art. 79 extends to the impiegati, and for an apprentice on p. 41 of the signed text. There a note adds that the firms advance 'anche il trattamento economico dovuto dagli Istituti Mutualistici': read as the sickness benefit, which the firm advances to everyone. Read as the INAIL indemnity too, the firm would pay it to the apprentice and collect it: the money of the worker is the same.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -4900,17 +4939,36 @@
       "training_extensions": [
         {
           "levels": [
-            "Q",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
+            "10",
             "9",
-            "10"
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "Q"
+          ],
+          "roles": [
+            "formazione_certificata"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "Q"
           ],
           "months": 2
         }
@@ -4930,7 +4988,7 @@
           "quote": "I termini di disdetta decorrono dal 1° o dal 15° giorno di ciascun mese. La parte che risolve il rapporto senza l'osservanza dei predetti termini di preavviso deve corrispondere all'altra un'indennità pari all'importo della retribuzione per il periodo di mancato preavviso. La retribuzione corrisposta in caso di preavviso viene computata nella retribuzione annua ai fini del trattamento di fine rapporto."
         },
         "transformation": "Impiegati by level and service, and the quadri with levels 1 and 2 (their clauses are those of the impiegati). The list of the third group is '5- 6-7-9': the classification has only operai at the levels 8 and 10, whose notice is that of art. 74. An impiegato at one of them, as at the end of the automatic path of the technical area, has the terms of the third group: a reading. Resignation in the area tecnica (role area_tecnica): 4 months, 4.5 past ten years, for Q, 1 and 2; 3 and 3.5 'Fino al 3° livello', read as level 3 alone, the reading more favourable to the worker, with the general terms for the levels below. Operai (art. 74 of the print, p. 116): two weeks from the Monday after the act, given 'l'ultimo giorno lavorativo della settimana'; the indemnity is the pay of the missing hours, 78 of 169, and its place in the TFR is stated for the graphic sector only. Resignation after training: two months more. 'La retribuzione corrisposta in caso di preavviso' follows the sentence on the indemnity: read as the indemnity too, since the pay of a notice worked is in the base by law. The other reading, level 3 and those below it, would make a level 5 with six years owe three months, 6,842.78, not one and a half, 3,421.39.",
-        "note": "Read in the OCR of the pages; the same words are in art. 82 of the printed edition of 2021 (pp. 124-125). The further two months of who has a professional certification paid by the firm are not modelled: the event states the hours of a training, not a certificate.",
+        "note": "Read in the OCR of the pages; the same words are in art. 82 of the printed edition of 2021 (pp. 124-125). Technical area: 'per il lavoratore che abbia effettuato, nei 36 mesi precedenti alla presentazione delle dimissioni, un intervento formativo, certificato da società produttrici di hardware e/o software [...] il cui costo sia stato sostenuto dall'Azienda, i termini di preavviso sono incrementati di ulteriori n. 2 mesi': the role formazione_certificata of Employment.roles, with the hours of the training, adds four months in all.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -5436,6 +5494,157 @@
           "review_id": "2026-12-24-ai-unimatica-hours"
         },
         "note": "Scanned PDF: the quote is read from the OCR of the page, checked on the printed edition of 2021."
+      }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2021-03-09",
+            "valid_until": null,
+            "value": "0.01"
+          }
+        ]
+      },
+      "reference": "month",
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "informatica-pmi-unimatica-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+            "kind": "associazione",
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "published_on": "2021-03-09",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          },
+          "page": "40",
+          "section": "Art. 21 - Versamento dei contributi sindacali",
+          "quote": "L'azienda opererà la trattenuta in percentuale nella misura dell'1% sullo stipendio o salario contrattuale previo rilascio di delega individuale firmata dall'interessato. Tale trattenuta verrà rapportata su un numero convenzionale di 166 ore e 30 minuti mensili per gli operai e sullo stipendio mensile per gli impiegati e sarà effettuata ogni mese"
+        },
+        "transformation": "1% of the base salary each month, on the twelve monthly payslips: no extra month is named. Two readings, both of cents at level 5 in 2026 (20.65 a month): the file holds the EDR of 10.33 with the minimo, which art. 115 leaves out (20.55 without it); the 166.5 hours of the operai were the whole month before 2019 and are read as that month, not as 166.5 of the 169 of today (20.24). An exact amount goes in Employment.union_dues_amount.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:58:53Z",
+          "effective_from": "2021-03-09",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:58:53Z",
+          "review_id": "2026-12-24-ai-unimatica-general-part"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "10",
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1",
+          "Q"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "informatica-pmi-unimatica-ccnl-testo",
+              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "kind": "associazione",
+              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+              "published_on": "2021-03-09",
+              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            },
+            "page": "105",
+            "section": "Art. 61 - Disciplina del Lavoro",
+            "quote": "3) multa non superiore a 3 ore di normale retribuzione"
+          },
+          "transformation": "Three hours of the hourly base, below the four of art. 7 c. 4 L. 300/1970. A suspension of at most three days 'con trattenuta sulla retribuzione' is an absence the caller states.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:58:53Z",
+            "effective_from": "2021-03-09",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:58:53Z",
+            "review_id": "2026-12-24-ai-unimatica-general-part"
+          }
+        }
+      }
+    ],
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "informatica-pmi-unimatica-ccnl-testo",
+              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "kind": "associazione",
+              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+              "published_on": "2021-03-09",
+              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            },
+            "page": "96",
+            "section": "Art. 50 - Diritto allo studio",
+            "quote": "I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro-capite per triennio, utilizzabili anche in un solo anno, sempreché il corso al quale il lavoratore intende partecipare si svolga per un numero di ore doppio di quelle richieste come permesso retribuito."
+          },
+          "transformation": "150 paid hours in three years, whole for a part-timer, whom the clause does not reduce. The pool of the firm (ten hours a year for each employee), the 2.5% absent together and the hours of the course are of the firm.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:58:53Z",
+            "effective_from": "2021-03-09",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:58:53Z",
+            "review_id": "2026-12-24-ai-unimatica-general-part"
+          }
+        }
+      },
+      "exam_preparation": {
+        "hours": "39",
+        "years": 1,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "informatica-pmi-unimatica-ccnl-testo",
+              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "kind": "associazione",
+              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+              "published_on": "2021-03-09",
+              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            },
+            "page": "97",
+            "section": "Art. 51 - Lavoratori studenti",
+            "quote": "saranno concessi permessi retribuiti, per esigenze di studio, nella misura di una settimana di calendario all'anno. Tali permessi si aggiungeranno ai permessi giornalieri retribuiti per sostenere prove di esame previsti dall'art. 10 della legge n. 300/1970."
+          },
+          "transformation": "A calendar week a year, the 39 hours of the full time and the week of a part-timer. The second week of the article is without pay: an absence the caller states.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:58:53Z",
+            "effective_from": "2021-03-09",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:58:53Z",
+            "review_id": "2026-12-24-ai-unimatica-general-part"
+          }
+        }
       }
     }
   }

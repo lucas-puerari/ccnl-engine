@@ -117,14 +117,23 @@ def test_the_indemnity_of_an_operaio_is_two_weeks_of_work() -> None:
     assert tfr_quota(clerk) == Decimal("470.51")
 
 
-def test_a_training_lengthens_the_resignation_by_two_months() -> None:
-    """Level 3 owes 2 + 2 months of (2,302.32 + 43.38) x 13 / 12 = 2,541.18."""
+@pytest.mark.parametrize(
+    ("roles", "owed"),
+    [
+        pytest.param(frozenset[str](), "10164.70", id="training"),
+        pytest.param(
+            frozenset({"formazione_certificata"}), "15247.05", id="certified-training"
+        ),
+    ],
+)
+def test_a_training_lengthens_the_resignation(roles: frozenset[str], owed: str) -> None:
+    """Level 3: 2 + 2 months, or 2 + 4, of (2,302.32 + 43.38) x 13 / 12 = 2,541.18."""
     result = terminate(
-        Leaver(_ID, "3", _HIRED, _I),
+        Leaver(_ID, "3", _HIRED, _I, roles=roles),
         _ACT,
         _RESIGNATION,
         training_hours=Decimal(20),
     )
     found = decision(result, "notice_withheld_from_worker")
 
-    assert found.inputs["owed_by_worker"] == Decimal("10164.70")
+    assert found.inputs["owed_by_worker"] == Decimal(owed)
