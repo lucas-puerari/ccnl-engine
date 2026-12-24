@@ -27,7 +27,9 @@ days, then 15 days Monday to Saturday to day 20 and 8 after.  The month is
   the worker, 1,072.71.
 - Hotels: 64.2919 x (15 x 75% + 8) = 1,237.62, less 1,072.71: 164.91.
 - Parks: 64.2919 x (15 x 80% + 8) = 1,285.84, less 1,072.71: 213.13.
-- Entertainment, gross: 1,237.62 - 968.05 = 269.57.
+- Entertainment on its own table (art. 246, p. 211), 1,796.56, 69.0985 a day:
+  waiting days 207.30; gross, 1,330.15 - 968.05 = 362.10, 362.09 on the running
+  total.
 - Travel firms on their own table, 1,656.59, 63.7150 a day: waiting days
   191.15; 63.7150 x (15 x 75% + 8) = 1,226.51, less 968.05: 258.46.
 - Small agencies (art. 203, p. 176, lowers the paga base alone), 1,643.16,
@@ -126,7 +128,7 @@ def _paid(result: PeriodResult) -> dict[str, str]:
         ("parchi", {"crnz": _WHOLE, "inps": _INPS, "intg": "213.13"}),
         ("imprese_viaggi_turismo", {"crnz": _TRAVEL, "inps": _INPS, "intg": "258.46"}),
         ("agenzie_viaggio_minori", {"crnz": "189.60", "inps": _INPS, "intg": "248.52"}),
-        ("aziende_intrattenimento", {"crnz": _WHOLE, "inps": _INPS, "intg": "269.57"}),
+        ("aziende_intrattenimento", {"crnz": "207.30", "inps": _INPS, "intg": "362.09"}),
         ("stabilimenti_balneari", {"crnz": _WHOLE, "inps": _INPS, "intg": "414.04"}),
         ("pubblici_esercizi", {"crnz": _WHOLE, "inps": "1388.02"}),
     ],

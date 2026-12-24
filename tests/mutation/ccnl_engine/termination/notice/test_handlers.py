@@ -60,6 +60,7 @@ if TYPE_CHECKING:
 _HIRED = date(2016, 1, 1)
 _ACT = date(2026, 3, 10)
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
+_IN_SEASON = {"seasonal_business": "seasonal"}
 _TFR = TerminationTFREvent(
     date(2026, 3, 10), amount=Decimal("20000.00"), separate_tax_rate=Decimal("0.23")
 )
@@ -597,20 +598,33 @@ def test_federturismo_notice_over_ten_years_from_the_day_after(
 
 @pytest.mark.census("industria-turistica-federturismo")
 @pytest.mark.parametrize(
-    ("options", "months", "days", "last_day"),
+    ("subsector", "options", "months", "days", "last_day"),
     [
-        ({}, 2, 0, "2026-05-10"),
-        ({"seasonal_business": "ordinary"}, 2, 0, "2026-05-10"),
-        ({"seasonal_business": "seasonal"}, 0, 15, "2026-03-25"),
+        (None, {}, 2, 0, "2026-05-10"),
+        (None, {"seasonal_business": "ordinary"}, 2, 0, "2026-05-10"),
+        ("strutture_alberghiere", _IN_SEASON, 0, 15, "2026-03-25"),
+        ("porti_turistici", _IN_SEASON, 0, 15, "2026-03-25"),
+        ("aria_aperta_minori", _IN_SEASON, 0, 15, "2026-03-25"),
+        ("pubblici_esercizi", _IN_SEASON, 2, 0, "2026-05-10"),
+        ("stabilimenti_balneari", _IN_SEASON, 2, 0, "2026-05-10"),
+        ("parchi", _IN_SEASON, 2, 0, "2026-05-10"),
+        ("aziende_intrattenimento", _IN_SEASON, 2, 0, "2026-05-10"),
+        ("imprese_viaggi_turismo", _IN_SEASON, 2, 0, "2026-05-10"),
     ],
 )
 def test_a_seasonal_federturismo_business_gives_fifteen_days(
-    options: dict[str, str], months: int, days: int, last_day: str
+    subsector: str | None,
+    options: dict[str, str],
+    months: int,
+    days: int,
+    last_day: str,
 ) -> None:
-    """Industria turistica art. 331: fifteen days in the Aziende Stagionali.
+    """Industria turistica: fifteen days in the seasonal hotels and campsites.
 
-    A C1 over ten years takes two months by art. 138; an employer that
-    chooses ``seasonal`` gives fifteen days, from the day after the act.
+    "Il periodo di preavviso per il personale a tempo indeterminato nelle
+    Aziende stagionali è di 15 giorni" (hotels, art. 158, PDF p. 153; open air,
+    art. 331, p. 253; the ports take the hotel rules).  A C1 over ten years
+    takes the two months of art. 138 in every other firm, in season or not.
     """
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -626,7 +640,9 @@ def test_a_seasonal_federturismo_business_gives_fifteen_days(
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
             ),
-            employer=EmployerProfile(headcount=Headcount(20), options=options),
+            employer=EmployerProfile(
+                headcount=Headcount(20), options=options, subsector=subsector
+            ),
             facts=PeriodFacts(events=(_notice(_ACT),)),
         )
     )

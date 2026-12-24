@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
 
 from ccnl_engine import (
@@ -29,6 +30,8 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from ccnl_engine.decision.models import CalculationDecision
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.inputs import Contract
@@ -54,6 +57,7 @@ class Leaver(NamedTuple):
     subsector: str | None = None
     legacy_section: bool | None = None
     province: str | None = None
+    options: Mapping[str, str] = MappingProxyType({})
 
 
 def apprentice_until(training_end: date) -> Apprentice:
@@ -123,6 +127,7 @@ def terminate(
                 headcount=Headcount(20),
                 subsector=worker.subsector,
                 legacy_section_applicable=worker.legacy_section,
+                options=dict(worker.options),
             ),
             facts=PeriodFacts(
                 work_province=worker.province,

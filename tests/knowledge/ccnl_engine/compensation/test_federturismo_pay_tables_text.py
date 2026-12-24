@@ -207,7 +207,9 @@ def test_the_overtime_follows_the_comparto(
             {},
             (
                 "(agenzie_viaggio_minori, alberghi_minori, aria_aperta_minori, "
-                "imprese_viaggi_turismo)"
+                "aziende_intrattenimento, imprese_viaggi_turismo, "
+                "pubblici_esercizi_terza_quarta_categoria, "
+                "stabilimenti_balneari_terza_quarta_categoria)"
             ),
         ),
         ({"subsector": "imprese_viaggi_turismo"}, None),

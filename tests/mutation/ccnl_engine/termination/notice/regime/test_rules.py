@@ -86,6 +86,33 @@ def test_two_tables_ask_at_every_end() -> None:
     assert _asked(Permanent(), _D, None, ("igiene-ambientale-utilitalia", "C1"))
 
 
+@pytest.mark.parametrize(
+    ("options", "subsector", "asked"),
+    [
+        ({}, None, False),
+        ({"seasonal_business": "ordinary"}, None, False),
+        ({"seasonal_business": "seasonal"}, None, True),
+        ({"seasonal_business": "seasonal"}, "pubblici_esercizi", False),
+    ],
+    ids=["not-stated", "all-year", "seasonal", "seasonal-stated"],
+)
+def test_the_notice_of_a_seasonal_hotel_asks_only_a_seasonal_firm(
+    options: dict[str, str], subsector: str | None, asked: bool
+) -> None:
+    """Industria turistica: the fifteen days are of the hotels and campsites."""
+    worker = Leaver(
+        "industria-turistica-federturismo",
+        "C1",
+        date(2025, 9, 1),
+        WorkerCategory.IMPIEGATO,
+        subsector=subsector,
+        options=options,
+    )
+    result = terminate(worker, date(2026, 3, 10))
+    codes = {i.code for i in result.issues}
+    assert ("notice_regime_unknown" in codes) is asked
+
+
 def test_a_ccnl_without_sub_sector_rules_asks_nothing() -> None:
     """Terme has one notice."""
     assert not _asked(Permanent(), _D, None, ("aziende-termali-federterme", "6"))
