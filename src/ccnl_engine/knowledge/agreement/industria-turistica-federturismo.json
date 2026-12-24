@@ -164,7 +164,7 @@
       },
       {
         "kind": "info",
-        "text": "LIMIT: an absence of some hours needs AbsenceEvent.hourly_rate (C2 in March 2026: 1,671.59 / 172 = 9.72): the pay is taken off by 26ths of the month (art. 108), and without the hourly amount the engine asks for whole working days."
+        "text": "LIMIT: an absence of some hours needs AbsenceEvent.hourly_rate (C2 in March 2026: 1,671.59 / 172 = 9.72): the pay is taken off by 26ths of the month (art. 108), and without the hourly amount the engine asks for whole working days. A part-timer with days of 6 and of 2 hours who misses only a short day keeps that day in the 13th, the 14th and the permits, 1/26 of a rateo each: a day counts the weekly hours over the days of the week."
       }
     ]
   },
@@ -795,8 +795,9 @@
           "OPEN: silent for the reader, declared readings of the file: the overtime of parks and entertainment, whether the increment of an apprentice is that of the level he is paid at, the commissions in the ferie and in the overtime of the travel firms, the days of the notice (calendar or working) and the day it starts, the holiday of an absence paid by INPS.",
           "Confirmed: the permits in an absence without pay, in twenty-sixths: five weekdays of April 2026 leave 7 hours of 8.67, a day without pay 8.33, the half month 4.33, the whole month none, the parental leave all of them. The reader calls these readings, since the clause does not say how a day of a week of five is counted.",
           "The annex on the craft figures prints 42 months at C2 and the agreement 48: the engine sets no length, the caller states the programme.",
-          "OPEN: a holiday in the compulsory maternity. Art. 86 owes a supplement to the INPS indemnity and the reader finds no amount. The file reaches a whole day, 64.29 at C2 in March 2026, as for the other absences of the article.",
-          "The sickness, the injury and the maternity, with the hours of the beaches, were read by the same model in the entry of 23 December 2026 (2026-12-23-gpt-industria-turistica-federturismo-sickness), which found the maternity at 100% net for five months and moved no value; the daily pay of a 26th (art. 108) was read again here."
+          "OPEN: a holiday in the compulsory maternity. Art. 86 owes 'una indennità integrativa di quella a carico dell'INPS' and gives no amount. The file reaches a whole day of gross pay: on 2 June 2026, C2, 65.64 less the 53.09 of INPS, 12.55. Without a day of its own nothing is added, as the INPS indemnity of the month passes the net pay; paid on top of the INPS day it would be 65.64.",
+          "The maternity was asked twice. On 23 December, one question: what is owed, for how long, on which pay, what for a holiday in it. Answer: 100% of the net daily pay for five months, the INPS indemnity within it, and for a holiday a top-up to a whole day of pay, the reading of the file. On 24 December, one question more: also the 13th, the 14th, the ferie and the seasonal worker. Answer: they accrue whole, the 14th from 1 July 2024; for a holiday the clause gives no amount; for a seasonal worker INPS pays directly and the text does not say that the top-up changes.",
+          "The sickness of the eight sections, the injury, the holidays in both, 4 November and the hours of the beaches (40 and 44, divisors 172 and 190) are the other questions of 23 December (2026-12-23-gpt-industria-turistica-federturismo-sickness): no value moved."
         ]
       }
     ],
@@ -14064,7 +14065,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "4b42a87cad2019b79303141eac1904506978e320abe76b6cd02a1ab2ddf2ff3d",
+    "source_hash": "bf15c7b37a2d686e8574e094ec7bcd3eb1906172a8768476369b3f8f988ea36d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
