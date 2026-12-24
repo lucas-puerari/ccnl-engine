@@ -95,13 +95,12 @@ class MonthAccrualRule:
         source: Where the rule comes from, in words.
         rule: Identifier of the rule: ``<ruleset>:parameters.accrual_rule``
             for a CCNL rule, :data:`DEFAULT_ACCRUAL_RULE_ID` for the default.
-        provenance: Provenance of the rule, ``None`` when the caller built
-            it or it is the bare engine default.
+        provenance: Provenance; ``None`` from the caller or the bare default.
         valid_from: First day the rule applies; a month starting before it
             is counted with :attr:`previous`.  ``None`` for every month.
         previous: Rule of the months before :attr:`valid_from`.
-        fourteenth: Rule of the quattordicesima, when the CCNL counts it
-            apart (Recapito FISE artt. 40-41); ``None`` for this one.
+        fourteenth: Rule of the 14th, when apart (Recapito FISE artt. 40-41).
+        fourteenth_after_probation: An end in the probation pays none of it.
 
     Raises:
         ValueError: When a full 28-day month would not count or the
@@ -117,6 +116,7 @@ class MonthAccrualRule:
     valid_from: date | None = None
     previous: MonthAccrualRule | None = None
     fourteenth: MonthAccrualRule | None = None
+    fourteenth_after_probation: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         if self.by_working_days:

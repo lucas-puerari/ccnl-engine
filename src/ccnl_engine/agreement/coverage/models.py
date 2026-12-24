@@ -52,6 +52,7 @@ from ccnl_engine.variable_pay.commission.models import (
 from ccnl_engine.variable_pay.crew.models import CrewCover
 from ccnl_engine.variable_pay.piecework.models import PieceworkRules
 from ccnl_engine.working_time.availability.models import IntermittentAvailability
+from ccnl_engine.working_time.call_back.models import CallBack
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.presence.models import PresenceWork
 from ccnl_engine.working_time.standby.models import StandbyRules
@@ -177,7 +178,8 @@ class CCNLWorkRules(BaseModel):
     delegation; ``hire_cohorts`` the rules the workers hired by a day keep
     (Commercio, agenzie di scommesse protocol arts. 5, 6 and 9);
     ``paid_training`` the training outside the shift paid out of the working
-    time; ``probation_exit`` the pay past the last day of an employment ended in
+    time; ``call_back`` the hours a sudden call after the working time adds;
+    ``probation_exit`` the pay past the last day of an employment ended in
     probation; ``fixed_term_probation`` the longest probation of a fixed term;
     ``study_permits`` the hours of the paid study permits (Commercio
     arts. 169, 174 and 95); ``tfr_advance`` the advance on the TFR a worker
@@ -233,6 +235,7 @@ class CCNLWorkRules(BaseModel):
     monthly_extra_months: RuleProvenance | None = None
     union_dues: UnionDues | None = None
     paid_training: PaidTraining | None = None
+    call_back: CallBack | None = None
     study_permits: StudyPermits | None = None
     probation_exit: ProbationExitPay | None = None
     fixed_term_probation: FixedTermProbation | None = None

@@ -40,6 +40,7 @@ from ccnl_engine.event.facade import (
     BoardLodgingEvent,
     BoardTakenEvent,
     BonusEvent,
+    CallBackEvent,
     DisabilityPermitEvent,
     DisciplinaryFineEvent,
     ExtraordinaryLeaveEvent,
@@ -103,6 +104,7 @@ from ccnl_engine.variable_pay.crew.handlers import _handle_absent_teammate
 from ccnl_engine.variable_pay.piecework.handlers import _handle_piecework
 from ccnl_engine.variable_pay.travel.handlers import _handle_travel_allowance
 from ccnl_engine.working_time.availability.handlers import _handle_availability
+from ccnl_engine.working_time.call_back.handlers import _handle_call_back
 from ccnl_engine.working_time.handlers import _handle_absence, _handle_standard
 from ccnl_engine.working_time.presence.handlers import _handle_presence_work
 from ccnl_engine.working_time.standby.handlers import _handle_standby
@@ -150,6 +152,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     MealIndennityEvent: _handle_meal_indennity,
     HardshipWorkEvent: _handle_hardship_work,
     TrainingHoursEvent: _handle_training_hours,
+    CallBackEvent: _handle_call_back,
     PollingDutyEvent: _handle_polling_duty,
     StudyPermitEvent: _handle_study_permit,
     PieceworkEvent: _handle_piecework,

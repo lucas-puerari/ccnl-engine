@@ -14,6 +14,7 @@ from ccnl_engine.event.facade import (
     BilateralFundEvent,
     BoardLodgingEvent,
     BoardTakenEvent,
+    CallBackEvent,
     DisabilityPermitEvent,
     DisciplinaryFineEvent,
     ExtraordinaryLeaveEvent,
@@ -70,10 +71,10 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.variable_pay.arrears.models import ApartArrears
 
-#: Catalog feature each event type executes.  A bonus has none of its own:
-#: its PdR substitute tax is the ``bonus_pdr`` decision of the run.
+#: Catalog feature of each event type; a bonus has the ``bonus_pdr`` decision.
 EVENT_FEATURES: dict[type, str] = {
     OvertimeEvent: "overtime",
+    CallBackEvent: "overtime",
     NightShiftEvent: "night_work",
     HolidayWorkEvent: "holiday_work",
     ShiftWorkEvent: "shift_work",
@@ -135,9 +136,8 @@ class _EventTotals:
     is the part of ``irpef_base`` withheld apart from the pay of the period
     (art. 23 c. 2 lett. b) DPR 600/1973); ``apart_inps_base`` the part of
     ``inps_base`` taxed apart (art. 17 TUIR), ``apart_arrears`` the arrears
-    in it.  ``leave`` is the leave account
-    after the run, set by :func:`~ccnl_engine.leave.services.run_leave`;
-    ``None`` leaves the account of the opening state unchanged.
+    in it.  ``leave`` is the leave account after the run
+    (:func:`~ccnl_engine.leave.services.run_leave`), ``None`` unchanged.
     ``paid_sick_gap`` is the deduction of the sick days the CCNL pays less
     what is paid for them; ``insurer_ratei`` the part of the insurer
     indemnities for the ratei of the extra months, ``insurer_ferie`` that

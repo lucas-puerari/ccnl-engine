@@ -63,6 +63,7 @@ class SickPayRules:
             indemnity and its days use none of its annual maximum.
         seasonal_direct: Whether INPS pays a seasonal worker directly
             (:mod:`~ccnl_engine.sickness.seasonal.rules`); ``None`` unknown.
+        pay_share: Share of the monthly pay the CCNL treatment is measured on.
     """
 
     inps: InpsSickPayRates
@@ -73,6 +74,7 @@ class SickPayRules:
     holidays: frozenset[date] = frozenset()
     inps_denied: bool = False
     seasonal_direct: bool | None = False
+    pay_share: Decimal = Decimal(1)
 
     @property
     def paid_directly(self) -> bool:

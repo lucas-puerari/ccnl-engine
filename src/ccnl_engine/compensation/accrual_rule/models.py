@@ -39,6 +39,9 @@ class ExtraMonthAccrualRule(BaseModel):
             it; the months starting before it follow :attr:`previous`.
         previous: The clause of the months before :attr:`valid_from`.
         fourteenth: The clause of the quattordicesima, when it differs.
+        fourteenth_after_probation: An end in the probation pays no ratei of
+            the quattordicesima (Edilizia ANCE art. 64: "è dovuto all'impiegato
+            non in prova un premio annuo").
 
     Raises:
         ValueError: When a full 28-day month would not count, when the
@@ -55,6 +58,7 @@ class ExtraMonthAccrualRule(BaseModel):
     valid_from: date | None = None
     previous: ExtraMonthAccrualRule | None = None
     fourteenth: ExtraMonthAccrualRule | None = None
+    fourteenth_after_probation: bool = False
 
     @model_validator(mode="after")
     def _check_threshold(self) -> Self:

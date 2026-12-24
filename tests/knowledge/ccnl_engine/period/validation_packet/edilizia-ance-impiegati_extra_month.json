@@ -88,7 +88,7 @@
     },
     {
       "output": "tfr",
-      "value": "144.01",
+      "value": "144.77",
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -96,7 +96,7 @@
     },
     {
       "output": "employer_cost",
-      "value": "2864.40",
+      "value": "2865.16",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -105,9 +105,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-10-24",
+    "date": "2026-12-24",
     "owner": "maintainer",
-    "review_by": "2027-04-24"
+    "review_by": "2027-06-24",
+    "rewritten_because": "art. 72: the tredicesima and the premio annuo are in the TFR whole, with their EDR"
   },
   "versions": {
     "engine": "0.6.0",
