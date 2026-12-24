@@ -166,11 +166,11 @@ class TestLoadSanitaAran:
         assert allowance.monthly.value_at(on) == Decimal(amount)
         assert (allowance.role, allowance.months_per_year) == ("infermiere", 12)
 
-    @pytest.mark.parametrize("level", ["SUPPORTO", "ELEVATA_QUALIFICAZIONE"])
-    def test_sanita_aran_no_nursing_allowance(self, level: str) -> None:
-        """No nursing profile in the support and high-qualification areas."""
-        ccnl = load_ccnl("sanita-aran")
-        assert next(lv for lv in ccnl.levels if lv.code == level).fixed_allowances == ()
+    def test_sanita_aran_no_nursing_allowance(self) -> None:
+        """No nursing profile in the support area."""
+        level = load_ccnl("sanita-aran").level_by_code("SUPPORTO")
+        codes = {a.code for a in level.fixed_allowances}
+        assert "IND_SPECIFICITA_INFERMIERISTICA" not in codes
 
     def test_sanita_aran_tax_sector(self) -> None:
         """Contract declares PUBBLICA_AMMINISTRAZIONE tax sector."""

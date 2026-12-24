@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "8d9d7abf5ca3985e29659d9888ae89e60fe133466c03c316a8093a6c133c9e9b",
+      "source_hash": "9c233c0a2c7cf60bf8479072809f08edf8cad640207fcad6746e4fb87ba61c85",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -1904,7 +1904,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "c11f511787e1b51b6578d8b8ceee63cde18ba673a1387a12cf20ec86da9a2c9c",
+      "source_hash": "cb25b23b87a2f885320e60426a5a8bd168b4ab187abf2689977674e94111e0c2",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-aran.json.gz"
@@ -4158,7 +4158,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "0a442c1087a87de86fd49ba336c03f2db9b46a1cf0f2ae62c2ecfc69acf1987f",
+      "source_hash": "efd3594a3112df6596ca687e780a404ba8d2db80ea612f362c60b2bfb9467655",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-confapi.json.gz",
