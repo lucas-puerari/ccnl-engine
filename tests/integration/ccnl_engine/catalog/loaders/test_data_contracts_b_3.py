@@ -79,7 +79,7 @@ class TestLoadRecapitoCorrispondenzaFise:
 
 
 class TestLoadServiziPostaliAppaltoFise:
-    """Tests for CCNL Servizi Postali in Appalto (FISE-ARE, K721)."""
+    """Tests for CCNL Servizi Postali in Appalto (ASSOPOSTE, K721)."""
 
     def test_servizi_postali_appalto_fise_loads(self) -> None:
         """Contract loads with correct id and CNEL code K721."""

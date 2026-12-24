@@ -4076,7 +4076,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "cd4188c5521441fc70d43b5ae32f28577d44f7bc67e7476b224d190e2231e196",
+    "source_hash": "8187a706b6bce36306126a177016dd2a34458120d0450cd572e7d7976c8fe583",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4729,7 +4729,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 c6d21685d3bce74e78cf571d5ce7b9701447ed8bdd5cd27a8c814d7a9c7d9489)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.fenealuil.it/wp-content/uploads/2024/03/CCNL-Area-Legno-Lapidei-2024.pdf, sha256 47e5af9d4e667cc0dca393b1b4357d5443aebd2a57f0d59f32ccda03734a683d; https://www.fenealuil.it/wp-content/uploads/2014/10/CCNL-Legno-Lapidei-Artigiani-25.03.14.pdf, sha256 6e40ca166cb3acb734bc103bf1692e60c4ca97344138d20dba07d66d59b3de30; https://www.cna.it/wp-content/uploads/2024/03/Verbale-accordo-integrativo-CCNL-Area-Legno-Lapidei-Tabelle-retributive-15-marzo-2024.pdf, sha256 105debf56f97b3227e580a42254f6bd179ab19c155107a28e3050794453e53e5; https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf, sha256 522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462; https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/182848, sha256 823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46; https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126, sha256 e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88)."
       }
     },
     "sunday_holidays": {
