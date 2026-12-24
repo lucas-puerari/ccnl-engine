@@ -57,7 +57,7 @@ if TYPE_CHECKING:
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["HolidayBonusSettlement", "bonus_needs_roles", "holiday_bonus"]
+__all__ = ["HolidayBonusSettlement", "bonus_needs_roles", "holiday_bonus", "pays_month"]
 
 _ZERO = Decimal(0)
 _KIND = "fixed_allowance_earning"
@@ -90,7 +90,7 @@ class HolidayBonusSettlement:
         )
 
 
-def _pays_month(ctx: RunContext) -> bool:
+def pays_month(ctx: RunContext) -> bool:
     """Whether the run pays its month, as the ratei of the extra months.
 
     Returns:
@@ -179,7 +179,7 @@ def _due(ctx: RunContext, clause: HolidayBonus) -> tuple[ExtraMonthAccrual, ...]
     Returns:
         The year's, that of the end of the employment, or nothing.
     """
-    if not _pays_month(ctx):
+    if not pays_month(ctx):
         return ()
     return _yearly(ctx, clause) + _closing(ctx, clause)
 
