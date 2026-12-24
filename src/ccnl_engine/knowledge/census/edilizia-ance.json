@@ -5293,7 +5293,7 @@
         "tests/knowledge/ccnl_engine/absence/test_ance_weather_stop_text.py::test_the_firm_pays_the_hour_of_the_province",
         "tests/knowledge/ccnl_engine/absence/test_ance_weather_stop_text.py::test_hours_on_the_site_not_stated_leave_the_pay_of_the_firm_open"
       ],
-      "remediation": "Art. 8 (PDF p. 13): on a day of more than two hours of stop the firm pays, for the hours on the site, the first two included, the pay of the hour less the wage integration, on a line of its own in the contributions. The hour is the one he would have worked, with the 4.95% and the 18.5%; at Vicenza, level 3, March 2026: 15.98 less 9.71, 25.10 for four hours. The two amounts are compared gross, before the 5.84% INPS takes, which the text does not say.",
+      "remediation": "Art. 8 (PDF p. 13): on a day of more than two hours of stop the firm pays, for the hours on the site, the first two included, the pay of the hour less the wage integration, on a line of its own in the contributions. The hour is the one he would have worked, with the 4.95% and the 18.5%; at Vicenza, level 3, March 2026: 15.98 less 9.71, 25.10 for four hours. The two amounts are compared gross, as the article names them: the 5.84% is the worker's own contribution (against the net integration it would be 27.37).",
       "origin": "text",
       "links": {
         "limitations": [],

@@ -35,6 +35,7 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.census("edilizia-ance")
 _THIRD = "edilizia-ance 3 operaio"
 _ZERO = Decimal(0)
+_SATURDAY = 5
 
 
 def _stop(
@@ -78,6 +79,7 @@ def _lines(result: PeriodResult) -> tuple[Decimal, Decimal]:
         pytest.param((3, "4", "4"), 172, "36.56", "17.69", id="four-hours-on-site"),
         pytest.param((3, "8", "0"), 168, "73.12", "0", id="sent-home"),
         pytest.param((3, "8", "3"), 168, "73.12", "13.27", id="three-hours-on-site"),
+        pytest.param((3, "2.25", "2.25"), 173, "20.57", "9.95", id="past-two-hours"),
         pytest.param((3, "2", "2"), 174, "18.28", "0", id="two-hours"),
         pytest.param((3, "2", None), 174, "18.28", "0", id="two-hours-unstated"),
     ],
@@ -130,23 +132,45 @@ def test_a_part_timer_has_the_hour_of_a_full_timer() -> None:
 
 
 @pytest.mark.parametrize(
-    ("hired", "ended"),
-    [(date(2026, 3, 9), None), (date(2025, 5, 1), date(2026, 3, 20))],
-    ids=["hired", "gone"],
+    ("hired", "ended", "worked"),
+    [
+        (date(2026, 3, 10), None, 120),
+        (date(2025, 5, 1), date(2026, 3, 12), 64),
+    ],
+    ids=["hired-in-its-week", "gone-in-its-week"],
 )
-def test_part_of_a_month_counts_the_saturdays(hired: date, ended: date | None) -> None:
-    """Msg. 17610/2012: 40 / 6 x 26 days but Sundays, 9.8564 an hour."""
+def test_part_of_a_month_counts_the_saturdays(
+    hired: date, ended: date | None, worked: int
+) -> None:
+    """Msg. 17610/2012: 40 / 6 x 26 days but Sundays, 9.8564 an hour.
+
+    The stop is on Wednesday 11 March, between a hire of the Tuesday before
+    and an end of the Thursday after.
+    """
     result = building_payslip(
-        _THIRD, hours=100, hired=hired, ended=ended, events=_stop((10, "8", "8"))
+        _THIRD, hours=worked, hired=hired, ended=ended, events=_stop((11, "8", "8"))
     )
     assert _lines(result) == (Decimal("74.25"), Decimal("34.19"))
 
 
+def test_a_stop_of_the_whole_month_is_advanced_for_150_hours() -> None:
+    """22 days of eight hours are the 176 of March: 9.7070 x 150 x 0.9416."""
+    stops = [
+        (n, "8", "0") for n in range(1, 32) if date(2026, 3, n).weekday() < _SATURDAY
+    ]
+    result = building_payslip(_THIRD, hours=0, events=_stop(*stops))
+    assert _lines(result) == (Decimal("1371.02"), _ZERO)
+
+
 @pytest.mark.parametrize(
-    ("pending", "advance"), [(140, "91.40"), (150, "0"), (170, "0")]
+    ("pending", "advance"),
+    [(126, "219.36"), (127, "210.22"), (140, "91.40"), (150, "0"), (170, "0")],
 )
 def test_the_advance_stops_at_150_hours(pending: int, advance: str) -> None:
-    """24 hours of stop: ten are left of the 150, or none; the firm pays its own."""
+    """24 hours of stop: all, 23, ten or none are left of the 150.
+
+    The firm pays its own part whatever is left.
+    """
     days = _stop((3, "8", "8"), (4, "8", "0"), (5, "8", "0"), pending=pending)
     result = building_payslip(_THIRD, hours=152, events=days)
     assert _lines(result) == (Decimal(advance), Decimal("35.38"))
