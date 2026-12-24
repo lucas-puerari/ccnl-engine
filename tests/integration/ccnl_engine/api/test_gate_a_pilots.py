@@ -78,6 +78,8 @@ _FUNDS_PAID: Final = frozenset({
     "sanilog",
     "ebilog",
     "fasc",
+    "ebit",
+    "fontur",
 })
 
 #: Blockers of a worker eligible to the renewal regime: the increment paid
@@ -135,6 +137,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
         "chimica-farmaceutica-federchimica"
     ),
     "turismo-federalberghi": frozenset(),
+    "industria-turistica-federturismo": frozenset(),
     "pubblici-esercizi-fipe-angem": frozenset(),
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva": frozenset(),
     "terziario-confesercenti": _not_production("terziario-confesercenti"),
@@ -169,6 +172,7 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "aziende-termali-federterme",
     "cooperative-sociali",
     "turismo-federalberghi",
+    "industria-turistica-federturismo",
     "pubblici-esercizi-fipe-angem",
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "studi-professionali-confprofessioni",
