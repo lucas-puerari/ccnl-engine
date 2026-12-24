@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.variable_pay.travel.agreed.rules import at_level
+from ccnl_engine.working_time.travel.night.rules import night_amount
 
 if TYPE_CHECKING:
     from datetime import date
@@ -162,6 +163,28 @@ class TravelTerms:
             raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
         return self.subsector in rules.subsectors
 
+    def _left_out(self, rules: CcnlTravelAllowance) -> bool:
+        """Return whether the worker's level has none of the allowance.
+
+        Returns:
+            ``True`` for one of ``excluded_levels``.
+        """
+        return self.hourly is not None and (
+            self.hourly.level_code in rules.excluded_levels
+        )
+
+    def night(self, event: TravelAllowanceEvent) -> Decimal:
+        """Return the CCNL night allowance of the days of the event.
+
+        Returns:
+            The amount of :func:`night_amount`; zero without CCNL rules and
+            for a level without a trasferta, which the allowance goes with
+            (Logistica art. 16: "per ciascuna indennità di trasferta").
+        """
+        if self.rules is None or self._left_out(self.rules):
+            return _ZERO
+        return night_amount(event, self.rules, self.ruleset)
+
     def entitled(self, rules: CcnlTravelAllowance, day: date) -> bool:
         """Return whether the worker has the CCNL allowance by sector, category, role.
 
@@ -170,7 +193,7 @@ class TravelTerms:
             the employer's sub-sector and the worker's category are among
             them and the worker holds one of the roles; ``False`` for a
             worker holding a role whose allowance absorbs the diaria or of a
-            level whose diaria is agreed (``agreed_diaria``).
+            level left out or whose diaria is agreed (``agreed_diaria``).
 
         Raises:
             MissingRuleError: When the allowance is of some sub-sectors,
@@ -178,7 +201,7 @@ class TravelTerms:
         """
         level = None if self.hourly is None else self.hourly.level_code
         agreed = at_level(rules.agreed_diaria, level) is not None
-        if not self.in_subsector(rules, day) or agreed:
+        if not self.in_subsector(rules, day) or agreed or self._left_out(rules):
             return False
         if rules.categories and self.category is None:
             msg = "the CCNL pays the trasferta to some categories only: state it"

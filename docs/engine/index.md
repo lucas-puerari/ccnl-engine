@@ -374,5 +374,6 @@ derived.
 | [Tax credits](tax-credits.md) | Ulteriore detrazione and trattamento integrativo decisions |
 | [Domestic work](domestic-work.md) | Flat per-hour contributions, non-withholding employer |
 | [Work rules](work-rules.md) | Overtime, absence, leave and sickness |
-| [Other events](work-rules-events.md) | Maternity, termination, INAIL, bonus and welfare |
+| [Other events](work-rules-events.md) | Maternity, injury, termination, INAIL, unpaid absences |
+| [Events with their own tax](work-rules-taxed-events.md) | Fringe benefits, substitute taxes, renewal arrears |
 | [Next-year state](payroll-state-next-year.md) | Carryovers, garnishments and ledger |

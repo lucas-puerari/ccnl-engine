@@ -24,6 +24,9 @@ class LeaveBucket(StrEnum):
         FLESSIBILITA: Paid hours a flexible working time adds (Studi
             professionali art. 92), counted in hours, keyed by the year the
             yearly programme of flexibility starts.
+        BANCA_ORE: Overtime hours the worker banked to rest them, counted in
+            hours, when the CCNL gives them an account and a deadline of
+            their own (Autoscuole art. 16 cc. 8 and 14).
     """
 
     FERIE = "ferie"
@@ -32,6 +35,7 @@ class LeaveBucket(StrEnum):
     FLESSIBILITA = "flessibilita"
     GIORNATE_PERMESSO = "giornate_permesso"
     PATRONO = "patrono"
+    BANCA_ORE = "banca_ore"
 
     @property
     def unit(self) -> str:
@@ -70,6 +74,10 @@ class MonthCredit(StrEnum):
             cumulated: a seasonal fixed term extended by the rest of its
             overtime (Pubblici Esercizi art. 127 c. 3), never below the
             CCNL's own count; the balance keeps the days summed.
+        CALENDAR_DAYS: A month fraction accrues the share of a twelfth its
+            days served make of the days of the month (Metalmeccanica
+            industria art. 5: "in ragione di anno di servizio ed in misura
+            proporzionalmente ridotta per le frazioni di esso").
     """
 
     WHOLE_MONTH = "whole_month"
@@ -78,6 +86,7 @@ class MonthCredit(StrEnum):
     CUMULATED = "cumulated"
     TWENTY_SIXTHS = "twenty_sixths"
     TWENTY_SIXTHS_OR_CUMULATED = "twenty_sixths_or_cumulated"
+    CALENDAR_DAYS = "calendar_days"
 
     def credits(self, served_days: int, month_days: int) -> bool:
         """Return whether a month served ``served_days`` days accrues.
@@ -99,4 +108,5 @@ _BY_SHARE = frozenset({
     MonthCredit.CUMULATED,
     MonthCredit.TWENTY_SIXTHS,
     MonthCredit.TWENTY_SIXTHS_OR_CUMULATED,
+    MonthCredit.CALENDAR_DAYS,
 })

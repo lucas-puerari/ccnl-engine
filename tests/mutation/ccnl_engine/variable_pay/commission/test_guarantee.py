@@ -1,4 +1,4 @@
-"""The art. 217 minimum of the Commercio staff paid by commission.
+"""The art. 221 minimum of the Commercio staff paid by commission.
 
 OV1 in March 2026: paga base 1187.00, minimum 1.05 x 1187.00 = 1246.35.
 """
@@ -84,7 +84,7 @@ def test_a_commission_needs_the_fixed_part() -> None:
 
 
 def test_a_ccnl_without_the_rule_rejects_a_fixed_part() -> None:
-    """Only a CCNL with an art. 217 minimum reads the fixed part."""
+    """Only a CCNL with such a minimum reads the fixed part."""
     with pytest.raises(InvalidInputError, match="sets no fixed part"):
         _paid(Decimal(1000), "0", ccnl_id="metalmeccanico-federmeccanica", level="D1")
 

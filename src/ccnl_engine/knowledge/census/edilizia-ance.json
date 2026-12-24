@@ -2795,7 +2795,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_the_building_worker_paid_by_the_hour"
       ],
-      "remediation": "100% for the whole compulsory leave, a late birth included. The same treatment of a paternity leave (alternativo) is not modelled.",
+      "remediation": "100% for the whole compulsory leave, a late birth included. A father in place of the mother is stated with the same event.",
       "origin": "text",
       "links": {
         "limitations": [],

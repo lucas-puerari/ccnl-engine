@@ -95,7 +95,7 @@ def _ferie(
         return None
     credited, exact, summed = month_credit(accrual.month_credit, facts.service, before)
     day = facts.last_day
-    days = rules.annual_days(facts.seniority_months, day)
+    days = rules.annual_days(facts.seniority_months, day, facts.roles)
     known = facts.seniority_months is not None or not rules.days_depend_on_seniority(
         day
     )
@@ -113,7 +113,8 @@ def _permit(
         month is credited; the hours of a year at once on the patron day of
         a bucket accrued then, a quarter on each abolished festivity.  A
         bucket that counts the absences by day follows the month rule on the
-        days of the employment, less the share of the days without pay.
+        days of the employment, less the share of the days without pay.  A
+        first-level apprentice accrues the hours the CCNL names for one.
     """
     if permit.patron_day:
         return (*_patron(permit, facts), before)
@@ -125,6 +126,11 @@ def _permit(
         credited *= 1 - facts.unpaid_share
     if permit.abolished_festivities:
         credited, exact = festivity_twelfths(facts.festivities), service.known
+    ratio = Decimal(1)
+    if facts.part_time_ratio is not None and permit.bucket.unit == "hours":
+        ratio = facts.part_time_ratio
+    if facts.first_level and permit.first_level_hours is not None:
+        return permit.first_level_hours * ratio * credited, exact, summed
     hours = permit.hours_for(
         facts.headcount,
         facts.full_time_week,
@@ -152,10 +158,7 @@ def _permit(
     ):
         exact = False
     share, known = ramp_factor(permit, facts, facts.months_since_hire())
-    hours, exact = (hours + more) * share, exact and known and sure
-    if facts.part_time_ratio is not None and permit.bucket.unit == "hours":
-        hours *= facts.part_time_ratio
-    return hours * credited, exact, summed
+    return (hours + more) * share * ratio * credited, exact and known and sure, summed
 
 
 def _patron(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:

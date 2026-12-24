@@ -2,9 +2,9 @@
 
 Provincial and second-level elements the employer replaces, the elements of
 an employer option the choice excludes, the provincial
-table of the work province, the worker's individual elements, the
-employer's second-level elements and rates and the commission pay, applied
-in this order at the competence date.
+table of the work province, the worker's individual elements, the element of
+a fund the employer omits, the employer's second-level elements and rates and
+the commission pay, applied in this order at the competence date.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.accrual_rule.rules import with_fixed_term_accrual
 from ccnl_engine.compensation.elastic_allowance.rules import with_elastic_allowance
 from ccnl_engine.compensation.individual.rules import with_individual_elements
 from ccnl_engine.compensation.option_element.rules import with_option_elements
@@ -20,6 +21,7 @@ from ccnl_engine.compensation.provincial_element.services import (
 )
 from ccnl_engine.compensation.rest_extension.rules import with_rest_extension
 from ccnl_engine.compensation.second_level.rules import with_second_level_elements
+from ccnl_engine.fund.health.alternative.pay.rules import with_fund_elements
 from ccnl_engine.period.context.agreement.commission import with_commission_pay
 from ccnl_engine.territorial.absence import daily_hours, deducted_days
 from ccnl_engine.territorial.rules import with_territorial_elements
@@ -71,8 +73,9 @@ def with_pay_elements(
 ) -> PayElements:
     """Return ``ccnl`` with the pay elements of the run's employer and worker.
 
-    A fixed term extended by the rest of its overtime counts its ratei by
-    the clause of the extension (:func:`with_rest_extension`); an allowance
+    A fixed term counts its ratei by the clause the CCNL has for it
+    (:func:`with_fixed_term_accrual`), one extended by the rest of its
+    overtime by the clause of the extension (:func:`with_rest_extension`); an allowance
     agreed in place of the clause premiums is paid and takes them out
     (:func:`with_elastic_allowance`).
 
@@ -81,6 +84,7 @@ def with_pay_elements(
     """
     employer = request.employer
     level_code = request.level_code
+    ccnl = with_fixed_term_accrual(ccnl, request.contract_type)
     ccnl = with_rest_extension(
         ccnl, request.contract_type, request.employment_period, employer.options
     )
@@ -120,6 +124,7 @@ def with_pay_elements(
         request.individual_elements,
         competence,
     )
+    ccnl = with_fund_elements(ccnl, request, competence, category)
     ccnl = with_second_level_elements(
         ccnl, level_code, employer.second_level_elements, competence
     )

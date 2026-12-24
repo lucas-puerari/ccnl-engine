@@ -426,6 +426,27 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-trasporto-ferroviario-agens-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-overtime-rates",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -828,7 +849,26 @@
         },
         "note": "Quote read by OCR of a scanned PDF."
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-05-22",
+        "tables_from": "2025-06-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (testo pubblicato da ORSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "117",
+          "section": "Parte V, art. 68 punto 3, column 'dal 1°.6.2025', row C1; CCNL of 22 May 2025 (cover)",
+          "quote": "C1 1.997,30 2.057,30 2.107,30"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3218,7 +3258,7 @@
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "ed5e6fc99e2a8118e4f23839b095046d11be6084a8215e707f9d9c5e51320609",
+    "source_hash": "1ff4bb33e97f9f7fb8616a8a78846ea268d37311d271292b40345e4dd6863a09",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

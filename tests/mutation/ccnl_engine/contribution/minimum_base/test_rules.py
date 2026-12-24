@@ -217,7 +217,7 @@ def test_open_month_below_the_bound_is_undetermined(
 
 
 def test_pay_added_to_a_month_below_the_minimum_is_undetermined() -> None:
-    """An extra month of a worker paid 1,437.20 a month stays open.
+    """An adjustment for a worker paid 1,437.20 a month stays open.
 
     Whether it counts toward the 1,511.38 of its month is not sourced.
     """
@@ -226,6 +226,35 @@ def test_pay_added_to_a_month_below_the_minimum_is_undetermined() -> None:
 
     assert minimum.reason is MinimumBaseReason.PAY_ADDED_TO_MONTH
     assert minimum.base == _D("300.00")
+
+
+@pytest.mark.parametrize("category", [None, WorkerCategory.OPERAIO])
+def test_an_extra_month_has_no_minimum(category: WorkerCategory | None) -> None:
+    """A 14th of 718.60, of a worker paid 1,437.20 a month, keeps its pay.
+
+    The bound of the month, 26 x 58.13 = 1,511.38, stays on the result; the
+    base is the same whatever the category, known or not.
+    """
+    position = replace(
+        _FULL_TIME, adds_to_month=True, extra_month=True, category=category
+    )
+    minimum = resolve_minimum_base(_PRIVATE, _D("718.60"), position)
+
+    assert minimum.reason is MinimumBaseReason.EXTRA_MONTH
+    assert not minimum.undetermined
+    assert minimum.minimum is None
+    assert minimum.bound == _D("1511.38")
+    assert minimum.base == _D("718.60")
+
+
+def test_an_extra_month_of_a_worker_above_the_minimum_needs_no_reading() -> None:
+    """A monthly pay of 1,600.00 is above 1,511.38: no question is open."""
+    position = MonthPosition(
+        month_pay=_D("1600.00"), adds_to_month=True, extra_month=True
+    )
+    minimum = resolve_minimum_base(_PRIVATE, _D("800.00"), position)
+
+    assert minimum.reason is MinimumBaseReason.ABOVE_MINIMUM
 
 
 def test_pay_added_to_a_month_above_the_minimum_is_kept() -> None:

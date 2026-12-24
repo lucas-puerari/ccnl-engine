@@ -196,7 +196,8 @@ class InpsSickPayRates(BaseModel):
     Attributes:
         carenza_days: Number of waiting days before INPS indemnity starts.
         bands: Rate bands ordered by ``day_from`` (non-overlapping).
-        annual_max_days: Days INPS indemnifies at most in a calendar year.
+        annual_max_days: Days of sickness INPS indemnifies at most a year.
+        annual_max_provenance: Source of the count of those days.
         coverage: Which workers INPS pays the indemnity to, first match
             wins; a worker no rule matches is not known to be covered.
         ruleset: Provenance of the statutory source.
@@ -217,6 +218,7 @@ class InpsSickPayRates(BaseModel):
     carenza_days: int = Field(ge=0)
     bands: list[SickPayBand] = Field(min_length=1)
     annual_max_days: int = Field(ge=1)
+    annual_max_provenance: RuleProvenance | None = None
     coverage: tuple[SickPayCoverage, ...] = Field(min_length=1)
     ruleset: RulesetIdentity | None = None
     bands_provenance: RuleProvenance | None = None
@@ -280,12 +282,10 @@ class InpsSickPayRates(BaseModel):
         """Return the INPS rate of episode day ``day``.
 
         Returns:
-            The rate of the band holding ``day``, zero outside every band.
+            The rate of its band, zero before the first; the last has no end.
         """
-        return next(
-            (b.rate for b in self.bands if b.day_from <= day <= b.day_to),
-            Decimal(0),
-        )
+        rates = [b.rate for b in self.bands if b.day_from <= day]
+        return rates[-1] if rates else Decimal(0)
 
     @model_validator(mode="after")
     def _check_bands(self) -> Self:

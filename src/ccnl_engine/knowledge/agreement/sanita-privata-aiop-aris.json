@@ -3299,7 +3299,7 @@
       },
       {
         "kind": "info",
-        "text": "hourly_divisor=156 (Art. 58: paga giornaliera=monthly/26, oraria=giornaliera/6 for 36h/week). Levels D4, DS4, E, E1, E2 work 38h/week per Art. 18 (oraria=giornaliera/6.33, exact divisor≈164.6), modelled as 156 uniformly."
+        "text": "hourly_divisor=156 (Art. 58: paga giornaliera=monthly/26, oraria=giornaliera/6 for 36h/week). Levels D4, DS4, E, E1, E2 work 38h/week per Art. 18 (oraria=giornaliera/6.33): their divisor is 164.58."
       },
       {
         "kind": "info",
@@ -3376,7 +3376,7 @@
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
     "verification_status": "unverified",
-    "source_hash": "4a083b7072637bd32ef3b1588257df9ed37d2bd7d48398bdc8a758e8a856e55a",
+    "source_hash": "e629c25a7b67127eed486af8f9aea095ca16c11b3c7a9f6cbd7af0c58180d53a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4051,6 +4051,80 @@
           "verification_status": "verified",
           "review_id": "2026-12-05-ai-sanita-privata-aiop-aris-time-supplements"
         }
+      },
+      "week_divisors": [
+        {
+          "weekly_hours": "38",
+          "divisor": "164.58",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+                "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "88",
+              "section": "Art. 58",
+              "quote": "L'importo della paga oraria è determinato dividendo la paga giornaliera, come sopra calcolata, per 6, ovvero per 6,33 per coloro che effettuano l'orario di lavoro di 38 ore."
+            },
+            "transformation": "The daily pay is 1/26 of the month: 26 x 6.33 = 164.58 for 38 hours, 26 x 6 = 156 (parameters.hourly_divisor) for 36.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T00:03:22Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T00:03:22Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-sanita-privata-aiop-aris-contract-week"
+            }
+          }
+        }
+      ],
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2020-07-01",
+              "valid_until": null,
+              "value": "36"
+            }
+          ]
+        },
+        "level_hours": {
+          "D4": "38",
+          "DS4": "38",
+          "E": "38",
+          "E1": "38",
+          "E2": "38"
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+              "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "19-20",
+            "section": "Art. 18 c. 1",
+            "quote": "L'orario di lavoro ordinario settimanale è fissato in 36 ore per i dipendenti inquadrati nelle posizioni economiche da A a DS3 (con esclusione del D4) e in 38 ore per il D4 e per gli altri dipendenti"
+          },
+          "transformation": "36 hours from A to DS3 but D4, 38 for D4, DS4, E, E1 and E2: the week of a run that states none, by its level. A run that states 36 or 38 takes the divisor of that week (art. 58), whatever its level; another week keeps 156, as before.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T00:03:22Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T00:03:22Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-sanita-privata-aiop-aris-contract-week"
+          }
+        }
       }
     },
     "standby_rules": {
@@ -4344,6 +4418,59 @@
       },
       "reference": "month",
       "payments": 12
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "day_from": 365,
+            "rate": "0"
+          }
+        ],
+        "net_basis": true,
+        "advanced": true,
+        "advanced_shares": [
+          {
+            "day_from": 1,
+            "share": "1"
+          },
+          {
+            "day_from": 91,
+            "share": "0.80"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-privata-2020",
+              "title": "CCNL private healthcare, non-medical staff, 8 October 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "59-60",
+            "section": "Art. 43, Infortunio sul lavoro and Trattamento economico b)",
+            "quote": "Il 100% della retribuzione globale compreso il giorno in cui si verifica l'infortunio sino al 365° giorno di assenza. Il datore di lavoro è tenuto ad anticipare il 60% della retribuzione, salvo conguaglio con quanto erogato dall'INAIL, con conseguente obbligo del lavoratore di rimborsare quanto percepito a titolo di anticipazione. Detto trattamento non deve essere comunque superiore a quello che il lavoratore avrebbe percepito al netto, se avesse lavorato, a titolo di emolumenti stipendiali fissi e non variabili."
+          },
+          "transformation": "The whole pay to the 365th day of absence, the injury day being the first, then INAIL alone. The treatment may not pass the net pay of a worked month: the INAIL indemnity, which bears no contribution, is grossed up. The employer advances 60% of the pay: the whole indemnity to the 90th day, when INAIL pays 60%, and 0.80 of it from the 91st, when it pays 75% (60 / 75); INAIL pays the worker the rest and the decision of the run states both. The advance ends with the treatment, on the 365th day: from then on INAIL pays the worker. What the worker owes back for the advance is a recovery the caller states. Days of sickness are not added to those of the injury.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:26:45Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:26:45Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-sanita-privata-aiop-aris-work-injury-pay"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -4735,6 +4862,51 @@
         ],
         "findings": [
           "Thirty calendar days for all permanent employees past probation; Art. 73 expressly lists substitute notice indemnity in the TFR base; fixed-term formula not represented."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-sanita-privata-aiop-aris-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 43, Infortunio sul lavoro and Trattamento economico b), PDF pp. 59-60, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          }
+        ],
+        "findings": [
+          "Art. 43 pays a work injury in full to the 365th day and has 60% of the pay advanced: neither was in the file, and a work injury was paid the measures of the law alone."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-sanita-privata-aiop-aris-contract-week",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The working week and the hourly divisor, PDF pages 19, 20 and 88, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.normal_week",
+          "work_rules.time_supplements.week_divisors",
+          "parameters.hourly_divisor"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          }
+        ],
+        "findings": [
+          "The file divided the month by 156 for every level: the levels of 38 hours (D4, DS4, E, E1, E2) divide by 164.58.",
+          "The INAIL daily base of a run that states no week took 40 hours: 36, or 38 on those levels."
         ]
       }
     ]

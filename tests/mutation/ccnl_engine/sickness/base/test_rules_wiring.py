@@ -9,7 +9,7 @@ payments.  Computed by hand from INPS circ. 134368/1981 point 11.3:
 - RMGG = 2158.26 / 26 + (2158.26 * 1 / 12) / 25 = 83.01 + 7.1942 = 90.2042;
 - days 1-3 (25-27 May) carenza, INPS pays nothing;
 - days 4-7 (28-31 May) at 50%: an operaio is paid the weekdays only, not
-  Sunday 31 May (point 7.3): 3 * 0.5 * 90.2042 = 135.3063 -> 135.31;
+  Sunday 31 May (point 7.2.2): 3 * 0.5 * 90.2042 = 135.3063 -> 135.31;
 - days 8-17 (1-10 June) at 50%, less Tuesday 2 June (Festa della
   Repubblica) and Sunday 7 June: 8 * 0.5 * 90.2042 = 360.8168 -> 360.82,
   still on the April base although June pays 2211.43.

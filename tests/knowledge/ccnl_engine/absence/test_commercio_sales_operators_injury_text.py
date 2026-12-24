@@ -14,7 +14,10 @@ to 82: the full pay 1717.04 less the INAIL 60% of 31 days, 1267.34, is
 449.70.  July is past the five calendar months of full pay, which run from 10
 January, the day after the injury, to 9 June: at half pay, below the INAIL
 75%, the employer adds nothing; over six years of service the eight months
-still run.
+still run.  June holds nine days of full pay, eight of its 26 working days from
+Monday to Saturday: 1717.04 * 8 / 26 = 528.32 less the INAIL 75% of nine days,
+459.92, is 68.40.  What INAIL pays above the half in the other days is not set
+against it.
 """
 
 from __future__ import annotations
@@ -120,10 +123,11 @@ def test_the_carenza_is_paid_in_full(
     ("month", "hired", "expected"),
     [
         (3, _RECENT, Decimal("449.70")),
+        (6, _RECENT, Decimal("68.40")),
         (7, _RECENT, None),
         (7, _SENIOR, Decimal("135.26")),
     ],
-    ids=["full_pay", "half_pay_below_inail", "over_six_years"],
+    ids=["full_pay", "full_then_half", "half_pay_below_inail", "over_six_years"],
 )
 def test_the_top_up_of_the_inail(
     month: int, hired: date, expected: Decimal | None
