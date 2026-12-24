@@ -39,9 +39,8 @@ def replaced_pay(
             message=(
                 f"the trasferta of the CCNL is not for {replaced.work} (role "
                 f"{replaced.role!r} in Employment.roles), who are paid instead "
-                f"{replaced.pay}. The run does not compute that pay and shows "
-                "the trasferta of the event: for such a worker state the pay as an "
-                "individual element and leave the event out"
+                f"{replaced.pay}. With the role stated the run pays that amount "
+                "every month and nothing for the event; without it, the trasferta"
             ),
             status=CalculationStatus.PROVISIONAL,
             source=replaced.provenance.location,

@@ -58,13 +58,14 @@ def allowance_increment(
     ):
         if allowance.code not in codes or allowance.code in held:
             continue
-        increment, base = _measured_on(allowance, chain, minimum, held)
+        increment, base = _measured_on(allowance, paid, chain, minimum, held)
         held[allowance.code] = money(paid * increment / base) if base else _ZERO
     return sum(held.values(), _ZERO)
 
 
 def _measured_on(
     allowance: Allowance,
+    paid: Decimal,
     chain: MonthlyPayChain,
     minimum: Decimal,
     held: dict[str, Decimal],
@@ -74,7 +75,8 @@ def _measured_on(
     An allowance with tables of its own (Commercio, 5% of the minimo by
     level) is on the minimo alone; one with a rate also on the elements its
     percentage counts and, where it says so, on the seniority, which holds no
-    increment.
+    increment.  A rate that leaves out a fixed part of the minimo bears whole
+    on the increment.
 
     Returns:
         The two amounts.
@@ -88,4 +90,6 @@ def _measured_on(
             base += value
     if allowance.percentage_include_seniority:
         base += chain.seniority
+    if allowance.percentage_leaves_out is not None:
+        return increment * allowance.percentage_rate, paid
     return increment, base

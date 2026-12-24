@@ -15,6 +15,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.events import NightShiftEvent, OvertimeEvent, OvertimeKind
+from ccnl_engine.leave.types import LeaveBucket
 from tests.knowledge.ccnl_engine.confapi_cases import run
 from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
 
@@ -50,6 +51,19 @@ def test_ten_hours_of_a_part_time(
     )
 
     assert paid(run(9, event, week=(20, 40)), "_evt0") == Decimal(amount)
+
+
+def test_the_month_of_a_part_time() -> None:
+    """P. 33: half of each element at 20 hours of 40, and of the permits.
+
+    2,245.87 / 2 = 1,122.94, 29.64 / 2 = 14.82, 10.33 / 2 = 5.17: 1,142.93.
+    """
+    result = run(9, week=(20, 40))
+    balances = result.closing_state.accrual.leave.balances
+    (permits,) = (b for b in balances if b.bucket is LeaveBucket.ROL)
+
+    assert result.period_gross == Decimal("1142.93")
+    assert permits.accrued_twelfths == 52
 
 
 def test_what_enters_the_tfr() -> None:
