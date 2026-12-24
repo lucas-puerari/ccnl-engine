@@ -46,10 +46,16 @@
         "quote": "i redditi assoggettati a tassazione con l'imposta sostitutiva non concorrono alla formazione del reddito complessivo e, pertanto, non rilevano ai fini della determinazione delle detrazioni a esso commisurate"
       },
       {
-        "amount": "-2.11",
+        "amount": "-1.83",
         "document": "D.Lgs. 148/2015, art. 23 c. 1-bis",
         "page": "art. 23",
         "quote": "nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore"
+      },
+      {
+        "amount": "-0.28",
+        "document": "D.Lgs. 148/2015, art. 29 c. 8",
+        "page": "art. 29",
+        "quote": "allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti"
       }
     ],
     "net": [
@@ -60,10 +66,16 @@
         "quote": "i redditi assoggettati a tassazione con l'imposta sostitutiva non concorrono alla formazione del reddito complessivo e, pertanto, non rilevano ai fini della determinazione delle detrazioni a esso commisurate"
       },
       {
-        "amount": "-4.15",
+        "amount": "-3.59",
         "document": "D.Lgs. 148/2015, art. 23 c. 1-bis",
         "page": "art. 23",
         "quote": "nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore"
+      },
+      {
+        "amount": "-0.56",
+        "document": "D.Lgs. 148/2015, art. 29 c. 8",
+        "page": "art. 29",
+        "quote": "allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti"
       }
     ]
   }
