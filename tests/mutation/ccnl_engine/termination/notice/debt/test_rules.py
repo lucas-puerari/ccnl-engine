@@ -23,7 +23,10 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employment.period.inputs import TerminationCause
+from ccnl_engine.events import NoticeIndemnityEvent, SicknessEpisode
+from tests.knowledge.ccnl_engine.confapi_cases import run
 from tests.knowledge.ccnl_engine.termination.builders import Leaver, terminate
 
 _ACT = date(2026, 3, 10)
@@ -81,3 +84,46 @@ def test_the_debt_holds_the_ratei_where_the_clause_names_them() -> None:
     assert work is not None
     assert work.notice is not None
     assert not work.notice.worker_debt_without_ratei
+
+
+@pytest.mark.census("metalmeccanico-confapi")
+def test_the_other_reading_of_the_suspension() -> None:
+    """Confapi level 5, 45 days: 15 unworked, 1238.16; with 11 sick, 2146.15."""
+    ended = date(2026, 9, 30)
+    result = run(
+        9,
+        NoticeIndemnityEvent(date(2026, 8, 31)),
+        SicknessEpisode("s", date(2026, 9, 10), date(2026, 9, 20)),
+        ended=ended,
+        ended_by=TerminationCause.RESIGNATION,
+    )
+    (issue,) = [
+        i for i in result.issues if i.code == "notice_resignation_suspension_reading"
+    ]
+
+    assert issue.capability == "termination_notice"
+    assert issue.message == (
+        "the CCNL says that days not worked suspend the notice, without saying "
+        "that it is of a dismissal alone: read for a resignation too, the worker "
+        "would owe 2146.15 for 26 unworked days. The amounts shown do not suspend "
+        "it: 1238.16 for 15 days"
+    )
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.cause is IssueCause.RULE
+    assert issue.blocks is False
+    assert issue.source is not None
+
+
+@pytest.mark.census("metalmeccanico-confapi")
+def test_no_absence_no_other_reading() -> None:
+    """The same resignation without a sickness: one debt, one reading."""
+    result = run(
+        9,
+        NoticeIndemnityEvent(date(2026, 8, 31)),
+        ended=date(2026, 9, 30),
+        ended_by=TerminationCause.RESIGNATION,
+    )
+    codes = [i.code for i in result.issues]
+
+    assert "notice_owed_by_worker" in codes
+    assert "notice_resignation_suspension_reading" not in codes

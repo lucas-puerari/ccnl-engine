@@ -110,8 +110,8 @@ def test_an_unstated_probation_is_asked_for() -> None:
 
 @pytest.mark.census("autoscuole-unasca")
 def test_nothing_is_withheld_later_for_an_injury_in_the_probation() -> None:
-    """The parts of the 13th, 14th and ferie are asked for past the trial alone."""
-    parts = {"inail_extra_months_pay", "inail_ferie_pay"}
+    """The ferie of the INAIL base are asked for past the trial alone."""
+    parts = {"inail_ferie_pay"}
     within, past = (_june(date(2026, 6, day)) for day in (30, 9))
 
     assert parts.isdisjoint(i.fact for i in within.issues)

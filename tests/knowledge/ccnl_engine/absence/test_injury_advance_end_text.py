@@ -18,7 +18,9 @@ Two clauses give it no end:
 - Farmacie municipalizzate (PDF 31dbf30a09f9, p. 25), art. 32 c. 9: "Le
   prestazioni economiche a carico dell'INAIL saranno anticipate dalle aziende".
 
-Injury of 9 January 2026, worker hired on 1 January 2024.
+Injury of 9 January 2026, worker hired on 1 January 2024. The INAIL daily
+base gains x 14 / 12 for Energia and Farmacie, or x 13 / 12 for
+Metalmeccanica and Gomma. The advance still ends on the same day.
 """
 
 from __future__ import annotations
@@ -95,16 +97,16 @@ def _advance(
             "4-1",
             _IMPIEGATO,
             date(2026, 8, 31),
-            ("2448.02", "710.72", "9"),
-            "2369.05",
+            ("2856.03", "829.17", "9"),
+            "2763.90",
         ),
         (
             "metalmeccanico-federmeccanica",
             "C3",
             _OPERAIO,
             date(2026, 7, 31),
-            ("2007.90", "712.48", "11"),
-            "2007.90",
+            ("2175.22", "771.85", "11"),
+            "2175.22",
         ),
         (
             "autoscuole-unasca",
@@ -126,9 +128,9 @@ def test_the_advance_ends_with_the_treatment(
 ) -> None:
     """The month it ends holds its days alone, the next one nothing.
 
-    Energia: seven months to 9 August, 2,448.02 x 9 / 31.  Metalmeccanica: 183
-    days to 11 July, 2,007.90 x 11 / 31.  Autoscuole: eight months to
-    9 September, 1,346.31 x 9 / 30.
+    Energia: seven months to 9 August, 2,856.03 x 9 / 31 = 829.17.
+    Metalmeccanica: 183 days to 11 July, 2,007.90 x 13 / 12 x 11 / 31 = 771.85.
+    Autoscuole: eight months to 9 September, 1,346.31 x 9 / 30.
     """
     assert _advance(ccnl_id, level, category, last) == ending
     following = date(2026, 9, 30) if last.month == 8 else date(2026, last.month + 1, 31)
@@ -136,11 +138,14 @@ def test_the_advance_ends_with_the_treatment(
 
 
 def test_two_clauses_carry_it_on() -> None:
-    """Gomma after three months, the 9th of April, and Farmacie to December."""
+    """Gomma after 9 April: 1,823.32 x 13 / 12 = 1,975.26 in May.
+
+    Farmacie advances INAIL through December and into January.
+    """
     may = _advance(
         "gomma-plastica-federazione-gomma-plastica", "F", _OPERAIO, date(2026, 5, 31)
     )
-    assert may == ("1823.32", "1823.32", "31")
+    assert may == ("1975.26", "1975.26", "31")
     january = _advance(
         "farmacie-municipalizzate-assofarm", "1", _IMPIEGATO, date(2027, 1, 31)
     )

@@ -41,6 +41,9 @@ class PieceworkRules(BaseModel):
         minimum: Share of the hourly minimo owed at every level; ``None``
             when it goes by level.
         minimum_by_level: That share by level; a level outside it has none.
+        minimum_by_role: The shares by level of the workers with a role
+            (``Employment.roles``), in place of ``minimum_by_level`` (Confapi
+            art. 37 point 2: the table of the goldsmiths' firms).
         guarantees: Shares of an average profit, by the kind of the hours
             (``PieceworkEvent.guarantee``).
         apprentices: Whether an apprentice may be paid by piecework.
@@ -56,6 +59,9 @@ class PieceworkRules(BaseModel):
 
     minimum: TimeSeries | None = None
     minimum_by_level: Mapping[str, TimeSeries] = Field(default_factory=dict)
+    minimum_by_role: Mapping[str, Mapping[str, TimeSeries]] = Field(
+        default_factory=dict
+    )
     guarantees: Mapping[str, PieceworkGuarantee] = Field(default_factory=dict)
     apprentices: bool = True
     premium_role: str | None = None
@@ -68,8 +74,10 @@ class PieceworkRules(BaseModel):
             raise ValueError(msg)
         return self
 
-    def minimum_of(self, level_code: str | None) -> TimeSeries | None:
-        """Return the minimum share of a level.
+    def minimum_of(
+        self, level_code: str | None, roles: frozenset[str] | None
+    ) -> TimeSeries | None:
+        """Return the minimum share of a level, for who holds ``roles``.
 
         Returns:
             The one for all, else that of ``level_code``; ``None`` when the
@@ -77,4 +85,8 @@ class PieceworkRules(BaseModel):
         """
         if self.minimum is not None:
             return self.minimum
-        return None if level_code is None else self.minimum_by_level.get(level_code)
+        if level_code is None:
+            return None
+        held = sorted(self.minimum_by_role.keys() & (roles or frozenset()))
+        table = self.minimum_by_role[held[0]] if held else self.minimum_by_level
+        return table.get(level_code)

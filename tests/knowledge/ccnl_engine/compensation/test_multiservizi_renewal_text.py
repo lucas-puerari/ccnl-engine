@@ -21,8 +21,9 @@ since May 2026 is 1,378.50; 889.21 since October 2026 is 1,413.50.  4 October
   below it with an absence leaves that minimum undetermined.
 - An operaio injured on 2 November 2026, back on the 23rd (art. 51): fourteen
   working days after the day of the injury, 1,413.50 / 22 x 14 = 899.50, are
-  all paid: 192.76 by the employer for the first three, then 522.91 by INAIL
-  and the missing 183.83 by the employer.
+  all paid: 192.76 by the employer for the first three, then 610.07 by INAIL
+  (1,413.50 / 173 x 40 / 6 x 60% x 16 x 14 / 12 for the 13th and 14th)
+  and the missing 96.67 by the employer.
 """
 
 from __future__ import annotations
@@ -176,8 +177,8 @@ def test_an_injury_is_paid_whole_until_recovery() -> None:
     paid = decision.inputs
     assert paid["deduction"] == Decimal("899.50")
     assert paid["carenza"] == Decimal("192.76")
-    assert paid["indemnity"] == Decimal("522.91")
-    assert paid["integration"] == Decimal("183.83")
+    assert paid["indemnity"] == Decimal("610.07")
+    assert paid["integration"] == Decimal("96.67")
 
 
 def test_a_maternity_leave_of_an_operaia_has_no_top_up() -> None:

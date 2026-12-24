@@ -21,8 +21,10 @@
 
 Injury of Wednesday 4 March 2026, recovered on the 13th: the day of the injury
 is worked pay, 5, 6 and 7 March are the waiting days, 8 to 13 are six calendar
-days of INAIL at 60%. By 26ths or 25ths the days are 3 and 5, by the hours of
-a five-day week 2 and 5.
+days of INAIL at 60%. The daily base includes extra months: x 14 / 12 for
+most clauses, x 13 / 12 for Chimica and Panificazione artigianato, and
+x 13.5 / 12 for Cooperative sociali. By 26ths or 25ths the days are 3 and 5,
+by the hours of a five-day week 2 and 5.
 """
 
 from __future__ import annotations
@@ -117,47 +119,64 @@ def _injury(
 def test_edilizia() -> None:
     """2,095.89 a month, 12.1150 an hour: 16 hours 193.85, 40 hours 484.60.
 
-    INAIL: 12.1150 x 40 / 6 x 60% x 6 = 290.76; 484.60 - 290.76 = 193.84.
+    INAIL: 12.1150 x 40 / 6 x 60% x 6 x 14 / 12 = 339.22;
+    484.60 - 339.22 = 145.38.
     """
-    assert _injury(_EDILIZIA) == ("193.85", "290.76", "193.84", "no")
+    assert _injury(_EDILIZIA) == ("193.85", "339.22", "145.38", "no")
 
 
 @pytest.mark.census("farmacie-municipalizzate-assofarm")
 def test_farmacie() -> None:
-    """2,109.97 / 26 = 81.153: 3 days 243.46; 5 days 405.76 - 292.71 = 113.05."""
-    assert _injury(_FARMACIE) == ("243.46", "292.71", "113.05", "yes")
+    """2,109.97 / 26 = 81.153: 3 days 243.46; 5 days 405.76 - 341.50 = 64.26.
+
+    INAIL's six calendar days: 292.71 x 14 / 12 = 341.50.
+    """
+    assert _injury(_FARMACIE) == ("243.46", "341.50", "64.26", "yes")
 
 
 @pytest.mark.census("cinema-audiovisivi-industria")
 def test_cinema() -> None:
-    """1,710.32 / 26 = 65.782: 3 days 197.34; 5 days 328.91 - 237.27 = 91.64."""
+    """1,710.32 / 26 = 65.782: 3 days 197.34; 5 days 328.91 - 276.81 = 52.10.
+
+    INAIL's six calendar days: 237.27 x 14 / 12 = 276.81.
+    """
     paid = _injury("cinema-audiovisivi-industria")
-    assert paid == ("197.34", "237.27", "91.64", "no")
+    assert paid == ("197.34", "276.81", "52.10", "no")
 
 
 def test_chimica() -> None:
-    """2,033.35 / 25 = 81.334: 3 days 244.00; 5 days 406.67 - 278.86 = 127.81."""
-    assert _injury(_CHIMICA) == ("244.00", "278.86", "127.81", "no")
+    """2,033.35 / 25 = 81.334: 3 days 244.00; 5 days 406.67 - 302.10 = 104.57.
+
+    INAIL's six calendar days: 278.86 x 13 / 12 = 302.10.
+    """
+    assert _injury(_CHIMICA) == ("244.00", "302.10", "104.57", "no")
 
 
 def test_panificazione_artigianato() -> None:
     """1,883.17 / 26 = 72.430: 3 days 217.29; 5 days 362.15 less the INAIL net.
 
-    261.25 paid net stand for 261.25 / 0.9081 = 287.69 gross: 74.46.
+    INAIL's six days: 261.25 x 13 / 12 = 283.02 paid net. That stands for
+    283.02 / 0.9081 = 311.66 gross: 362.15 - 311.66 = 50.49.
     """
     paid = _injury("panificazione-artigianato-confartigianato")
-    assert paid == ("217.29", "261.25", "74.46", "no")
+    assert paid == ("217.29", "283.02", "50.49", "no")
 
 
 def test_recapito() -> None:
-    """1,577.92 / 26 = 60.689: 3 days 182.07; 5 days 303.45 - 218.90 = 84.55."""
-    assert _injury(_RECAPITO) == ("182.07", "218.90", "84.55", "no")
+    """1,577.92 / 26 = 60.689: 3 days 182.07; 5 days 303.45 - 255.39 = 48.06.
+
+    INAIL's six calendar days: 218.90 x 14 / 12 = 255.39.
+    """
+    assert _injury(_RECAPITO) == ("182.07", "255.39", "48.06", "no")
 
 
 @pytest.mark.census("panificazione-assipan")
 def test_assipan() -> None:
-    """The law alone: 60% of 3 x 2,000.35 / 26 = 138.49, no top-up."""
-    assert _injury("panificazione-assipan") == ("138.49", "277.51", "0", "no")
+    """The law alone: 60% of 3 x 2,000.35 / 26 = 138.49, no top-up.
+
+    INAIL's six calendar days: 277.51 x 14 / 12 = 323.76.
+    """
+    assert _injury("panificazione-assipan") == ("138.49", "323.76", "0", "no")
 
 
 @pytest.mark.parametrize(
@@ -173,14 +192,14 @@ def test_the_law_alone_in_the_probation(ccnl_id: str, waiting: str) -> None:
 @pytest.mark.parametrize(
     ("ccnl_id", "hired", "last", "integration"),
     [
-        # 1 to 9 July in full, 7 days 678.44 less 9 of INAIL at 75% 545.17;
-        # the half pay from the 10th is below INAIL's 75%.
-        (_EDILIZIA, _HIRED, date(2026, 7, 28), "133.27"),
-        # Over six years three quarters from the 10th: 13 days 957.98 against
-        # 1,166.77 of INAIL, not set against the 135.10 of the full pay.
-        (_EDILIZIA, _SEVEN_YEARS, date(2026, 7, 28), "135.10"),
-        # 1 to 9 July, 8 days of 26ths 649.22 less 548.84 of INAIL.
-        (_FARMACIE, _HIRED, date(2026, 7, 28), "100.38"),
+        # 1 to 9 July in full, 7 days 678.44 less 9 of INAIL at 75%:
+        # 545.17 x 14 / 12 = 636.04. Half pay from the 10th is below INAIL.
+        (_EDILIZIA, _HIRED, date(2026, 7, 28), "42.40"),
+        # Over six years, 13 days at three quarters give 957.98, below INAIL.
+        # The full band, 2,124.75 a month: 687.78 less 644.79 = 42.99.
+        (_EDILIZIA, _SEVEN_YEARS, date(2026, 7, 28), "42.99"),
+        # 1 to 9 July: 8 days of 26ths, 649.22 less 548.84 x 14 / 12.
+        (_FARMACIE, _HIRED, date(2026, 7, 28), "8.91"),
     ],
 )
 def test_the_full_pay_ends_after_six_months(
@@ -195,11 +214,11 @@ def test_the_full_pay_ends_after_six_months(
     ("hired", "last", "integration"),
     [
         # 1 to 10 April, the 82nd to the 91st day: 9 days of 25ths 732.01 less
-        # 77.461 x (9 x 60% + 75%) = 476.38 of INAIL.
-        (_HIRED, date(2026, 4, 28), "255.63"),
+        # 77.461 x (9 x 60% + 75%) x 13 / 12 = 516.08 of INAIL.
+        (_HIRED, date(2026, 4, 28), "215.93"),
         # Over six years to 8 May, the 119th day: 2,072.08 a month, 7 days
-        # 580.18 less 78.936 x 75% x 8 = 473.62.
-        (_SEVEN_YEARS, date(2026, 5, 28), "106.56"),
+        # 580.18 less 78.936 x 75% x 8 x 13 / 12 = 513.08.
+        (_SEVEN_YEARS, date(2026, 5, 28), "67.09"),
     ],
 )
 def test_the_working_days_of_chimica(hired: date, last: date, integration: str) -> None:
@@ -210,13 +229,14 @@ def test_the_working_days_of_chimica(hired: date, last: date, integration: str) 
 
 @pytest.mark.census("cooperative-sociali")
 def test_the_last_day_of_cooperative_sociali() -> None:
-    """Injury of 4 January: 3 July is the 180th day, topped up by 14.95.
+    """Injury of 4 January: 3 July is day 180, topped up by 9.39.
 
-    A day is 59.43, INAIL pays 75% of its own daily base: 178.29 less
-    1,545.21 / 165 x 38 / 6 x 0.75 x 3 = 133.45.
+    A day is 59.43. For three days INAIL pays
+    1,545.21 / 165 x 38 / 6 x 0.75 x 3 x 13.5 / 12 = 150.13.
+    The target of 178.29 less 150.13 leaves 28.16 for three days.
     """
     paid = [
         _injury("cooperative-sociali", WorkInjuryEvent(date(2026, 1, 4), last))[2]
         for last in (date(2026, 7, 2), date(2026, 7, 3), date(2026, 7, 4))
     ]
-    assert paid == ["29.89", "44.84", "44.84"]
+    assert paid == ["18.77", "28.16", "28.16"]

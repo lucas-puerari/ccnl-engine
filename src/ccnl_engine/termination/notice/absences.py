@@ -24,27 +24,46 @@ from ccnl_engine.termination.notice.types import NoticeAbsence
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.employment.period.inputs import TerminationCause
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.termination.notice.models import NoticeRules
 
-__all__ = ["notice_absences", "suspended"]
+__all__ = ["notice_absences", "open_absences", "suspended"]
 
 _DAY = timedelta(days=1)
 
 
 def notice_absences(
-    ctx: RunContext, rules: NoticeRules | None, ended_by: TerminationCause | None
+    ctx: RunContext, rules: NoticeRules | None
 ) -> tuple[tuple[date, date], ...]:
     """Return the absences that suspend the notice of the run.
 
     Returns:
         The first and last day of each documented sickness, work injury,
-        ferie and unpaid absence the CCNL says suspends the notice of
-        ``ended_by``; none otherwise.
+        ferie and unpaid absence the CCNL says suspends the notice of the
+        way the employment ends; none otherwise.
     """
+    period = ctx.request.employment_period
+    ended_by = None if period is None else period.ended_by
     if rules is None or ended_by not in rules.suspended_on:
         return ()
+    return _documented(ctx, rules)
+
+
+def open_absences(
+    ctx: RunContext, rules: NoticeRules | None
+) -> tuple[tuple[date, date], ...]:
+    """Return the absences that may suspend the notice of a resignation.
+
+    Returns:
+        Those the CCNL names, when its clause leaves open whether it is of a
+        resignation too; none otherwise.
+    """
+    if rules is None or not rules.open_on_resignation:
+        return ()
+    return _documented(ctx, rules)
+
+
+def _documented(ctx: RunContext, rules: NoticeRules) -> tuple[tuple[date, date], ...]:
     spans: set[tuple[date, date]] = set()
     if NoticeAbsence.SICKNESS in rules.suspended_by:
         episodes = {e.episode_id: e for e in ctx.opening.accrual.sickness_episodes}

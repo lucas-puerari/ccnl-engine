@@ -20,11 +20,12 @@ days of full pay: 1,717.04 + 1,500 = 3,217.04, half 1,608.52, less the INPS
 66.66% of 1,717.04, 1,144.58, which has its own 180 days in 2026: 463.94.
 Nothing without the diaria, the half pay being below the INPS.
 
-Injured on 9 January 2026, the INAIL day 68.1365.  Average 1,000: January, two
-waiting days 2,217.04 x 2 / 26 = 170.54 (132.08 without); March, 2,217.04 less
-60% of 31 days, 1,267.34 = 949.70 (449.70 without).  Average 3,000, July at half
-pay: 3,217.04 / 2 = 1,608.52 less 75% of 31 days, 1,584.17 = 24.35 (nothing
-without).
+Injured on 9 January 2026, the INAIL day is 68.1365 x 14 / 12 for the 13th
+and 14th, without rounding it. Average 1,000: January, two waiting days
+2,217.04 x 2 / 26 = 170.54 (132.08 without); March, 60% of 31 days is
+1,478.56. The top-up is 2,217.04 - 1,478.56 = 738.48 (238.48 without).
+Average 3,000, July at half pay: 3,217.04 / 2 = 1,608.52 is below INAIL's
+75% of 31 days, 1,848.20, so there is no top-up.
 """
 
 from __future__ import annotations
@@ -131,10 +132,10 @@ def test_a_sickness_at_half_pay(average: int, expected: str | None) -> None:
     [
         (1, 0, "crnz", "132.08"),
         (1, 1000, "crnz", "170.54"),
-        (3, 0, "intg", "449.70"),
-        (3, 1000, "intg", "949.70"),
+        (3, 0, "intg", "238.48"),
+        (3, 1000, "intg", "738.48"),
         (7, 1000, "intg", None),
-        (7, 3000, "intg", "24.35"),
+        (7, 3000, "intg", None),
     ],
 )
 def test_an_injury(month: int, average: int, line: str, expected: str | None) -> None:

@@ -18,8 +18,8 @@
 
 Injury of Wednesday 4 March, recovered on the 13th; no full-time week stated.
 After the day of the injury and three waiting days, INAIL pays six calendar
-days at 60%: month / divisor x week / 6 x 0.60 x 6 = month / divisor x week
-x 0.60.
+days at 60%: month / divisor x week / 6 x 0.60 x 6 x (12 + n) / 12,
+where n is the CCNL's extra months (13th and, where due, 14th).
 """
 
 from __future__ import annotations
@@ -123,27 +123,30 @@ def _overtime(ccnl_id: str, level: str, week: int | None = None) -> Decimal:
 
 @pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 def test_anaste() -> None:
-    """Level 4: 1,562.10 / 164 x 38 x 0.60 = 217.17 (40 hours: 228.60)."""
+    """Level 4: 1,562.10 / 164 x 38 x 0.60 x 13 / 12 = 235.27."""
     ccnl_id = "istituzioni-servizi-socio-assistenziali-anaste"
-    assert _inail(ccnl_id, "4") == Decimal("217.17")
+    assert _inail(ccnl_id, "4") == Decimal("235.27")
 
 
 @pytest.mark.census("cooperative-sociali")
 def test_cooperative_sociali() -> None:
-    """C1 with a scatto: 1,563.80 / 165 x 38 x 0.60 = 216.09 (40: 227.46)."""
-    assert _inail("cooperative-sociali", "C1") == Decimal("216.09")
+    """C1 with a scatto: 1,563.80 / 165 x 38 x 0.60 x 13.5 / 12 = 243.10."""
+    assert _inail("cooperative-sociali", "C1") == Decimal("243.10")
 
 
 @pytest.mark.census("elettrico-elettricita-futura")
 def test_elettrico() -> None:
-    """BS: 2,584.73 / 168.60 x 38 x 0.60 = 349.53."""
-    assert _inail(_ELETTRICO, "BS") == Decimal("349.53")
+    """BS: 2,584.73 / 168.60 x 38 x 0.60 x 14 / 12 = 407.79."""
+    assert _inail(_ELETTRICO, "BS") == Decimal("407.79")
 
 
 @pytest.mark.census("elettrico-elettricita-futura")
 def test_elettrico_shift_week() -> None:
-    """A turnista states 40 hours: x 40 = 367.93, and the hour is the same."""
-    assert _inail(_ELETTRICO, "BS", week=40) == Decimal("367.93")
+    """A turnista states 40 hours, the hour is unchanged.
+
+    2,584.70 / 168.60 x 40 x 0.60 x 14 / 12 = 429.25.
+    """
+    assert _inail(_ELETTRICO, "BS", week=40) == Decimal("429.25")
     hour = _overtime(_ELETTRICO, "BS")
     assert hour == _overtime(_ELETTRICO, "BS", week=40) == Decimal("22.90")
 
@@ -164,53 +167,53 @@ def test_logistica_travelling() -> None:
 
 @pytest.mark.census("poste-italiane-k700")
 def test_poste() -> None:
-    """C: 1,906.45 / 156 x 36 x 0.60 = 263.97 (40: 293.30)."""
-    assert _inail("poste-italiane-k700", "C") == Decimal("263.97")
+    """C: 1,906.42 / 156 x 36 x 0.60 x 14 / 12 = 307.96."""
+    assert _inail("poste-italiane-k700", "C") == Decimal("307.96")
 
 
 @pytest.mark.census("organizzazioni-allevatori-aia")
 def test_allevatori() -> None:
-    """Level 2/3: 1,936.71 / 164.67 x 38 x 0.60 = 268.16 (40: 282.27)."""
-    assert _inail("organizzazioni-allevatori-aia", "2/3") == Decimal("268.16")
+    """Level 2/3: 1,936.71 / 164.67 x 38 x 0.60 x 14 / 12 = 312.85."""
+    assert _inail("organizzazioni-allevatori-aia", "2/3") == Decimal("312.85")
 
 
 @pytest.mark.census("rsa-aiop")
 def test_rsa_aiop() -> None:
-    """C in 2027: 1,533.38 / 165 x 38 x 0.60 = 211.89.
+    """C in 2027: 1,533.38 / 165 x 38 x 0.60 x 13 / 12 = 229.54.
 
     In March 2026 the divisor is still 173, of 40 hours: 1,419.80 / 173 x 40
-    x 0.60 = 196.97.
+    x 0.60 x 13 / 12 = 213.38.
     """
-    assert _inail("rsa-aiop", "C", year=2027) == Decimal("211.89")
-    assert _inail("rsa-aiop", "C") == Decimal("196.97")
+    assert _inail("rsa-aiop", "C", year=2027) == Decimal("229.54")
+    assert _inail("rsa-aiop", "C") == Decimal("213.38")
 
 
 @pytest.mark.census("uneba-uneba")
 def test_uneba() -> None:
-    """Level 4: 1,493.89 / 164 x 38 x 0.60 = 207.69 (40: 218.62)."""
-    assert _inail("uneba-uneba", "4") == Decimal("207.69")
+    """Level 4: 1,493.89 / 164 x 38 x 0.60 x 14 / 12 = 242.30."""
+    assert _inail("uneba-uneba", "4") == Decimal("242.30")
 
 
 @pytest.mark.census("sanita-privata-aiop-aris")
 def test_aiop_aris_36_hours() -> None:
-    """B: 1,579.86 / 156 x 36 x 0.60 = 218.75; the hour x 1.20 = 12.15.
+    """B: 1,579.86 / 156 x 36 x 0.60 x 13 / 12 = 236.98; the hour x 1.20 = 12.15.
 
     Who states 38 hours divides by 164.58: 1,579.86 / 164.58 x 1.20 = 11.52.
     Another week, which the text does not have, keeps 156.
     """
-    assert _inail(_AIOP_ARIS, "B") == Decimal("218.75")
+    assert _inail(_AIOP_ARIS, "B") == Decimal("236.98")
     hours = [_overtime(_AIOP_ARIS, "B", week) for week in (None, 36, 40, 38)]
     assert hours == [Decimal("12.15")] * 3 + [Decimal("11.52")]
 
 
 @pytest.mark.census("sanita-privata-aiop-aris")
 def test_aiop_aris_38_hours() -> None:
-    """E: 2,410.22 / 164.58 x 38 x 0.60 = 333.90; the hour x 1.20 = 17.57.
+    """E: 2,410.22 / 164.58 x 38 x 0.60 x 13 / 12 = 361.72; the hour x 1.20 = 17.57.
 
     Over 156 the hour was 18.54, still that of who states 36 hours.  D4 has
     38 hours, DS3 above it 36: 2,209.98 and 2,345.38 a month.
     """
-    assert _inail(_AIOP_ARIS, "E") == Decimal("333.90")
+    assert _inail(_AIOP_ARIS, "E") == Decimal("361.72")
     hours = [_overtime(_AIOP_ARIS, "E", week) for week in (None, 38, 36)]
     assert hours == [Decimal("17.57"), Decimal("17.57"), Decimal("18.54")]
     assert _overtime(_AIOP_ARIS, "D4") == Decimal("16.11")

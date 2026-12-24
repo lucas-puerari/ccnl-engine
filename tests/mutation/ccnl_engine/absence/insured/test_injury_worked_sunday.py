@@ -2,9 +2,10 @@
 
 Turismo Federalberghi level 4, 1,695.69 a month, hurt on 26 October 2026 to 10
 November.  Art. 127 c. 4 pays a holiday in the injury whole: the INAIL gives
-39.43 a day, so the employer adds 65.22 - 39.43 = 25.79.  For a rest on Sunday
-that is the 4th alone; for a rest on Monday, 1 November is a day of work too and
-the employer adds 51.57.
+1,695.69 / 172 x 40 / 6 x 60% x 14 / 12 for the 13th and 14th, or 46.01
+a day. The employer adds 65.22 - 46.01 = 19.21. For a rest on Sunday that is
+the 4th alone; for a rest on Monday, 1 November is a day of work too and the
+employer adds 38.43, rounding the two-day INAIL share once.
 """
 
 from __future__ import annotations
@@ -39,8 +40,8 @@ _HIRED = date(2025, 1, 1)
 @pytest.mark.parametrize(
     ("ccnl_id", "level", "rest", "top_up"),
     [
-        ("turismo-federalberghi", "4", Weekday.SUNDAY, ["25.79"]),
-        ("turismo-federalberghi", "4", Weekday.MONDAY, ["51.57"]),
+        ("turismo-federalberghi", "4", Weekday.SUNDAY, ["19.21"]),
+        ("turismo-federalberghi", "4", Weekday.MONDAY, ["38.43"]),
         ("laterizi-industria-f021", "C", Weekday.MONDAY, []),
     ],
     ids=["rest-on-sunday", "rest-on-monday", "no-injury-clause"],

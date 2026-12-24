@@ -62,6 +62,14 @@ part time (`Employment.work_pattern`) posts no monthly pay either: reason
 `month_worked=false`.
 Extra-month runs follow the accrual rule below.
 
+A month whose hours or level change on a day other than the first pays each
+stretch for its payable days. What is due at the end of the employment (the
+leave left, the notice) takes the pay of the last stretch, and a holiday on a
+Sunday the pay in force on its day, never the mean of the month. Two
+exceptions for the ferie: those left after a lower pay keep the mean, unless
+the CCNL values them at the hours they matured at (Logistica art. 56), and
+those taken beyond the accrual are withheld at the lowest pay of the month.
+
 A CCNL whose data define no daily quota (no `absence_rules`, or `by_hourly`
 without `daily_hours` or an hourly divisor in force) never pays the month in
 full: the run posts no pay, the `base_salary` decision is `provisional` with
