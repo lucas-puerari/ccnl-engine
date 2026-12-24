@@ -676,11 +676,13 @@
         "section": "Art. 30"
       },
       "discriminant": "apprentice_it",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.sickness_rules.cumulation.bands[0] (repo/src/ccnl_engine/sickness/variant/rules.py)",
+      "rule": "work_rules.apprentice_sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.sickness_rules.cumulation.bands[0]: general sickness band has 180 full-pay days but 365 comporto days, not the apprentice-specific 15 months; add apprentice_sickness_rules and a CCNL-specific apprentice pay/comporto test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_an_apprentice_has_fifteen_months"
+      ],
+      "remediation": "Recheck 456 days of comporto and the whole pay to day 180."
     },
     {
       "id": "sickness_cumulation_36_months",
@@ -691,11 +693,13 @@
         "section": "Malattia e infortunio"
       },
       "discriminant": "cumulation_36_months",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.sickness_rules.cumulation.window_years (repo/src/ccnl_engine/sickness/integration/cumulation.py)",
+      "rule": "work_rules.sickness_rules.cumulation.window_years",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.sickness_rules.cumulation.window_years; bundle work_rules.sickness_rules.cumulation.window_years=3; collect exact rolling-window test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]"
+      ],
+      "remediation": "Recheck the 36 months before each day."
     },
     {
       "id": "sickness_during_notice",
@@ -721,11 +725,15 @@
         "section": "Malattia e infortunio"
       },
       "discriminant": "excluded_episodes",
-      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "rule": "work_rules.sickness_rules.cumulation.excluded_from_counts",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value or wired CCNL engine path: Exclude hospital, life-saving therapies and up to 90 days of long continuous sickness. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[one-long-illness]",
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]",
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[in-hospital]"
+      ],
+      "remediation": "Recheck 90 days left out of the absences over a month, and the hospital stays."
     },
     {
       "id": "sickness_fixed_term",
@@ -736,11 +744,13 @@
         "section": "Art. 26"
       },
       "discriminant": "fixed_term",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.sickness_rules.cumulation.bands[0] (repo/src/ccnl_engine/sickness/variant/rules.py)",
+      "rule": "work_rules.sickness_rules.cumulation.fixed_term_comporto_share",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.sickness_rules.cumulation.bands[0]: general 180/365-day sickness band is read for employment, but no fixed-term-specific cap/INPS entitlement is in this bundle; encode limits and collect a CCNL-specific fixed-term calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_a_fixed_term_keeps_the_job_a_quarter_of_the_contract"
+      ],
+      "remediation": "Recheck a quarter of the contract, in months of 30 days. The other end of the pay, the day INPS stops, is declared as not read."
     },
     {
       "id": "sickness_net_180_then_50",
@@ -751,11 +761,14 @@
         "section": "Malattia e infortunio"
       },
       "discriminant": "net_180_then_50",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.sickness_rules.cumulation.bands[0]; work_rules.sickness_rules.net_basis (repo/src/ccnl_engine/sickness/services.py)",
+      "rule": "work_rules.sickness_rules.cumulation.bands[0]",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.sickness_rules.cumulation.bands[0]; work_rules.sickness_rules.net_basis; bundle work_rules.sickness_rules 100% first 180, 50% thereafter, net_basis=true; verify with collected case including INPS and exclusions. Collect a CCNL-specific clause calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[one-long-illness]",
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]"
+      ],
+      "remediation": "Recheck the whole pay to day 180 counted, then half."
     },
     {
       "id": "sickness_short_events",
@@ -766,11 +779,13 @@
         "section": "Malattia e infortunio"
       },
       "discriminant": "short_events",
-      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "rule": "work_rules.sickness_rules.cumulation.short_doubled",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value or wired CCNL engine path: Count short sickness events twice after fourth eligible event. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_sickness_text.py::test_the_days_that_count_set_the_pay[short-absences]"
+      ],
+      "remediation": "Recheck that the fifth absence of at most three days in 36 months counts twice."
     },
     {
       "id": "sickness_vertical_part_time",

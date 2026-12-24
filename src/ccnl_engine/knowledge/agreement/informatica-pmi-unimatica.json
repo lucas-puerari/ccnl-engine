@@ -360,6 +360,43 @@
         "rechecks": [
           "2026-12-24-ai-unimatica-pay-clauses"
         ]
+      },
+      {
+        "id": "2026-12-24-ai-unimatica-sickness",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Sickness of the signed agreement of 9 July 2018 (PDF pp. 21, 40, 75, 76), on the page images, the struck words left out: counts, pay, fixed-term workers and apprentices.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.apprentice_sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+            "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          }
+        ],
+        "findings": [
+          "The counts held every sick day: hospital stays, therapies and up to 90 days of the absences over a month are now left out, and the short absences count twice from the fifth.",
+          "A fixed-term worker had the comporto of a permanent one: it is a quarter of the contract.",
+          "An apprentice had 12 months of comporto: art. 30 gives 15.",
+          "The rules cited the printed edition of 2021: they now cite the signed text, which has the same words."
+        ]
       }
     ]
   },
@@ -2136,7 +2173,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "6590f8e061d3e606b85324e8f96ebc31835bdcb398c71b910da5c1e50a591c22",
+    "source_hash": "116b051b2b3196045ed47930d80e04e992c8fdaf8b7a04d4655fe9c6801bfa11",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3016,36 +3053,133 @@
             "full_pay_days": 180,
             "comporto_days": 365
           }
-        ]
+        ],
+        "reduced_uncovered_only": true,
+        "hospital_excluded_from_counts": true,
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "serious_after_days": 30,
+          "any_illness": true,
+          "serious_max_days": 90,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "75-76",
+              "section": "Malattia e infortunio non sul lavoro - Trattamento economico",
+              "quote": "Nel computo dei limiti della conservazione del posto e del trattamento economico come sopra definiti non saranno conteggiate: - le assenze dovute a ricovero ospedaliero, compreso il day hospital; - le terapie salvavita; - i periodi di assenza continuativa superiori ad un mese, entro il limite complessivo di 90 giorni."
+            },
+            "transformation": "Both counts leave out the hospital stays, the stated therapy days and the first 90 days, over the window, of the absences longer than 30 days, whatever the illness: the clause does not ask for a serious one. A single illness has so the whole pay for 270 days and the job for 455.",
+            "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:40Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:40Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-sickness"
+            }
+          }
+        },
+        "short_doubled": {
+          "max_days": 3,
+          "exempt_events": 4,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "76",
+              "section": "Malattia e infortunio non sul lavoro - Trattamento economico",
+              "quote": "I periodi di assenza non superiori a 3 giorni vengono computati in misura doppia ai fini del raggiungimento dei limiti del periodo di comporto e del trattamento economico. Sono fatti salvi i primi 4 eventi nell'ambito del periodo di comporto. Ai fini di cui sopra non vengono considerate le assenze dovute a ricovero ospedaliero, compreso il day hospital e a trattamenti terapeutici ricorrenti connessi a gravi documentate malattie."
+            },
+            "transformation": "The days of an absence of at most 3 calendar days count twice from the fifth such absence of the 36 months. A reading: the four events are the first four short absences, the subject of the sentence before; if they were the first four illnesses of any length, a worker with four longer ones before would have every short absence counted twice.",
+            "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:40Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:40Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-sickness"
+            }
+          }
+        },
+        "fixed_term_comporto_share": {
+          "divisor": 4,
+          "minimum_days": 1,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "21",
+              "section": "Art. 26 - Contratto a tempo determinato, Disciplina del rapporto",
+              "quote": "In caso di malattia e infortunio non sul lavoro, la conservazione del posto per i lavoratori assunti con contratto a tempo determinato è limitata ad un periodo massimo pari ad un quarto della durata del contratto e comunque non si estende oltre la scadenza del termine apposto al contratto. L'integrazione economica a carico dell'Azienda cessa con l'esaurimento del periodo di conservazione del posto ai sensi del comma precedente ovvero con il cessare dell'indennità economica da parte dell'INPS."
+            },
+            "transformation": "A quarter of the planned months of 30 days, without a minimum: the engine needs at least one day. The pay of the firm stops with it. The other end, the day INPS stops paying, is not read: it matters only when the contract gives fewer days of INPS than its quarter.",
+            "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:40Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:40Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-sickness"
+            }
+          }
+        }
       },
       "provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-confapi-unigec-unimatica-2021-03-09",
-            "title": "CCNL 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (UNIGEC-CONFAPI, UNIMATICA-CONFAPI / SLC-CGIL, FISTEL-CISL, UILCOM-UIL), SLC-CGIL",
+            "document_id": "unimatica-ccnl-2018-cnel-90438",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
             "kind": "associazione",
-            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-            "published_on": "2021-03-09",
-            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
           },
-          "page": "113-114",
-          "section": "Art. 70 - Malattia e infortunio non sul lavoro, 3) Conservazione del posto; 4) Trattamento economico",
-          "quote": "Conservazione del posto, senza interruzione di anzianità per tutta la durata della malattia fino ad un massimo di 12 mesi; [...] L’obbligo di conservazione del posto per l’azienda cesserà ove nell’arco di 36 mesi (pari a 1095 giorni di calendario) si raggiungano i limiti precedenti anche con più malattie. [...] Corresponsione da parte dell’azienda a partire dal 1° giorno e fino al 180° giorno, di una integrazione di quanto il lavoratore percepisce, in forza di disposizioni di legge e/o di altre norme, fino a raggiungere il 100% della normale retribuzione giornaliera di fatto netta (escluso l‘eventuale compenso per lavoro straordinario); Per i successivi 6 mesi corresponsione del 50% della normale retribuzione di fatto netta come sopra definita. [...] In caso di più assenze il periodo di conservazione del posto e il trattamento economico si intendono riferiti ad un arco temporale di 36 mesi precedente ciascun giorno di assenza per malattia od infortunio non sul lavoro."
+          "page": "75",
+          "section": "Malattia e infortunio non sul lavoro - Conservazione del posto; Trattamento economico",
+          "quote": "Conservazione del posto, senza interruzione di anzianità per tutta la durata della malattia fino ad un massimo di 12 mesi; [...] Corresponsione da parte dell'azienda a partire dal 1° giorno e fino al 180° giorno, di una integrazione di quanto il lavoratore percepisce, in forza di disposizioni di legge e/o di altre norme, fino a raggiungere il 100% della normale retribuzione giornaliera di fatto netta (escluso l'eventuale compenso per lavoro straordinario); Per i successivi 6 mesi corresponsione del 50% della normale retribuzione di fatto netta come sopra definita. Tale trattamento aggiuntivo non può sommarsi all'indennità INPS e pertanto opererà esclusivamente per i periodi, all'interno dei 6 mesi successivi al primo semestre, non coperti dall'intervento economico dell'INPS. In caso di più assenze il periodo di conservazione del posto e il trattamento economico si intendono riferiti ad un arco temporale di 36 mesi precedente ciascun giorno di assenza per malattia od infortunio non sul lavoro."
         },
-        "transformation": "Art. 70 3)-4), one rule for every category: the sick days of the 36 months before each day are summed, for the comporto and the pay alike; the job is kept 12 months (365 days); the net pay is integrated to 100% from day 1 to day 180 and paid 50% for the next 6 months, only for the days INPS does not pay (the engine pays the higher of the INPS share and the CCNL rate). Stored as a cumulation of one band over a three-year window (1095 or 1096 days; the text says 1095). Read on 2026-10-31.",
+        "transformation": "One rule for every category: the sick days of the 36 months before each day are summed, for the comporto and the pay alike; the job is kept 12 months (365 days); the net pay is brought to 100% from day 1 to day 180 and to 50% for the next 6 months, on the days INPS does not pay alone. A cumulation of one band over a three-year window (1095 or 1096 days; the text says 1095).",
+        "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-31T12:00:00Z",
-          "effective_from": "2020-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-31T12:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:25:40Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:25:40Z",
           "verification_status": "verified",
-          "review_id": "2026-10-31-ai-sickness-comporto"
-        },
-        "note": "Not modelled: the hospital stays (day hospital included), the life-saving therapies and the continuous absences over a month (up to 90 days) left out of the counts; the absences of up to 3 days counted twice after the first 4 events of the comporto."
-      }
+          "review_id": "2026-12-24-ai-unimatica-sickness"
+        }
+      },
+      "after_probation": true
     },
     "sunday_holidays": {
       "holidays": [
@@ -3522,6 +3656,117 @@
           "review_id": "2026-12-24-ai-unimatica-pay-clauses"
         }
       }
+    },
+    "apprentice_sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "net_basis": true,
+      "cumulation": {
+        "window_years": 3,
+        "reset_after_days": null,
+        "reduced_integration_rate": "0.50",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 180,
+            "comporto_days": 456
+          }
+        ],
+        "reduced_uncovered_only": true,
+        "hospital_excluded_from_counts": true,
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "serious_after_days": 30,
+          "any_illness": true,
+          "serious_max_days": 90,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "75-76",
+              "section": "Malattia e infortunio non sul lavoro - Trattamento economico",
+              "quote": "Nel computo dei limiti della conservazione del posto e del trattamento economico come sopra definiti non saranno conteggiate: - le assenze dovute a ricovero ospedaliero, compreso il day hospital; - le terapie salvavita; - i periodi di assenza continuativa superiori ad un mese, entro il limite complessivo di 90 giorni."
+            },
+            "transformation": "Both counts leave out the hospital stays, the stated therapy days and the first 90 days, over the window, of the absences longer than 30 days, whatever the illness: the clause does not ask for a serious one. A single illness has so the whole pay for 270 days and the job for 455.",
+            "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:40Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:40Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-sickness"
+            }
+          }
+        },
+        "short_doubled": {
+          "max_days": 3,
+          "exempt_events": 4,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "76",
+              "section": "Malattia e infortunio non sul lavoro - Trattamento economico",
+              "quote": "I periodi di assenza non superiori a 3 giorni vengono computati in misura doppia ai fini del raggiungimento dei limiti del periodo di comporto e del trattamento economico. Sono fatti salvi i primi 4 eventi nell'ambito del periodo di comporto. Ai fini di cui sopra non vengono considerate le assenze dovute a ricovero ospedaliero, compreso il day hospital e a trattamenti terapeutici ricorrenti connessi a gravi documentate malattie."
+            },
+            "transformation": "The days of an absence of at most 3 calendar days count twice from the fifth such absence of the 36 months. A reading: the four events are the first four short absences, the subject of the sentence before; if they were the first four illnesses of any length, a worker with four longer ones before would have every short absence counted twice.",
+            "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:40Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:40Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-sickness"
+            }
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "unimatica-ccnl-2018-cnel-90438",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          "page": "40",
+          "section": "Art. 30 - Apprendistato, Malattia - Apprendisti settori grafico-editoriale, informatico-servizi innovativi",
+          "quote": "L'apprendista non in prova assente dal lavoro per malattia ha diritto alla conservazione del posto, senza interruzione di anzianità, per tutta la durata della malattia, sino ad un massimo di 15 mesi [...] L'obbligo di conservazione del posto cesserà ove nell'arco di 36 mesi (pari a 1095 gg di calendario) si raggiungano i limiti precedenti anche con più malattie. [...] il trattamento economico dovuto all'apprendista assente per malattia, corrisposto da parte dell'azienda, nell'ambito del periodo contrattuale di conservazione al posto di cui al precedente comma, a partire dal primo fino al 180° giorno [...] A decorrere dall'01.07.2013 il suddetto trattamento verrà elevato al 100%."
+        },
+        "transformation": "The apprentice keeps the job 15 months, 456 days (365 x 15 / 12), and has 100% to day 180 like the others. The counts, the 50% of the 6 months after and the net pay are those of the qualified workers: the article refers to their rules 'per tutto quanto non previsto'.",
+        "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:25:40Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:25:40Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-unimatica-sickness"
+        }
+      },
+      "after_probation": true
     }
   }
 }
