@@ -193,9 +193,10 @@ def day_base(day: date, terms: HourlyTerms, rules: AbsenceRules) -> HourlyBase:
 
     Returns:
         The pay an absence divides, of a whole month at the hours of the worker
-        for a part-timer.
+        for a part-timer; in a month whose hours change, those of the dates the
+        terms are of, the mean of the two sides for an absence across the change.
     """
-    if terms.part_time:
+    if terms.part_time or terms.hours_changes:
         terms = replace(terms, chain=terms.month_chain)
     return _pay_divided(day, terms, rules)
 
@@ -240,8 +241,7 @@ def day_limit(
         base: The pay its hours divide.
 
     Returns:
-        The quota of a day of absence (:func:`day_base`), at the hours in force on
-        its dates in a month whose hours change; ``None`` for a clause
+        The quota of a day of absence (:func:`day_base`); ``None`` for a clause
         that prices each hour, a rule without a daily divisor, an hourly minimum
         printed as such, more hours than the dates hold, and the days of a
         vertical part time, stated or shown by more hours on a date than a
@@ -252,12 +252,9 @@ def day_limit(
     if divisor is None or each or base.direct or beyond_its_dates(event):
         return None
     share = mean_share(event, terms)
-    changed = share != terms.day_share
-    part_time = share < 1 if changed else terms.part_time
+    part_time = share < 1 if terms.hours_changes else terms.part_time
     if part_time and (terms.vertical or over_an_even_day(event, terms, share)):
         return None
-    if changed:
-        return base.monthly * share / divisor
     return day_base(event.event_date, terms, rules).monthly / divisor
 
 

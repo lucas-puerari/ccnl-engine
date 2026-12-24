@@ -461,6 +461,10 @@ unpaid absences of the run together, those without `hourly_rate`:
   by analogy, the hours are deducted with no daily limit and with the non-blocking
   notice `absence_hour_without_clause`, except where the file states the hour
   (Federmeccanica and Confapi, 1/173); a whole day still needs `hourly_rate`.
+- **When the weekly hours change in the month, each date of an absence has the
+  hours in force on it**, stated in days or in hours. Commercio, 4th level, five
+  days from 13 to 17 April 2026, 20 to 40 hours on the 16th: three quotas of 34.26
+  and two of 68.53, 239.84; from 40 to 20 hours, 274.10.
 - **A clause of one quota for each day of absence comes first**
   (`quota_per_absent_day`: Commercio, Turismo Federalberghi and its small
   hotels, Pubblici esercizi and Ristorazione collettiva, Terziario and Turismo

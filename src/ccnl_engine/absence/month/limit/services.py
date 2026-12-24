@@ -41,9 +41,8 @@ def _day_of(
         hours = present(rules.daily_hours) * terms.day_share
         return hours, hours * rate
     if terms.hours_changes:
-        whole = day_quota(
-            day_base(day, replace(terms, part_time=False), rules), rules, day
-        )
+        full_time = replace(terms, part_time=False, hours_changes=())
+        whole = day_quota(day_base(day, full_time, rules), rules, day)
         return None, whole * terms.day_share
     if week is None or not terms.vertical:
         return None, day_quota(day_base(day, terms, rules), rules, day)

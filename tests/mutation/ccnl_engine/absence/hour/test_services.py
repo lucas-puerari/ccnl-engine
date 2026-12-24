@@ -246,23 +246,29 @@ def test_a_stated_pattern_holds_a_long_day_too() -> None:
 
 
 @pytest.mark.parametrize(
-    ("run", "day", "amount"),
-    [("0.5", 8, "64.62"), ("0.5", 20, "80.00"), ("1", 8, "80.00"), ("1", 20, "64.62")],
+    ("run", "day", "paid", "amount"),
+    [
+        ("0.5", 8, _FULL, "64.62"),
+        ("0.5", 20, _HALF, "80.00"),
+        ("1", 8, _HALF, "80.00"),
+        ("1", 20, _FULL, "64.62"),
+    ],
     ids=["was-full-time", "is-half-time", "was-half-time", "is-full-time"],
 )
 def test_the_day_is_of_the_hours_in_force_on_its_date(
-    run: str, day: int, amount: str
+    run: str, day: int, paid: MonthlyPayChain, amount: str
 ) -> None:
     """The hours change on the 16th: eight hours are a day at full time.
 
     At half time they are over an even day of four, whatever the run ends on.
+    The terms are those of the date, with its pay.
     """
     after = Decimal(run)
     changes = ((date(2026, 4, 1), Decimal("1.5") - after), (date(2026, 4, 16), after))
     terms = _terms(
         None,
         part_time=after < 1,
-        month_chain=_HALF if after < 1 else _FULL,
+        month_chain=paid,
         day_share=after,
         full_time_weekly_hours=Decimal(40),
         hours_changes=changes,
@@ -275,7 +281,12 @@ def test_the_day_is_of_the_hours_in_force_on_its_date(
 def test_four_hours_before_a_change_stop_at_a_half_day() -> None:
     """Half time to the 15th, full time now: 840 / 26 = 32.31, not 40.00."""
     changes = ((date(2026, 4, 1), Decimal("0.5")), (date(2026, 4, 16), Decimal(1)))
-    terms = _terms(None, full_time_weekly_hours=Decimal(40), hours_changes=changes)
+    terms = _terms(
+        None,
+        month_chain=_HALF,
+        full_time_weekly_hours=Decimal(40),
+        hours_changes=changes,
+    )
 
     assert resolve_absence(_off("4"), terms).amount == Decimal("32.31")
 

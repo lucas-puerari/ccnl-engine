@@ -136,6 +136,8 @@ def test_beside_a_sickness_the_count_is_the_same(
 _STUDI = ("studi-professionali-confprofessioni", "4")
 _COMMERCIO = ("commercio-confcommercio", "4")
 _FIPE = ("pubblici-esercizi-fipe-angem", "4")
+_TURISMO = ("turismo-federalberghi", "4")
+_LOGISTICA = ("logistica-trasporto-confetra", "3")
 
 
 @pytest.mark.parametrize(
@@ -143,14 +145,14 @@ _FIPE = ("pubblici-esercizi-fipe-angem", "4")
     [
         (_STUDI, _FULL, _HALF, (_off(1, 15, 88),), "797.71"),
         (_STUDI, _HALF, _FULL, (_off(16, 30, 88),), "797.71"),
-        (_STUDI, _FULL, _HALF, (_off(1, 15, 88), _off(16, 29, 40)), "1165.89"),
+        (_STUDI, _FULL, _HALF, (_off(1, 15, 88), _off(16, 29, 40)), "1165.88"),
         (_STUDI, _HALF, _FULL, (_off(1, 15, 44), _off(16, 29, 80)), "1135.21"),
         (
             ("commercio-confcommercio", "4"),
             _FULL,
             _HALF,
             (_off(1, 15, 88), _off(16, 29, 40)),
-            "1302.01",
+            "1302.00",
         ),
         (_STUDI, _FULL, _HALF, (_off(1, 15, 88), _off(16, 27, 32)), "1098.02"),
     ],
@@ -177,8 +179,8 @@ def test_by_the_day_a_quota_is_of_the_hours_of_its_day(
 @pytest.mark.parametrize(
     ("before", "after", "events", "expected"),
     [
-        (_FULL, _HALF, (_off(2, 15, 80), _off(16, 30, 44)), "1267.74"),
-        (_FULL, _HALF, (_off(1, 15, 88), _off(16, 29, 40)), "1302.01"),
+        (_FULL, _HALF, (_off(2, 15, 80), _off(16, 30, 44)), "1267.73"),
+        (_FULL, _HALF, (_off(1, 15, 88), _off(16, 29, 40)), "1302.00"),
         (_HALF, _FULL, (_off(2, 15, 40), _off(16, 30, 88)), "1302.00"),
         (_HALF, _FULL, (_off(1, 15, 44), _off(16, 29, 80)), "1267.73"),
         (_FULL, _HALF, (_off(2, 15, 80), _off(16, 29, 40)), "1233.47"),
@@ -207,20 +209,22 @@ def test_the_one_quota_left_is_that_of_the_day_worked(
 def test_the_hours_of_whole_days_cost_the_days() -> None:
     """The 2nd to the 29th off, twelve quotas on each side: 1,233.47 in all.
 
-    From 40 to 20 hours, stated in hours or in days, and from 20 to 40 in hours.
+    From 40 to 20 hours and from 20 to 40, stated in hours or in days.
     """
-    ccnl = ("commercio-confcommercio", "4")
-    hours = (_off(2, 15, 80), _off(16, 29, 40))
-    days = tuple(replace(event, working_days=12) for event in hours)
+    shorter = (_off(2, 15, 80), _off(16, 29, 40))
     longer = (_off(2, 15, 40), _off(16, 29, 80))
 
     amounts = [
-        _deducted(_FULL, _HALF, hours, ccnl)[0],
-        _deducted(_FULL, _HALF, days, ccnl)[0],
-        _deducted(_HALF, _FULL, longer, ccnl)[0],
+        _deducted(before, after, events, _COMMERCIO)[0]
+        for before, after, hours in ((_FULL, _HALF, shorter), (_HALF, _FULL, longer))
+        for events in (hours, tuple(_in_days(event, 12) for event in hours))
     ]
 
-    assert amounts == [Decimal("1233.47")] * 3
+    assert amounts == [Decimal("1233.47")] * 4
+
+
+def _in_days(event: AbsenceEvent, days: int) -> AbsenceEvent:
+    return replace(event, working_days=days)
 
 
 @pytest.mark.parametrize(
@@ -232,6 +236,8 @@ def test_the_hours_of_whole_days_cost_the_days() -> None:
         (_STUDI, _HALF, _FULL, (12, 16), "214.77"),
         (_FIPE, _FULL, _HALF, (24, 8), "254.26"),
         (_FIPE, _HALF, _FULL, (12, 16), "222.48"),
+        (_TURISMO, _FULL, _HALF, (24, 8), "255.49"),
+        (_TURISMO, _HALF, _FULL, (12, 16), "223.56"),
     ],
 )
 def test_one_absence_across_the_change_costs_its_two_sides(
@@ -241,16 +247,71 @@ def test_one_absence_across_the_change_costs_its_two_sides(
     hours: tuple[int, int],
     expected: str,
 ) -> None:
-    """From Monday 13 to Friday 17 April, as one absence or as two.
+    """From Monday 13 to Friday 17 April, in hours or in days, as one or as two.
 
     Commercio 4, 68.526 at 40 hours: 3 days and 2 halves are four, 274.10; 3
     halves and 2 days are 3.5, 239.84.  Studi 4, 61.362: 245.45 and 214.77.
-    FIPE 4, 63.565: 254.26 and 222.48.
+    FIPE 4, 63.565: 254.26 and 222.48.  Turismo 4, 63.873: 255.49 and 223.56.
     """
     first, second = hours
-    sides = (_off(13, 15, first), _off(16, 17, second))
+    one = _off(13, 17, first + second)
+    two = (_off(13, 15, first), _off(16, 17, second))
+    in_days = (_in_days(two[0], 3), _in_days(two[1], 2))
 
-    one = _deducted(before, after, (_off(13, 17, first + second),), ccnl)[0]
+    assert _deducted(before, after, (one,), ccnl)[0] == Decimal(expected)
+    assert _deducted(before, after, (_in_days(one, 5),), ccnl)[0] == Decimal(expected)
+    for sides in (two, in_days):
+        amount = _deducted(before, after, sides, ccnl)[0]
+        assert abs(amount - Decimal(expected)) <= Decimal("0.01")
 
-    assert one == Decimal(expected)
-    assert abs(one - _deducted(before, after, sides, ccnl)[0]) <= Decimal("0.01")
+
+@pytest.mark.parametrize(
+    ("first", "last", "days", "up", "down"),
+    [
+        (15, 15, 1, "34.26", "68.53"),
+        (15, 16, 2, "102.79", "102.79"),
+        (16, 17, 2, "137.05", "68.53"),
+        (13, 15, 3, "102.79", "205.58"),
+    ],
+    ids=["eve", "from-the-eve", "from-the-change", "up-to-the-eve"],
+)
+def test_the_days_around_the_change(
+    first: int, last: int, days: int, up: str, down: str
+) -> None:
+    """Commercio 4, 68.526 a day at 40 hours and 34.263 at 20, from the 16th."""
+    event = _in_days(_off(first, last, 8 * days), days)
+
+    assert _deducted(_HALF, _FULL, (event,), _COMMERCIO)[0] == Decimal(up)
+    assert _deducted(_FULL, _HALF, (event,), _COMMERCIO)[0] == Decimal(down)
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "days", "expected"),
+    [
+        (_COMMERCIO, 10, "1027.89"),
+        (_STUDI, 10, "920.43"),
+        (_FIPE, 10, "953.48"),
+        (_TURISMO, 10, "958.10"),
+        (_LOGISTICA, 10, "1327.39"),
+    ],
+)
+def test_the_limit_counts_each_absence_at_its_days(
+    ccnl: tuple[str, str], days: int, expected: str
+) -> None:
+    """From 20 to 40 hours, ten days on each side: ten halves and ten days.
+
+    Fifteen quotas: 15 x 68.526, 61.362, 63.565, 63.873 and 88.493.  All at 40
+    hours they were twenty, over the limit of the month.
+    """
+    sides = (_in_days(_off(2, 15, 40), days), _in_days(_off(16, 29, 80), days))
+
+    amount = _deducted(_HALF, _FULL, sides, ccnl)[0]
+
+    assert amount == Decimal(expected)
+
+
+def test_ten_days_before_the_change_are_ten_halves() -> None:
+    """Studi 4, from 20 to 40 hours: 10 x 30.681 = 306.81, not nine whole days."""
+    event = _in_days(_off(1, 14, 40), 10)
+
+    assert _deducted(_HALF, _FULL, (event,), _STUDI)[0] == Decimal("306.81")

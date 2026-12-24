@@ -19,6 +19,7 @@ from ccnl_engine.absence.month.room.models import StretchQuota
 from ccnl_engine.absence.month.room.quota.rules import day_quota
 from ccnl_engine.absence.month.room.rules import PAID_SUSPENSIONS
 from ccnl_engine.absence.month.room.services import month_room, rest_deductions
+from ccnl_engine.absence.month.services import month_deductions
 from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
 from ccnl_engine.decision.models import (
     CalculationIssue,
@@ -31,7 +32,7 @@ from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.types import present
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator
+    from collections.abc import Callable, Iterable, Iterator, Mapping
     from datetime import date
 
     from ccnl_engine.absence.insured.services import InsuredTerms
@@ -54,7 +55,7 @@ __all__ = [
     "DayTerms",
     "StretchTerms",
     "by_stretch",
-    "changed_rest",
+    "changed_absences",
     "changed_room",
     "on_its_days",
     "stretch_issues",
@@ -234,19 +235,22 @@ def on_its_days(
     )
 
 
-def changed_rest(
-    events: tuple[WorkEvent, ...], ctx: _EventHandlerCtx, room: MonthRoom
-) -> dict[int, MonthDeduction]:
-    """Return what the unpaid absences deduct after the other suspensions.
+def changed_absences(
+    events: tuple[WorkEvent, ...], ctx: _EventHandlerCtx, room: MonthRoom | None
+) -> Mapping[int, MonthDeduction]:
+    """Return what the unpaid absences deduct, each at the terms of its days.
 
     Returns:
-        :func:`~ccnl_engine.absence.month.room.services.rest_deductions` of the
-        run, each absence priced at the terms of its days.
+        :func:`~ccnl_engine.absence.month.services.month_deductions` of the
+        run, or after the other suspensions, with their ``room``,
+        :func:`~ccnl_engine.absence.month.room.services.rest_deductions`.
     """
 
     def own(event: AbsenceEvent) -> HourlyTerms:
         return on_its_days(ctx, event, None).hourly
 
+    if room is None:
+        return month_deductions(events, ctx.hourly, own)
     return rest_deductions(events, ctx.hourly, room, own)
 
 

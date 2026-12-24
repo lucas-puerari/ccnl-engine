@@ -46,7 +46,7 @@ from ccnl_engine.types import present
 from ccnl_engine.working_time.hourly.components import SENIORITY
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Callable, Mapping
     from datetime import date
 
     from ccnl_engine.absence.policies import AbsenceQuota
@@ -67,6 +67,7 @@ WHOLE_MONTH_ABSENCE = "whole_month_without_pay"
 REST_OF_MONTH_ABSENCE = "rest_of_month_without_pay"
 _ZERO = Decimal(0)
 type _Derived = dict[int, AbsenceEvent]
+type OnItsDays = Callable[[AbsenceEvent], HourlyTerms]
 
 
 def _whole_month(
@@ -127,20 +128,23 @@ def _by_quota(
     month: tuple[date, ...],
     pay: Decimal,
     absent: frozenset[date],
+    on_its_days: OnItsDays,
 ) -> dict[int, MonthDeduction]:
     """Return the deductions the quotas of the CCNL do not settle alone.
 
     Returns:
         Every absence, with its amount above the limit; empty when none.
     """
-    quotas = {i: resolve_absence(event, terms) for i, event in derived.items()}
-    rules = applied_rules(next(iter(derived.values())), terms)
+    own = {i: on_its_days(event) for i, event in derived.items()}
+    quotas = {i: resolve_absence(event, own[i]) for i, event in derived.items()}
+    first = next(iter(derived.values()))
+    rules = applied_rules(first, terms)
     if isinstance(rules, str):  # pragma: no cover - resolve_absence rejected it
         return {}
-    one = next(iter(quotas.values()))
+    one = resolve_absence(first, terms)
     divided = _quota_pay(one, terms)
     amounts = tuple(
-        money(q.amount * (1 - paid_share_of(derived[i], terms)))
+        money(q.amount * (1 - paid_share_of(derived[i], own[i])))
         for i, q in quotas.items()
     )
     total = sum(amounts, _ZERO)
@@ -175,13 +179,14 @@ def _by_quota(
 
 
 def month_deductions(
-    events: tuple[object, ...], terms: HourlyTerms
+    events: tuple[object, ...], terms: HourlyTerms, on_its_days: OnItsDays
 ) -> Mapping[int, MonthDeduction]:
     """Return what the absences of a run deduct when their quotas do not settle it.
 
     Args:
         events: The events of the run.
         terms: The hourly terms of the run, with the employed span.
+        on_its_days: The terms of the days of an absence, whose quota it is.
 
     Returns:
         By position in ``events``, the deductions of a month without any work
@@ -198,7 +203,7 @@ def month_deductions(
     if whole or not rest:
         return whole
     absent = frozenset(day for event in absences.values() for day in held_days(event))
-    return _by_quota(rest, terms, month, pay, absent)
+    return _by_quota(rest, terms, month, pay, absent, on_its_days)
 
 
 def month_without_pay(events: tuple[object, ...], terms: HourlyTerms) -> bool:
