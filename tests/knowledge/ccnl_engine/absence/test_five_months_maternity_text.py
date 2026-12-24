@@ -10,8 +10,9 @@ the 150th day would be 27 November.  All of November is topped up:
 
 - Chimica D1: 2,451.26 a month; INPS 2,451.26 x 13 / 12 x 80% = 2,124.43;
   2,451.26 - 2,124.43 = 326.83 (294.15 for 27 days).
-- Tessile level 4: 1,938.95 a month; INPS 1,680.42, over 1 less the 9.49% of the
-  worker 1,856.61; 1,938.95 - 1,856.61 = 82.34 (74.10 for 27 days).
+- Tessile level 4: 1,938.95 a month; INPS 1,680.42, of which 129.26 for the
+  thirteenth, left out by the nota a verbale n. 1; 1,551.16 over 1 less the 9.49%
+  of the worker 1,713.80; 1,938.95 - 1,713.80 = 225.15 (202.64 for 27 days).
 """
 
 from __future__ import annotations
@@ -46,7 +47,7 @@ def _lines(ccnl_id: str, level: str, month: int) -> dict[str, Decimal]:
     ("ccnl_id", "level", "inps", "top_up"),
     [
         ("chimica-farmaceutica-federchimica", "D1", "2124.43", "326.83"),
-        ("tessile-smi", "4", "1680.42", "82.34"),
+        ("tessile-smi", "4", "1680.42", "225.15"),
     ],
     ids=["chimica-farmaceutica-federchimica", "tessile-smi"],
 )
