@@ -172,6 +172,7 @@ def test_a_fund_rate_is_a_fund_the_ccnl_owes() -> None:
     assert (fund.code, fund.description) == ("cassa_contributi", "CASSA_CONTRIBUTI")
     assert fund.categories == frozenset({_OPERAIO})
     assert fund.rate_allowances == frozenset({"its", "EDR"})
+    assert fund.employer is not None
     assert fund.employer.rate is not None
     assert fund.employer.rate.value_at(_DAY) == Decimal("0.02")
     assert fund.employer.monthly is None

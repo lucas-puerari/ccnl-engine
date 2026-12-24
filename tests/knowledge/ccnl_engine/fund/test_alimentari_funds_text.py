@@ -85,6 +85,7 @@ def test_the_alifond_contributions_and_the_whole_tfr() -> None:
 def test_the_life_insurance_costs_30_euro_a_year() -> None:
     """30 EUR a year of the employer, for the permanent workers alone."""
     fund = _fund("rischio_vita")
+    assert fund.employer is not None
     annual = fund.employer.annual
     assert annual is not None
 
@@ -105,6 +106,7 @@ def test_the_life_insurance_costs_30_euro_a_year() -> None:
 def test_the_fasa_contributions(on: date, employer: Decimal, employee: Decimal) -> None:
     """12 EUR, 16 EUR from 2025, the worker's 2 EUR by choice from June 2029."""
     fund = _fund("fasa")
+    assert fund.employer is not None
     assert fund.employer.monthly is not None
     assert fund.employee is not None
     assert fund.employee.monthly is not None

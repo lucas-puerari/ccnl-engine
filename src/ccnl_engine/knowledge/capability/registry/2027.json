@@ -268,6 +268,28 @@
       "description": "Giorni festivi o non lavorativi al seggio elettorale (art. 119 D.P.R. 361/1957, art. 1 L. 69/1992): una quota giornaliera ciascuno in aggiunta alla retribuzione mensile, o riposo compensativo"
     },
     {
+      "feature": "absent_teammate",
+      "layer": "work_rules",
+      "implementation": "native",
+      "applies_when": "event",
+      "handler": "event",
+      "evidence": "derived",
+      "variants": [],
+      "required_facts": [],
+      "description": "Sostituzione di un assente nella squadra: la retribuzione del giorno dell'assente divisa tra chi ne ha fatto il lavoro, nei sotto-settori dove il CCNL lo prevede (work_rules.crew_cover)"
+    },
+    {
+      "feature": "piecework",
+      "layer": "work_rules",
+      "implementation": "native",
+      "applies_when": "event",
+      "handler": "event",
+      "evidence": "derived",
+      "variants": [],
+      "required_facts": [],
+      "description": "Lavoro a cottimo: l'utile delle ore a cottimo in aggiunta alla retribuzione mensile, integrato fino al minimo del CCNL (work_rules.piecework)"
+    },
+    {
       "feature": "termination_notice",
       "layer": "work_rules",
       "implementation": "native",

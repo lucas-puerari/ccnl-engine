@@ -8464,7 +8464,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "486922a789904c18c665423a3454e94643fa232b6d8eb170c204b80d1bec4d08",
+    "source_hash": "0fe34b490f7e46a545eef24c3962e9d0d58a1a587130c4641ceb10bd2e09078e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9494,6 +9494,43 @@
             "review_id": "2026-11-14-ai-logistica-trasporto-confetra-supplementary-excess"
           }
         }
+      },
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "39"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "27",
+            "section": "Art. 9 c. 1",
+            "quote": "La durata dell'orario di lavoro è di norma 39 ore settimanali da calcolarsi su un arco temporale di 4 mesi al netto delle giornate non lavorate ma retribuite."
+          },
+          "transformation": "The contractual week, for the INAIL daily base of a run that states none. Art. 61 c. 3 (p. 86) and art. 73 c. 5 (p. 94) divide by 168. Custodi, portieri and guardiani have 44 hours (art. 72, p. 94): the caller states their week. The CCNL prints one divisor for everybody: a run that states another full-time week keeps it, for the overtime hour as before, and takes that week for the INAIL base.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T00:03:22Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T00:03:22Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-contract-week"
+          }
+        }
       }
     },
     "travel_allowance": {
@@ -9739,7 +9776,8 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-11T19:57:35Z",
           "review_id": "2026-10-11-ai"
-        }
+        },
+        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota."
       },
       "week_days_methods": [
         {
@@ -9772,7 +9810,8 @@
             }
           }
         }
-      ]
+      ],
+      "hours_at_hourly_quota": true
     },
     "legacy_section_absence_rules": {
       "daily_divisor_method": "by_26",
@@ -9802,8 +9841,9 @@
           "verified_at": "2026-12-23T06:19:39Z",
           "review_id": "2026-12-23-ai-logistica-section-day"
         },
-        "transformation": "An employer of Sezione seconda divides the month by 26 wherever the CCNL pays or deducts a day: absences, sick and insured days, polling days, a month partly employed or with a change of level. Art. 61 c. 3 (1/22, and 1/26 for the six-day week) is of Sezione prima. A day of ferie left at the termination is 1/22: art. 24 c. 1 counts the 22 days without the Saturday, which the 26 count."
-      }
+        "transformation": "An employer of Sezione seconda divides the month by 26 wherever the CCNL pays or deducts a day: absences, sick and insured days, polling days, a month partly employed or with a change of level. Art. 61 c. 3 (1/22, and 1/26 for the six-day week) is of Sezione prima. A day of ferie left at the termination is 1/22: art. 24 c. 1 counts the 22 days without the Saturday, which the 26 count. An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 1/168 (art. 73 c. 5). An absence of whole days states working_days and keeps the daily quota."
+      },
+      "hours_at_hourly_quota": true
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -12800,6 +12840,50 @@
         ],
         "findings": [
           "EDR_2021: a month wholly without pay still paid it, 7.58 to 12.80 by level. The clauses on the unpaid leaves give no pay of any kind: it is not owed. The other reading is declared."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-trasporto-confetra-hours-of-absence",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 20 cc. 2-6, 36 c. 6, 61 c. 3 and 73 c. 5: the deduction of an absence of hours.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.legacy_section_absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "An absence of hours without the hourly rate of the caller was refused, while the CCNL states the hourly quota: 1/168."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-contract-week",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The working week and the hourly divisor, PDF pages 27, 86 and 94, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.normal_week",
+          "parameters.hourly_divisor"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 39 hours."
         ]
       }
     ],

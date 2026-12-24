@@ -31,9 +31,9 @@ def _items(result: PeriodResult, kind: str) -> list[Decimal]:
 @pytest.mark.parametrize(
     ("ccnl_id", "hours", "base", "tfr", "thirteenth"),
     [
-        (_REDUCED, 15, "368.70", "34.71", "468.60"),
-        (_REDUCED, 10, "245.80", "23.14", "312.40"),
-        (_REDUCED, 20, "491.59", "46.28", "624.79"),
+        (_REDUCED, 15, "368.70", "36.05", "468.60"),
+        (_REDUCED, 10, "245.80", "24.48", "312.40"),
+        (_REDUCED, 20, "491.59", "47.62", "624.79"),
     ],
 )
 def test_each_worker_of_a_shared_job_is_paid_by_the_hours(
@@ -42,9 +42,9 @@ def test_each_worker_of_a_shared_job_is_paid_by_the_hours(
     """Art. 8 c. 4, two workers of level BS on one job of 30 weekly hours.
 
     15 hours: 737.39 / 2 = 368.70 and 199.80 / 2 = 99.90 of board and lodging,
-    468.60 of tredicesima and 468.60 / 13.5 = 34.71 of TFR.  Two weekday hours
-    of overtime are at the hourly pay of the job, 937.19 / 130 x 1.25 x 2 =
-    18.02, whoever works them.
+    468.60 of tredicesima.  Two weekday hours of overtime are at the hourly
+    pay of the job, 937.19 / 130 x 1.25 x 2 = 18.02, whoever works them, and in
+    the TFR base (art. 41 c. 1): (468.60 + 18.02) / 13.5 = 36.05.
     """
     overtime = OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.WEEKDAY)
     week = Decimal(hours)
@@ -64,6 +64,37 @@ def test_each_worker_of_a_shared_job_is_paid_by_the_hours(
     assert _items(month, "tfr_accrual_item") == [Decimal(tfr)]
     assert _items(month, "overtime_earning") == [Decimal("18.02")]
     assert extra.period_gross == Decimal(thirteenth)
+
+
+@pytest.mark.census("lavoro-domestico-convivente")
+@pytest.mark.parametrize(
+    ("hours", "base", "tfr", "thirteenth"),
+    [(30, "546.20", "55.26", "746.00"), (24, "436.96", "47.17", "636.76")],
+)
+def test_a_shared_live_in_job_is_paid_by_the_share_of_its_hours(
+    hours: int, base: str, tfr: str, thirteenth: str
+) -> None:
+    """Art. 8 c. 4, two workers of level B on one job of 54 weekly hours.
+
+    983.16 x 30 / 54 = 546.20 and 983.16 x 24 / 54 = 436.96: with the hours of
+    the job stated no full time is missing.  Board and lodging stay whole, the
+    reading for two workers who both live in: (546.20 + 199.80) / 13.5 = 55.26.
+    """
+    week, job = Decimal(hours), Decimal(54)
+    month = domestic_month(_LIVE_IN, "B", 3, weekly_hours=week, job_hours=job)
+    extra = domestic_month(
+        _LIVE_IN,
+        "B",
+        12,
+        weekly_hours=week,
+        job_hours=job,
+        run=PayrollRun.thirteenth(2026, 12),
+    )
+
+    assert _items(month, "base_salary_earning") == [Decimal(base)]
+    assert _items(month, "tfr_accrual_item") == [Decimal(tfr)]
+    assert extra.period_gross == Decimal(thirteenth)
+    assert "full_time_hours_unknown" not in {i.code for i in month.issues}
 
 
 def test_a_shared_job_stays_within_the_thirty_hours() -> None:

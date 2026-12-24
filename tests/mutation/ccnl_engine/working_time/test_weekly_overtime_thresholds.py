@@ -151,14 +151,14 @@ def test_panificazione_pays_thirty_percent_from_the_41st_hour() -> None:
             "1.15",
             "OT_DIURNO_DALLA_10",
         ),
-        # Art. 24 row 3: past 8 hours of work on the rest day, 90%.  A Tuesday
-        # is not the rest day of a run whose rest day is unknown.
+        # Art. 24 row 7: past 8 hours of work on a holiday, 100% at night.  The
+        # rest day of the run is unknown, so are the hours before.
         (
             "aziende-termali-federterme",
             "2",
-            OvertimeKind.SUNDAY,
+            OvertimeKind.NIGHT_HOLIDAY,
             "1.65",
-            "OT_FESTIVO_OLTRE_8_IMPIEGATI",
+            "OT_FESTIVO_NOTTURNO",
         ),
     ],
 )

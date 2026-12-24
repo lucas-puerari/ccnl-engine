@@ -10,7 +10,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.sickness.window.rules import months_after
+from ccnl_engine.sickness.window.rules import day_after_months
 
 __all__ = [
     "ContractShareComporto",
@@ -136,8 +136,8 @@ class SicknessSeniorityBand(BaseModel):
             The band with the full pay, the comporto and the steps that start
             or end with them on the days of the calendar months.
         """
-        full = (months_after(first, self.full_pay_months or 0) - first).days
-        comporto = (months_after(first, self.comporto_months or 0) - first).days
+        full = (day_after_months(first, self.full_pay_months or 0) - first).days
+        comporto = (day_after_months(first, self.comporto_months or 0) - first).days
         moved = {self.full_pay_days + 1: full + 1, self.comporto_days + 1: comporto + 1}
         steps = tuple(
             step.model_copy(

@@ -46,6 +46,11 @@ class TerminationTFREvent:
             it.  Must be >= 0.
         separate_tax_rate: Applicable tassazione separata rate, ``None``
             for the engine to compute it.  Must be in [0, 1].
+        official_rate: Yearly rate that replaced the tasso ufficiale di
+            sconto (D.Lgs. 213/1998 art. 2 c. 1), for the interest a CCNL
+            owes on a TFR paid past its term for causes not of the worker
+            (Commercio art. 255); the CCNL adds its points.  ``None`` posts
+            no interest, with a notice.  Must be in [0, 1].
 
     Raises:
         InvalidInputError: When a value is out of range, or ``amount`` is
@@ -55,6 +60,7 @@ class TerminationTFREvent:
     event_date: date
     amount: Decimal | None = None
     separate_tax_rate: Decimal | None = None
+    official_rate: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(
@@ -70,6 +76,14 @@ class TerminationTFREvent:
         require_decimal(
             self.separate_tax_rate,
             "TerminationTFREvent.separate_tax_rate",
+            feature=_FEATURE,
+            minimum=_ZERO,
+            maximum=_ONE,
+            optional=True,
+        )
+        require_decimal(
+            self.official_rate,
+            "TerminationTFREvent.official_rate",
             feature=_FEATURE,
             minimum=_ZERO,
             maximum=_ONE,

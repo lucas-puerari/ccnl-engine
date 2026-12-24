@@ -56,14 +56,13 @@ class TestLoadMetalmeccanico:
         value = ccnl.parameters.additional_months.value_at(date(2026, 1, 1))
         assert value == Decimal(13)
 
-    def test_metalmeccanico_no_fixed_allowances(self) -> None:
-        """All levels have empty fixed_allowances (minimi conglobati)."""
+    def test_metalmeccanico_allowances_of_a_role_alone(self) -> None:
+        """The minimi are conglobati: the one allowance is of who handles cash."""
         ccnl = load_ccnl("metalmeccanico-federmeccanica")
         for level in ccnl.levels:
-            assert level.fixed_allowances == (), (
-                f"Level {level.code} should have no fixed_allowances "
-                "(base_salary is already the minimo conglobato)"
-            )
+            (allowance,) = level.fixed_allowances
+            assert allowance.code == "MANEGGIO_DENARO"
+            assert allowance.role == "maneggio_denaro"
 
     def test_metalmeccanico_federmeccanica_pre_2024_salary(self) -> None:
         """Base salary available from Jun 2021 (all 4 pre-2025 tranches present).

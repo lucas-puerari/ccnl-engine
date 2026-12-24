@@ -57,6 +57,8 @@ from tests.knowledge.ccnl_engine.period.sector.oracles import (
     ALIMENTARI_YEAR,
     APPRENTICE_JUNE,
     APPRENTICE_YEAR,
+    AUTOSCUOLE_JUNE,
+    AUTOSCUOLE_YEAR,
     CHIMICA_JUNE,
     CHIMICA_YEAR,
     COMMERCIO_JUNE,
@@ -153,6 +155,7 @@ _TURISMO = "turismo-federalberghi"
 _STUDI = "studi-professionali-confprofessioni"
 _COOP = "cooperative-sociali"
 _LOGISTICA = "logistica-trasporto-confetra"
+_AUTOSCUOLE = "autoscuole-unasca"
 #: mètaSalute and the flexible benefits of Federmeccanica are modelled, on
 #: the employer cost only; the scenarios state that the employer pays neither,
 #: as their oracles leave them out.
@@ -184,8 +187,30 @@ _CONFAPI_OWED = frozenset({"contractual_funds"})
 #: names the missing fact, owed like an open limitation.
 _EDILIZIA_IMPIEGATI_OWED = frozenset({"work_province"})
 _EDIL_OWED = frozenset({"work_province"})
+#: Autoscuole models the Ente bilaterale and Fondo Est, contractual funds
+#: the scenarios leave unstated.
+_AUTOSCUOLE_OWED = frozenset({"contractual_funds"})
 
 SCENARIOS = {
+    "autoscuole-year": Scenario(
+        _AUTOSCUOLE,
+        "5",
+        WorkerCategory.IMPIEGATO,
+        50,
+        AUTOSCUOLE_YEAR,
+        _AUTOSCUOLE_OWED,
+        net_pay_reliable=False,
+    ),
+    "autoscuole-june": Scenario(
+        _AUTOSCUOLE,
+        "5",
+        WorkerCategory.IMPIEGATO,
+        50,
+        AUTOSCUOLE_JUNE,
+        _AUTOSCUOLE_OWED,
+        net_pay_reliable=False,
+        terminated=True,
+    ),
     "industria-year": Scenario(
         _METAL,
         "C3",
@@ -587,6 +612,7 @@ _RESIDUAL_LEAVE_UNPAID: dict[str, str | None] = {
     _STUDI: None,
     _COOP: None,
     _LOGISTICA: None,
+    _AUTOSCUOLE: None,
     _DMO: None,
     _RISTORAZIONE: None,
     _EDIL: "leave_accrual_not_modelled",
@@ -665,8 +691,8 @@ def _year(name: str) -> CompetenceYearResult:
                 headcount=Headcount(s.headcount),
                 provincial_pay_element=s.provincial_pay_element,
                 inps_sector=s.inps_sector,
-                # Chimica: a premio di partecipazione, no elemento perequativo.
-                second_level_premium=True if s.ccnl == _CHIMICA else None,
+                # A company premium: no element of guarantee is owed.
+                second_level_premium=s.ccnl in {_CHIMICA, _ALIMENTARI} or None,
                 contractual_funds=frozenset() if s.ccnl == _METAL else None,
                 # The permits of 2026 are carried to 2027 (art. 158): the
                 # year of the oracle pays none of them.

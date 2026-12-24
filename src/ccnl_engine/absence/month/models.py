@@ -29,6 +29,7 @@ class MonthDeduction:
         notice: Notice on the days stated, on one absence of the run.
         outside_tfr: Part of ``amount`` the TFR base never had, set for a
             month without pay: the deduction does not take it off that base.
+        rest: Whether other suspensions of the month deduct the rest of it.
     """
 
     amount: Decimal | None
@@ -38,3 +39,4 @@ class MonthDeduction:
     in_kind: Decimal = Decimal(0)
     notice: CalculationIssue | None = None
     outside_tfr: Decimal = Decimal(0)
+    rest: bool = False

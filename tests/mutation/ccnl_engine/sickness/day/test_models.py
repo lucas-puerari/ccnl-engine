@@ -12,7 +12,10 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from ccnl_engine.sickness.comporto.models import ComportoWindow
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
@@ -27,8 +30,10 @@ from ccnl_engine.sickness.integration.band.models import (
 )
 from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
 from ccnl_engine.sickness.integration.models import SicknessRules
+from ccnl_engine.sickness.integration.tier import SicknessTier
 from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
 
+_ZERO = Decimal(0)
 _ONE = Decimal(1)
 _HALF = Decimal("0.50")
 _INPS = InpsSickPayRates(
@@ -56,6 +61,7 @@ _CUMULATED = SicknessRules(
         ),
     ),
 )
+_WINDOW = ComportoWindow(seniority_months_from=0, window_months=24, comporto_days=300)
 _EPISODE = SicknessEpisode("a", date(2026, 1, 1), date(2026, 5, 31))
 
 
@@ -125,3 +131,33 @@ def test_a_holiday_is_due_on_an_unpaid_waiting_day() -> None:
     )
     assert ordinary(1, first).carenza_rate == Decimal(0)
     assert ordinary(2, second).carenza_rate == _ONE
+
+
+@pytest.mark.parametrize("window", [(), (_WINDOW,)], ids=["episode", "window"])
+def test_calendar_months_of_one_sickness_not_of_a_relapse(
+    window: tuple[ComportoWindow, ...],
+) -> None:
+    """Terme art. 44: day 181 from 9 January is paid, not after a relapse."""
+    ccnl = SicknessRules(
+        carenza_integration_rate=_ONE,
+        full_pay_integration_rate=_ONE,
+        tiers=(
+            SicknessTier(month_from=7, integration_rate=_ZERO, calendar_months=True),
+        ),
+        max_duration_days=300,
+        comporto_windows=window,
+    )
+    rules = SickPayRules(_INPS, inps_cover=True, ccnl=ccnl)
+    first = SicknessEpisode("first", date(2026, 1, 9), date(2026, 2, 7))
+    relapse = SicknessEpisode(
+        "again", date(2026, 2, 9), date(2026, 12, 31), relapse_of="first"
+    )
+    whole = SicknessEpisode("whole", date(2026, 1, 9), date(2026, 12, 31))
+
+    alone = rules.treatment(whole, SicknessHistory())
+    chained = rules.treatment(relapse, SicknessHistory((first,)))
+
+    assert alone(181, date(2026, 7, 8)).rate == _ONE
+    assert alone(182, date(2026, 7, 9)).rate == _ZERO
+    assert chained(180, date(2026, 7, 8)).rate == _ONE
+    assert chained(181, date(2026, 7, 9)).rate == _ZERO

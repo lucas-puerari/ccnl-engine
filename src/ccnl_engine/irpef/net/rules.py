@@ -35,9 +35,33 @@ if TYPE_CHECKING:
     from ccnl_engine.sector.models import YearRules
     from ccnl_engine.tax_credit.rules import CreditOutcome
 
-__all__ = ["NetIrpef", "net_irpef", "run_withholding"]
+__all__ = ["CapacityTest", "NetIrpef", "net_irpef", "run_withholding"]
 
 _ZERO = Decimal(0)
+
+
+@dataclass(frozen=True, slots=True)
+class CapacityTest:
+    """Amounts of the D.L. 3/2020 art. 1 c. 1 test, first period.
+
+    The test asks whether the gross tax on the employment income is above
+    the art. 13 c. 1 TUIR deduction of that income.  Pay under a substitute
+    tax is outside the reddito complessivo, and counts here alone: "va
+    computato nel reddito complessivo da lavoro dipendente, per verificare se
+    l'imposta lorda determinata in relazione a quest'ultimo è superiore alla
+    relativa detrazione da lavoro dipendente" (AdE circ. 2/E of 24 February
+    2026 par. 1, for the renewals, and par. 2 for the 15% regime; circ.
+    29/E/2020 par. 1 and circ. 28/E/2016 par. 1.5 for the premi di risultato).
+
+    Attributes:
+        substitute_income: Pay of the year under a substitute tax.
+        gross: Gross tax on the ordinary taxable and that pay together.
+        work_deduction: Art. 13 c. 1 TUIR deduction of the same income.
+    """
+
+    substitute_income: Decimal
+    gross: Decimal
+    work_deduction: Decimal
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,6 +80,8 @@ class NetIrpef:
         foreign_credit: Credit for foreign taxes (art. 165 TUIR) deducted
             from the imposta netta, at most :attr:`net_before_credit`.
         art15: Art. 15 TUIR deduction the conguaglio takes into account.
+        test: Gross tax and work deduction the trattamento integrativo
+            compares up to 15,000 EUR, the pay under a substitute tax included.
     """
 
     gross: Decimal
@@ -65,6 +91,12 @@ class NetIrpef:
     ulteriore_effect: Decimal = _ZERO
     foreign_credit: Decimal = _ZERO
     art15: Decimal = _ZERO
+    test: CapacityTest | None = None
+
+    @property
+    def tested(self) -> CapacityTest:
+        """The test amounts: :attr:`test`, else those without substitute pay."""
+        return self.test or CapacityTest(_ZERO, self.gross, self.work_deduction)
 
     @property
     def total_deductions(self) -> Decimal:
@@ -91,6 +123,7 @@ def net_irpef(
     eligible_work_days: int,
     fixed_term: bool,
     other_income: Decimal = _ZERO,
+    substitute_income: Decimal = _ZERO,
 ) -> NetIrpef:
     """Return the net annual IRPEF of ``taxable``.
 
@@ -108,6 +141,9 @@ def net_irpef(
             of c. 9 included) read with it: the withholding agent measures
             them on its own pay only without another indication of the
             worker (AdE circ. 15/E/2007 par. 2.1).
+        substitute_income: Pay of the year under a substitute tax, which
+            only :class:`CapacityTest` reads.  That test leaves out
+            ``other_income`` on both sides: it is on employment income.
 
     Returns:
         The net IRPEF and its components.
@@ -132,7 +168,18 @@ def net_irpef(
         effect = max(_ZERO, gross - without) - max(
             _ZERO, gross - without - ulteriore.amount
         )
-    return NetIrpef(gross, work, family_deductions, ulteriore, effect)
+    tested = taxable + substitute_income
+    test = CapacityTest(
+        substitute_income,
+        irpef_gross(tested, rules),
+        work_income_deduction(
+            tested,
+            eligible_work_days,
+            constants=rules.work_deduction,
+            fixed_term=fixed_term,
+        ),
+    )
+    return NetIrpef(gross, work, family_deductions, ulteriore, effect, test=test)
 
 
 def run_withholding(

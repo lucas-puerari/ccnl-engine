@@ -21,6 +21,7 @@ from ccnl_engine.compensation.proration.services import run_proration
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fact.inputs import ContributableHours
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.event.facade import AbsenceEvent
 from ccnl_engine.run.models import RunKind
@@ -55,6 +56,7 @@ def _prorate(
         "employment_period": period,
         "period_id": SimpleNamespace(year=month[0], month=month[1]),
         "work_pattern": None,
+        "weekly_rest_day": Weekday.SUNDAY,
         "roles": None,
         "level_code": "4",
         "service_percentage_pay": None,

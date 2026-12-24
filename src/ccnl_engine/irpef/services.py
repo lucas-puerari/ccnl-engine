@@ -136,6 +136,24 @@ def _art15(inp: _AmountsInput, projected: Decimal) -> Decimal:
     return art15_deduction(facts.art15_expenses, projected + facts.external_income)
 
 
+def _substitute_income(inp: _AmountsInput, pdr: Decimal) -> Decimal:
+    """Return the pay of the tax year taxed at a substitute rate.
+
+    The renewal increments (L. 199/2025 art. 1 c. 7), the night, holiday and
+    shift supplements (c. 10) and the premi di risultato, ``pdr`` those of the
+    run: what the state holds, what the run pays and the increments still to
+    come.
+
+    Returns:
+        The income only the test of the trattamento integrativo counts.
+    """
+    opening = inp.opening
+    paid = opening.earnings.renewal_taxed + opening.work_time_regime.used
+    return (
+        paid + opening.fringe.pdr + pdr + inp.substitute_pay + inp.upcoming_substitute
+    )
+
+
 def _pay_period(
     inp: _AmountsInput, taxable: _Taxable, family: RunFamily | None
 ) -> PayPeriod:
@@ -166,12 +184,13 @@ def _pay_period(
     )
 
 
-def withhold_irpef(inp: _AmountsInput, taxable: _Taxable) -> _Irpef:
+def withhold_irpef(inp: _AmountsInput, taxable: _Taxable, pdr: Decimal) -> _Irpef:
     """Return the IRPEF of the run.
 
     The annual deductions are measured on the projected annual taxable
     income; the run withholds on its pay period, the last slot settles the
-    year (art. 23 c. 2-3 DPR 600/1973).
+    year (art. 23 c. 2-3 DPR 600/1973).  ``pdr`` is the premio di risultato
+    of the run taxed at the substitute rate.
 
     Returns:
         The tax resolution and the family deductions it used.
@@ -213,5 +232,6 @@ def withhold_irpef(inp: _AmountsInput, taxable: _Taxable) -> _Irpef:
         fixed_term=inp.fixed_term_in_year,
         external_income=_external_income(inp),
         art15=_art15(inp, projected),
+        substitute_income=_substitute_income(inp, pdr),
     )
     return _Irpef(tax=tax, family=family)

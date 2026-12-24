@@ -317,6 +317,53 @@
           "The 4 Super lists two profiles, both autisti: the bands of the impiegati no longer name it.",
           "The provenance now says what the run does with the start 'in qualunque giorno' at the end of the appalto."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-servizi-postali-appalto-fise-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+          }
+        ],
+        "findings": [
+          "The renewal that set the tables in force was signed before the window of L. 199/2025 art. 1 c. 7: no 5% tax and no notice.",
+          "Signed before 1 January 2024: the tranches of 2024 and 2025 are taxed as usual."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 17, PDF p. 33, and art. 32, p. 50 (page images); art. 17 c. 10, p. 34, artt. 19 and 20, p. 35 and 36 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+          }
+        ],
+        "findings": [
+          "Overtime on a holiday or a rest day was 50%: 65%.",
+          "Overtime on a holiday at night was 70%, which is not in the text: 65%.",
+          "Overtime of the impiegati on a Sunday with the rest on another day was 30%: 50%.",
+          "30% and 50% at night match.",
+          "The percentage of the impiegati was on the retribuzione base: on the retribuzione globale, with the scatti (art. 17 c. 10)."
+        ]
       }
     ]
   },
@@ -582,7 +629,26 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2023-12-21",
+        "tables_from": "2024-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "servizi-postali-ccnl-2023-stampa-2024",
+            "title": "CCNL Servizi postali in appalto 21 dicembre 2023, versione stampa giugno 2024 (SLP-CISL)",
+            "kind": "associazione",
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "published_on": "2023-12-21",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+          },
+          "page": "84",
+          "section": "Allegato 1, minimi tabellari, 'Gennaio 2024', row 3°; 'Accordo di rinnovo 21 dicembre 2023' (p. 3)",
+          "quote": "3° 122 € 30,00 € 930,63 € 517,46 € 1.448,09"
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -2283,7 +2349,7 @@
     "effective_until": null,
     "source": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
     "verification_status": "unverified",
-    "source_hash": "03d916d4e989a3a193cadfe9eef8306429e53af00ed407360feeed8b04b4a6b9",
+    "source_hash": "83df1f539c2338413b89e91dcbb28d61997f3b6cc284bf15b46c5a09386e8d91",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2292,14 +2358,14 @@
       "hourly_base_method": "minimo_e_contingenza",
       "overtime_bands": [
         {
-          "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "code": "OT_DIURNO_OPERAI",
+          "description": "Straordinario feriale, operai",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-06-23",
-                "value": 0.3,
+                "value": "0.30",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2309,33 +2375,93 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-servizi-postali-appalto-fise-2024",
-                "title": "CCNL Servizi Postali in Appalto FISE 2024",
-                "kind": "tabella_retributiva",
-                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf"
+                "document_id": "ccnl-servizi-postali-250624.pdf",
+                "title": "Art. 38",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "33",
+              "section": "Art. 17 cc. 5 and 9",
+              "quote": "1) lavoro straordinario feriale 30%"
             },
+            "transformation": "Weekday overtime: 30%. By art. 19 c. 1 (p. 35) a Sunday with the rest on another day 'sarà considerata giorno lavorativo': 30% for an operaio. The operai take the percentage on the retribuzione base (art. 17 c. 10, p. 34).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-06-23"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2024-06-23",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "categories": [
+            "operaio"
+          ]
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno",
+          "code": "OT_DIURNO_IMPIEGATI",
+          "description": "Straordinario feriale, impiegati",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-06-23",
-                "value": 0.5,
+                "value": "0.30",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-servizi-postali-250624.pdf",
+                "title": "Art. 38",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+              },
+              "page": "33",
+              "section": "Art. 17 cc. 5 and 9",
+              "quote": "1) lavoro straordinario feriale 30%"
+            },
+            "transformation": "Weekday overtime: 30%. By art. 19 c. 1 (p. 35) a Sunday with the rest on another day 'sarà considerata giorno lavorativo': 30% for an operaio. The impiegati take the percentage on the retribuzione globale (art. 17 c. 10, p. 34; art. 32 c. 2, p. 50): base pay, contingenza and scatti.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2024-06-23",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "premium_base": "minimo_anzianita_e_contingenza"
+        },
+        {
+          "code": "OT_NOTTURNO_OPERAI",
+          "description": "Straordinario notturno, dalle 22 alle 6, operai",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-23",
+                "value": "0.50",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2345,33 +2471,93 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-servizi-postali-appalto-fise-2024",
-                "title": "CCNL Servizi Postali in Appalto FISE 2024",
-                "kind": "tabella_retributiva",
-                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf"
+                "document_id": "ccnl-servizi-postali-250624.pdf",
+                "title": "Art. 38",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "33",
+              "section": "Art. 17 cc. 5 and 9",
+              "quote": "2) lavoro straordinario notturno 50%"
             },
+            "transformation": "Overtime at night: 50%. The operai take the percentage on the retribuzione base (art. 17 c. 10, p. 34).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-06-23"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2024-06-23",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "categories": [
+            "operaio"
+          ]
         },
         {
-          "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "code": "OT_NOTTURNO_IMPIEGATI",
+          "description": "Straordinario notturno, dalle 22 alle 6, impiegati",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-06-23",
-                "value": 0.5,
+                "value": "0.50",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-servizi-postali-250624.pdf",
+                "title": "Art. 38",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+              },
+              "page": "33",
+              "section": "Art. 17 cc. 5 and 9",
+              "quote": "2) lavoro straordinario notturno 50%"
+            },
+            "transformation": "Overtime at night: 50%. The impiegati take the percentage on the retribuzione globale (art. 17 c. 10, p. 34; art. 32 c. 2, p. 50): base pay, contingenza and scatti.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2024-06-23",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "premium_base": "minimo_anzianita_e_contingenza"
+        },
+        {
+          "code": "OT_FESTIVO_OPERAI",
+          "description": "Straordinario festivo, operai",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-23",
+                "value": "0.65",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2381,33 +2567,93 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-servizi-postali-appalto-fise-2024",
-                "title": "CCNL Servizi Postali in Appalto FISE 2024",
-                "kind": "tabella_retributiva",
-                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf"
+                "document_id": "ccnl-servizi-postali-250624.pdf",
+                "title": "Art. 38",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "33",
+              "section": "Art. 17 cc. 5 and 9",
+              "quote": "3) lavoro straordinario festivo 65%"
             },
+            "transformation": "Overtime on a holiday or on the rest day (art. 20 a, p. 36): 65%. The 50% held before is the holiday work within the normal hours. The operai take the percentage on the retribuzione base (art. 17 c. 10, p. 34).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-06-23"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2024-06-23",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "categories": [
+            "operaio"
+          ]
         },
         {
-          "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo",
+          "code": "OT_FESTIVO_IMPIEGATI",
+          "description": "Straordinario festivo, impiegati",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-06-23",
-                "value": 0.7,
+                "value": "0.65",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-servizi-postali-250624.pdf",
+                "title": "Art. 38",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+              },
+              "page": "33",
+              "section": "Art. 17 cc. 5 and 9",
+              "quote": "3) lavoro straordinario festivo 65%"
+            },
+            "transformation": "Overtime on a holiday or on the rest day (art. 20 a, p. 36): 65%. The 50% held before is the holiday work within the normal hours. The impiegati take the percentage on the retribuzione globale (art. 17 c. 10, p. 34; art. 32 c. 2, p. 50): base pay, contingenza and scatti.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2024-06-23",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "premium_base": "minimo_anzianita_e_contingenza"
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_OPERAI",
+          "description": "Straordinario festivo notturno, operai",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-23",
+                "value": "0.65",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2420,20 +2666,129 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-servizi-postali-appalto-fise-2024",
-                "title": "CCNL Servizi Postali in Appalto FISE 2024",
-                "kind": "tabella_retributiva",
-                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf"
+                "document_id": "ccnl-servizi-postali-250624.pdf",
+                "title": "Art. 38",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "33",
+              "section": "Art. 17 cc. 5 and 9",
+              "quote": "2) lavoro straordinario notturno 50%; 3) lavoro straordinario festivo 65%. [...] Le suddette percentuali non sono cumulabili, intendendosi che la maggiore assorbe la minore."
             },
+            "transformation": "No rate is printed for the night of a holiday and the premiums are not added up: the larger, 65%. The 70% held before is not in the text. The operai take the percentage on the retribuzione base (art. 17 c. 10, p. 34).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-06-23"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2024-06-23",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_IMPIEGATI",
+          "description": "Straordinario festivo notturno, impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-23",
+                "value": "0.65",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-servizi-postali-250624.pdf",
+                "title": "Art. 38",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+              },
+              "page": "33",
+              "section": "Art. 17 cc. 5 and 9",
+              "quote": "2) lavoro straordinario notturno 50%; 3) lavoro straordinario festivo 65%. [...] Le suddette percentuali non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "No rate is printed for the night of a holiday and the premiums are not added up: the larger, 65%. The 70% held before is not in the text. The impiegati take the percentage on the retribuzione globale (art. 17 c. 10, p. 34; art. 32 c. 2, p. 50): base pay, contingenza and scatti.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2024-06-23",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "premium_base": "minimo_anzianita_e_contingenza"
+        },
+        {
+          "code": "OT_DOMENICALE_IMPIEGATI",
+          "description": "Straordinario di domenica con riposo compensativo, impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-23",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-servizi-postali-250624.pdf",
+                "title": "Art. 38",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+              },
+              "page": "33",
+              "section": "Art. 17 c. 8",
+              "quote": "Solo per gli impiegati, il lavoro notturno o domenicale è compensato con le seguenti percentuali di maggiorazione: [...] 3) lavoro domenicale con riposo compensativo: [...] b) per le ore straordinarie 50%"
+            },
+            "transformation": "Overtime of an impiegato on a Sunday with the rest on another day: 50%. The impiegati take the percentage on the retribuzione globale (art. 17 c. 10, p. 34; art. 32 c. 2, p. 50): base pay, contingenza and scatti.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2024-06-23",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "premium_base": "minimo_anzianita_e_contingenza"
         }
       ],
       "hourly_base_provenance": {
