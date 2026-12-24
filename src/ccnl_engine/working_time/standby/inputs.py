@@ -64,8 +64,8 @@ class StandbyKind(StrEnum):
 class StandbyEvent:
     """Standby (reperibilità) paid at the CCNL rates of the worker's level.
 
-    The time of the calls and of the intervention is not standby: it is
-    paid as overtime or ordinary hours with their own events.
+    The time of the intervention is not standby: it is paid as overtime or
+    ordinary hours with its own event.
 
     Attributes:
         event_date: Date the standby is attributed to: the rates in force
@@ -73,12 +73,17 @@ class StandbyEvent:
         kind: Unit of the standby.
         quantity: Hours, days or weeks of the unit, above 0.
         calls: Calls followed by an intervention, each paid the CCNL fee.
+        travel_hours: Hours from the calls to the place of the intervention
+            and back, which a CCNL pays a share of the hour (Federmeccanica
+            art. 6: 85%); ``0`` for interventions from remote, ``None`` when
+            not stated.
     """
 
     event_date: date
     kind: StandbyKind
     quantity: Decimal
     calls: int = 0
+    travel_hours: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "standby"
@@ -96,3 +101,11 @@ class StandbyEvent:
             maximum=_HOURS_IN_A_MONTH,
         )
         require_int(self.calls, "StandbyEvent.calls", feature=feature, minimum=0)
+        require_decimal(
+            self.travel_hours,
+            "StandbyEvent.travel_hours",
+            feature=feature,
+            minimum=_ZERO,
+            maximum=_HOURS_IN_A_MONTH,
+            optional=True,
+        )

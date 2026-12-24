@@ -6,7 +6,10 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from ccnl_engine.working_time.supplement.models import (
+    HourlyBaseMethod,
+    IndividualInBase,
+)
 
 if TYPE_CHECKING:
     from datetime import date
@@ -24,6 +27,27 @@ _WITH_CONTINGENZA = frozenset({
     HourlyBaseMethod.MINIMO_E_CONTINGENZA,
     HourlyBaseMethod.MINIMO_ANZIANITA_E_CONTINGENZA,
 })
+#: Bases of a band whose clause names the paga base alone, with the contingenza at
+#: most (Turismo art. 126, Terme art. 24 X: the ordinary hours of a Sunday).
+_PAGA_BASE_ALONE = frozenset({
+    HourlyBaseMethod.MINIMO_TABELLARE,
+    HourlyBaseMethod.MINIMO_E_CONTINGENZA,
+})
+
+
+def counts_individual(
+    where: IndividualInBase, method: HourlyBaseMethod | None, supplement: bool
+) -> bool:
+    """Return whether a base holds the individual elements of the worker.
+
+    Returns:
+        ``False`` for a band on the paga base alone, whatever the CCNL rule.
+    """
+    if method in _PAGA_BASE_ALONE:
+        return False
+    return where is IndividualInBase.INCLUDED or (
+        where is IndividualInBase.HOUR_ONLY and not supplement
+    )
 
 
 def base_record(

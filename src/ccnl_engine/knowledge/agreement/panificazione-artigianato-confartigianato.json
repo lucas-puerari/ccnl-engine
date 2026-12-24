@@ -122,6 +122,10 @@
         "kind": "info",
         "text": "TERMINATION NOTICE: art. 56, Panificazione table, for either cause; the impiegati from the middle or the end of the month, so the levels other than A1S ask Employment.category. Art. 55: a dismissal for closure takes the longer of the ordinary term and four weeks, since the closure ground does not tell a voluntary closure (four weeks) from a bankruptcy or compulsory liquidation (the ordinary term): a voluntary closure of an A level or of B1, B2, B3S pays up to 17 days above the four weeks.",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "info",
+        "text": "OVERTIME (art. 24 bis, PDF p. 38): the premiums of the overtime (30%), the night (50%), the holiday (20%) and the Sunday (30%) add up to 55% at most. The 75% of the Sunday of the staff that makes, packs, delivers or sells bread is paid alone and takes the role 'addetto_pane'. SUNDAY: the ordinary hours take 75% (bread) or 30%, 55% at night. A Sunday night shift is stated as HolidayWorkEvent night_sunday, not as a night shift. Sunday work and overtime on the rest day need Employment.roles, an empty set for the others."
       }
     ]
   },
@@ -2148,7 +2152,7 @@
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "2ee2cd0a551eb841c86040c5dfa8cbe02bab091e85ea3a08ac2d4ba6883f3749",
+    "source_hash": "5b482c32c735928addf4008c947b4ef69271901d37d8c44bd5f54bd6432387ae",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2158,13 +2162,13 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario diurno feriale",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "value": 0.25,
+                "value": "0.30",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2174,33 +2178,41 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-alimentazione-panificazione-artigianato-2023",
-                "title": "CCNL Area Alimentazione e Panificazione — Artigianato (CNA / Confartigianato) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf"
+                "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
+                "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
               },
-              "section": "Art. 33 straordinario — maggiorazione 25%"
+              "page": "38",
+              "section": "Art. 24 bis",
+              "quote": "a far data dal 1° dicembre 2021 il lavoro straordinario sarà compensato con una maggiorazione del 30% sulla retribuzione globale di fatto"
             },
+            "transformation": "Overtime of the bakeries: 30%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "description": "Straordinario notturno, dalle 21 alle 4",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "value": 0.5,
+                "value": "0.55",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2213,24 +2225,32 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-alimentazione-panificazione-artigianato-2023",
-                "title": "CCNL Area Alimentazione e Panificazione — Artigianato (CNA / Confartigianato) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf"
+                "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
+                "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
               },
-              "section": "Art. 33 straordinario — notturno 50%"
+              "page": "38",
+              "section": "Art. 24 bis",
+              "quote": "Il lavoro notturno, intendendosi per tale quello svolto dalle ore 21 alle ore 4, sarà compensato con una maggiorazione del 50% sulla retribuzione globale di fatto. [...] Le altre maggiorazioni, a qualsiasi titolo corrisposte, non sono cumulabili oltre il 55%"
             },
+            "transformation": "The premiums add up to 55% at most: 30% of the overtime and 50% of the night, held at 55%. The other reading pays the night alone, 50%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Straordinario in una festività nazionale o infrasettimanale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -2249,20 +2269,252 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-alimentazione-panificazione-artigianato-2023",
-                "title": "CCNL Area Alimentazione e Panificazione — Artigianato (CNA / Confartigianato) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf"
+                "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
+                "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
               },
-              "section": "Art. 33 straordinario — festivo 50%"
+              "page": "38",
+              "section": "Art. 24 bis",
+              "quote": "Il lavoro prestato in giornate festive nazionali ed infrasettimanali ai sensi di legge sarà retribuito in misura delle effettive prestazioni con la maggiorazione del 20%. [...] Le altre maggiorazioni, a qualsiasi titolo corrisposte, non sono cumulabili oltre il 55%"
             },
+            "transformation": "The premiums add up to 55% at most: 30% of the overtime and 20% of the holiday, 50%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno in una festività",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
+                "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+              },
+              "page": "38",
+              "section": "Art. 24 bis",
+              "quote": "Il lavoro prestato in giornate festive nazionali ed infrasettimanali ai sensi di legge sarà retribuito in misura delle effettive prestazioni con la maggiorazione del 20%. [...] Le altre maggiorazioni, a qualsiasi titolo corrisposte, non sono cumulabili oltre il 55%"
+            },
+            "transformation": "30% of the overtime, 20% of the holiday and 50% of the night, held at 55%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true
+        },
+        {
+          "code": "OT_DOMENICALE_ALTRI",
+          "description": "Straordinario di domenica, generi diversi dal pane",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
+                "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+              },
+              "page": "38",
+              "section": "Art. 24 bis",
+              "quote": "Al personale in servizio alla domenica, per la produzione e la vendita di generi diversi dal pane, competerà una maggiorazione del 30% sulla retribuzione globale di fatto spettategli. [...] Le altre maggiorazioni, a qualsiasi titolo corrisposte, non sono cumulabili oltre il 55%"
+            },
+            "transformation": "30% of the overtime and 30% of the Sunday, held at 55%, at night too.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true
+        },
+        {
+          "code": "OT_RIPOSO_ALTRI",
+          "description": "Straordinario nel giorno di riposo, generi diversi dal pane",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "rest_day"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
+                "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+              },
+              "page": "38",
+              "section": "Art. 24 bis",
+              "quote": "Al personale in servizio alla domenica, per la produzione e la vendita di generi diversi dal pane, competerà una maggiorazione del 30% sulla retribuzione globale di fatto spettategli. [...] Le altre maggiorazioni, a qualsiasi titolo corrisposte, non sono cumulabili oltre il 55%"
+            },
+            "transformation": "Overtime on the rest day is read as Sunday work, the usual rest day: 30% of the overtime and 30% of the Sunday, held at 55%. The other reading, for a rest day that is not a Sunday, pays the 30% of the overtime alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true
+        },
+        {
+          "code": "OT_DOMENICALE_PANE",
+          "description": "Straordinario di domenica, addetti al pane",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
+                "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+              },
+              "page": "38",
+              "section": "Art. 24 bis",
+              "quote": "Al personale impegnato in giornate domenicali nella produzione, nel confezionamento, nella distribuzione e nella vendita del pane, anche nel caso di godimento del riposo compensativo settimanale in altro giorno della settimana [...], competerà una maggiorazione del 75% sulla retribuzione globale di fatto spettategli. [...] La maggiorazione del 75% non è cumulabile."
+            },
+            "transformation": "75% alone, by day and at night: it is not added to the 30% of the overtime or to the 50% of the night. The clause holds with the rest on another day too. The worker takes it with the role 'addetto_pane'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true,
+          "role": "addetto_pane"
+        },
+        {
+          "code": "OT_RIPOSO_PANE",
+          "description": "Straordinario nel giorno di riposo, addetti al pane",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "rest_day"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
+                "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+              },
+              "page": "38",
+              "section": "Art. 24 bis",
+              "quote": "Al personale impegnato in giornate domenicali nella produzione, nel confezionamento, nella distribuzione e nella vendita del pane, anche nel caso di godimento del riposo compensativo settimanale in altro giorno della settimana [...], competerà una maggiorazione del 75% sulla retribuzione globale di fatto spettategli. [...] La maggiorazione del 75% non è cumulabile."
+            },
+            "transformation": "Overtime on the rest day is read as Sunday work, the usual rest day: 75% alone. The other reading, for a rest day that is not a Sunday, pays the 30% of the overtime. The worker takes the 75% with the role 'addetto_pane'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true,
+          "role": "addetto_pane"
         }
       ],
       "hourly_base_provenance": {
@@ -2412,6 +2664,172 @@
               "verified_at": "2026-11-15T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-panificazione-artigianato-confartigianato-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_ALTRI",
+          "description": "Domenica ordinaria, generi diversi dal pane",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-12-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
+                "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+              },
+              "page": "38",
+              "section": "Art. 24 bis",
+              "quote": "Al personale in servizio alla domenica, per la produzione e la vendita di generi diversi dal pane, competerà una maggiorazione del 30% sulla retribuzione globale di fatto spettategli. [...] Le altre maggiorazioni, a qualsiasi titolo corrisposte, non sono cumulabili oltre il 55%"
+            },
+            "transformation": "30% on the ordinary hours of a Sunday. The monthly pay covers the hours: the rest is on another day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2021-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_PANE",
+          "description": "Domenica ordinaria, addetti al pane",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-12-01",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "role": "addetto_pane",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
+                "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+              },
+              "page": "38",
+              "section": "Art. 24 bis",
+              "quote": "Al personale impegnato in giornate domenicali nella produzione, nel confezionamento, nella distribuzione e nella vendita del pane, anche nel caso di godimento del riposo compensativo settimanale in altro giorno della settimana [...], competerà una maggiorazione del 75% sulla retribuzione globale di fatto spettategli. [...] La maggiorazione del 75% non è cumulabile."
+            },
+            "transformation": "75% on the ordinary hours of a Sunday, alone. The monthly pay covers the hours: the rest is on another day. The worker takes it with the role 'addetto_pane'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2021-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SUNDAY_ALTRI",
+          "description": "Domenica notte ordinaria (21-4), generi diversi dal pane",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-12-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
+                "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+              },
+              "page": "38",
+              "section": "Art. 24 bis",
+              "quote": "Al personale in servizio alla domenica, per la produzione e la vendita di generi diversi dal pane, competerà una maggiorazione del 30% sulla retribuzione globale di fatto spettategli. [...] Le altre maggiorazioni, a qualsiasi titolo corrisposte, non sono cumulabili oltre il 55%"
+            },
+            "transformation": "30% of the Sunday and 50% of the night, held at 55%. The monthly pay covers the hours: the rest is on another day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2021-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SUNDAY_PANE",
+          "description": "Domenica notte ordinaria (21-4), addetti al pane",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-12-01",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "role": "addetto_pane",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
+                "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+              },
+              "page": "38",
+              "section": "Art. 24 bis",
+              "quote": "Al personale impegnato in giornate domenicali nella produzione, nel confezionamento, nella distribuzione e nella vendita del pane, anche nel caso di godimento del riposo compensativo settimanale in altro giorno della settimana [...], competerà una maggiorazione del 75% sulla retribuzione globale di fatto spettategli. [...] La maggiorazione del 75% non è cumulabile."
+            },
+            "transformation": "75% alone: it is not added to the 50% of the night. The monthly pay covers the hours: the rest is on another day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:02Z",
+              "effective_from": "2021-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:02Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         }
@@ -2747,6 +3165,39 @@
           "review_id": "2026-12-16-ai-panificazione-notice"
         }
       }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
+              "title": "CCNL Area Alimentazione-Panificazione artigianato del 6 giugno 2024, testo firmato (UILA UIL)",
+              "kind": "associazione",
+              "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+              "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+            },
+            "page": "60",
+            "section": "Art. 46, Trattamento in caso di infortunio sul lavoro e malattia professionale",
+            "quote": "ad integrazione di quanto percepito dal lavoratore da parte dell' INAIL, e fino alla guarigione clinica verrà assicurato al lavoratore stesso un trattamento integrativo a carico dell' azienda, calcolato sulla retribuzione normale di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente un importo pari al 100% della retribuzione"
+          },
+          "transformation": "'Durante l'interruzione di servizio': the three waiting days, on which INAIL pays nothing, are in the interruption and reach the whole pay too. The clause does not take out a worker in the probation. Art. 21 bis of the second part (p. 142) has its own text for the firms of that part and is not this rule. The clause does not say who advances the INAIL indemnity: the payslip holds the top-up alone and INAIL pays the worker, declared; an advance would put the indemnity on the payslip and change who pays it, not what the worker gets.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T17:48:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T17:48:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-panificazione-artigianato-confartigianato-injury-top-up"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -3067,6 +3518,55 @@
         ],
         "findings": [
           "Arts. 55 and 56: the notice was not encoded; on a closure the longer of the ordinary term and the four weeks of art. 55 applies, since the ground does not tell a voluntary closure from a bankruptcy."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-panificazione-artigianato-confartigianato-injury-top-up",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 46, Trattamento in caso di infortunio sul lavoro e malattia professionale (PDF p. 60, page image), on the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+            "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+          }
+        ],
+        "findings": [
+          "The file had no injury rule: the run paid the waiting days at the 60% of the law and no top-up.",
+          "Art. 46 tops the INAIL indemnity up to the whole net pay to the recovery and names no advance."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and Sunday work of the bakeries: art. 24 bis, PDF p. 38 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+            "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+          }
+        ],
+        "findings": [
+          "Overtime was 25%, cited to art. 33, which is the indennità speciale: art. 24 bis has 30%.",
+          "Night overtime was 50%: the 30% and the 50% add up to the ceiling of 55%.",
+          "Overtime on a Sunday took the weekday rate: 75% for the bread staff, 55% for the others.",
+          "Night overtime on a holiday had no rate and was refused: 55%.",
+          "50% on a holiday matches: 30% and 20%.",
+          "The ordinary hours of a Sunday had no premium and were refused: 75% for the bread staff, 30% for the others, 55% at night."
         ]
       }
     ],

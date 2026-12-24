@@ -326,11 +326,13 @@
         "section": "Art. 29 II"
       },
       "discriminant": "weekly_36_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.absence_rules",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the 36-hour/156-hour divisor and collect a collected test."
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_poste"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "bonus_pdr_company_regional",

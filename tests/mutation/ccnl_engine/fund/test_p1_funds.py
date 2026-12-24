@@ -50,6 +50,8 @@ def test_federmeccanica_models_its_health_fund_and_benefits() -> None:
     assert {f.code for f in ccnl.parameters.health_funds} == {
         "metasalute",
         "flexible_benefits",
+        "metapprendo",
+        "union_quota",
     }
     assert not {"health_and_bilateral_funds", "flexible_benefits"} & variants
 

@@ -537,6 +537,28 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-poste-italiane-k700-maternity-length",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: Art. 43 c. IX, PDF p. 119 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://failp.it/wp-content/uploads/2024/09/CCNL-23-luglio-2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          }
+        ],
+        "findings": [
+          "The file counted 150 days of leave, which the clause does not say: \"Durante il periodo di congedo di maternità\": the leave of the law, with no length of its own.",
+          "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-overtime-base",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -562,6 +584,28 @@
           "The hour of the quadri held the indennità di funzione, which art. 74 does not list for the overtime, the festivo or the notturno.",
           "The premium on an individual element that art. 74 c. I c) lists was not paid.",
           "The four rates, 15%, 30%, 30% and 50%, match."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-poste-italiane-k700-contract-week",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The working week and the hourly divisor, PDF pages 80 and 141, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.normal_week",
+          "parameters.hourly_divisor"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          }
+        ],
+        "findings": [
+          "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 36 hours."
         ]
       }
     ]
@@ -2659,7 +2703,7 @@
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "1af11a35efe0d529f7caecccf1b35a62112413a8d35b318764bfa06f3f7fb6ba",
+    "source_hash": "d83e164bad9334f33225e6ef61b178f79574831f051a085afaaa66c89f032cff",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3527,7 +3571,43 @@
         "IND_FUNZIONE_A2_PROD_DELTA",
         "IND_FUNZIONE_A1",
         "IND_FUNZIONE_A1_PROD_DELTA"
-      ]
+      ],
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2024-07-23",
+              "valid_until": null,
+              "value": "36"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "80",
+            "section": "Art. 29, II",
+            "quote": "L'orario contrattuale di lavoro è di 36 ore settimanali concentrate in 6 o 5 giorni in correlazione alle esigenze tecnico produttive."
+          },
+          "transformation": "The contractual week, for the INAIL daily base of a run that states none. Art. 65, III (p. 141) divides the month by 156, 36 x 52 / 12. The CCNL prints one divisor for everybody: a run that states another full-time week keeps it, for the overtime hour as before, and takes that week for the INAIL base.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T00:03:22Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T00:03:22Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-poste-italiane-k700-contract-week"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -3911,7 +3991,7 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_whole_leave": true,
         "included_variable_kinds": [
           "unit_productivity"
         ],
@@ -3929,16 +4009,18 @@
             "section": "Art. 43 c. IX",
             "quote": "Durante il periodo di congedo di maternità, di paternità alternativo e di paternità obbligatorio è corrisposta un’indennità giornaliera pari al 100% della retribuzione normalmente spettante, fissa e variabile, relativa alla professionalità ed alla produttività dell’unità produttiva di appartenenza, con esclusione di quella legata all’effettivo svolgimento dell’attività lavorativa ed al raggiungimento degli obiettivi di produttività di gruppo o individuali."
           },
-          "transformation": "100% of the daily pay for every day of the maternity leave, the five months of D.Lgs. 151/2001 art. 16 (150 days): the employer integrates the INPS indemnity up to fixed pay plus normally earned unit productivity variable pay prorated by the same CCNL units and divisor as fixed pay. Pay tied to work performed or group or individual productivity targets is excluded. The INPS base is unchanged.",
+          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. \"Durante il periodo di congedo di maternità\": the leave of the law, with no length of its own. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. The employer integrates the INPS indemnity up to fixed pay plus normally earned unit productivity variable pay prorated by the same CCNL units and divisor as fixed pay. Pay tied to work performed or group or individual productivity targets is excluded. The INPS base is unchanged.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-11T20:11:05Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-11T20:11:05Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T13:43:42Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T13:43:42Z",
             "verification_status": "verified",
-            "review_id": "2026-12-11-ai-poste-maternity-variable"
-          }
+            "review_id": "2026-12-23-ai-poste-italiane-k700-maternity-length"
+          },
+          "note": "The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause."
         }
       },
       "injury": {

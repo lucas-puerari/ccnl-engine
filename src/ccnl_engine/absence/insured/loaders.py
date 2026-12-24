@@ -30,6 +30,8 @@ def load_insured_absence_rates() -> InsuredAbsenceRates:
         "military_recall": raw["military_recall"],
         "parental": raw["parental"],
         "disability_permit": raw["disability_permit"],
+        "medical_permit": raw["medical_permit"],
+        "marriage_leave": raw["marriage_leave"],
         "nursing_rest": raw["nursing_rest"],
         "extraordinary_leave": raw["extraordinary_leave"],
         "injury": raw["injury"],

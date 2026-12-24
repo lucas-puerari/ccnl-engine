@@ -470,6 +470,71 @@
         "findings": [
           "The clause names the holidays 'stabiliti dalla legge': 4 October is one from 2026 and its Sunday was missing."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-farmacie-municipalizzate-assofarm-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+            "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The table of July 2024 is a tranche of the renewal of 7 July 2022, signed before the window: no 5% tax before October 2026."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-farmacie-municipalizzate-assofarm-injury-top-up",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 32 cc. 6, 7 and 9, Trattamento di malattia o infortunio (PDF p. 25, page image), on the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          }
+        ],
+        "findings": [
+          "The file had no injury rule: the run paid the waiting days at the 60% of the law, no top-up and no advance.",
+          "Art. 32 cc. 6 and 7 top the INAIL indemnity up for twelve months, c. 9 has the company advance it."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-farmacie-municipalizzate-assofarm-injury-advance",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The end of the advance of the INAIL indemnity, PDF p. 25, on the page image.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          }
+        ],
+        "findings": [
+          "The clause advances the indemnity with no end: it does not stop with the top-up."
+        ]
       }
     ]
   },
@@ -833,6 +898,25 @@
             "verification_status": "verified",
             "review_id": "2026-12-11-ai-assofarm-apprenticeship-destinations"
           }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2026-09-15",
+        "tables_from": "2026-10-01",
+        "source": {
+          "source_document": {
+            "document_id": "assofarm-ipotesi-2027-2029",
+            "title": "Ipotesi di accordo di rinnovo CCNL Farmacie comunali 2027-2029, 15 settembre 2026",
+            "kind": "associazione",
+            "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+            "published_on": "2026-09-15",
+            "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+          },
+          "page": "21",
+          "section": "Allegato B, incrementi retribuzione base mensile; signed 'Roma, li 15 settembre 2026' (p. 1)",
+          "quote": "1 [...] R.B.M. al 01.10.2026 2229,97"
         }
       }
     ]
@@ -3859,7 +3943,7 @@
     "effective_from": "2022-07-01",
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "4c197e6b0d4ec8428c92ca032dc7f915a479960f7c6c62a42b9357b4801277f7",
+    "source_hash": "f8cbd092cd0f3895852128127d935b1e84e73fdf8c63a5cb05251439e22abb38",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4732,6 +4816,53 @@
           "verified_at": "2026-12-11T20:51:05Z",
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-assofarm-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "advanced": true,
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "month_from": 6,
+            "rate": "0.5"
+          },
+          {
+            "month_from": 12,
+            "rate": "0"
+          }
+        ],
+        "advanced_to_recovery": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-2022-2024.pdf",
+              "title": "Articolo 20",
+              "kind": "associazione",
+              "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+              "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+            },
+            "page": "25",
+            "section": "Art. 32 cc. 6, 7 and 9, Trattamento di malattia o infortunio",
+            "quote": "Detta indennità integrativa sarà corrisposta a partire dal primo giorno di malattia e per un massimo di 12 mesi; [...] «100% della retribuzione globale per i primi 6 mesi; « 50% della retribuzione globale per i successivi 6 mesi"
+          },
+          "transformation": "C. 6 covers 'il periodo di malattia o d’infortunio' and the benefits of INPS and INAIL: the first day of c. 7 is read as the first day of the injury too. Six months in full, six at half, nothing after. C. 9: 'Le prestazioni economiche a carico dell'INAIL saranno anticipate dalle aziende'. The renewal for 2027-2029 leaves the article unchanged. The page is read on a text recognised from a scan and on its image. The advance goes on after the twelve months, to the recovery: c. 9 gives it no end, where c. 7 limits the top-up alone (\"per un massimo di 12 mesi\").",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T17:48:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T17:48:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-farmacie-municipalizzate-assofarm-injury-top-up"
+          }
         }
       }
     }

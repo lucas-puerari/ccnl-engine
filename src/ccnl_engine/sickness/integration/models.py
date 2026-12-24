@@ -137,7 +137,8 @@ class SicknessRules(BaseModel):
         employer_share: Share of the daily pay the employer adds to the
             INPS indemnity it pays, in place of a target rate (Pubblici
             esercizi art. 250: 'una integrazione [...] pari al 28 per cento
-            della retribuzione'); none when INPS pays nothing.
+            della retribuzione'); none when INPS pays nothing.  A holiday of
+            ``holiday`` reaches its own target all the same.
         rate_of_integration: Whether a rate below the full pay is a share of
             the integration up to the full pay, not of the pay (Esercizi
             cinematografici art. 64: "il 50% della integrazione datoriale").

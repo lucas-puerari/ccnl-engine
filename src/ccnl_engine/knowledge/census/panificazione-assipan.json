@@ -1034,11 +1034,13 @@
         "section": "Art. 44-45"
       },
       "discriminant": "inail_advance",
-      "rule": "No executable CCNL-specific bundle value or engine path for Art. 44-45",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for workplace_injury_inail_advance using Art. 44-45 (PDF p. 57)."
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#coverage.notes",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_top_up_text.py::test_assipan"
+      ],
+      "remediation": "Recheck arts. 44 and 45 at the next renewal"
     }
   ]
 }

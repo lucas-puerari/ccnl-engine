@@ -135,6 +135,7 @@ def load_contract(
                 flat_pay_divisor(base, request.weekly_hours, request.level_code),
                 request.full_time_weekly_hours,
                 _category(base, request),
+                request.level_code,
             ),
             request.full_time_week_days,
         ),
