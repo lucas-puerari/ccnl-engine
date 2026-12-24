@@ -62,7 +62,11 @@ def _terms(*, permanent: bool, apprentice: bool = False) -> InsuredTerms:
     return cast(
         "InsuredTerms",
         SimpleNamespace(
-            permanent=permanent, apprentice=apprentice, seniority=None, period=None
+            permanent=permanent,
+            apprentice=apprentice,
+            seniority=None,
+            period=None,
+            pay=None,
         ),
     )
 

@@ -148,6 +148,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "multiweek_hours_before": "OvertimeEvent.multiweek_hours_before",
     "young_member": "PensionFundEnrolment.young_member",
     "enrolled_on": "PensionFundEnrolment.enrolled_on",
+    "entry_pay_clause": "Permanent.entry_pay_clause",
     "support_contract": "PensionFundEnrolment.support_contract",
     "erc_amount": "Employment.erc_amount",
     "prior_extra_month_amount": "Employment.prior_extra_month_amount",

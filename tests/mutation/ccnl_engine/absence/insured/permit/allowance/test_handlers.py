@@ -24,6 +24,7 @@ from ccnl_engine.absence.insured.permit.allowance.handlers import (
     MARRIAGE_CATEGORY_UNKNOWN,
     MEDICAL_HOURS_UNDERIVED,
 )
+from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.events import DisabilityPermitEvent, InsuredPermitKind, LeaveHours
 from ccnl_engine.inputs import (
@@ -60,6 +61,7 @@ def _run(
     *,
     category: WorkerCategory | None = WorkerCategory.IMPIEGATO,
     repo: BundledKnowledgeRepository | None = None,
+    sector: TaxSector | None = None,
 ) -> PeriodResult:
     engine = PayrollEngine(repository=repo or BundledKnowledgeRepository())
     return engine.calculate_period(
@@ -76,7 +78,7 @@ def _run(
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
             ),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=EmployerProfile(headcount=Headcount(20), inps_sector=sector),
             facts=PeriodFacts(events=(event,)),
         )
     )
@@ -131,3 +133,18 @@ def test_a_marriage_leave_asks_for_the_category() -> None:
 
     assert _posted(result) == {}
     assert MARRIAGE_CATEGORY_UNKNOWN in _codes(result)
+
+
+def test_a_marriage_leave_is_offset_by_the_sector() -> None:
+    """INPS pays the operai of industry and craft: 7 / 26 of the month, once.
+
+    Logistica divides a day of absence by 22; the days of the allowance are
+    twenty-sixths all the same.
+    """
+    worker = ("logistica-trasporto-confetra", "3")
+    offset, borne = (
+        _posted(_run(_MARRIAGE, worker, category=WorkerCategory.OPERAIO, sector=sector))
+        for sector in (TaxSector.INDUSTRIA, TaxSector.TERZIARIO)
+    )
+    assert offset == {"abs": Decimal("524.15"), "inps": Decimal("524.15")}
+    assert borne == {}

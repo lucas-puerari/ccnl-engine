@@ -44,6 +44,11 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "Permanent.entry_pay_clause": (
+        "honoured by the non-blocking entry_pay_clause_unstated notice; "
+        "tests/knowledge/ccnl_engine/compensation/"
+        "test_logistica_craft_drivers_text.py shows it"
+    ),
     "WorkInjuryEvent.inail_extra_months_pay": (
         "honoured by a non-blocking missing_fact notice; tests/mutation/"
         "ccnl_engine/absence/insured/ratei/test_handlers.py shows it"

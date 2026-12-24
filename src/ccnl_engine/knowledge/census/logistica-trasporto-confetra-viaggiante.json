@@ -81,11 +81,15 @@
         "section": "Artigiana Art. 5"
       },
       "discriminant": "artisan_reinsertion_over_29 (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_artisan_reinsertion_over_29 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.artigianato.other_entry_pay",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_craft_drivers_text.py::test_the_named_craft_clause",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_craft_drivers_text.py::test_the_clause_is_asked_with_a_notice",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_craft_drivers_text.py::test_the_other_clause_named"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "base_salary_bilateral_nonmember_ear",
@@ -202,11 +206,13 @@
         "section": "Art. 55 c. 11"
       },
       "discriminant": "fixed_term_overrun (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_fixed_term_overrun in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/compensation/overrun/rules.py",
+      "calculation": "src/ccnl_engine: compensation.overrun",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fixed_term_overrun_text.py::test_the_days_of_a_driver"
+      ],
+      "remediation": "The law stands over the stop at the twentieth day of the clause. Recheck D.Lgs. 81/2015 art. 22 at the next amendment"
     },
     {
       "id": "base_salary_higher_duties",
@@ -251,11 +257,15 @@
         "section": "Art. 23"
       },
       "discriminant": "interruption (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_interruption in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_the_hours_the_drivers_are_warned_of",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_the_recovery_of_the_drivers",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_four_hours_the_drivers_are_warned_of"
+      ],
+      "remediation": "Art. 23 (p. 45), operai only. Hours lost but kept at the disposal of the firm (c. 1 n. 1), and the first day of a suspension not warned in time (n. 2), are paid whole: no event. Hours warned in time (n. 3), and those after the first day of n. 2, 'non sarà dovuta alcuna retribuzione': AbsenceEvent, at the hourly quota. The hours recovered are 'a salario normale' (c. 4): in the same month the caller states only those not recovered, in a later one OvertimeEvent with multiplier 1, which the run flags as different from the 30% of the overtime. Recheck at the next renewal"
     },
     {
       "id": "base_salary_licence_suspension",
@@ -301,11 +311,13 @@
         "section": "Art. 11 ter"
       },
       "discriminant": "new_licensed_driver (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_new_licensed_driver in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#entry_pay",
+      "calculation": "src/ccnl_engine/compensation/entry",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_new_drivers_text.py::test_a_new_driver_is_paid_a_share_of_the_minimo"
+      ],
+      "remediation": "Recheck art. 11 ter (p. 34) at the next renewal. The caller states the eligibility with Permanent.entry_pay."
     },
     {
       "id": "base_salary_part_time_pro_rata",
@@ -320,7 +332,8 @@
       "calculation": "src/ccnl_engine/compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_logistica_travelling_contract_text.py::test_the_part_time_pay_is_in_proportion_to_the_hours"
+        "tests/knowledge/ccnl_engine/employment/test_logistica_travelling_contract_text.py::test_the_part_time_pay_is_in_proportion_to_the_hours",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_driver_terms_text.py::test_the_pay_of_a_part_time_driver"
       ],
       "remediation": "Recheck art. 56 c. 19 (p. 71) at the next renewal"
     },
@@ -391,11 +404,13 @@
         "section": "Art. 11 sexies c. 4"
       },
       "discriminant": "rider_minimum_hours (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 11 sexies c. 4 (p. 37): 'L’orario giornaliero, e la conseguente retribuzione, quale risultante di una o più riprese, non potrà essere inferiore alle 2 ore complessive'. Open: the pay of two hours to a rider assigned less in a day, because no input states the hours assigned in a day"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine/working_time/overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_rider_minimum_text.py::test_a_shorter_day_pays_two_hours"
+      ],
+      "remediation": "Art. 11 sexies c. 4 (p. 37): 'L’orario giornaliero, e la conseguente retribuzione, quale risultante di una o più riprese, non potrà essere inferiore alle 2 ore complessive'. The hours of the day are the caller's: two at least for each day called. The run does not see the hours of a single day and gives no notice of fewer. Recheck at the next renewal"
     },
     {
       "id": "base_salary_sanarti_nonregistration",
@@ -680,6 +695,23 @@
       "remediation": "Recheck art. 63 A cc. 12-14, B cc. 5 bis, 8 and 9 and art. 64 c. 1 b) at the next renewal."
     },
     {
+      "id": "meal_allowance_warehouse_six_cents",
+      "institute": "meal_allowance",
+      "variant": "warehouse_six_cents",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 75"
+      },
+      "discriminant": "warehouse_six_cents",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].fixed_allowances[INDENNITA_MENSA_SEZIONE_SECONDA]",
+      "calculation": "src/ccnl_engine/compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_the_drivers_without_a_canteen"
+      ],
+      "remediation": "Recheck the 0.06 of art. 75 and the 1/26 of art. 73 c. 5 at the next renewal. The caller states the role senza_mensa"
+    },
+    {
       "id": "meal_voucher_g_municipal",
       "institute": "meal_voucher",
       "variant": "g_municipal",
@@ -688,11 +720,13 @@
         "section": "Art. 11 quinquies c. 7"
       },
       "discriminant": "g_municipal (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for meal_voucher_g_municipal in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/variable_pay/inputs.py#WelfareEvent",
+      "calculation": "src/ccnl_engine/variable_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_light_vehicles_text.py::test_the_voucher_inside_the_municipality"
+      ],
+      "remediation": "Art. 11 quinquies c. 7 (p. 36): 'un buono pasto del valore minimo di 8 €' to the drivers of level G who work inside the municipality alone, set by the company agreement in place of the allowance. The caller states the exempt value (WelfareEvent), 8 a day at least. Recheck the minimum at the next renewal"
     },
     {
       "id": "night_work_platform_rider",
@@ -759,6 +793,23 @@
       "remediation": "Art. 67 c. 1 (p. 91): 'il compenso specifico spettante al lavoratore in reperibilità'. It is found 'a livello aziendale': the clause only lets a company agreement set the pay, so it owes no amount by itself"
     },
     {
+      "id": "on_call_warehouse_monthly",
+      "institute": "on_call",
+      "variant": "warehouse_monthly",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 76"
+      },
+      "discriminant": "warehouse_monthly",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_calls_and_flexibility_text.py::test_a_driver_of_the_warehouses_on_call"
+      ],
+      "remediation": "Recheck at the next renewal."
+    },
+    {
       "id": "overtime_availability_half",
       "institute": "overtime",
       "variant": "availability_half",
@@ -767,11 +818,13 @@
         "section": "Art. 11 c. 3"
       },
       "discriminant": "availability_half (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for overtime_availability_half in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_calls_and_flexibility_text.py::test_the_travel_past_the_ordinary_hours"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_collective_flat",
@@ -945,11 +998,14 @@
         "section": "Art. 20 c. 7-8"
       },
       "discriminant": "birth_marriage (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 20 cc. 7-8 (p. 43): two paid days for a birth beyond those of the law and 15 calendar days for the marriage, 'con decorrenza della retribuzione': the pay of the month runs on whole. Open: the assegno per congedo matrimoniale of INPS to the operai of the industry and craft employers, seven days of pay the employer advances and offsets (INPS message 2951 of 14 August 2023, UniEmens codes L051 and L052), which the engine does not split from the pay"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_marriage_leave_text.py::test_the_marriage_leave_of_a_driver",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_marriage_leave_text.py::test_the_days_of_a_birth_of_a_driver_leave_the_month_whole"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_cooperative_hourly_accrual",
@@ -1058,11 +1114,13 @@
         "section": "Art. 4 bis c. 3"
       },
       "discriminant": "new_hire (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_new_hire in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_permits_of_a_driver_of_a_plan"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_notice_job_search",
@@ -1156,11 +1214,13 @@
         "section": "Art. 41 parte II"
       },
       "discriminant": "union_under_15 (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 41 part II c. 1 (p. 58), up to fifteen employees: 'otto ore annue retribuite per assemblee da tenersi fuori dell’orario di lavoro'. Hours paid on top of the month, at the hourly pay. Open: it needs an event with the hours of assembly held outside the working time; the headcount is EmployerProfile.headcount and the eight hours a year need the hours already paid in the year"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine/working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_meetings_text.py::test_a_meeting_of_the_drivers"
+      ],
+      "remediation": "Recheck art. 41 part II (p. 58): the caller states the hours as an OvertimeEvent of kind assemblea; the run counts neither the eight hours nor the employees."
     },
     {
       "id": "part_time_artisan_exception",
@@ -1275,9 +1335,10 @@
       "calculation": "src/ccnl_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_priamo_on_the_travelling_staff"
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_priamo_on_the_travelling_staff",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_priamo_counts_the_canteen_of_the_drivers"
       ],
-      "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. Not modelled: the terzo elemento of the workers with seniority up to 30.9.1981 and the indennità di mensa, which the engine has no input for."
+      "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. The terzo elemento is an individual element of the worker; the canteen allowance is that of art. 75 or an element with the code indennita_mensa."
     },
     {
       "id": "reimbursement_mission",
@@ -1374,9 +1435,27 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/employment/test_logistica_travelling_contract_text.py::test_the_service_before_the_contract_counts[earlier-service]",
-        "tests/knowledge/ccnl_engine/employment/test_logistica_travelling_contract_text.py::test_the_service_before_the_contract_counts[no-earlier-service]"
+        "tests/knowledge/ccnl_engine/employment/test_logistica_travelling_contract_text.py::test_the_service_before_the_contract_counts[no-earlier-service]",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_driver_terms_text.py::test_the_service_that_counts"
       ],
       "remediation": "Recheck art. 55 c. 19 (p. 69) at the next renewal; the caller states the service at fixed term in SeniorityFact"
+    },
+    {
+      "id": "seniority_legacy_warehouse_pre_1980",
+      "institute": "seniority",
+      "variant": "legacy_warehouse_pre_1980",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 17 norma transitoria"
+      },
+      "discriminant": "legacy_warehouse_pre_1980",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.seniority_increments.frozen_cohort",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_frozen_increments_of_a_driver"
+      ],
+      "remediation": "The clause gives no amount: the increments matured by 30 December 1983 are frozen, and the 15, 11 and 7 biennia (12, 10 and 5 in the cold stores) of who was hired before 1 June 1980 ended by May 2010, before the amounts of c. 2 (1 January 2013). The whole sum is on the payslip: SeniorityFact.earned states it, and a run without it is blocked with frozen_increments_unknown"
     },
     {
       "id": "seniority_new_hire",
@@ -1387,11 +1466,13 @@
         "section": "Art. 4 bis c. 3"
       },
       "discriminant": "new_hire (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for seniority_new_hire in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.seniority_increments.counted_after",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_increments_of_a_driver_of_a_plan"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "seniority_part_time_conversion",
@@ -1406,7 +1487,8 @@
       "calculation": "src/ccnl_engine/seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_logistica_travelling_contract_text.py::test_the_full_time_years_count_whole_in_a_part_time"
+        "tests/knowledge/ccnl_engine/employment/test_logistica_travelling_contract_text.py::test_the_full_time_years_count_whole_in_a_part_time",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_driver_terms_text.py::test_the_service_of_a_part_time_driver"
       ],
       "remediation": "Recheck art. 56 c. 28 (p. 72) at the next renewal; the caller states the seniority of the whole service"
     },
@@ -1441,7 +1523,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/employment/test_logistica_travelling_contract_text.py::test_the_service_before_the_contract_counts[earlier-service]",
-        "tests/knowledge/ccnl_engine/employment/test_logistica_travelling_contract_text.py::test_the_service_before_the_contract_counts[no-earlier-service]"
+        "tests/knowledge/ccnl_engine/employment/test_logistica_travelling_contract_text.py::test_the_service_before_the_contract_counts[no-earlier-service]",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_driver_terms_text.py::test_the_service_that_counts"
       ],
       "remediation": "Recheck art. 42 c. 9 (p. 60) at the next renewal; the caller states the service with the former contractor in SeniorityFact and the pay kept as an individual element"
     },
@@ -1476,7 +1559,8 @@
       "calculation": "src/ccnl_engine/sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_travelling_apprentice_has_the_sickness_of_the_others"
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_travelling_apprentice_has_the_sickness_of_the_others",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_driver_terms_text.py::test_the_sickness_of_an_apprentice_driver"
       ],
       "remediation": "Recheck art. 57 c. 13 (p. 73) at the next renewal"
     },
@@ -1504,11 +1588,14 @@
         "section": "Cooperative Art. 63 A c. 14"
       },
       "discriminant": "cooperative_events (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for sickness_cooperative_events in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.cooperazione_soci.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_cooperative_sickness_text.py::test_the_events_of_the_year_of_a_driver",
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_cooperative_sickness_text.py::test_a_hospital_stay_of_a_driver"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sickness_cooperative_member",
@@ -1519,11 +1606,13 @@
         "section": "Sezione III Art. 63"
       },
       "discriminant": "cooperative_member (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for sickness_cooperative_member in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.cooperazione_soci.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_cooperative_sickness_text.py::test_an_employee_who_is_no_member"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sickness_fixed_term_pro_rata",
@@ -1534,11 +1623,13 @@
         "section": "Art. 55 c. 15"
       },
       "discriminant": "fixed_term_pro_rata (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for sickness_fixed_term_pro_rata in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation.fixed_term_whole",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_logistica_driver_terms_text.py::test_the_sickness_of_a_fixed_term_driver"
+      ],
+      "remediation": "Art. 55 c. 15 (p. 69): 'rapportato in funzione della durata del rapporto di lavoro', with no scale. The engine pays the treatment of a permanent worker for as long as the contract lasts, the reading better for the worker. The other reading, the periods in proportion to 24 months as in other CCNLs that print the scale, ends the full pay of a contract of six months after 23 of the 90 days: a C3 ill for the whole of June 2026, a top-up of 546.41 instead of 670.77."
     },
     {
       "id": "sickness_junior_seniority",
@@ -1566,11 +1657,13 @@
         "section": "Art. 54 bis c. 4"
       },
       "discriminant": "recurrent_pre_rest (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for sickness_recurrent_pre_rest in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_repeated_sickness_text.py::test_the_fourth_sickness_of_a_driver"
+      ],
+      "remediation": "Recheck art. 54 bis (p. 66) at the next renewal. The caller states the events left out."
     },
     {
       "id": "sickness_senior_seniority",
@@ -1700,11 +1793,13 @@
         "section": "Artigiana Art. 6 F"
       },
       "discriminant": "artisan_fixed_term (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for termination_notice_artisan_fixed_term in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.artigianato.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_craft_fixed_term_notice_text.py::test_a_driver_owes_twenty_days"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "termination_notice_probation",
@@ -1803,9 +1898,9 @@
       "discriminant": "late_interest (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for termination_tfr_late_interest in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 43 c. 7 (p. 60): the interest, two points over the tasso ufficiale di sconto, runs when the final pay is late. It follows from the day the employer pays, after the run, which computes the pay due. Recheck at the next renewal."
     },
     {
       "id": "termination_tfr_pre_1982",
@@ -1948,11 +2043,13 @@
         "section": "Art. 11 quinquies c. 7"
       },
       "discriminant": "g_outside_municipality (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for travel_allowance_g_outside_municipality in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/variable_pay/travel/inputs.py#TravelAllowanceEvent",
+      "calculation": "src/ccnl_engine/variable_pay/travel",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_light_vehicles_text.py::test_the_allowance_outside_the_municipality"
+      ],
+      "remediation": "Art. 11 quinquies c. 7 (p. 36): the company agreement sets the allowance of the drivers of level G outside the municipality, 'il cui valore non potrà essere inferiore a 13 €', under art. 51 c. 5 TUIR. The caller states its amount (TravelAllowanceEvent.daily_amount), 13 at least. Recheck the minimum at the next renewal"
     },
     {
       "id": "travel_allowance_rider_excluded",
@@ -2074,9 +2171,9 @@
       "discriminant": "renewal timing and prior-year inflation (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for wage_guarantee_delayed_renewal in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Premessa (p. 8): 40% of the inflation, 60% after six months, 'dalla data di scadenza del contratto precedente', if the renewal is late. The CCNL runs to 31 December 2027: no month this file covers can hold it. Recheck at the expiry."
     },
     {
       "id": "work_flexibility_extra_17",
@@ -2087,11 +2184,13 @@
         "section": "Art. 59 c. 4"
       },
       "discriminant": "extra_17 (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for work_flexibility_extra_17 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_calls_and_flexibility_text.py::test_the_flexible_hours_of_a_driver"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "worker_category_apprentice_drivers",
@@ -2136,7 +2235,8 @@
       "calculation": "src/ccnl_engine/extra_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_logistica_travelling_contract_text.py::test_the_fixed_term_worker_takes_the_ratei_of_the_permanent_one"
+        "tests/knowledge/ccnl_engine/employment/test_logistica_travelling_contract_text.py::test_the_fixed_term_worker_takes_the_ratei_of_the_permanent_one",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_driver_terms_text.py::test_a_fixed_term_driver_has_the_same_pay"
       ],
       "remediation": "Recheck art. 55 c. 14 (p. 68) at the next renewal; c. 15, the sickness in proportion to the contract, is sickness_fixed_term_pro_rata"
     },
@@ -2151,9 +2251,9 @@
       "discriminant": "cooperative_monthly (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for working_hours_cooperative_monthly in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Cooperative section, arts. 9 and 11 cc. 1-3 (pp. 97-98): the hours are counted by the month, 'non si darà luogo a compensi aggiuntivi' for a week over 39 hours that another makes up, and up to 200 a year may be banked and rested. The clause sets which hours are overtime, a fact the caller states with the hours, and no amount: those over the month or 11 a day pay art. 13, as any overtime, and those over 504 a quarter are in overtime_cooperative_quarter"
     },
     {
       "id": "working_hours_discontinuous_47",
@@ -2241,11 +2341,13 @@
         "section": "Cooperative Art. 63 B c. 5"
       },
       "discriminant": "cooperative_steps (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for workplace_injury_cooperative_steps in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.subsector_rules.cooperazione_soci.injury_rules",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_cooperative_injury_text.py::test_the_injury_of_a_driver"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "workplace_injury_inail_above_treatment",
@@ -2257,10 +2359,12 @@
       },
       "discriminant": "inail_above_treatment (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 63 B c. 9 (p. 89): 'qualora la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione sia maggiore del trattamento previsto dal presente articolo [...] l'intera indennità risulterà acquisita dal lavoratore'. The INAIL indemnity of the engine is of the monthly pay, without the ratei of the 13th and 14th, the leave and the rests: in the months the treatment is below it (half pay, or 75% after day 90) the worker keeps a part that is not computed. Implement when the INAIL daily pay holds them (D.P.R. 1124/1965 artt. 116-117)."
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_inail_whole_text.py::test_drivers_keep_the_whole_indemnity"
+      ],
+      "remediation": "Recheck art. 63 B cc. 8-9 (p. 89) at the next renewal."
     },
     {
       "id": "workplace_injury_integration",

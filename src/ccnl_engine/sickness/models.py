@@ -48,7 +48,12 @@ class SicknessEpisode:
             stay or day hospital, sickness during a certified pregnancy, or
             one of the diseases the CCNL lists; for Commercio, Art. 187: a
             hospital stay, day hospital or dialysis, an initial prognosis of
-            at least 12 days, the listed diseases, or a pregnancy); ``None``
+            at least 12 days, the listed diseases, or a pregnancy; for
+            Logistica, Art. 54 bis: a first prognosis of at least 7 days, a
+            hospital stay, the listed diseases, a start not next to a
+            non-working day, a worker the article does not name, or a company
+            without the check with the unions, and for a member of a
+            cooperative, art. 63 A c. 15: a day hospital or dialysis); ``None``
             when not stated.  Read only by a CCNL that reduces short
             absences or the carenza by event, when the reduction could
             apply.

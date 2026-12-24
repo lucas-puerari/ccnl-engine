@@ -15,6 +15,7 @@ from ccnl_engine.sickness.comporto.models import (
     ComportoWindow,
     check_windows,
 )
+from ccnl_engine.sickness.event.models import EventPay
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.integration.band.models import SicknessDayBand
 from ccnl_engine.sickness.integration.condition.models import CarenzaByEvent
@@ -32,10 +33,8 @@ _DEFAULT_MAX_DAYS = 180
 class SicknessRules(BaseModel):
     """Layer 3 rules for sick leave (malattia ordinaria) integration.
 
-    Defines how the CCNL supplements the statutory INPS indemnity during
-    illness.  The engine computes INPS indemnity from the bundled rate
-    file; ``carenza_integration_rate`` and ``full_pay_integration_rate``
-    determine the company's share on top.
+    What the CCNL adds to the INPS indemnity of the bundled rate file:
+    ``carenza_integration_rate`` and ``full_pay_integration_rate`` on top.
 
     The CCNL tier and the comporto are counted either on the days of one
     episode and the relapses it continues (``tiers`` and
@@ -50,10 +49,8 @@ class SicknessRules(BaseModel):
             the rate of the day.
         full_pay_integration_rate: Target fraction of gross daily pay the
             worker should receive during INPS-covered days.  The company
-            pays the difference above the INPS indemnity.  ``1.0`` = 100%
-            guaranteed by the CCNL (company tops up to full gross).
-            Used as flat fallback when ``tiers`` is empty or cumulative
-            context is unavailable.
+            pays the difference above the INPS indemnity.  The flat rate
+            without ``tiers`` or the cumulated history.
         tiers: Optional list of month-gated integration tiers for CCNLs
             that reduce the integration rate after several months of
             sickness (e.g. 100% for months 1-9, 90% for months 10-12).
@@ -90,6 +87,7 @@ class SicknessRules(BaseModel):
         last_period_minimum: Statutory pay the last illness keeps past the
             comporto of ``comporto_windows`` (ABI Art. 66 c. 3), if any.
         carenza_by_event: Lower carenza from the n-th event of the year.
+        event_pay: The whole pay by the number of the event of the year.
         full_from_first_day_over: An illness longer than this many days pays
             every day in full, overriding the short-illness bands and carenza.
         full_from_first_day_until: Last day the retroactive full pay covers.
@@ -197,6 +195,7 @@ class SicknessRules(BaseModel):
     window_alternative: tuple[ComportoWindow, ...] = ()
     last_period_minimum: LastPeriodMinimum | None = None
     carenza_by_event: CarenzaByEvent | None = None
+    event_pay: EventPay | None = None
     full_from_first_day_over: int | None = Field(default=None, ge=1)
     full_from_first_day_until: int | None = Field(default=None, ge=1)
     disabled_comporto_days: int | None = Field(default=None, ge=1)
@@ -248,6 +247,7 @@ class SicknessRules(BaseModel):
             self.comporto_calendar_year
             or self.integration_year_days is not None
             or self.carenza_by_event is not None
+            or self.event_pay is not None
         )
 
     @model_validator(mode="after")

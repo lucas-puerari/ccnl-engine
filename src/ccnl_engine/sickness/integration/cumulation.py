@@ -7,6 +7,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.errors import MissingRequiredFactError
+from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.comporto.chain import ChainComporto
 from ccnl_engine.sickness.comporto.disability import DisabilityExtension
 from ccnl_engine.sickness.comporto.models import HospitalComportoRule
@@ -75,6 +76,9 @@ class SicknessCumulation(BaseModel):
             length of the contract (Autoscuole art. 41 c. 14).
         fixed_term_proportion: The full pay and the comporto of a short
             fixed-term contract, in proportion to its planned length.
+        fixed_term_whole: Source of a clause that wants the treatment in
+            proportion to the contract and prints no scale (Logistica art. 55
+            c. 15): it is paid whole while the contract lasts.
         hospital_restart_day: Day of a hospital stay from which the
             treatment starts anew (Concia art. 60 C: "Il trattamento
             economico suindicato ricomincia ex novo [...] dal 16° giorno di
@@ -146,6 +150,7 @@ class SicknessCumulation(BaseModel):
     disability_increase: Decimal | None = Field(default=None, gt=0, le=1)
     excluded_from_counts: CountExclusions | None = None
     fixed_term_proportion: ContractProportion | None = None
+    fixed_term_whole: RuleProvenance | None = None
     hospital_restart_day: int | None = Field(default=None, ge=1)
     fixed_term_comporto_days: int | None = Field(default=None, ge=1)
     fixed_term_comporto_share: ContractShareComporto | None = None
@@ -173,6 +178,7 @@ class SicknessCumulation(BaseModel):
             bool(self.term_bands)
             or self.fixed_term_comporto_share is not None
             or self.fixed_term_proportion is not None
+            or self.fixed_term_whole is not None
         )
 
     def in_proportion(self, months: int | None) -> Self:

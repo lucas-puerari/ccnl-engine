@@ -106,6 +106,8 @@ def test_unknown_duration_is_noticed_and_apprentices_do_not_get_credit() -> None
     assert run.months == 1
     apprentice = cast(
         "PeriodCalculationRequest",
-        SimpleNamespace(seniority=request.seniority, contract_type=Apprentice(1)),
+        SimpleNamespace(
+            seniority=request.seniority, contract_type=Apprentice(1), roles=frozenset()
+        ),
     )
     assert credited_increment_months(1, _RULES, apprentice) == 1
