@@ -1,1 +1,1 @@
-"""The ``suspension`` domain (package marker, no code)."""
+"""The ``permit`` domain (package marker, no code)."""
