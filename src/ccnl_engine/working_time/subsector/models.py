@@ -21,6 +21,10 @@ from ccnl_engine.leave.flexibility.models import FlexibilityPermits
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
+from ccnl_engine.variable_pay.commission.models import (
+    CommissionGuarantee,
+    CommissionPay,
+)
 from ccnl_engine.variable_pay.crew.models import CrewCover
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.standby.models import StandbyRules
@@ -88,6 +92,11 @@ class SubsectorRules(BaseModel):
         accrual_by_hour: The clause that matures the 13th, the 14th, the ferie
             and the permits on the hours of the month (Logistica, cooperative
             section art. 61).
+        commission_pay: The institutes that hold the average commissions in
+            the sub-sector alone (Industria turistica arts. 193, 210 and 211:
+            the travel firms).
+        commission_guarantee: The monthly minimum of the staff paid by
+            commission in the sub-sector alone (Industria turistica art. 204).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -120,6 +129,8 @@ class SubsectorRules(BaseModel):
     crew_cover: CrewCover | None = None
     monthly_extra_months: RuleProvenance | None = None
     accrual_by_hour: RuleProvenance | None = None
+    commission_pay: CommissionPay | None = None
+    commission_guarantee: CommissionGuarantee | None = None
 
     def entry_pay_beside(self, general: EntryPay | None) -> EntryPay | None:
         """Return the entry pay of the sub-sector on a CCNL that pays ``general``.

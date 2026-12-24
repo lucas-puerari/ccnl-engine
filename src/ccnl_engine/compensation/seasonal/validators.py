@@ -47,7 +47,7 @@ def _left_out(ctx: RunContext) -> list[str]:
     left = []
     if (
         supplement is not None
-        and supplement.bands
+        and supplement.bands_of(request.employer.subsector)
         and request.employer.subsector not in supplement.excluded_subsectors
     ):
         left.append("the supplement of the seasonal pay")

@@ -77,6 +77,7 @@ def _request(
         "PeriodCalculationRequest",
         SimpleNamespace(
             period_id=PeriodId(year=2025, month=month),
+            employer=SimpleNamespace(subsector=None),
             payment_date=date(2025, month, 27),
             level_code="A",
             employment_period=EmploymentPeriod(hired, ended),

@@ -17,6 +17,10 @@ from ccnl_engine.compensation.accrual_comparison.models import AccrualComparison
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.types import MonthCredit
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from ccnl_engine.variable_pay.commission.models import (
+    CommissionGuarantee,
+    CommissionPay,
+)
 from ccnl_engine.variable_pay.crew.models import CrewCover
 from ccnl_engine.working_time.models import (
     OvertimeBand,
@@ -76,6 +80,23 @@ def test_a_fund_alone_names_its_subsector(codes: set[str]) -> None:
     assert subsectors_of(ccnl) == {"artigianato"}
 
 
+def test_an_una_tantum_names_its_sub_sectors() -> None:
+    """Those it is for and those it leaves out are codes of the CCNL."""
+    una = load_ccnl("agenti-immobiliari-fiaip").parameters.una_tantum[0]
+    parameters = _LOGISTICA.parameters.model_copy(
+        update={
+            "health_funds": (),
+            "una_tantum": (
+                una.model_copy(update={"subsectors": ("travel",)}),
+                una.model_copy(update={"excluded_subsectors": ("parks",)}),
+            ),
+        }
+    )
+    ccnl = _LOGISTICA.model_copy(update={"work_rules": None, "parameters": parameters})
+
+    assert subsectors_of(ccnl) == {"travel", "parks"}
+
+
 def test_the_clauses_of_the_sub_sector_replace_those_of_the_ccnl() -> None:
     """The injury by category, the reperibilità and the crew of the sub-sector."""
     own = InjuryRules(integration_rate=Decimal("0.75"), provenance=_CLAUSE)
@@ -103,6 +124,24 @@ def test_the_clauses_of_the_sub_sector_replace_those_of_the_ccnl() -> None:
     assert (mill.standby_rules, mill.crew_cover) == (standby, crew)
     assert shop.injury_rules_by_category == {_OPERAIO: other}
     assert (shop.standby_rules, shop.crew_cover) == (general, None)
+
+
+def test_the_commission_rules_of_one_sub_sector() -> None:
+    """Industria turistica arts. 204 and 210: the travel firms alone."""
+    pay = CommissionPay(provenance=_CLAUSE)
+    guarantee = CommissionGuarantee(share=Decimal("1.05"), provenance=_CLAUSE)
+    work = CCNLWorkRules(
+        subsector_rules={
+            "travel": SubsectorRules(commission_pay=pay, commission_guarantee=guarantee)
+        }
+    )
+
+    travel, others = _in(work, "travel").work_rules, _in(work, None).work_rules
+
+    assert travel is not None
+    assert others is not None
+    assert (travel.commission_pay, travel.commission_guarantee) == (pay, guarantee)
+    assert (others.commission_pay, others.commission_guarantee) == (None, None)
 
 
 def test_the_members_of_a_cooperative_mature_by_the_hour() -> None:

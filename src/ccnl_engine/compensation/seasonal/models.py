@@ -11,6 +11,10 @@ CCNL Turismo (Federalberghi), arts. 209 and 260 c. 1: "i contratti
 integrativi territoriali determinano le quote di maggiorazione della
 retribuzione per i lavoratori stagionali".  The CCNL prints no rate: the
 employer states the one of its territorial agreement.
+
+CCNL Industria turistica of 14 November 2016 holds both: art. 254 gives the
+bands to the pubblici esercizi, arts. 162 and 328 leave the hotels and the
+open-air businesses to the territorial agreements.
 """
 
 from __future__ import annotations
@@ -54,6 +58,9 @@ class SeasonalSupplement(BaseModel):
         bands: The bands, by growing ``up_to_months``, the last open-ended;
             empty when the CCNL leaves the rates to the territorial
             agreements.
+        band_subsectors: Sub-sectors the bands are for, the others being
+            owed the rate of the territorial agreement; empty when the bands
+            are for every sub-sector.
         excluded_subsectors: Sub-sectors the clause does not reach (Pubblici
             esercizi art. 240 c. 3: the stabilimenti balneari).
         provenance: Source of the clause.
@@ -62,12 +69,27 @@ class SeasonalSupplement(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     bands: tuple[SeasonalBand, ...] = ()
+    band_subsectors: tuple[str, ...] = ()
     excluded_subsectors: tuple[str, ...] = ()
     provenance: RuleProvenance
+
+    def bands_of(self, subsector: str | None) -> tuple[SeasonalBand, ...]:
+        """Return the bands of the employer's sub-sector.
+
+        Returns:
+            The bands, none when the rate of ``subsector`` is the one of the
+            territorial agreement.
+        """
+        if self.band_subsectors and subsector not in self.band_subsectors:
+            return ()
+        return self.bands
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:
         if not self.bands:
+            if self.band_subsectors:
+                msg = "band_subsectors name the sub-sectors of the seasonal bands"
+                raise ValueError(msg)
             return self
         *bounded, last = (b.up_to_months for b in self.bands)
         ceilings = [c for c in bounded if c is not None]

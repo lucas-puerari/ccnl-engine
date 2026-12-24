@@ -130,3 +130,16 @@ def test_other_joining_days_are_rejected(days: object) -> None:
     )
     assert error.value.field == "EmployerProfile.funds_joined_on"
     assert error.value.feature == "employer"
+
+
+def test_the_day_of_the_platform_is_a_date() -> None:
+    """None stated, none presented; anything but a date is rejected."""
+    day = date(2026, 2, 10)
+    stated = EmployerProfile(headcount=Headcount(5), platform_presented_on=day)
+    assert stated.platform_presented_on == day
+    assert EmployerProfile(headcount=Headcount(5)).platform_presented_on is None
+    with pytest.raises(InvalidInputError, match="platform_presented_on"):
+        EmployerProfile(
+            headcount=Headcount(5),
+            platform_presented_on="2026-02-10",  # type: ignore[arg-type]
+        )

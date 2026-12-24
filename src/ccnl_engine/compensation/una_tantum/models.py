@@ -151,6 +151,12 @@ class UnaTantum(BaseModel):
             November 2026, art. 50: amounts by level, no period and no
             reduction).  The covered period sets the taxation alone; the
             part time still reduces it.
+        subsectors: Sub-sectors (``EmployerProfile.subsector``) it is for, the
+            others being owed none of it (Industria turistica 21 December
+            2024: 320 euro in three months for the travel firms); empty for
+            every sub-sector.
+        excluded_subsectors: Sub-sectors it leaves out (the same agreement:
+            the 450 euro of every other firm).
         installments: Its payments, in date order.
         provenance: The clause.
         readings: The clauses of the readings the engine pays it with.
@@ -172,14 +178,30 @@ class UnaTantum(BaseModel):
     paid_on_exit: bool = False
     period_reductions: bool = False
     whole_in_service: bool = False
+    subsectors: tuple[str, ...] = ()
+    excluded_subsectors: tuple[str, ...] = ()
     installments: tuple[UnaTantumInstallment, ...] = Field(min_length=1)
     provenance: RuleProvenance
     readings: UnaTantumReadings
+
+    def covers_subsector(self, subsector: str | None) -> bool:
+        """Return whether an employer of ``subsector`` owes the una tantum.
+
+        Returns:
+            ``False`` for one of other sub-sectors, for one of any when
+            ``subsector`` is ``None``, and for an excluded sub-sector.
+        """
+        if self.subsectors:
+            return subsector in self.subsectors
+        return subsector not in self.excluded_subsectors
 
     @model_validator(mode="after")
     def _check(self) -> Self:
         if self.covers_until < self.covers_from:
             msg = "covers_until precedes covers_from"
+            raise ValueError(msg)
+        if self.subsectors and self.excluded_subsectors:
+            msg = "an una tantum states subsectors or excluded_subsectors, not both"
             raise ValueError(msg)
         conditions = (
             self.period_reductions,

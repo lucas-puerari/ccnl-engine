@@ -244,3 +244,30 @@ def test_the_supplement_leaves_out_the_excluded_subsectors(
 
     codes = {getattr(i, "allowance_code", None) for i in result.pay_items}
     assert (SEASONAL_SUPPLEMENT in codes) is paid
+
+
+@pytest.mark.parametrize(
+    ("named", "subsector", "found"),
+    [
+        ((), None, True),
+        ((), "hotels", True),
+        (("bars",), "bars", True),
+        (("bars",), "hotels", False),
+        (("bars",), None, False),
+    ],
+)
+def test_the_bands_of_a_sub_sector(
+    named: tuple[str, ...],
+    subsector: str | None,
+    found: bool,
+) -> None:
+    """Industria turistica art. 254: the bands are of the pubblici esercizi alone."""
+    rule = _RULE.model_copy(update={"band_subsectors": named})
+
+    assert rule.bands_of(subsector) == (rule.bands if found else ())
+
+
+def test_sub_sectors_need_the_bands_they_name() -> None:
+    """A rule without bands cannot say whose they are."""
+    with pytest.raises(ValidationError, match="band_subsectors name"):
+        SeasonalSupplement(band_subsectors=("bars",), provenance=_SOURCE)

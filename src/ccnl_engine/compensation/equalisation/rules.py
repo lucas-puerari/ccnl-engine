@@ -84,6 +84,26 @@ class EqualisationOutcome:
     unknown_codes: tuple[str, ...] = ()
 
 
+def _payment(
+    element: EqualisationElement, request: PeriodCalculationRequest
+) -> tuple[int | None, int | None]:
+    """Return the only year and the month that pay ``element``.
+
+    Returns:
+        ``paid_in_year`` and ``paid_in_month``; for an element that follows a
+        platform, the year and month ``platform_month`` months after the one
+        of its presentation, no month without a platform.
+    """
+    after = element.platform_month
+    if after is None:
+        return element.paid_in_year, element.paid_in_month
+    presented = request.employer.platform_presented_on
+    if presented is None:
+        return None, None
+    years, month = divmod(presented.month - 1 + after, 12)
+    return presented.year + years, month + 1
+
+
 def _pays(
     element: EqualisationElement, request: PeriodCalculationRequest, kind: RunKind
 ) -> bool:
@@ -94,17 +114,18 @@ def _pays(
         an earlier month of the year.
     """
     month, year = request.period_id.month, request.period_id.year
-    if (
-        element.paid_in_year not in {None, year}
-        or (element.paid_from_year is not None and year < element.paid_from_year)
-        or (element.paid_until_year is not None and year > element.paid_until_year)
+    paid_in_year, paid_in_month = _payment(element, request)
+    if paid_in_month is None or paid_in_year not in {None, year}:
+        return False
+    if (element.paid_from_year is not None and year < element.paid_from_year) or (
+        element.paid_until_year is not None and year > element.paid_until_year
     ):
         return False
     if kind is RunKind.REGULAR:
-        return month == element.paid_in_month
+        return month == paid_in_month
     return (
         kind is RunKind.TERMINATION
-        and month < element.paid_in_month
+        and month < paid_in_month
         and element.settled_on_termination
         and not element.in_service_month_before
         and not element.in_service_payment_month
@@ -180,10 +201,10 @@ def equalisation_outcome(
         choice = settlement(element, request, ccnl)
         if choice == GUARANTEE_NOT_DUE or not share:
             continue
-        welfare = choice == GUARANTEE_WELFARE and element.welfare_yearly is not None
+        welfare = choice == GUARANTEE_WELFARE
         amount = (
             money(element.welfare_yearly * _ratio(request))
-            if welfare and element.welfare_yearly is not None
+            if welfare and element.welfare_yearly
             else _amount(element, request, ccnl, share)
         )
         if not amount:

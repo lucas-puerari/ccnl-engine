@@ -109,6 +109,7 @@ def test_september_2025_splits_2024_from_2025() -> None:
         "PeriodCalculationRequest",
         SimpleNamespace(
             period_id=PeriodId(year=2025, month=9),
+            employer=SimpleNamespace(subsector=None),
             payment_date=date(2025, 9, 27),
             level_code="IV",
             employment_period=EmploymentPeriod(date(2023, 3, 1)),

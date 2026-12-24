@@ -187,6 +187,11 @@ class EmployerProfile:
             ``missing_fact`` blocker in a seasonal business and a notice in one open all
             year. Where the CCNL prints its own bands (Pubblici esercizi art. 95) a
             higher rate replaces them.
+        platform_presented_on: The day the unions presented the company or
+            territorial platform for a second-level agreement, on a CCNL that
+            pays a guarantee element some months later when no agreement was
+            made (Industria turistica art. 24: with the pay of the seventh
+            month). ``None``: none was presented, and the element is not owed.
         options: The employer's choice of each option its CCNL offers
             (``parameters.employer_options``), by option code (Logistica
             art. 60 c. 7: ``{"patron_permits": "permits"}``).  An option
@@ -216,7 +221,8 @@ class EmployerProfile:
             ``sickness_window_counting`` is not a bool, ``subsector`` is
             not a non-blank string, ``inail_rate`` is neither a non-negative
             ``Decimal`` nor an :class:`InailCoverage` value,
-            ``seasonal_rate`` is not a ``Decimal`` from 0 to 1, ``options``
+            ``seasonal_rate`` is not a ``Decimal`` from 0 to 1,
+            ``platform_presented_on`` is not a ``date``, ``options``
             is not a mapping of strings, ``funds_joined_on`` not one of fund
             codes to dates, or ``territorial_shares`` is not a
             mapping of element codes to ``Decimal`` shares from 0 to 1.
@@ -249,6 +255,7 @@ class EmployerProfile:
     inail_rate: Decimal | InailCoverage | None = None
     second_level_rates: tuple[SecondLevelRate, ...] = ()
     seasonal_rate: Decimal | None = None
+    platform_presented_on: date | None = None
     options: Mapping[str, str] = field(default_factory=FrozenDict[str, str])
     territorial_shares: Mapping[str, Decimal] = field(
         default_factory=FrozenDict[str, Decimal]

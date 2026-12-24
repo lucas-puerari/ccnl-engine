@@ -239,6 +239,8 @@ def una_tantum_events(
     events: list[ArrearsEvent] = []
     met: list[UnaTantum] = []
     for una in ccnl.parameters.una_tantum:
+        if not una.covers_subsector(request.employer.subsector):
+            continue
         due = due_installments(request, una, run_kind)
         level = installment_level(request, ccnl, una) if due else ""
         found = (level_amount(request, i, level) for i in due)

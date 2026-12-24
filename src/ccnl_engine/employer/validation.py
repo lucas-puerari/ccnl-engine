@@ -20,6 +20,7 @@ from ccnl_engine.types import FrozenDict
 from ccnl_engine.validators import (
     parse_enum,
     require_bool,
+    require_date,
     require_decimal,
     require_instance,
     require_int,
@@ -230,6 +231,12 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
         feature=_FEATURE,
         minimum=Decimal(0),
         maximum=Decimal(1),
+        optional=True,
+    )
+    require_date(
+        profile.platform_presented_on,
+        "EmployerProfile.platform_presented_on",
+        feature=_FEATURE,
         optional=True,
     )
     require_str(
