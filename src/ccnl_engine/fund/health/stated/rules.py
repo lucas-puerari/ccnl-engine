@@ -12,14 +12,14 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.fund.health.association.rules import less_association_share
 from ccnl_engine.fund.health.models import FundAmount
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
     from decimal import Decimal
 
+    from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.fund.health.stated.inputs import FundRate
 
 __all__ = ["RATE_UNSTATED", "with_stated_rates"]
 
@@ -34,16 +34,17 @@ def _amount(rate: Decimal) -> FundAmount:
 
 
 def with_stated_rates(
-    funds: tuple[ContractualFund, ...], rates: Mapping[str, FundRate]
+    funds: tuple[ContractualFund, ...], employer: EmployerProfile
 ) -> tuple[tuple[ContractualFund, ...], tuple[CalculationIssue, ...]]:
     """Give each fund without a measure of its own the rate stated for it.
 
     Args:
         funds: The funds the run pays or replaces with their element.
-        rates: ``EmployerProfile.fund_rates``.
+        employer: The employer, with its ``fund_rates`` and its ``options``.
 
     Returns:
-        The funds that have a measure, and a provisional, non-blocking notice
+        The funds that have a measure, less the share a member of an
+        association does not owe, and a provisional, non-blocking notice
         of those left out as their rate is not stated.
 
     Raises:
@@ -53,14 +54,14 @@ def with_stated_rates(
     ready: list[ContractualFund] = []
     unrated: list[str] = []
     for fund in funds:
-        rate = rates.get(fund.code)
+        rate = employer.fund_rates.get(fund.code)
         if fund.employer is not None:
             if rate is not None:
                 msg = f"the CCNL prints the amount of {fund.code}: state no rate"
                 raise InvalidInputError(
                     msg, field="EmployerProfile.fund_rates", feature="employer"
                 )
-            ready.append(fund)
+            ready.append(less_association_share(fund, employer.options))
         elif rate is None:
             unrated.append(fund.code)
         else:

@@ -121,6 +121,7 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "non-working day (Energia art. 42): there, unstated, the event "
         "without daily_amount is rejected"
     ),
+    "TravelAllowanceEvent.trip_pay": absence_is_fact("no pay by the trip agreed"),
     "TravelAllowanceEvent.harsh_site": absence_is_fact(
         "neither in the high mountains nor underground, where Federmeccanica "
         "raises the amounts by 10%"

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Self
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.leave.deadline.models import PermitDeadline
 from ccnl_engine.leave.types import LeaveBucket
@@ -27,6 +27,13 @@ class OvertimeBank(BaseModel):
         year_end: The clause that pays the hours left with the December pay
             of their year (Autoscuole art. 16 c. 14: "dovranno essere
             retribuite alla fine di ogni anno"), required by an own account.
+        pay_month: Month whose pay settles the hours left, December by
+            default (Logistica art. 13, Banca ore c. 9: "liquidate con le
+            competenze del mese di maggio").
+        carry_years: Years after that of the hours the month is of.
+        year_end_pay: Whether the hours carried are paid at the pay of 31
+            December of their year (same clause: "sulla base della
+            retribuzione al 31 dicembre dell'anno di maturazione").
         in_tfr: Whether the hours paid enter the TFR base, as the overtime
             of the CCNL does; ``None`` follows the policy of the pay item.
     """
@@ -35,6 +42,9 @@ class OvertimeBank(BaseModel):
 
     bucket: LeaveBucket
     year_end: RuleProvenance | None = None
+    pay_month: int = Field(default=_DECEMBER, ge=1, le=_DECEMBER)
+    carry_years: int = Field(default=0, ge=0, le=1)
+    year_end_pay: bool = False
     in_tfr: bool | None = None
 
     @model_validator(mode="after")
@@ -42,16 +52,19 @@ class OvertimeBank(BaseModel):
         if (self.bucket is LeaveBucket.BANCA_ORE) != (self.year_end is not None):
             msg = "year_end goes with the banca_ore bucket, and with it alone"
             raise ValueError(msg)
+        if self.year_end_pay and not self.carry_years:
+            msg = "year_end_pay is of hours carried into the next year"
+            raise ValueError(msg)
         return self
 
     @property
     def deadline(self) -> PermitDeadline | None:
-        """December of the year of the hours; ``None`` without an own account."""
+        """The month that pays the hours; ``None`` without an own account."""
         if self.year_end is None:
             return None
         return PermitDeadline(
-            carry_until_month=_DECEMBER,
-            carry_years=0,
+            carry_until_month=self.pay_month,
+            carry_years=self.carry_years,
             carry_fixed=True,
             permits_hourly=True,
             buckets=(self.bucket,),

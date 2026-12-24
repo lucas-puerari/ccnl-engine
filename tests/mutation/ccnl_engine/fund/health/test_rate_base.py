@@ -10,7 +10,9 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.fund.health.rules import fund_rate_base
+from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
     from ccnl_engine.fund.health.models import ContractualFund
@@ -95,3 +97,51 @@ def test_the_floor_reads_the_full_time_hourly_elements() -> None:
         cast("RunContext", ctx), _fund("edilizia-ance", "sanedil"), ratei=True
     )
     assert base == Decimal("1823.74") / 173 * 120
+
+
+def _whole_month(kind: RunKind, months: int) -> RunContext:
+    """Build a month of 1,200.00, 50.00 of seniority and two allowances.
+
+    Returns:
+        A run after a probation of two months, with ``months`` of ratei.
+    """
+    edr, epa = SimpleNamespace(code="EDR"), SimpleNamespace(code="EPA")
+    settlement = SimpleNamespace(
+        max_fraction=Decimal(1), months=months, scale=Decimal(1)
+    )
+    return cast(
+        "RunContext",
+        SimpleNamespace(
+            run_kind=kind,
+            chain=SimpleNamespace(
+                base=Decimal(1200),
+                seniority=Decimal(50),
+                allowances=((edr, Decimal(10)), (epa, Decimal(30))),
+                allowances_total=Decimal(40),
+            ),
+            settlements=(settlement,) if months else (),
+            contract=SimpleNamespace(tctx=SimpleNamespace(competence=date(2026, 6, 1))),
+            request=SimpleNamespace(
+                employment_period=EmploymentPeriod(
+                    date(2026, 4, 1), None, probation_until=date(2026, 5, 31)
+                )
+            ),
+        ),
+    )
+
+
+def test_the_listed_pay() -> None:
+    """1,280.00 less the EDR; three months after a probation, three twelfths."""
+    fund = _fund("logistica-trasporto-confetra", "fasc").model_copy(
+        update={"unlisted_allowances": frozenset({"EDR"})}
+    )
+    twelve = fund.model_copy(update={"extra_months": False})
+    thirteenth, regular = RunKind.THIRTEENTH, RunKind.REGULAR
+
+    def base(kind: RunKind, months: int, of: ContractualFund = fund) -> Decimal:
+        return fund_rate_base(_whole_month(kind, months), of, ratei=True)
+
+    assert base(thirteenth, 0) == Decimal(1280)
+    assert base(regular, 0) == Decimal(3840)
+    assert base(thirteenth, 3) == Decimal(1600)
+    assert base(thirteenth, 3, twelve) == Decimal(1280)

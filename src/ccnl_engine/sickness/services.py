@@ -233,6 +233,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
             fixed_term=contract.type == "fixed_term",
         ),
         agreed_share=run_pay_share(ctx),
+        thermal_cure=None if ccnl.work_rules is None else ccnl.work_rules.thermal_cure,
     )
 
 

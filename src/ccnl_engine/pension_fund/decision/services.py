@@ -29,6 +29,7 @@ from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.fund.contractual.rules import contractual_run
 from ccnl_engine.fund.universal.rules import contractual_clause
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.pension_fund.compulsory.rules import beside_compulsory
 from ccnl_engine.pension_fund.conversion.services import (
     converted_seniority,
 )
@@ -101,7 +102,7 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
     terms = replace(terms, minimum_base=terms.minimum_base + extra)
     if terms.fund.paid_month_only:
         terms = _paid_part(terms, paid_share(ctx, event_pay))
-    terms = with_fee(ctx, enrolment, terms)
+    terms = beside_compulsory(ctx, with_fee(ctx, enrolment, terms))
     converted = converted_seniority(ctx)
     if converted:
         terms = replace(terms, enrolled_monthly=terms.enrolled_monthly + converted)

@@ -64,6 +64,9 @@ class OvertimeKind(StrEnum):
         UNION_MEETING: Paid hours of a union meeting outside the working hours
             (Autoscuole art. 39 c. 1): no work, so no overtime to count; the
             caller states those the clause owes.
+        TRAINING: Hours of training outside the normal hours, which the CCNL
+            pays at the plain hour (Logistica art. 13 c. 13: "esclusivamente la
+            retribuzione oraria ordinaria"); no overtime to count.
     """
 
     WEEKDAY = "weekday"
@@ -89,6 +92,7 @@ class OvertimeKind(StrEnum):
     EXTRA_TEACHING = "insegnamento_aggiuntivo"
     EXTRA_NON_TEACHING = "non_insegnamento_aggiuntivo"
     UNION_MEETING = "assemblea"
+    TRAINING = "formazione"
 
 
 #: Hours already in the pay, which take the premium of their band only.

@@ -19,6 +19,7 @@ from ccnl_engine.employment.rota.inputs import Rota  # noqa: TC001
 from ccnl_engine.leave.bank.models import OvertimeBank  # noqa: TC001
 from ccnl_engine.leave.deadline.models import PermitDeadline  # noqa: TC001
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits  # noqa: TC001
+from ccnl_engine.leave.hours.models import PeriodHours  # noqa: TC001
 from ccnl_engine.leave.permit.models import PermitRules  # noqa: TC001
 from ccnl_engine.leave.types import LeaveBucket, MonthCredit
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
@@ -181,21 +182,19 @@ class RotaLeave(BaseModel):
 class LeaveRules(BaseModel):
     """Layer 3 rules for paid leave (ferie and permessi).
 
-    ``default_annual_days`` is the contractual entitlement when no
-    seniority-gated tier matches or when seniority is unknown.
-    ``entitlement_tiers`` (optional) list tiers in any order; the engine
-    selects the one with the highest ``service_months_min`` that the
-    worker has satisfied.  ``week_days_annual_days`` replace
-    ``default_annual_days`` for the working days of the full-time week
-    (``Employment.full_time_week_days``), and their tiers the CCNL's.
-    ``ferie_accrual``, ``permits`` and
-    ``termination`` are stated for a CCNL whose accrual was read; a CCNL
-    without them accrues no leave.  ``permit_deadline`` pays the permits
-    of a year not taken by its deadline.  ``rota_annual_days`` replace
-    ``default_annual_days`` for the rota of a guard (``Employment.rota``).
-    ``flexibility`` sets the permits a flexible week earns.
-    ``banked_overtime`` is the account of the banked overtime hours
-    (``OvertimeEvent.banked``); ``None`` keeps them out of the leave.
+    ``default_annual_days`` is the entitlement when no seniority tier matches or
+    the seniority is unknown.  ``entitlement_tiers`` list tiers in any order: the
+    one with the highest ``service_months_min`` the worker has satisfied counts.
+    ``week_days_annual_days`` replace ``default_annual_days`` for the working
+    days of the full-time week (``Employment.full_time_week_days``), and their
+    tiers the CCNL's.  ``ferie_accrual``, ``permits`` and ``termination`` are
+    stated for a CCNL whose accrual was read; one without them accrues no leave.
+    ``permit_deadline`` pays the permits of a year not taken by its deadline.
+    ``rota_annual_days`` replace ``default_annual_days`` for the rota of a guard
+    (``Employment.rota``).  ``flexibility`` sets the permits a flexible week
+    earns.  ``banked_overtime`` is the account of the banked overtime hours
+    (``OvertimeEvent.banked``); ``None`` keeps them out.  ``period_hours`` pays
+    the days at the hours of the months they matured in.
 
     ``provenance`` links this rule to its CCNL article.
     """
@@ -213,6 +212,7 @@ class LeaveRules(BaseModel):
     rota_annual_days: tuple[RotaLeave, ...] = ()
     flexibility: FlexibilityPermits | None = None
     banked_overtime: OvertimeBank | None = None
+    period_hours: PeriodHours | None = None
 
     @model_validator(mode="after")
     def _distinct_buckets(self) -> Self:

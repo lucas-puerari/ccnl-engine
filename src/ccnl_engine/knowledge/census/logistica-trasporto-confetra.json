@@ -230,6 +230,21 @@
       "remediation": "Recheck the linked collected node against this clause when source changes."
     },
     {
+      "id": "base_salary_late_payment_interest",
+      "institute": "base_salary",
+      "variant": "late_payment_interest",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 61 c. 5"
+      },
+      "discriminant": "late_payment_interest (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 61 c. 5 (p. 86): over 5 working days of delay the interest runs at the 'tasso ufficiale di sconto maggiorato di due punti'; art. 73 c. 4 (p. 94), warehouses of section two: over 15 days, 2% over the same rate. It follows from the day the employer pays, after the run, which computes the pay due, as for the final pay (termination_tfr_late_interest)"
+    },
+    {
       "id": "base_salary_probation",
       "institute": "base_salary",
       "variant": "probation",
@@ -367,19 +382,39 @@
       "remediation": "Recheck arts. 15, 61 and 74 at the next renewal; the earlier conditions of the ex magazzini generali workers in service on 29 January 2005 are not in the text"
     },
     {
+      "id": "cash_handling_five_per_cent_kept",
+      "institute": "cash_handling",
+      "variant": "five_per_cent_kept",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 15 dichiarazione a verbale"
+      },
+      "discriminant": "five_per_cent_kept (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels.fixed_allowances[INDENNITA_CASSA]",
+      "calculation": "src/ccnl_engine: compensation.element.supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_the_cashier_takes_five_per_cent[section-one]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_the_cashier_takes_five_per_cent[section-two]"
+      ],
+      "remediation": "The impiegato who is no cashier and was granted the 5% keeps it while the duties last: the caller states the role cassiere. Recheck art. 15 at the next renewal"
+    },
+    {
       "id": "disciplinary_deduction_damage_caps_and_fifths",
       "institute": "disciplinary_deduction",
       "variant": "damage_caps_and_fifths",
       "source": {
         "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
-        "section": "Art. 32"
+        "section": "Art. 32 B c. 2"
       },
       "discriminant": "damage_caps_and_fifths",
-      "rule": "ccnl/logistica-trasporto-confetra:disciplinary_deduction",
-      "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement disciplinary_deduction/damage_caps_and_fifths per Art. 32 (text 0 p. 50), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.damage_charge",
+      "calculation": "src/ccnl_engine: personal_withholding.damage",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_logistica_damages_text.py::test_the_staff_pays_a_fifth_of_the_minimo"
+      ],
+      "remediation": "Recheck art. 32 B at the next renewal"
     },
     {
       "id": "equalisation_element_without_territorial_agreement",
@@ -576,6 +611,21 @@
       "remediation": "Recheck the annex on the former fund of the magazzini generali (p. 123) at the next renewal"
     },
     {
+      "id": "fixed_allowance_local_zones",
+      "institute": "fixed_allowance",
+      "variant": "local_zones",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 28"
+      },
+      "discriminant": "local_zones (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 28 (p. 47): the malarial zone, the high mountain and the distance of over 30 km from a town without public transport give an allowance 'da concordarsi fra le Associazioni sindacali territoriali competenti'. The national text fixes no amount, so it owes none by itself; an amount agreed locally is stated by the caller as an IndividualElement"
+    },
+    {
       "id": "fixed_allowance_quadri_function",
       "institute": "fixed_allowance",
       "variant": "quadri_function",
@@ -608,6 +658,23 @@
         "tests/knowledge/ccnl_engine/compensation/test_logistica_special_transport_text.py::test_a_special_transport_firm_owes_the_substitute_allowance[logistica-trasporto-confetra]"
       ],
       "remediation": "Look for art. 45 of the CCNL of 1 March 1991, cited by arts. 37 and 61: it could settle the TFR base. Recheck arts. 37, 45 and 61 at the next renewal. Read here: 14 payments a year, and in the TFR; the other readings and their amounts are in the provenance of the allowance"
+    },
+    {
+      "id": "fourteenth_month_artisan_monthly",
+      "institute": "fourteenth_month",
+      "variant": "artisan_monthly",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Art. 8"
+      },
+      "discriminant": "artisan_monthly",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.artigianato.monthly_extra_months",
+      "calculation": "src/ccnl_engine: extra_month.monthly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_monthly_ratei_text.py::test_the_months_of_the_staff"
+      ],
+      "remediation": "Recheck art. 8 of the craft section at the next renewal"
     },
     {
       "id": "fourteenth_month_june_and_prorated",
@@ -771,6 +838,38 @@
       "remediation": "Recheck at the next renewal."
     },
     {
+      "id": "overtime_commission_worker_base",
+      "institute": "overtime",
+      "variant": "commission_worker_base",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 c. 8"
+      },
+      "discriminant": "commission_worker_base (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.hourly_base_method",
+      "calculation": "src/ccnl_engine: working_time.overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_the_hour_of_the_staff_paid_by_commission"
+      ],
+      "remediation": "The hour is of the monthly pay of the CCNL and of the fixed part agreed over it (an individual element); the commissions of the month stay out. Recheck art. 13 c. 8 at the next renewal"
+    },
+    {
+      "id": "overtime_cooperative_hours_bank",
+      "institute": "overtime",
+      "variant": "cooperative_hours_bank",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Accordo cooperative 30 maggio 2019"
+      },
+      "discriminant": "cooperative_hours_bank (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Accordo cooperazione of 30 May 2019 (p. 120): the further 48 hours a year, 10% each quarter and 40% of those not used at the end of the year, 'Saranno oggetto di negoziato di secondo livello'. Without the second-level agreement nothing is owed"
+    },
+    {
       "id": "overtime_cooperative_quarter",
       "institute": "overtime",
       "variant": "cooperative_quarter",
@@ -911,6 +1010,23 @@
       "remediation": "Recheck the 35% of art. 9 c. 6 at the next renewal. The caller states the tenth hours of the month"
     },
     {
+      "id": "overtime_training_outside_hours",
+      "institute": "overtime",
+      "variant": "training_outside_hours",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 c. 13"
+      },
+      "discriminant": "training_outside_hours (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands[OT_FORMAZIONE]",
+      "calculation": "src/ccnl_engine: working_time.overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_a_training_hour_of_the_staff"
+      ],
+      "remediation": "Recheck art. 13 c. 13 at the next renewal"
+    },
+    {
       "id": "paid_leave_abolished_holidays",
       "institute": "paid_leave",
       "variant": "abolished_holidays",
@@ -947,6 +1063,23 @@
         "tests/knowledge/ccnl_engine/absence/test_logistica_marriage_leave_text.py::test_the_days_of_a_birth_leave_the_month_whole"
       ],
       "remediation": "Recheck at the next renewal."
+    },
+    {
+      "id": "paid_leave_cooperative_hourly_accrual",
+      "institute": "paid_leave",
+      "variant": "cooperative_hourly_accrual",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione III Art. 61"
+      },
+      "discriminant": "cooperative_hourly_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.cooperazione_soci.accrual_by_hour",
+      "calculation": "src/ccnl_engine: working_time.subsector.accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_cooperative_accrual_text.py::test_the_month_of_the_staff"
+      ],
+      "remediation": "Recheck art. 61 of the cooperative section at the next renewal"
     },
     {
       "id": "paid_leave_gender_violence",
@@ -1004,6 +1137,24 @@
       "remediation": "Recheck at the next renewal."
     },
     {
+      "id": "paid_leave_notice_job_search",
+      "institute": "paid_leave",
+      "variant": "notice_job_search",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 36 c. 6"
+      },
+      "discriminant": "notice_job_search",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[False]",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[True]"
+      ],
+      "remediation": "Recheck art. 36 c. 6 and art. 61 c. 3 at the next renewal. The hours of a dismissal leave the pay of the month whole; those of a resignation are deducted at 1/168"
+    },
+    {
       "id": "paid_leave_rol_annual",
       "institute": "paid_leave",
       "variant": "rol_annual",
@@ -1039,6 +1190,23 @@
         "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_the_study_permits_leave_the_pay_whole[two-hundred-in-three-years]"
       ],
       "remediation": "Recheck art. 22 cc. 2-3 and 6 at the next renewal"
+    },
+    {
+      "id": "paid_leave_time_bank",
+      "institute": "paid_leave",
+      "variant": "time_bank",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 Banca ore"
+      },
+      "discriminant": "time_bank (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "src/ccnl_engine: leave.bank",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_bank_text.py::test_the_bank_of_the_staff"
+      ],
+      "remediation": "Recheck art. 13 at the next renewal"
     },
     {
       "id": "paid_leave_union_meeting_small_employer",
@@ -1096,14 +1264,17 @@
       "variant": "prorated_months",
       "source": {
         "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
-        "section": "Art. 56"
+        "section": "Art. 56 c. 22"
       },
       "discriminant": "prorated_months",
-      "rule": "ccnl/logistica-trasporto-confetra:part_time",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 56 c. 22 (p. 71): ROL and ex festività mature at the hours of each period, tested, and the extra months weigh their ratei. Open: the ferie, whose balance is in days without the hours of the period, so days matured at full time and paid or taken at half time take the half-time pay"
+      "rule": "ccnl/logistica-trasporto-confetra:work_rules.leave_rules.period_hours",
+      "calculation": "src/ccnl_engine: leave.hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_hours_of_the_period_text.py::test_the_ferie_paid_at_the_end",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_hours_of_the_period_text.py::test_the_ferie_taken"
+      ],
+      "remediation": "Recheck art. 56 c. 22 at the next renewal"
     },
     {
       "id": "part_time_supplementary",
@@ -1151,11 +1322,18 @@
         "section": "Art. 66"
       },
       "discriminant": "fasc_tertiary_staff",
-      "rule": "ccnl/logistica-trasporto-confetra:pension_fund",
-      "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_fund/fasc_tertiary_staff per Art. 66 (text 0 p. 91), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_the_staff_of_a_terziario_firm",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_the_extra_month",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_who_is_out",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_the_months_of_the_probation",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_the_worker_share_is_deducted_from_the_income_alone",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_priamo_beside_the_fasc_has_no_share_of_the_firm"
+      ],
+      "remediation": "Recheck art. 66 at the next renewal, and the solidarity contribution when INPS writes on it"
     },
     {
       "id": "pension_fund_priamo_non_fasc",
@@ -1176,6 +1354,68 @@
         "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_priamo_counts_the_canteen_of_the_staff"
       ],
       "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. The terzo elemento is an individual element of the worker; the canteen allowance is that of art. 75 or an element with the code indennita_mensa."
+    },
+    {
+      "id": "reimbursement_garment_half_price",
+      "institute": "reimbursement",
+      "variant": "garment_half_price",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 35 c. 2"
+      },
+      "discriminant": "garment_half_price (contract worker facts)",
+      "rule": "",
+      "calculation": "src/ccnl_engine: personal_withholding",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_the_garment_kept_by_the_staff"
+      ],
+      "remediation": "Art. 35 c. 2: a relationship that ends within three months from the assignment leaves the garment to the worker for half its price, which the employer alone knows and states as a PersonalWithholding. Recheck at the next renewal"
+    },
+    {
+      "id": "reimbursement_leave_recall",
+      "institute": "reimbursement",
+      "variant": "leave_recall",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 24 c. 9"
+      },
+      "discriminant": "leave_recall (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 24 c. 9 (p. 45): 'rimborso spese (comprovate documentariamente)' of a worker called back from the ferie. It is a refund of a cost the worker bore, not pay: no run posts it"
+    },
+    {
+      "id": "reimbursement_own_vehicle",
+      "institute": "reimbursement",
+      "variant": "own_vehicle",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 28"
+      },
+      "discriminant": "own_vehicle (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 28 (p. 47): 'una indennità mensile o, in alternativa, il rimborso chilometrico da concordarsi fra le parti'. The parties agree the amount, the national text sets none: the caller states an allowance agreed as an IndividualElement; the refund by the kilometre is not pay"
+    },
+    {
+      "id": "reimbursement_weapon_licence",
+      "institute": "reimbursement",
+      "variant": "weapon_licence",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 80"
+      },
+      "discriminant": "weapon_licence (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 80 (p. 96), warehouses of section two: the renewal of the porto d'armi and of the licence of guardia giurata is refunded. It is a refund of a cost the worker bore, not pay: no run posts it"
     },
     {
       "id": "relocation_allowance_worker_family_rent",
@@ -1367,11 +1607,13 @@
         "section": "Art. 63"
       },
       "discriminant": "thermal_cures",
-      "rule": "ccnl/logistica-trasporto-confetra:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/thermal_cures per Art. 63 (text 0 p. 89), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.thermal_cure",
+      "calculation": "src/ccnl_engine: sickness.cure",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_thermal_cures_text.py::test_the_cure_of_the_staff"
+      ],
+      "remediation": "Recheck art. 63 E at the next renewal"
     },
     {
       "id": "sunday_holiday_changed_rest_no_notice",
@@ -1547,11 +1789,13 @@
         "section": "Art. 37"
       },
       "discriminant": "included_elements",
-      "rule": "ccnl/logistica-trasporto-confetra:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 37 c. 2 (p. 54): the monthly elements, the 13th and the 14th are in the TFR and the overtime is out, tested. Open: 'erogazioni di cui all'art. 38, salvo che l'esclusione dal T.F.R. sia prevista dagli accordi di secondo livello', while a BonusEvent of kind productivity_bonus never enters the TFR"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.supplement_tfr",
+      "calculation": "src/ccnl_engine: variable_pay.tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_bonus_tfr_text.py::test_the_bonus_of_the_staff"
+      ],
+      "remediation": "Recheck art. 37 at the next renewal"
     },
     {
       "id": "termination_tfr_late_interest",
@@ -1597,6 +1841,23 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "'Precedente normativa sull'indennità di anzianità', magazzini generali and industria del freddo (pp. 129-131): thirtieths of the pay for each year of service. L. 297/1982 art. 5 c. 1 computes the indemnity on the day the law came into force and cumulates it with the TFR, and c. 5 let the reduced measures of the collective agreements scale the yearly quota until 31 December 1989: both are inside the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes them again"
+    },
+    {
+      "id": "thirteenth_month_artisan_monthly",
+      "institute": "thirteenth_month",
+      "variant": "artisan_monthly",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Art. 8"
+      },
+      "discriminant": "artisan_monthly",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.artigianato.monthly_extra_months",
+      "calculation": "src/ccnl_engine: extra_month.monthly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_monthly_ratei_text.py::test_the_months_of_the_staff"
+      ],
+      "remediation": "Recheck art. 8 of the craft section at the next renewal"
     },
     {
       "id": "thirteenth_month_november_and_prorated",
@@ -1763,7 +2024,7 @@
       "calculation": "src/ccnl_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_injury_over_five_years_is_in_full_to_day_150",
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_injury_over_five_years_is_in_full_for_five_months",
         "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_injury_takes_the_treatment_of_the_sickness"
       ],
       "remediation": "Recheck art. 63 B cc. 5 bis, 8 and 9 at the next renewal."

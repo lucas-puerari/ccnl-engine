@@ -40,6 +40,13 @@ _EITHER = MonthCredit.TWENTY_SIXTHS_OR_CUMULATED
             (Decimal("0.5"), 5),
         ),
         (MonthCredit.CALENDAR_DAYS, MonthService(0, 30), 0, (Decimal(0), 0)),
+        # 8 of the 22 days from Monday to Friday, whatever the calendar ones.
+        (
+            MonthCredit.WEEKDAYS_SHARE,
+            MonthService(12, 30, working=10, weekdays=8, month_weekdays=22),
+            5,
+            (Decimal(8) / 22, 5),
+        ),
     ],
     ids=[
         "either-26ths",
@@ -51,6 +58,7 @@ _EITHER = MonthCredit.TWENTY_SIXTHS_OR_CUMULATED
         "26ths",
         "calendar-days",
         "calendar-no-day",
+        "weekdays",
     ],
 )
 def test_month_fraction_credit(

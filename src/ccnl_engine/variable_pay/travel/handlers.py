@@ -32,6 +32,7 @@ from ccnl_engine.variable_pay.travel.rules import (
     divided_band,
     tfr_part,
 )
+from ccnl_engine.variable_pay.travel.trip.rules import trip_overtime
 from ccnl_engine.working_time.travel.quotas import (
     band_hours,
     band_series,
@@ -253,6 +254,7 @@ def _handle_travel_allowance(
     gross, taxable = assessment.gross, assessment.taxable
     tfr_base, tfr = tfr_part(event, ctx.ccnl_travel, gross, taxable)
     night = _ZERO if ctx.ccnl_travel is None else ctx.ccnl_travel.night(event)
+    wage += trip_overtime(event, ctx.ccnl_travel, gross)
     gross, taxable = gross + night + wage, taxable + night + wage
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     item = TravelAllowanceItem(

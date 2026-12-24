@@ -195,14 +195,14 @@ def test_the_base_counts_a_superminimo() -> None:
 
 @_BOTH
 def test_the_base_counts_the_elemento_perequativo(ccnl: str) -> None:
-    """Paid without a territorial agreement: 1.5% of the minimo is in the base.
+    """Paid without a territorial agreement: 1.5% of the minimo and EPA is in the base.
 
     The text leaves it open ('altri aumenti comunque denominati').  At 3rd
-    Super (2124.32 + 29.56) x 4% = 86.16; at C3 (2145.56 + 29.57) x 4% = 87.01.
+    Super (2124.32 + 30.01) x 4% = 86.17; at C3 (2145.56 + 30.32) x 4% = 87.04.
     """
     paid = _run(ccnl, _HANDLER, options={"equalisation_element": "no_agreement"})
 
-    expected = {_STAFF: Decimal("86.16"), _TRAVEL: Decimal("87.01")}
+    expected = {_STAFF: Decimal("86.17"), _TRAVEL: Decimal("87.04")}
     assert _cash(paid) == expected[ccnl]
 
 
