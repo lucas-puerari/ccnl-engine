@@ -88,7 +88,7 @@ def _decision(ccnl_id: str, level: str) -> CalculationDecision:
         ("commercio-confcommercio", "4", "1122.46", "135.00", "6.75"),
         ("commercio-confcommercio", "OV1", "1059.56", "127.44", "6.37"),
         ("commercio-confcommercio", "OV2", "887.96", "107.00", "5.35"),
-        ("terziario-confesercenti", "IV", "1646.68", "135.00", "6.75"),
+        ("terziario-confesercenti", "IV", "1122.46", "135.00", "6.75"),
         ("metalmeccanico-confapi", "5", "2173.77", "22.10", "1.11"),
         ("materiali-costruzione-lapidei-confapi", "4", "1964.21", "132.04", "6.60"),
         ("attivita-minerarie-assorisorse", "5", "2103.19", "80.00", "4.00"),

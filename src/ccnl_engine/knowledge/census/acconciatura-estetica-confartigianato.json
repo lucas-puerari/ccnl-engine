@@ -838,11 +838,16 @@
         "section": "Art. 13, livello 1"
       },
       "discriminant": "responsible",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#levels[2,3].fixed_allowances[RESPONSABILE_TECNICO]",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#levels[3].fixed_allowances[RESPONSABILE_TECNICO]",
       "calculation": "src/ccnl_engine: technical_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Levels 1 and 2 have EUR 100/month for RESPONSABILE_TECNICO; add a CCNL-specific role-gated assertion for 13 monthly payments and exclusion for a non-designated worker."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_acconciatura_categories_text.py::test_the_allowance_of_the_responsabile_tecnico[month-1-100.00]",
+        "tests/knowledge/ccnl_engine/employment/test_acconciatura_categories_text.py::test_the_allowance_of_the_responsabile_tecnico[month-2-0.00]",
+        "tests/knowledge/ccnl_engine/employment/test_acconciatura_categories_text.py::test_the_allowance_of_the_responsabile_tecnico[thirteenth-1-100.00]",
+        "tests/knowledge/ccnl_engine/employment/test_acconciatura_categories_text.py::test_the_allowance_of_the_responsabile_tecnico[thirteenth-2-0.00]"
+      ],
+      "remediation": "Recheck the linked tests against art. 13, level 1, when the text changes. The amount is a minimum: a higher one agreed is an individual element."
     },
     {
       "id": "termination_notice_apprentice_end",

@@ -4,7 +4,10 @@ Commercio caps the fines of the operatori di vendita (protocol arts. 7 and
 22) at a share of one day of pay: 10% for an unjustified absence, half a day
 for the other fines.  The day is the one an unjustified absence is deducted
 at: the monthly pay of the hourly base over the days of the CCNL absence
-rule (:mod:`~ccnl_engine.absence.policies`).  The 10% is read on one day of
+rule (:mod:`~ccnl_engine.absence.policies`).  Where the worker is paid by
+commission too, "per retribuzione si intende la media mensile dei guadagni
+globali percepiti nei dodici mesi precedenti" (protocol art. 15): the day holds
+the average commissions.  The 10% is read on one day of
 pay whatever the days of the absence, up to three: the clause refers it to
 "la retribuzione giornaliera di fatto", not to the sum withheld, and the
 lower cap is the reading more favourable to the worker.  Terme caps every
@@ -106,14 +109,15 @@ def daily_pay(
     """Return one day of the full-time monthly pay of ``base``, unrounded.
 
     Returns:
-        The monthly pay over the days of the CCNL absence rule, at most the
-        day of a part-time worker; ``None`` without a verified daily rule.
+        The monthly pay, with the average commissions of an operatore di
+        vendita, over the days of the CCNL absence rule, at most the day of a
+        part-time worker; ``None`` without a verified daily rule.
     """
     rules = verified_rules(terms, event.event_date)
     if isinstance(rules, str):
         return None
     days = DAILY_DIVISORS.get(rules.daily_divisor_method)
-    return None if days is None else base.monthly / days
+    return None if days is None else (base.monthly + terms.commission) / days
 
 
 def _of_minimum(base: HourlyBase) -> HourlyBase:

@@ -78,7 +78,7 @@ def test_the_top_up_grows_from_day_21() -> None:
 
 @pytest.mark.parametrize(
     ("exempt", "third", "fourth", "fifth"),
-    [(False, "46.28", "35.06", None), (True, "70.12", "70.11", "70.12")],
+    [(False, "46.28", "35.06", None), (True, "70.12", "70.12", "70.11")],
     ids=["ordinary", "exempt"],
 )
 def test_the_carenza_of_five_events(
@@ -89,8 +89,8 @@ def test_the_carenza_of_five_events(
     last = [] if fifth is None else [Decimal(fifth)]
 
     assert _lines("crnz", *episodes) == [
-        Decimal("70.12"),
         Decimal("70.11"),
+        Decimal("70.12"),
         Decimal(third),
         Decimal(fourth),
         *last,

@@ -428,7 +428,7 @@ class TestLoadAlimentariPmiUnionalimentari:
 @pytest.mark.parametrize(
     ("slug", "base", "contingenza"),
     [
-        ("terziario-confesercenti", ("1750.08", "1548.81"), None),
+        ("terziario-confesercenti", ("1220.04", "1022.70"), ("530.04", "526.11")),
         ("dmo-federdistribuzione", ("1220.04", "1022.70"), ("530.04", "526.11")),
         ("commercio-confcommercio", ("1220.04", "1022.70"), ("530.04", "526.11")),
     ],

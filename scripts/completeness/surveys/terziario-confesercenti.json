@@ -24,6 +24,12 @@
       "sha256": "b477be33651dec63112fa77f6a2e236b7cea07afc568336bbbd24e373bd290ae",
       "version": "Protocollo 12 dicembre 2022",
       "signed_on": "2022-12-12"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+      "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c",
+      "version": "Testo definitivo 27 febbraio 2026 (CNEL H012, 246163)",
+      "signed_on": "2026-02-27"
     }
   ],
   "institutes": [
@@ -2665,6 +2671,100 @@
       "quote": "90% (novanta per cento), per i giorni dal 5° al 20°",
       "requirement_ids": [
         "workplace_injury_topup"
+      ]
+    },
+    {
+      "id": "contract_renewal_arrears",
+      "variant": "vacancy",
+      "clause": "Art. 4",
+      "text": 4,
+      "requirement_ids": [
+        "contract_renewal_arrears_vacancy"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "sales_operator",
+      "clause": "Protocollo operatori vendita artt. 7 e 22",
+      "text": 4,
+      "page": 346,
+      "quote": "multa in misura non eccedente l'importo di mezza giornata di retribuzione",
+      "requirement_ids": [
+        "disciplinary_fine_sales_operator"
+      ]
+    },
+    {
+      "id": "injury",
+      "variant": "sales_operator",
+      "clause": "Protocollo operatori vendita art. 12",
+      "text": 4,
+      "page": 341,
+      "requirement_ids": [
+        "injury_sales_operator"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "gender_violence",
+      "clause": "Art. 17",
+      "text": 4,
+      "page": 27,
+      "quote": "sarà prorogato per ulteriori 90 giorni con diritto al pagamento di un'indennità pari al 100% della retribuzione corrente",
+      "requirement_ids": [
+        "leave_gender_violence"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "polling_duty",
+      "clause": "Art. 170",
+      "text": 4,
+      "page": 124,
+      "requirement_ids": [
+        "leave_polling_duty"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "unpaid_aspettativa",
+      "clause": "Artt. 31, 170, 172, 179, 196, 198, 203, 205",
+      "text": 4,
+      "page": 125,
+      "requirement_ids": [
+        "leave_unpaid_aspettativa"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "quadri",
+      "clause": "Artt. 129 e 149",
+      "text": 4,
+      "page": 107,
+      "quote": "ai Quadri si applicano le disposizioni di cui all'art. 149 del presente CCNL",
+      "requirement_ids": [
+        "overtime_quadri"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "just_cause_resignation",
+      "clause": "Art. 246",
+      "text": 4,
+      "page": 161,
+      "quote": "al prestatore che recede per giusta causa compete l'indennità di cui al successivo art. 252",
+      "requirement_ids": [
+        "termination_notice_just_cause_resignation"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_parafarmacia",
+      "clause": "Accordo 31 ottobre 2024",
+      "text": 4,
+      "page": 255,
+      "quote": "per tutta la durata di 36 mesi, quelli del secondo livello.",
+      "requirement_ids": [
+        "worker_category_apprentice_parafarmacia"
       ]
     }
   ],

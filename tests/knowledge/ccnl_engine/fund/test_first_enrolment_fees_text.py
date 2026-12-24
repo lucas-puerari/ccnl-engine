@@ -15,6 +15,9 @@ Commercio, 2026 text art. 106 (PDF p. 103): 30 euro "esclusivamente dalle
 aziende che per la prima volta iscrivano i propri lavoratori al Fondo"; the
 same rule in par. 4.1.1 (p. 5) of the regulation.
 
+Confesercenti, 2026 text art. 106 (p. 70): the same words for ASTER.  A worker
+enrolled before by another firm is not named and is charged.
+
 Pubblici esercizi FIPE and agenzie di viaggio FIAVET, regulation of Fondo Est
 par. 4.1.2 and 4.1.3 (p. 5): 15 euro "per ogni nuovo dipendente assunto, ad
 esclusione di quei dipendenti già iscritti in precedenza al Fondo".
@@ -62,8 +65,9 @@ _AUTOSCUOLE = "autoscuole-unasca"
 _COMMERCIO = "commercio-confcommercio"
 _FIPE, _FIAVET = "pubblici-esercizi-fipe-angem", "agenzie-viaggio-fiavet"
 _EST = dict.fromkeys((_AUTOSCUOLE, _COMMERCIO, _FIPE, _FIAVET), "fondo_est")
-_FUND = {_TERME: "fontur_terme", **_EST}
-_LEVEL = {_TERME: "5", **dict.fromkeys(_EST, "4")}
+_CONFESERCENTI = "terziario-confesercenti"
+_FUND = {_TERME: "fontur_terme", _CONFESERCENTI: "aster", **_EST}
+_LEVEL = {_TERME: "5", _CONFESERCENTI: "IV", **dict.fromkeys(_EST, "4")}
 _HIRED = date(2026, 3, 2)
 _NONE: frozenset[str] = frozenset()
 _WORKER, _FIRM = "fund_first_enrolment_unknown", "fund_firm_joining_unknown"
@@ -316,4 +320,37 @@ def test_commercio_owes_the_fee_when_the_firm_joins(
     result = _run(_COMMERCIO, hired=hired, joined=joined, firm=days)
 
     assert _fee(result, _COMMERCIO, "13.00") == Decimal(fee)
+    assert _codes(result) == codes
+
+
+@pytest.mark.parametrize(
+    ("hired", "joined", "firm", "fee", "codes"),
+    [
+        (_HIRED, None, None, "0.00", {_FIRM}),
+        (_HIRED, None, date(2006, 1, 1), "0.00", set()),
+        (_HIRED, None, _HIRED, "30.00", set()),
+        (date(2024, 5, 6), None, _HIRED, "30.00", set()),
+        (_HIRED, frozenset({"aster"}), _HIRED, "30.00", set()),
+    ],
+    ids=[
+        "firm-unstated",
+        "firm-in-the-fund",
+        "firm-joins-hiring",
+        "firm-joins-in-service",
+        "enrolled-before",
+    ],
+)
+@pytest.mark.census("terziario-confesercenti")
+def test_confesercenti_owes_the_fee_when_the_firm_joins(
+    hired: date,
+    joined: frozenset[str] | None,
+    firm: date | None,
+    fee: str,
+    codes: set[str],
+) -> None:
+    """30.00 on top of the 13.00 of the month, for the staff of that month."""
+    days = {} if firm is None else {"aster": firm}
+    result = _run(_CONFESERCENTI, hired=hired, joined=joined, firm=days)
+
+    assert _fee(result, _CONFESERCENTI, "13.00") == Decimal(fee)
     assert _codes(result) == codes
