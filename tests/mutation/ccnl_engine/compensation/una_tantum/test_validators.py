@@ -38,6 +38,7 @@ def _context(
             run_kind=RunKind.REGULAR,
             request=SimpleNamespace(
                 period_id=PeriodId(paid.year, paid.month),
+                employer=SimpleNamespace(subsector=None),
                 payment_date=paid,
                 level_code=level,
                 employment_period=period,

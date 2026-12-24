@@ -20,7 +20,9 @@ Level C2, 1,706.59 a month, 65.6381 a day over 26.
   and 14th x 60% = 46.3028 a calendar day, twenty days: 926.06.  Seventeen
   days Monday to Saturday from the 11th, 1,115.85, less 926.06: 189.79.
   Travel firms on their own table, 1,686.59, 64.87 a day: 116.77, and INAIL
-  45.7602 a day, 915.20 for twenty days.
+  45.7602 a day, 915.20 for twenty days.  Entertainment, art. 246 (p. 211),
+  1,831.56, 70.4446 a day: 211.33; INAIL 49.6935 a day, 993.87; the seventeen
+  days 1,197.56 less 993.87: 203.69.
 - 8 December in an injury of a hotel: 65.6381 - 46.3028 = 19.34.
 - Maternity from 1 July after a month paid 1,000.00: INPS 933.33, over 1 less
   the 9.7565% of the worker 1,034.24; 1,706.59 - 1,034.24 = 672.35 for
@@ -54,6 +56,7 @@ pytestmark = pytest.mark.census("industria-turistica-federturismo")
 _PLAIN = {"crnz": "118.15", "inail": "926.06"}
 _TRAVEL = {"crnz": "116.77", "inail": "915.20"}
 _FULL = {"crnz": "196.91", "inail": "926.06", "intg": "189.79"}
+_SHOWS = {"crnz": "211.33", "inail": "993.87", "intg": "203.69"}
 
 
 def _paid(event: WorkEvent, month: int, subsector: str | None = None) -> dict[str, str]:
@@ -80,7 +83,7 @@ def _paid(event: WorkEvent, month: int, subsector: str | None = None) -> dict[st
         ("aria_aperta", _PLAIN),
         ("parchi", _PLAIN),
         ("stabilimenti_balneari", _FULL),
-        ("aziende_intrattenimento", _FULL),
+        ("aziende_intrattenimento", _SHOWS),
         ("pubblici_esercizi", _FULL),
     ],
     ids=[
