@@ -1,7 +1,6 @@
 """D.Lgs. 81/2015 art. 7 c. 2: the leave of a part time by months.
 
-"Il trattamento del lavoratore a tempo parziale deve essere riproporzionato in
-ragione della ridotta entità della prestazione lavorativa": a worker employed
+The treatment of a part time is cut in proportion to the work: a worker employed
 all the year who works from January to June matures leave in those months alone.
 Turismo Federalberghi, level 4: 26 days of ferie a year (art. 129 c. 1, PDF p. 124), a
 twelfth a month, 26 / 12 = 2.1666... in June and nothing in August.

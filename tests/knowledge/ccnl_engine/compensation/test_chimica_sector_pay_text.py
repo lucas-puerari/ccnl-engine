@@ -10,14 +10,16 @@ Text of 19 July 2018.
 - Art. 50 (pp. 132-133), the elemento perequativo without a premio: Abrasivi 19
   to 37, GPL 18 to 42, and "Per il settore Lubrificanti non trova applicazione".
 - Abrasivi, art. 15 (p. 220): the EAR of 190 for the category A, none for B.
-- Artt. 15 of the two chapters (pp. 219 and 268): an EDR by a table of their
-  own, whose amounts of July 2027 are not published.
+- Art. 15 B1, the EDR: the Fibre (p. 69), the Abrasivi (p. 219) and the
+  Lubrificanti e GPL (p. 268) have a table of their own, whose amounts of July
+  2027 are not published.  The apprentices have no EDR (art. 3 A 7, p. 17).
 """
 
 from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -31,6 +33,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.inputs import (
+    Apprentice,
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -39,6 +42,9 @@ from ccnl_engine.inputs import (
 )
 from tests.knowledge.ccnl_engine.chimica_cases import CCNL, HIRED, month
 from tests.knowledge.ccnl_engine.turismo_cases import amount
+
+if TYPE_CHECKING:
+    from ccnl_engine import PeriodResult
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 
@@ -157,33 +163,49 @@ def test_the_ear_of_the_sector(level: str, sector: str | None, ear: list[int]) -
     assert [i.amount for i in items if i.item_id.startswith("allowance_EAR")] == ear
 
 
+def _in_2027(
+    number: int, level: str, sector: str, contract: Apprentice | Permanent
+) -> PeriodResult:
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2027, number),
+            payment_date=date(2027, number, 27),
+            employment=Employment(
+                ccnl_id=CCNL,
+                level_code=level,
+                contract_type=contract,
+                employment_period=EmploymentPeriod(HIRED),
+                seniority=SeniorityFact.since(HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+            ),
+            employer=EmployerProfile(
+                headcount=Headcount(50), subsector=sector, second_level_premium=True
+            ),
+        )
+    )
+
+
 @pytest.mark.parametrize(
     ("level", "sector"),
-    [("D1", "abrasivi"), ("D", "lubrificanti"), ("F", "lubrificanti")],
-    ids=["abrasivi", "lub-d", "lub-f"],
+    [
+        ("D1", "abrasivi"),
+        ("D1", "fibre"),
+        ("D", "lubrificanti"),
+        ("F", "lubrificanti"),
+    ],
+    ids=["abrasivi", "fibre", "lub-d", "lub-f"],
 )
 def test_no_run_is_paid_on_an_edr_not_published(level: str, sector: str) -> None:
     """June 2027 runs; July 2027, when the EDR starts, stops."""
-
-    def _run(number: int) -> None:
-        PayrollEngine.bundled().calculate_period(
-            PeriodInput(
-                run=PayrollRun.regular(2027, number),
-                payment_date=date(2027, number, 27),
-                employment=Employment(
-                    ccnl_id=CCNL,
-                    level_code=level,
-                    contract_type=Permanent(),
-                    employment_period=EmploymentPeriod(HIRED),
-                    seniority=SeniorityFact.since(
-                        HIRED, SenioritySource.EMPLOYER_RECORDS
-                    ),
-                    pension_fund=NoPensionFund(),
-                ),
-                employer=EmployerProfile(headcount=Headcount(50), subsector=sector),
-            )
-        )
-
-    _run(6)
+    assert _in_2027(6, level, sector, Permanent()).period_gross > 0
     with pytest.raises(MissingRuleError, match="unknown gap"):
-        _run(7)
+        _in_2027(7, level, sector, Permanent())
+
+
+def test_the_edr_not_published_does_not_stop_an_apprentice() -> None:
+    """An amount he is not owed is not asked for."""
+    contract = Apprentice(months_elapsed=30, programme_months=36)
+    items = _in_2027(7, "D1", "abrasivi", contract).pay_items
+
+    assert items
+    assert not [i for i in items if i.item_id.startswith("allowance_EDR")]

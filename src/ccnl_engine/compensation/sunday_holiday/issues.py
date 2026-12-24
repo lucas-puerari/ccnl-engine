@@ -249,9 +249,10 @@ def _shift_issue(ctx: RunContext) -> CalculationIssue | None:
         "the roles of the worker are not stated and the run pays the day; "
         "state Employment.roles (an empty set for none)"
         if unstated
-        else "the run pays no day, and does not credit the rest day the CCNL "
-        "gives in its place to the turni of 3x5 and 3x6 with night work: "
-        "count it in the leave of the worker where it is owed"
+        else "the run pays no day; where the CCNL gives a rest day in its "
+        "place (Chimica art. 12: the turni 3x5 and 3x6 with night work, not "
+        "those of the Lubrificanti e GPL) the run does not credit it: count "
+        "it in the leave of the worker"
     )
     return CalculationIssue(
         code="sunday_holiday_shift_unknown" if unstated else "sunday_holiday_rest_day",

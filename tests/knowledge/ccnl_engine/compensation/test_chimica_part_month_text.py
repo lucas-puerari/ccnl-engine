@@ -74,6 +74,36 @@ def test_a_part_month_loses_the_hours_not_worked(
     assert amount(result, f"base_salary_2026-{number:02d}-regular") == Decimal(gross)
 
 
+@pytest.mark.parametrize(
+    ("absent", "left"),
+    [
+        pytest.param(1, "1203.21", id="one-day"),
+        pytest.param(5, "774.48", id="five-days"),
+        pytest.param(11, "110.64", id="one-worked"),
+        pytest.param(12, "0.00", id="none-worked"),
+    ],
+)
+def test_a_hire_and_an_absence_of_one_month_count_together(
+    absent: int, left: str
+) -> None:
+    """Hired 16 July, then away: as if employed and away since the 1st.
+
+    11 weekdays are before the hire, half of the 23 of July.  One day away more
+    leaves 88 hours worked, over the 87 of the month less its half: 87 x
+    2,420.26 / 175.  Five leave seven days of 8 hours, 56 x 13.83006 = 774.48;
+    eleven leave one, 110.64.
+    """
+    days = [d for n in range(16, 32) if (d := date(2026, 7, n)).weekday() < 5]
+    away = tuple(AbsenceEvent(d, Decimal(8), no_pay_due=True) for d in days[:absent])
+    result = month(7, hired=date(2026, 7, 16), events=away)
+    withheld = sum(
+        (i.amount for i in result.pay_items if i.kind == "absence_deduction"),
+        Decimal(0),
+    )
+
+    assert result.period_gross - withheld == Decimal(left)
+
+
 def _on_the_run(year: int, number: int, **facts: object) -> PeriodResult:
     worker = {
         "ccnl_id": CCNL,

@@ -140,7 +140,8 @@ worker is paid in proportion to the work done (art. 7 c. 1).
 
 A month outside `WorkPattern.months` pays no monthly pay, has no INPS
 minimum (the hourly minimum of art. 11 c. 1 has no hour to count) and
-accrues no tredicesima or quattordicesima rateo, no ferie and no permits; a month worked pays the
+accrues no tredicesima or quattordicesima rateo, no ferie and no permits; a
+month worked pays the
 weekly-hours ratio. The weekday hours are validated against
 `weekly_hours`, which alone sets the ratio. See
 [Pay components](../engine/pay-components.md#part-time) for what the

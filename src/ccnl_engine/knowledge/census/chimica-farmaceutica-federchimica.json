@@ -225,14 +225,14 @@
       "discriminant": "apprentice_two_periods_no_ipo",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#apprenticeship[0]",
       "calculation": "base_salary",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_two_halves_of_an_apprenticeship[first]",
         "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_two_halves_of_an_apprenticeship[second]",
         "tests/knowledge/ccnl_engine/compensation/test_chimica_part_month_text.py::test_the_apprentices_have_no_edr[apprentice]",
         "tests/knowledge/ccnl_engine/compensation/test_chimica_part_month_text.py::test_the_apprentices_have_no_edr[qualified]"
       ],
-      "remediation": "Recheck art. 3 A 7 (PDF pp. 16-17)."
+      "remediation": "Recheck art. 3 A 7 (PDF pp. 16-17). Left: the Fibre and the Abrasivi pay the chemical minimo in place of their own, D 55.00 and 224.59 a month too much."
     },
     {
       "id": "base_salary_category_transition_absorption",
