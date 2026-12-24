@@ -74,7 +74,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: base_salary is the Trattamento Economico Minimo (minimo contrattuale + IPO of the position, art. 15 punto 1) plus, for categories A and B, the Elemento Aggiuntivo della Retribuzione (EUR 190 for A, EUR 100 for B since 1/7/2010; in the Abrasivi A alone, text of 2018 p. 220; art. 15 B 3, renewal 19/7/2018 p. 14), which is in the TFR base. The Elemento Distinto della Retribuzione (art. 15 B 2) is the fixed allowance EDR from 1/7/2027 (A1 39, A2 34, A3 33, B1 32, B2 30, C1 28, C2 27, D1 26, D2 25, D3 24, E1 22, E2 20, E3 19, E4 19, F 18; 2025 renewal p. 49; the Fibre, the Abrasivi and the Lubrificanti e GPL have a table of their own, not published: their runs stop from July 2027; no EDR for the apprentices, art. 3 A 7), outside the TFR base ('ivi compreso il Trattamento di fine rapporto')."
+        "text": "SALARY MODEL: base_salary is the Trattamento Economico Minimo (minimo contrattuale + IPO of the position, art. 15 punto 1) plus, for categories A and B, the Elemento Aggiuntivo della Retribuzione (EUR 190 for A, EUR 100 for B since 1/7/2010; in the Abrasivi A alone, text of 2018 p. 220; art. 15 B 3, renewal 19/7/2018 p. 14), which is in the TFR base. The Elemento Distinto della Retribuzione (art. 15 B 2) is the fixed allowance EDR from 1/7/2027 (A1 39, A2 34, A3 33, B1 32, B2 30, C1 28, C2 27, D1 26, D2 25, D3 24, E1 22, E2 20, E3 19, E4 19, F 18; 2025 renewal p. 49; the Fibre, the Abrasivi and the Lubrificanti e GPL have a table of their own, not published for July 2027, and are never paid the chemical amounts; no EDR for the apprentices, art. 3 A 7), outside the TFR base ('ivi compreso il Trattamento di fine rapporto')."
       },
       {
         "kind": "info",
@@ -265,7 +265,7 @@
       },
       {
         "kind": "simplification",
-        "text": "OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica is not a sector of this CCNL: the signed renewals of 13 June 2022 and 15 April 2025 (p. 1) cover 'L'INDUSTRIA CHIMICA, CHIMICO-FARMACEUTICA, DELLE FIBRE CHIMICHE E DEI SETTORI ABRASIVI, LUBRIFICANTI E GPL'; ceramics workers fall under the Confindustria Ceramica CCNL (ceramica-industria-confindustria, ceramica-sanitaria-stoviglieria-confindustria in the bundle). For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. The Abrasivi hourly divisor 173 (2006 text) and the Lubrificanti/GPL quattordicesima are modelled (subsector_rules).",
+        "text": "OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. No table is published from July 2027 (renewal of 15 April 2025, PDF p. 47: 'saranno diffusi non appena definiti'): the minimi of the three sectors end on 30 June 2027 and a run from July stops there; the EDR of the sectors, which starts on the same day, is to be added with them. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica is not a sector of this CCNL: the signed renewals of 13 June 2022 and 15 April 2025 (p. 1) cover 'L'INDUSTRIA CHIMICA, CHIMICO-FARMACEUTICA, DELLE FIBRE CHIMICHE E DEI SETTORI ABRASIVI, LUBRIFICANTI E GPL'; ceramics workers fall under the Confindustria Ceramica CCNL (ceramica-industria-confindustria, ceramica-sanitaria-stoviglieria-confindustria in the bundle). For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. The Abrasivi hourly divisor 173 (2006 text) and the Lubrificanti/GPL quattordicesima are modelled (subsector_rules).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -1070,7 +1070,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "1793.46",
               "provenance": {
                 "status": "verified",
@@ -1098,6 +1098,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -1198,7 +1203,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "1712.78",
               "provenance": {
                 "status": "verified",
@@ -1226,6 +1231,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -1326,7 +1336,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2123.00",
               "provenance": {
                 "status": "verified",
@@ -1354,6 +1364,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -1813,7 +1828,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "1858.04",
               "provenance": {
                 "status": "verified",
@@ -1841,6 +1856,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -2304,7 +2324,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "1894.29",
               "provenance": {
                 "status": "verified",
@@ -2332,6 +2352,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -2432,7 +2457,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "1757.12",
               "provenance": {
                 "status": "verified",
@@ -2460,6 +2485,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -2922,7 +2952,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "1939.14",
               "provenance": {
                 "status": "verified",
@@ -2950,6 +2980,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -3050,7 +3085,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "1799.26",
               "provenance": {
                 "status": "verified",
@@ -3078,6 +3113,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -3540,7 +3580,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2087.28",
               "provenance": {
                 "status": "verified",
@@ -3568,6 +3608,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -3668,7 +3713,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "1911.21",
               "provenance": {
                 "status": "verified",
@@ -3696,6 +3741,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -4158,7 +4208,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2148.76",
               "provenance": {
                 "status": "verified",
@@ -4186,6 +4236,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -4286,7 +4341,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "1967.59",
               "provenance": {
                 "status": "verified",
@@ -4314,6 +4369,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -4776,7 +4836,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2191.77",
               "provenance": {
                 "status": "verified",
@@ -4804,6 +4864,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -4904,7 +4969,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2014.47",
               "provenance": {
                 "status": "verified",
@@ -4932,6 +4997,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -5394,7 +5464,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2356.26",
               "provenance": {
                 "status": "verified",
@@ -5422,6 +5492,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -5522,7 +5597,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2166.50",
               "provenance": {
                 "status": "verified",
@@ -5550,6 +5625,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -6012,7 +6092,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2424.86",
               "provenance": {
                 "status": "verified",
@@ -6040,6 +6120,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -6140,7 +6225,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2278.51",
               "provenance": {
                 "status": "verified",
@@ -6168,6 +6253,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -6630,7 +6720,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2501.65",
               "provenance": {
                 "status": "verified",
@@ -6658,6 +6748,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -6758,7 +6853,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2339.55",
               "provenance": {
                 "status": "verified",
@@ -6786,6 +6881,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -7248,7 +7348,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2606.61",
               "provenance": {
                 "status": "verified",
@@ -7276,6 +7376,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -7376,7 +7481,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2521.43",
               "provenance": {
                 "status": "verified",
@@ -7404,6 +7509,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -7908,7 +8018,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2785.98",
               "provenance": {
                 "status": "verified",
@@ -7936,6 +8046,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -8036,7 +8151,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2702.42",
               "provenance": {
                 "status": "verified",
@@ -8064,6 +8179,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -8568,7 +8688,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2883.22",
               "provenance": {
                 "status": "verified",
@@ -8596,6 +8716,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -9102,7 +9227,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "2971.59",
               "provenance": {
                 "status": "verified",
@@ -9130,6 +9255,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -9636,7 +9766,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "3285.48",
               "provenance": {
                 "status": "verified",
@@ -9664,6 +9794,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         },
@@ -9764,7 +9899,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": null,
+              "valid_until": "2027-07-01",
               "value": "3046.98",
               "provenance": {
                 "status": "verified",
@@ -9792,6 +9927,11 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
             }
           ]
         }
@@ -10095,7 +10235,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": null,
+            "valid_until": "2027-07-01",
             "value": "2217.97",
             "provenance": {
               "status": "verified",
@@ -10123,6 +10263,11 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
+          },
+          {
+            "valid_from": "2027-07-01",
+            "valid_until": null,
+            "gap_kind": "unknown"
           }
         ]
       },
@@ -10303,7 +10448,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": null,
+            "valid_until": "2027-07-01",
             "value": "3146.00",
             "provenance": {
               "status": "verified",
@@ -10331,6 +10476,11 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
+          },
+          {
+            "valid_from": "2027-07-01",
+            "valid_until": null,
+            "gap_kind": "unknown"
           }
         ]
       },
@@ -10466,7 +10616,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": null,
+            "valid_until": "2027-07-01",
             "value": "2912.00",
             "provenance": {
               "status": "verified",
@@ -10494,6 +10644,11 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
+          },
+          {
+            "valid_from": "2027-07-01",
+            "valid_until": null,
+            "gap_kind": "unknown"
           }
         ]
       },
@@ -10629,7 +10784,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": null,
+            "valid_until": "2027-07-01",
             "value": "2649.00",
             "provenance": {
               "status": "verified",
@@ -10657,6 +10812,11 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
+          },
+          {
+            "valid_from": "2027-07-01",
+            "valid_until": null,
+            "gap_kind": "unknown"
           }
         ]
       },
@@ -10792,7 +10952,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": null,
+            "valid_until": "2027-07-01",
             "value": "2485.00",
             "provenance": {
               "status": "verified",
@@ -10820,6 +10980,11 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
+          },
+          {
+            "valid_from": "2027-07-01",
+            "valid_until": null,
+            "gap_kind": "unknown"
           }
         ]
       },
@@ -10955,7 +11120,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": null,
+            "valid_until": "2027-07-01",
             "value": "2289.00",
             "provenance": {
               "status": "verified",
@@ -10983,6 +11148,11 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
+          },
+          {
+            "valid_from": "2027-07-01",
+            "valid_until": null,
+            "gap_kind": "unknown"
           }
         ]
       },
@@ -11118,7 +11288,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": null,
+            "valid_until": "2027-07-01",
             "value": "2078.00",
             "provenance": {
               "status": "verified",
@@ -11146,6 +11316,11 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
+          },
+          {
+            "valid_from": "2027-07-01",
+            "valid_until": null,
+            "gap_kind": "unknown"
           }
         ]
       },
@@ -11281,7 +11456,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": null,
+            "valid_until": "2027-07-01",
             "value": "1964.00",
             "provenance": {
               "status": "verified",
@@ -11309,6 +11484,11 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
+          },
+          {
+            "valid_from": "2027-07-01",
+            "valid_until": null,
+            "gap_kind": "unknown"
           }
         ]
       },
@@ -11444,7 +11624,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": null,
+            "valid_until": "2027-07-01",
             "value": "1799.00",
             "provenance": {
               "status": "verified",
@@ -11472,6 +11652,11 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
+          },
+          {
+            "valid_from": "2027-07-01",
+            "valid_until": null,
+            "gap_kind": "unknown"
           }
         ]
       },
@@ -11607,7 +11792,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": null,
+            "valid_until": "2027-07-01",
             "value": "3652.00",
             "provenance": {
               "status": "verified",
@@ -11635,6 +11820,11 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
+          },
+          {
+            "valid_from": "2027-07-01",
+            "valid_until": null,
+            "gap_kind": "unknown"
           }
         ]
       },
@@ -11815,7 +12005,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": null,
+            "valid_until": "2027-07-01",
             "value": "3302.00",
             "provenance": {
               "status": "verified",
@@ -11843,6 +12033,11 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
+          },
+          {
+            "valid_from": "2027-07-01",
+            "valid_until": null,
+            "gap_kind": "unknown"
           }
         ]
       },
@@ -14998,7 +15193,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "b3a4843ffef0170e026b091ad6d0ca4eacc9ce40fef50a8559abe19203b77640",
+    "source_hash": "6c97f020222ff076b89bc4477c57380d07bc8e77bba283de1931247ca3c70871",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -19347,53 +19542,6 @@
         "allowances_by_level": {
           "F": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row F: 20,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore Abrasivi (art. 50)",
               "monthly": {
@@ -19438,53 +19586,6 @@
             }
           ],
           "E3": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row E3: 20,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore Abrasivi (art. 50)",
@@ -19531,53 +19632,6 @@
           ],
           "E2": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row E2: 21,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore Abrasivi (art. 50)",
               "monthly": {
@@ -19622,53 +19676,6 @@
             }
           ],
           "E1": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row E1: 24,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore Abrasivi (art. 50)",
@@ -19715,53 +19722,6 @@
           ],
           "D3": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row D3: 24,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore Abrasivi (art. 50)",
               "monthly": {
@@ -19806,53 +19766,6 @@
             }
           ],
           "D2": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row D2: 24,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore Abrasivi (art. 50)",
@@ -19899,53 +19812,6 @@
           ],
           "D1": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row D1: 27,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore Abrasivi (art. 50)",
               "monthly": {
@@ -19990,53 +19856,6 @@
             }
           ],
           "C2": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row C2: 28,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore Abrasivi (art. 50)",
@@ -20083,53 +19902,6 @@
           ],
           "C1": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row C1: 30,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore Abrasivi (art. 50)",
               "monthly": {
@@ -20174,53 +19946,6 @@
             }
           ],
           "B2": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row B2: 32,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore Abrasivi (art. 50)",
@@ -20267,53 +19992,6 @@
           ],
           "B1": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row B1: 35,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore Abrasivi (art. 50)",
               "monthly": {
@@ -20358,53 +20036,6 @@
             }
           ],
           "A1": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row A1: 44,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "EAR",
               "description": "Elemento aggiuntivo della retribuzione, categoria A (art. 15 B 3)",
@@ -20491,53 +20122,6 @@
             }
           ],
           "C3": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Abrasivi (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "219",
-                  "section": "Settore Abrasivi, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row C3: 28,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore Abrasivi (art. 50)",
@@ -22895,53 +22479,6 @@
         "allowances_by_level": {
           "Q1": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Lubrificanti e GPL (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "268",
-                  "section": "Settore Lubrificanti e GPL, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row Q1: 50,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "EAR",
               "description": "Elemento aggiuntivo della retribuzione dei quadri (Lubrificanti e GPL, art. 15 B 3)",
               "monthly": {
@@ -23033,53 +22570,6 @@
             }
           ],
           "Q2": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Lubrificanti e GPL (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "268",
-                  "section": "Settore Lubrificanti e GPL, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row Q2: 45,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "EAR",
               "description": "Elemento aggiuntivo della retribuzione dei quadri (Lubrificanti e GPL, art. 15 B 3)",
@@ -23173,53 +22663,6 @@
           ],
           "A": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Lubrificanti e GPL (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "268",
-                  "section": "Settore Lubrificanti e GPL, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row A: 42,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore GPL (art. 50)",
               "monthly": {
@@ -23269,53 +22712,6 @@
             }
           ],
           "B": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Lubrificanti e GPL (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "268",
-                  "section": "Settore Lubrificanti e GPL, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row B: 38,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore GPL (art. 50)",
@@ -23367,53 +22763,6 @@
           ],
           "C": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Lubrificanti e GPL (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "268",
-                  "section": "Settore Lubrificanti e GPL, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row C: 35,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore GPL (art. 50)",
               "monthly": {
@@ -23463,53 +22812,6 @@
             }
           ],
           "D": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Lubrificanti e GPL (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "268",
-                  "section": "Settore Lubrificanti e GPL, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row D: 31,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore GPL (art. 50)",
@@ -23561,53 +22863,6 @@
           ],
           "E": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Lubrificanti e GPL (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "268",
-                  "section": "Settore Lubrificanti e GPL, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row E: 29,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore GPL (art. 50)",
               "monthly": {
@@ -23657,53 +22912,6 @@
             }
           ],
           "F": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Lubrificanti e GPL (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "268",
-                  "section": "Settore Lubrificanti e GPL, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row F: 25,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore GPL (art. 50)",
@@ -23755,53 +22963,6 @@
           ],
           "G": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Lubrificanti e GPL (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "268",
-                  "section": "Settore Lubrificanti e GPL, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row G: 25,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore GPL (art. 50)",
               "monthly": {
@@ -23852,53 +23013,6 @@
           ],
           "H": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Lubrificanti e GPL (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "268",
-                  "section": "Settore Lubrificanti e GPL, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row H: 24,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore GPL (art. 50)",
               "monthly": {
@@ -23948,53 +23062,6 @@
             }
           ],
           "I": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Lubrificanti e GPL (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "268",
-                  "section": "Settore Lubrificanti e GPL, art. 15 B1 punto 2",
-                  "quote": "L’Elemento Distinto della Retribuzione (EDR) è erogato per il numero di mensilità previste dal CCNL, secondo gli importi riportati nelle tabelle seguenti."
-                },
-                "transformation": "The sector has a table of its own (row I: 21,00 from 1 January 2019), never the amounts of the chemical one. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione, settore GPL (art. 50)",
@@ -25627,53 +24694,6 @@
         "allowances_by_level": {
           "F": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row F: 21,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
               "monthly": {
@@ -25746,53 +24766,6 @@
             }
           ],
           "E4": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row E4: 21,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
@@ -25867,53 +24840,6 @@
           ],
           "E3": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row E3: 21,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
               "monthly": {
@@ -25986,53 +24912,6 @@
             }
           ],
           "E2": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row E2: 22,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
@@ -26107,53 +24986,6 @@
           ],
           "E1": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row E1: 25,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
               "monthly": {
@@ -26226,53 +25058,6 @@
             }
           ],
           "D3": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row D3: 25,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
@@ -26347,53 +25132,6 @@
           ],
           "D2": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row D2: 26,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
               "monthly": {
@@ -26466,53 +25204,6 @@
             }
           ],
           "D1": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row D1: 29,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
@@ -26587,53 +25278,6 @@
           ],
           "C2": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row C2: 30,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
               "monthly": {
@@ -26707,53 +25351,6 @@
           ],
           "C1": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row C1: 31,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "ELEMENTO_PEREQUATIVO",
               "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
               "monthly": {
@@ -26826,53 +25423,6 @@
             }
           ],
           "B2": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row B2: 31,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "EAR",
               "description": "Elemento aggiuntivo della retribuzione, categoria B (art. 15 B 3)",
@@ -26989,53 +25539,6 @@
           ],
           "B1": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row B1: 36,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "EAR",
               "description": "Elemento aggiuntivo della retribuzione, categoria B (art. 15 B 3)",
               "monthly": {
@@ -27150,53 +25653,6 @@
             }
           ],
           "A3": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row A3: 36,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "EAR",
               "description": "Elemento aggiuntivo della retribuzione, categoria A (art. 15 B 3)",
@@ -27313,53 +25769,6 @@
           ],
           "A2": [
             {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row A2: 38,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
-            {
               "code": "EAR",
               "description": "Elemento aggiuntivo della retribuzione, categoria A (art. 15 B 3)",
               "monthly": {
@@ -27474,53 +25883,6 @@
             }
           ],
           "A1": [
-            {
-              "code": "EDR",
-              "description": "Elemento Distinto della Retribuzione, settore Fibre (art. 15 B1), dal 1 luglio 2027",
-              "monthly": {
-                "periods": [
-                  {
-                    "valid_from": "2024-07-01",
-                    "valid_until": "2027-07-01",
-                    "gap_kind": "not_applicable"
-                  },
-                  {
-                    "valid_from": "2027-07-01",
-                    "valid_until": null,
-                    "gap_kind": "unknown"
-                  }
-                ]
-              },
-              "tfr_relevant": false,
-              "provenance": {
-                "status": "verified",
-                "location": {
-                  "source_document": {
-                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
-                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
-                    "kind": "associazione",
-                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
-                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
-                    "published_on": "2018-07-19"
-                  },
-                  "page": "69",
-                  "section": "TEC CCNL - EDR, Settore Fibre",
-                  "quote": "Settore Fibre: importi mensili dell’Elemento Distinto della Retribuzione (EDR)"
-                },
-                "transformation": "The Fibre have a table of their own (row A1: 46,00 from 1 January 2019), with other amounts than the chemical one of p. 68. The renewal of 15 April 2025 (PDF pp. 46 and 49) prints the table of July 2027 for the chemical and chemical-pharmaceutical sector alone: the amount is unknown and no run from July 2027 is calculated.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T19:38:00Z",
-                  "effective_from": "2024-07-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T19:38:00Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave"
-                }
-              },
-              "absence_relevant": false
-            },
             {
               "code": "EAR",
               "description": "Elemento aggiuntivo della retribuzione, categoria A (art. 15 B 3)",
@@ -29371,7 +27733,9 @@
           "work_rules.subsector_rules.fibre",
           "work_rules.subsector_rules.abrasivi",
           "work_rules.subsector_rules.lubrificanti",
-          "parameters.employer_options.oil_sector"
+          "parameters.employer_options.oil_sector",
+          "levels[*].base_salary_by_subsector",
+          "levels[*].base_salary (abrasivi, lubrificanti)"
         ],
         "outcome": "corrected",
         "sources": [
@@ -29385,7 +27749,7 @@
           "The Abrasivi had the elemento perequativo of the chemical sector: a D1 31.00 EUR a month in place of 28.00.",
           "The category B of the Abrasivi had the EAR of 100.00 EUR a month, which the sector gives to the category A alone.",
           "The GPL had no elemento perequativo but at level F, 21.00 EUR in place of 22.00; the Lubrificanti had it at level F, which art. 50 does not owe them.",
-          "From July 2027 the Fibre, the Abrasivi and the level F of the Lubrificanti e GPL were paid the EDR of the chemical sector and the other levels of the Lubrificanti e GPL none: each has a table of its own, not published for that date, and those runs now stop, but for the apprentices, who have no EDR.",
+          "From July 2027 the three sectors were paid the minimi of July 2026, with the EDR of the chemical sector in the Fibre, the Abrasivi and the level F of the Lubrificanti e GPL. The renewal of 15 April 2025 leaves their tables to a later publication (PDF p. 47): the minimi end on 30 June 2027 and those runs now stop.",
           "The Abrasivi on 3x5 and 3x6 had 8 hours of permits too many; their day of ferie left at the end was the pay over 21.875 in place of 21.625.",
           "The level F of the Lubrificanti e GPL had the leave of the chemical sector: 25 days past ten years in place of 23, and 27 past eighteen."
         ]

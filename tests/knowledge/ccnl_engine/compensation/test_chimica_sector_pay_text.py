@@ -11,8 +11,9 @@ Text of 19 July 2018.
   to 37, GPL 18 to 42, and "Per il settore Lubrificanti non trova applicazione".
 - Abrasivi, art. 15 (p. 220): the EAR of 190 for the category A, none for B.
 - Art. 15 B1, the EDR: the Fibre (p. 69), the Abrasivi (p. 219) and the
-  Lubrificanti e GPL (p. 268) have a table of their own, whose amounts of July
-  2027 are not published.
+  Lubrificanti e GPL (p. 268) have a table of their own.  Renewal of 15 April
+  2025 (PDF p. 47): the tables of the three sectors "saranno diffusi non appena
+  definiti", so neither the minimi nor the EDR of July 2027 are known.
 """
 
 from __future__ import annotations
@@ -192,8 +193,8 @@ def _in_2027(number: int, level: str, sector: str, contract: Permanent) -> Perio
     ],
     ids=["abrasivi", "fibre", "lub-d", "lub-f"],
 )
-def test_no_run_is_paid_on_an_edr_not_published(level: str, sector: str) -> None:
-    """June 2027 runs; July 2027, when the EDR starts, stops."""
+def test_no_run_is_paid_on_minimi_not_published(level: str, sector: str) -> None:
+    """June 2027 runs; July 2027, when the minimi rise and the EDR starts, stops."""
     assert _in_2027(6, level, sector, Permanent()).period_gross > 0
-    with pytest.raises(MissingRuleError, match="unknown gap"):
+    with pytest.raises(MissingRuleError, match="no base_salary value"):
         _in_2027(7, level, sector, Permanent())
