@@ -14,10 +14,16 @@ import calendar
 from datetime import date
 from typing import TYPE_CHECKING
 
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.calendar.models import WorkCalendar
+    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from ccnl_engine.extra_month.models import MonthAccrualRule
+    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
 
-__all__ = ["extra_payment_date"]
+__all__ = ["due_at_the_end", "extra_payment_date"]
 
 
 def extra_payment_date(
@@ -46,3 +52,25 @@ def extra_payment_date(
         last = calendar.monthrange(year, month)[1]
         return date(year, month, min(day, last))
     return date(year, clause.month, clause.day)
+
+
+def due_at_the_end(
+    calendar: WorkCalendar,
+    period: EmploymentPeriod,
+    ended_on: date,
+    rule: MonthAccrualRule,
+) -> tuple[ExtraMonthSchedule, ...]:
+    """Return the extra months an end on ``ended_on`` pays the ratei of.
+
+    Returns:
+        Those of the calendar, without the quattordicesima for an end in the
+        probation when ``rule`` gives it only after.
+    """
+    until = period.probation_until
+    if not rule.fourteenth_after_probation or until is None or ended_on > until:
+        return calendar.extra_months
+    return tuple(
+        extra
+        for extra in calendar.extra_months
+        if extra.kind is not ExtraMonthKind.FOURTEENTH
+    )

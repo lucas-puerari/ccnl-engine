@@ -911,7 +911,118 @@
           }
         }
       ]
-    }
+    },
+    "health_funds": [
+      {
+        "code": "sanedil",
+        "description": "Sanedil, fondo nazionale di assistenza sanitaria integrativa del settore edile: operai (art. 90 bis)",
+        "categories": [
+          "operaio"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "its"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-15",
+                "valid_until": null,
+                "value": "0.0060"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.10",
+        "default_paid": true,
+        "minimum_hours": "120",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-confapi-aniem-2025-fillea",
+              "title": "CCNL Edilizia CONFAPI ANIEM, testo armonizzato del rinnovo 15 aprile 2025 (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "149-150",
+            "section": "Art. 90 bis - Sanedil",
+            "quote": "L’iscrizione dell’operaio è automatica, in virtù dell’obbligo contrattuale che impone al proprio datore di lavoro, che applica il CCNL dell’Edilizia Confapi Aniem di versare, per il tramite della EdilCassa territorialmente competente, un contributo stabilito nella misura dello 0,60%, su un minimo di 120 ore da calcolarsi sulle seguenti voci retributive: paga base, contingenza, EDR, indennità territoriale di settore. [...] per gli operai, anche in part time, il versamento deve essere effettuato comunque su un minimo di 120 ore"
+          },
+          "transformation": "Employer share 0.60% of the minimo, the ex contingenza and the EDR of the hours paid, on at least 120 hours a month, part time included. No worker share. INPS solidarity 10% on the employer share (L. 166/1991 art. 9-bis). Paid by default with a non-blocking notice, and left out when the employer states EmployerProfile.contractual_funds without it.",
+          "note": "The provincial element of the base (indennità territoriale di settore) enters it when the employer states it as a second-level element with the code its: no provincial table of this CCNL is in the bundle, and without it the contribution is on the national elements alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:02:38Z",
+            "effective_from": "2025-04-15",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:02:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-sanedil"
+          }
+        }
+      },
+      {
+        "code": "sanedil",
+        "description": "Sanedil, fondo nazionale di assistenza sanitaria integrativa del settore edile: impiegati (art. 90 bis)",
+        "categories": [
+          "impiegato",
+          "quadro"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "premio_produzione"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-15",
+                "valid_until": null,
+                "value": "0.0026"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "solidarity_rate": "0.10",
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-confapi-aniem-2025-fillea",
+              "title": "CCNL Edilizia CONFAPI ANIEM, testo armonizzato del rinnovo 15 aprile 2025 (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "149-150",
+            "section": "Art. 90 bis - Sanedil",
+            "quote": "L’iscrizione dell’impiegato è automatica, in virtù dell’obbligo contrattuale che impone al proprio datore di lavoro, che applica il CCNL dell’Edilizia Confapi Aniem di versare un contributo [...] stabilito nella misura dello 0,26% da calcolarsi sulle seguenti voci retributive: paga base, contingenza, EDR, premio di produzione. [...] per gli impiegati a tempo parziale il contributo è riproporzionato sulla base del minor orario di lavoro effettuato."
+          },
+          "transformation": "Employer share 0.26% of the minimo, the ex contingenza and the EDR of the run, on the tredicesima and the premio annuo too: the clause names the elements and no number of payments, the reading of the same clause of Edilizia ANCE. No worker share. INPS solidarity 10% on the employer share (L. 166/1991 art. 9-bis). Paid by default with a non-blocking notice, and left out when the employer states EmployerProfile.contractual_funds without it.",
+          "note": "The provincial element of the base (premio di produzione) enters it when the employer states it as a second-level element with the code premio_produzione: no provincial table of this CCNL is in the bundle, and without it the contribution is on the national elements alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:02:38Z",
+            "effective_from": "2025-04-15",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:02:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-sanedil"
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -2319,7 +2430,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "9118179ec117e983f7b54885bc07f066d56908cee87536c8d42e7228a8090f1c",
+    "source_hash": "9e25b19c46cf478b193b1f9a864cd2d792b3a0b8cd47093bd02ec1d7161468e4",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4279,6 +4390,400 @@
           "review_id": "2026-12-16-ai-aniem-notice"
         }
       }
+    },
+    "leave_rules_by_category": {
+      "impiegato": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [],
+        "week_days_annual_days": [
+          {
+            "days": 6,
+            "annual_days": "24",
+            "ferie_divisor": "25.95",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-aniem-armonizzato-15042025",
+                  "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                  "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+                },
+                "page": "94",
+                "section": "Art. 62 - Ferie",
+                "quote": "In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale settimanale è distribuito su cinque giorni; ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+              },
+              "transformation": "Four weeks of six working days are 24 days, each of 40 / 6 hours: 173 x 6 / 40 = 25.95.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T06:19:37Z",
+                "effective_from": "2025-04-15",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T06:19:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
+              }
+            }
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-aniem-armonizzato-15042025",
+              "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "94",
+            "section": "Art. 62 - Ferie",
+            "quote": "L’impiegato ha diritto, per ogni anno di servizio, ad un periodo di riposo feriale pari a quattro settimane di calendario escludendo dal computo i giorni festivi di cui alle lett. b) e c) dell’art. 61. In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale settimanale è distribuito su cinque giorni; ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+          },
+          "transformation": "Four weeks of five working days: 20 days.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:19:37Z",
+            "effective_from": "2025-04-15",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:19:37Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
+          }
+        },
+        "ferie_accrual": {
+          "month_credit": "whole_month",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-aniem-armonizzato-15042025",
+                "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "94",
+              "section": "Art. 62 - Ferie",
+              "quote": "l’impiegato ha diritto, trascorso il periodo di prova, a tanti dodicesimi di ferie quanti sono i mesi compiuti di servizio prestato"
+            },
+            "transformation": "A twelfth for each month served whole: the clause has no rule for a fraction, unlike those of the tredicesima and of the premio annuo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2025-04-15",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "88"
+              }
+            ],
+            "includes_ex_festivita": true,
+            "month_credit": "calendar_days",
+            "absences_by_day": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-aniem-armonizzato-15042025",
+                  "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                  "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+                },
+                "page": "85",
+                "section": "Art. 44 B - Permessi individuali",
+                "quote": "L’impiegato ha diritto ad usufruire in un anno di permessi individuali retribuiti pari a 88 ore. I permessi individuali maturano in misura di un’ora ogni 20 ore di lavoro effettivamente prestato. Agli effetti di cui sopra si computano le ore di assenza per malattia e infortunio, debitamente certificate, nonché per congedo matrimoniale e per assenza obbligatoria per gravidanza e puerperio. [...] La presente regolamentazione assorbe la disciplina relativa alle festività soppresse"
+              },
+              "transformation": "88 hours a year, a twelfth a month, in one pool with the abolished festivities. The month of a hire or of an end counts for its days, and an absence without pay takes off its share of the working days: the clause counts the hours worked.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T06:19:37Z",
+                "effective_from": "2025-04-15",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T06:19:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
+              },
+              "note": "DECLARED READING: one hour every 20 worked is counted by the month, 7.33 hours, because the 88 hours are those of a whole year; in one month the count by the hour differs, within an hour."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "21.625",
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-aniem-armonizzato-15042025",
+                "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "86, 94, 100-101",
+              "section": "Art. 45, ultimo comma; art. 62; art. 44 B; art. 72",
+              "quote": "Per determinare l’aliquota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per centosettantatre. [...] La risoluzione del rapporto per qualsiasi motivo non pregiudica il diritto alle ferie maturate."
+            },
+            "transformation": "An hour is the monthly pay over 173 and a day of ferie of the week on five days is 8 hours: 173 / 8 = 21.625. DECLARED READING: the list of art. 72 is headed 'Per l’anzianità maturata dal 1° giugno 1982 al 30 giugno 1983', twice, and never says 'esclusivamente': for the years after it the TFR follows the law (art. 2120 c.c. c. 2, 'Salvo diversa previsione dei contratti collettivi'), and both indemnities are in its base. The other reading takes the list as the closed one of the other building agreements and leaves them out.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2025-04-15",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
+            }
+          }
+        },
+        "permit_deadline": {
+          "carry_until_month": 6,
+          "buckets": [
+            "rol"
+          ],
+          "carry_fixed": true,
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-aniem-armonizzato-15042025",
+                "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "85",
+              "section": "Art. 44 B - Permessi individuali",
+              "quote": "I permessi maturati entro il 31 dicembre di ciascun anno solare non possono essere goduti oltre il 30 giugno dell’anno successivo. Nel caso di mancato godimento dei permessi, all’impiegato è dovuto il trattamento economico sostitutivo, calcolato a norma dell’ultimo comma dell’art. 45."
+            },
+            "transformation": "The hours of a year still left at the end of June of the next year are paid with the June pay, at the monthly pay over 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2025-04-15",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
+            }
+          }
+        }
+      },
+      "quadro": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [],
+        "week_days_annual_days": [
+          {
+            "days": 6,
+            "annual_days": "24",
+            "ferie_divisor": "25.95",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-aniem-armonizzato-15042025",
+                  "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                  "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+                },
+                "page": "94",
+                "section": "Art. 62 - Ferie",
+                "quote": "In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale settimanale è distribuito su cinque giorni; ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+              },
+              "transformation": "Four weeks of six working days are 24 days, each of 40 / 6 hours: 173 x 6 / 40 = 25.95.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T06:19:37Z",
+                "effective_from": "2025-04-15",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T06:19:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
+              }
+            }
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-aniem-armonizzato-15042025",
+              "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "94",
+            "section": "Art. 62 - Ferie",
+            "quote": "L’impiegato ha diritto, per ogni anno di servizio, ad un periodo di riposo feriale pari a quattro settimane di calendario escludendo dal computo i giorni festivi di cui alle lett. b) e c) dell’art. 61. In caso di ferie frazionate, cinque giorni lavorativi fruiti come ferie equivalgono a una settimana, se l’orario normale settimanale è distribuito su cinque giorni; ove la distribuzione sia effettuata su sei giorni, sei giorni lavorativi fruiti come ferie equivalgono ad una settimana. Lo stesso criterio vale ai fini della corresponsione dell’indennità sostitutiva delle ferie eventualmente non godute."
+          },
+          "transformation": "Four weeks of five working days: 20 days.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:19:37Z",
+            "effective_from": "2025-04-15",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:19:37Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
+          }
+        },
+        "ferie_accrual": {
+          "month_credit": "whole_month",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-aniem-armonizzato-15042025",
+                "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "94",
+              "section": "Art. 62 - Ferie",
+              "quote": "l’impiegato ha diritto, trascorso il periodo di prova, a tanti dodicesimi di ferie quanti sono i mesi compiuti di servizio prestato"
+            },
+            "transformation": "A twelfth for each month served whole: the clause has no rule for a fraction, unlike those of the tredicesima and of the premio annuo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2025-04-15",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "88"
+              }
+            ],
+            "includes_ex_festivita": true,
+            "month_credit": "calendar_days",
+            "absences_by_day": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-aniem-armonizzato-15042025",
+                  "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                  "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+                },
+                "page": "85",
+                "section": "Art. 44 B - Permessi individuali",
+                "quote": "L’impiegato ha diritto ad usufruire in un anno di permessi individuali retribuiti pari a 88 ore. I permessi individuali maturano in misura di un’ora ogni 20 ore di lavoro effettivamente prestato. Agli effetti di cui sopra si computano le ore di assenza per malattia e infortunio, debitamente certificate, nonché per congedo matrimoniale e per assenza obbligatoria per gravidanza e puerperio. [...] La presente regolamentazione assorbe la disciplina relativa alle festività soppresse"
+              },
+              "transformation": "88 hours a year, a twelfth a month, in one pool with the abolished festivities. The month of a hire or of an end counts for its days, and an absence without pay takes off its share of the working days: the clause counts the hours worked.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T06:19:37Z",
+                "effective_from": "2025-04-15",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T06:19:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
+              },
+              "note": "DECLARED READING: one hour every 20 worked is counted by the month, 7.33 hours, because the 88 hours are those of a whole year; in one month the count by the hour differs, within an hour."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "21.625",
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-aniem-armonizzato-15042025",
+                "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "86, 94, 100-101",
+              "section": "Art. 45, ultimo comma; art. 62; art. 44 B; art. 72",
+              "quote": "Per determinare l’aliquota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per centosettantatre. [...] La risoluzione del rapporto per qualsiasi motivo non pregiudica il diritto alle ferie maturate."
+            },
+            "transformation": "An hour is the monthly pay over 173 and a day of ferie of the week on five days is 8 hours: 173 / 8 = 21.625. DECLARED READING: the list of art. 72 is headed 'Per l’anzianità maturata dal 1° giugno 1982 al 30 giugno 1983', twice, and never says 'esclusivamente': for the years after it the TFR follows the law (art. 2120 c.c. c. 2, 'Salvo diversa previsione dei contratti collettivi'), and both indemnities are in its base. The other reading takes the list as the closed one of the other building agreements and leaves them out.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2025-04-15",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
+            }
+          }
+        },
+        "permit_deadline": {
+          "carry_until_month": 6,
+          "buckets": [
+            "rol"
+          ],
+          "carry_fixed": true,
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-aniem-armonizzato-15042025",
+                "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "85",
+              "section": "Art. 44 B - Permessi individuali",
+              "quote": "I permessi maturati entro il 31 dicembre di ciascun anno solare non possono essere goduti oltre il 30 giugno dell’anno successivo. Nel caso di mancato godimento dei permessi, all’impiegato è dovuto il trattamento economico sostitutivo, calcolato a norma dell’ultimo comma dell’art. 45."
+            },
+            "transformation": "The hours of a year still left at the end of June of the next year are paid with the June pay, at the monthly pay over 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2025-04-15",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
+            }
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -4828,6 +5333,48 @@
         ],
         "findings": [
           "The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-sanedil",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Sanedil: rate, base, minimum hours and start for operai and impiegati.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Ferie, permits and TFR of the impiegati and quadri, read on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end, and the permits left on 30 June, was not paid."
         ]
       }
     ],

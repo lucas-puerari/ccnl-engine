@@ -125,7 +125,9 @@ def test_weekly_tier_starts_after_the_total_weekly_hours(
     (radiotelevisive art. 44) stays out.
     """
     event = _event(hours, before, non_occasional=True)
-    rate = resolve_overtime_rate(event, _bands(slug))
+    # Energia art. 28: the quadri, level 1, have bands of their own.
+    level = "2-1" if slug == "energia-petrolio-confindustria" else None
+    rate = resolve_overtime_rate(event, _bands(slug, level))
     assert Decimal(hours) * Decimal(10) * rate.multiplier == Decimal(pay)
     assert [slice_[0].code for slice_ in rate.slices] == codes
     assert not overtime_issues(event, rate)

@@ -645,6 +645,52 @@
         "findings": [
           "The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-cooperative-ancpl-sanedil",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Sanedil: rate, base, minimum hours and start for operai and impiegati.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+            "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+          }
+        ],
+        "findings": [
+          "The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-cooperative-ancpl-leave",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Ferie, permits and TFR of the impiegati and quadri, read on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+            "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          }
+        ],
+        "findings": [
+          "The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end was not paid."
+        ]
       }
     ]
   },
@@ -1245,7 +1291,118 @@
           }
         }
       ]
-    }
+    },
+    "health_funds": [
+      {
+        "code": "sanedil",
+        "description": "Sanedil, fondo nazionale di assistenza sanitaria integrativa del settore edile: operai (verbale 18 luglio 2018)",
+        "categories": [
+          "operaio"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "its"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-01-01",
+                "valid_until": null,
+                "value": "0.0060"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.10",
+        "default_paid": true,
+        "minimum_hours": "120",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "verbale-accordo-edilizia-2018-07-18-fillea",
+              "title": "Verbale di accordo del 18 luglio 2018 di rinnovo del CCNL edilizia industria e cooperative, Allegato 1 Protocollo per il rilancio del settore (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+              "published_on": "2018-07-18",
+              "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+            },
+            "page": "10",
+            "section": "Allegato 1, Fondo Sanitario",
+            "quote": "Le parti concordano che il Fondo sarà alimentato da un contributo a carico del datore di lavoro e a favore degli operai iscritti alle Casse Edili pari allo 0,60%, da versare su un minimo di 120 ore, sulle seguenti voci retributive: minimo; contingenza; edr; its; da versarsi in Cassa Edile, con le seguenti decorrenze: 0,35% dal 1° ottobre 2018; 0,60% complessivo (0,25% più 0,35%) dal 1° gennaio 2019."
+          },
+          "transformation": "Employer share 0.60% of the minimo, the ex contingenza, the EDR and the provincial indennità territoriale di settore of the hours paid, on at least 120 hours a month (below them, 120 hours of the full-time hourly elements: the accord states the floor without exceptions, so it holds in a month of absences and for a part-timer too; the rules of a Cassa Edile on justified absences are not read). No worker share. INPS solidarity 10% on the employer share (L. 166/1991 art. 9-bis, Sanedil named by Assimpredil ANCE). The accord makes it 'obbligatorio per tutte le imprese iscritte alle Casse Edili': paid by default with a non-blocking notice, and left out when the employer states EmployerProfile.contractual_funds without it (a Cassa Edile that collects it in its own rate), by the general criterion of 2026-12-06.",
+          "note": "The provincial element of the base (indennità territoriale di settore) enters it when the employer states it as a second-level element with the code its: no provincial table of this CCNL is in the bundle, and without it the contribution is on the national elements alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:02:38Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:02:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-sanedil"
+          }
+        }
+      },
+      {
+        "code": "sanedil",
+        "description": "Sanedil, fondo nazionale di assistenza sanitaria integrativa del settore edile: impiegati (verbale 18 luglio 2018)",
+        "categories": [
+          "impiegato",
+          "quadro"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "premio_produzione"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-10-01",
+                "valid_until": null,
+                "value": "0.0026"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "solidarity_rate": "0.10",
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "verbale-accordo-edilizia-2018-07-18-fillea",
+              "title": "Verbale di accordo del 18 luglio 2018 di rinnovo del CCNL edilizia industria e cooperative, Allegato 1 Protocollo per il rilancio del settore (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+              "published_on": "2018-07-18",
+              "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+            },
+            "page": "11",
+            "section": "Allegato 1, Fondo Sanitario",
+            "quote": "Per gli impiegati, la contribuzione è fissata nello 0,26% sulle seguenti voci retributive: minimo; contingenza; edr; premio di produzione; da versarsi dal 1° ottobre 2018. Le imprese potranno, a loro discrezione, versare detta contribuzione afferente gli impiegati o tramite Casse Edili o direttamente al Fondo sanitario."
+          },
+          "transformation": "Employer share 0.26% of the minimo, the ex contingenza, the EDR and the provincial premio di produzione of the run, on the tredicesima and the quattordicesima too, which pay the same elements (maintainer decision of 2026-12-07, general criterion: worker-favourable reading, the accord names the elements and no number of payments). No worker share. INPS solidarity 10% on the employer share (L. 166/1991 art. 9-bis, Sanedil named by Assimpredil ANCE). Paid by default with a non-blocking notice, and left out when the employer states EmployerProfile.contractual_funds without it, by the general criterion of 2026-12-06.",
+          "note": "The provincial element of the base (premio di produzione) enters it when the employer states it as a second-level element with the code premio_produzione: no provincial table of this CCNL is in the bundle, and without it the contribution is on the national elements alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:02:38Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:02:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-sanedil"
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -3482,7 +3639,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "278a0aaf8c7ccb70fa34e6160e1072b530cc478d86083fb2a31c8669ca65ec45",
+    "source_hash": "cb2f9b5372aa69be5f929bf5bb3e889a5d6054b2169864c58d74f90e3ce6078b",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -5185,6 +5342,270 @@
           "verified_at": "2026-12-16T18:20:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-ancpl-notice"
+        }
+      }
+    },
+    "leave_rules_by_category": {
+      "impiegato": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+              "title": "rinnovo edilizia coop 24 06 08",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+              "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+            },
+            "page": "45",
+            "section": "Allegato 27, art. 85 - Ferie (Impiegati)",
+            "quote": "L’impiegato ha diritto, per ogni anno di servizio, ad un periodo di riposo feriale pari a 4 settimane di calendario escludendo dal computo i giorni festivi di cui alle lett. b) e c) dell’art. 84. Per giorni lavorativi si intendono quelli non festivi compresi tra il lunedì e il venerdì."
+          },
+          "transformation": "Four weeks of five working days: 20 days. The clause counts them from Monday to Friday on a week of six days too.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:19:37Z",
+            "effective_from": "2008-06-24",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:19:37Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-leave"
+          }
+        },
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+                "title": "rinnovo edilizia coop 24 06 08",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+              },
+              "page": "45",
+              "section": "Allegato 27, art. 85 - Ferie (Impiegati)",
+              "quote": "Il lavoratore matura per ogni mese di servizio prestato un dodicesimo del periodo feriale di cui al 1° comma. La frazione di mese superiore ai 15 giorni sarà considerata, a questi effetti, come mese intero."
+            },
+            "transformation": "A twelfth for each month; a month served for more than 15 days counts whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2008-06-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-leave"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "88"
+              }
+            ],
+            "includes_ex_festivita": true,
+            "month_credit": "more_than_half",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                  "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                  "published_on": "2000-02-09",
+                  "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+                },
+                "page": "87",
+                "section": "Art. 79 - Orario di lavoro",
+                "quote": "L’impiegato usufruirà di permessi annui individuali pari a 88 ore dall’1.1.94. I permessi individuali di cui sopra maturano [...] con gli stessi criteri di cui al comma 4, art. 85 [...]. Nel caso di mancato godimento dei permessi, all’impiegato è dovuto il trattamento economico sostitutivo, con i criteri di cui al comma 3, art. 85. Per gli impiegati addetti ai lavori di cantiere, i permessi individuali annui sono pari nell’anno a 48 ore [...] spettano inoltre 40 ore annue complessive di riduzione dell’orario [...]. La presente regolamentazione assorbe il trattamento relativo alle festività soppresse"
+              },
+              "transformation": "88 hours a year by the twelfths of art. 85, in one pool with the abolished festivities; 48 and 40 hours for the clerks of a site, 88 again.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T06:19:37Z",
+                "effective_from": "2008-06-24",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T06:19:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-leave"
+              },
+              "note": "The text gives no deadline to take them: the hours left are paid at the end."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "25",
+          "permits_hourly": true,
+          "ferie_in_tfr": false,
+          "permits_in_tfr": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+                "title": "rinnovo edilizia coop 24 06 08",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+              },
+              "page": "45",
+              "section": "Allegato 27, art. 85 - Ferie (Impiegati)",
+              "quote": "Solo in caso di risoluzione del rapporto di lavoro l’impresa verserà al lavoratore, per le ferie maturate e non fruite, una indennità equivalente al trattamento economico che sarebbe spettato all’impiegato se avesse goduto del periodo di ferie (comma 3). [...] La quota giornaliera da corrispondere all’impiegato in caso di ferie non godute, è pari ad un venticinquesimo della retribuzione mensile di cui al 3° comma."
+            },
+            "transformation": "A day of ferie is the monthly pay over 25; the permits left take the same pay by the hour, over 173 (art. 80, last comma, of the text of 2000, PDF p. 88). Art. 36 of that text (PDF p. 47) takes 'esclusivamente' the elements it lists for the TFR of the impiegati, and neither indemnity is one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2008-06-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-leave"
+            }
+          }
+        }
+      },
+      "quadro": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+              "title": "rinnovo edilizia coop 24 06 08",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+              "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+            },
+            "page": "45",
+            "section": "Allegato 27, art. 85 - Ferie (Impiegati)",
+            "quote": "L’impiegato ha diritto, per ogni anno di servizio, ad un periodo di riposo feriale pari a 4 settimane di calendario escludendo dal computo i giorni festivi di cui alle lett. b) e c) dell’art. 84. Per giorni lavorativi si intendono quelli non festivi compresi tra il lunedì e il venerdì."
+          },
+          "transformation": "Four weeks of five working days: 20 days. The clause counts them from Monday to Friday on a week of six days too.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T06:19:37Z",
+            "effective_from": "2008-06-24",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T06:19:37Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-leave"
+          }
+        },
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+                "title": "rinnovo edilizia coop 24 06 08",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+              },
+              "page": "45",
+              "section": "Allegato 27, art. 85 - Ferie (Impiegati)",
+              "quote": "Il lavoratore matura per ogni mese di servizio prestato un dodicesimo del periodo feriale di cui al 1° comma. La frazione di mese superiore ai 15 giorni sarà considerata, a questi effetti, come mese intero."
+            },
+            "transformation": "A twelfth for each month; a month served for more than 15 days counts whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2008-06-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-leave"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "88"
+              }
+            ],
+            "includes_ex_festivita": true,
+            "month_credit": "more_than_half",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                  "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                  "published_on": "2000-02-09",
+                  "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+                },
+                "page": "87",
+                "section": "Art. 79 - Orario di lavoro",
+                "quote": "L’impiegato usufruirà di permessi annui individuali pari a 88 ore dall’1.1.94. I permessi individuali di cui sopra maturano [...] con gli stessi criteri di cui al comma 4, art. 85 [...]. Nel caso di mancato godimento dei permessi, all’impiegato è dovuto il trattamento economico sostitutivo, con i criteri di cui al comma 3, art. 85. Per gli impiegati addetti ai lavori di cantiere, i permessi individuali annui sono pari nell’anno a 48 ore [...] spettano inoltre 40 ore annue complessive di riduzione dell’orario [...]. La presente regolamentazione assorbe il trattamento relativo alle festività soppresse"
+              },
+              "transformation": "88 hours a year by the twelfths of art. 85, in one pool with the abolished festivities; 48 and 40 hours for the clerks of a site, 88 again.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T06:19:37Z",
+                "effective_from": "2008-06-24",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T06:19:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-leave"
+              },
+              "note": "The text gives no deadline to take them: the hours left are paid at the end."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "25",
+          "permits_hourly": true,
+          "ferie_in_tfr": false,
+          "permits_in_tfr": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+                "title": "rinnovo edilizia coop 24 06 08",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+              },
+              "page": "45",
+              "section": "Allegato 27, art. 85 - Ferie (Impiegati)",
+              "quote": "Solo in caso di risoluzione del rapporto di lavoro l’impresa verserà al lavoratore, per le ferie maturate e non fruite, una indennità equivalente al trattamento economico che sarebbe spettato all’impiegato se avesse goduto del periodo di ferie (comma 3). [...] La quota giornaliera da corrispondere all’impiegato in caso di ferie non godute, è pari ad un venticinquesimo della retribuzione mensile di cui al 3° comma."
+            },
+            "transformation": "A day of ferie is the monthly pay over 25; the permits left take the same pay by the hour, over 173 (art. 80, last comma, of the text of 2000, PDF p. 88). Art. 36 of that text (PDF p. 47) takes 'esclusivamente' the elements it lists for the TFR of the impiegati, and neither indemnity is one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "effective_from": "2008-06-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T06:19:37Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-leave"
+            }
+          }
         }
       }
     }

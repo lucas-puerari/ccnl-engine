@@ -147,6 +147,7 @@ def test_fonchim_on_the_chemical_industry() -> None:
     assert decision.inputs["solidarity"] == Decimal("5.55")
 
 
+@pytest.mark.census("edilizia-ance-impiegati")
 def test_prevedi_voluntary_contributions() -> None:
     """Edilizia industria impiegato of level 5 enrolled in PREVEDI at 1%.
 

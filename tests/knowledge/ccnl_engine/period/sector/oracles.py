@@ -32,7 +32,7 @@ and a 2025 income of 40,000 EUR (no renewal substitute tax):
   Super impiegato, 50 employees, fourteen payments and the holidays that
   fall on a Saturday or a Sunday;
 - edilizia-impiegati: ANCE impiegato of the 3rd level, 30 employees,
-  fourteen payments, the EDR outside the TFR and the Prevedi contributo
+  fourteen payments, the EDR of the month outside the TFR and the Prevedi contributo
   contrattuale;
 - autoscuole: Autoscuole UNASCA 5th level impiegato, 50 employees,
   fourteen payments, the tranche of November, the holidays that fall on a
@@ -1539,10 +1539,13 @@ def _imp_pay(run_id: str, months: int, month: int, *, extra: bool = False) -> Pa
     edr = _cents(_IMP_EDR * months / 12)
     fund = _cents(_IMP_PREVEDI * months / 12) if extra else _IMP_PREVEDI
     sanedil = _cents((pay + edr) * _IMP_SANEDIL)
+    #: Art. 72 (testo coordinato 2025, p. 54) lists "esclusivamente" the pay of
+    #: the TFR: no EDR of the month, but "13ª mensilità" and "premio annuo"
+    #: whole, with the EDR paid in them.
     return Pay(
         run_id,
         pay + edr,
-        pay,
+        pay + edr if extra else pay,
         fund=fund + sanedil,
         solidarity=_cents(fund / 10) + _cents(sanedil / 10),
     )
@@ -1567,9 +1570,17 @@ def _imp_june() -> tuple[Pay, ...]:
     ratei = _imp_pay(_run(6), 6, 6, extra=True)
     prevedi = _IMP_PREVEDI + _cents(_IMP_PREVEDI * 6 / 12)
     sanedil = _cents((month.gross + ratei.gross) * _IMP_SANEDIL)
+    #: Residual leave (testo coordinato 2025, sha256
+    #: 22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08): six
+    #: twelfths of 20 days of ferie (art. 62, p. 50), 10 days of 8 hours, and of
+    #: 88 hours of permits (art. 43-bis, p. 42), 44 hours, at the monthly pay
+    #: over 173 (art. 44, p. 43): 916.55 and 504.11 on 1,982.05.  Art. 72 (p.
+    #: 54) lists the pay of the TFR "esclusivamente", neither among it.
+    ferie = _cents(Decimal(10) * 8 * month.gross / 173)
+    permits = _cents(Decimal(44) * month.gross / 173)
     june = Pay(
         month.run_id,
-        month.gross + ratei.gross,
+        month.gross + ratei.gross + ferie + permits,
         month.tfr_base + ratei.tfr_base,
         fund=prevedi + sanedil,
         solidarity=_cents(prevedi / 10) + _cents(sanedil / 10),

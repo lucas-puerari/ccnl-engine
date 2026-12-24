@@ -26,11 +26,15 @@
         "section": "Art. 62"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare leave pay art.45(1-14), accrual and calendar against bundle; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.leave_rules_by_category",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[aniem-five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[aniem-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_month_of_the_hire[aniem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 62 when the text changes."
     },
     {
       "id": "annual_leave_operai",
@@ -675,11 +679,13 @@
         "section": "Art. 90 bis"
       },
       "discriminant": "impiegati_part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Validate 0.26% on specified elements and part-time proration and test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_sanedil_building_text.py::test_the_impiegati_pay_on_the_month[edilizia-pmi-confapi-aniem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 90 bis when the text changes."
     },
     {
       "id": "health_fund_operai_min_120h",
@@ -690,11 +696,13 @@
         "section": "Art. 90 bis"
       },
       "discriminant": "operai_min_120h",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Validate 0.60% on four specified elements with 120-hour minimum and test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_sanedil_building_text.py::test_the_operai_pay_on_120_hours_at_least[edilizia-pmi-confapi-aniem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 90 bis when the text changes."
     },
     {
       "id": "loyalty_premium_impiegati",
@@ -843,11 +851,17 @@
         "section": "Art. 44 B"
       },
       "discriminant": "Office worker accrued hours and November 4",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules",
-      "calculation": "paid_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 88 hours, 1 per 20 worked, payout of unused and Nov 4 1/25; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.leave_rules_by_category",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[aniem-five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[aniem-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_month_of_the_hire[aniem]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_permits_of_the_year_before_are_paid_in_june[edilizia-pmi-confapi-aniem]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_november_pays_the_fourth[edilizia-pmi-confapi-aniem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 44 B when the text changes."
     },
     {
       "id": "paid_leave_riposi_operai",

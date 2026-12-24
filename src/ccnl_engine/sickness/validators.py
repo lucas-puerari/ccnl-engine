@@ -118,6 +118,7 @@ def validate_episode(episode: SicknessEpisode) -> None:
                 msg, field=f"{_OWNER}.hospital_stays", feature=_FEATURE
             )
     _validate_convalescence(episode)
+    _validate_checks(episode)
     if episode.ended_on < episode.started_on:
         msg = (
             f"{_OWNER}.ended_on ({episode.ended_on}) must not precede "
@@ -141,6 +142,27 @@ def validate_episode(episode: SicknessEpisode) -> None:
         feature=_FEATURE,
         optional=True,
     )
+
+
+def _validate_checks(episode: SicknessEpisode) -> None:
+    """Validate the days of the medical checks of the episode.
+
+    Raises:
+        InvalidInputError: If a day is not a date of the episode, or an earlier
+            check is stated without the missed one or not before it.
+    """
+    missed, checked = episode.missed_check_on, episode.checked_until
+    for name, day in (("missed_check_on", missed), ("checked_until", checked)):
+        if day is None:
+            continue
+        field = f"{_OWNER}.{name}"
+        require_date(day, field, feature=_FEATURE)
+        if not episode.started_on <= day <= episode.ended_on:
+            msg = f"{field}: {day} must be a day of the episode"
+            raise InvalidInputError(msg, field=field, feature=_FEATURE)
+    if checked is not None and (missed is None or checked >= missed):
+        msg = f"{_OWNER}.checked_until needs a later missed_check_on"
+        raise InvalidInputError(msg, field=f"{_OWNER}.checked_until", feature=_FEATURE)
 
 
 def _validate_reference_wages(episode: SicknessEpisode) -> None:

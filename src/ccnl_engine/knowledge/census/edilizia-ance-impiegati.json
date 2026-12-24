@@ -11,11 +11,15 @@
         "section": "Art. 64 PREMIO ANNUO"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Annual extra monthly salary on June 30.; Nonprobationary office staff receive one additional month by 30 June.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.additional_months",
-      "calculation": "Verify engine application of parameters.additional_months to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.additional_months, parameters.fourteenth_payment_day, parameters.accrual_rule. Missing or different: 14 months exists, but June 28 is encoded instead of June 30; no July–June window or nonprobationary check. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/51.txt (Art. 64 PREMIO ANNUO): “è dovuto all’impiegato non in\nprova un premio annuo nella misura di una mensilità” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/51.txt: “Il premio è erogato il 30 giugno di ogni anno.”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.additional_months; parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[none-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_twelfths_of_a_new_hire[six-months]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_twelfths_of_a_new_hire[fifteen-days]"
+      ],
+      "remediation": "Recheck the linked tests against art. 64 when the text changes. The run of June is on the 28th at the latest, the text pays on the 30th: no amount changes."
     },
     {
       "id": "apprentice_sickness_impiegati",
@@ -26,11 +30,13 @@
         "section": "Art. 92 DISCIPLINA DELL’APPRENDISTATO"
       },
       "discriminant": "Applicable impiegati_2019 office-worker/quadri/apprentice facts and effective period; Employer pays difference between INPS sickness benefit and office employee contractual sickness pay.; Employer tops up INPS sickness benefit for office apprentice to normal office sickness entitlement.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model apprentice_sickness (impiegati_2019) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios. Condition: Office apprentice sick in 2026–27: employer tops up INPS sickness benefit to art.66 employee entitlement; 2019 is an enactment date. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/84.txt (Art. 92 DISCIPLINA DELL’APPRENDISTATO): “In caso di assenza per malattia dell’apprendista impiegato, l’impresa sarà tenuta a corrispondere\nla differenza tra il trattamento economico a carico dell’INPS e quello previsto per gli impiegati”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_a_sick_apprentice_keeps_the_whole_pay"
+      ],
+      "remediation": "Recheck the linked tests against arts. 66 and 92 when the text changes."
     },
     {
       "id": "apprentice_weather_benefit_all",
@@ -41,11 +47,11 @@
         "section": "Art. 92 DISCIPLINA DELL’APPRENDISTATO"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Cassa-financed weather stoppage payment for qualifying apprentices, up to 150 hours.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance-impiegati:apprentice_weather_benefit",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model apprentice_weather_benefit (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Only in the text of 2010 (PDF pp. 126-127), for the apprentices registered with the Cassa Edile. Art. 92 as signed on 4 April 2019 and in the coordinated text of 2025 (pp. 83-88) has no such clause, and D.Lgs. 148/2015 art. 2 gives the apprentices the ordinary wage guarantee of INPS."
     },
     {
       "id": "apprentice_weather_contribution_all",
@@ -56,11 +62,11 @@
         "section": "Art. 92 DISCIPLINA DELL’APPRENDISTATO"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Employer pays 0.30% of apprentice compensation to weather scheme.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance-impiegati:apprentice_weather_contribution",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model apprentice_weather_contribution (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Only in the text of 2010 (PDF p. 126): 0.30% for the benefit of the Cassa Edile. Art. 92 as signed on 4 April 2019 and in the coordinated text of 2025 (pp. 83-88) has no such clause."
     },
     {
       "id": "apprenticeship_alta_formazione",
@@ -71,11 +77,15 @@
         "section": "Art. 92 Apprendistato di alta formazione e di ricerca"
       },
       "discriminant": "Applicable alta_formazione office-worker/quadri/apprentice facts and effective period; Office advanced apprentices earn 70%-90% of grade remuneration over semesters.; Company training paid at 10%; school training unpaid for advanced office apprentices.; Advanced apprenticeship training in company paid at 10%; external school hours unpaid.; Advanced office apprentice receives 70%, 78%, 85%, 90% by semester on grade wages.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#apprenticeship; dual_apprenticeship",
-      "calculation": "Verify engine application of apprenticeship; dual_apprenticeship to alta_formazione",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at dual_apprenticeship[name=alta_formazione_ricerca].periods, dual_apprenticeship[name=alta_formazione_ricerca].company_training_rate, dual_apprenticeship[name=alta_formazione_ricerca].work_elements: link a test that checks it against the page and confirm the reading"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#dual_apprenticeship",
+      "calculation": "src/ccnl_engine: employment.apprentice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_dual_apprentice[alta-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_dual_apprentice[alta-third]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_dual_apprentice[alta-sixth]"
+      ],
+      "remediation": "Recheck the linked tests against art. 92 when the text changes."
     },
     {
       "id": "apprenticeship_legacy_2018",
@@ -101,11 +111,15 @@
         "section": "Art. 92 Apprendistato per la qualifica e il diploma professionale"
       },
       "discriminant": "Applicable primo_livello_diploma office-worker/quadri/apprentice facts and effective period; Diploma/specialization first-level office apprentice assigned second grade and percentage wages.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#apprenticeship; dual_apprenticeship",
-      "calculation": "Verify engine application of apprenticeship; dual_apprenticeship to primo_livello_diploma",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at dual_apprenticeship[name=diploma_ifts].reference_level, dual_apprenticeship[name=diploma_ifts].periods, dual_apprenticeship[name=diploma_ifts].company_training_rate: link a test that checks it against the page and confirm the reading"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#dual_apprenticeship",
+      "calculation": "src/ccnl_engine: employment.apprentice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_dual_apprentice[diploma-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_dual_apprentice[diploma-third]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_dual_apprentice[diploma-seventh]"
+      ],
+      "remediation": "Recheck the linked tests against art. 92 when the text changes."
     },
     {
       "id": "apprenticeship_primo_livello_qualifica",
@@ -116,11 +130,14 @@
         "section": "Art. 92 Apprendistato per la qualifica e il diploma professionale"
       },
       "discriminant": "Applicable primo_livello_qualifica office-worker/quadri/apprentice facts and effective period; Office first-level apprentice's company-work remuneration follows 65%-90% semester schedule.; Office apprentice's in-company training receives 10% of otherwise due wages; school training is unpaid.; Qualification first-level office apprentice assigned first grade; paid semester percentage on grade wage.; First-level office apprentice paid semester percentages 75%, 80%, 85%, 90% in later years.; Internal training pays office apprentice 10%; external school training is unpaid.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#apprenticeship; dual_apprenticeship",
-      "calculation": "Verify engine application of apprenticeship; dual_apprenticeship to primo_livello_qualifica",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at dual_apprenticeship[name=qualifica_altri].reference_level, dual_apprenticeship[name=qualifica_altri].periods, dual_apprenticeship[name=qualifica_altri].company_training_rate: link a test that checks it against the page and confirm the reading"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#dual_apprenticeship",
+      "calculation": "src/ccnl_engine: employment.apprentice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_dual_apprentice[qualifica-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_dual_apprentice[qualifica-sixth]"
+      ],
+      "remediation": "Recheck the linked tests against art. 92 when the text changes."
     },
     {
       "id": "apprenticeship_prior_service",
@@ -131,11 +148,14 @@
         "section": "Art. 92 DISCIPLINA DELL’APPRENDISTATO"
       },
       "discriminant": "Applicable prior_service_2019 office-worker/quadri/apprentice facts and effective period; Prior apprenticeship at other employers preserves office apprentice pay semester where qualifying.; Prior qualified apprentice service determines office apprentice starting semester and wages.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model apprenticeship (prior_service_2019) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios. Condition: New apprentice with qualifying prior apprenticeship from another employer: pay starts at prior interrupted semester. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/83.txt (Art. 92 DISCIPLINA DELL’APPRENDISTATO): “la retribuzione iniziale dell’apprendista è quella relativa al semestre nel\nquale il precedente periodo è stato interrotto.”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#apprenticeship",
+      "calculation": "src/ccnl_engine: employment.apprentice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_professional_apprentice_by_semester[third]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_professional_apprentice_by_semester[fifth]"
+      ],
+      "remediation": "Recheck the linked tests against art. 92 when the text changes. The months of the earlier apprenticeship are in those the caller states."
     },
     {
       "id": "apprenticeship_professionalizzante",
@@ -146,11 +166,18 @@
         "section": "Art. 92 Apprendistato professionalizzante"
       },
       "discriminant": "Applicable professionalizzante office-worker/quadri/apprentice facts and effective period; Office professional apprentice earns 72%, 78%, 85%, then 90% of destination grade remuneration.; Professional office apprentices earn destination-grade wages at 72%, 78%, 85% then 90%.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#apprenticeship; dual_apprenticeship",
-      "calculation": "Verify engine application of apprenticeship; dual_apprenticeship to professionalizzante",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at apprenticeship[name=standard].periods, apprenticeship[name=standard].destination_levels: link a test that checks it against the page and confirm the reading"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#apprenticeship",
+      "calculation": "src/ccnl_engine: employment.apprentice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_professional_apprentice_by_semester[first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_professional_apprentice_by_semester[second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_professional_apprentice_by_semester[third]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_professional_apprentice_by_semester[fourth]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_professional_apprentice_by_semester[fifth]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_professional_apprentice_by_semester[sixth]"
+      ],
+      "remediation": "Recheck the linked tests against art. 92 when the text changes."
     },
     {
       "id": "base_salary_all",
@@ -161,11 +188,19 @@
         "section": "ALLEGATO B MINIMI DI STIPENDIO MENSILE PER GLI IMPIEGATI"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Monthly minimum salary by category.; Seven level-to-impiegato and quadro wage mappings.; Historical industry-grade monthly minima for office staff, replaced by later renewal tables.; Historical industry-grade minima including office salary levels, subsequently updated.; Monthly national industry minima for all levels, including impiegati/quadri, in 2025, 2026 and 2027.; Office grades 1-7, with seventh covering quadri, map to contractual minimum-salary parameters.; Office/quadri national monthly minima by grade for February 2025, March 2026 and March 2027.; Monthly minimum salary for impiegati grades I–VII rises 1 March 2026 and 1 March 2027; e.g., grade VII €2,234.71 then €2,334.71, with other six grades in the same table.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels; parameters",
-      "calculation": "Verify engine application of levels; parameters to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at levels[code=1].base_salary.periods, levels[code=2].base_salary.periods, levels[code=3].base_salary.periods, levels[code=4].base_salary.periods, levels[code=5].base_salary.periods, levels[code=6].base_salary.periods, levels[code=7].base_salary.periods: link a test that checks it against the page and confirm the reading"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.base_salary",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[1]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[2]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[3]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[5]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[6]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[7]"
+      ],
+      "remediation": "Recheck the linked tests against annex B when the text changes."
     },
     {
       "id": "base_salary_first_employment",
@@ -176,11 +211,13 @@
         "section": "Art. 77 CLASSIFICAZIONE DEI LAVORATORI"
       },
       "discriminant": "Applicable first_employment office-worker/quadri/apprentice facts and effective period; First-entry level-one office pay for up to two years in the occupation.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels; parameters",
-      "calculation": "Verify engine application of levels; parameters to first_employment",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at levels[code=1].description, levels[code=1].base_salary.periods. Missing or different: Level 1 minimum exists; no eligibility condition of fewer than two years in the occupation across employers. Source: ../s-survey4-edilizia-ance/pages/ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b/99.txt (Art. 77 CLASSIFICAZIONE DEI LAVORATORI): “si considera personale di primo impiego\nquello che non abbia compiuto anche presso diverse aziende, un biennio di servi-\nzio nella specifica mansione.\nResta inteso che l’anzianità utile per la maturazione degli aumenti periodici di\nanzianità decorre dalla data di assunzione.”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.base_salary",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[1]"
+      ],
+      "remediation": "Recheck the linked tests against annex B and art. 77 when the text changes. The caller states level 1 while the worker has not two years of the job, at any employer, and level 2 after."
     },
     {
       "id": "christmas_bonus_all",
@@ -191,11 +228,15 @@
         "section": "Art. 63 TREDICESIMA MENSILITÀ"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Thirteenth monthly salary, prorated on entry/exit.; Office staff receive prorated thirteenth month by 20 December.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.additional_months",
-      "calculation": "Verify engine application of parameters.additional_months to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.additional_months, parameters.thirteenth_payment_day, parameters.accrual_rule. Missing or different: 13th month and December 20 match; art.44 items 1–15 basis not specified for extra months. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/51.txt (Art. 63 TREDICESIMA MENSILITÀ): “L’impresa deve corrispondere una tredicesima mensilità da computarsi sugli elementi di cui ai nn. dall’1 al 15”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.additional_months; parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[none-tredicesima]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_twelfths_of_a_new_hire[sixteen-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_twelfths_of_a_new_hire[15-of-july]"
+      ],
+      "remediation": "Recheck the linked tests against art. 63 when the text changes."
     },
     {
       "id": "death_indemnity_all",
@@ -206,11 +247,13 @@
         "section": "Art. 73 INDENNITA’ IN CASO DI MORTE"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Pay notice and severance indemnities to eligible heirs.; Office employee survivors receive severance and notice indemnity as legally apportioned.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model death_indemnity (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_notice_to_the_heirs_and_for_a_late_pay[death]"
+      ],
+      "remediation": "Recheck the linked tests against art. 73 when the text changes."
     },
     {
       "id": "elastic_hours_part_time",
@@ -222,10 +265,12 @@
       },
       "discriminant": "Applicable part_time office-worker/quadri/apprentice facts and effective period; 20% premium for elastic increased hours.; Extra office part-time hours under written elastic clause earn 20% premium.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.time_supplements",
-      "calculation": "Verify engine application of work_rules.time_supplements to part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at work_rules.time_supplements.overtime_bands[code=OT_ELASTICA_AUMENTO].rate. Missing or different: 20% matches; 30% annual cap, five-working-day notice and exact art.44 basis missing. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/70.txt (Art. 78 LAVORO A TEMPO PARZIALE): “In caso di applicazione di clausole elastiche, per le ore di lavoro prestate in aumento sarà applicata una\nmaggiorazione del 20%”"
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_hours_of_the_part_time[added]"
+      ],
+      "remediation": "Recheck the linked tests against art. 78 when the text changes. The yearly cap of 30% and the notice of five days bind the employer and pay nothing."
     },
     {
       "id": "fidelity_bonus_all",
@@ -237,10 +282,15 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; After twenty continuous years office staff receive annual loyalty bonus of one month.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.loyalty_premium",
-      "calculation": "Verify engine application of parameters.loyalty_premium to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.loyalty_premium. Missing or different: 20 years/one month exist; uninterrupted effective same-company/group service, anniversary and art.44 basis missing. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/51.txt (Art. 65 PREMIO DI FEDELTÀ): “va corrisposto, annualmente, un premio di fedeltà pari ad una mensilità”"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[twentieth]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[twenty-first]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[next-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[nineteenth]"
+      ],
+      "remediation": "Recheck the linked tests against art. 65 when the text changes. Service in the firms of one group is in the seniority the caller states."
     },
     {
       "id": "fidelity_bonus_twenty_years",
@@ -252,10 +302,15 @@
       },
       "discriminant": "Applicable twenty_years office-worker/quadri/apprentice facts and effective period; Annual month's pay after 20 continuous service years.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.loyalty_premium",
-      "calculation": "Verify engine application of parameters.loyalty_premium to twenty_years",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.loyalty_premium. Missing or different: 20 years/one month exist; continuity, group scope, payment anniversary and wage basis missing. Source: ../s-survey4-edilizia-ance/pages/ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b/78.txt (Art. 65 PREMIO DI FEDELTÀ): “va corrisposto,\nannualmente, un premio di fedeltà pari ad una mensilità degli elementi di cui ai\nnn. dall’1 al 15 dell’art. 44.\nNon si computano nei venti anni di servizio ininterrotto ed effettivo le anzianità\nconvenzionali di carattere militare, combattentistiche e simili.\nIl pagamento del premio ”"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[twentieth]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[twenty-first]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[next-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[nineteenth]"
+      ],
+      "remediation": "Recheck the linked tests against art. 65 when the text changes."
     },
     {
       "id": "flexible_hours_part_time",
@@ -267,10 +322,12 @@
       },
       "discriminant": "Applicable part_time office-worker/quadri/apprentice facts and effective period; 10% premium for flexible rescheduling.; Shifted office part-time hours under flexible clause earn 10% premium.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.time_supplements",
-      "calculation": "Verify engine application of work_rules.time_supplements to part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at work_rules.time_supplements.overtime_bands[code=OT_CLAUSOLA_FLESSIBILE].rate. Missing or different: 10% matches; supplementary-hours computation basis and agreement conditions missing. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/70.txt (Art. 78 LAVORO A TEMPO PARZIALE): “per le ore\nrelative sarà riconosciuta una maggiorazione del 10%”"
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_hours_of_the_part_time[moved]"
+      ],
+      "remediation": "Recheck the linked tests against art. 78 when the text changes."
     },
     {
       "id": "function_allowance_all",
@@ -282,10 +339,12 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Quadri receive €140 monthly function allowance subject to limited individual supplement absorption.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at levels[code=7].fixed_allowances[code=QUADRI_FUNZIONE].monthly, levels[code=7].fixed_allowances[code=QUADRI_FUNZIONE].absorbed_share. Missing or different: €140 and half absorption agree, but art.76 enumerated institute effects not fully encoded; applies only to quadri. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/55.txt (Art. 76 QUADRI Indennità di funzione): “l’indennità di funzione è stabilita in un importo pari a 140 euro mensili”"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_quadro_has_the_allowance_in_the_extra_months_and_the_tfr"
+      ],
+      "remediation": "Recheck the linked tests against art. 76 when the text changes."
     },
     {
       "id": "function_allowance_quadri",
@@ -297,10 +356,12 @@
       },
       "discriminant": "Applicable quadri office-worker/quadri/apprentice facts and effective period; €140 monthly quadro function allowance, with limited offset.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to quadri",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at levels[code=7].fixed_allowances[code=QUADRI_FUNZIONE].monthly, levels[code=7].fixed_allowances[code=QUADRI_FUNZIONE].absorbed_share. Missing or different: €140 and 50% offset match, but complete list of institutes on which it counts is missing. Source: ../s-survey4-edilizia-ance/pages/ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b/84.txt (Art. 76 QUADRI): “l’indennità di funzione è stabilita in un importo\npari a 140 euro mensili con assorbimento dell’eventuale superminimo individuale\nfino a concorrenza del 50% dell’importo predetto. Tale indennità è utile ai fini\ndegli artt. 52, 53, 57, 62, 63, 64, 65, 66, 67, 68, 71, 72 e 99.”"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_quadro_has_the_allowance_in_the_extra_months_and_the_tfr"
+      ],
+      "remediation": "Recheck the linked tests against art. 76 when the text changes."
     },
     {
       "id": "health_fund_contribution_all",
@@ -312,10 +373,12 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Employer pays 0.26% of office minimum, contingency, EDR and production bonus to health fund.; Employer pays 0.26% of office minimum, contingency, EDR and production bonus to SANEDIL.; Employers owe the CCNL-defined SANEDIL payment for covered impiegati; this statute does not itself prescribe a second rate.; Impiegati are covered by SANEDIL health benefits and corresponding employer financing; the specific rate appears on the following page.; Employer pays 0.26% of office minimum, contingenza, EDR and premio di produzione to SANEDIL, via Cassa or directly.; Employer pays 0.26% SANEDIL for office-qualified employees, including covered quadri where applicable.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.health_funds",
-      "calculation": "Verify engine application of parameters.health_funds to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at parameters.health_funds[code=sanedil].employer.rate, parameters.health_funds[code=sanedil].rate_allowances: link a test that checks it against the page and confirm the reading"
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_sanedil.py::test_the_impiegato_share"
+      ],
+      "remediation": "Recheck the linked tests against the verbale of 18 July 2018, Allegato 1 when the text changes."
     },
     {
       "id": "higher_duties_all",
@@ -326,11 +389,13 @@
         "section": "Art. 59 MUTAMENTO DI MANSIONI"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Higher category pay differential and minimum uplift after promotion.; Office employee temporarily performing higher duties receives at least difference to higher category minimum.; Noncontinuous spells of higher duties count towards office worker's permanent grade promotion.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model higher_duties (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels",
+      "calculation": "src/ccnl_engine: compensation.change",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_days_of_a_higher_category_are_paid_at_it"
+      ],
+      "remediation": "Recheck the linked tests against art. 59 when the text changes. The caller states the days by category; the 20% of the difference between the minimi, owed on the final move to a worker paid above them, is an individual element of the caller."
     },
     {
       "id": "injury_all",
@@ -358,11 +423,13 @@
         "section": "Art. 68 CONGEDO MATRIMONIALE"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Fifteen calendar days paid marriage leave.; Fifteen consecutive calendar days paid marriage leave.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model marriage_leave (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_days_of_the_marriage_keep_the_month_whole"
+      ],
+      "remediation": "Recheck the linked tests against art. 68 when the text changes."
     },
     {
       "id": "maternity_pay_all",
@@ -390,11 +457,14 @@
         "section": "Art. 48 MENSE AZIENDALI"
       },
       "discriminant": "Applicable territory office-worker/quadri/apprentice facts and effective period; Territorial meal substitution allowance where applicable.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.territorial_conditions",
-      "calculation": "Verify engine application of parameters.territorial_conditions to territory",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.territorial_conditions[code=mensa].condition, parameters.site_meal_codes. Missing or different: Territorial condition is descriptive prose; no provincial meal amounts. Source: ../s-survey4-edilizia-ance/pages/ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b/68.txt (Art. 48 MENSE AZIENDALI): “Per le mense aziendali e per l’indennità sostitutiva si fa riferimento alle situazioni\nin atto in ciascuna circoscrizione territoriale.”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.site_meal_codes",
+      "calculation": "src/ccnl_engine: territorial",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_provincial_evr_and_mensa[milano]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_provincial_evr_and_mensa[bergamo]"
+      ],
+      "remediation": "Recheck the linked tests against art. 48 when the text changes. A province without a table gives a notice and the employer states the element."
     },
     {
       "id": "office_call_back_all",
@@ -405,11 +475,14 @@
         "section": "Art. 54 LAVORO STRAORDINARIO, NOTTURNO E FESTIVO"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Extra two or three normal hours for unexpected recall.; Sudden callback after leaving work adds two daytime or three nighttime normal hours.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model office_call_back (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.call_back",
+      "calculation": "src/ccnl_engine/working_time/call_back/handlers.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_a_sudden_call_after_the_hours[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_a_sudden_call_after_the_hours[night]"
+      ],
+      "remediation": "Recheck the linked tests against art. 54 when the text changes. The normal hour is read as the hourly quota of the overtime, elements 1 to 5, 8 and 9 of art. 44."
     },
     {
       "id": "office_cash_handling_all",
@@ -421,10 +494,14 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Office cash handler liable for shortages earns 8% of salary minimum and contingency.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at levels[code=1].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=2].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=3].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=4].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=5].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=6].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=7].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=1].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=2].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=3].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=4].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=5].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=6].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=7].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances: link a test that checks it against the page and confirm the reading"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[cash]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[cash-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[cash-tredicesima]"
+      ],
+      "remediation": "Recheck the linked tests against art. 50 when the text changes."
     },
     {
       "id": "office_cash_handling_cashiers",
@@ -436,10 +513,14 @@
       },
       "discriminant": "Applicable cashiers office-worker/quadri/apprentice facts and effective period; 8% cashier premium for money-handling liability.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to cashiers",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at levels[code=1].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=2].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=3].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=4].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=5].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=6].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=7].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=1].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=2].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=3].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=4].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=5].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=6].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=7].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances: link a test that checks it against the page and confirm the reading"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[cash]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[cash-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[cash-tredicesima]"
+      ],
+      "remediation": "Recheck the linked tests against art. 50 when the text changes."
     },
     {
       "id": "office_director_allowance_all",
@@ -451,10 +532,14 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Exempt technical/administrative directors receive 25% of minimum, contingency and production bonus.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at levels[code=1].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=2].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=3].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=4].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=5].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=6].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=7].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=1].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=2].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=3].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=4].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=5].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=6].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=7].fixed_allowances[code=DIRETTIVO].percentage_base_allowances. Missing or different: 25% of implicit base minimum salary plus named CONTINGENZA and premio_produzione matches; conditional offset against a superminimum specifically granted for these duties is not encoded. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/44.txt (Art. 47 INDENNITÀ SPECIALE A FAVORE DEL PERSONALE NON SOGGETTO A LIMITAZIONE DI ORARIO): “Il personale di cui sopra ha diritto ad una indennità speciale nella misura del 25% dello stipendio minimo” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/44.txt: “Il personale di cui sopra ha diritto ad una indennità speciale nella misura del 25% dello stipendio minimo\nmensile, dell’ex indennità di contingenza, del premio di produzione.”"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[director]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[director-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[director-tredicesima]"
+      ],
+      "remediation": "Recheck the linked tests against art. 47 when the text changes."
     },
     {
       "id": "office_director_allowance_direttivi",
@@ -466,10 +551,14 @@
       },
       "discriminant": "Applicable direttivi office-worker/quadri/apprentice facts and effective period; 25% special allowance for exempt management employees.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to direttivi",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at levels[code=1].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=2].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=3].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=4].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=5].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=6].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=7].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=1].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=2].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=3].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=4].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=5].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=6].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=7].fixed_allowances[code=DIRETTIVO].percentage_base_allowances. Missing or different: 25% of implicit base minimum salary plus named CONTINGENZA and premio_produzione matches; conditional offset against duty-specific superminimum is missing. Source: ../s-survey4-edilizia-ance/pages/ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b/68.txt (Art. 47 INDENNITÀ SPECIALE A FAVORE DEL PERSONALE NON SOGGETTO A LIMITAZIONI DI ORARIO): “Il personale di cui sopra ha diritto ad una indennità speciale nella misura del ven-\nticinque per cento dello stipendio minimo mensile, dell’ex indennità di contin-\ngenza, del premio di produzione e dell’elemento economico territoriale (in vigore\nfino al 31 dicembre 2010).\nÈ in facoltà dell’impresa ”"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[director]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[director-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[director-tredicesima]"
+      ],
+      "remediation": "Recheck the linked tests against art. 47 when the text changes."
     },
     {
       "id": "office_holidays_all",
@@ -481,10 +570,13 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Sunday-coincident holiday pay at 1/25 monthly salary.; Sunday coincidence of public holiday earns a daily quota equal to monthly pay divided by 25.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.sunday_holidays",
-      "calculation": "Verify engine application of work_rules.sunday_holidays to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at work_rules.sunday_holidays.holidays, work_rules.sunday_holidays.divisor. Missing or different: National holidays and /25 match, but locally applicable holidays and replacement holidays for site-connected office workers are missing. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/50.txt (Art. 61 FESTIVITÀ - RIPOSO SETTIMANALE): “è determinato dividendo la retribuzione mensile per venticinque.”"
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_november_pays_the_fourth_and_the_sunday",
+        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[edilizia-ance-impiegati]"
+      ],
+      "remediation": "Recheck the linked tests against art. 61 when the text changes. The day agreed in place of a holiday is the one the caller states; the site clerks follow the calendar of the operai, the same days."
     },
     {
       "id": "office_late_pay_interest_all",
@@ -495,11 +587,11 @@
         "section": "Art. 60 PAGAMENTO DELLA RETRIBUZIONE"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Interest on salary overdue more than ten days.; Salary paid over ten days late incurs official rate plus two percentage points in interest.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance-impiegati:office_late_pay_interest",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model office_late_pay_interest (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 60 (PDF p. 49): the interest, 2 points over the official rate, runs when the pay is more than ten days late. It follows from the day the employer pays, after the payslip is made: no run knows it. The right to leave with the notice indemnity is tested in the row of the notice (a resignation for just cause)."
     },
     {
       "id": "office_leave_all",
@@ -512,9 +604,12 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Four weeks paid leave and unused vacation pay.; Four calendar weeks paid vacation per service year, with prorating and specified leave pay base.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.leave_rules",
       "calculation": "Verify engine application of work_rules.leave_rules to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at work_rules.leave_rules.default_annual_days, work_rules.leave_rules.entitlement_tiers. Missing or different: 20 workdays approximates four weeks; exclusion of holidays and possible 24-month deferral of two weeks not encoded. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/50.txt (Art. 62 FERIE): “L’impiegato ha diritto, per ogni anno di servizio, ad un periodo di riposo feriale pari a quattro settimane di” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/50.txt: “quattro settimane di\ncalendario escludendo dal computo i giorni festivi di cui al punto 3) dell’art. 61.”"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_ferie_left_at_the_end[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_ferie_left_at_the_end[six-days]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 44 and 62 when the text changes."
     },
     {
       "id": "office_leave_legacy_fifth_week",
@@ -542,9 +637,11 @@
       "discriminant": "Applicable part_time office-worker/quadri/apprentice facts and effective period; Contractual entitlements prorated for part-time impiegati.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model office_leave (part_time) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_a_part_time_worker_has_half_the_pay_of_a_day"
+      ],
+      "remediation": "Recheck the linked test against arts. 62 and 78 when the text changes."
     },
     {
       "id": "office_malaria_allowance_all",
@@ -555,11 +652,13 @@
         "section": "Art. 53 INDENNITÀ DI ZONA MALARICA"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Retained malaria-zone allowance upon further transfer.; Office workers assigned from nonmalarial area receive applicable malarial-zone allowance.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model office_malaria_allowance (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels",
+      "calculation": "src/ccnl_engine: compensation.individual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_ance_impiegati_travel_text.py::test_an_agreed_amount_is_paid_with_the_month_alone[malaria]"
+      ],
+      "remediation": "Recheck the linked tests against art. 53 when the text changes. The amount is that of the contracts of the operai of the place; no national one was found. The text sets no amount: the caller states what was agreed as an individual element, out of the extra months and of the TFR (art. 72 does not list it)."
     },
     {
       "id": "office_november_holiday_all",
@@ -570,11 +669,13 @@
         "section": "Art. 43-bis PERMESSI INDIVIDUALI"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Additional one twenty-fifth monthly salary for November 4.; November pay adds one twenty-fifth monthly remuneration for abolished 4 November holiday.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.sunday_holidays",
-      "calculation": "Verify engine application of work_rules.sunday_holidays to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at work_rules.sunday_holidays.ex_november_fourth. Missing or different: Encoded 1 hour /25 hourly divisor does not equal extra 1/25 of monthly remuneration. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/43.txt (Art. 43-bis PERMESSI INDIVIDUALI): “agli impiegati per il mese di\nnovembre è dovuto, in aggiunta alla normale retribuzione mensile, 1/25 della retribuzione stessa.”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.sunday_holidays.ex_november_fourth",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_november_pays_the_fourth_and_the_sunday"
+      ],
+      "remediation": "Recheck the linked tests against art. 43-bis when the text changes."
     },
     {
       "id": "office_outside_zone_all",
@@ -585,11 +686,13 @@
         "section": "Art. 55 LAVORI FUORI ZONA"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Travel reimbursement and agreed hardship compensation.; Office staff working outside municipal zone receive travel reimbursement and negotiated inconvenience pay.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model office_outside_zone (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels",
+      "calculation": "src/ccnl_engine: compensation.individual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_ance_impiegati_travel_text.py::test_an_agreed_amount_is_paid_with_the_month_alone[outside_zone]"
+      ],
+      "remediation": "Recheck the linked tests against art. 55 when the text changes. The text sets no amount: the caller states what was agreed as an individual element, out of the extra months and of the TFR (art. 72 does not list it)."
     },
     {
       "id": "office_overtime_all",
@@ -601,10 +704,19 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Overtime 35% daytime and higher combined holiday/night rates.; Night work 10% scheduled or 34% unscheduled, with combined rates.; Office overtime, night and festive work receive listed 10%-70% hourly premiums.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.time_supplements",
-      "calculation": "Verify engine application of work_rules.time_supplements to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at work_rules.time_supplements.overtime_bands[code=OT_DIURNO].rate, work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO].rate, work_rules.time_supplements.overtime_bands[code=OT_FESTIVO].rate, work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO_FESTIVO].rate, work_rules.time_supplements.supplement_bands: link a test that checks it against the page and confirm the reading"
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_overtime_of_art_54[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_overtime_of_art_54[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_overtime_of_art_54[festive]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_overtime_of_art_54[festive-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_ordinary_hours_of_art_54[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_ordinary_hours_of_art_54[night-shift]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_ordinary_hours_of_art_54[festive]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_ordinary_hours_of_art_54[festive-night]"
+      ],
+      "remediation": "Recheck the linked tests against art. 54 when the text changes. The call after hours of the last paragraph has its own row."
     },
     {
       "id": "office_paid_rest_all",
@@ -617,9 +729,12 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; 88 paid leave hours annually; unused accrued hours paid.; Office staff accrue one paid hour per 20 normal worked hours, capped at 88 a year.; Unspent office paid hours are cashed out after use deadline.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model office_paid_rest (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_permits_left_at_the_end",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_permits_of_the_year_before_are_paid_in_june"
+      ],
+      "remediation": "Recheck the linked tests against art. 43-bis when the text changes. The hours are counted by the month, a declared reading."
     },
     {
       "id": "office_saturday_premium_all",
@@ -630,11 +745,14 @@
         "section": "Art. 43 ORARIO DI LAVORO"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; 8% premium for Saturday under six-day schedule.; Office staff on six-day normal schedule receive 8% Saturday premium.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model office_saturday_premium (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_saturday_of_a_six_day_week[plain]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_saturday_of_a_six_day_week[art-47]"
+      ],
+      "remediation": "Recheck the linked tests against art. 43 when the text changes."
     },
     {
       "id": "office_seniority_increments_all",
@@ -647,9 +765,17 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Five non-absorbable biennial seniority increments, with preserved legacy steps.; Office employees receive up to five grade-specific biennial increments.; Office increments start following completion of each biennium and cannot be offset against merit increases.; Office employee first-hire seniority increments accrue from hiring, not after two years at first-job grade.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.seniority_increments",
       "calculation": "Verify engine application of parameters.seniority_increments to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.seniority_increments.cadence_months, parameters.seniority_increments.maximum_count, parameters.seniority_increments.amount_by_level. Missing or different: Five biennial grade amounts encoded; cited first-employment clause says seniority begins on hiring, but this interaction is not represented. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/66.txt (Art. 77 CLASSIFICAZIONE DEI LAVORATORI IMPIEGATI DI 4ª CATEGORIA PRIMO IMPIEGO): “Resta inteso che l’anzianità utile per la maturazione degli aumenti periodici di anzianità decorre dalla data di\nassunzione.”"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[1]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[2]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[3]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[4]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[5]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[6]",
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_scatti_of_art_49[7]"
+      ],
+      "remediation": "Recheck the linked tests against art. 49 when the text changes."
     },
     {
       "id": "office_st_francis_holiday_all",
@@ -677,11 +803,16 @@
         "section": "Art. 57 TRASFERIMENTO"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Half or full month plus family supplements and relocation reimbursements.; Employer relocation reimburses agreed moving and household travel expenses.; Office employee relocating receives half/month of listed pay depending on dependants, plus moving-family supplements.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model office_transfer (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.travel_allowance.relocation_months",
+      "calculation": "src/ccnl_engine: variable_pay.travel.relocation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_ance_impiegati_travel_text.py::test_a_transfer[alone]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_ance_impiegati_travel_text.py::test_a_transfer[spouse]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_ance_impiegati_travel_text.py::test_a_transfer[family]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_ance_impiegati_travel_text.py::test_the_superminimo_is_in_the_month_of_a_transfer"
+      ],
+      "remediation": "Recheck the linked tests against art. 57 when the text changes. The refund of the journey, of the furniture and of up to three months of rent is a cost the worker bore, not pay."
     },
     {
       "id": "office_travel_all",
@@ -693,10 +824,13 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; 15% daily subsistence allowance on overnight assignments.; Temporary office travel reimburses normal expenses plus 15% of lodging/food or meals alone as applicable.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.travel_allowance",
-      "calculation": "Verify engine application of work_rules.travel_allowance to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at work_rules.travel_allowance.expense_share, work_rules.travel_allowance.day_expense_share, work_rules.travel_allowance.categories. Missing or different: 15% of overnight food+lodging or daytime food matches; actual reimbursements, whole-day/overnight tests and optional agreed fixed sum absent. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/47.txt (Art. 56 TRASFERTA): “una indennità giornaliera del quindici per cento sull’ammontare delle\n      spese di soggiorno”"
+      "calculation": "src/ccnl_engine: variable_pay.travel",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_ance_impiegati_travel_text.py::test_a_trasferta_adds_a_share_of_the_expenses[night]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_ance_impiegati_travel_text.py::test_a_trasferta_adds_a_share_of_the_expenses[day]"
+      ],
+      "remediation": "Recheck the linked tests against art. 56 when the text changes. A flat amount agreed beforehand is the daily amount of the event."
     },
     {
       "id": "office_travel_own_vehicle",
@@ -707,11 +841,13 @@
         "section": "Art. 51 INDENNITÀ PER USO DI MEZZI DI TRASPORTO DI PROPRIETÀ DELL’IMPIEGATO"
       },
       "discriminant": "Applicable own_vehicle office-worker/quadri/apprentice facts and effective period; Agreed vehicle upkeep and wear compensation.; Employer reimburses negotiated maintenance and wear for continuously required personal vehicle.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model office_travel (own_vehicle) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels",
+      "calculation": "src/ccnl_engine: compensation.individual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_ance_impiegati_travel_text.py::test_an_agreed_amount_is_paid_with_the_month_alone[own_vehicle]"
+      ],
+      "remediation": "Recheck the linked tests against art. 51 when the text changes. The text sets no amount: the caller states what was agreed as an individual element, out of the extra months and of the TFR (art. 72 does not list it)."
     },
     {
       "id": "office_tunnel_allowance_all",
@@ -723,10 +859,17 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Tunnel allowance and mountain/caisson compensation.; Office staff on continuous tunnel duties receive €25.82 monthly; mountain/caisson duties follow worker rates.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at levels[code=1].fixed_allowances[code=GALLERIA].monthly, levels[code=2].fixed_allowances[code=GALLERIA].monthly, levels[code=3].fixed_allowances[code=GALLERIA].monthly, levels[code=4].fixed_allowances[code=GALLERIA].monthly, levels[code=5].fixed_allowances[code=GALLERIA].monthly, levels[code=6].fixed_allowances[code=GALLERIA].monthly, levels[code=7].fixed_allowances[code=GALLERIA].monthly, levels[code=1].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only, levels[code=2].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only, levels[code=3].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only, levels[code=4].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only, levels[code=5].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only, levels[code=6].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only, levels[code=7].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only: link a test that checks it against the page and confirm the reading"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[tunnel]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[tunnel-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[tunnel-tredicesima]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[caisson]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[caisson-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[caisson-tredicesima]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 52 and 72 when the text changes. The percentage of the high mountain is that of the local agreement (art. 23): the caller states it."
     },
     {
       "id": "office_wage_all",
@@ -737,11 +880,21 @@
         "section": "Arts. 44-45 ELEMENTI DEL TRATTAMENTO ECONOMICO GLOBALE; STIPENDIO MINIMO MENSILE"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Hourly divisor 173.; Office minimum salary uses Annex B; hourly quota of eligible monthly elements is divided by 173.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters",
-      "calculation": "Verify engine application of parameters to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at levels[code=1].base_salary.periods, levels[code=2].base_salary.periods, levels[code=3].base_salary.periods, levels[code=4].base_salary.periods, levels[code=5].base_salary.periods, levels[code=6].base_salary.periods, levels[code=7].base_salary.periods, levels[code=1].fixed_allowances, levels[code=2].fixed_allowances, levels[code=3].fixed_allowances, levels[code=4].fixed_allowances, levels[code=5].fixed_allowances, levels[code=6].fixed_allowances, levels[code=7].fixed_allowances, parameters.hourly_divisor. Missing or different: Minimum wage and /173 exist; complete art.44 pay includes territorial/individual/collective elements not valued here. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/43.txt (Arts. 44-45 ELEMENTI DEL TRATTAMENTO ECONOMICO GLOBALE; STIPENDIO MINIMO MENSILE): “Agli impiegati è corrisposto lo stipendio minimo mensile di cui all’allegato B)”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.base_salary; parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[1]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[2]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[3]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[5]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[6]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[7]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[none]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_overtime_of_art_54[day]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 44 and 45 when the text changes."
     },
     {
       "id": "on_call_allowance_territory",
@@ -752,11 +905,13 @@
         "section": "Allegato 11 Art. 38 ACCORDI LOCALI"
       },
       "discriminant": "Applicable territory_2022 office-worker/quadri/apprentice facts and effective period; Territorial agreements set standby allowance for office workers required in writing to be on call.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model on_call_allowance (territory_2022) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios. Condition: Only if a current local agreement sets the amount and employer has requested written availability; national delegation itself does not fix a sum. Source: ../s-survey4-edilizia-ance/pages/8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5/17.txt (Allegato 11 Art. 38 ACCORDI LOCALI): “alla determinazione dell'indennità di reperibilità per i lavoratori per i quali il datore di lavoro”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels",
+      "calculation": "src/ccnl_engine: compensation.individual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_ance_impiegati_travel_text.py::test_an_agreed_amount_is_paid_with_the_month_alone[on_call]"
+      ],
+      "remediation": "Recheck the linked tests against art. 38 lett. e) when the text changes. The text sets no amount: the caller states what was agreed as an individual element, out of the extra months and of the TFR (art. 72 does not list it)."
     },
     {
       "id": "paid_safety_training_all",
@@ -767,11 +922,11 @@
         "section": "Allegato 11 Protocollo sulla formazione e sicurezza sul lavoro"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Eight hours initial safety training during paid working time.; Paid eight-hour first-entrant safety training during working time.; Employer provides required safety instruction during paid working time including office workers.; Office employee safety instruction takes place during paid work hours.; Covered impiegati receive eight additional annual hours of safety-related training; no independent 0.30% CCNL levy is established here.; Worksite office staff and supervisors receive safety training during working time with costs borne by employer, not employee.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance-impiegati:paid_safety_training",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model paid_safety_training (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 91 (PDF p. 82): 'durante l’orario di lavoro', and the eight more hours of allegato 11 (p. 199): a training within the paid hours of a monthly-paid worker: the month's pay runs on unchanged and no item is posted."
     },
     {
       "id": "paid_safety_training_impiegati_tecnici",
@@ -782,11 +937,11 @@
         "section": "Allegato 32 Formazione su salute e sicurezza"
       },
       "discriminant": "Applicable impiegati_tecnici office-worker/quadri/apprentice facts and effective period; Technical impiegati entering a worksite for the first time receive free mandatory 16-hour safety training.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance-impiegati:paid_safety_training",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model paid_safety_training (impiegati_tecnici) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 91 (PDF p. 81): 'la formazione obbligatoria gratuita delle 16 ore anche per gli impiegati tecnici': a training within the paid hours of a monthly-paid worker: the month's pay runs on unchanged and no item is posted. The course is free for the firm."
     },
     {
       "id": "paid_safety_training_safety_representative",
@@ -797,11 +952,11 @@
         "section": "Allegato 11 Formazione rappresentanti dei lavoratori per la sicurezza"
       },
       "discriminant": "Applicable safety_representative office-worker/quadri/apprentice facts and effective period; Impiegati appointed workplace safety representatives receive 32 initial hours and 4 or 8 annual renewal hours depending on workforce size, on working time under the preceding clause.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance-impiegati:paid_safety_training",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model paid_safety_training (safety_representative) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "PDF p. 222: 32 hours at the start and 4 or 8 a year for the safety representative: a training within the paid hours of a monthly-paid worker: the month's pay runs on unchanged and no item is posted."
     },
     {
       "id": "pension_fund_prevedi",
@@ -813,10 +968,14 @@
       },
       "discriminant": "Applicable prevedi office-worker/quadri/apprentice facts and effective period; 1% employee plus employer on TFR wage, and applicable TFR allocation for members.; Stopping employee contribution suspends employer match until restarted.; New member joining fee withheld by employer, board-determined amount.; Board-set membership fee for enrolled office workers.; Start voluntary Prevedi deductions and employer funding next month.; Primary complementary-pension contribution rises by level-parametrised amount including office grades.; Employer pays monthly Prevedi pension contribution of €10 at parameter 100, scaled by office grade.; For participating office staff the employer and worker each pay 1% of TFR-eligible earnings, plus applicable TFR allocation to Prevedi.; Unpaid suspension pauses Prevedi contributions; stopping voluntary employee contributions also stops the employer's corresponding contribution.; Office staff, quadri and qualifying apprentices may join Prevedi, with contractual enrolment and optional TFR/voluntary contributions.; Maintain irrevocable contractual Prevedi payment; voluntary worker contribution activates employer contribution and applicable TFR transfer.; Prevedi contributions restart from the date of qualifying rehire; nonpaid leave suspends the employer portion.; Employer continues the contractual contribution to Prevedi after an employee transfers their individual pension position.; For participating impiegati the employer deducts the authorised worker's Prevedi contribution from salary.; Participating impiegati and quadri have their Prevedi contributions remitted through the common Cassa declaration at the applicable agreed rate.; Monthly payslip for each impiegato must show employer Prevedi payments, including the mandatory contractual portion.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.employer_funds; parameters.contractual_fund_contribution",
-      "calculation": "Verify engine application of parameters.employer_funds; parameters.contractual_fund_contribution to prevedi",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.employer_funds[code=PREVEDI], parameters.contractual_fund_contribution.monthly_by_level, parameters.contractual_fund_contribution.apprentice_monthly. Missing or different: 10€ parameter-100 and 1% employer/employee rates present; new-hire deferral, arrears and short-term settlement absent. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/91.txt (Art. 97 PREVIDENZA COMPLEMENTARE CONTRIBUTO CONTRATTUALE AL FONDO PREVEDI): “Detto contributo è incrementato a 10 euro, a parametro\n100, a partire dal 1° ottobre 2019.”"
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_prevedi_voluntary_contributions",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_a[edilizia-ance-impiegati-1-8.00]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_a[edilizia-ance-impiegati-7-16.00]"
+      ],
+      "remediation": "Recheck the linked tests against art. 97 and the Prevedi scheda when the text changes."
     },
     {
       "id": "prevedi_contribution_deferral_new_hires",
@@ -827,11 +986,18 @@
         "section": "Allegato 48 Accordo sul contributo contrattuale Prevedi punti 1–2"
       },
       "discriminant": "Applicable new_hires_2025 office-worker/quadri/apprentice facts and effective period; For newly hired impiegati whose tenure exceeds three months, employer pays fourth-month Prevedi contribution including arrears from months one to three; exception for prior voluntary members.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model prevedi_contribution_deferral (new_hires_2025) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios. Condition: For October-2025-or-later hires lasting >3 counted months: contribute starting fourth month with arrears for first three; earlier Prevedi members are an exception. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/328.txt (Allegato 48 Accordo sul contributo contrattuale Prevedi punti 1–2): “2. Pertanto, per le predette assunzioni, il contributo contrattuale sarà versato al Fondo Prevedi dal datore\n        di lavoro a decorrere dal quarto mese successivo all’assunzione (da intendersi quale mese di\n        competenza), fermo restando che l’importo versato per il suddetto quarto mese ricomprenderà anche\n        quello relativo ai primi tre mesi, calcolati come sopra indicato.” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/328.txt: “1.   Il contributo contrattuale al Fondo Prevedi, per i lavoratori assunti a partire dal 1° luglio 2025, è dovuto\n         solo per i rapporti di lavoro che abbiano una durata superiore a tre mesi, fatto salvo quanto previsto\n         al successivo punto 4. Per il calcolo della predetta durata, nel caso di inizio e/o cessazione del rapporto\n         nel corso del mese, la frazione di mese inferiore a 15 giorni non va considerata, mentre si considera\n         come mese intero la frazione uguale o superiore a 15 giorni.”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.contractual_fund_contribution.deferral",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_contribution_starts_from_the_fourth_month[first-month]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_contribution_starts_from_the_fourth_month[third-month]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_contribution_starts_from_the_fourth_month[fourth-month]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_contribution_starts_from_the_fourth_month[tredicesima-of-the-third]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_contribution_starts_from_the_fourth_month[hired-the-day-before]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_who_paid_before_starts_from_the_first_month"
+      ],
+      "remediation": "Recheck the linked tests against the accord of 4 July 2025 and its addendum (Allegato 48, PDF pp. 328-329) when the text changes."
     },
     {
       "id": "prevedi_contribution_deferral_october_start_2025",
@@ -857,11 +1023,16 @@
         "section": "Allegato 48 Addendum 15 luglio 2025"
       },
       "discriminant": "Applicable impiegati_2025 office-worker/quadri/apprentice facts and effective period; Employer pays short-term impiegati a gross final-payment amount equal to the applicable table A monthly value times counted employment months; addendum extends to exactly three months.; Pay gross end-of-employment Prevedi substitute to impiegati whose contracts last exactly three months too.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.contractual_fund_contribution",
-      "calculation": "Verify engine application of parameters.contractual_fund_contribution to impiegati_2025",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.contractual_fund_contribution against the cited clause, variant and 2026–27 payroll; add exact scenarios. Condition: Office worker hired from October 2025 who leaves after at most three counted months: pay table-A monthly gross amount times counted months in final wages. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/329.txt (Allegato 48 Addendum 15 luglio 2025): “Fermo restando quanto sopra, le Parti concordano, altresì, che quanto previsto al punto 3 del\ncitato accordo, rispettivamente per impiegati e operai il cui rapporto di lavoro abbia durata\ninferiore a tre mesi, si applica anche nel caso di durata del rapporto di lavoro pari a 3 mesi.” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/328.txt: “3. Per gli impiegati il cui rapporto di lavoro abbia durata inferiore a tre mesi, al momento della cessazione\n        del rapporto stesso sarà riconosciuto dall’azienda, con le competenze di fine rapporto, un importo\n        lordo calcolato secondo i criteri indicati nella tabella A, allegata al presente accordo. A tal fine, i valori\n        mensili riportati nella suddetta tabella devono essere moltiplicati per i mesi di durata del rapporto di\n        lavoro, calcolati come previsto al punto 1.\n                               CXLVII”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.contractual_fund_contribution.deferral",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_sum_at_the_end_of_three_months[three-months]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_sum_at_the_end_of_three_months[fourteen-days-more]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_sum_at_the_end_of_three_months[fifteen-days-more]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_the_sum_is_taxed_and_out_of_the_tfr"
+      ],
+      "remediation": "Recheck the linked tests against the accord of 4 July 2025 and its addendum (Allegato 48, PDF pp. 328-329) when the text changes."
     },
     {
       "id": "probation_pay_all",
@@ -872,11 +1043,18 @@
         "section": "Art. 42 PERIODO DI PROVA"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Employer termination during probation pays through the middle or end of month.; Employer terminating office employee in probation pays through mid-month or month end according to termination date.; Employer pays probationer through midpoint or end of termination month.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model probation_pay (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.probation_exit; parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: employment.probation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_end_in_the_probation[first-half]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_end_in_the_probation[second-half]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_end_in_the_probation[resignation]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_end_after_the_probation_pays_the_premio_annuo",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_a_sickness_in_the_probation_is_not_paid[in-probation]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_a_sickness_in_the_probation_is_not_paid[after]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 42 and 64 when the text changes."
     },
     {
       "id": "qualification_premium_all",
@@ -887,11 +1065,14 @@
         "section": "Art. 77 LAUREATI E DIPLOMATI"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Graduates retained in second category after probation receive 5% of monthly minimum.; Qualified diploma holders retained in third category after probation receive 8% of minimum.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model qualification_premium (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_premium_of_a_title_or_of_a_team[graduate]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_premium_of_a_title_or_of_a_team[diploma]"
+      ],
+      "remediation": "Recheck the linked tests against art. 77 when the text changes."
     },
     {
       "id": "qualification_premium_diploma",
@@ -902,11 +1083,13 @@
         "section": "Art. 77 LAUREATI E DIPLOMATI"
       },
       "discriminant": "Applicable diploma office-worker/quadri/apprentice facts and effective period; 8% diploma premium if retained in third category.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model qualification_premium (diploma) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_premium_of_a_title_or_of_a_team[diploma]"
+      ],
+      "remediation": "Recheck the linked tests against art. 77 when the text changes."
     },
     {
       "id": "qualification_premium_graduate",
@@ -917,11 +1100,13 @@
         "section": "Art. 77 LAUREATI E DIPLOMATI"
       },
       "discriminant": "Applicable graduate office-worker/quadri/apprentice facts and effective period; 5% graduate premium if retained in second category.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model qualification_premium (graduate) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_premium_of_a_title_or_of_a_team[graduate]"
+      ],
+      "remediation": "Recheck the linked tests against art. 77 when the text changes."
     },
     {
       "id": "qualification_training_fund_all",
@@ -932,11 +1117,11 @@
         "section": "Allegato 2 PROTOCOLLO FORMAZIONE E SICUREZZA"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Employer contributes 0.20% to territorial occupational training fund; check office wage base in local implementing rules.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance-impiegati:qualification_training_fund",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model qualification_training_fund (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "The 0.20% (PDF p. 292) is paid to a fund 'presso la locale Cassa Edile'. The contributions to the Cassa Edile and to the territorial bodies are 'da calcolarsi sugli elementi retributivi di cui al punto 3) dell’art. 24' (coordinated text of 2025, PDF p. 200; art. 36, p. 36): the elements of the operai. A clerk's pay is that of art. 44, is not declared there and owes nothing. The rate belongs to edilizia-ance."
     },
     {
       "id": "remote_site_lodging_all",
@@ -947,11 +1132,11 @@
         "section": "Art. 88 ALLOGGIAMENTO E CUCINE"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Free remote-worksite accommodation when conditions met.; Employer must provide suitable accommodation or indemnity for isolated remote office worksite.; Employer provides free compliant lodging for office staff unable to commute to remote site.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance-impiegati:remote_site_lodging",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model remote_site_lodging (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 88 (PDF p. 76): 'l’impresa deve provvedere ad alloggiare, gratuitamente, in baraccamenti o in altri locali': a lodging given in kind on the site, nothing charged and nothing paid. The indemnity in its place is the row remote_site_lodging_remote_site."
     },
     {
       "id": "remote_site_lodging_remote_site",
@@ -962,11 +1147,13 @@
         "section": "Art. 58 ALLOGGIO"
       },
       "discriminant": "Applicable remote_site office-worker/quadri/apprentice facts and effective period; Adequate indemnity when isolated assignment lacks lodging and transport.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model remote_site_lodging (remote_site) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels",
+      "calculation": "src/ccnl_engine: compensation.individual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_ance_impiegati_travel_text.py::test_an_agreed_amount_is_paid_with_the_month_alone[no_lodging]"
+      ],
+      "remediation": "Recheck the linked tests against art. 58 when the text changes. The text sets no amount: the caller states what was agreed as an individual element, out of the extra months and of the TFR (art. 72 does not list it)."
     },
     {
       "id": "rls_paid_leave_all",
@@ -979,9 +1166,9 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Paid 8/20/32 hours annually according to establishment size.; Office RLS gets 8/20/32 annual paid representative hours by workforce size.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model rls_paid_leave (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 87 (p. 74): 8, 20 or 32 paid hours a year of the RLS by the size of the firm: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "saturday_training_regular_pay_all",
@@ -992,11 +1179,13 @@
         "section": "Allegato 32 Formazione"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Ordinary salary remains payable for optional professional training on Saturdays, without Saturday overtime premium.; For participating office staff, voluntary professional training on Saturday is paid at normal pay, not overtime.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model saturday_training_regular_pay (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.paid_training",
+      "calculation": "src/ccnl_engine: working_time.training",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_ance_impiegati_travel_text.py::test_a_course_on_a_saturday_is_paid_at_the_normal_hour"
+      ],
+      "remediation": "Recheck the linked tests against allegato 32 when the text changes."
     },
     {
       "id": "severance_accrued_pre_1982",
@@ -1007,11 +1196,11 @@
         "section": "Art. 72 TRATTAMENTO DI FINE RAPPORTO"
       },
       "discriminant": "Applicable legacy_pre_1982 office-worker/quadri/apprentice facts and effective period; Preserved pre-June 1982 seniority amounts payable at exit.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance-impiegati:severance",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model severance (legacy_pre_1982) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios. Condition: Only on 2026–27 termination of continuous employment with pre-June-1982 accrued office service: potentially vested old-service indemnity, subject to historical balances; current art.72 only specifies post-1983 TFR basis. Source: ../s-survey4-edilizia-ance/pages/ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b/82.txt (Art. 72 TRATTAMENTO DI FINE RAPPORTO): “B) Per l’anzianità maturata fino al 31 maggio 1982, ferma restando l’applicazione\ndella citata legge n. 297/82, in caso di risoluzione del rapporto di lavoro all’im-\npiegato non in prova spetterà una indennità di anzianità pari a tante mensilità\ndell’ultimo trattamento economico, da computarsi sugli”"
+      "remediation": "Text of 2010, PDF p. 82: the seniority up to 31 May 1982. L. 297/1982 art. 5 froze it that day and made it the first share of the TFR, revalued since: it is in the TFR fund the caller states, and no month of today accrues it."
     },
     {
       "id": "severance_all",
@@ -1022,11 +1211,17 @@
         "section": "Art. 72 TRATTAMENTO DI FINE RAPPORTO"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Severance accrual and revaluation.; Office severance base includes listed salary, supplements and bonus components.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model severance (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels",
+      "calculation": "src/ccnl_engine: severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_quadro_has_the_allowance_in_the_extra_months_and_the_tfr",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[none]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[cash]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[tunnel]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[caisson]"
+      ],
+      "remediation": "Recheck the linked tests against art. 72 when the text changes. The revaluation is that of the law."
     },
     {
       "id": "severance_former_operai",
@@ -1037,11 +1232,14 @@
         "section": "Art. 101 PASSAGGIO DA OPERAIO AD IMPIEGATO"
       },
       "discriminant": "Applicable former_operai office-worker/quadri/apprentice facts and effective period; Prior operative service counted for office-worker severance and notice.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model severance (former_operai) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination.notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_years_as_operaio_are_in_the_notice[as-clerk]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_years_as_operaio_are_in_the_notice[with-the-years-as-operaio]"
+      ],
+      "remediation": "Recheck the linked tests against art. 101 when the text changes. The TFR matured as operaio is in the fund the caller states."
     },
     {
       "id": "severance_prior_operai_service",
@@ -1052,11 +1250,14 @@
         "section": "Art. 101 PASSAGGIO DA OPERAIO A IMPIEGATO"
       },
       "discriminant": "Applicable prior_operai_service office-worker/quadri/apprentice facts and effective period; Office employee promoted from worker retains earlier service for severance and notice calculation.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model severance (prior_operai_service) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination.notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_years_as_operaio_are_in_the_notice[as-clerk]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_years_as_operaio_are_in_the_notice[with-the-years-as-operaio]"
+      ],
+      "remediation": "Recheck the linked tests against art. 101 when the text changes. The TFR matured as operaio is in the fund the caller states."
     },
     {
       "id": "sickness_all",
@@ -1068,10 +1269,26 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Sickness pay with seniority-dependent full and reduced periods.; Office sickness pay full first six months, then reduced according to service length.; In multiple sicknesses, additional protected months pay 100% first and 50% remainder.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.sickness_rules",
-      "calculation": "Verify engine application of work_rules.sickness_rules to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at work_rules.sickness_rules.cumulation.bands, work_rules.sickness_rules.cumulation.window_years. Missing or different: 6/9/12 single and 9/12/15 cumulative months broadly represented; bundle window_years=3 contradicts thirty months; reset_after_days=1 unsupported. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/52.txt (Art. 66 TRATTAMENTO IN CASO DI MALATTIA): “l’impiegato ha diritto alla\ncorresponsione dell’intero trattamento economico per il primo mese e del 50% per i mesi restanti.” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/52.txt: “a) mesi nove in un periodo di trenta mesi per gli aventi anzianità di cui al punto 1);”"
+      "calculation": "src/ccnl_engine/sickness/cumulation/rules.py, src/ccnl_engine/sickness/owed/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[two-years-180]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[two-years-181]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-180]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-181]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-270]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-271]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-181]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-270]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-271]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-360]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-361]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_several_illnesses_keep_the_job_nine_months_in_thirty",
+        "tests/knowledge/ccnl_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_a_month_of_sickness_leaves_out_the_provincial_mensa_and_trasporto",
+        "tests/knowledge/ccnl_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_the_indemnity_of_a_caisson_is_out[sickness]",
+        "tests/knowledge/ccnl_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_the_indemnity_of_a_caisson_is_out[injury]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 66 and 67 when the text changes. A month is 30 days, the window of several illnesses 30 months (window_months); each illness takes its own schedule (reset_after_days 1)."
     },
     {
       "id": "sickness_check_forfeiture_all",
@@ -1082,11 +1299,15 @@
         "section": "Art. 98 ASSENZE"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Loss of sick pay following unjustified absence from control visit.; Office worker unjustifiably missing sickness examination forfeits employer sick pay first ten days and half thereafter.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness_check_forfeiture (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.sickness_rules.owed",
+      "calculation": "src/ccnl_engine/sickness/owed/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_a_missed_check_takes_the_pay_away[missed]",
+        "tests/knowledge/ccnl_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_a_missed_check_takes_the_pay_away[found-before]",
+        "tests/knowledge/ccnl_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_a_missed_check_takes_the_pay_away[hospital]"
+      ],
+      "remediation": "Recheck the linked tests against art. 98 when the text changes. The loss runs from the first day of the illness; the pay of a month already closed is not taken back by the run."
     },
     {
       "id": "sickness_probation",
@@ -1097,11 +1318,14 @@
         "section": "Art. 66 TRATTAMENTO IN CASO DI MALATTIA"
       },
       "discriminant": "Applicable probation office-worker/quadri/apprentice facts and effective period; No contractual sickness treatment during probation.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness (probation) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_a_sickness_in_the_probation_is_not_paid[in-probation]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_a_sickness_in_the_probation_is_not_paid[after]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 42 and 66 when the text changes."
     },
     {
       "id": "student_exam_leave_all",
@@ -1114,9 +1338,9 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Paid examination days for student employees.; Student office workers entitled to paid examination-day leave.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model student_exam_leave (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 90 A (p. 77): the students who sit exams have 'permessi giornalieri retribuiti': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "study_leave_all",
@@ -1129,9 +1353,11 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Paid study leave for eligible non-probationary employees.; 150 paid study hours within three years, subject to quota.; Eligible office workers may take up to 150 paid study hours per three years.; When courses coincide with suspended hours, worker retains statutory wage integration instead of study leave pay.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model study_leave (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_hours_of_study_are_150"
+      ],
+      "remediation": "Recheck the linked test against art. 90 B when the text changes. The share of workers absent at once is the choice of the employer."
     },
     {
       "id": "supplementary_hours_impiegati_2010",
@@ -1158,10 +1384,13 @@
       },
       "discriminant": "Applicable part_time office-worker/quadri/apprentice facts and effective period; Supplementary hours premium for office part-time staff.; Office part-time direct and indirect wages prorate by contracted hours.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.time_supplements",
-      "calculation": "Verify engine application of work_rules.time_supplements to part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at work_rules.time_supplements.overtime_bands[code=OT_SUPPLEMENTARE].rate. Missing or different: 20% band exists; row also requires general part-time prorating of direct/indirect entitlements, not present. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/69.txt (Art. 78 LAVORO A TEMPO PARZIALE): “La retribuzione diretta ed indiretta, nonché tutti gli istituti contrattuali, saranno proporzionati all’orario di lavoro”"
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_hours_of_the_part_time[supplementary]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_supplementary_pay_is_out_of_the_tfr"
+      ],
+      "remediation": "Recheck the linked tests against art. 78 when the text changes."
     },
     {
       "id": "team_leader_direct_work_five_operai",
@@ -1172,11 +1401,13 @@
         "section": "Art. 77 CAPOSQUADRA"
       },
       "discriminant": "Applicable general_2025 office-worker/quadri/apprentice facts and effective period; Any category including technical office staff personally leading and executing work in crew of five-plus receives 10% site-leader premium.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model team_leader (general_2025) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios. Condition: Owed even to an impiegato if expressly appointed to supervise and guide five or more operai AND personally participates in their execution: 10% on art.24(3) items for duration of assignment; art.77 explicitly says any category/qualification. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/68.txt (Art. 77 CAPOSQUADRA): “a\nqualunque categoria o qualifica appartenga, sia espressamente preposto dall’impresa a sorvegliare ed a” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/68.txt: “a\nqualunque categoria o qualifica appartenga, sia espressamente preposto dall’impresa a sorvegliare ed a\nguidare l’attività esecutiva di un gruppo di cinque o più operai di qualsiasi categoria o qualifica, e partecipi egli\nstesso direttamente all’esecuzione dei lavori, è riconosciuta, per tale particolare incarico e limitatamente alla\ndurata dello stesso, una maggiorazione del 10%”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_premium_of_a_title_or_of_a_team[team-leader]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 24 and 77 when the text changes. The floor of the operaio qualificato is not applied: it exceeds the minimo of level 1 alone."
     },
     {
       "id": "temporary_agency_training_contribution_agency_staff",
@@ -1187,11 +1418,11 @@
         "section": "Allegato I Lavoro temporaneo §1 Contributo per la formazione professionale"
       },
       "discriminant": "Applicable agency_staff office-worker/quadri/apprentice facts and effective period; Temporary-work agencies owe the training levy on taxable wages of applicable agency personnel; check whether office missions fall within the Cassa Edile remittance scope.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance-impiegati:temporary_agency_training_contribution",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model temporary_agency_training_contribution (agency_staff) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "PDF p. 124: 'il contributo di legge del 4% per la formazione professionale, obbligatorio per le imprese di fornitura di lavoro temporaneo': a levy of the agency, which is the employer and applies its own contract, not of a firm on this one."
     },
     {
       "id": "termination_notice_all",
@@ -1225,11 +1456,11 @@
         "section": "Art. 91 FORMAZIONE PROFESSIONALE"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; At least level-one wage during certified course graduate's initial adaptation.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance-impiegati:trained_worker_adaptation",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model trained_worker_adaptation (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Only in the text of 2010 (art. 91, PDF p. 121); the coordinated text of 2025 has no such clause. It set 'un trattamento economico non inferiore a quello dei lavoratori di primo livello', which every level of the clerks already has."
     },
     {
       "id": "training_safety_entity_contribution_all",
@@ -1240,11 +1471,11 @@
         "section": "Allegato 32 Formazione"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Employer owes 1% territorial safety/training entity contribution; applicability and pay base for office staff must follow territorial Cassa rules.; Territorial entity employer contribution is 1%, evenly divided between training and safety; office wage base depends on local rules.; Territorial entity levy is capped at 1% jointly with Scuole Edili; base references Art. 24 operai wages, so applicability to impiegati requires territorial confirmation.; Sector training/safety territorial levy 1%; verify its wage base and whether office wages are included in territorial declarations.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance-impiegati:training_safety_entity_contribution",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model training_safety_entity_contribution (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "The contributions to the Cassa Edile and to the territorial bodies are 'da calcolarsi sugli elementi retributivi di cui al punto 3) dell’art. 24' (coordinated text of 2025, PDF p. 200; art. 36, p. 36): the elements of the operai. A clerk's pay is that of art. 44, is not declared there and owes nothing. The rate belongs to edilizia-ance."
     },
     {
       "id": "union_assembly_leave_internal",
@@ -1257,9 +1488,9 @@
       "discriminant": "Applicable internal office-worker/quadri/apprentice facts and effective period; Ten paid annual assembly hours in workplace.; Office staff have up to ten paid working hours yearly for internal union assemblies.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model union_assembly_leave (internal) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 104 A and C (pp. 94-95): ten hours a year of assembly in the working time at the 'normale retribuzione': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "union_assembly_leave_territorial",
@@ -1272,9 +1503,9 @@
       "discriminant": "Applicable territorial office-worker/quadri/apprentice facts and effective period; Eight paid hours for territorial assemblies in qualifying workplaces.; Office staff at qualifying small sites can attend territorial assemblies for up to eight paid hours.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model union_assembly_leave (territorial) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 104 B and C (p. 95): eight hours a year of territorial assembly at the 'normale retribuzione': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "union_dues_all",
@@ -1287,9 +1518,11 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Employer withholds union dues only if office employee personally authorises deduction.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model union_dues (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_dues_of_a_delegation"
+      ],
+      "remediation": "Recheck the linked test against art. 75 when the text changes. The twelve monthly payslips are a declared reading."
     },
     {
       "id": "union_dues_delegation",
@@ -1302,9 +1535,11 @@
       "discriminant": "Applicable delegation office-worker/quadri/apprentice facts and effective period; Authorized payroll withholding for union dues.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model union_dues (delegation) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_ance_impiegati_leave_text.py::test_the_dues_of_a_delegation"
+      ],
+      "remediation": "Recheck the linked test against art. 75 when the text changes. The twelve monthly payslips are a declared reading."
     },
     {
       "id": "union_office_leave_all",
@@ -1317,9 +1552,9 @@
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Up to eight paid monthly hours for qualifying union office holders.; Normal salary during authorized union leave.; Office union committee members may receive up to eight paid hours per month for meetings.",
       "rule": "Not modelled in the bundle",
       "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model union_office_leave (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "Art. 105 (p. 95): up to eight hours a month for the members of the union bodies at the 'normale retribuzione': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "variable_pay_territory",
@@ -1331,10 +1566,13 @@
       },
       "discriminant": "Applicable territory office-worker/quadri/apprentice facts and effective period; Territorial variable performance component, conditional on agreement.; Preserved territorial production premium.; Office employees receive territorial EVR if agreed and firm/territorial performance criteria met.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.territorial_conditions",
-      "calculation": "Verify engine application of parameters.territorial_conditions to territory",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.territorial_conditions[code=evr].condition. Missing or different: Indicator condition described in prose; no provincial values or 4% ceiling/reference rates. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/44.txt (Art. 46 ELEMENTO VARIABILE DELLA RETRIBUZIONE): “pari al 4% dei minimi in vigore alla data di\nsottoscrizione dell’accordo di rinnovo CCNL del 1° luglio 2014, secondo criteri e modalità di cui all’art. 38.”"
+      "calculation": "src/ccnl_engine: territorial",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_provincial_evr_and_mensa[milano]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_impiegati_apprentice_text.py::test_the_provincial_evr_and_mensa[bergamo]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 38 and 46 when the text changes. A province without a table gives a notice and the employer states the element."
     }
   ]
 }

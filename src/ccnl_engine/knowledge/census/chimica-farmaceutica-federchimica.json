@@ -1352,11 +1352,13 @@
         "section": "Art. 32"
       },
       "discriminant": "two_extra_days",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:paternity_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.insured_absence.paternity",
       "calculation": "paternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay two additional statutory paternity days at 100%, net of company days already provided. Collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_paternity_days_text.py::test_the_employer_pays_the_two_days_whole"
+      ],
+      "remediation": "Two days from 1 July 2025. The days a company already gives absorb them: the engine does not know those days."
     },
     {
       "id": "pension_contribution_fonchim_2027",

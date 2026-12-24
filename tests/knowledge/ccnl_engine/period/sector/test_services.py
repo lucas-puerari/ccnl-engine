@@ -145,6 +145,7 @@ _TERZ = "terziario-confesercenti"
 _COMMERCIO = "commercio-confcommercio"
 _EDIL = "edilizia-ance"
 _EDILIZIA_IMPIEGATI = "edilizia-ance-impiegati"
+_BUILDING = frozenset({_EDIL, _EDILIZIA_IMPIEGATI})
 _CONFAPI = "metalmeccanico-confapi"
 _RISTORAZIONE = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
 _FIPE = "pubblici-esercizi-fipe-angem"
@@ -615,8 +616,8 @@ _RESIDUAL_LEAVE_UNPAID: dict[str, str | None] = {
     _AUTOSCUOLE: None,
     _DMO: None,
     _RISTORAZIONE: None,
+    _EDILIZIA_IMPIEGATI: None,
     _EDIL: "leave_accrual_not_modelled",
-    _EDILIZIA_IMPIEGATI: "leave_accrual_not_modelled",
     _ALIMENTARI: "leave_accrual_not_modelled",
     # Paid at the termination, but the PAR of a rotation of 15 shifts is
     # unknown without Employment.qualifying_shifts: an estimate.
@@ -681,6 +682,9 @@ def _year(name: str) -> CompetenceYearResult:
                 employment_period=_period(s),
                 tfr_treasury_fund=False,
                 pension_fund=NoPensionFund(),
+                # Prevedi from the first month: the late start of a new hire has
+                # its own tests (fund/test_prevedi_new_hires_text.py).
+                paid_into_fund_before=s.ccnl in _BUILDING or None,
                 contract_type=_contract(s),
                 weekly_hours=hours,
                 full_time_weekly_hours=None if hours is None else _FULL_TIME,

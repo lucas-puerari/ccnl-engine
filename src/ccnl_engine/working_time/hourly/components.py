@@ -180,6 +180,17 @@ def individual(chain: MonthlyPayChain) -> tuple[tuple[str, Decimal], ...]:
     return tuple((a.code, v) for a, v in chain.allowances if a.individual)
 
 
+def superminimi(chain: MonthlyPayChain) -> Decimal:
+    """Return the individual elements of ``chain`` paid in the extra months.
+
+    Returns:
+        Their full-time monthly sum; an element of the twelve months alone,
+        as the indemnity for the own vehicle, is not one.
+    """
+    kept = (v for a, v in chain.allowances if a.individual and not a.months_per_year)
+    return sum(kept, Decimal(0))
+
+
 def in_kind(chain: MonthlyPayChain | None) -> dict[str, Decimal]:
     """Return the benefits in kind of the global pay of ``chain``.
 

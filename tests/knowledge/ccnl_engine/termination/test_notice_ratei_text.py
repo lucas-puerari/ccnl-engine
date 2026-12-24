@@ -13,8 +13,11 @@ Hired on 1 June 2025, dismissed on 10 March 2026, by hand:
   effetti contrattuali": 6687.30 / 13.5 = 495.36 less 33.44: 461.92;
 - Attività ferroviarie art. 54 c. 2 (p. 107): the clause leaves the 13th and
   the 14th out, letters a) and b) of point 1.2 of art. 68 (p. 116), and the
-  run pays them on art. 2121 c.c.  C1, three months: 2057.30 x 14 / 12 x 3 =
-  7200.55, where the clause alone gives 6171.90;
+  run pays them on art. 2121 c.c. (maintainer decision of 2026-12-23).  C1,
+  three months: 2057.30 x 14 / 12 x 3 = 7200.55, where the clause alone gives
+  6171.90.  Q1, four months, with the 250.00 of the indennità di funzione
+  (letter c, which art. 70 puts in both extra months): (2759.01 + 250.00) x
+  14 / 12 x 4 = 14042.05, where the clause alone gives 12036.04;
 - Dirigenza sanitaria art. 20 c. 9 (p. 28): the pay of art. 59 c. 2 lett. c)
   of 2024, a list without the 13th.  Eight months: (3846.60 + 124.19) x 13 /
   12 x 8 = 34413.51, 31766.32 without the rateo.
@@ -44,9 +47,10 @@ _HIRED, _ACT = date(2025, 6, 1), date(2026, 3, 10)
         ("ooss-unsic-confsal", "4", "2101.55"),
         ("formazione-professionale", "V", "6687.30"),
         ("trasporto-ferroviario-agens", "C1", "7200.55"),
+        ("trasporto-ferroviario-agens", "Q1", "14042.05"),
         ("dirigenza-sanitaria-area-sanita-aran", "DIRIGENTE", "34413.51"),
     ],
-    ids=["unsic", "formazione", "ferrovie", "dirigenza"],
+    ids=["unsic", "formazione", "ferrovie", "ferrovie-quadri", "dirigenza"],
 )
 def test_the_indemnity_has_the_ratei(ccnl_id: str, level: str, amount: str) -> None:
     """Each on its own ground: the clause or art. 2121 c.c."""

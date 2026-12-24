@@ -579,6 +579,37 @@
       "remediation": "Track 230 annual overtime hours and 20% unpaid compensatory rest; test."
     },
     {
+      "id": "overtime_funzioni_direttive_exempt",
+      "institute": "overtime",
+      "variant": "funzioni_direttive_exempt",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-2026",
+        "section": "Art. 22"
+      },
+      "discriminant": "funzioni_direttive_exempt",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[quadro-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[quadro-saturday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[quadro-rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[quadro-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[quadro-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[quadro-night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-saturday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_level_one_without_the_duties_keeps_its_overtime",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_level_one_is_paid_while_the_duties_are_not_stated[weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_level_one_is_paid_while_the_duties_are_not_stated[rest-day]"
+      ],
+      "remediation": "Ricontrollare il test al prossimo rinnovo."
+    },
+    {
       "id": "overtime_night_55",
       "institute": "overtime",
       "variant": "night_55",

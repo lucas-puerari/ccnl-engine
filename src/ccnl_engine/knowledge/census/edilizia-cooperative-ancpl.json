@@ -28,11 +28,15 @@
         "section": "Art. 85"
       },
       "discriminant": "impiegati_four_weeks",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 85 impiegati_four_weeks with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.leave_rules_by_category",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[coop-five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[coop-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_month_of_the_hire[coop]"
+      ],
+      "remediation": "Recheck the linked tests against art. 85 of the renewal of 24 June 2008 when the text changes."
     },
     {
       "id": "annual_leave_impiegati_rol",
@@ -43,11 +47,15 @@
         "section": "Art. 79"
       },
       "discriminant": "impiegati_rol",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 79 impiegati_rol with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.leave_rules_by_category",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[coop-five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[coop-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_month_of_the_hire[coop]"
+      ],
+      "remediation": "Recheck the linked tests against art. 79 of the text of 2000 when the text changes."
     },
     {
       "id": "annual_leave_migrant_rol_timing",

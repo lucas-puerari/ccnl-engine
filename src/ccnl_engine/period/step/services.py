@@ -39,6 +39,7 @@ from ccnl_engine.extra_month.decision.services import accrual_decisions
 from ccnl_engine.extra_month.insurer.services import withheld_ratei
 from ccnl_engine.extra_month.settlement.run import run_settlement
 from ccnl_engine.fund.assistance.policies import assistance_decision
+from ccnl_engine.fund.contractual.end_sum.services import end_sum
 from ccnl_engine.fund.health.run import run_funds
 from ccnl_engine.leave.insurer.services import withheld_ferie
 from ccnl_engine.leave.permit.monetised import monetised_permit_payment
@@ -152,6 +153,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         loyalty_award(ctx),
         holiday_bonus(ctx),
         season_end_bonus(ctx),
+        end_sum(ctx),
         overrun_surcharge(ctx),
         withheld_ratei(ctx, events.totals),
         withheld_ferie(ctx, events.totals.insurer_ferie, leave.account),
