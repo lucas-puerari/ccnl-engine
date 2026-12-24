@@ -17,10 +17,12 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.absence.inputs import AbsenceEvent
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
-__all__ = ["beyond_its_dates", "days_deducted"]
+__all__ = ["beyond_its_dates", "days_deducted", "over_an_even_day", "share_on"]
 
 _WEEK = 7
+_WEEK_DAYS = 5
 #: Most hours of absence one date can stand for: past them the dates stated
 #: are not those of the hours.  A bound of the engine, above any shift.
 _DAY_HOURS = 12
@@ -36,6 +38,37 @@ def beyond_its_dates(event: AbsenceEvent) -> bool:
         not tell which days were missed, and no day limits them.
     """
     return event.hours > _DAY_HOURS * len(event.days)
+
+
+def share_on(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
+    """Return the share of the full-time hours in force on the date of an absence.
+
+    Returns:
+        ``terms.day_share``, or in a month whose weekly hours change the share
+        of the last change up to the date.
+    """
+    changes = reversed(terms.hours_changes)
+    held = (share for start, share in changes if start <= event.event_date)
+    return next(held, terms.day_share)
+
+
+def over_an_even_day(event: AbsenceEvent, terms: HourlyTerms, share: Decimal) -> bool:
+    """Return whether a part-timer of no stated pattern is absent for longer.
+
+    Args:
+        event: An unpaid absence of hours.
+        terms: The hourly terms of the run.
+        share: The share of the full-time hours on its date.
+
+    Returns:
+        True for more hours on each date than his week has on each of the days
+        of the full-time one: his part time cannot be horizontal.
+    """
+    full = terms.full_time_weekly_hours
+    if terms.pattern is not None or full is None:
+        return False
+    even = full * share / (terms.full_time_week_days or _WEEK_DAYS)
+    return event.hours / len(event.days) > even
 
 
 def _dates(event: AbsenceEvent, held: Collection[date]) -> list[date]:

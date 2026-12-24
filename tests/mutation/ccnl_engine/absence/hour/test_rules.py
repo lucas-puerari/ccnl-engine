@@ -7,8 +7,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.hour.rules import beyond_its_dates, days_deducted
+from ccnl_engine.absence.hour.rules import (
+    beyond_its_dates,
+    days_deducted,
+    over_an_even_day,
+    share_on,
+)
 from ccnl_engine.event.facade import AbsenceEvent
+from ccnl_engine.inputs import WorkPattern
+from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 
 def _off(
@@ -99,3 +106,58 @@ def test_twelve_hours_are_the_most_a_date_holds(
 ) -> None:
     """Past 12 hours for each date the dates are not those of the hours."""
     assert beyond_its_dates(_off(hours, 8, last)) is beyond
+
+
+_CHANGES = (
+    (date(2026, 4, 1), Decimal(1)),
+    (date(2026, 4, 9), Decimal("0.5")),
+    (date(2026, 4, 16), Decimal("0.25")),
+)
+
+
+@pytest.mark.parametrize(
+    ("day", "share"), [(8, "1"), (9, "0.5"), (15, "0.5"), (16, "0.25"), (30, "0.25")]
+)
+def test_the_hours_in_force_are_those_of_the_date(day: int, share: str) -> None:
+    """Full time to the 8th, half to the 15th and a quarter from the 16th."""
+    terms = HourlyTerms(hours_changes=_CHANGES, day_share=Decimal("0.25"))
+
+    assert share_on(_off("4", day), terms) == Decimal(share)
+
+
+def test_without_a_change_the_share_is_that_of_the_run() -> None:
+    """The hours of the run hold on every date."""
+    assert share_on(_off("4", 8), HourlyTerms(day_share=Decimal("0.6"))) == Decimal(
+        "0.6"
+    )
+
+
+@pytest.mark.parametrize(
+    ("hours", "last", "week_days", "over"),
+    [
+        ("4", None, None, False),
+        ("4.1", None, None, True),
+        ("8", 9, None, False),
+        ("8.2", 9, None, True),
+        ("3.4", None, 6, True),
+        ("3.3", None, 6, False),
+    ],
+)
+def test_more_hours_than_an_even_day(
+    hours: str, last: int | None, week_days: int | None, over: bool
+) -> None:
+    """Half of 40 hours: four on each of five days, 3.33 on each of six."""
+    terms = HourlyTerms(
+        full_time_weekly_hours=Decimal(40), full_time_week_days=week_days
+    )
+
+    assert over_an_even_day(_off(hours, 8, last), terms, Decimal("0.5")) is over
+
+
+def test_a_stated_pattern_or_no_week_shows_nothing() -> None:
+    """The pattern settles it; without the full-time week no day is known."""
+    week = WorkPattern(weekday_hours=tuple(Decimal(h) for h in (4, 4, 4, 4, 4, 0, 0)))
+    stated = HourlyTerms(full_time_weekly_hours=Decimal(40), pattern=week)
+
+    assert not over_an_even_day(_off("8", 8), stated, Decimal("0.5"))
+    assert not over_an_even_day(_off("8", 8), HourlyTerms(), Decimal("0.5"))

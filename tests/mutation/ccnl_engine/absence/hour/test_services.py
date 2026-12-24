@@ -245,6 +245,41 @@ def test_a_stated_pattern_holds_a_long_day_too() -> None:
     assert quota.amount == Decimal("32.31")
 
 
+@pytest.mark.parametrize(
+    ("run", "day", "amount"),
+    [("0.5", 8, "64.62"), ("0.5", 20, "80.00"), ("1", 8, "80.00"), ("1", 20, "64.62")],
+    ids=["was-full-time", "is-half-time", "was-half-time", "is-full-time"],
+)
+def test_the_day_is_of_the_hours_in_force_on_its_date(
+    run: str, day: int, amount: str
+) -> None:
+    """The hours change on the 16th: eight hours are a day at full time.
+
+    At half time they are over an even day of four, whatever the run ends on.
+    """
+    after = Decimal(run)
+    changes = ((date(2026, 4, 1), Decimal("1.5") - after), (date(2026, 4, 16), after))
+    terms = _terms(
+        None,
+        part_time=after < 1,
+        month_chain=_HALF if after < 1 else _FULL,
+        day_share=after,
+        full_time_weekly_hours=Decimal(40),
+        hours_changes=changes,
+    )
+    event = AbsenceEvent(date(2026, 4, day), Decimal(8))
+
+    assert resolve_absence(event, terms).amount == Decimal(amount)
+
+
+def test_four_hours_before_a_change_stop_at_a_half_day() -> None:
+    """Half time to the 15th, full time now: 840 / 26 = 32.31, not 40.00."""
+    changes = ((date(2026, 4, 1), Decimal("0.5")), (date(2026, 4, 16), Decimal(1)))
+    terms = _terms(None, full_time_weekly_hours=Decimal(40), hours_changes=changes)
+
+    assert resolve_absence(_off("4"), terms).amount == Decimal("32.31")
+
+
 def test_no_clause_on_the_absences_is_a_notice() -> None:
     """The hour is priced and the run says no clause on it was read."""
     (issue,) = hour_notices(_off("2"), _terms(_file(hours=None, status=_FROM_ANALOGY)))
@@ -369,3 +404,13 @@ def test_the_decision_tells_the_day_it_stopped_at() -> None:
 
     assert decision.inputs["held_to_days"] == Decimal(1)
     assert decision.inputs["units"] == Decimal(8)
+
+
+def test_without_a_ccnl_the_decision_cites_no_source() -> None:
+    """A quota given without the file names the rule alone."""
+    quota = resolve_absence(_off("2"), _terms())
+
+    decision = absence_decision(quota, HourlyTerms(), -quota.amount)
+
+    assert decision.rule == "ccnl:work_rules.absence_rules"
+    assert decision.source is None

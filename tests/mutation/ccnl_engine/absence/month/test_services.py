@@ -412,13 +412,36 @@ def test_a_week_of_five_twenty_sixths_has_one_notice() -> None:
     assert notice.message == (
         "the CCNL deducts a day of absence at 1/26 of the month, which counts "
         "the days from Monday to Saturday, and the absences from 2026-07-06 "
-        "state 10 working days: they deduct 709.10, 12 days with the Saturdays "
+        "hold 10 working days: they deduct 709.10, 12 days with the Saturdays "
         "would deduct 850.92, 141.82 more; the days stated are right when the "
         "Saturday was worked or paid, otherwise end the absence on the Saturday "
         "(AbsenceEvent.end_date) and count it in AbsenceEvent.working_days; a "
         "payroll that withholds the hours states their rate in "
         "AbsenceEvent.hourly_rate"
     )
+
+
+def test_a_week_filled_by_its_hours_has_the_same_notice() -> None:
+    """Forty hours from Monday to Friday are its five days, 354.55."""
+    week = AbsenceEvent(date(2026, 7, 6), _D(40), end_date=date(2026, 7, 10))
+
+    result = _run(_COMMERCIO, week)
+
+    assert _deducted(result) == _D("354.55")
+    (notice,) = _notices(result)
+    assert "from 2026-07-06 hold 5 working days: they deduct 354.55, 6 days " in (
+        notice.message
+    )
+
+
+def test_a_week_short_of_its_hours_has_no_notice() -> None:
+    """Thirty hours are 1,843.66 x 30 / 168 = 329.23 and no whole day."""
+    week = AbsenceEvent(date(2026, 7, 6), _D(30), end_date=date(2026, 7, 10))
+
+    result = _run(_COMMERCIO, week)
+
+    assert _deducted(result) == _D("329.23")
+    assert not _notices(result)
 
 
 def test_the_week_of_a_real_payslip() -> None:

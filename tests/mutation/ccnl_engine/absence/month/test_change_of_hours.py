@@ -8,6 +8,7 @@ hours and half at 40 are paid 1,261.46, and a day has four or eight hours.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -138,8 +139,8 @@ _STUDI = ("studi-professionali-confprofessioni", "4")
 @pytest.mark.parametrize(
     ("ccnl", "before", "after", "events", "expected"),
     [
-        (_STUDI, _FULL, _HALF, (_off(1, 15, 88),), "797.72"),
-        (_STUDI, _HALF, _FULL, (_off(16, 30, 88),), "797.72"),
+        (_STUDI, _FULL, _HALF, (_off(1, 15, 88),), "797.71"),
+        (_STUDI, _HALF, _FULL, (_off(16, 30, 88),), "797.71"),
         (_STUDI, _FULL, _HALF, (_off(1, 15, 88), _off(16, 29, 40)), "1165.89"),
         (_STUDI, _HALF, _FULL, (_off(1, 15, 44), _off(16, 29, 80)), "1135.21"),
         (
@@ -149,6 +150,7 @@ _STUDI = ("studi-professionali-confprofessioni", "4")
             (_off(1, 15, 88), _off(16, 29, 40)),
             "1302.01",
         ),
+        (_STUDI, _FULL, _HALF, (_off(1, 15, 88), _off(16, 27, 32)), "1098.02"),
     ],
 )
 def test_by_the_day_a_quota_is_of_the_hours_of_its_day(
@@ -163,7 +165,9 @@ def test_by_the_day_a_quota_is_of_the_hours_of_its_day(
     April has 13 days of 26 on each side: 797.71 and 398.855, in all 1,196.57.
     The half at 40 hours off leaves the 398.855 of the other, whichever comes
     first; one day worked keeps 30.68 or 61.36, not the 46.02 of the mean.
-    Commercio 4 is paid 1,336.27 and keeps 34.26 of 1,781.68 / 26 / 2.
+    Commercio 4 is paid 1,336.27 and keeps 34.26 of 1,781.68 / 26 / 2.  The 88
+    hours are over the 13 days and stop at 797.71; 32 hours more at 9.3848 are
+    300.31, below the 1,104.53 the days worked leave: 1,098.02 to the cent of each.
     """
     assert _deducted(before, after, events, ccnl)[0] == Decimal(expected)
 
@@ -173,9 +177,9 @@ def test_by_the_day_a_quota_is_of_the_hours_of_its_day(
     [
         (_FULL, _HALF, (_off(2, 15, 80), _off(16, 30, 44)), "1267.74"),
         (_FULL, _HALF, (_off(1, 15, 88), _off(16, 29, 40)), "1302.01"),
-        (_HALF, _FULL, (_off(2, 15, 40), _off(16, 30, 88)), "1302.01"),
-        (_HALF, _FULL, (_off(1, 15, 44), _off(16, 29, 80)), "1267.74"),
-        (_FULL, _HALF, (_off(2, 15, 80), _off(16, 29, 40)), "1267.74"),
+        (_HALF, _FULL, (_off(2, 15, 40), _off(16, 30, 88)), "1302.00"),
+        (_HALF, _FULL, (_off(1, 15, 44), _off(16, 29, 80)), "1267.73"),
+        (_FULL, _HALF, (_off(2, 15, 80), _off(16, 29, 40)), "1233.47"),
         (_FULL, _HALF, (_off(1, 4, 24), _off(6, 30, 108)), "1267.74"),
     ],
 )
@@ -189,8 +193,29 @@ def test_the_one_quota_left_is_that_of_the_day_worked(
 
     Only the 1st or the 30th worked, whichever side is at 40 hours; the longest
     of the 1st and the 30th; with Sunday the 5th alone out of the
-    dates, the longest day the hours leave.
+    dates, the longest day the hours leave.  The hours of each stretch stop at its
+    days: 12 x 68.526 and 12 x 34.263, 822.31 and 411.16, are 1,233.47 with both
+    the 1st and the 30th worked.
     """
     ccnl = ("commercio-confcommercio", "4")
 
     assert _deducted(before, after, events, ccnl)[0] == Decimal(expected)
+
+
+def test_the_hours_of_whole_days_cost_the_days() -> None:
+    """The 2nd to the 29th off, twelve quotas on each side: 1,233.47 in all.
+
+    From 40 to 20 hours, stated in hours or in days, and from 20 to 40 in hours.
+    """
+    ccnl = ("commercio-confcommercio", "4")
+    hours = (_off(2, 15, 80), _off(16, 29, 40))
+    days = tuple(replace(event, working_days=12) for event in hours)
+    longer = (_off(2, 15, 40), _off(16, 29, 80))
+
+    amounts = [
+        _deducted(_FULL, _HALF, hours, ccnl)[0],
+        _deducted(_FULL, _HALF, days, ccnl)[0],
+        _deducted(_HALF, _FULL, longer, ccnl)[0],
+    ]
+
+    assert amounts == [Decimal("1233.47")] * 3

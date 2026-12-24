@@ -45,7 +45,12 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.hour.rules import beyond_its_dates, days_deducted
+from ccnl_engine.absence.hour.rules import (
+    beyond_its_dates,
+    days_deducted,
+    over_an_even_day,
+    share_on,
+)
 from ccnl_engine.absence.models import DailyDivisorMethod, HoursMethod
 from ccnl_engine.absence.unit.rules import DAILY_DIVISORS, absent_units
 from ccnl_engine.pay_item.rounding.policies import money
@@ -235,7 +240,8 @@ def day_limit(
         base: The pay its hours divide.
 
     Returns:
-        The quota of a day of absence (:func:`day_base`); ``None`` for a clause
+        The quota of a day of absence (:func:`day_base`), at the hours in force on
+        its date in a month whose hours change; ``None`` for a clause
         that prices each hour, a rule without a daily divisor, an hourly minimum
         printed as such, more hours than the dates hold, and the days of a
         vertical part time, stated or shown by more hours on a date than a
@@ -245,23 +251,14 @@ def day_limit(
     each = rules.hours is not None and rules.hours.method is HoursMethod.EACH_HOUR
     if divisor is None or each or base.direct or beyond_its_dates(event):
         return None
-    if terms.part_time and (terms.vertical or _over_an_even_day(event, terms)):
+    share = share_on(event, terms)
+    changed = share != terms.day_share
+    part_time = share < 1 if changed else terms.part_time
+    if part_time and (terms.vertical or over_an_even_day(event, terms, share)):
         return None
+    if changed:
+        return base.monthly * share / divisor
     return day_base(event.event_date, terms, rules).monthly / divisor
-
-
-def _over_an_even_day(event: AbsenceEvent, terms: HourlyTerms) -> bool:
-    """Return whether a part-timer of no stated pattern is absent for longer.
-
-    Returns:
-        True for more hours on each date than his week has on each of the days
-        of the full-time one: his part time cannot be horizontal.
-    """
-    full = terms.full_time_weekly_hours
-    if terms.pattern is not None or full is None:
-        return False
-    even = full * terms.day_share / (terms.full_time_week_days or _WEEK_DAYS)
-    return event.hours / len(event.days) > even
 
 
 def _by_the_hour(
