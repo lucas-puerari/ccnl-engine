@@ -17,6 +17,12 @@ _INCOME = (
     "individual_income blocker"
 )
 
+_PROLONGED = (
+    "a leave of art. 32 D.Lgs. 151/2001; when the income condition leaves days "
+    "unpaid, the parental_prolongation_unstated notice names the prolongation of "
+    "art. 33"
+)
+
 _AGREEMENT = (
     "unknown company or territorial agreement on the leave by the hour: the run "
     "applies the criterion of art. 32 c. 1-ter D.Lgs. 151/2001, with a "
@@ -64,6 +70,9 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
     "HourlyParentalLeaveEvent.entered_family_on": absence_is_fact(_ENTRY),
     "ParentalLeaveEvent.individual_income": requires_fact(
         "parental_leave", "event.individual_income", FactEnforcement.REPORTED, _INCOME
+    ),
+    "ParentalLeaveEvent.prolonged": requires_fact(
+        "parental_leave", "event.prolonged", FactEnforcement.REPORTED, _PROLONGED
     ),
     "HourlyParentalLeaveEvent.individual_income": requires_fact(
         "parental_leave", "event.individual_income", FactEnforcement.REPORTED, _INCOME

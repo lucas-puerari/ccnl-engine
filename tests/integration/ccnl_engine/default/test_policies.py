@@ -143,6 +143,10 @@ _NOT_EXERCISED: dict[str, str] = {
         "reaches; tests/mutation/ccnl_engine/absence/insured/parental/"
         "test_handlers.py exercises the missing fact and both sides of the income"
     ),
+    "ParentalLeaveEvent.prolonged": (
+        "honoured by the non-blocking parental_prolongation_unstated notice past "
+        "the indemnified months, not a blocker; test_prolongation shows it"
+    ),
     "HourlyParentalLeaveEvent.individual_income": (
         "read only past the indemnified months; tests/mutation/ccnl_engine/"
         "absence/insured/parental/hourly/test_handlers.py exercises the missing fact"
