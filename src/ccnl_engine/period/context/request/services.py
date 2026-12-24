@@ -158,9 +158,10 @@ def build_context(
     payment = resolve_payment(request)
     kind = payment.run_id.kind
     change = month_change(request, contract.ccnl, kind)
-    chain, full_time = month_chains(
+    month = month_chains(
         request, contract, worker_category, (change, kind), (chain, full_time)
     )
+    chain, full_time = month.month, month.full_time
     ratei = month_pay(
         ratei_chain(request, contract, worker_category, change, (chain, settlements)),
         contract.ccnl,
@@ -260,6 +261,7 @@ def build_context(
                 proration=proration,
                 settlements=settlements,
                 full_time_chain=full_time,
+                month_chains=month,
             ),
             completed,
         )

@@ -210,12 +210,14 @@ def test_the_ratei_of_inail() -> None:
 
 @pytest.mark.census("autoscuole-unasca")
 def test_the_ratei_of_inail_not_stated() -> None:
-    """The indemnity of the month alone, and a notice that names the field."""
+    """A twelfth for each of the two months, half recorded for each.
+
+    1,509.81 / 170 x 40 / 6 = 59.21 a day, x 2 / 12 = 9.868: 27 days at 60%.
+    """
     july = _injured(None)
-    assert "2026-07-regular_evt0_inail_ratei" not in _amounts(july)
-    assert _kept(july)["fourteenth", 2027] == 0
-    notice = next(i for i in july.issues if i.fact == "inail_extra_months_pay")
-    assert not notice.blocks
+    assert _amounts(july)["2026-07-regular_evt0_inail_ratei"] == Decimal("159.86")
+    assert _kept(july)["fourteenth", 2027] == Decimal("79.93")
+    assert "inail_extra_months_pay" not in {i.fact for i in july.issues}
 
 
 @pytest.mark.census("autoscuole-unasca")

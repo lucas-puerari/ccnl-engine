@@ -258,8 +258,8 @@ class WorkInjuryEvent:
         injury_on: Day of the injury, paid in full by the employer.
         ended_on: Last day of the inability.
         inail_extra_months_pay: Daily pay of the 13th and the further extra
-            months in the INAIL base; ``None`` unknown (a notice if withheld).
-        inail_ferie_pay: Daily pay of the ferie in the INAIL base, likewise.
+            months in the INAIL base; ``None`` for a twelfth of it each.
+        inail_ferie_pay: Daily pay of the ferie in it (a notice if withheld).
 
     Raises:
         InvalidInputError: When a field is not of its type or the inability

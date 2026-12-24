@@ -116,7 +116,8 @@ does not withhold the worker share from a payslip without pay; the
 non-blocking notice `contractual_fund_share_not_withheld` names the funds.
 The texts do not say what becomes of that share: not withholding it is our
 reading, and in the other one it stays a debt of the worker, which the
-employer recovers as agreed with the worker.
+employer recovers as agreed with the worker. A month whose events leave no
+pay, a work injury INAIL covers by itself included, is read alike.
 
 A fund whose regulation suspends the contribution in an unpaid leave
 (`suspended_in_unpaid_leave`: Fondo Est, Regolamento delle attività art. 3)

@@ -250,6 +250,17 @@ def test_the_criterion_applies_without_regulation(
     assert clause.criterion_on(day) is criterion
 
 
+def test_the_hours_of_a_month_are_hours_of_the_ccnl() -> None:
+    """174 hours a month: no general criterion, and not beside a day's own."""
+    clause = ParentalHourlyClause(month_hours=Decimal(174), provenance=_RECORD)
+    assert clause.sets_hours_on(date(2026, 3, 2))
+    assert not clause.criterion_on(date(2026, 3, 2))
+    with pytest.raises(ValueError, match="a day of leave or of a month of it"):
+        ParentalHourlyClause(
+            month_hours=Decimal(174), day_hours=Decimal(6), provenance=_RECORD
+        )
+
+
 def test_a_regulated_ccnl_takes_the_average_day() -> None:
     """No hours of its own: a day of leave is the average daily hours."""
     terms = SimpleNamespace(

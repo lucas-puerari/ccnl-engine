@@ -66,7 +66,7 @@ def test_hourly_rate_table_requires_a_selection_and_unique_rows() -> None:
     spec = load_ccnl("turismo-federalberghi-alberghi-minori").parameters.hourly_pay
     assert spec is not None
     payload = spec.model_dump()
-    with pytest.raises(ValueError, match="needs categories or rates"):
+    with pytest.raises(ValueError, match="needs categories, every_worker or rates"):
         HourlyPay.model_validate(
             payload | {"rates": (), "categories": (), "subsector_rise": None}
         )

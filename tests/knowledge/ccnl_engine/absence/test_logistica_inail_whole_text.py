@@ -107,9 +107,14 @@ def test_over_five_years_the_full_pay_lasts_five_months(
     assert june == (Decimal("202.86"), Decimal("94.50"))
 
 
-def test_the_parts_not_stated_are_a_notice_on_the_half_pay_days() -> None:
-    """None in March, one for each part in May."""
+def test_the_ferie_not_stated_are_a_notice_on_the_half_pay_days() -> None:
+    """None in March, the ferie in May: the ratei are derived.
+
+    1,946.84 / 168 x 39 / 6 x 2 / 12 = 12.55 a day, x 0.75 x 31 = 291.88.
+    """
     facts = {"inail_extra_months_pay", "inail_ferie_pay"}
     march, may = (_run(_STAFF, "3", m, stated=False) for m in (3, 5))
     assert not facts & {i.fact for i in march.issues}
-    assert facts <= {i.fact for i in may.issues}
+    assert facts & {i.fact for i in may.issues} == {"inail_ferie_pay"}
+    assert _parts(march) == (None, None)
+    assert _parts(may) == (Decimal("291.88"), None)

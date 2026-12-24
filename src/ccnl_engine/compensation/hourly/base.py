@@ -44,8 +44,11 @@ def percentage_base(chain: MonthlyPayChain, percentage: HourlyPercentage) -> Dec
     contractual allowance.
 
     Returns:
-        The base of ``percentage`` on the pay of ``chain``.
+        The base of ``percentage`` on the pay of ``chain``; the whole cash
+        pay for one of ``whole_pay``.
     """
+    if percentage.whole_pay:
+        return chain.base + chain.seniority + chain.absence_total
     return chain.base + sum(
         (
             value
