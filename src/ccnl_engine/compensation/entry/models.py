@@ -26,10 +26,13 @@ class EntryPay(BaseModel):
     hired "a tempo indeterminato" may be paid "un salario di ingresso pari
     alla retribuzione fino a due livelli immediatamente inferiori per i primi
     9 mesi dalla data di assunzione, e di un livello per i successivi 6 mesi".
+    Logistica Art. 11 ter: a driver licensed for less than three years takes
+    "90% della retribuzione tabellare" of the own level for two years.
 
     Attributes:
         periods: Months from the hire and the levels below of each, in
-            order; the last ends when the entry pay ends.
+            order; the last ends when the entry pay ends.  A ``percentage``
+            pays that share of the minimo alone.
         excluded_levels: Levels the entry pay is not applicable to.
         provenance: Source of the clause.
     """

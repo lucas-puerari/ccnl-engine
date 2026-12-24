@@ -961,11 +961,13 @@
         "section": "Art. 41"
       },
       "discriminant": "union_meeting_small_employer",
-      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/union_meeting_small_employer per Art. 41 (text 0 p. 58), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine/working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_meetings_text.py::test_a_meeting_of_the_staff"
+      ],
+      "remediation": "Recheck art. 41 part II (p. 58): the caller states the hours as an OvertimeEvent of kind assemblea; the run counts neither the eight hours nor the employees."
     },
     {
       "id": "paid_leave_union_officers",
@@ -1218,11 +1220,14 @@
         "section": "Art. 54 bis"
       },
       "discriminant": "repeated_adjacent_events",
-      "rule": "ccnl/logistica-trasporto-confetra:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/repeated_adjacent_events per Art. 54 bis (text 0 p. 66), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_repeated_sickness_text.py::test_the_fourth_sickness_of_the_staff",
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_repeated_sickness_text.py::test_the_fourth_sickness_in_section_two"
+      ],
+      "remediation": "Recheck art. 54 bis (p. 66) at the next renewal. The caller states the events left out."
     },
     {
       "id": "sickness_section_one_tenure",
@@ -1554,11 +1559,13 @@
         "section": "Art. 63 B c. 9"
       },
       "discriminant": "inail_above_treatment",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 63 B c. 9 (p. 89): 'qualora la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione sia maggiore del trattamento previsto dal presente articolo [...] l'intera indennità risulterà acquisita dal lavoratore'. The INAIL indemnity of the engine is of the monthly pay, without the ratei of the 13th and 14th, the leave and the rests: in the months the treatment is below it (half pay, or 75% after day 90) the worker keeps a part that is not computed. Implement when the INAIL daily pay holds them (D.P.R. 1124/1965 artt. 116-117)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_inail_whole_text.py::test_staff_keep_the_whole_indemnity"
+      ],
+      "remediation": "Recheck art. 63 B cc. 8-9 (p. 89) at the next renewal."
     },
     {
       "id": "workplace_injury_legacy_warehouse",

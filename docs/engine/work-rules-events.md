@@ -141,6 +141,9 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   are taken, each day an equal share of the days left, and at the end of the
   employment (`LeaveAccount.insurer_ferie`). The engine never derives them:
   without them the run has a `missing_fact` notice and withholds nothing.
+  Where the employer keeps those parts at once and the worker has the whole
+  indemnity only on the days it is above the treatment (`whole_indemnity_kept`,
+  Logistica art. 63 B cc. 8-9), the run pays them on those days alone.
 
 A top-up on the net pay grosses the insurer share up by the worker's INPS
 rate. A month whose employed days are all indemnified (after the injury

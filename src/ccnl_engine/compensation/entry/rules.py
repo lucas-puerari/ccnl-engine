@@ -1,4 +1,4 @@
-"""The level a hire on the entry pay of its CCNL is paid at."""
+"""The level, and the minimo, a hire on the entry pay of its CCNL is paid."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.ladder.rules import level_below
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+from ccnl_engine.working_time.week.proportion.rules import scaled
 
 if TYPE_CHECKING:
     from datetime import date
@@ -26,11 +27,13 @@ def entry_level(
 
     A hire on the entry pay is paid the levels below of the period the
     months from the hire reach, never below the lowest level; past the last
-    period, at the level.
+    period, at the level.  A period with a percentage pays that share of the
+    minimo, the other elements whole.
 
     Returns:
         ``level`` itself without the entry pay or past its periods, else
-        the lower level of the period.
+        the lower level of the period, its minimo at the percentage of the
+        period.
 
     Raises:
         InvalidInputError: When the entry pay is chosen on a CCNL without
@@ -61,4 +64,8 @@ def entry_level(
     )
     if period is None:
         return level
-    return level_below(ccnl.levels, level, period.levels_below, clamp=True)
+    paid = level_below(ccnl.levels, level, period.levels_below, clamp=True)
+    if period.percentage is None:
+        return paid
+    share = scaled(paid.base_salary, period.percentage)
+    return paid.model_copy(update={"base_salary": share})

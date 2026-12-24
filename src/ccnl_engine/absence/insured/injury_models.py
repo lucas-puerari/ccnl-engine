@@ -167,6 +167,10 @@ class InjuryRules(BaseModel):
         extra_months_withheld: Whether the part of the INAIL indemnity for
             the ratei of the extra months is withheld when they are paid, and
             that for the ferie as they are taken (Autoscuole art. 23 D c. 5).
+        whole_indemnity_kept: Whether the worker keeps the whole INAIL
+            indemnity, those parts included, on the days it is above the
+            treatment, and is not paid them on the others (Logistica art. 63
+            B cc. 8-9).
         provenance: Source of the clause.
     """
 
@@ -177,6 +181,7 @@ class InjuryRules(BaseModel):
     extra_month_bands: tuple[InjuryExtraMonthBand, ...] = ()
     inail_indemnity: bool = True
     extra_months_withheld: bool = False
+    whole_indemnity_kept: bool = False
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
@@ -240,6 +245,9 @@ class InjuryRules(BaseModel):
             raise ValueError(msg)
 
     def _check_extra_months(self) -> None:
+        if self.whole_indemnity_kept and self.extra_months_withheld:
+            msg = "the ratei INAIL pays are withheld later or never paid, not both"
+            raise ValueError(msg)
         starts = [b.seniority_months_from for b in self.extra_month_bands]
         if starts and (
             self.extra_months_until is not None

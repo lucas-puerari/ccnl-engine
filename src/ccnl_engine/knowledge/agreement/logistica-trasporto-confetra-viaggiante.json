@@ -9475,7 +9475,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "430cbe86576e8f17c807253825c50449d982a64b1d20676d8b9669b29565eca2",
+    "source_hash": "3f6c926e85f9f4e5a7c0ae08b0a1af2b181115ef650298420775b58c873ad2d8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9867,6 +9867,49 @@
               "verified_at": "2026-12-18T23:30:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-18-ai-logistica-part-time"
+            }
+          }
+        },
+        {
+          "code": "OT_ASSEMBLEA",
+          "description": "Assemblea fuori dell'orario di lavoro, unità fino a quindici dipendenti: ore retribuite senza maggiorazione",
+          "kind": "percentage",
+          "applies_to_kinds": [
+            "assemblea"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "58",
+              "section": "Art. 41, parte II, Assemblea e delegato di impresa c. 1",
+              "quote": "Nelle unità produttive che occupano fino a quindici dipendenti saranno concesse a ciascun dipendente otto ore annue retribuite per assemblee da tenersi fuori dell'orario di lavoro per le quali le imprese forniranno l'uso dei locali, compatibilmente con le disponibilità aziendali."
+            },
+            "transformation": "Paid hours outside the working hours: the hourly quota on top of the month, without a premium, which the clause does not name. The caller states the hours owed: the run counts neither the eight of the year nor the employees of the unit. The craft firms have their own section (p. 58).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:28:09Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:28:09Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses"
             }
           }
         }
@@ -10456,6 +10499,17 @@
         "serious_illness": {
           "full_pay_days": 540,
           "outside_comporto": true
+        },
+        "short_absences": {
+          "max_days": 366,
+          "from_event": 4,
+          "first_days": 3,
+          "rates": [
+            "0.75",
+            "0.50",
+            "0.25",
+            "0"
+          ]
         }
       },
       "provenance": {
@@ -10476,14 +10530,14 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-22T22:17:43Z",
+          "extraction_timestamp": "2026-12-24T01:28:09Z",
           "verification_status": "verified",
           "effective_from": "2023-05-01",
-          "verified_at": "2026-12-22T22:17:43Z",
-          "review_id": "2026-12-22-ai-logistica-viaggiante-indemnity-share",
+          "verified_at": "2026-12-24T01:28:09Z",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses",
           "verified_by": "claude-opus-5-6"
         },
-        "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. Months of 30 days; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13). Art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base and the shares of the elements of points 5 and 7 to 10 (second level, mensa, function allowance, EDR of 2011, EPA) stay with the worker: letter A has no clause that withholds them, and only letter B c. 8 withholds the ratei of an injury.",
+        "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. Months of 30 days; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13). Art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base and the shares of the elements of points 5 and 7 to 10 (second level, mensa, function allowance, EDR of 2011, EPA) stay with the worker: letter A has no clause that withholds them, and only letter B c. 8 withholds the ratei of an injury. C. 13 compares the treatment with the INPS indemnity 'nell'ambito dei singoli periodi di retribuzione mensile'. Two readings, which part only in the month in which the full pay becomes half pay. (1) The days in full and the days at half are each compared with their own indemnity: applied, the more favourable to the worker, as for the injury. (2) The whole month is one comparison, and the indemnity above the half takes off the top-up of the days in full. Level C3, up to five years of service, ill from 18 March 2026, in June (15 days in full, 15 at half): a top-up of 284.77 EUR on the first, 3.63 on the second. Art. 54 bis c. 4 (p. 66): from the fourth sickness of a calendar year that starts on the day before or after a non-working day, the first three days are paid at 75%, then 50%, 25% and nothing from the seventh (cumulation.short_absences). The measure needs a check with the unions in the company (c. 3), and covers the drivers, the staff who move the goods and the workshops (c. 1). It leaves out the hospital stays, the diseases of INPS circular 95/2016 and the first prognosis of at least 7 days. The caller states whether an event is out, for any of these reasons, with SicknessEpisode.short_absence_exempt: true where the company has made no check. Not stated, the event is paid whole with a missing-fact notice, only when three others of the year are not known to be out. No length sets an event apart (max_days is the whole year): the text looks at the first prognosis, not at the days in the end.",
         "note": "Malattie particolarmente gravi (INPS circ. 95/2016): left out of the comporto count (c. 8: 'ad esclusione di quelli per malattie particolarmente gravi') and paid 'con la corresponsione dell'intera retribuzione globale mensile per 18 mesi' (c. 12): 540 days of 30-day months from the first day of the episode, stated by SicknessEpisode.serious_illness."
       },
       "net_basis": true,
@@ -10711,17 +10765,19 @@
             "section": "Parte speciale, Sezione prima, Art. 63 lettera B c. 5 bis and lettera A c. 12",
             "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il trattamento complessivo di cui comma 12 della precedente lettera A). [...] 1) corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni; 2) corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7, se aventi anzianità di servizio superiore a 5 anni."
           },
-          "transformation": "The travelling staff of section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240), 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. Section two keeps art. 77 (legacy_section_injury); an employer that does not state its section is paid section one with a missing-fact issue, neither treatment being the more favourable in every month. Two readings of the INAIL share set against the top-up. (1) The whole indemnity: B c. 5 bis recalls only 'il trattamento complessivo di cui comma 12' and letter B has its own rules on the indemnity (cc. 8 and 9). (2) Only the part of A c. 14, grossed up by the worker's contributions: B c. 9 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione', without naming the contribution increase. The text is ambiguous: reading (1) is applied, the more favourable to the worker (general criterion of 2026-12-06). Top-up of a full month, level C3 in March 2026, INAIL 1492.14: 529.47 on the whole indemnity, 413.79 under c. 14.",
+          "transformation": "The travelling staff of section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240), 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. Section two keeps art. 77 (legacy_section_injury); an employer that does not state its section is paid section one with a missing-fact issue, neither treatment being the more favourable in every month. Two readings of the INAIL share set against the top-up. (1) The whole indemnity: B c. 5 bis recalls only 'il trattamento complessivo di cui comma 12' and letter B has its own rules on the indemnity (cc. 8 and 9). (2) Only the part of A c. 14, grossed up by the worker's contributions: B c. 9 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione', without naming the contribution increase. The text is ambiguous: reading (1) is applied, the more favourable to the worker (general criterion of 2026-12-06). Top-up of a full month, level C3 in March 2026, INAIL 1492.14: 529.47 on the whole indemnity, 413.79 under c. 14. C. 8, the parts of the indemnity for the 13th, the 14th, the ferie and the rests: the employer keeps them, 'in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento'. They are not paid on the days the treatment is above INAIL, and nothing is withheld later. C. 9 leaves the whole indemnity to the worker where it is above the treatment: on the half-pay days, at 60% or 75%, INAIL is always above the half, and those parts are paid with it (whole_indemnity_kept), on the daily amounts the employer entered in the claim (WorkInjuryEvent.inail_extra_months_pay and inail_ferie_pay, the second with the festività and the rests). The comparison is by the band of the day, as for the top-up. Cc. 9 and 10 speak of the treatment 'anticipato dall'Azienda' and of 'l'anticipazione corrisposta': the employer advances the INAIL indemnity on the payslip and gets it back.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-22T23:02:00Z",
-            "verified_at": "2026-12-22T23:02:00Z",
+            "extraction_timestamp": "2026-12-24T01:28:09Z",
+            "verified_at": "2026-12-24T01:28:09Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "review_id": "2026-12-23-ai-logistica-viaggiante-injury-indemnity"
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses"
           }
-        }
+        },
+        "whole_indemnity_kept": true,
+        "advanced": true
       },
       "legacy_section_injury": {
         "advanced": true,
@@ -12449,8 +12505,79 @@
         "findings": [
           "EDR_2021: a month wholly without pay still paid it, 8.27 to 10.04 by level. The clauses on the unpaid leaves give no pay of any kind: it is not owed. The other reading is declared."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 41, 54 bis and 63 A c. 13 and B cc. 8-10 and 11 ter, PDF pages 58, 66, 88 and 89 and 34, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.injury",
+          "work_rules.time_supplements.overtime_bands",
+          "entry_pay"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Art. 63 B c. 9: on the half-pay days the worker keeps the whole INAIL indemnity, the parts for the extra months and the ferie included: they were not computed.",
+          "Art. 63 B cc. 9-10: the employer advances the INAIL indemnity. The payslip left it out, while the staff file, on the same clause, had it.",
+          "Art. 63 A c. 13 can be read by the days or by the whole month: the amounts stay on the days, the reading more favourable to the worker, and the other one is declared with its amount.",
+          "Art. 54 bis c. 4: the first three days of the fourth and later sickness next to a rest day were paid whole.",
+          "Art. 41: the paid hours of a meeting outside the working hours, in a unit of up to fifteen, had no rule.",
+          "Art. 11 ter: the entry pay of the new drivers had no rule."
+        ]
       }
     ],
     "review_due": "2027-06-01"
+  },
+  "entry_pay": {
+    "periods": [
+      {
+        "months_from": 0,
+        "months_until": 24,
+        "levels_below": 0,
+        "percentage": "0.90"
+      },
+      {
+        "months_from": 24,
+        "months_until": 36,
+        "levels_below": 0,
+        "percentage": "0.95"
+      }
+    ],
+    "provenance": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-logistica-testo-unico-2025",
+          "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+          "kind": "associazione",
+          "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+          "published_on": "2025-09-25",
+          "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+        },
+        "page": "34",
+        "section": "Art. 11 ter - Nuove assunzioni di personale viaggiante",
+        "quote": "Ai lavoratori neopatentati, titolari di patente di guida da meno di tre anni, assunti con contratto di lavoro a tempo indeterminato sarà applicato il seguente trattamento economico: 90% della retribuzione tabellare per il primo anno, 90% della retribuzione tabellare per il secondo anno, 95% della retribuzione tabellare per il terzo anno, 100% della retribuzione tabellare dal quarto anno"
+      },
+      "transformation": "The share is of the minimo tabellare alone: art. 61 c. 1 names the EPA, the scatti and the other elements apart, and they are paid whole. On the minimo and the EPA, the other reading, a C3 would lose 5.00 a month more. The caller states with Permanent.entry_pay that the worker is a neopatentato hired a tempo indeterminato and that the company meets the conditions: no reduction of staff in the last year and the check with the unions. The clause names no level it leaves out.",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-24T01:28:09Z",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-24T01:28:09Z",
+        "verification_status": "verified",
+        "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses"
+      }
+    }
   }
 }
