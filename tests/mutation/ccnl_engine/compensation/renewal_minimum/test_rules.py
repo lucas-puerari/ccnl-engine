@@ -28,7 +28,7 @@ from ccnl_engine.compensation.renewal_minimum.rules import (
     RenewalMinimum,
     assess_renewal_minimum,
     pre_renewal_minimum,
-    qualifying_starts,
+    qualifying_renewals,
     renewal_table_from,
 )
 from ccnl_engine.decision.models import CalculationStatus
@@ -238,7 +238,7 @@ def test_the_minimo_before_the_earliest_qualifying_renewal() -> None:
     assert pre_renewal_minimum(
         _SERIES, renewals, _RINNOVO, date(2026, 1, 1), "D1"
     ) == Decimal(1500)
-    assert qualifying_starts(renewals, _RINNOVO, date(2024, 6, 1)) == ()
+    assert qualifying_renewals(renewals, _RINNOVO, date(2024, 6, 1)) == ()
 
 
 def test_no_table_before_the_renewal_leaves_it_unmeasured() -> None:
@@ -347,9 +347,10 @@ def test_the_signing_window_includes_its_first_and_last_day(
     """Signed "dal 1° gennaio 2024 al 31 dicembre 2026", both days included."""
     start = date(2026, 1, 1)
 
-    starts = qualifying_starts((_renewal(signed_on, start),), _RINNOVO, start)
+    renewals = (_renewal(signed_on, start),)
 
-    assert starts == ((start,) if covered else ())
+    found = qualifying_renewals(renewals, _RINNOVO, start)
+    assert found == (renewals if covered else ())
 
 
 @pytest.mark.parametrize("bound", ["agreements_signed_from", "agreements_signed_until"])
@@ -358,7 +359,7 @@ def test_a_window_open_on_one_side_covers_no_renewal(bound: str) -> None:
     regime = _RINNOVO.model_copy(update={bound: None})
     renewals = (_renewal(date(2024, 7, 5), date(2024, 7, 1)),)
 
-    assert qualifying_starts(renewals, regime, date(2026, 1, 1)) == ()
+    assert qualifying_renewals(renewals, regime, date(2026, 1, 1)) == ()
     assert renewal_table_from(_TABLES, regime, date(2026, 6, 15)) is None
 
 
@@ -369,7 +370,7 @@ def test_a_regime_without_a_signing_window_has_no_renewal() -> None:
     )
     renewals = (_renewal(date(2024, 7, 5), date(2024, 7, 1)),)
 
-    assert qualifying_starts(renewals, regime, date(2026, 1, 1)) == ()
+    assert qualifying_renewals(renewals, regime, date(2026, 1, 1)) == ()
 
 
 def test_a_renewal_quotes_its_first_tranche() -> None:
