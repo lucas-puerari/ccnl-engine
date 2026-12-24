@@ -165,6 +165,8 @@ def fund_of(
         description=element.description,
         categories=element.categories,
         rate_allowances=element.rate_allowances,
+        rate_individual=element.rate_individual,
+        floor=element.floor,
         employer=FundAmount(rate=series),
         employee=None if employee is None else FundAmount(rate=employee),
         extra_months=element.extra_months,

@@ -10,6 +10,7 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.validators import (
     require_bool,
     require_choice,
+    require_code,
     require_date,
     require_decimal,
 )
@@ -164,12 +165,17 @@ class BilateralFundEvent:
         employer_amount: EmployerProfile-side contribution in EUR.  Must be >= 0.
         in_cassa_edile_share: Whether the Cassa Edile share of the CCNL
             applies to the amounts; false keeps them out of the INPS base.
+        fund: Code of the fund the amounts are of.  One the run pays by itself
+            (a fund of the CCNL or of the provincial table, ``"sanedil"``,
+            ``"quota_nazionale"``, ``"ape"``) is then left to the event;
+            ``None`` when not stated.
     """
 
     event_date: date
     employee_amount: Decimal
     employer_amount: Decimal
     in_cassa_edile_share: bool = True
+    fund: str | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "bilateral_fund"
@@ -186,3 +192,5 @@ class BilateralFundEvent:
             "BilateralFundEvent.in_cassa_edile_share",
             feature=feature,
         )
+        if self.fund is not None:
+            require_code(self.fund, "BilateralFundEvent.fund", feature=feature)

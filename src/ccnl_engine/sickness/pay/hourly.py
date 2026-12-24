@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from functools import partial
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from ccnl_engine.sickness.integration.hourly import hourly_employer_pay
+from ccnl_engine.sickness.owed.rules import kept_share
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.element.types import MonthlyPayChain
@@ -36,6 +38,7 @@ def hourly_segment_pay(
     """
     if spec is None or not terms.paid_by_the_hour or excluded:
         return paid
+    rules = terms.rules
     direct = hourly_employer_pay(
         spec,
         segment,
@@ -49,6 +52,7 @@ def hourly_segment_pay(
         + (episode.ended_on - episode.started_on).days
         + 1,
         episode.unjustified_absence_hours_before,
+        partial(kept_share, episode, None if rules is None else rules.ccnl.owed),
     )
     return (
         paid[0],

@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.territorial.province import check_province_code
 from ccnl_engine.validators import (
     require_bool,
     require_choice,
@@ -137,7 +138,10 @@ class TravelAllowanceEvent:
             part, the night hours (Logistica art. 16: the night allowance).
         worked_hours: Hours worked on a day of trasferta that ends within
             the day, read by a CCNL that pays a share of the hourly pay for
-            each (Legno-lapidei artigianato art. 48 A 4: 15%).
+            each (Legno-lapidei artigianato art. 48 A 4: 15%), and any day
+            with a ``host_province``.
+        host_province: Province the days are worked in (ISO 3166-2:IT), for a
+            CCNL that keeps the pay at the one there (Edilizia ANCE art. 21).
         harsh_site: Whether the place is in the high mountains or underground,
             read by a CCNL that raises its amounts there (Federmeccanica art.
             7: 10%).
@@ -202,6 +206,7 @@ class TravelAllowanceEvent:
     sick_days: int = 0
     sick_days_before: int = 0
     trip_pay: Decimal | None = None
+    host_province: str | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -226,6 +231,7 @@ class TravelAllowanceEvent:
             optional=True,
         )
         _check_trips(self)
+        check_province_code(self.host_province, f"{name}.host_province", feature)
         for hours, most in _TRAVEL_SPANS:
             require_decimal(
                 getattr(self, hours),
