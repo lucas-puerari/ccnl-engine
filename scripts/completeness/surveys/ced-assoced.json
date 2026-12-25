@@ -478,6 +478,28 @@
       ]
     },
     {
+      "id": "leave",
+      "variant": "unpaid_absence",
+      "clause": "Art. 119",
+      "text": 0,
+      "page": 26,
+      "quote": "non computandosi",
+      "requirement_ids": [
+        "leave_unpaid_absence"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "permits_parental_leave",
+      "clause": "Art. 119",
+      "text": 0,
+      "page": 26,
+      "quote": "l'assenza facoltativa post-partum",
+      "requirement_ids": [
+        "leave_permits_parental_leave"
+      ]
+    },
+    {
       "id": "maternity_leave",
       "variant": "compulsory",
       "clause": "Art. 153",
@@ -871,6 +893,17 @@
       "quote": "un importo pari ad una mensilità della retribuzione di fatto di cui all'art. 168",
       "requirement_ids": [
         "thirteenth_month_standard"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Artt. 175-176",
+      "text": 0,
+      "page": 30,
+      "quote": "saranno detratti i ratei relativi",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
       ]
     },
     {

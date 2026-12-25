@@ -249,11 +249,17 @@ def paid_share_of(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
 
     Returns:
         The share of its reason (``AbsenceRules.reasons``), zero for an
-        absence the CCNL does not pay.
+        absence the CCNL does not pay; a share of some elements alone, as
+        the part of the whole pay the absence deducts.
     """
-    rules = _rules(terms)
-    paid = () if rules is None else rules.reasons
-    return paid_share(paid, event.reason, event.event_date)
+    rules, day = _rules(terms), event.event_date
+    paid = None if rules is None else paid_share(rules.reasons, event.reason, day)
+    if rules is None or paid is None:
+        return Decimal(0)
+    if paid.base is None:
+        return paid.share
+    part = terms.base(day, _FIELD, _FEATURE, paid.base)
+    return paid.share * part.monthly / _pay_divided(event, terms, rules).monthly
 
 
 def unpaid_part(event: AbsenceEvent, terms: HourlyTerms, rate: Decimal) -> AbsenceEvent:

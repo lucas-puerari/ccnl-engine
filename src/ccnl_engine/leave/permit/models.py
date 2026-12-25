@@ -115,8 +115,9 @@ class PermitRules(BaseModel):
             111 c. 9, FIPE art. 114 c. 14: "non maturano per i periodi di
             assenza del lavoratore senza diritto alla retribuzione"). A day
             worked in part is a day served.
-        parental_by_day: Whether the days of a parental leave are among the
-            absences of ``absences_by_day`` (Logistica art. 9 c. 14:
+        parental_leave_unserved: Whether the days of a parental leave are among the
+            days absent of ``absences_by_day`` or of ``unpaid_days_unserved``,
+            by the measure the bucket states (Logistica art. 9 c. 14:
             "riproporzionati su base annua in rapporto alle assenze non
             retribuite (assenze facoltative post-partum, aspettativa, ecc.)";
             art. 34 c. 5 D.Lgs. 151/2001 keeps them in "salvo quanto
@@ -146,7 +147,7 @@ class PermitRules(BaseModel):
     abolished_festivities: bool = False
     absences_by_day: bool = False
     unpaid_days_unserved: bool = False
-    parental_by_day: bool = False
+    parental_leave_unserved: bool = False
     excluded_roles: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 
@@ -161,8 +162,9 @@ class PermitRules(BaseModel):
         if self.absences_by_day and self.unpaid_days_unserved:
             msg = "absences_by_day and unpaid_days_unserved are two measures: state one"
             raise ValueError(msg)
-        if self.parental_by_day and not self.absences_by_day:
-            msg = "parental_by_day needs absences_by_day"
+        measured = self.absences_by_day or self.unpaid_days_unserved
+        if self.parental_leave_unserved and not measured:
+            msg = "parental_leave_unserved needs a measure of the absences"
             raise ValueError(msg)
         for group in {h.subsectors for h in self.annual_hours}:
             sizes = [

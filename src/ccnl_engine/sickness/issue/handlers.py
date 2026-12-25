@@ -25,6 +25,7 @@ from ccnl_engine.sickness.issue import daily_share as share
 from ccnl_engine.sickness.issue.condition import condition_issues
 from ccnl_engine.sickness.issue.restart.rules import restart_issues
 from ccnl_engine.sickness.issue.rules import fixed_term_fact, payer_issues
+from ccnl_engine.sickness.notice.rules import notice_issues
 
 if TYPE_CHECKING:
     from datetime import date
@@ -115,6 +116,7 @@ def episode_issues(
         *share.daily_share_issues(episode, pay, terms),
         *share.share_recognition_issues(episode, pay, terms),
         *share.reference_issues(episode, pay, terms),
+        *notice_issues(episode, terms),
     ]
     rules = terms.rules
     kinds = {segment.kind for segment in pay.segments}

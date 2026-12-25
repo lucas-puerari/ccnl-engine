@@ -19,7 +19,9 @@ from ccnl_engine.contribution.cuaf.models import CuafExemption
 from ccnl_engine.contribution.exemption.models import ReliefExclusion
 from ccnl_engine.contribution.fis.models import FisReduction
 from ccnl_engine.contribution.fpls.models import FplsRules
+from ccnl_engine.contribution.insured_group.models import InsuredGroup
 from ccnl_engine.contribution.minimum_base.models import MinimumBaseRule
+from ccnl_engine.contribution.sick_pay_supplement.models import SickPaySupplement
 from ccnl_engine.contribution.zone.models import ZoneReduction
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
@@ -103,22 +105,6 @@ class PublicEnamRate(BaseModel):
     provenance: RuleProvenance | None = None
 
 
-class SickPaySupplement(BaseModel):
-    """Additional sickness contribution of the employers of an INPS regime.
-
-    The employers whose staff INPS indemnifies at the rates of a regime
-    (:class:`~ccnl_engine.sickness.indemnity.models.SickPayRegime`) pay it
-    on top of the sector rate, e.g. the 0.77% of the pubblici esercizi
-    (INPS circ. 71/1985, authorisation code 9P).  It is not IVS: the
-    massimale does not cap it.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    employer_rate: NonNegativeRate
-    provenance: RuleProvenance | None = None
-
-
 class PublicFundRates(BaseModel):
     """Pension contribution rates of a fund of INPS Gestione Dipendenti Pubblici.
 
@@ -179,6 +165,9 @@ class InpsRates(BaseModel):
     ``sick_pay_supplements`` are the additional sickness contributions of
     the employers of an INPS sick-pay regime, by regime id;
     ``relief_excluded`` the part of the rate no exemption cuts.
+    ``insured_groups`` are the groups of workers the sector table sets apart,
+    by id, and ``insured_group`` the one these rates are already lowered for
+    (:mod:`~ccnl_engine.contribution.insured_group.models`).
     ``wage_integration_employer_rate`` and ``wage_integration_employee_rate``
     are the CIGO, CIGS or FIS shares the rates hold for the headcount, the
     shares apprentices owe too (INPS circ. 76/2022 par. 1): a solidarity fund
@@ -217,6 +206,8 @@ class InpsRates(BaseModel):
     zone_reduction_open: bool = False
     sick_pay_supplements: dict[str, SickPaySupplement] = {}
     fpls: FplsRules | None = None
+    insured_groups: dict[str, InsuredGroup] = {}
+    insured_group: InsuredGroup | None = None
 
     @property
     def ceiling_record(self) -> RuleProvenance | None:
