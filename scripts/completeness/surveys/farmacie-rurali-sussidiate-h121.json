@@ -417,6 +417,28 @@
       ]
     },
     {
+      "id": "paid_leave",
+      "variant": "unpaid_absence",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 16,
+      "quote": "si intendono",
+      "requirement_ids": [
+        "paid_leave_unpaid_absence"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "permits_parental_leave",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 16,
+      "quote": "astensione facoltativa post-partum",
+      "requirement_ids": [
+        "paid_leave_permits_parental_leave"
+      ]
+    },
+    {
       "id": "part_time",
       "variant": "elastic_10_first_four_months",
       "clause": "Art. 15 c. 8",
@@ -678,6 +700,17 @@
       "quote": "In coincidenza con la Vigilia di Natale di ogni anno le farmacie dovranno corrispondere al personale dipendente un importo pari ad una mensilità della retribuzione di fatto.",
       "requirement_ids": [
         "thirteenth_month_ordinary"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Artt. 62-63",
+      "text": 0,
+      "page": 25,
+      "quote": "saranno detratti i ratei relativi",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
       ]
     },
     {

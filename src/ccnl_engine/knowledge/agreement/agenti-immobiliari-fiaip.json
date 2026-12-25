@@ -725,6 +725,58 @@
           "The text sets no limit to the current year and does not speak of permits nor of the indemnity at the end.",
           "AMBIGUOUS in the text: whether a worker who was, or is now, at full time is covered. The file keeps the reading that pays more in both cases, declared in the rule."
         ]
+      },
+      {
+        "id": "2026-12-25-ai-agenti-immobiliari-fiaip-unpaid-periods",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th, the 14th and the paid permits in the periods without pay: arts. 105, 152, 168 and 169 (text of 19 May 2025, PDF pp. 71, 93 and 99-100).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level IV: 13th and 14th from 1,782.68 to 1,634.12; fifteen days paid keep the twelfth.",
+          "The same month gives no permit in place of 2.67 and 4.67 hours; a month of optional parental leave too."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-agenti-immobiliari-fiaip-unpaid-periods-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 105, 152, 168 and 169 (text of 19 May 2025, PDF pp. 71, 93 and 99-100), on the text of the pages, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-agenti-immobiliari-fiaip-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths of the 13th and of the 14th for a month without pay and for a leave from the 1st to the 16th of April, nothing lost for a leave to the 15th nor for a day; the words decide, not a choice of the parties. The same for the permits: eleven months, twelve and eleven.",
+          "Confirmed: a month of optional parental leave, and a leave from the 1st to the 16th, mature no permit.",
+          "OPEN: the compulsory maternity is not named; the file keeps its month.",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.",
+          "OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say."
+        ]
       }
     ]
   },
@@ -872,6 +924,7 @@
     "accrual_rule": {
       "min_days": 15,
       "comparison": "at_least",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "derived",
         "location": {
@@ -887,7 +940,7 @@
           "section": "Art. 168 Tredicesima mensilità (rinvio all'Art. 152 Computo frazione annua anzianità, p. 93)",
           "quote": "il lavoratore avrà diritto a tanti dodicesimi dell'ammontare della 13A mensilità quanti sono i mesi di servizio prestato, come previsto dall'art. 152. [...] Art. 152 Computo frazione annua anzianità Ad eccezione degli effetti derivanti dalla normativa sugli scatti di anzianità, le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
         },
-        "transformation": "Fractions of a month of 15 days or more count as a whole month.",
+        "transformation": "Fractions of a month of 15 days or more count as a whole month. Art. 168 (PDF p. 100): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi in cui non sia stata corrisposta dal datore di lavoro la retribuzione per una delle cause previste dal presente contratto', the tredicesima whole in the maternity, the paternity and the parental leave; art. 169 (p. 100) sends the quattordicesima to 'le analoghe norme' on the tredicesima. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. A month keeps its twelfth with fifteen days paid or more (art. 152).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2497,7 +2550,7 @@
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "d0d23519bce7d701da8ace0283560cc7b642b45c340b36a88c6610744ba34bcd"
+    "source_hash": "fbdf6b18f3f8d87e753dde57f1bd41a16d02f85cd397c8d3aa7338f3012ee875"
   },
   "work_rules": {
     "sickness_rules": {
@@ -2815,6 +2868,8 @@
             }
           ],
           "month_credit": "half_or_more",
+          "unpaid_days_unserved": true,
+          "parental_leave_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2839,7 +2894,7 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-leave"
             },
-            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 152 (PDF p. 93): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 105, PDF p. 71) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the clause of the permits names it: 'per ogni mese intero di servizio prestato, così come previsto all'articolo 152 (Computo anzianità frazione annua)'. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 152 (PDF p. 93): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 105, PDF p. 71) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the clause of the permits names it: 'per ogni mese intero di servizio prestato, così come previsto all'articolo 152 (Computo anzianità frazione annua)'. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Art. 105 (PDF p. 71): 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione secondo norma di legge e di contratto'; the declaration names 'il richiamo alle armi, l'assenza facoltativa post-partum, i permessi e le aspettative non retribuite, anche se indennizzati'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served. READING: the days of the optional parental leave are left out too (parental_leave_unserved). Art. 34 c. 5 D.Lgs. 151/2001 counts them for the 'riposi' 'salvo quanto diversamente previsto dalla contrattazione collettiva'; that wording is of D.Lgs. 105/2022, in force from 13 August 2022, and the text of 19 May 2025 is later. By the other reading, the rule of the law, a month of the leave would mature 2.67 and 4.67 hours: for who leaves on 30 April 2026, level IV, 29.03 and 50.81 euro. OPEN: the same declaration leaves out the sickness and the injury 'limitatamente ai periodi durante i quali non è posta a carico del datore di lavoro alcuna integrazione retributiva'. The file keeps those months, as before."
           }
         },
         {
@@ -2850,6 +2905,8 @@
             }
           ],
           "month_credit": "half_or_more",
+          "unpaid_days_unserved": true,
+          "parental_leave_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2874,7 +2931,7 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-leave"
             },
-            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 152 (PDF p. 93): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 105, PDF p. 71) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the clause of the permits names it: 'per ogni mese intero di servizio prestato, così come previsto all'articolo 152 (Computo anzianità frazione annua)'. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 152 (PDF p. 93): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 105, PDF p. 71) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the clause of the permits names it: 'per ogni mese intero di servizio prestato, così come previsto all'articolo 152 (Computo anzianità frazione annua)'. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Art. 105 (PDF p. 71): 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione secondo norma di legge e di contratto'; the declaration names 'il richiamo alle armi, l'assenza facoltativa post-partum, i permessi e le aspettative non retribuite, anche se indennizzati'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served. READING: the days of the optional parental leave are left out too (parental_leave_unserved). Art. 34 c. 5 D.Lgs. 151/2001 counts them for the 'riposi' 'salvo quanto diversamente previsto dalla contrattazione collettiva'; that wording is of D.Lgs. 105/2022, in force from 13 August 2022, and the text of 19 May 2025 is later. By the other reading, the rule of the law, a month of the leave would mature 2.67 and 4.67 hours: for who leaves on 30 April 2026, level IV, 29.03 and 50.81 euro. OPEN: the same declaration leaves out the sickness and the injury 'limitatamente ai periodi durante i quali non è posta a carico del datore di lavoro alcuna integrazione retributiva'. The file keeps those months, as before."
           }
         }
       ],

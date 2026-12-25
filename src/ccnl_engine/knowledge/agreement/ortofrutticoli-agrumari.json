@@ -806,6 +806,56 @@
           "DIFFERENT, only on the cost of the firm: for a quadro enrolled in an earlier year whom a new firm hires on 15 June 2026 it prefers the whole 390.00 to the 228.00 of the table, on the words 'primo anno di iscrizione a QuAS', and calls the texts ambiguous. Kept on the table, as the guide counts every enrolment begun during the year (p. 19).",
           "OPEN: a quadro of an earlier year who leaves in March still owes the fund the whole 56.00; no text says who bears the part not yet withheld. The run withholds a twelfth a month, as before."
         ]
+      },
+      {
+        "id": "2026-12-25-ai-ortofrutticoli-agrumari-unpaid-periods",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th, the 14th and the paid permits in the periods without pay: arts. 56, 77, 78 and 79 (text of 19 July 2024, PDF pp. 49 and 60-61).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+            "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 13th and 14th from 1,750.01 to 1,604.18; fifteen days paid keep the twelfth.",
+          "The same month gives no permit in place of 5.50 hours. The page does not name the parental leave: its month is kept, as the law says."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-ortofrutticoli-agrumari-unpaid-periods-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 56, 77, 78 and 79 (text of 19 July 2024, PDF pp. 49 and 60-61), on the text of the pages, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-ortofrutticoli-agrumari-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+            "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+          }
+        ],
+        "findings": [
+          "Confirmed for the permits: eleven months for a month without pay and for a leave from the 1st to the 16th of April, twelve for a leave to the 15th and for a day.",
+          "OPEN: the 13th and the 14th. The reader prefers them whole unless the absence is one of the causes of the agreement, and then eleven twelfths for the month. The file takes every absence without pay as such a cause.",
+          "OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say."
+        ]
       }
     ]
   },
@@ -971,6 +1021,7 @@
     "accrual_rule": {
       "min_days": 15,
       "comparison": "at_least",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -986,7 +1037,7 @@
           "section": "Art. 79 - Anzianità di servizio (general clause), applied to Art. 77 - 13ª mensilità (p. 43)",
           "quote": "le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
         },
-        "transformation": "Fractions of a month of 15 days or more count as a whole month.",
+        "transformation": "Fractions of a month of 15 days or more count as a whole month. Art. 77 (text deposited at the CNEL, PDF p. 61): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi in cui non sia stata corrisposta dal datore di lavoro la retribuzione per una delle cause previste dal presente contratto'; art. 78 (p. 61) sends the quattordicesima to 'le analoghe norme' on the tredicesima. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. A month keeps its twelfth with fifteen days paid or more (art. 79).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3189,7 +3240,7 @@
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "db3d438c08e637c14f4ec460013ed14994057d5b82bb3661f20ba0ec3558abcc",
+    "source_hash": "563ea830176f8cb7638a1a19d76ef3491fef3bf17ab72327f39d97c768656347",
     "source_type": "contracting_party"
   },
   "work_rules": {
@@ -3762,6 +3813,7 @@
             }
           ],
           "month_credit": "half_or_more",
+          "unpaid_days_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3787,7 +3839,7 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-leave"
             },
-            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 79 (PDF p. 44): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 56, PDF 36) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 79 (PDF p. 44): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 56, PDF 36) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Art. 56 (text deposited at the CNEL, PDF p. 49): 'non computandosi a tal fine, i periodi in cui non è dovuta a carico del datore di lavoro retribuzione secondo norma di legge e di contratto'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served."
           }
         }
       ],
