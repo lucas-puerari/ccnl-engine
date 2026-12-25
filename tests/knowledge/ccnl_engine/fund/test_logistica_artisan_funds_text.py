@@ -121,9 +121,10 @@ def test_a_fixed_term_of_the_whole_year_is_in_sanarti() -> None:
 
 
 def test_the_firm_pays_ebna_and_sanarti_in_place_of_the_general_funds() -> None:
-    """11.65 to EBNA, 10.42 to SAN.ARTI. with 1.04 to INPS, no Sanilog or Ebilog."""
+    """11.65 to EBNA, 10.42 to SAN.ARTI., 0.37 and 1.04 on them to INPS alone."""
     assert _shares(_items(_PAID)) == {
         "ebna_er": Decimal("11.65"),
+        "ebna_solidarity": Decimal("0.37"),
         "sanarti_er": Decimal("10.42"),
         "sanarti_solidarity": Decimal("1.04"),
     }
@@ -252,10 +253,14 @@ def test_the_drivers_of_an_artisan_firm_are_in_sanarti() -> None:
 
     assert year == {
         "ebna_er": Decimal("11.65"),
+        "ebna_solidarity": Decimal("0.37"),
         "sanarti_er": Decimal("10.42"),
         "sanarti_solidarity": Decimal("1.04"),
     }
-    assert short == {"ebna_er": Decimal("11.65")}
+    assert short == {
+        "ebna_er": Decimal("11.65"),
+        "ebna_solidarity": Decimal("0.37"),
+    }
 
 
 @pytest.mark.census("logistica-trasporto-confetra-viaggiante")

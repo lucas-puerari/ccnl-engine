@@ -12,6 +12,18 @@
       "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b",
       "version": "Ipotesi rinnovo 9 marzo 2021",
       "signed_on": "2021-03-09"
+    },
+    {
+      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+      "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d",
+      "version": "Ipotesi di rinnovo 8 aprile 2025 e verbale 14 aprile 2025",
+      "signed_on": "2025-04-08"
+    },
+    {
+      "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+      "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21",
+      "version": "Edizione a stampa del CCNL 9 marzo 2021",
+      "signed_on": "2021-03-09"
     }
   ],
   "institutes": [
@@ -718,6 +730,61 @@
       "requirement_ids": [
         "workplace_injury_apprentice"
       ]
+    },
+    {
+      "id": "maternity",
+      "variant": "whole_pay",
+      "clause": "Art. 53, p. 100",
+      "text": 3,
+      "page": 100,
+      "quote": "le lavoratrici hanno diritto alla retribuzione intera, con deduzione di quanto percepiscono allo stesso titolo",
+      "requirement_ids": [
+        "maternity_whole_pay"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai",
+      "clause": "Art. 74, p. 116",
+      "text": 3,
+      "page": 116,
+      "quote": "dovranno aver luogo con un preavviso di n. 2 settimane",
+      "requirement_ids": [
+        "termination_notice_operai"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "professional_certification",
+      "clause": "Art. 74, normativa speciale, p. 83",
+      "text": 0,
+      "page": 83,
+      "quote": "lo renda titolare di certificazione professionale",
+      "requirement_ids": [
+        "termination_notice_professional_certification"
+      ]
+    },
+    {
+      "id": "flex_benefits",
+      "variant": "hired_in_year",
+      "clause": "Art. 10 bis, p. 5",
+      "text": 2,
+      "page": 5,
+      "quote": "in forza al primo gennaio di ciascun anno o successivamente assunti entro il 31 dicembre di ciascun anno",
+      "requirement_ids": [
+        "flex_benefits_hired_in_year"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "graphic_quadri_1993",
+      "clause": "Art. 88, norma transitoria, p. 128",
+      "text": 3,
+      "page": 128,
+      "quote": "NORMA TRANSITORIA PER IL SETTORE GRAFICO-EDITORIALE",
+      "requirement_ids": [
+        "function_allowance_graphic_quadri_1993"
+      ]
     }
   ],
   "exclusions": [
@@ -899,5 +966,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "The signed 2025 renewal that sets the 2026-2027 pay has not been found."
+  "perimeter_reason": "The clauses of the printed edition of 2021 that no signed deposit repeats are still being read into the census."
 }

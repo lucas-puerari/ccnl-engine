@@ -7,8 +7,6 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -18,9 +16,6 @@ from ccnl_engine.absence.month.room.models import StretchQuota
 from ccnl_engine.absence.month.room.quota.rules import changed_limit, day_quota
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.sickness.term.rules import DailyQuota
-
-if TYPE_CHECKING:
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 _HOURLY = DailyQuota(DailyDivisorMethod.BY_HOURLY, Decimal(130), Decimal(8))
 _DAYS = tuple(d for d in (date(2026, 11, n) for n in range(1, 31)) if d.weekday() < 5)
@@ -99,17 +94,14 @@ def test_the_days_of_the_hours_count_once_in_half_of_the_month() -> None:
 
 
 @pytest.mark.parametrize(
-    ("quota", "part_time", "expected"),
+    ("quota", "expected"),
     [
-        (DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)), False, "100"),
-        (DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)), True, "100"),
-        (_HOURLY, False, "160"),
-        (_HOURLY, True, "0"),
+        (DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)), "100"),
+        (_HOURLY, "160"),
     ],
 )
-def test_the_quota_of_a_day(quota: DailyQuota, part_time: bool, expected: str) -> None:
-    """2,600 over 26, or 8 hours over 130; none for the day of a part-time worker."""
+def test_the_quota_of_a_day(quota: DailyQuota, expected: str) -> None:
+    """2,600 over 26, or 8 hours over 130."""
     pay = MonthPay(MonthlyPayChain(Decimal(2600), Decimal(0), ()), quota, 2, Decimal(0))
-    terms = cast("HourlyTerms", SimpleNamespace(part_time=part_time))
 
-    assert day_quota(pay, terms) == Decimal(expected)
+    assert day_quota(pay) == Decimal(expected)

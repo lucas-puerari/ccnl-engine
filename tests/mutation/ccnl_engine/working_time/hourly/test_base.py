@@ -48,12 +48,3 @@ def test_a_base_without_the_elements_stays() -> None:
     """A code it has not, or a printed hourly minimum, changes nothing."""
     assert _BASE.without({"bonus"}) is _BASE
     assert _DIRECT.without({"board"}) is _DIRECT
-
-
-def test_the_hour_may_have_more_than_its_premium() -> None:
-    """A premium on 1100 and an hour on 1300: 11.00 and 13.00."""
-    premium = _BASE.without({"board"})
-    apart = premium.paying(_BASE)
-
-    assert apart.hour_only == Decimal(200)
-    assert (apart.rate, apart.hour_rate) == (Decimal(11), Decimal(13))

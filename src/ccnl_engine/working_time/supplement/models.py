@@ -158,6 +158,10 @@ class SupplementBand(BaseModel):
             others than those of :attr:`TimeSupplements.hourly_base_method`
             (Pubblici Esercizi art. 130: paga base and contingenza only);
             ``None`` for the hourly base of the CCNL.
+        base_of_premium: Whether :attr:`base` is that of the maggiorazione
+            alone, the hours paid apart keeping the hourly pay of the CCNL
+            (Pulizia artigianato art. 20: "la retribuzione globale oraria", the
+            20% "calcolata sulla retribuzione tabellare").
         base_excluded: Allowances its hourly base leaves out, in place of
             :attr:`TimeSupplements.hourly_base_excluded`, when the CCNL lists
             other elements for it (Edilizia ANCE art. 43: the Saturday 8% on
@@ -194,10 +198,6 @@ class SupplementBand(BaseModel):
         on_overtime_hour: Whether the base is that of the overtime hour, with
             ``hourly_base_yearly_payments`` (Anas art. 102 c. 1: a holiday hour
             on "la retribuzione oraria di cui all'art. 99, comma 2").
-        hour_on_ccnl_base: Whether the hours paid apart are at the hourly base
-            of the CCNL, ``base`` being that of the maggiorazione alone
-            (Multiservizi arts. 38 and 41: the hour on the retribuzione
-            globale, the 50% on the retribuzione base).
         no_premium_days: Days (``MM-DD``) whose hours are paid without the
             maggiorazione (Turismo art. 128 c. 2, 4 November: "la retribuzione
             per le ore di servizio effettivamente prestato senza alcuna
@@ -231,6 +231,7 @@ class SupplementBand(BaseModel):
     per_day: bool = False
     day_minimum: bool = False
     base: HourlyBaseMethod | None = None
+    base_of_premium: bool = False
     base_excluded: tuple[str, ...] | None = None
     hours_paid_apart: bool | None
     service: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_]*$")
@@ -245,7 +246,6 @@ class SupplementBand(BaseModel):
     sunday_apart: bool = False
     premium_on_actual_pay: bool = False
     on_overtime_hour: bool = False
-    hour_on_ccnl_base: bool = False
     tfr: SupplementTfr | None = None
     ordinary_tax: bool = False
     provenance: RuleProvenance
@@ -260,7 +260,7 @@ class SupplementBand(BaseModel):
         Raises:
             ValueError: When ``fixed_per_hour`` and ``per_shift`` are both
                 set, or ``per_day`` is set with either or on an added band,
-                or ``day_minimum`` without it, or ``hour_on_ccnl_base`` on a
+                or ``day_minimum`` without it, or ``base_of_premium`` on a
                 band whose hours the monthly pay holds.
         """
         if self.per_day and (self.fixed_per_hour or self.per_shift or self.added):
@@ -269,7 +269,7 @@ class SupplementBand(BaseModel):
         if self.day_minimum and not self.per_day:
             msg = f"supplement band {self.code} has a day_minimum but no per_day"
             raise ValueError(msg)
-        if self.hour_on_ccnl_base and not self.hours_paid_apart:
+        if self.base_of_premium and not self.hours_paid_apart:
             msg = f"supplement band {self.code} pays no hour of its own"
             raise ValueError(msg)
         if self.fixed_per_hour and self.per_shift:
