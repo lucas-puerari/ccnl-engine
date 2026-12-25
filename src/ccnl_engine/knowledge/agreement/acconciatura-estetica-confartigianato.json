@@ -1798,7 +1798,7 @@
     "effective_until": null,
     "source": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
     "verification_status": "unverified",
-    "source_hash": "817ffdf0fdcaa567860f389f573013de2acf74104ad50044b80456ac11cc0713",
+    "source_hash": "3bd4d0520cd708b1e5df3ea68b8ef52ff43d05653e1bd7564fd4b46b2cd2412b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2168,21 +2168,20 @@
         },
         {
           "code": "OT_ELASTICA_AUMENTO",
-          "description": "Part time: ore aggiunte per clausola elastica, 10%",
+          "description": "Part time: ore aggiunte per clausola elastica, 20%",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2014-09-08",
                 "valid_until": null,
-                "value": "0.10"
+                "value": "0.20"
               }
             ]
           },
           "applies_to_kinds": [
             "elastica_aumento"
           ],
-          "tfr": "excluded",
           "provenance": {
             "status": "verified",
             "location": {
@@ -2194,40 +2193,39 @@
                 "published_on": "2014-09-08",
                 "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
               },
-              "page": "4-5",
-              "section": "Nuovo art. 19 - Lavoro a tempo parziale, lett. b)",
-              "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva del 10% calcolata sulla retribuzione oraria del lavoratore. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15%. [...] Le maggiorazioni retributive di cui al presente punto B) sono comprensive dell'incidenza su tutti gli istituti contrattuali e di legge."
+              "page": "5",
+              "section": "Nuovo art. 19 - Lavoro a tempo parziale, lett. c)",
+              "quote": "è consentita, con il consenso del lavoratore, che dovrà essere formalizzato con atto scritto, la prestazione di lavoro supplementare fino al raggiungimento del 50% del normale orario di lavoro. Tale lavoro supplementare, verrà compensato, salvo condizioni di miglior favore, con la maggiorazione forfettaria del 20%."
             },
-            "transformation": "The premium on the hourly pay of art. 14, out of the TFR ('comprensive dell'incidenza su tutti gli istituti'). The hours added are paid, with the premium. DECLARED READING: the clause prints the premium for the 'variazioni della collocazione temporale'. The hours added take it too: lett. b) treats the two changes together and, where it raises the premium to 15%, goes on 'In tali casi il datore di lavoro può comunicare la variazione della collocazione temporale della prestazione lavorativa o la variazione in aumento della stessa'. Ten hours of a level 3 with three increments are 95.07 in March 2026 (99.40 at 15%); with the 20% of the supplementary work of lett. c), which has a consent and a cap of its own, 103.72; with no premium 86.43.",
+            "transformation": "The hours added are paid, with the premium, on the hourly pay of art. 14. DECLARED READING: lett. b) prints its 10% and 15% for the 'variazioni della collocazione temporale' alone, and no premium for the 'variazione in aumento'. The hours added stay within the whole time, so they take the 20% of the supplementary work, with either notice, and follow the TFR of that work. Ten hours of a level 3 with three increments are 103.72 in March 2026; with the 10% or 15% of lett. b) they would be 95.07 or 99.40, with no premium 86.43.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T05:08:32Z",
+              "extraction_timestamp": "2026-12-25T13:59:22Z",
               "effective_from": "2014-09-08",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T05:08:32Z",
+              "verified_at": "2026-12-25T13:59:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+              "review_id": "2026-12-25-ai-acconciatura-elastic-hours"
             }
           }
         },
         {
           "code": "OT_ELASTICA_AUMENTO_BREVE",
-          "description": "Part time: ore aggiunte per clausola elastica con preavviso ridotto per emergenza, 15%",
+          "description": "Part time: ore aggiunte per clausola elastica con preavviso ridotto per emergenza, 20%",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2014-09-08",
                 "valid_until": null,
-                "value": "0.15"
+                "value": "0.20"
               }
             ]
           },
           "applies_to_kinds": [
             "elastica_aumento_breve_preavviso"
           ],
-          "tfr": "excluded",
           "provenance": {
             "status": "verified",
             "location": {
@@ -2239,20 +2237,20 @@
                 "published_on": "2014-09-08",
                 "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
               },
-              "page": "4-5",
-              "section": "Nuovo art. 19 - Lavoro a tempo parziale, lett. b)",
-              "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva del 10% calcolata sulla retribuzione oraria del lavoratore. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15%. [...] Le maggiorazioni retributive di cui al presente punto B) sono comprensive dell'incidenza su tutti gli istituti contrattuali e di legge."
+              "page": "5",
+              "section": "Nuovo art. 19 - Lavoro a tempo parziale, lett. c)",
+              "quote": "è consentita, con il consenso del lavoratore, che dovrà essere formalizzato con atto scritto, la prestazione di lavoro supplementare fino al raggiungimento del 50% del normale orario di lavoro. Tale lavoro supplementare, verrà compensato, salvo condizioni di miglior favore, con la maggiorazione forfettaria del 20%."
             },
-            "transformation": "The premium on the hourly pay of art. 14, out of the TFR ('comprensive dell'incidenza su tutti gli istituti'). The hours added are paid, with the premium. DECLARED READING: the clause prints the premium for the 'variazioni della collocazione temporale'. The hours added take it too: lett. b) treats the two changes together and, where it raises the premium to 15%, goes on 'In tali casi il datore di lavoro può comunicare la variazione della collocazione temporale della prestazione lavorativa o la variazione in aumento della stessa'. Ten hours of a level 3 with three increments are 95.07 in March 2026 (99.40 at 15%); with the 20% of the supplementary work of lett. c), which has a consent and a cap of its own, 103.72; with no premium 86.43.",
+            "transformation": "The hours added are paid, with the premium, on the hourly pay of art. 14. DECLARED READING: lett. b) prints its 10% and 15% for the 'variazioni della collocazione temporale' alone, and no premium for the 'variazione in aumento'. The hours added stay within the whole time, so they take the 20% of the supplementary work, with either notice, and follow the TFR of that work. Ten hours of a level 3 with three increments are 103.72 in March 2026; with the 10% or 15% of lett. b) they would be 95.07 or 99.40, with no premium 86.43.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T05:08:32Z",
+              "extraction_timestamp": "2026-12-25T13:59:22Z",
               "effective_from": "2014-09-08",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T05:08:32Z",
+              "verified_at": "2026-12-25T13:59:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+              "review_id": "2026-12-25-ai-acconciatura-elastic-hours"
             }
           }
         }
@@ -4186,6 +4184,27 @@
         ]
       },
       {
+        "id": "2026-12-25-ai-acconciatura-elastic-hours",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 19 lett. b) and c) of the renewal of 8 September 2014 (pp. 4-5): the premium of the hours an elastic clause adds, after the blind reading.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+            "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+          }
+        ],
+        "findings": [
+          "The hours added take the 20% of the supplementary work, with either notice, and no more the 10% and 15% that lett. b) prints for the hours moved: ten hours at level 3 with three increments are 103.72 and not 95.07 or 99.40."
+        ]
+      },
+      {
         "id": "2026-12-25-gpt-acconciatura-whole-recheck",
         "date": "2026-12-25",
         "reviewer": "gpt-6-sol",
@@ -4200,7 +4219,8 @@
           "2026-12-23-ai-acconciatura-estetica-confartigianato-renewal-increase",
           "2026-12-23-ai-acconciatura-estetica-categories",
           "2026-12-25-ai-acconciatura-other-clauses",
-          "2026-12-25-ai-acconciatura-whole-text"
+          "2026-12-25-ai-acconciatura-whole-text",
+          "2026-12-25-ai-acconciatura-elastic-hours"
         ],
         "checked": [
           "apprenticeship",
@@ -4258,18 +4278,23 @@
             "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
           },
           {
-            "url": "https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm",
-            "sha256": "67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7"
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2018/11/Circolare_397/Allegati/5081_Circolare-numero-108-del-14-11-2018.pdf",
+            "sha256": "67b393337ceae0a16ffef8047de183a28eb9fc379c8aa33e9d4f3270d188a35e"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20140%20del%2014-12-2012.pdf",
+            "sha256": "180abca51ece055417944b22e482fbe49ce57d9f2a02ec3b5c947e3fa96edfe7"
           }
         ],
         "findings": [
-          "MATCH, no amount wrong: the minimi of the four levels from February 2023 to October 2026 and the part of the renewal of 2024 in them (163.00 at level 3 in January 2026); the increments of 9.30, 8.26, 7.75 and 7.23; the 100 euro of the technical manager at level 1; the cashier at 10% of the minimo; the two elements of 30 and 25 euro as two obligations; the percentages and the lengths of the four apprentice tracks; the notice of 20 and 15 working days; the fine of three hours; the 150 hours of study; Fon.Te. at 14.72; FSBA at 0.15% and 0.45%, 0.25% and 0.75%; the INPS rates of the apprentices.",
-          "MATCH: the twelfths of the thirteenth past 15 days (1,246.04 for a hire on 16 March, 1,121.44 on the 17th); a holiday on a Sunday at 57.51; the marriage leave; the sickness and its comporto; the injury at 100% of the net from the first day; the 16 hours of permits, the 32 and 25.36 of rest; the bank at ten hours for eight; the 10% of the flexible weeks; the premiums of 20%, 10% and 15%, 3% and 4% of the part time; the 441.60 a month of the violence leave.",
+          "MATCH: the minimi of the four levels from February 2023 to October 2026 and the part of the renewal of 2024 in them (163.00 at level 3 in January 2026); the increments of 9.30, 8.26, 7.75 and 7.23; the 100 euro of the technical manager at level 1; the cashier at 10% of the minimo; the two elements of 30 and 25 euro as two obligations; the percentages and the lengths of the four apprentice tracks; the notice of 20 and 15 working days; the fine of three hours; the 150 hours of study; Fon.Te. at 14.72; FSBA at 0.15% and 0.45%, 0.25% and 0.75%; the INPS rates of the apprentices.",
+          "MATCH: the twelfths of the thirteenth past 15 days (1,246.04 for a hire on 16 March, 1,121.44 on the 17th); a holiday on a Sunday at 57.51; the marriage leave; the sickness and its comporto; the injury at 100% of the net from the first day; the 16 hours of permits, the 32 and 25.36 of rest; the bank at ten hours for eight; the 10% of the flexible weeks; the 20% of the supplementary hours, the 10% and 15%, 3% and 4% of the hours moved in a part time; the 441.60 a month of the violence leave.",
           "MATCH on the readings, 1,495.25 a month: a day of absence is eight hours at 1/173, 69.14, better grounded than 1/26, 57.51 (two packets, medium); the firm owes 1,010.17 of a thirteenth of 1,515.25 after five months of maternity, the whole twelfths worked and 20% of the others (high); the five days of the father leave 75.75 less than the month (medium in one packet, open in two, which had no INPS day); twenty days of ferie left are 1,382.89 (high); the element of SAN.ARTI. at 25 euro, 12.50 at half time.",
-          "THE READER LEANS THE OTHER WAY, for the worker. (1) 4 October 2026, a Sunday: 57.51 due by L. 260/1949 art. 5 (medium, two packets); the file pays nothing, since art. 28 point 4 names 'quelle di cui al punto 3', a closed list. (2) The four rests of who is hired in the year: all four in one packet (medium), open in another; the file counts twelfths, two for a hire on 1 July, 138.29 less. (3) Ten hours ADDED to a part time by an elastic clause: 103.72, the 20% of the supplementary work, in one packet (medium), 86.43 with no premium in another (medium); the file pays the 10% or 15% of lett. b), 95.07 or 99.40. (4) The element of SAN.ARTI. in the TFR: art. 9 bis does not take it out (low); the file does, as art. 9 point 4 for the element of the same name: 24.07 a year.",
+          "CORRECTED after the reading: ten hours ADDED to a part time by an elastic clause were paid with the 10% or 15% of lett. b), 95.07 or 99.40, a premium the clause prints for the hours moved. One packet gives 103.72, the 20% of the supplementary work (medium), another 86.43, no premium (medium). The text does not settle it, and the file now pays 103.72, the reading for the worker.",
+          "THE READER LEANS THE OTHER WAY, for the worker. (1) 4 October 2026, a Sunday: 57.51 due by L. 260/1949 art. 5 (medium, two packets); the file pays nothing, since art. 28 point 4 names 'quelle di cui al punto 3', a closed list. (2) The four rests of who is hired in the year: all four in one packet (medium), open in another; the file counts twelfths, two for a hire on 1 July, 138.29 less. (3) The element of SAN.ARTI. in the TFR: art. 9 bis does not take it out (low); the file does, as art. 9 point 4 for the element of the same name: 24.07 a year.",
           "THE READER LEANS THE OTHER WAY, against the worker; the file keeps the reading for the worker. (1) Three days of cures of a disability: 0.00, the waiting days of the sickness (medium); the file 207.43. (2) Four hours of overtime at night alone, or on a holiday alone: 46.67 at 35% in one packet (low), 51.86 at 50% in another (medium); the file 51.86. (3) Eight ordinary hours on a holiday: 24.20, the premium alone (medium); the file 93.34, the hours again, which L. 260/1949 art. 5 owes to who has a fixed pay. (4) The ferie of who is hired on 14 January: the months run from the day of hire (medium) or are calendar months served whole (low); the file counts January, 1.67 days. (5) The hours of a bank whose agreement is silent on the premium: eight hours and 17.29 (medium); the file ten hours.",
           "THE READER LEANS THE OTHER WAY, with no side: the comporto of a vertical part time by the calendar year (high); the file counts the 365 days that end on the day, its reading of 'anno solare' in every CCNL. A day of a part time of three days a week: eight hours at the hour of the full time, 69.14 (medium); the engine divides the reduced pay, less taken off.",
-          "OPEN for the reader and declared in the file: the months of the violence leave run on from the first day, with no accrual (low); the special illnesses and the tuberculosis out of the common comporto (medium); the seniority in an unpaid personal leave; the day the sum of the hours of one date stops at; the indemnity of a notice not worked, 1,495.25 or 1,380.23 on 260 days a year, 1,472.59 in the file for the notice of 31 March 2026, on the working days of the period.",
+          "OPEN for the reader and declared in the file: the months of the violence leave run on from the first day, with no accrual (low); the special illnesses and the tuberculosis out of the common comporto (medium); the seniority in an unpaid personal leave; the day the sum of the hours of one date stops at; the indemnity of a notice not worked, 1,495.25 or 1,380.23 on 260 days a year, 1,472.59 in the file for the notice of 31 March 2026, on the working days of the period. Not asked to the reader: the INPS minimum on the months of the violence leave, 142.64 withheld of 441.60.",
           "The payslip of March 2026 at level 3 was computed by another payroll program from its own table: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet."
         ]
       }
