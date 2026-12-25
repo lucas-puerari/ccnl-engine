@@ -214,8 +214,53 @@
 
   <div class="simulator-result">
   <div id="results-empty" class="results-empty">
-    <p data-i18n="results.empty">Il risultato compare qui. Compila lo scenario e premi Calcola.</p>
-    <a href="index.html#cases" data-i18n="results.cases">Oppure guarda un caso già pronto</a>
+    <p class="results-hint" data-i18n="results.empty">Scegli CCNL e livello, poi premi Calcola: il risultato compare qui.</p>
+    <div>
+      <h2 class="section-title" data-i18n="cases.title">Oppure parti da un caso già pronto</h2>
+      <p class="section-note" data-i18n="cases.note">Si apre già calcolato. Quando vuoi passare al tuo, un pulsante svuota tutto.</p>
+    </div>
+    <div class="case-grid">
+      <a class="case-card" href="simulator.html?example=full_time" data-example="full_time">
+        <h3 data-i18n="example.full_time.title">Operaio appena assunto</h3>
+        <dl>
+          <dt>CCNL</dt><dd class="case-ccnl">Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)</dd>
+          <dt data-i18n="case.level">Livello</dt><dd class="case-level">C1</dd>
+          <dt data-i18n="case.work">Rapporto</dt><dd data-i18n="example.full_time.work">Tempo indeterminato, orario pieno</dd>
+          <dt data-i18n="case.shows">Cosa vedi</dt><dd data-i18n="example.full_time.shows">Aumenti del CCNL e festività di domenica, mese per mese</dd>
+        </dl>
+        <span class="case-go" data-i18n="case.go">Apri il caso →</span>
+      </a>
+      <a class="case-card" href="simulator.html?example=part_time" data-example="part_time">
+        <h3 data-i18n="example.part_time.title">Part-time con sei anni di anzianità</h3>
+        <dl>
+          <dt>CCNL</dt><dd class="case-ccnl">Terziario, Distribuzione e Servizi (Confcommercio)</dd>
+          <dt data-i18n="case.level">Livello</dt><dd class="case-level">4</dd>
+          <dt data-i18n="case.work">Rapporto</dt><dd data-i18n="example.part_time.work">Tempo indeterminato, part-time al 60%</dd>
+          <dt data-i18n="case.shows">Cosa vedi</dt><dd data-i18n="example.part_time.shows">Paga in proporzione, scatti di anzianità e quattordicesima</dd>
+        </dl>
+        <span class="case-go" data-i18n="case.go">Apri il caso →</span>
+      </a>
+      <a class="case-card" href="simulator.html?example=apprentice" data-example="apprentice">
+        <h3 data-i18n="example.apprentice.title">Apprendista al secondo anno</h3>
+        <dl>
+          <dt>CCNL</dt><dd class="case-ccnl">Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)</dd>
+          <dt data-i18n="case.level">Livello</dt><dd class="case-level">C1</dd>
+          <dt data-i18n="case.work">Rapporto</dt><dd data-i18n="example.apprentice.work">Apprendistato di 36 mesi, 12 già svolti</dd>
+          <dt data-i18n="case.shows">Cosa vedi</dt><dd data-i18n="example.apprentice.shows">Paga in percentuale e contributi ridotti</dd>
+        </dl>
+        <span class="case-go" data-i18n="case.go">Apri il caso →</span>
+      </a>
+      <a class="case-card" href="simulator.html?example=domestic" data-example="domestic">
+        <h3 data-i18n="example.domestic.title">Colf a ore</h3>
+        <dl>
+          <dt>CCNL</dt><dd class="case-ccnl">Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (non conviventi)</dd>
+          <dt data-i18n="case.level">Livello</dt><dd class="case-level">B</dd>
+          <dt data-i18n="case.work">Rapporto</dt><dd data-i18n="example.domestic.work">Tempo indeterminato, 25 ore a settimana su 40</dd>
+          <dt data-i18n="case.shows">Cosa vedi</dt><dd data-i18n="example.domestic.shows">Contributi a ore e nessuna IRPEF in busta</dd>
+        </dl>
+        <span class="case-go" data-i18n="case.go">Apri il caso →</span>
+      </a>
+    </div>
   </div>
 
   <section id="results" hidden>
