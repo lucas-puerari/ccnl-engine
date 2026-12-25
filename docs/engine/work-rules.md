@@ -200,6 +200,10 @@ Where the staff of one level has several normal weeks (`usual_levels` of
 `week_divisors`: FISM, 32 hours for the teachers and 35 for the educators),
 an hour priced without `full_time_weekly_hours` takes the CCNL divisor and
 raises the notice `full_time_week_default`, which does not block.
+A clause that leaves the longer week to the firm, up to a limit, is a `role_week`
+(Chimica affini PMI art. 16, role `discontinuo`, up to 48 hours): with the role and
+`full_time_weekly_hours` stated, the minimo, the scatti and the divisor follow the
+hours, and the overtime has the `long_week_overtime_bands`.
 
 A supplement band (`SupplementBand`) pays one work (`night`, `holiday`,
 `holiday_compensatory_rest`, `sunday`, `rest_day`, `day_shift`,
@@ -225,6 +229,12 @@ the CCNL counts the Sundays among the festive days and prints a row of their
 own for those hours (`sunday_apart` on the band), the run adds the
 provisional issue `sunday_night_paid_as_ordinary_night`, which names the
 kinds of `HolidayWorkEvent` to send instead.
+
+Where the night takes in the holiday, or the holiday the night, the CCNL has one
+rate for the hours, of kind `NIGHT_HOLIDAY` or `NIGHT_SUNDAY` (Federmeccanica art.
+7, "onnicomprensiva"; Chimica affini PMI art. 17, "la maggiore assorbe la
+minore"). State them in that event alone: a holiday event and a night event for
+the same hours are both paid, as the run does not know that they are the same.
 
 The 8 pilot CCNLs carry the data; each lists in its coverage note "HOURLY
 RATE AND SUPPLEMENTS" what is derived and what stays the caller's:

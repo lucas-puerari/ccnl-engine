@@ -61,7 +61,8 @@ def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
         and the dismissal of a fund with ``enrolment_twelfths``; zero for a
         worker hired in the year of a fund owed for the staff of the year
         before; one in the month a ``late_entry_whole`` fund first owes who
-        came after the month charged; zero all the year for such a fund when
+        came after the month charged, and at the end for who leaves before it
+        (``leaver_whole``); zero all the year for such a fund when
         ``Employment.funds_paid_this_year`` names it.
     """
     day = ctx.contract.tctx.competence
@@ -92,14 +93,15 @@ def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
 def _staff_share(
     fund: ContractualFund, ctx: RunContext, period: EmploymentPeriod, share: Decimal
 ) -> Decimal:
-    """Return the ``share`` of a fund charged whole, after a hiring in the year.
+    """Return the ``share`` of a fund charged whole, after a hiring or an end.
 
     Returns:
-        One in the month a ``late_entry_whole`` fund first owes; zero for who a
-        ``prior_year_staff`` fund leaves out.
+        One in the month a ``late_entry_whole`` fund first owes, or in that of
+        the end for a ``leaver_whole`` one; zero for who a ``prior_year_staff``
+        fund leaves out.
     """
     day = ctx.contract.tctx.competence
-    if _enters_late(fund, period, day):
+    if _enters_late(fund, period, day) or _leaves_before(fund, period, day):
         return Decimal(1)
     if fund.prior_year_staff and period.started_on.year == day.year:
         return Decimal(0)
@@ -123,3 +125,20 @@ def _enters_late(fund: ContractualFund, period: EmploymentPeriod, day: date) -> 
         return False
     charged = present(fund.charged_in_month).period_at(day)
     return charged is not None and 0 < present(charged.value) < entered.month
+
+
+def _leaves_before(fund: ContractualFund, period: EmploymentPeriod, day: date) -> bool:
+    """Return whether the employment ends in the month of ``day``, not yet charged.
+
+    Returns:
+        True when the end comes before the month of the year the fund is
+        charged in; never without ``leaver_whole``.  Who leaves in the prova is
+        not covered (:func:`~ccnl_engine.fund.health.coverage.rules.excluded`).
+    """
+    end = period.ended_on
+    if not fund.leaver_whole or end is None:
+        return False
+    if (end.year, end.month) != (day.year, day.month):
+        return False
+    charged = present(fund.charged_in_month).period_at(day)
+    return charged is not None and end.month < present(charged.value)

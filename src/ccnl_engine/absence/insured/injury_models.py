@@ -133,8 +133,7 @@ class InjuryRules(BaseModel):
             the minimum, the seniority and the individual increases alone.
         excluded: Codes of the elements ``carenza_rate`` and the bands leave out,
             after the first ``excluded_after_days`` from the injury.
-        integration_rate: Share of the pay the employer tops the INAIL
-            indemnity up to, ``None`` for no top-up.
+        integration_rate: Share of the pay the top-up reaches, ``None`` for none.
         average_pay: Whether that share is of INAIL's average daily pay.
         integration_bands: The top-up by day, in place of one
             ``integration_rate`` (DMO art. 172: 90% to the 20th day, then 100%).
@@ -142,22 +141,22 @@ class InjuryRules(BaseModel):
             ``everyone`` (Autoscuole art. 23 D: "Ai lavoratori non in prova"),
             ``apprentices`` (Federmeccanica annex, art. 10) or ``None``.
         apprentice_bands: An apprentice's ``integration_bands`` (art. 189: 80%, 90%).
+        apprentice_as_qualified: Whether an apprentice reaches the net treatment
+            of a qualified worker of the level (:mod:`.qualified`).
         seniority_bands: The ``integration_bands`` by the seniority on the
             injury day, in place of one set (Chimica art. 40 C: 3, 4 or 5
             months in full, then 5, 6 or 7 at half).
         net_basis: Whether the measures are of the net pay.
         advanced: Whether the employer advances the INAIL indemnity on the
             payslip (and claims it back from INAIL).
-        advanced_permanent_only: Whether it advances it to permanent
-            workers only.
+        advanced_permanent_only: Whether to permanent workers only.
         advanced_shares: The share it advances by day, in place of the whole.
         advanced_to_recovery: Whether it goes on advancing it after the last
             band, at ``0``, which else ends the advance too (Gomma art. 39,
             chiarimento 1: "L'azienda anticiperà ai lavoratori, anche se in
             prova, le indennità a carico dell'Inail").
-        not_fixed_term: Whether a fixed-term worker has the pay of the law
-            alone (Telecomunicazioni art. 37 c. 3: "assunto con contratto a
-            tempo indeterminato").
+        not_fixed_term: Whether a fixed-term worker has the pay of the law alone
+            (Telecomunicazioni art. 37: "contratto a tempo indeterminato").
         holiday: Target of a covered holiday during the injury, if any.
         hourly_integration: The daily treatment of an operaio paid by the
             hour, by coefficients of the hourly base, beside the top-up.
@@ -198,6 +197,7 @@ class InjuryRules(BaseModel):
     average_pay: bool = False
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
     apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()
+    apprentice_as_qualified: bool = False
     after_probation: Literal["everyone", "apprentices"] | None = None
     seniority_bands: tuple[InjurySeniorityBands, ...] = ()
     hourly_integration: HourlyInjuryIntegration | None = None
