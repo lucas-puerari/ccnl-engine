@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import (
@@ -107,7 +107,9 @@ def _left_out(
         A condition of the account for the leave taken beyond the accrual, a
         missing rule for a residual without a basis.
     """
-    quantity = f"{(abs(twelfths) / _TWELVE).quantize(_CENT)} {bucket.unit}"
+    quantity = (
+        f"{(abs(twelfths) / _TWELVE).quantize(_CENT, ROUND_HALF_UP)} {bucket.unit}"
+    )
     beyond = reason == TAKEN_BEYOND_ACCRUAL
     why = (
         "taken beyond the accrual, and no clause read lets the employer "

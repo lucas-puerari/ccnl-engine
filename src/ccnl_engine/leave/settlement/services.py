@@ -48,8 +48,6 @@ from ccnl_engine.pay_item.services import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
-
     from ccnl_engine.leave.balance.models import LeaveAccount
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.leave.types import LeaveBucket
@@ -145,20 +143,42 @@ def _posting(
     return item, entry, divisor
 
 
-def _reason(
-    residuals: Iterable[Decimal], *, exact: bool, paid: bool, recovered: bool | None
-) -> str:
-    """Return the reason of a settlement that ran.
+def _found(
+    account: LeaveAccount,
+    sound: dict[LeaveBucket, Decimal],
+    terms: SettlementTerms,
+    faults: dict[LeaveBucket, str],
+) -> tuple[CalculationStatus, str]:
+    """Return the status and the reason of a settlement that ran.
 
     Returns:
-        ``residual_leave_estimated`` when inexact, ``excess_leave_recovered``
-        or ``excess_leave_waived`` with ferie in excess, else paid or nothing.
+        Incomplete for the first of the ``faults``; provisional
+        (``residual_leave_estimated``) when inexact; else final:
+        ``excess_leave_recovered`` or ``excess_leave_waived`` with ferie in
+        excess, ``residual_leave_paid`` or ``no_residual_leave``.
     """
-    if not exact:
-        return "residual_leave_estimated"
-    if any(value < _ZERO for value in residuals):
-        return "excess_leave_recovered" if recovered else "excess_leave_waived"
-    return "residual_leave_paid" if paid else "no_residual_leave"
+    if faults:
+        return CalculationStatus.INCOMPLETE, next(iter(faults.values()))
+    if not all(b.exact for b in account.unsettled()):
+        return CalculationStatus.PROVISIONAL, "residual_leave_estimated"
+    if any(value < _ZERO for value in sound.values()):
+        waived = not terms.recover_excess
+        reason = "excess_leave_waived" if waived else "excess_leave_recovered"
+        return CalculationStatus.FINAL, reason
+    paid = any(value > _ZERO for value in sound.values())
+    return CalculationStatus.FINAL, (
+        "residual_leave_paid" if paid else "no_residual_leave"
+    )
+
+
+def _settled_but(account: LeaveAccount, faults: dict[LeaveBucket, str]) -> LeaveAccount:
+    """Return the account settled, the buckets of the ``faults`` left open.
+
+    Returns:
+        A new account.
+    """
+    paid = tuple(b for b in account.balances if b.bucket not in faults)
+    return account.with_balances(*replace(account, balances=paid).settled().balances)
 
 
 def _settled(
@@ -219,22 +239,11 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
     inputs["monthly_pay"] = terms.monthly_pay
     if terms.deadline is not None and terms.deadline.hourly_elements:
         inputs["hourly_pay_elements"] = terms.hourly_pay_elements or _ZERO
-    exact = all(b.exact for b in account.unsettled())
-    status = CalculationStatus.FINAL if exact else CalculationStatus.PROVISIONAL
-    found = _reason(
-        sound.values(), exact=exact, paid=bool(items), recovered=terms.recover_excess
-    )
-    decision = _decision(
-        terms,
-        CalculationStatus.INCOMPLETE if faults else status,
-        next(iter(faults.values()), found),
-        inputs,
-        None if faults and not items else total,
-    )
-    paid = tuple(b for b in account.balances if b.bucket not in faults)
-    settled = replace(account, balances=paid).settled()
+    status, reason = _found(account, sound, terms, faults)
+    amount = None if faults and not items else total
+    decision = _decision(terms, status, reason, inputs, amount)
     return LeaveSettlement(
-        account=account.with_balances(*settled.balances),
+        account=_settled_but(account, faults),
         decision=decision,
         items=tuple(items),
         entries=tuple(entries),
