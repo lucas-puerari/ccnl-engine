@@ -62,10 +62,12 @@ print("Full time:", gross())
 print("Half time:", gross(WeeklyHours(Decimal(20))))
 ```
 
-### Vertical and mixed part time
+### Hours of each day, vertical and mixed part time
 
 `Employment.work_pattern` states how the hours are spread, as a
-`WorkPattern`:
+`WorkPattern`. Hours on every day of the full-time week (five, unless
+`full_time_week_days` states six) are a horizontal part time; hours on fewer
+days, or `months`, are a vertical or mixed one:
 
 - `weekday_hours`: the hours of the seven days of the week, Monday first,
   e.g. 8 hours Monday to Wednesday. They must sum to `weekly_hours`, which

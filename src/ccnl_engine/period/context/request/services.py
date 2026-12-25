@@ -12,7 +12,6 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.named.rules import with_named_leaves
 from ccnl_engine.absence.named.validators import within_their_clause
 from ccnl_engine.apprenticeship.completion import contribution_contract, training_end
-from ccnl_engine.apprenticeship.net_cap.rules import capped_on_contributions
 from ccnl_engine.compensation.allowance.hourly import pay_hourly_allowances
 from ccnl_engine.compensation.change.rules import month_change
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
@@ -20,7 +19,6 @@ from ccnl_engine.compensation.hourly.services import upcoming_percentages
 from ccnl_engine.compensation.presence.rules import add_daily_presence
 from ccnl_engine.compensation.proration.services import run_proration
 from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
-from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.employment.category.rules import resolve_worker_category
 from ccnl_engine.employment.contract.types import Permanent
 from ccnl_engine.employment.full_time.rules import with_contract_full_time
@@ -43,8 +41,10 @@ from ccnl_engine.period.context.request.chain import (
     ratei_chain,
 )
 from ccnl_engine.period.context.request.month.services import month_chains
+from ccnl_engine.period.context.request.net_cap.services import net_capped
 from ccnl_engine.period.context.services import RunContext
 from ccnl_engine.period.payslip.services import resolve_payment
+from ccnl_engine.seniority.freeze.rules import frozen_training
 from ccnl_engine.variable_pay.reflection.services import absence_pay, run_month_pay
 from ccnl_engine.variable_pay.travel.agreed.services import month_pay
 from ccnl_engine.withholding.plan.services import (
@@ -53,11 +53,8 @@ from ccnl_engine.withholding.plan.services import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import (
-        ApprenticeshipScaling,
-        MonthlyPayChain,
-    )
-    from ccnl_engine.employment.category.models import WorkerCategory
+    from datetime import date
+
     from ccnl_engine.pay_item.policies import PolicyResolver
     from ccnl_engine.period.context.agreement.services import RunContract
     from ccnl_engine.period.ports import KnowledgeRepository
@@ -69,22 +66,42 @@ __all__ = ["build_context"]
 
 def _completed_request(
     request: PeriodCalculationRequest, contract: RunContract
-) -> tuple[PeriodCalculationRequest, Apprentice | None]:
+) -> tuple[PeriodCalculationRequest, RunContract, Apprentice | None]:
     """Convert completed training to qualified employment for all run stages.
 
     Returns:
-        The effective request and the original apprentice, if converted.
+        The effective request, the contract whose increments leave out the
+        training the CCNL does not count, and the original apprentice, if
+        converted.
     """
     apprentice = request.contract_type
     if not isinstance(apprentice, Apprentice):
-        return request, None
+        return request, contract, None
     hired_on = (
         request.employment_period.started_on if request.employment_period else None
     )
     end = training_end(contract.ccnl, contract.level, apprentice, hired_on)
+    contract = _with_training_frozen(contract, hired_on, end)
     if end is not None and contract.tctx.competence > end:
-        return replace(request, contract_type=Permanent()), apprentice
-    return request, None
+        return replace(request, contract_type=Permanent()), contract, apprentice
+    return request, contract, None
+
+
+def _with_training_frozen(
+    contract: RunContract, hired_on: date | None, end: date | None
+) -> RunContract:
+    """Leave the months of training that mature no increment out of them.
+
+    Returns:
+        ``contract`` with the rules of :func:`frozen_training`, or itself.
+    """
+    parameters = contract.ccnl.parameters
+    rules = frozen_training(parameters.seniority_increments, hired_on, end)
+    if rules is parameters.seniority_increments:
+        return contract
+    parameters = parameters.model_copy(update={"seniority_increments": rules})
+    ccnl = contract.ccnl.model_copy(update={"parameters": parameters})
+    return replace(contract, ccnl=ccnl)
 
 
 def _remember_completion(ctx: RunContext, completed: Apprentice | None) -> RunContext:
@@ -152,12 +169,14 @@ def build_context(
         ),
     )
     competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
-    request, completed = _completed_request(request, contract)
-    chain, apprenticeship = base_chain(request, contract, worker_category)
-    if apprenticeship is not None and contract.ccnl.parameters.apprentice_net_cap:
-        chain, apprenticeship = _net_capped(
-            request, contract, worker_category, chain, apprenticeship
-        )
+    request, contract, completed = _completed_request(request, contract)
+    chain, apprenticeship = net_capped(
+        request,
+        contract,
+        worker_category,
+        completed,
+        base_chain(request, contract, worker_category),
+    )
     full_time, _ = base_chain(request, contract, worker_category, part_time=False)
     settlements = run_settlements(request, contract.ccnl)
     payment = resolve_payment(request)
@@ -268,32 +287,4 @@ def build_context(
             ),
             completed,
         )
-    )
-
-
-def _net_capped(
-    request: PeriodCalculationRequest,
-    contract: RunContract,
-    worker_category: WorkerCategory | None,
-    chain: MonthlyPayChain,
-    scaling: ApprenticeshipScaling,
-) -> tuple[MonthlyPayChain, ApprenticeshipScaling]:
-    """Cap the apprentice's pay at the qualified worker's net on contributions.
-
-    Returns:
-        The chain and scaling of :func:`capped_on_contributions`, against the
-        chain of a permanent worker of the same level.
-    """
-    rules = contract.year_rules
-    qualified, _ = base_chain(
-        replace(request, contract_type=Permanent()), contract, worker_category
-    )
-    apprentice = resolve_rates(rules, request.contract_type, worker_category)
-    ordinary = resolve_rates(rules, Permanent(), worker_category)
-    return capped_on_contributions(
-        chain,
-        scaling,
-        qualified,
-        apprentice.employee_rate,
-        ordinary.employee_rate,
     )

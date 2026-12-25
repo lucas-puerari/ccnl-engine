@@ -47,9 +47,10 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[strutture_alberghiere-None-52]",
         "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_a_month_worked_in_part_gives_its_twenty_sixths",
-        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_the_leave_left_is_paid_at_the_end"
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[strutture_alberghiere-None-52]",
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_the_leave_left_is_paid_at_the_end",
+        "tests/knowledge/ccnl_engine/leave/test_tourism_suspended_ferie_text.py::test_each_suspended_day_takes_a_twenty_sixth[industria-turistica-federturismo]"
       ],
       "remediation": "Recheck the linked tests against art. 88 (2016 text, PDF p. 106) when the text changes"
     },
@@ -1887,15 +1888,16 @@
         "section": "Articolo 71"
       },
       "discriminant": "unpaid_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.leave_rules.permits.absences_by_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.leave_rules.permits.unpaid_days_unserved",
       "calculation": "paid_permits",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_no_permit_matures_without_a_right_to_the_pay[one-day]",
         "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_no_permit_matures_without_a_right_to_the_pay[five-days]",
         "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_no_permit_matures_without_a_right_to_the_pay[whole-month]",
         "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_no_permit_matures_without_a_right_to_the_pay[parental]"
       ],
-      "remediation": "The renewal (p. 24) keeps the maternity, the paternity and the parental leave in. A whole month without pay matures nothing, as the clause says. KNOWN LIMIT for part of a month: the absence is measured on the working days of the month, while the article measures a month worked in part in twenty-sixths: 8.254 hours instead of 8.333 for one day in April 2026; to be corrected. Recheck the linked tests against art. 71 (2016 text, PDF p. 98) when the text changes"
+      "remediation": "The renewal (p. 24) keeps the maternity, the paternity and the parental leave in. A day without pay takes a twenty-sixth, the measure of the article for a month worked in part. Recheck the linked tests against art. 71 (2016 text, PDF p. 98) when the text changes"
     },
     {
       "id": "paid_permits_yearly_schedule_128",
@@ -2876,6 +2878,23 @@
         "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_takes_nothing_from_the_extra_months[pubblici_esercizi]"
       ],
       "remediation": "Recheck the linked tests against arts. 116-117 (2016 text, PDF p. 123-124) when the text changes"
+    },
+    {
+      "id": "thirteenth_month_unpaid_periods",
+      "institute": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Art. 116; Art. 117"
+      },
+      "discriminant": "unpaid_periods",
+      "rule": "parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_tourism_unpaid_periods_text.py::test_each_day_without_pay_takes_a_twenty_sixth[industria-turistica-federturismo]"
+      ],
+      "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause when the text changes"
     },
     {
       "id": "training_fund_quadrifor",

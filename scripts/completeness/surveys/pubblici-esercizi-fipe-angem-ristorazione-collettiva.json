@@ -638,6 +638,17 @@
       ]
     },
     {
+      "id": "paid_leave",
+      "variant": "unpaid_absence",
+      "clause": "Articolo 114 comma 14",
+      "requirement_ids": [
+        "paid_leave_unpaid_absence"
+      ],
+      "text": 0,
+      "page": 95,
+      "quote": "non maturano per i periodi di assenza del lavoratore senza diritto alla"
+    },
+    {
       "id": "parental_leave",
       "variant": "hourly_and_nursing",
       "clause": "Articolo 201 commi 2-3",
@@ -1032,6 +1043,17 @@
       "requirement_ids": [
         "thirteenth_month_normal"
       ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Articolo 183 comma 3; Articolo 184 comma 5",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
+      ],
+      "text": 0,
+      "page": 128,
+      "quote": "saranno detratti i ratei relativi ai"
     },
     {
       "id": "training_fund",

@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
-from typing import Self
+from decimal import Decimal  # noqa: TC003
+from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.leave.deadline.models import PermitDeadline
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+from ccnl_engine.working_time.event_kinds import OvertimeKind  # noqa: TC001
 
 __all__ = ["OvertimeBank"]
 
@@ -36,6 +38,11 @@ class OvertimeBank(BaseModel):
             retribuzione al 31 dicembre dell'anno di maturazione").
         in_tfr: Whether the hours paid enter the TFR base, as the overtime
             of the CCNL does; ``None`` follows the policy of the pay item.
+        hours_credited: Hours one banked hour adds to the account, by kind of
+            overtime, for a CCNL that turns the premium into rest too (Pulizia
+            artigianato art. 28: "la traduzione in termini di quantità oraria
+            delle maggiorazioni", with "un'ulteriore quantità [...] pari al
+            5%": 1.3125 hours at 25%); a kind left out adds the hour alone.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -46,6 +53,9 @@ class OvertimeBank(BaseModel):
     carry_years: int = Field(default=0, ge=0, le=1)
     year_end_pay: bool = False
     in_tfr: bool | None = None
+    hours_credited: dict[OvertimeKind, Annotated[Decimal, Field(ge=1)]] = Field(
+        default_factory=dict
+    )
 
     @model_validator(mode="after")
     def _own_account_has_a_deadline(self) -> Self:

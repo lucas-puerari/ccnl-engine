@@ -18,6 +18,7 @@ from ccnl_engine.employment.contract.types import Permanent
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.period.context.request.chain import base_chain, with_change
+from ccnl_engine.period.context.request.net_cap.services import stretch_capped
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
@@ -64,23 +65,25 @@ def training_stretch(
     except InvalidInputError:
         return None
     qualified = replace(request, contract_type=Permanent())
-    pairs = [
-        tuple(
-            base_chain(terms, contract, worker_category, part_time=part_time)[0]
-            for terms in (request, qualified)
+    paid, whole = (
+        (
+            base_chain(request, contract, worker_category, part_time=part_time)[0],
+            base_chain(qualified, contract, worker_category, part_time=part_time)[0],
         )
         for part_time in (True, False)
-    ]
+    )
+    _, scaling = base_chain(request, contract, worker_category)
+    paid = stretch_capped(request, contract, worker_category, paid, scaling)
     month, full_time = (
         blended_segments(((before, shares[0]), (after, shares[1])))
-        for before, after in pairs
+        for before, after in (paid, whole)
     )
-    before, after = pairs[0]
+    before, after = paid
     return MonthChains(
         month,
         full_time,
         ((first, before), (segments[1].starts_on, after)),
-        pairs[1],
+        whole,
         segments,
     )
 
@@ -90,9 +93,15 @@ def training_end_in_month(
 ) -> date | None:
     """Return the last day of training of an apprentice when the month runs on.
 
+    An employment that ends with the training, or before it, has no day at the
+    level attained: "Durante il periodo di preavviso continua a trovare
+    applicazione la disciplina del contratto di apprendistato" (D.Lgs. 81/2015
+    art. 42 c. 4; in the same words Pulizia artigianato art. 58 point 15, 2022).
+
     Returns:
         The day the training ends, when it ends inside the month of a
-        regular or termination run before its last day; ``None`` otherwise.
+        regular or termination run before its last day and the employment goes
+        on after it; ``None`` otherwise.
     """
     apprentice = request.contract_type
     if not isinstance(apprentice, Apprentice) or kind not in {
@@ -103,9 +112,12 @@ def training_end_in_month(
     period = request.employment_period
     hired = None if period is None else period.started_on
     end = training_end(contract.ccnl, contract.level, apprentice, hired)
+    ended = None if period is None else period.ended_on
+    if end is None or (ended is not None and ended <= end):
+        return None
     first = contract.tctx.competence
     last = date(first.year, first.month, monthrange(first.year, first.month)[1])
-    return end if end is not None and first <= end < last else None
+    return end if first <= end < last else None
 
 
 def with_segments(

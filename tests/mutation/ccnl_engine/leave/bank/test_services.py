@@ -15,7 +15,7 @@ import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.event.facade import OvertimeEvent
+from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.bank.services import accrue_banked
 from ccnl_engine.leave.models import LeaveRules
@@ -45,6 +45,27 @@ def test_the_banked_hours_accrue_in_their_year() -> None:
     assert _accrued(account, 2026) == Decimal(2)
     assert _accrued(account, 2027) == Decimal(3)
     assert account.balance(LeaveBucket.ROL, 2026).exact
+
+
+def test_the_premium_turned_into_rest() -> None:
+    """Two weekday hours at 1.3125 and one night hour, whose kind is not listed."""
+    rules = _rules()
+    assert rules.banked_overtime is not None
+    bank = rules.banked_overtime.model_copy(
+        update={"hours_credited": {OvertimeKind.WEEKDAY: Decimal("1.3125")}}
+    )
+    account = accrue_banked(
+        LeaveAccount(),
+        rules.model_copy(update={"banked_overtime": bank}),
+        (
+            OvertimeEvent(date(2026, 3, 10), Decimal(2), banked=True),
+            OvertimeEvent(
+                date(2026, 3, 11), Decimal(1), kind=OvertimeKind.NIGHT, banked=True
+            ),
+        ),
+    )
+
+    assert _accrued(account, 2026) == Decimal("3.625")
 
 
 def test_no_bucket_keeps_the_account() -> None:

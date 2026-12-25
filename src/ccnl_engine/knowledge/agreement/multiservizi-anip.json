@@ -7987,7 +7987,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "3411e5e0fb01113d45d67a2509257dbef97d78be6f50011a043c79bcde089f97",
+    "source_hash": "4e32c3e477f3b59fb11530c1d107b54ccead5ba876b5b3688b2655deb9b0e0c3",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -8356,7 +8356,7 @@
             },
             "transformation": "The printed percentage is applied to the hourly tabellare plus contingenza; the monthly divisor is 173. The monthly pay holds the holidays not worked (art. 41), so the hours worked on one are paid on top of it, once, at the global hourly pay, as L. 260/1949 art. 5 c. 3 says too (\"la retribuzione per le ore di lavoro effettivamente prestate, con la maggiorazione per il lavoro festivo\"); the percentage is added to them."
           },
-          "hour_on_ccnl_base": true
+          "base_of_premium": true
         },
         {
           "code": "MS_NOTTURNO",
@@ -8487,7 +8487,7 @@
             },
             "transformation": "Night work on a holiday takes the holiday 50% alone, since the higher percentage absorbs the lower one (20% or 30% of night work); on the hourly tabellare plus contingenza, monthly divisor 173. The monthly pay holds the holidays not worked (art. 41), so the hours worked on one are paid on top of it, once, at the global hourly pay, as L. 260/1949 art. 5 c. 3 says too (\"la retribuzione per le ore di lavoro effettivamente prestate, con la maggiorazione per il lavoro festivo\"); the percentage is added to them."
           },
-          "hour_on_ccnl_base": true
+          "base_of_premium": true
         },
         {
           "code": "MS_NOTTURNO_FESTIVO_TURNO",
@@ -8532,7 +8532,7 @@
             },
             "transformation": "Night work on a holiday takes the holiday 50% alone, since the higher percentage absorbs the lower one (20% or 30% of night work); on the hourly tabellare plus contingenza, monthly divisor 173. The monthly pay holds the holidays not worked (art. 41), so the hours worked on one are paid on top of it, once, at the global hourly pay, as L. 260/1949 art. 5 c. 3 says too (\"la retribuzione per le ore di lavoro effettivamente prestate, con la maggiorazione per il lavoro festivo\"); the percentage is added to them."
           },
-          "hour_on_ccnl_base": true
+          "base_of_premium": true
         },
         {
           "code": "MS_RIPOSO_SPOSTATO",

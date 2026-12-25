@@ -90,8 +90,8 @@ def test_the_operai_days_double_for_acts_from_february_2026(
 @pytest.mark.parametrize(
     ("category", "amount", "days"),
     [
-        (WorkerCategory.OPERAIO, Decimal("629.86"), "12"),
-        (WorkerCategory.IMPIEGATO, Decimal("1574.64"), "28"),
+        (WorkerCategory.OPERAIO, Decimal("629.72"), "12"),
+        (WorkerCategory.IMPIEGATO, Decimal("1574.31"), "28"),
     ],
 )
 def test_level_4_follows_the_category(
@@ -99,7 +99,7 @@ def test_level_4_follows_the_category(
 ) -> None:
     """An impiegato d'ordine of level 4 has one month from the 16th.
 
-    ((1348.10 + 18.59) * 13 + 94.06 * 12) / 12 = 1574.64; * 12 / 30 = 629.86.
+    ((1348.10 + 18.59) * 13 + 93.73 * 12) / 12 = 1574.31; * 12 / 30 = 629.72.
     """
     assert _notice("4", category, date(2026, 2, 2))[:2] == (amount, days)
 
@@ -116,9 +116,9 @@ def test_level_4_without_the_category_asks_it() -> None:
 def test_level_3s_takes_the_months_of_art_49() -> None:
     """3S, up to 5 years: 1 1/2 months from 16 February, to 31 March.
 
-    ((1476.67 + 23.76) * 13 + 111.18 * 12) / 12 = 1736.6458; * 1.5 = 2604.97.
+    ((1476.67 + 23.76) * 13 + 109.86 * 12) / 12 = 1735.3258; * 1.5 = 2602.99.
     """
-    assert _notice("3S", None, date(2026, 2, 2))[:2] == (Decimal("2604.97"), "43")
+    assert _notice("3S", None, date(2026, 2, 2))[:2] == (Decimal("2602.99"), "43")
 
 
 def test_the_bundled_ladders_split_by_the_act_date() -> None:
