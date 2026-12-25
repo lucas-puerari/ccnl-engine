@@ -358,7 +358,7 @@
             ],
             "effective_from": "2027-07-01"
           },
-          "remediation": "Read the tables of July 2027 of the three sectors when the parties publish them: the minimi of every level and of the apprentices, and the EDR of each sector, with page and hash.",
+          "remediation": "Read the tables of July 2027 of the three sectors when the parties publish them: the minimi of every level and of the apprentices, and the EDR of each sector, with page and hash (issue 3041 of the repository).",
           "status": "awaiting_publication",
           "awaited": {
             "publication": "Tables of 1 July 2027 (minimi, IPO and EDR) of the sectors Fibre, Abrasivi, Lubrificanti and GPL of the CCNL B011, by Federchimica, Farmindustria, Filctem CGIL, Femca CISL and Uiltec UIL",
@@ -14962,7 +14962,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "4efe0e2cb23d56d8fab6b70f619dd933f5450fcfabf48a1076dd224985447cb8",
+    "source_hash": "bdc2fc75a3d0371fc3c60310560ca68c77138699f22149aad20f28814c7e0844",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
