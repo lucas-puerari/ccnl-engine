@@ -304,6 +304,7 @@ def test_the_cause_is_asked_when_it_decides() -> None:
     assert not missing(month=4, ended=left, cause=_RESIGNATION)
     assert not missing(month=3, ended=left)
     assert not missing(month=4)
+    assert not missing(month=4, ended=left, contract=FixedTerm())
     assert not missing(month=6, ended=date(2025, 6, 30))
     assert not missing(_una(paid_on_exit=True), month=4, ended=left)
     unstated = _request(month=4)

@@ -25,6 +25,7 @@ import pytest
 
 from ccnl_engine.inputs import (
     EmploymentPeriod,
+    FixedTerm,
     TerminationCause,
     WeeklyHours,
     WorkerCategory,
@@ -122,3 +123,10 @@ def test_an_exit_without_a_cause_asks_for_it() -> None:
     assert _una_tantum_facts(unstated) == {"ended_by"}
     stated = _run(month=4, period=_left(TerminationCause.RESIGNATION))
     assert _una_tantum_facts(stated) == set()
+
+
+def test_the_end_of_a_fixed_term_is_no_dismissal() -> None:
+    """It pays no balance, and no cause names it: none is asked."""
+    ended = _run(month=4, period=_left(None), contract_type=FixedTerm())
+    assert _paid(ended) == 0
+    assert _una_tantum_facts(ended) == set()

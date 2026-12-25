@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.apprenticeship.rules import apprentice_pay_level
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
-from ccnl_engine.employment.inputs import Apprentice
+from ccnl_engine.employment.inputs import Apprentice, FixedTerm
 from ccnl_engine.run.models import PayrollRun, RunKind
 
 if TYPE_CHECKING:
@@ -190,10 +190,13 @@ def exit_cause_missing(
     Returns:
         ``True`` in the run that pays the last month of an employment whose
         end is not stated, when ``una`` pays the installments still to come
-        for some ends only.
+        for some ends only.  A fixed term with no cause stated ends at its
+        term, which none of the causes is.
     """
     period = request.employment_period
     if not una.exit_causes or period is None or period.ended_on is None:
+        return False
+    if isinstance(request.contract_type, FixedTerm):
         return False
     run = date(request.period_id.year, request.period_id.month, 1)
     return (

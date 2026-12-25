@@ -8,7 +8,10 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.capability.rule.contribution.services import insured_group_rules
+from ccnl_engine.capability.rule.contribution.services import (
+    insured_group_rules,
+    sick_pay_supplement_rules,
+)
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.contribution.insured_group.models import with_insured_group
 from ccnl_engine.employment.inputs import Apprentice, Permanent
@@ -68,3 +71,65 @@ def test_the_others_read_neither(case: str) -> None:
         "no_levels": _ctx("A3", inps=rates, meta=meta),
     }[case]
     assert insured_group_rules(ctx, "inps/2026") == ()
+
+
+_REGIME = "pubblici_esercizi"
+
+
+def _regime_ctx(
+    regime: str | None = _REGIME,
+    *,
+    work: bool = True,
+    rules: bool = True,
+    inps: object = _INPS,
+    regimes: tuple[object, ...] = (),
+) -> RunContext:
+    sickness = SimpleNamespace(inps_regime=regime) if rules else None
+    ccnl = SimpleNamespace(
+        work_rules=SimpleNamespace(sickness_rules=sickness) if work else None
+    )
+    rates = SimpleNamespace(regimes=regimes)
+    return cast(
+        "RunContext",
+        SimpleNamespace(
+            contract=SimpleNamespace(ccnl=ccnl, year_rules=SimpleNamespace(inps=inps)),
+            repo=SimpleNamespace(load_sick_pay_rates=lambda: rates),
+        ),
+    )
+
+
+def _regime(name: str, *, additional: bool) -> SimpleNamespace:
+    return SimpleNamespace(id=name, additional_contribution=additional)
+
+
+def test_a_regime_reads_its_supplement() -> None:
+    """The record of the year, for a regime that owes one or is not listed."""
+    name = f"inps/2026:inps.sick_pay_supplements[{_REGIME}]"
+    record = _INPS.sick_pay_supplements[_REGIME].provenance
+    other = _regime("other", additional=False)
+    for regimes in ((), (other,), (other, _regime(_REGIME, additional=True))):
+        ctx = _regime_ctx(regimes=regimes)
+        assert sick_pay_supplement_rules(ctx, "inps/2026") == ((name, record),)
+
+
+def test_a_supplement_the_year_lacks_has_no_record() -> None:
+    """The rule is named without a source."""
+    assert sick_pay_supplement_rules(_regime_ctx("missing"), "inps/2026") == (
+        ("inps/2026:inps.sick_pay_supplements[missing]", None),
+    )
+
+
+@pytest.mark.parametrize(
+    "ctx",
+    [
+        _regime_ctx(None),
+        _regime_ctx(work=False),
+        _regime_ctx(rules=False),
+        _regime_ctx(inps=None),
+        _regime_ctx(regimes=(_regime(_REGIME, additional=False),)),
+    ],
+    ids=["no-regime", "no-work", "no-rules", "no-rates", "owes-none"],
+)
+def test_no_supplement_is_read(ctx: RunContext) -> None:
+    """No regime, no rates of the year, or a regime that owes none."""
+    assert sick_pay_supplement_rules(ctx, "inps/2026") == ()
