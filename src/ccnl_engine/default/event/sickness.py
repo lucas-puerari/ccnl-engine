@@ -100,6 +100,14 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown exemption: a short absence the CCNL could pay less has a "
         "missing_fact short_absence_exempt blocker and is paid unreduced",
     ),
+    "SicknessEpisode.during_notice": requires_fact(
+        "sickness",
+        "event.during_notice",
+        FactEnforcement.REPORTED,
+        "unknown whether the illness started while the notice was worked: the "
+        "ordinary sick pay, with a non-blocking sickness_during_notice_unstated "
+        "notice when the CCNL pays it apart and the employment ends",
+    ),
     "SicknessEpisode.has_dependants": requires_fact(
         "sickness",
         "event.has_dependants",

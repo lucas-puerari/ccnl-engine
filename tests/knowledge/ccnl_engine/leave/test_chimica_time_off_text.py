@@ -29,6 +29,7 @@ from ccnl_engine.inputs import (
     LeaveBalance,
     TerminationCause,
     WorkerCategory,
+    WorkPattern,
 )
 from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 from tests.knowledge.ccnl_engine.chimica_cases import CCNL, month
@@ -60,9 +61,11 @@ def _yearly(result: PeriodResult, bucket: LeaveBucket) -> Decimal:
         ("D1", None, "turno_3x7", 0, 0),
         ("D1", "fibre", "turno_semicontinuo", 76, 56),
         ("D1", "abrasivi", None, 64, 32),
+        ("D1", "abrasivi", "turno_semicontinuo", 64, 48),
         ("D", "lubrificanti", None, 68, 40),
         ("D", "lubrificanti", "turno_semicontinuo", 72, 40),
         ("D", "lubrificanti", "turno_3x7", 0, 0),
+        ("F", "lubrificanti", "turno_semicontinuo", 72, 40),
     ],
     ids=[
         "day",
@@ -70,9 +73,11 @@ def _yearly(result: PeriodResult, bucket: LeaveBucket) -> Decimal:
         "cycle",
         "fibre-semicontinuous",
         "abrasivi",
+        "abrasivi-semicontinuous",
         "lub-day",
         "lub-semicontinuous",
         "lub-cycle",
+        "lub-f-semicontinuous",
     ],
 )
 def test_the_permits_of_a_year(
@@ -96,6 +101,8 @@ def test_the_permits_of_a_year(
         ("D", "lubrificanti", date(2020, 1, 1), {}, 20),
         ("D", "lubrificanti", date(2016, 1, 1), {}, 23),
         ("D", "lubrificanti", date(2008, 1, 1), {}, 27),
+        ("F", "lubrificanti", date(2016, 1, 1), {}, 23),
+        ("F", "lubrificanti", date(2008, 1, 1), {}, 27),
         ("A1", None, date(1990, 8, 31), {"category": WorkerCategory.QUADRO}, 27),
         ("D1", None, date(1990, 8, 31), {"category": _OFFICE}, 27),
         (
@@ -122,6 +129,8 @@ def test_the_permits_of_a_year(
         "lub",
         "lub-past-ten",
         "lub-past-eighteen",
+        "lub-f-past-ten",
+        "lub-f-past-eighteen",
         "quadro-1990",
         "impiegato-1990",
         "qs-1990",
@@ -138,10 +147,27 @@ def test_the_ferie_of_a_year(
     assert _yearly(result, LeaveBucket.FERIE) == days
 
 
+@pytest.mark.parametrize(
+    ("number", "days", "hours"),
+    [pytest.param(6, 20, 108, id="worked"), pytest.param(8, 0, 0, id="not-worked")],
+)
+def test_a_part_time_by_months_matures_in_its_months(
+    number: int, days: int, hours: int
+) -> None:
+    """Art. 3 D 15 b) (p. 24): "riproporzionato"; work from January to June."""
+    pattern = WorkPattern(months=frozenset(range(1, 7)))
+    result = month(number, employment={"work_pattern": pattern})
+    permits = (LeaveBucket.ROL, LeaveBucket.EX_FESTIVITA)
+
+    assert _yearly(result, LeaveBucket.FERIE) == days
+    assert sum(_yearly(result, bucket) for bucket in permits) == hours
+
+
 def _leaving(
     taken: int,
     *,
     level: str = "D1",
+    sector: str | None = None,
     recover: bool | None = None,
     last: date = date(2026, 9, 30),
 ) -> PeriodResult:
@@ -173,7 +199,7 @@ def _leaving(
         period=period,
         opening=opening,
         employment={"level_code": level, "roles": frozenset()},
-        employer={"second_level_premium": True},
+        employer={"second_level_premium": True, "subsector": sector},
     )
 
 
@@ -192,6 +218,13 @@ def test_the_leave_left_at_the_end() -> None:
         "rol": Decimal("705.33"),
         "ex_festivita": Decimal("414.90"),
     }
+
+
+def test_the_day_of_the_abrasivi_is_eight_173ths() -> None:
+    """Art. 16 (p. 72), 1/173 an hour: 2,166.50 x 8 / 173 x 10 = 1,001.85."""
+    paid = _paid(_leaving(5, sector="abrasivi"))
+
+    assert paid["ferie"] == Decimal("1001.85")
 
 
 def test_the_day_of_a_quadro_has_the_ear() -> None:

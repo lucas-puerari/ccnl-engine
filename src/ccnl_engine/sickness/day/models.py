@@ -24,6 +24,7 @@ from ccnl_engine.sickness.cumulation.rules import (
     CumulativeTreatment,
     SicknessWorker,
 )
+from ccnl_engine.sickness.cumulation.vertical.rules import with_vertical_limits
 from ccnl_engine.sickness.cumulation.year.contract_length.rules import for_contract
 from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
 from ccnl_engine.sickness.day.episode_extension import full_from_first_day
@@ -134,6 +135,7 @@ class SickPayRules:
             return None
         if self.fixed_term:
             cumulation = cumulation.in_proportion(self.worker.contract_months)
+        cumulation = with_vertical_limits(cumulation, self.worker)
         return CumulativeTreatment(
             self.ccnl, cumulation, episode, history.earlier(episode), self.worker
         )

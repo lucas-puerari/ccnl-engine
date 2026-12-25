@@ -1,8 +1,7 @@
 """The window, the hospital stays and the caps of a cumulated comporto.
 
-The pieces of :class:`~ccnl_engine.sickness.cumulation.rules.CumulativeTreatment`
-that read :class:`~ccnl_engine.sickness.comporto.chain.ChainComporto` (ANIA
-artt. 44 and 46) and the fixed-term cap of the cumulation.
+The pieces of ``CumulativeTreatment`` that read ``ChainComporto`` (ANIA artt. 44
+and 46) and the fixed-term cap of the cumulation.
 """
 
 from __future__ import annotations
@@ -11,6 +10,8 @@ import math
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from ccnl_engine.sickness.cumulation.vertical.rules import counts_agreed_days
+from ccnl_engine.sickness.cumulation.year.vertical.rules import agreed_days
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 
 if TYPE_CHECKING:
@@ -24,6 +25,7 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
 
 __all__ = [
+    "DayCount",
     "capped",
     "chain_window_first",
     "counted_out",
@@ -67,15 +69,16 @@ def counter(cumulation: SicknessCumulation, worker: SicknessWorker) -> DayCount:
 
     Unionchimica art. 45 (chimica-concia): "giorni 215 lavorativi [...]
     nell'arco degli ultimi 1.095 giorni".  A working day is a day of the
-    worker's full-time week (Mondays to Fridays, to Saturdays on six days)
-    that is no national holiday; an unstated week counts Mondays to Fridays
-    (maintainer decision of 2026-12-07, general criterion: worker-favourable
-    reading, the fewer days counted).
+    worker's full-time week that is no national holiday; an unstated week
+    counts Mondays to Fridays (general criterion of 2026-12-07: the
+    worker-favourable reading, the fewer days counted).
 
     Returns:
-        The calendar days of an interval, or its working days for a
-        cumulation counted in working days.
+        The calendar days of an interval, or its working days for a cumulation
+        of them; for a vertical part time with its own limits, the agreed ones.
     """
+    if counts_agreed_days(cumulation, worker):
+        return lambda first, last: len(agreed_days(worker, first, last))
     if not cumulation.working_days:
         return _calendar
     week = worker.week_days or _SHORT_WEEK

@@ -61,6 +61,7 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.change.inputs import EmploymentChange
+from ccnl_engine.employment.duties.inputs import HigherDuties
 from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
 from ccnl_engine.employment.fact.inputs import (
     PublicEndOfService,
@@ -347,6 +348,10 @@ def _employment(contract: Contract) -> Employment:
         full_time_weekly_hours=WeeklyHours(Decimal(40)),
         full_time_week_days=5,
         rota=Rota.SIX_ONE_ONE,
+        higher_duties=(
+            HigherDuties("C4", date(2026, 3, 10), date(2026, 3, 20), True),
+            HigherDuties("C4", date(2026, 5, 4)),
+        ),
         work_pattern=WorkPattern(
             weekday_hours=(Decimal(6),) * 5 + (Decimal(0),) * 2,
             months=frozenset(range(1, 12)),
