@@ -97,9 +97,8 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         work_province: ISO 3166-2:IT province of work (``"IT-RG"``), ``None`` unknown.
         weekly_hours: Contracted weekly hours, positive: the INPS bracket of
             a domestic CCNL, the part time below ``full_time_weekly_hours``.
-        contributable_hours: Hours worked and paid subject to INPS
-            contributions (domestic CCNLs).  ``ordinary_hours_worked``: the
-            ordinary hours worked, for ``hourly_pay`` and Prevedi, by month in
+        contributable_hours: Hours worked and paid subject to INPS (domestic CCNLs);
+            ``ordinary_hours_worked`` for ``hourly_pay`` and Prevedi, by month in
             ``earlier_ordinary_hours``; ``paid_holiday_days`` the paid holidays.
         full_time_weekly_hours: Full-time weekly hours, at least ``weekly_hours``;
             ``full_time_week_days`` its days, 5 or 6; ``rota`` a guard's rota.
@@ -120,10 +119,9 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             those at the work site; ``None`` means the count is missing, not zero.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
         hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
-        commission: Fixed part and averages of a worker paid by commission;
-            ``agreed_diaria_*``, ``service_percentage_*``, ``holidays_as_permit``,
-            ``home_work``:
-            PeriodFacts.
+        commission: Averages of commissions; as ``agreed_diaria_*``, ``piecework_*``,
+            ``service_percentage_*``, ``holidays_as_permit``, ``home_work``: PeriodFacts.
+        days_without_commissions: Set by the run, never by a caller.
         category: Worker category declared on the employment; ``None`` takes the one
             the level fixes.  Required when the level's increments differ by it.
         withholding_schedule: Withholding slots of the tax year, one per payment, used
@@ -185,11 +183,13 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     paid_holiday_days: PaidHolidayDays | None = None
     hourly_pay_elements: Decimal | None = None
     commission: CommissionFacts | None = None
+    days_without_commissions: frozenset[date] = frozenset()
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
     shift_premium_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     home_work: HomeWorkFacts | None = None
+    piecework_hourly_average: Decimal | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None
     rota: Rota | None = None

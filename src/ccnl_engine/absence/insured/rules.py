@@ -26,7 +26,7 @@ the employer tops up to, not the indemnity.
 from __future__ import annotations
 
 import calendar
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -36,11 +36,14 @@ from ccnl_engine.absence.insured.maternity_base import (
     maternity_offset,
 )
 from ccnl_engine.absence.insured.maternity_holiday import holiday_top_up
-from ccnl_engine.absence.insured.maternity_variable import variable_target
+from ccnl_engine.absence.insured.maternity_variable import top_up, variable_target
 from ccnl_engine.compensation.proration.rules import payable_days
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.variable_pay.piecework.average.policies import profit_between
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from ccnl_engine.absence.insured.inputs import MaternityVariablePay
     from ccnl_engine.absence.insured.models import (
         MaternityRates,
@@ -75,6 +78,10 @@ class MonthPay:
             pay share of an agreed diaria, which no day of the absence is paid
             (Commercio, operatori di vendita art. 11).  Neither the deduction
             nor the insurer's base holds it.
+        piecework: Average piecework profit of each day away, which neither the
+            deduction nor the insurer's base holds.
+        tfr_share: ``agreed_share`` with the commissions a CCNL counts in the
+            TFR alone: what a suspension of art. 2120 c. 3 c.c. adds to its base.
         room: The most a leave the employer does not pay deducts, the other
             absences of the month considered; ``None`` without a limit.
         takes_rest: Whether that leave deducts all of ``room``: no day of the
@@ -86,6 +93,8 @@ class MonthPay:
     extra_months: int | Decimal
     employee_rate: Decimal
     agreed_share: Decimal = _ZERO
+    tfr_share: Decimal = _ZERO
+    piecework: Mapping[date, Decimal] = field(default_factory=dict)
     room: Decimal | None = None
     takes_rest: bool = False
 
@@ -147,10 +156,12 @@ class MonthPay:
         """Return the pay the CCNL treatment of ``first``-``last`` is of.
 
         Returns:
-            The pay :meth:`deducted` with the agreed share of its units.
+            The pay :meth:`deducted` with the agreed share of its units and the
+            average piecework of its days.
         """
         units, pay = self.deducted(first, last, off)
-        return pay + self.agreed_share * units / self.quota.divisor
+        profit = profit_between(self.piecework, first, last, off)
+        return pay + self.agreed_share * units / self.quota.divisor + profit
 
     def grossed(self, insurer: Decimal, *, net_basis: bool) -> Decimal:
         """Return the insurer share as the gross pay it stands for.
@@ -196,22 +207,6 @@ class InsuredPay:
 
 def _days(first: date, last: date) -> int:
     return max((last - first).days + 1, 0)
-
-
-def _top_up(gap: Decimal, covered: int, days: int) -> Decimal:
-    """Return the part of the month's ``gap`` the ``covered`` days take.
-
-    Args:
-        gap: What the month lacks to the CCNL target.
-        covered: Days of the month the top-up covers.
-        days: Days of the leave in the month.
-
-    Returns:
-        The amount to the cent, zero without covered days or without a gap.
-    """
-    if not covered:
-        return _ZERO
-    return money(max(gap, _ZERO) * Decimal(covered) / Decimal(days))
 
 
 def maternity_pay(
@@ -273,12 +268,12 @@ def maternity_pay(
     ):
         end = first_end
         covered = topped = _days(first, min(last, end))
-        integration = _top_up(rules.integration_rate * owed - offset, covered, days)
+        integration = top_up(rules.integration_rate * owed - offset, covered, days)
         if rules.next_integration_rate is not None:
             next_end = rules.next_integration_end(end)
             next_days = _days(max(first, end + timedelta(days=1)), min(last, next_end))
             topped += next_days
-            integration += _top_up(
+            integration += top_up(
                 rules.next_integration_rate * owed - offset, next_days, days
             )
     if rules is not None and rules.holiday is not None and days:

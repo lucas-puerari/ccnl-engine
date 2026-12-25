@@ -12,13 +12,9 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.commission.rules import with_commission
-from ccnl_engine.variable_pay.reflection.services import run_absence_tfr
 from ccnl_engine.variable_pay.shift_premium.rules import (
     SHIFT_PREMIUMS,
-    absence_shift_tfr,
     holds_shift_premiums,
     monthly_shift_average,
     thirteenth_shift_average,
@@ -31,7 +27,6 @@ from tests.knowledge.ccnl_engine.variable_pay import (
 
 if TYPE_CHECKING:
     from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
 _CCNL = load_ccnl("informatica-pmi-unimatica")
@@ -85,26 +80,6 @@ def test_the_month_holds_it() -> None:
     assert monthly_shift_average(_OTHER, _request(None)) == 0
 
 
-@pytest.mark.parametrize(
-    ("average", "first", "last", "expected"),
-    [
-        ("80.5", 9, 14, "15.48"),
-        ("80.5", 1, 30, "80.50"),
-        ("0", 1, 30, "0"),
-        (None, 1, 30, "0"),
-    ],
-)
-def test_the_tfr_of_the_days_away(
-    average: str | None, first: int, last: int, expected: str
-) -> None:
-    """80.50 over 26 for each of 9 to 13 June, the 14th a Sunday; a month is 26."""
-    request = _request(average)
-    request.events = (WorkInjuryEvent(date(2026, 6, first), date(2026, 6, last)),)  # type: ignore[misc]
-
-    assert absence_shift_tfr(_CCNL, request, date(2026, 6, 30)) == Decimal(expected)
-    assert absence_shift_tfr(_CCNL, request, date(2026, 7, 31)) == 0
-
-
 def test_the_allowance_of_the_average() -> None:
     """Its own code, whole for a part time and an apprentice; nothing for zero."""
     ((allowance, amount),) = with_shift_average(_CHAIN, Decimal(80)).allowances
@@ -147,17 +122,7 @@ def test_an_absence_pays_it(away: WorkEvent, more: str) -> None:
     text.test_an_absence_is_paid_on_the_average(away, more, IMPIEGATO)
 
 
-def test_the_tfr_of_the_absence_is_of_the_regular_run() -> None:
-    """An extra month with an absence of its month adds nothing for it."""
-    contract = SimpleNamespace(
-        ccnl=_CCNL, tctx=SimpleNamespace(competence=date(2026, 12, 31))
-    )
-    request = _request("80.5")
-    request.events = (WorkInjuryEvent(date(2026, 12, 1), date(2026, 12, 31)),)  # type: ignore[misc]
-
-    def tfr(kind: RunKind) -> Decimal:
-        ctx = SimpleNamespace(run_kind=kind, contract=contract, request=request)
-        return run_absence_tfr(cast("RunContext", ctx))
-
-    assert tfr(RunKind.REGULAR) == Decimal("80.50")
-    assert tfr(RunKind.THIRTEENTH) == 0
+@pytest.mark.parametrize(("away", "paid"), text.FIVE_DAYS)
+def test_five_days_away_enter_the_tfr_once(away: WorkEvent, paid: str) -> None:
+    """260 a month: 60.00 more in the base of the five absences."""
+    text.test_the_days_away_enter_the_tfr_base_once(away, paid, IMPIEGATO)

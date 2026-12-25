@@ -13,7 +13,8 @@ the TFR (art. 24 c. 4): the days do not suspend the accruals.  The days a
 CCNL adds after the statutory 90 are the employer's, paid back at its rate
 of the deduction (``absence_integration_item``: ordinary pay); under
 ``no_accrual`` the TFR base loses them.  The pay share
-of an agreed diaria is a line of its own, the employer's on every day.
+of an agreed diaria is a line of its own, the employer's on every day; whole, it
+enters the TFR base, as the fixed pay of the days that accrue does.
 
 The daily base holds the daily share of the extra months of the CCNL, as
 the maternity base of art. 23 c. 2 does, while the employer still pays the
@@ -26,6 +27,7 @@ a rule of its own, as ``MaternityRules.extra_month_share``.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -38,6 +40,7 @@ from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.absence.insured.violence.inputs import FEATURE
 from ccnl_engine.absence.insured.violence.rules import (
+    accrued_profit,
     agreed_pay,
     clause_pay,
     split_leave,
@@ -120,6 +123,10 @@ def _employer_pay(
     for share in own:
         if not share.hourly and share.employer != share.leave:
             total += deducted_days(pay, (share.day,))[1] * share.employer
+    # INPS pays the "voci fisse e continuative" (art. 24 c. 4); the days a CCNL adds
+    # are "retribuiti", no base named: on the ordinary pay, average piecework too.
+    for share in own:
+        total += pay.piecework.get(share.day, _ZERO) * share.employer / share.leave
     items = tuple(item for item in event.hours if item.day in {s.day for s in own})
     if items and isinstance(hourly, Decimal):
         total += sum((item.hours for item in items), _ZERO) * hourly
@@ -207,10 +214,15 @@ def _handle_gender_violence_leave(
         ),
         ctx,
     )
-    if rules is not None and rules.no_accrual:
-        lost = _employer_pay(
-            shares, event, terms.pay, _measure(shares, rules), ctx.hourly
-        )
+    accrues = rules is None or not rules.no_accrual
+    normal = replace(terms.pay, agreed_share=terms.pay.tfr_share)
+    effect.tfr_delta += money(
+        agreed_pay(shares, hours, normal, monthly_hours, Decimal(accrues))
+        + accrued_profit(shares, terms.pay.piecework, accrues=accrues)
+    )
+    if not accrues:
+        fixed = replace(terms.pay, piecework={})
+        lost = _employer_pay(shares, event, fixed, _measure(shares, rules), ctx.hourly)
         effect.tfr_delta -= money(money(lost) * (1 - terms.pay.outside_tfr))
     pay = InsuredPay(
         units + hour_units, deduction + hourly, indemnity, len(shares), own + diaria

@@ -62,11 +62,13 @@ from ccnl_engine import (
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.event.facade import BonusEvent
 from ccnl_engine.events import (
+    InpsSicknessBase,
     LeaveTakenEvent,
     NightShiftEvent,
     NoticeIndemnityEvent,
     OvertimeEvent,
     OvertimeKind,
+    PaternityLeaveEvent,
     SicknessEpisode,
     WorkInjuryEvent,
 )
@@ -146,6 +148,15 @@ def _run(
                 events=events, commission=CommissionFacts(**amounts) if stated else None
             ),
         )
+    )
+
+
+def _paternity(pay: str | None) -> PaternityLeaveEvent:
+    return PaternityLeaveEvent(
+        tuple(date(2026, 3, day) for day in range(2, 7)),
+        paternity_base_pay=None
+        if pay is None
+        else InpsSicknessBase(Decimal(pay), Decimal(0)),
     )
 
 
@@ -282,16 +293,52 @@ def test_the_ferie_of_an_operatore_di_vendita_read_the_twelve_months() -> None:
         ((_FERIE,), {"leave_amount": "150"}, "70.33"),
         ((_ILLNESS,), {"twelve_month_average": "400"}, "35.72"),
         ((_ILLNESS,), {"twelve_month_average": "800"}, "0"),
+        ((_paternity("2000"),), {"twelve_month_average": "400"}, "143.41"),
+        ((_paternity(None),), {"twelve_month_average": "400"}, "220.33"),
     ],
-    ids=["sales", "ferie", "sick-at-400", "sick-at-800"],
+    ids=[
+        "sales",
+        "ferie",
+        "sick-at-400",
+        "sick-at-800",
+        "paternity",
+        "paternity-no-base",
+    ],
 )
 def test_the_minimum_counts_the_commissions_of_the_days_off(
     events: tuple[WorkEvent, ...], stated: dict[str, str], minimum: str
 ) -> None:
-    """Art. 221: 100 of sales and the commissions of the absence, not twice."""
+    """Art. 221: 100 of sales and the commissions of the absence, not twice.
+
+    Five days of paternity leave are 400 x 5 / 26 = 76.92 of the 220.33, when INPS
+    pays them on the month before, commissions included; not when that pay is not
+    stated and the indemnity is computed on the fixed pay of the run.
+    """
     result = _run(_MARCH, _SALES, *events, stated={"fixed_part": "1000", **stated})
     assert _paid(result, "commission_guarantee") == Decimal(minimum)
     assert not _missing(result)
+
+
+def test_the_indemnity_of_the_paternity_holds_the_commissions() -> None:
+    """D.Lgs. 151/2001 artt. 29 and 23: 100% of the pay of the month before.
+
+    400 of commissions in February, with the twelfths of the two extra months, are
+    400 x 14 / 12 x 5 / 30 = 77.78 of indemnity, more than the 76.92 of the average:
+    the minimum of the month does not pay those days again.
+    """
+    indemnities = [
+        _paid(
+            _run(
+                _MARCH,
+                _SALES,
+                _paternity(pay),
+                stated={"fixed_part": "1000", "twelve_month_average": "400"},
+            ),
+            "_inps",
+        )
+        for pay in ("2000", "1600")
+    ]
+    assert indemnities[0] - indemnities[1] == Decimal("77.78")
 
 
 def test_a_worker_without_commissions_needs_no_average() -> None:

@@ -40,5 +40,8 @@ def with_commission_pay(
         month_commissions(request),
         hourly_ratio(request.weekly_hours, request.full_time_weekly_hours),
         regular=request.run is None or request.run.run_kind == "regular",
-        paid_absences=paid_absence_commission(ccnl, request, as_of),
+        paid_absences=paid_absence_commission(
+            ccnl, request, as_of, request.days_without_commissions
+        ),
+        suspensions=paid_absence_commission(ccnl, request, as_of),
     )

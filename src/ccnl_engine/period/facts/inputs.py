@@ -105,6 +105,14 @@ class PeriodFacts:
             the piecework tariffs (Comunicazione art. 54, role
             ``lavorante_a_domicilio``): it takes the place of the monthly pay.
             ``None`` is unknown: the run then has a ``missing_fact`` blocker.
+        piecework_hourly_average: Average hourly profit (utile di cottimo) over
+            the paga base of the quarter before, of a worker paid by piecework
+            (Federmeccanica, Confapi).  The engine pays it in the CCNL pay of
+            sickness, injury and maternity and puts it in the TFR base of the
+            protected absences.  The same average as
+            ``PieceworkEvent.average_profit`` with the guarantee ``"average"``,
+            which the two must agree on.  Zero for none; ``None`` is unknown:
+            those runs pay none, with a notice.
         hourly_pay_elements: Sum of additional hourly remuneration elements
             applicable to contractual hourly pay, excluding monthly elements
             already in monthly pay: the permits paid at their deadline, and
@@ -174,6 +182,7 @@ class PeriodFacts:
     shift_premium_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     home_work: HomeWorkFacts | None = None
+    piecework_hourly_average: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
     holidays_as_permit: tuple[str, ...] = ()
@@ -225,6 +234,7 @@ class PeriodFacts:
             "agreed_diaria_days",
             "shift_premium_average",
             "service_percentage_pay",
+            "piecework_hourly_average",
         ):
             require_decimal(
                 getattr(self, name),

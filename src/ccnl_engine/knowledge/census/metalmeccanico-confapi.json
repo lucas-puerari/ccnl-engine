@@ -1799,6 +1799,30 @@
       "remediation": "Recheck 10% up to half of the hours of the year."
     },
     {
+      "id": "piecework_average_in_absences",
+      "institute": "piecework",
+      "variant": "average_in_absences",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 54, p. 133, art. 55, p. 138 and art. 57, p. 140"
+      },
+      "discriminant": "PeriodFacts.piecework_hourly_average",
+      "rule": "work_rules.piecework",
+      "calculation": "sickness, injury, maternity, tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_follows_the_rate_of_the_band[metalmeccanico-confapi-0]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[injury-month-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[maternity-month-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[maternity-week-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[paternity-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[sickness-month-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[sickness-week-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[violence-metalmeccanico-confapi]"
+      ],
+      "remediation": "Recheck that the pay of the absences is still what the worker 'avrebbe percepito se avesse lavorato', and the window of the average in the ferie."
+    },
+    {
       "id": "piecework_chain_line",
       "institute": "piecework",
       "variant": "chain_line",

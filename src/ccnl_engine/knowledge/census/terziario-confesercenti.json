@@ -2817,7 +2817,23 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_days_the_institutes_pay_count_whole[injury]",
         "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_days_the_institutes_pay_count_whole[paternity]",
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_days_the_institutes_pay_count_whole[sickness]"
+        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_days_the_institutes_pay_count_whole[sickness]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-month-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-week-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-month-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-week-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[paternity-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-month-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-week-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[violence-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-month-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-week-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-month-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-week-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[paternity-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-month-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-week-terziario-confesercenti]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[violence-terziario-confesercenti]"
       ],
       "remediation": "Recheck the linked tests against art. 253 when the text changes."
     },

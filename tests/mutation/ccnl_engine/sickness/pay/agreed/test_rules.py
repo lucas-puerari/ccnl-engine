@@ -26,7 +26,10 @@ _HALF = Decimal("0.5")
 
 
 def _rules(
-    probation_until: date | None = None, *, episode: SicknessEpisode = _EPISODE
+    probation_until: date | None = None,
+    *,
+    episode: SicknessEpisode = _EPISODE,
+    lost_days: int = 3,
 ) -> SickPayRules:
     """Return rules whose treatment pays 0.5 on day 4, 5 March, alone.
 
@@ -46,8 +49,18 @@ def _rules(
         SimpleNamespace(
             treatment=treatment,
             worker=SimpleNamespace(probation_until=probation_until),
+            pay_share=Decimal(1),
+            inps_cover=True,
+            inps=SimpleNamespace(band_rate=lambda _index: Decimal("0.2")),
             ccnl=SimpleNamespace(
-                after_probation=True, hospital_employer_share=None, entitlement=None
+                after_probation=True,
+                hospital_employer_share=None,
+                entitlement=None,
+                owed=SimpleNamespace(
+                    missed_check_days=lost_days,
+                    missed_check_share=Decimal("0.4"),
+                    excluded_after_days=0,
+                ),
             ),
         ),
     )
@@ -112,3 +125,48 @@ def test_an_illness_inps_denies_pays_the_share_at_the_whole_rate() -> None:
 
     assert ccnl_rate(segment, denied, rules, terms) == _HALF
     assert paid.quantize(Decimal("0.0001")) == Decimal(225)
+
+
+def test_the_piecework_is_of_the_days_of_the_segment() -> None:
+    """Half of 300.00 and of the 12.00 and 8.00 from the 5th to the 10th: 160.00."""
+    profit = {
+        date(2026, 3, 4): Decimal(99),
+        _FIRST: Decimal(12),
+        date(2026, 3, 10): Decimal(8),
+        date(2026, 3, 11): Decimal(99),
+    }
+    terms = SicknessTerms(piecework=profit)
+    paid = treatment_pay(
+        _segment(), _EPISODE, _rules(), terms, Decimal(300), Decimal(1)
+    )
+
+    assert paid == Decimal(160)
+
+
+@pytest.mark.parametrize(
+    ("kind", "lost_days", "probation", "paid"),
+    [
+        (SickDayKind.INDEMNIFIED, 3, None, "120.00"),
+        (SickDayKind.INDEMNIFIED, 4, None, "60.00"),
+        (SickDayKind.INDEMNIFIED, 3, date(2026, 3, 5), "0"),
+        (SickDayKind.CARENZA, 3, None, "80.0"),
+    ],
+    ids=["later-days", "first-days", "probation", "waiting"],
+)
+def test_a_missed_check_takes_the_employer_part(
+    kind: SickDayKind, lost_days: int, probation: date | None, paid: str
+) -> None:
+    """INPS pays 0.2 of the 0.5 on the fixed pay and nothing on the average.
+
+    0.6 of the employer's part is kept: 300 x (0.2 + 0.3 x 0.6) = 114.00 and
+    20 x 0.5 x 0.6 = 6.00; on the days the clause pays nothing for 300 x 0.2 = 60.00.
+    A waiting day has the rate of the segment, 0.25, with the loss in it: 80.00.
+    """
+    missed = replace(_EPISODE, missed_check_on=date(2026, 3, 3))
+    segment = _segment(kind, "0.25" if kind is SickDayKind.CARENZA else "0.2", "0.2")
+    terms = SicknessTerms(piecework={_FIRST: Decimal(20)})
+    rules = _rules(probation, episode=missed, lost_days=lost_days)
+
+    assert treatment_pay(
+        segment, missed, rules, terms, Decimal(300), Decimal(1)
+    ) == Decimal(paid)

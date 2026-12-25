@@ -73,6 +73,7 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("shift_premium_average", request.shift_premium_average, Decimal, True),
         ("service_percentage_pay", request.service_percentage_pay, Decimal, True),
         ("home_work", request.home_work, HomeWorkFacts, True),
+        ("piecework_hourly_average", request.piecework_hourly_average, Decimal, True),
         ("full_time_weekly_hours", request.full_time_weekly_hours, WeeklyHours, True),
         ("work_pattern", request.work_pattern, WorkPattern, True),
         ("weekly_rest_day", request.weekly_rest_day, Weekday, False),

@@ -21,6 +21,7 @@ from dataclasses import replace
 from functools import cache
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.commission.services import days_without_commissions
 from ccnl_engine.assurance.policies import EngineMode
 from ccnl_engine.compensation.board.price.services import board_due
 from ccnl_engine.pay_item.loaders import load_policy_resolver
@@ -92,6 +93,10 @@ def calculate_period(
     """
     request = with_domicile_region(request, repo)
     ctx = build_context(request, repo, resolver)
+    left_out = days_without_commissions(ctx)
+    if left_out:
+        request = replace(request, days_without_commissions=left_out)
+        ctx = build_context(request, repo, resolver)
     events = run_events(ctx)
     pay = ctx.monthly_gross + events.totals.inps_base
     check_excess_leave_within_pay(events.items, pay)

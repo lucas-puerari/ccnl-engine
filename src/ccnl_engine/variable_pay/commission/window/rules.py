@@ -16,6 +16,7 @@ from ccnl_engine.variable_pay.inputs import BonusEvent
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.period.requests import PeriodCalculationRequest
+    from ccnl_engine.variable_pay.commission.models import CommissionLevels
 
 __all__ = [
     "Window",
@@ -24,6 +25,7 @@ __all__ = [
     "field_of",
     "month_commissions",
     "reads_average_only",
+    "suspension_average",
     "window_amount",
 ]
 
@@ -88,6 +90,21 @@ def commission_worker(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
     )
 
 
+def _levels(ccnl: CCNL, request: PeriodCalculationRequest) -> CommissionLevels | None:
+    """Return the clause on the levels paid by commission the worker is of.
+
+    Returns:
+        ``None`` at another level or without the role the clause names.
+    """
+    rules = ccnl.work_rules
+    levels = None if rules is None else rules.commission_levels
+    if levels is None or request.level_code not in levels.levels:
+        return None
+    if levels.role is not None and levels.role not in (request.roles or frozenset()):
+        return None
+    return levels
+
+
 def _by_role(ccnl: CCNL, request: PeriodCalculationRequest, window: Window) -> bool:
     """Return whether ``commission_levels`` gives the window to the worker.
 
@@ -95,13 +112,26 @@ def _by_role(ccnl: CCNL, request: PeriodCalculationRequest, window: Window) -> b
         ``True`` for an extra month the CCNL names, at a level and in a role
         paid by commission.
     """
-    rules = ccnl.work_rules
-    levels = None if rules is None else rules.commission_levels
-    if levels is None or request.level_code not in levels.levels:
-        return False
-    if levels.role is not None and levels.role not in (request.roles or frozenset()):
-        return False
-    return window.name.lower() in levels.runs
+    levels = _levels(ccnl, request)
+    return levels is not None and window.name.lower() in levels.runs
+
+
+def suspension_average(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal | None:
+    """Return the commissions the TFR of a suspension of art. 2110 c.c. holds.
+
+    Art. 2120 c. 3 c.c. takes the pay of the normal work, whatever the CCNL pays
+    in the absence (Alimentaristi cooperative art. 57: "provvigioni [...] di
+    carattere non occasionale per VV.PP.", "anche nei casi delle assenze dal lavoro
+    previste dal 3° comma dell'art. 2120 C.C.").
+
+    Returns:
+        The stated monthly average, ``None`` when it is not stated, zero for a
+        worker not paid by commission.
+    """
+    if not commission_worker(ccnl, request) and _levels(ccnl, request) is None:
+        return _ZERO
+    facts = request.commission
+    return None if facts is None else facts.twelve_month_average
 
 
 def field_of(

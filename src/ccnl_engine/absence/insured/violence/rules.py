@@ -24,6 +24,7 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.window.rules import day_after_months
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from datetime import date
 
     from ccnl_engine.absence.insured.hours.inputs import LeaveHours
@@ -33,6 +34,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "DayShare",
+    "accrued_profit",
     "agreed_pay",
     "clause_pay",
     "split_leave",
@@ -171,7 +173,7 @@ def clause_pay(pay: MonthPay, rules: GenderViolenceRules) -> MonthPay:
     if not rules.of_minimum:
         return pay
     chain = replace(pay.chain, seniority=_ZERO, allowances=())
-    return replace(pay, chain=chain, agreed_share=_ZERO)
+    return replace(pay, chain=chain, agreed_share=_ZERO, piecework={})
 
 
 def agreed_pay(
@@ -205,6 +207,30 @@ def agreed_pay(
         )
         month += part * (share.inps + share.employer * employer_rate) / share.leave
     return pay.agreed_share * min(month, Decimal(1))
+
+
+def accrued_profit(
+    shares: tuple[DayShare, ...], profit: Mapping[date, Decimal], *, accrues: bool
+) -> Decimal:
+    """Return the average piecework of the days of the leave, for the TFR base.
+
+    Args:
+        shares: The days of leave of the month.
+        profit: The average piecework of each day.
+        accrues: Whether the days the employer pays accrue the TFR.
+
+    Returns:
+        The profit of the days, only the part INPS pays of each when the others
+        accrue nothing; unrounded.
+    """
+    return sum(
+        (
+            profit.get(share.day, _ZERO)
+            * ((share.leave if accrues else share.inps) / share.leave)
+            for share in shares
+        ),
+        _ZERO,
+    )
 
 
 def unaccrued_leave(

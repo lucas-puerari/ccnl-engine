@@ -20,6 +20,7 @@ from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
 from ccnl_engine.sickness.services import sickness_terms
+from ccnl_engine.variable_pay.reflection.services import suspension_share
 
 if TYPE_CHECKING:
     from datetime import date
@@ -28,9 +29,7 @@ if TYPE_CHECKING:
         InsuredAbsenceRates,
         InsuredAbsenceRules,
     )
-    from ccnl_engine.absence.insured.parental.hourly.models import (
-        ParentalHourlyClause,
-    )
+    from ccnl_engine.absence.insured.parental.hourly.models import ParentalHourlyClause
     from ccnl_engine.absence.insured.public.rules import PublicPayer
     from ccnl_engine.absence.insured.weather.services import WeatherTerms
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
@@ -215,6 +214,8 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             extra_months=months - _MONTHS,
             employee_rate=sick.employee_rate,
             agreed_share=sick.agreed_share,
+            tfr_share=suspension_share(ctx),
+            piecework=sick.piecework,
         )
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     record = None

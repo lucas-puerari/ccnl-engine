@@ -447,6 +447,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
         "honoured by the non-blocking agreed_diaria_average_unknown notice, not "
         "a blocker; test_diaria_issue shows the notice"
     ),
+    "PeriodFacts.piecework_hourly_average": (
+        "honoured by the non-blocking piecework_hourly_average_unknown notice, not "
+        "a blocker; test_piecework_absence_text shows the notice"
+    ),
     "PeriodFacts.agreed_diaria_days": (
         "honoured by the non-blocking agreed_diaria_days_unknown notice, not a "
         "blocker; test_diaria_issue shows the notice"
