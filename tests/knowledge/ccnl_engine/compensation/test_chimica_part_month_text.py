@@ -49,6 +49,7 @@ from ccnl_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,
+    WeeklyHours,
 )
 from tests.knowledge.ccnl_engine.chimica_cases import CCNL, HIRED, month
 from tests.knowledge.ccnl_engine.turismo_cases import amount
@@ -99,6 +100,44 @@ def test_a_hire_and_an_absence_of_one_month_count_together(
     days = [d for n in range(16, 32) if (d := date(2026, 7, n)).weekday() < 5]
     away = tuple(AbsenceEvent(d, Decimal(8), no_pay_due=True) for d in days[:absent])
     result = month(7, hired=date(2026, 7, 16), events=away)
+    withheld = sum(
+        (i.amount for i in result.pay_items if i.kind == "absence_deduction"),
+        Decimal(0),
+    )
+
+    assert result.period_gross - withheld == Decimal(left)
+
+
+@pytest.mark.parametrize(
+    ("absent", "left"),
+    [
+        pytest.param(0, "601.61", id="none-away"),
+        pytest.param(1, "601.61", id="one-day"),
+        pytest.param(5, "387.24", id="five-days"),
+        pytest.param(11, "55.32", id="one-worked"),
+        pytest.param(12, "0.00", id="none-worked"),
+    ],
+)
+def test_a_part_timer_hired_inside_the_month_and_away(absent: int, left: str) -> None:
+    """20 hours of 40, hired 16 July, away days of 4 hours: half of the above.
+
+    1,210.13 a month, 13.83 an hour on 87.5: the 11 weekdays before the hire
+    are 44 hours, 43.5 x 1,210.13 / 87.5 = 601.61.  One day away leaves 44
+    hours worked, over those 43.5; five leave 28 hours, 387.24; eleven leave
+    4, 55.32.
+    """
+    days = [d for n in range(16, 32) if (d := date(2026, 7, n)).weekday() < 5]
+    result = month(
+        7,
+        hired=date(2026, 7, 16),
+        events=tuple(
+            AbsenceEvent(d, Decimal(4), no_pay_due=True) for d in days[:absent]
+        ),
+        employment={
+            "weekly_hours": WeeklyHours(Decimal(20)),
+            "full_time_weekly_hours": WeeklyHours(Decimal(40)),
+        },
+    )
     withheld = sum(
         (i.amount for i in result.pay_items if i.kind == "absence_deduction"),
         Decimal(0),

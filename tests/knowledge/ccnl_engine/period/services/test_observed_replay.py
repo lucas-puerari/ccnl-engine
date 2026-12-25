@@ -259,6 +259,7 @@ def _field(annotation: str, value: object) -> object:
         "Decimal": lambda v: Decimal(str(v)),
         "int": int,
         "bool": bool,
+        "str": str,
         "OvertimeKind": OvertimeKind,
         "StandbyKind": StandbyKind,
         "PeriodId": lambda v: PeriodId(year=int(v[:4]), month=int(v[5:7])),

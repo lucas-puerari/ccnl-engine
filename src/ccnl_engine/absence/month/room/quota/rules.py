@@ -16,22 +16,19 @@ if TYPE_CHECKING:
 
     from ccnl_engine.absence.insured.rules import MonthPay
     from ccnl_engine.absence.month.room.models import StretchQuota
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["changed_limit", "day_quota"]
 
 _ZERO = Decimal(0)
 
 
-def day_quota(pay: MonthPay, terms: HourlyTerms) -> Decimal:
+def day_quota(pay: MonthPay) -> Decimal:
     """Return the pay of a day worked.
 
     Returns:
-        The daily quota, the hours of a day for a CCNL that deducts by the hour;
-        0 there for a part-time worker, whose day has other hours.
+        The daily quota, the hours of a day for a CCNL that deducts by the hour:
+        the pay of a part-timer has them at his ratio.
     """
-    if pay.quota.daily_hours is not None and terms.part_time:
-        return _ZERO
     return pay.monthly / pay.quota.divisor * (pay.quota.daily_hours or 1)
 
 

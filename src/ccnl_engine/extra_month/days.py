@@ -4,14 +4,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, timedelta
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
 
-__all__ = ["PlanAccrualDays", "absence_days", "week_days"]
+__all__ = ["PlanAccrualDays", "absence_days", "twenty_sixths", "week_days"]
+
+_TWENTY_SIX = Decimal(26)
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,3 +69,30 @@ def week_days(
     """
     days = absence_days(first, last) - excluded
     return sum(1 for d in days if d.weekday() < per_week)
+
+
+def twenty_sixths(
+    first: date, last: date, length: int, excluded: frozenset[date], *, deducted: bool
+) -> Decimal:
+    """Return the share of a rateo a month served in part accrues in 26ths.
+
+    Args:
+        first: First day employed in the month.
+        last: Last day employed in the month.
+        length: Calendar days of the month.
+        excluded: Days that accrue nothing.
+        deducted: Each day from Monday to Saturday absent takes a
+            twenty-sixth off, whatever the working days of the month.
+
+    Returns:
+        The days from Monday to Saturday served over 26, at most one; when
+        ``deducted`` those employed (one for the whole month) less those
+        absent, so a day of February costs as one of July.
+    """
+    served = week_days(first, last, excluded)
+    if not deducted:
+        return min(served / _TWENTY_SIX, Decimal(1))
+    employed = week_days(first, last, frozenset())
+    whole = (last - first).days + 1 == length
+    share = Decimal(1) if whole else min(employed / _TWENTY_SIX, Decimal(1))
+    return max(share - (employed - served) / _TWENTY_SIX, Decimal(0))

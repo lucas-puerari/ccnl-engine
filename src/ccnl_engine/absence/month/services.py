@@ -12,16 +12,10 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted, touched
+from ccnl_engine.absence.insured.public.child.rules import other_absence
+from ccnl_engine.absence.month.limit.services import month_limit
 from ccnl_engine.absence.month.models import MonthDeduction
-from ccnl_engine.absence.month.policies import (
-    day_quota,
-    days_out,
-    five_day_notice,
-    hours_left,
-    quota_pay,
-)
+from ccnl_engine.absence.month.policies import five_day_notice
 from ccnl_engine.absence.month.room.rules import held_days
 from ccnl_engine.absence.month.rules import (
     month_in_kind,
@@ -33,27 +27,26 @@ from ccnl_engine.absence.month.rules import (
     span_days,
     whole_month_pay,
 )
+from ccnl_engine.absence.part_time.hours.rules import hours_notices
 from ccnl_engine.absence.part_time.rules import absence_notices
 from ccnl_engine.absence.policies import (
     RULE_PATH,
     absence_decision,
-    day_base,
     paid_share_of,
     resolve_absence,
     unpaid_part,
     verified_rules,
 )
-from ccnl_engine.decision.models import (
-    CalculationDecision,
-    CalculationStatus,
-)
+from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.types import present
+from ccnl_engine.working_time.hourly.components import SENIORITY
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import date
 
+    from ccnl_engine.absence.policies import AbsenceQuota
     from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
@@ -109,6 +102,22 @@ def _whole_month(
     }
 
 
+def _quota_pay(quota: AbsenceQuota, terms: HourlyTerms) -> Decimal:
+    """Return the pay of the run the quotas of the CCNL divide.
+
+    The quota base can leave out an allowance the month pays (Logistica
+    maneggio denaro), which then pays no day worked, or count a benefit in
+    kind (the board of a live-in domestic worker), which is no cash.
+
+    Returns:
+        The elements of the quota base in the pay chain of the run.
+    """
+    chain = present(terms.pay_chain)
+    codes = {code for code, _ in quota.base.components}
+    paid = sum((v for a, v in chain.allowances if a.code in codes), chain.base)
+    return paid + (chain.seniority if SENIORITY in codes else _ZERO)
+
+
 def _by_quota(
     derived: _Derived,
     terms: HourlyTerms,
@@ -126,55 +135,41 @@ def _by_quota(
     rules = verified_rules(terms, first)
     if isinstance(rules, str):  # pragma: no cover - resolve_absence rejected it
         return {}
-    method = rules.daily_divisor_method
-    week = terms.full_time_week_days
-    left: Decimal | int = payable(set(month) - absent, method, week)
-    worked: Decimal | int = payable(
-        set(month) - touched(derived.values(), absent, month), method, week
-    )
-    one = next(iter(quotas.values()))
-    divided = quota_pay(one, terms)
+    # A strike can divide less than the other absences: the month pays them all.
+    widest = max(quotas, key=lambda i: _quota_pay(quotas[i], terms))
+    divided = _quota_pay(quotas[widest], terms)
     amounts = tuple(
         money(q.amount * (1 - paid_share_of(derived[i], terms)))
         for i, q in quotas.items()
     )
-    hours = hours_deducted(derived.values(), amounts)
-    if method is DailyDivisorMethod.BY_HOURLY:
-        others = absent - {day for event in derived.values() for day in event.days}
-        full = payable(set(month) - others, method, week)
-        left = worked = hours_left(full, derived.values(), present(rules.daily_hours))
-        hours = _ZERO
-    most = MonthLimit(
-        pay=divided,
-        quota=day_quota(
-            day_base(first, terms, rules),
-            rules,
-            terms,
-            first,
-            in_days=any(e.working_days is not None for e in derived.values()),
-        ),
-        month=payable(month, method, week),
-        left=left,
-        worked=worked,
-        hours=hours,
-        per_day=rules.quota_per_absent_day,
+    total = sum(amounts, _ZERO)
+    most = month_limit(
+        derived.values(),
+        amounts,
+        terms,
+        rules,
+        month,
+        absent,
+        widest=derived[widest],
+        rate=quotas[widest].hourly_rate,
+        divided=divided,
         cap=pay,
-        out=days_out(terms, method),
     )
     limit = most.amount()
-    over = sum(amounts, _ZERO) > limit
+    over = total > limit
     notices = five_day_notice(derived, quotas, most.amount, month[-1])
+    notices |= hours_notices(derived, terms, total, divided)
     if not over and not notices:
         return {}
     if not over:
         return {
-            i: MonthDeduction(None, False, divided, left, notice=notice)
+            i: MonthDeduction(None, False, divided, most.left, notice=notice)
             for i, notice in notices.items()
         }
     kind = money(month_in_kind(terms) * limit / pay)
     parts = zip(shares(limit, amounts), shares(kind, amounts), strict=True)
     return {
-        i: MonthDeduction(part, False, divided, left, in_kind, notices.get(i))
+        i: MonthDeduction(part, False, divided, most.left, in_kind, notices.get(i))
         for i, (part, in_kind) in zip(quotas, parts, strict=True)
     }
 
@@ -192,7 +187,7 @@ def month_deductions(
         By position in ``events``, the deductions of a month without any work
         or pay, those the pay limits, and the notice on a week of five days.
     """
-    absences = {i: e for i, e in enumerate(events) if isinstance(e, AbsenceEvent)}
+    absences = {i: e for i, e in enumerate(events) if other_absence(e, terms.ccnl)}
     derived = {i: e for i, e in absences.items() if e.hourly_rate is None}
     pay = month_pay(terms)
     if not derived or terms.employed is None or pay <= _ZERO:

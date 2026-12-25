@@ -7,16 +7,25 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import payments_before, run_daily_base
 from ccnl_engine.absence.insured.maternity_base import maternity_daily_base
+from ccnl_engine.absence.insured.permit.inputs import FEATURE
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
     from ccnl_engine.absence.insured.permit.models import MarriageLeaveRates
     from ccnl_engine.absence.insured.rules import MonthPay
     from ccnl_engine.absence.insured.services import InsuredTerms
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
-__all__ = ["PERMIT_BASE_UNKNOWN", "marriage_allowance", "medical_base"]
+__all__ = [
+    "PERMIT_BASE_UNKNOWN",
+    "hourly_marriage_pay",
+    "marriage_allowance",
+    "medical_base",
+]
 
 #: A medical permit without the pay of the month before.
 PERMIT_BASE_UNKNOWN = "permit_base_pay_unknown"
@@ -24,6 +33,7 @@ PERMIT_BASE_UNKNOWN = "permit_base_pay_unknown"
 _MONTH_DAYS = 30
 #: Working days of a week the worker does not state.
 _SHORT_WEEK = 5
+_HOUR_FIELD = "the hourly base of a marriage leave"
 
 
 def medical_base(
@@ -78,3 +88,28 @@ def marriage_allowance(
     allowance = money(pay.monthly * days / rates.month_days)
     replaced = min(money(pay.grossed(allowance, net_basis=net_basis)), pay.monthly)
     return days, allowance, replaced
+
+
+def hourly_marriage_pay(
+    hourly: HourlyTerms,
+    terms: InsuredTerms,
+    rates: MarriageLeaveRates,
+    hours: Decimal,
+    day: date,
+) -> tuple[Decimal, Decimal, Decimal]:
+    """Return what a worker paid by the hour is owed for a marriage leave.
+
+    The run pays the hours worked alone, so the whole pay of the leave is due
+    beside them: the INPS allowance, seven twenty-sixths of the month of the
+    same hour, and the rest from the employer.
+
+    Returns:
+        ``(days, allowance, top_up)``: the days INPS pays, their pay, and what
+        is left of ``hours`` at the hour of the premiums, both in proportion
+        to a part time.
+    """
+    share = terms.part_time or Decimal(1)
+    rate = hourly.base(day, _HOUR_FIELD, FEATURE, supplement=True).rate * share
+    days = Decimal(rates.paid_days)
+    allowance = money(rate * terms.hourly_divisor * days / rates.month_days)
+    return days, allowance, money(rate * hours) - allowance

@@ -39,7 +39,8 @@ class MonthLimit:
     Attributes:
         pay: Pay of the month the quotas divide.
         quota: Pay of one payable day.
-        month: Payable days of the employed span of the month.
+        month: Payable days of the employed span of the month, in days of the
+            worker when his hours are known.
         left: Payable days no absence holds whole; the hours worked in days for
             a CCNL that deducts by the hour.
         worked: Payable days no absence touches; there ``left`` again.
@@ -47,18 +48,22 @@ class MonthLimit:
         per_day: Whether a clause deducts one quota for each day of absence:
             the month keeps one quota, whatever the hours.
         cap: Pay of the run, which no deduction exceeds.
-        out: Payable days out of the employment the pay has lost already.
+        one: The day ``per_day`` leaves, in days of ``quota``: a day of eight
+            hours is two of a month that ends at four.
+        out: Payable days out of the employment the pay has lost already, in
+            days of ``quota``.
     """
 
     pay: Decimal
     quota: Decimal
-    month: int
+    month: Decimal | int
     left: Decimal | int
     worked: Decimal | int
     hours: Decimal
     per_day: bool
     cap: Decimal
-    out: int = 0
+    one: Decimal | int = 1
+    out: Decimal | int = 0
 
     def amount(self, more: int = 0) -> Decimal:
         """Return the limit when the absences hold ``more`` days whole.
@@ -73,7 +78,7 @@ class MonthLimit:
         return min(limit, self.cap)
 
     def _limit(self, left: Decimal | int) -> Decimal:
-        paid = paid_quotas(left, per_day=self.per_day)
+        paid = paid_quotas(left, per_day=self.per_day, one=self.one)
         limit = deduction_limit(self.pay, self.quota, paid, self.month, self.out)
         return money(limit)
 

@@ -73,6 +73,13 @@ def test_enrolment_twelfths_need_instalment_months() -> None:
         ContractualFund.model_validate(data)
 
 
+def test_the_whole_first_year_is_of_a_fund_charged_monthly() -> None:
+    """A fund charged in named months settles the hiring in its own way."""
+    data = _fia().model_dump() | {"first_year_whole_from": date(2025, 1, 1)}
+    with pytest.raises(ValueError, match="fia_sanitario: first_year_whole_from is of"):
+        ContractualFund.model_validate(data)
+
+
 def test_an_element_of_the_pay_needs_the_element() -> None:
     """Without an ``alternative`` there is nothing to put in the pay."""
     data = _fia().model_dump() | {"alternative_in_pay": True}

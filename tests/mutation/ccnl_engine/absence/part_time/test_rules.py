@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -16,6 +17,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.inputs import WorkPattern
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 _DAY = date(2026, 4, 8)
@@ -59,8 +61,9 @@ def test_a_day_without_a_pattern_has_the_notice() -> None:
             "the absence from 2026-04-08 deducts 2 daily quotas of the pay at the "
             "hours of the worker, as for a horizontal part time on the days of the "
             "full-time week, and no work pattern is stated: a day of a vertical or "
-            "mixed part time is worth more; for one state Employment.work_pattern, "
-            "and the rate in AbsenceEvent.hourly_rate"
+            "mixed part time is worth more; state the hours of each weekday in "
+            "Employment.work_pattern (WorkPattern.weekday_hours), and for such a "
+            "part time the rate in AbsenceEvent.hourly_rate"
         ),
         status=CalculationStatus.PROVISIONAL,
         fact="work_pattern",
@@ -77,8 +80,9 @@ def test_a_day_without_a_pattern_has_the_notice() -> None:
         (_event(), _terms("aziende-termali-federterme")),
         (_event(), _terms("metalmeccanico-federmeccanica")),
         (_event(), _terms(deduction=_settled(whole=True))),
+        (_event(), replace(_terms(), pattern=WorkPattern(months=frozenset({4})))),
     ],
-    ids=["full time", "hours", "by the hour", "not verified", "whole month"],
+    ids=["full time", "hours", "by the hour", "not verified", "whole month", "pattern"],
 )
 def test_no_notice_where_no_daily_quota_is_taken(
     event: AbsenceEvent, terms: HourlyTerms

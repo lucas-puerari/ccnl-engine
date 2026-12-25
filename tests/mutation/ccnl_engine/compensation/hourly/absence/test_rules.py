@@ -90,6 +90,18 @@ def test_a_week_of_sickness_earns_the_cassa_on_five_days() -> None:
     assert amounts[0].net_rate == Decimal("0.142")
 
 
+def test_a_day_a_missed_check_takes_counts_for_its_share() -> None:
+    """One day lost and one kept by half of five: 28 hours, 280.00; 51.80, 39.76."""
+    days = span_days(_MONDAY, _MONDAY + timedelta(days=6), _MONDAY, 1)
+    kept = {_MONDAY: Decimal(0), _MONDAY + timedelta(days=1): Decimal("0.5")}
+
+    amounts = absence_amounts(_terms(), "sickness", days, 7, kept)
+
+    assert _summary(amounts) == [
+        ("CASSA_EDILE", 0, Decimal(28), Decimal("51.80"), Decimal("39.76"))
+    ]
+
+
 @pytest.mark.parametrize(
     ("length", "riposi"),
     [(6, Decimal("11.88")), (7, None)],
