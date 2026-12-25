@@ -7,6 +7,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employment.full_time.rules import part_time_ratio
+
 if TYPE_CHECKING:
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.employment.fact.inputs import WorkPattern
@@ -40,6 +42,8 @@ class SicknessWorker:
         work_pattern: Days and months of a vertical or mixed part time;
             ``None`` for a horizontal part time or a full time.
         weekly_hours: Contracted weekly hours, ``None`` when not stated.
+        hours_share: Weekly hours over those of a full time, one for a full
+            time and when either is not stated.
     """
 
     seniority: SeniorityFact | None = None
@@ -55,6 +59,7 @@ class SicknessWorker:
     contract_months: int | None = None
     work_pattern: WorkPattern | None = None
     weekly_hours: Decimal | None = None
+    hours_share: Decimal = Decimal(1)
 
 
 @dataclass(frozen=True)
@@ -111,4 +116,5 @@ def worker_of(ctx: RunContext) -> SicknessWorker:
         ),
         work_pattern=request.work_pattern,
         weekly_hours=None if hours is None else hours.value,
+        hours_share=part_time_ratio(request) or Decimal(1),
     )

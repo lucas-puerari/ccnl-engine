@@ -95,6 +95,17 @@
       ]
     },
     {
+      "id": "annual_leave",
+      "variant": "bands_twelve_months_later",
+      "clause": "Art. 21",
+      "text": 1,
+      "page": 8,
+      "quote": "ciascuna fascia di anzianità",
+      "requirement_ids": [
+        "annual_leave_bands_twelve_months_later"
+      ]
+    },
+    {
       "id": "base_salary",
       "variant": "apprentice_chimica_concia",
       "clause": "Art. 1, Retribuzione",
@@ -362,9 +373,9 @@
       "id": "overtime",
       "variant": "part_time_elastic",
       "clause": "Art. 4",
-      "text": 0,
-      "page": 40,
-      "quote": "La variazione in aumento della durata della prestazione (clausola elastica), è possibile entro un tetto massimo del 30%",
+      "text": 1,
+      "page": 7,
+      "quote": "La variazione in aumento della durata della prestazione",
       "requirement_ids": [
         "overtime_part_time_elastic"
       ]
@@ -373,9 +384,9 @@
       "id": "overtime",
       "variant": "part_time_flexible",
       "clause": "Art. 4",
-      "text": 0,
-      "page": 40,
-      "quote": "Per le ore prestate in orari diversi da quello iniziale (clausola flessibile), il lavoratore avrà diritto",
+      "text": 1,
+      "page": 7,
+      "quote": "Per le ore prestate in orari diversi da quello iniziale",
       "requirement_ids": [
         "overtime_part_time_flexible"
       ]
@@ -384,9 +395,9 @@
       "id": "overtime",
       "variant": "part_time_supplement_16",
       "clause": "Art. 4",
-      "text": 0,
-      "page": 41,
-      "quote": "saranno\nretribuite con la maggiorazione del 16%",
+      "text": 1,
+      "page": 7,
+      "quote": "maggiorazione del 16%",
       "requirement_ids": [
         "overtime_part_time_supplement_16"
       ]
@@ -395,9 +406,9 @@
       "id": "overtime",
       "variant": "part_time_supplement_excess_50",
       "clause": "Art. 4",
-      "text": 0,
-      "page": 41,
-      "quote": "saranno retribuite\ncon una maggiorazione del 50%",
+      "text": 1,
+      "page": 7,
+      "quote": "maggiorazione del 50%",
       "requirement_ids": [
         "overtime_part_time_supplement_excess_50"
       ]
@@ -620,6 +631,17 @@
       "quote": "- all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni",
       "requirement_ids": [
         "sickness_working_day_bands"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "probation",
+      "clause": "Art. 45 B",
+      "text": 0,
+      "page": 209,
+      "quote": "lavoratore non in prova",
+      "requirement_ids": [
+        "sickness_probation"
       ]
     },
     {
@@ -906,6 +928,17 @@
       "quote": "- con il giorno destinato al riposo compensativo:",
       "requirement_ids": [
         "sunday_holiday_coincident_or_rest_day"
+      ]
+    },
+    {
+      "id": "paternity_leave",
+      "variant": "extra_day",
+      "clause": "Art. 46 B",
+      "text": 3,
+      "page": 12,
+      "quote": "è incrementato, a far data dal",
+      "requirement_ids": [
+        "paternity_leave_extra_day"
       ]
     }
   ],

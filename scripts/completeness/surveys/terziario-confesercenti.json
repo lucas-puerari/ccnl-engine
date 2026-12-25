@@ -1660,6 +1660,17 @@
       ]
     },
     {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Artt. 224-225",
+      "text": 0,
+      "page": 153,
+      "quote": "saranno detratti i ratei relativi",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
+      ]
+    },
+    {
       "id": "training_fund",
       "variant": "quadri",
       "clause": "Art. 111",
@@ -2713,6 +2724,28 @@
       "quote": "retribuzione e non può svolgere alcun tipo di attività lavorativa. Il congedo non è computato nell’anzianità",
       "requirement_ids": [
         "leave_unpaid_aspettativa"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "unpaid_absence",
+      "clause": "Art. 161",
+      "text": 0,
+      "page": 121,
+      "quote": "non computandosi",
+      "requirement_ids": [
+        "leave_unpaid_absence"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "permits_after_day_180_of_injury",
+      "clause": "Art. 193",
+      "text": 0,
+      "page": 138,
+      "quote": "resta esclusa la maturazione",
+      "requirement_ids": [
+        "leave_permits_after_day_180_of_injury"
       ]
     },
     {

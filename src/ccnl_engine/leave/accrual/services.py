@@ -54,6 +54,9 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
     known = all(e.suspends_accrual is not None for e in absences)
     competence = ctx.contract.tctx.competence
     unpaid = month_absences(ctx, suspended)
+    # Commercio art. 193: past day 180 of an injury the permits stop too.
+    late = late_injury_days(request.events, ctx.contract.ccnl, request.seniority)
+    off = unpaid.whole | suspended | late
     ratio = part_time_ratio(request)
     if rules.period_hours is not None:
         ratio = month_ratio(request)
@@ -66,16 +69,10 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         ),
         unpaid_share=unpaid.share,
         parental_share=month_absences(ctx, suspended | parental).share,
-        # Commercio art. 193: past day 180 of an injury the permits stop too.
         # Only the buckets with ``unpaid_days_unserved`` read the paid days.
-        paid=month_service(
-            month.year,
-            month.month,
-            period,
-            unpaid.whole
-            | suspended
-            | late_injury_days(request.events, ctx.contract.ccnl, request.seniority),
-            known=True,
+        paid=month_service(month.year, month.month, period, off, known=True),
+        paid_no_parental=month_service(
+            month.year, month.month, period, off | parental, known=True
         ),
         festivities=festivities_served(competence, period, unpaid.whole | suspended),
         headcount=request.employer.headcount.value,

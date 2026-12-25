@@ -588,6 +588,28 @@
       ]
     },
     {
+      "id": "leave_permits",
+      "variant": "unpaid_absence",
+      "clause": "Art. 141",
+      "text": 0,
+      "page": 45,
+      "quote": "non computandosi",
+      "requirement_ids": [
+        "leave_permits_unpaid_absence"
+      ]
+    },
+    {
+      "id": "leave_permits",
+      "variant": "after_day_180_of_injury",
+      "clause": "Art. 172",
+      "text": 0,
+      "page": 53,
+      "quote": "resta esclusa la maturazione",
+      "requirement_ids": [
+        "leave_permits_after_day_180_of_injury"
+      ]
+    },
+    {
       "id": "marriage_leave",
       "variant": "general",
       "clause": "Art. 153",
@@ -1267,6 +1289,17 @@
       "quote": "competeranno anche i dodicesimi relativi alle assenze anzidette",
       "requirement_ids": [
         "thirteenth_month_sales_operator"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Artt. 204-205",
+      "text": 0,
+      "page": 59,
+      "quote": "saranno detratti i ratei relativi",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
       ]
     },
     {
