@@ -11,6 +11,8 @@ import math
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from ccnl_engine.sickness.cumulation.vertical.rules import counts_agreed_days
+from ccnl_engine.sickness.cumulation.year.vertical.rules import agreed_days
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 
 if TYPE_CHECKING:
@@ -67,15 +69,16 @@ def counter(cumulation: SicknessCumulation, worker: SicknessWorker) -> DayCount:
 
     Unionchimica art. 45 (chimica-concia): "giorni 215 lavorativi [...]
     nell'arco degli ultimi 1.095 giorni".  A working day is a day of the
-    worker's full-time week (Mondays to Fridays, to Saturdays on six days)
-    that is no national holiday; an unstated week counts Mondays to Fridays
-    (maintainer decision of 2026-12-07, general criterion: worker-favourable
-    reading, the fewer days counted).
+    worker's full-time week that is no national holiday; an unstated week
+    counts Mondays to Fridays (general criterion of 2026-12-07: the
+    worker-favourable reading, the fewer days counted).
 
     Returns:
-        The calendar days of an interval, or its working days for a
-        cumulation counted in working days.
+        The calendar days of an interval, or its working days for a cumulation
+        of them; for a vertical part time with its own limits, the agreed ones.
     """
+    if counts_agreed_days(cumulation, worker):
+        return lambda first, last: len(agreed_days(worker, first, last))
     if not cumulation.working_days:
         return _calendar
     week = worker.week_days or _SHORT_WEEK
