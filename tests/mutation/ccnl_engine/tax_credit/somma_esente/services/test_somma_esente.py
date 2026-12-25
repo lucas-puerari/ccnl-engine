@@ -448,6 +448,45 @@ def _resolve_on(
 # ---------------------------------------------------------------------------
 
 
+def test_the_decision_states_what_the_conguaglio_was_settled_on() -> None:
+    """600 paid and 100 due: 250 of the 500 are set against the deduction."""
+    outcome = resolve_somma_esente(
+        _tax(Decimal(100), Decimal(40)),
+        _RULES,
+        _opening(recognized=Decimal(600)),
+        _position(11),
+        _YEAR,
+        _POSTING,
+        _EMPLOYMENT_ONLY,
+        deduction=Decimal(250),
+    )
+
+    (decision,) = outcome.decisions
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.reason_code == outcome.reason
+    assert decision.rule == "l207-2024-art1-c4-c7"
+    assert _RULES.ruleset is not None
+    assert decision.rule_version == _RULES.ruleset.version
+    assert decision.amount == outcome.amount
+    assert decision.inputs == {
+        "annual_due": Decimal(100),
+        "period_share": Decimal(40),
+        "net_paid_before": Decimal(600),
+        "remaining_slots": "1",
+        "recovery_in_progress": "false",
+        "compensated": Decimal(250),
+    }
+
+
+def test_a_run_with_no_component_pays_nothing() -> None:
+    """Without the annual component and nothing paid the run decides zero."""
+    outcome = _resolve(None, _opening(), closed=3)
+
+    assert outcome.amount == _ZERO
+    assert outcome.decisions[0].inputs["annual_due"] == _ZERO
+    assert outcome.decisions[0].inputs["period_share"] == _ZERO
+
+
 def test_somma_esente_posted_to_credits() -> None:
     """low-income worker must have CREDITS > 0 from somma_esente.
 
