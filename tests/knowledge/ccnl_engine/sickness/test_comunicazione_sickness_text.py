@@ -115,7 +115,8 @@ def test_the_sickness_of_an_impiegato(
     """INPS pays no impiegato of an artisan firm: the firm pays all of it.
 
     With the five increments of ten years, 63.25, the month is 1,871.81; half of
-    it is 935.91, and half of twelve days, to 14 March, 431.96.
+    it is 935.91, and half of twelve days, to 14 March, 431.96.  The text has no
+    clause on hospital stays, so a stay leaves none of them in doubt.
     """
     result = commercio_run(
         sickness_episode("s", first, date(2026, 3, 31), None, _BASE),
@@ -127,6 +128,7 @@ def test_the_sickness_of_an_impiegato(
 
     found = [i.amount for i in result.pay_items if i.item_id.endswith("_intg")]
     assert found == ([] if topped is None else [Decimal(topped)])
+    assert "sickness_hospital_stay_not_modelled" not in {i.code for i in result.issues}
 
 
 def test_an_impiegato_in_probation_has_no_sick_pay() -> None:

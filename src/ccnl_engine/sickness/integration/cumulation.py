@@ -58,6 +58,9 @@ class SicknessCumulation(BaseModel):
             the CCNL has one.
         hospital_comporto: Hospital stays left out of the comporto, if the
             CCNL says so.
+        no_hospital_clause: Source of the articles read, when the CCNL has no
+            clause on hospital stays: a day of a stay is then paid and counted
+            as any other (Comunicazione artigianato art. 69).
         hospital_excluded_from_counts: Whether hospital days are excluded
             from both the rolling sick-pay count and the comporto count.
         convalescence_max_days: Days of the certified continuous
@@ -148,6 +151,7 @@ class SicknessCumulation(BaseModel):
     hospital_stay: HospitalStayRule | None = None
     serious_illness: SeriousIllnessRule | None = None
     hospital_comporto: HospitalComportoRule | None = None
+    no_hospital_clause: RuleProvenance | None = None
     hospital_excluded_from_counts: bool = False
     convalescence_max_days: int | None = Field(default=None, ge=1)
     disability_increase: Decimal | None = Field(default=None, gt=0, le=1)
@@ -234,6 +238,26 @@ class SicknessCumulation(BaseModel):
         months = [b.term_months_until for b in self.term_bands]
         if months != sorted(set(months)):
             msg = f"term bands must increase in months; got {months}"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _no_clause_or_a_rule(self) -> Self:
+        read = self.no_hospital_clause
+        if read is None:
+            return self
+        if read.location is None:
+            msg = "no_hospital_clause names the articles read"
+            raise ValueError(msg)
+        rules = (
+            self.hospital_stay,
+            self.hospital_comporto,
+            self.hospital_excluded_from_counts,
+            self.hospital_restart_day,
+            self.exhausted_restart_stay_days,
+        )
+        if any(rules):
+            msg = "no_hospital_clause goes with no rule on hospital stays"
             raise ValueError(msg)
         return self
 

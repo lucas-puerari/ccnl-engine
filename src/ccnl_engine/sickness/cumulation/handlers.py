@@ -30,7 +30,7 @@ from ccnl_engine.sickness.cumulation.contract.rules import FIXED_TERM, fixed_ter
 from ccnl_engine.sickness.cumulation.hospital_issues import (
     HOSPITAL_STAY,
     HOSPITAL_STAY_UNKNOWN,
-    hospital_issue,
+    stays_issue,
 )
 from ccnl_engine.sickness.cumulation.year.count import unsummed
 
@@ -201,7 +201,7 @@ def cumulation_issues(
     serious = _serious_issue(episode, report, terms)
     if serious is not None:
         issues.append(serious)
-    hospital = hospital_issue(episode, report, terms)
+    hospital = stays_issue(episode, report, terms)
     if hospital is not None:
         issues.append(hospital)
     issues.extend(fixed_term_issues(episode, report, terms))
