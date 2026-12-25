@@ -150,6 +150,22 @@ def test_an_injury_without_ccnl_rules_is_paid_by_inail_itself() -> None:
 
 @pytest.mark.parametrize(
     ("event", "capability"),
+    [(_LEAVE, "maternity_leave"), (_INJURY, "workplace_injury")],
+)
+def test_the_missing_ccnl_rules_are_named_by_their_capability(
+    event: WorkEvent, capability: str
+) -> None:
+    """The issue is of the leave or of the injury the run paid by law alone."""
+    result = _run(event, engine=PayrollEngine(repository=_NoInsuredRules()))
+
+    (issue,) = (
+        i for i in result.issues if i.code == "insured_absence_ccnl_not_modelled"
+    )
+    assert issue.capability == capability
+
+
+@pytest.mark.parametrize(
+    ("event", "capability"),
     [
         (_LEAVE, "maternity_leave"),
         (PaternityLeaveEvent((date(2026, 3, 2),)), "paternity_leave"),
