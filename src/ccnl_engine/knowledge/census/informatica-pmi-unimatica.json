@@ -1069,14 +1069,17 @@
       "variant": "during_notice",
       "source": {
         "document_id": "unimatica-ccnl-2018-cnel-90438",
-        "section": "Malattia e infortunio"
+        "section": "Trattamento in caso di infortunio sul lavoro e malattia professionale, p. 77"
       },
       "discriminant": "during_notice",
-      "rule": "work_rules.sickness_rules",
+      "rule": "work_rules.notice_sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The notice worked is paid whole for the hours lost to sickness, less what INPS pays. Within the 180 days it is the pay of the sickness itself; past them the clause pays the whole and the engine a half."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_notice_sickness_text.py::test_the_pay_of_an_illness_of_the_notice[impiegato-past-180-days]",
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_notice_sickness_text.py::test_the_pay_of_an_illness_of_the_notice[operaio]"
+      ],
+      "remediation": "Recheck the clause on the illness of the notice (signed text p. 77) at the next renewal: the normal pay less what INPS owes. The caller states SicknessEpisode.during_notice."
     },
     {
       "id": "sickness_excluded_episodes",

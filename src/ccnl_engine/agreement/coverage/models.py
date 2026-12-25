@@ -44,6 +44,7 @@ from ccnl_engine.severance.advance.models import TfrAdvanceRule
 from ccnl_engine.severance.settlement.interest.models import LateTfrInterest
 from ccnl_engine.sickness.cure.models import ThermalCure
 from ccnl_engine.sickness.integration.models import SicknessRules
+from ccnl_engine.sickness.notice.models import NoticeSickness
 from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.variable_pay.commission.models import (
     CommissionGuarantee,
@@ -174,7 +175,8 @@ class CCNLWorkRules(BaseModel):
     233); ``fine_caps`` the caps of the disciplinary fines of some levels,
     ``absence_fine_cap`` that of the fine for an unjustified absence by its days;
     ``damage_charge`` what the worker is charged for a damage;
-    ``thermal_cure`` the sick pay of a cycle of thermal cures;
+    ``thermal_cure`` the sick pay of a cycle of thermal cures,
+    ``notice_sickness`` that of an illness of the notice;
     ``monthly_extra_months`` the clause on the 13th and 14th paid by the month;
     ``union_dues`` the share of the base salary withheld on a signed
     delegation; ``hire_cohorts`` the rules the workers hired by a day keep
@@ -236,6 +238,7 @@ class CCNLWorkRules(BaseModel):
     absence_fine_cap: AbsenceFineCap | None = None
     damage_charge: DamageCharge | None = None
     thermal_cure: ThermalCure | None = None
+    notice_sickness: NoticeSickness | None = None
     monthly_extra_months: RuleProvenance | None = None
     union_dues: UnionDues | None = None
     paid_training: PaidTraining | None = None

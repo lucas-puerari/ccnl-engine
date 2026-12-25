@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 from pydantic import ValidationError
@@ -30,13 +31,19 @@ from ccnl_engine.sickness.cumulation.vertical.rules import (
 from ccnl_engine.sickness.cumulation.worker import SicknessWorker
 from ccnl_engine.sickness.models import SicknessEpisode
 
-_RULES = load_ccnl("informatica-pmi-unimatica").work_rules
-assert _RULES is not None
-assert _RULES.sickness_rules is not None
-_CUMULATION = _RULES.sickness_rules.cumulation
-assert _CUMULATION is not None
-_VERTICAL = _CUMULATION.vertical
-assert _VERTICAL is not None
+if TYPE_CHECKING:
+    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+
+
+def _cumulation() -> SicknessCumulation:
+    work = load_ccnl("informatica-pmi-unimatica").work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    assert work.sickness_rules.cumulation is not None
+    return work.sickness_rules.cumulation
+
+
+_CUMULATION = _cumulation()
 _HOLIDAYS = load_national_holidays()
 _DAY, _OFF = Decimal("7.8"), Decimal(0)
 _FIRST, _LAST = date(2025, 1, 1), date(2025, 12, 31)
@@ -149,9 +156,11 @@ def test_the_counts_are_of_the_agreed_days() -> None:
 
 def test_the_table_is_checked() -> None:
     """The days paid stay within the comporto, the two weeks are five and six."""
-    five, six = _VERTICAL.weeks
+    table = _CUMULATION.vertical
+    assert table is not None
+    five, six = table.weeks
     with pytest.raises(ValidationError, match="must be within the comporto"):
         VerticalWeek(week_days=5, full_pay_days=2, reduced_days=2, comporto_days=3)
     VerticalWeek(week_days=5, full_pay_days=2, reduced_days=2, comporto_days=4)
     with pytest.raises(ValidationError, match="the week of 5 days, then the one of 6"):
-        VerticalLimits(weeks=(six, five), provenance=_VERTICAL.provenance)
+        VerticalLimits(weeks=(six, five), provenance=table.provenance)
