@@ -8,8 +8,12 @@ without work due has no pay to lose.
   "solo" past five days of illness, else nothing.
 - Turismo art. 228 c. 5 and Federturismo: the first day is of the worker up to
   three days of illness.
-- Terme art. 44 and Commercio art. 187: 66% from the third illness of the year,
-  here after two in January and February.
+- Terme art. 44 and Commercio art. 187: 66% in the third illness of the year;
+  in Terme a contract of up to four months has nothing for the first two days and
+  half for the third.  Commercio art. 54: 60% to the apprentice from the first.
+- Federmeccanica, Sez. Quarta Titolo VI art. 2: 66% in the fourth illness of up to
+  five days of the year.  Logistica art. 63: 75% in the fourth illness.
+- Autoscuole art. 23 D: half pay after the months of whole pay.
 
 From the fourth day INPS pays every day it counts, worked or not (circular 182
 of 4 August 1997, par. 1), so an illness of a whole week does not move.
@@ -17,7 +21,7 @@ of 4 August 1997, par. 1), so an illness of a whole week does not move.
 
 from __future__ import annotations
 
-from dataclasses import replace
+from dataclasses import dataclass, field, replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -36,8 +40,10 @@ from ccnl_engine import (
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.events import SicknessEpisode
 from ccnl_engine.inputs import (
+    Apprentice,
     ContributableHours,
     EmploymentPeriod,
+    FixedTerm,
     NoPensionFund,
     Permanent,
     SeniorityFact,
@@ -48,54 +54,17 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
+    from ccnl_engine.inputs import ContractType
     from ccnl_engine.period.results import PeriodResult
 
 _HIRED = date(2020, 1, 1)
 _FIPE = "pubblici-esercizi-fipe-angem"
-_COLLETTIVA = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
-_TURISMO = "turismo-federalberghi"
-_FEDERTURISMO = "industria-turistica-federturismo"
-_TERME = "aziende-termali-federterme"
-_COMMERCIO = "commercio-confcommercio"
-_LEVEL = {
-    _FIPE: "3",
-    _COLLETTIVA: "3",
-    _TURISMO: "4",
-    _FEDERTURISMO: "C1",
-    _TERME: "3",
-    _COMMERCIO: "5",
-    "lavoro-domestico-convivente-orario-ridotto": "BS",
-    "lavoro-domestico-convivente": "DS",
-    "lavoro-domestico-non-convivente": "DS",
-}
-_ALL = tuple(c for c in _LEVEL if "domestico" not in c)
 _SPANS = {
     "whole-week": (date(2026, 6, 8), date(2026, 6, 14)),
     "monday-wednesday": (date(2026, 6, 8), date(2026, 6, 10)),
     "wednesday-friday": (date(2026, 6, 10), date(2026, 6, 12)),
     "thursday-sunday": (date(2026, 6, 11), date(2026, 6, 14)),
     "thursday-friday": (date(2026, 6, 11), date(2026, 6, 12)),
-}
-#: Taken off and paid back, in the order of the spans.
-_EXPECTED = {
-    _FIPE: ("254.16 228.74", "127.08 0", "42.36 0", "0 0", "0 0"),
-    _COLLETTIVA: ("248.13 223.32", "124.06 0", "41.35 0", "0 0", "0 0"),
-    _TURISMO: (
-        "243.94 206.86",
-        "121.97 81.31",
-        "121.97 81.31",
-        "121.97 121.97",
-        "40.66 40.66",
-    ),
-    _FEDERTURISMO: (
-        "260.03 220.50",
-        "130.02 86.68",
-        "130.02 86.68",
-        "130.02 130.02",
-        "43.34 43.34",
-    ),
-    _TERME: ("243.23 188.35", "145.93 96.31", "48.65 32.11", "0 0", "0 0"),
-    _COMMERCIO: ("235.19 159.45", "117.59 77.61", "39.20 25.87", "0 0", "0 0"),
 }
 
 
@@ -111,49 +80,153 @@ def _episode(name: str, first: date, last: date) -> SicknessEpisode:
     )
 
 
+def _in_january(count: int) -> tuple[SicknessEpisode, ...]:
+    """Return ``count`` illnesses of four days, one a week from 5 January.
+
+    Returns:
+        The episodes, oldest first.
+    """
+    return tuple(
+        _episode(f"p{n}", date(2026, 1, 5 + 7 * n), date(2026, 1, 8 + 7 * n))
+        for n in range(count)
+    )
+
+
+@dataclass(frozen=True)
+class _Work:
+    """An employment of three days of eight hours, and its earlier illnesses."""
+
+    ccnl: str
+    level: str
+    earlier: tuple[SicknessEpisode, ...] = ()
+    contract: ContractType = field(default_factory=Permanent)
+    subsector: str | None = None
+    full_time: int = 40
+    domestic: bool = False
+
+
+#: The work, then what is taken off and paid back in the order of the spans.
+_CASES = {
+    _FIPE: (
+        _Work(_FIPE, "3"),
+        ("254.16 228.74", "127.08 0", "42.36 0", "0 0", "0 0"),
+    ),
+    "pubblici-esercizi-fipe-angem-ristorazione-collettiva": (
+        _Work("pubblici-esercizi-fipe-angem-ristorazione-collettiva", "3"),
+        ("248.13 223.32", "124.06 0", "41.35 0", "0 0", "0 0"),
+    ),
+    "turismo-federalberghi": (
+        _Work("turismo-federalberghi", "4"),
+        (
+            "243.94 206.86",
+            "121.97 81.31",
+            "121.97 81.31",
+            "121.97 121.97",
+            "40.66 40.66",
+        ),
+    ),
+    "industria-turistica-federturismo": (
+        _Work("industria-turistica-federturismo", "C1"),
+        (
+            "260.03 220.50",
+            "130.02 86.68",
+            "130.02 86.68",
+            "130.02 130.02",
+            "43.34 43.34",
+        ),
+    ),
+    "industria-turistica-federturismo-pubblici-esercizi": (
+        _Work("industria-turistica-federturismo", "C1", subsector="pubblici_esercizi"),
+        ("260.03 234.03", "130.02 0", "43.34 0", "0 0", "0 0"),
+    ),
+    "aziende-termali-federterme": (
+        _Work("aziende-termali-federterme", "3", _in_january(2)),
+        ("243.23 188.35", "145.93 96.31", "48.65 32.11", "0 0", "0 0"),
+    ),
+    "aziende-termali-federterme-four-months": (
+        _Work(
+            "aziende-termali-federterme",
+            "3",
+            _in_january(2),
+            contract=FixedTerm(planned_months=4),
+        ),
+        ("243.23 116.36", "145.93 24.32", "48.65 0", "0 0", "0 0"),
+    ),
+    "commercio-confcommercio": (
+        _Work("commercio-confcommercio", "5", _in_january(2)),
+        ("235.19 159.45", "117.59 77.61", "39.20 25.87", "0 0", "0 0"),
+    ),
+    "commercio-confcommercio-apprentice": (
+        _Work("commercio-confcommercio", "5", contract=Apprentice(6)),
+        ("198.68 109.27", "99.34 59.60", "33.11 19.87", "0 0", "0 0"),
+    ),
+    "metalmeccanico-federmeccanica": (
+        _Work("metalmeccanico-federmeccanica", "C3", _in_january(3)),
+        ("318.51 310.16", "159.26 105.11", "53.08 35.03", "0 0", "0 0"),
+    ),
+    "logistica-trasporto-confetra": (
+        _Work("logistica-trasporto-confetra", "3", _in_january(3)),
+        ("275.41 229.23", "165.24 123.93", "55.09 41.32", "0 0", "0 0"),
+    ),
+    "logistica-trasporto-confetra-viaggiante": (
+        _Work(
+            "logistica-trasporto-confetra-viaggiante",
+            "H1",
+            _in_january(3),
+            full_time=39,
+        ),
+        ("266.58 221.85", "159.95 119.96", "53.31 39.98", "0 0", "0 0"),
+    ),
+    "autoscuole-unasca": (
+        _Work(
+            "autoscuole-unasca",
+            "1",
+            (_episode("p0", date(2025, 7, 1), date(2025, 12, 7)),),
+        ),
+        ("173.69 86.85", "104.21 52.11", "34.73 17.37", "0 0", "0 0"),
+    ),
+}
+
+
 def _run(
-    ccnl: str,
+    work: _Work,
     span: tuple[date, date],
     *,
     month: int = 6,
-    full_time: int = 40,
     opening: PeriodState | None = None,
 ) -> PeriodResult:
-    day = Decimal(full_time) / 5
-    earlier = tuple(
-        _episode(f"p{m}", date(2026, m, 5), date(2026, m, 9)) for m in (1, 2)
-    )
-    zero = PeriodState.zero()
-    if ccnl in {_TERME, _COMMERCIO}:
-        accrual = replace(zero.accrual, sickness_episodes=earlier)
-        zero = replace(zero, accrual=accrual)
-    domestic = "domestico" in ccnl
+    day = Decimal(work.full_time) / 5
+    if opening is None:
+        zero = PeriodState.zero()
+        opening = replace(
+            zero, accrual=replace(zero.accrual, sickness_episodes=work.earlier)
+        )
     paid_hours = ContributableHours((day * 13).quantize(Decimal(1)))
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
             payment_date=date(2026, month, 27),
             employment=Employment(
-                ccnl_id=ccnl,
-                level_code=_LEVEL[ccnl],
-                contract_type=Permanent(),
-                category=None if domestic else WorkerCategory.IMPIEGATO,
+                ccnl_id=work.ccnl,
+                level_code=work.level,
+                contract_type=work.contract,
+                category=None if work.domestic else WorkerCategory.OPERAIO,
                 roles=frozenset(),
                 employment_period=EmploymentPeriod(_HIRED),
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
                 weekly_hours=WeeklyHours(day * 3),
-                full_time_weekly_hours=WeeklyHours(Decimal(full_time)),
-                full_time_week_days=None if domestic else 5,
+                full_time_weekly_hours=WeeklyHours(Decimal(work.full_time)),
+                full_time_week_days=None if work.domestic else 5,
                 work_pattern=WorkPattern((day,) * 3 + (Decimal(0),) * 4),
             ),
-            employer=EmployerProfile(headcount=Headcount(60)),
+            employer=EmployerProfile(headcount=Headcount(60), subsector=work.subsector),
             facts=PeriodFacts(
                 events=(_episode("e", *span),),
-                contributable_hours=paid_hours if domestic else None,
+                contributable_hours=paid_hours if work.domestic else None,
             ),
-            opening_state=opening or zero,
+            opening_state=opening,
         )
     )
 
@@ -166,65 +239,79 @@ def _off_and_back(result: PeriodResult) -> tuple[Decimal, Decimal]:
 
 
 @pytest.mark.parametrize(
-    ("ccnl", "span", "expected"),
+    ("work", "span", "expected"),
     [
         pytest.param(
-            ccnl,
+            work,
             span,
             amounts,
-            id=f"{ccnl}-{span}",
-            marks=pytest.mark.census(ccnl),
+            id=f"{name}-{span}",
+            marks=pytest.mark.census(work.ccnl),
         )
-        for ccnl in _ALL
-        for span, amounts in zip(_SPANS, _EXPECTED[ccnl], strict=True)
+        for name, (work, expected) in _CASES.items()
+        for span, amounts in zip(_SPANS, expected, strict=True)
     ],
 )
 def test_the_waiting_days_of_an_agreed_week(
-    ccnl: str, span: str, expected: str
+    work: _Work, span: str, expected: str
 ) -> None:
     """Off for the agreed days alone, and back at the rate of the CCNL."""
     off, back = (Decimal(x) for x in expected.split())
-    assert _off_and_back(_run(ccnl, _SPANS[span])) == (off, back)
+    assert _off_and_back(_run(work, _SPANS[span])) == (off, back)
+
+
+@pytest.mark.census(_FIPE)
+def test_a_holiday_on_a_day_off_leaves_the_month_whole() -> None:
+    """Ill from Thursday 24 to Sunday 27 December, Christmas and Boxing Day in it.
+
+    Nothing of the three days of work is lost: 0 off, or as much back.
+    """
+    december = _run(
+        _CASES[_FIPE][0], (date(2026, 12, 24), date(2026, 12, 27)), month=12
+    )
+    off, back = _off_and_back(december)
+    assert off == back
 
 
 @pytest.mark.parametrize(
-    ("ccnl", "full_time", "lost"),
+    ("ccnl", "level", "full_time", "lost"),
     [
-        ("lavoro-domestico-convivente-orario-ridotto", 30, "41.29"),
-        ("lavoro-domestico-convivente", 54, "56.52"),
-        ("lavoro-domestico-non-convivente", 40, "58.06"),
+        ("lavoro-domestico-convivente-orario-ridotto", "BS", 30, "41.29"),
+        ("lavoro-domestico-convivente", "DS", 54, "56.52"),
+        ("lavoro-domestico-non-convivente", "DS", 40, "58.06"),
     ],
 )
 @pytest.mark.parametrize("span", ["monday-wednesday", "thursday-sunday"])
 def test_domestic_work_counts_the_days_of_the_calendar(
-    ccnl: str, full_time: int, lost: str, span: str
+    ccnl: str, level: str, full_time: int, lost: str, span: str
 ) -> None:
     """Thirtieths of the month: half of three days, worked or not."""
-    off, back = _off_and_back(_run(ccnl, _SPANS[span], full_time=full_time))
+    work = _Work(ccnl, level, full_time=full_time, domestic=True)
+    off, back = _off_and_back(_run(work, _SPANS[span]))
     assert off - back == Decimal(lost)
 
 
 @pytest.mark.census(_FIPE)
 @pytest.mark.parametrize(
-    ("first", "off", "given_back"),
+    ("first", "may_pay", "given_back"),
     [
-        pytest.param(27, "42.36", "42.36", id="from-wednesday"),
-        pytest.param(28, "0", "0", id="from-thursday"),
+        pytest.param(27, "82.71 33.09", "42.36", id="from-wednesday"),
+        pytest.param(28, "0 0", "0", id="from-thursday"),
     ],
 )
 def test_a_longer_certificate_gives_back_what_was_taken_off(
-    first: int, off: str, given_back: str
+    first: int, may_pay: str, given_back: str
 ) -> None:
     """Ill to 31 May, five days or less; then to 10 June: the waiting days are paid.
 
-    Wednesday 27 May alone was taken off: 42.36 comes back, not 127.08.
+    From Wednesday 27 May that day and Saturday, the fourth, are taken off,
+    2 x 1,075.20 / 26 = 82.71, and INPS pays 80% of the second.  In June one day
+    comes back, not three, at the pay of June: 1,101.36 / 26 = 42.36.  From
+    Thursday nothing was taken off, the fourth day being a Sunday.
     """
-    start = date(2026, 5, first)
-    may = _run(_FIPE, (start, date(2026, 5, 31)), month=5)
-    waiting = [i for i in may.pay_items if i.item_id.endswith("_evt0_crnz")]
-    taken, back = _off_and_back(may)
-    assert waiting == []
-    assert taken - back >= Decimal(off)
-    june = _run(_FIPE, (start, date(2026, 6, 10)), opening=may.closing_state)
+    work, start = _CASES[_FIPE][0], date(2026, 5, first)
+    may = _run(work, (start, date(2026, 5, 31)), month=5)
+    assert _off_and_back(may) == tuple(Decimal(x) for x in may_pay.split())
+    june = _run(work, (start, date(2026, 6, 10)), opening=may.closing_state)
     extension = [i.amount for i in june.pay_items if "_crnz_extension" in i.item_id]
     assert sum(extension, Decimal(0)) == Decimal(given_back)

@@ -17,6 +17,11 @@ misto", pays "in misura ridotta" an illness that starts in a pause.  It does not
 name the week, nor the circular of 1997: an illness that starts on a day off of
 the week keeps the whole INPS rate here.
 
+Fewer days than the full-time week make a vertical part time.  The week of a
+full time or of a horizontal part time has no day off here: the sixth day of a
+quota over 26 is a day of that quota by the convention of the CCNL, worked or
+not, for every worker of the full-time week.
+
 A quota over 30 counts the days of the calendar, worked or not, and stays as it
 is (domestic work: "giorni di calendario", with sickness as the example).  So
 does a worker paid by the hour, from whom no sick day is taken off.

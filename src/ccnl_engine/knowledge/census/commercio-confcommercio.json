@@ -1571,6 +1571,11 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-apprentice-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-apprentice-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-apprentice-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-apprentice-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-apprentice-whole-week]",
         "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-monday-wednesday]",
         "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-thursday-friday]",
         "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-thursday-sunday]",

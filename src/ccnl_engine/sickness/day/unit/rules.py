@@ -50,8 +50,10 @@ def segment_units(
     def units(segment: SickDaySegment) -> Decimal:
         before = segment.first - timedelta(days=1)
         whole = cumulative(segment.last) - cumulative(before)
-        paid_whole = segment.worker_rate >= 1 and not unpaid
-        if segment.kind is not SickDayKind.CARENZA or paid_whole:
+        waiting = segment.kind is SickDayKind.CARENZA
+        if not quota.days_off or not waiting:
+            return whole
+        if segment.worker_rate >= 1 and not unpaid:
             return whole
         return min(whole, _worked_days(segment, quota) * per_day)
 
