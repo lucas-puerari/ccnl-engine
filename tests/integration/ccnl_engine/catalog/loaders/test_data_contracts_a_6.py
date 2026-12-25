@@ -159,19 +159,16 @@ class TestLoadChimicaAffiniPmiUnionichimica:
         assert ccnl.parameters.hourly_divisor.value_at(date(2026, 9, 1)) == Decimal(175)
 
     def test_chimica_pmi_fixed_allowances(self) -> None:
-        """H has IND_FUN=160.00; G/F/E have AGG_PERSONALE; A-D have none."""
+        """H has IND_FUN=160.00; E-G AGG_PERSONALE; all art. 32, B-H the cash."""
         ccnl = load_ccnl("chimica-affini-pmi-unionchimica")
         by_code = {lv.code: lv for lv in ccnl.levels}
-        h_codes = [a.code for a in by_code["H"].fixed_allowances]
-        assert h_codes == ["IND_FUN"]
         h_val = by_code["H"].fixed_allowances[0].monthly.value_at(date(2026, 9, 1))
         assert h_val == Decimal("160.00")
-        for code in ("G", "F", "E"):
-            fa = by_code[code].fixed_allowances
-            assert len(fa) == 1
-            assert fa[0].code == "AGG_PERSONALE"
-        for code in ("A", "B", "C", "D"):
-            assert by_code[code].fixed_allowances == ()
+        own = {"H": ["IND_FUN"], **{key: ["AGG_PERSONALE"] for key in "EFG"}}
+        for code, level in by_code.items():
+            cash = [] if code == "A" else ["IND_CASSA"]
+            expected = [*own.get(code, []), "ELEMENTO_PEREQUATIVO", *cash]
+            assert [a.code for a in level.fixed_allowances] == expected
 
     def test_chimica_pmi_tax_sector(self) -> None:
         """Contract declares INDUSTRIA tax sector."""

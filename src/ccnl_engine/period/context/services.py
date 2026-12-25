@@ -12,9 +12,8 @@ from ccnl_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
 from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.employment.spell.models import EmploymentSpell, spells_with
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.period.context.last_run.rules import installment_run, settles_tax_year
 from ccnl_engine.run.models import RunKind
-from ccnl_engine.tax_credit.recovery.models import InstallmentRun
-from ccnl_engine.withholding.cap.services import ends_in_year
 
 if TYPE_CHECKING:
     from ccnl_engine.balance.models import PeriodState
@@ -29,7 +28,6 @@ if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.inputs import Apprentice
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.fund.health.services import FundOutcome
     from ccnl_engine.pay_item.facade import CompetencePeriod
@@ -38,13 +36,15 @@ if TYPE_CHECKING:
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.regime.room.rules import SubstituteRoom
+    from ccnl_engine.tax_credit.recovery.models import InstallmentRun
     from ccnl_engine.variable_pay.models import VariablePayRules
     from ccnl_engine.withholding.schedule.models import (
         WithholdingPosition,
         WithholdingSchedule,
     )
 
-__all__ = ["chain_gross", "installment_run", "settles_tax_year"]
+
+__all__ = ["chain_gross"]
 
 
 @dataclass(frozen=True)
@@ -57,8 +57,7 @@ class RunContext:
         resolver: Policy resolver of the pay-item kinds.
         contract: CCNL, level, dates and yearly rules.
         withholding_schedule: Withholding slots of the tax year.
-        withholding: Position of the payment in the schedule: the slots it
-            leaves unpaid and whether it settles the conguaglio.
+        withholding: Position of the payment in the schedule.
         worker_category: Canonical category of the worker.
         chain: Pay chain of the run: an extra month or part of a month.
         apprenticeship: Percentage scaling of a percentage apprenticeship,
@@ -70,8 +69,8 @@ class RunContext:
         policy_context: Context the pay-item policies are resolved in.
         cp: Competence period of the run.
         regular_chain: Pay chain of a fully employed regular month.
-        ratei_chain: :attr:`regular_chain` the extra-month settlements pay,
-            at the hours of the ratei of a first- or third-level apprentice.
+        ratei_chain: :attr:`regular_chain` the extra-month settlements pay, at
+            the hours of the ratei of a first- or third-level apprentice.
         proration: Payable part of the month of a regular run.
         settlements: Ratei the run liquidates at the termination of the
             employment, paid as extra-month earnings.
@@ -79,6 +78,7 @@ class RunContext:
         month_chains: Both, with the chain of each stretch of the month.
         completed_apprentice: The apprentice of a run after the training;
             ``contribution_apprentice`` the one whose rates the run charges.
+        qualified_chain: Month an apprentice's injury is measured on, if any.
         funds: Contractual funds, then ``renewal`` regime on the minimo, of the run.
         substitute_room: Bound of the pay taxed apart, ``None`` when none binds.
         inps_pay: Pay in the INPS base; zero when no fund reads it.
@@ -107,6 +107,7 @@ class RunContext:
     month_chains: MonthChains
     completed_apprentice: Apprentice | None = None
     contribution_apprentice: Apprentice | None = None
+    qualified_chain: MonthlyPayChain | None = None
     funds: FundOutcome | None = None
     renewal: RenewalMinimumAssessment | None = None
     substitute_room: SubstituteRoom | None = None
@@ -121,8 +122,7 @@ class RunContext:
     def takes_last_slot(self) -> bool:
         """Whether the payment leaves no slot of its tax year unpaid.
 
-        Read by identity from :attr:`withholding`: the runs the tax cash
-        state has paid against the payments of the schedule.
+        Read from :attr:`withholding`: the runs paid against the schedule.
         """
         return self.withholding.settles
 
@@ -244,7 +244,7 @@ class RunContext:
 
     @property
     def regular_gross(self) -> Decimal:
-        """Gross of the pay chain of a fully employed regular month."""
+        """Gross of the regular chain."""
         return chain_gross(self.regular_chain)
 
     @property
@@ -255,40 +255,6 @@ class RunContext:
         :mod:`~ccnl_engine.withholding.agent.rules`.
         """
         return self.contract.ccnl.meta.withholding_agent
-
-
-def installment_run(
-    kind: RunKind,
-    employment_period: EmploymentPeriod | None,
-    fiscal_year: int,
-    *,
-    takes_last_slot: bool,
-) -> InstallmentRun:
-    """Return the run as the credit recoveries see it.
-
-    The run is final when it is a termination run, or when the employment
-    ends in the tax year and the run takes its last withholding slot: no
-    later payslip can carry an installment.
-
-    Returns:
-        Whether the run is final and whether it is an adjustment.
-    """
-    final = kind is RunKind.TERMINATION or (
-        ends_in_year(employment_period, fiscal_year) and takes_last_slot
-    )
-    return InstallmentRun(final=final, adjustment=kind is RunKind.ADJUSTMENT)
-
-
-def settles_tax_year(
-    run: InstallmentRun, kind: RunKind, *, takes_last_slot: bool
-) -> bool:
-    """Return whether the run settles the tax year (the conguaglio).
-
-    Returns:
-        ``True`` when the run takes the last withholding slot of the year
-        or is the last run of the employment.
-    """
-    return run.final or (kind.consumes_withholding_slot and takes_last_slot)
 
 
 def chain_gross(chain: MonthlyPayChain) -> Decimal:

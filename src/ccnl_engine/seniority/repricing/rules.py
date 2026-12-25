@@ -177,8 +177,13 @@ def promoted_seniority(
         months_then = seniority.months_at(passage.effective_on)
         kept = held(passage.from_level, passage.earlier, months_then)
         if rule is not None and rule.up_to_maximum:
+            most_then = seniority_maximum(
+                increments, passage.from_level, worker_category
+            )
+            full = matured(passage.from_level, months_then) == most_then
+            start = months_then if rule.full_restarts_cadence and full else 0
             cadence = increments.cadence_months
-            later = months // cadence - months_then // cadence
+            later = (months - start) // cadence - (months_then - start) // cadence
             most = seniority_maximum(increments, level, worker_category)
             return max(kept, min(kept + priced(level, 1) * later, priced(level, most)))
         then, now = matured(passage.from_level, months_then), matured(level, months)

@@ -162,7 +162,10 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   (`work_injury_item` when the CCNL makes the employer advance it), and the
   CCNL top-up. A CCNL can have a share of the indemnity advanced
   (`advanced_shares`): the decision states what INAIL pays the worker
-  (`indemnity_paid_by_insurer`). The daily base is the monthly pay over the
+  (`indemnity_paid_by_insurer`). An apprentice can be owed the net of the
+  INPS contributions of a qualified worker of the level the training leads to
+  (`apprentice_as_qualified`, Chimica affini PMI): the employer adds what INAIL
+  and the pay of the training lack to it. The daily base is the monthly pay over the
   hourly divisor, times a sixth of the full-time week: the one stated, else that
   of the CCNL divisor (Calzaturiero: 169 for 39 hours) or its `normal_week` (38
   in Elettrico, whose 168.60 holds for any week), else 40 hours. It holds a twelfth
@@ -198,15 +201,14 @@ contributions. A month partly indemnified has an undetermined minimum when
 its base is below the bound, as for any other absence.
 
 A CCNL states how long the maternity top-up lasts in one of three ways:
-`integration_days`, `integration_months` (months of the calendar from the
-first day of the leave) or `integration_whole_leave`, when the clause covers
-the compulsory leave with no length of its own. With the last one the top-up
-follows the dates of the event, so a late birth is topped up to its end. The
-run cannot tell why a leave is longer: an extension ordered under
-D.Lgs. 151/2001 art. 17 is topped up too when the event includes it. A
-following period at another rate has its own length, `next_integration_days` or
-`next_integration_months` (Logistica art. 64: half the pay for the sixth month,
-28 to 31 days).
+`integration_days`, `integration_months` (months of the calendar from the first day
+of the leave) or `integration_whole_leave`, when the clause covers the compulsory
+leave with no length of its own. With the last one the top-up follows the dates of
+the event, so a late birth is topped up to its end. The run cannot tell why a leave
+is longer: an extension ordered under D.Lgs. 151/2001 art. 17 is topped up too when
+the event includes it. A following period at another rate has its own length,
+`next_integration_days` or `next_integration_months` (Logistica art. 64: half the
+pay for the sixth month, 28 to 31 days).
 
 With `extra_months_withheld` (Tessile art. 95, nota a verbale n. 1) the part of
 the INPS indemnity for the 13th stays out of what is set against the top-up; the
@@ -267,20 +269,18 @@ causes in `suspended_on` (both by default). AGIDAE art. 87 c. 2 names
 sickness alone, so a work injury does not move its notice; a clause "nel caso
 di licenziamento" leaves a resignation notice alone.
 
-A CCNL may lengthen a resignation notice after the training the employer
-gave (`training_extensions`; CED art. 194: by level, the hours of training in
-the 36 months before the resignation, up to 16 or beyond, and the service).
-The hours are `EmploymentPeriod.training_hours` (0 for none, or when the
-employer waives the longer notice); without them a resignation at a level
-the training lengthens raises `notice_training_unknown`. An extension may name
-the categories it is for (Tessile PMI art. 12: at the second level the
-impiegati alone).
+A CCNL may lengthen a resignation notice after the training the employer gave
+(`training_extensions`; CED art. 194: by level, the hours of training in the 36
+months before the resignation, up to 16 or beyond, and the service). The hours are
+`EmploymentPeriod.training_hours` (0 for none, or when the employer waives the
+longer notice); without them a resignation at a level the training lengthens raises
+`notice_training_unknown`. An extension may name the categories it is for (Tessile
+PMI art. 12: at the second level the impiegati alone).
 
 A band may be for some contractual weekly hours (`weekly_hours_from`,
-`weekly_hours_below`; Lavoro domestico art. 40: 15 and 30 days from 25
-weekly hours, 8 and 15 below them): it applies to the worker whose
-`Employment.weekly_hours` fall within them, and without the hours the run
-raises `notice_weekly_hours_unknown`.
+`weekly_hours_below`; Lavoro domestico art. 40: 15 and 30 days from 25 weekly hours,
+8 and 15 below them): it applies to the worker whose `Employment.weekly_hours` fall
+within them, and without the hours the run raises `notice_weekly_hours_unknown`.
 
 A band may be for the acts received within some days (`acts_from`,
 `acts_until`, both inclusive; Pulizia artigianato art. 50: the operai days
