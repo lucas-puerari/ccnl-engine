@@ -134,18 +134,18 @@ def test_the_increments_of_art_182(level: str, hired: date, amount: list[str]) -
 
 
 def test_the_thirteenth_has_the_increments_and_the_fourteenth_does_not() -> None:
-    """Level 4 with two increments: 1,692.69 + 66.10 and, in July, 1,652.69."""
+    """Level 4 with two increments: 1,692.69 + 66.10 and, in June, 1,652.69."""
     old = date(2018, 1, 1)
     december = run(
         12, ccnl=CATERING, hired=old, payroll=PayrollRun.thirteenth(2026, 12)
     )
-    july = run(7, ccnl=CATERING, hired=old, payroll=PayrollRun.fourteenth(2026, 7))
+    june = run(6, ccnl=CATERING, hired=old, payroll=PayrollRun.fourteenth(2026, 6))
 
     assert _paid(december, "base_salary") + _paid(december, "seniority") == [
         "1692.69",
         "66.10",
     ]
-    assert _paid(july, "base_salary") + _paid(july, "seniority") == ["1652.69"]
+    assert _paid(june, "base_salary") + _paid(june, "seniority") == ["1652.69"]
 
 
 @pytest.mark.parametrize(

@@ -291,6 +291,9 @@ def ccnl_rules(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]:
     if isinstance(fund, dict):
         record = fund.get("provenance")
         yield _rule(file, "solidarity_fund", _INPS, record)
+    for index, entry in enumerate(params.get("solidarity_funds", ())):
+        path = f"solidarity_funds[{index}]"
+        yield _rule(file, path, _INPS, entry.get("provenance"))
     assistance = params.get("assistance_contribution")
     if isinstance(assistance, dict):
         record = assistance.get("provenance")

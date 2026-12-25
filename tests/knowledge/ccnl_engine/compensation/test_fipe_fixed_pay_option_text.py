@@ -42,7 +42,7 @@ _HIRED = date(2025, 1, 1)
 @pytest.mark.census("pubblici-esercizi-fipe-angem")
 @pytest.mark.parametrize(
     "run",
-    [PayrollRun.regular(2026, 6), PayrollRun.fourteenth(2026, 7)],
+    [PayrollRun.regular(2026, 6), PayrollRun.fourteenth(2026, 6)],
     ids=["month", "fourteenth"],
 )
 def test_the_fixed_pay_is_the_table_of_the_level(run: PayrollRun) -> None:

@@ -210,7 +210,7 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
     rules = ccnl.parameters.seniority_increments
     request = ctx.request
     months = seniority_months_at(
-        request.seniority, ctx.contract.tctx.competence, rules.mid_month_days
+        request.seniority, ctx.contract.tctx.pay, rules.mid_month_days
     )
     credited = credited_increment_months(months, rules, request)
     increments = not term_excluded(rules, request.contract_type) and increments_apply(
