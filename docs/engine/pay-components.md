@@ -219,6 +219,11 @@ date. During the stretch the rule of the CCNL on a promotion applies. A
 promotion for good followed, in the same plan, by a return for good to the old
 level is read the same way: state the amount kept, if any, in
 `SeniorityFact.earned`.
+A plan holds one year: when the worker is at the higher level on 1 January, state
+the first day of those duties as `SeniorityFact.promotion`, or the return in the
+new year keeps the amounts of the higher level. The non-blocking
+`seniority_kept_from_higher_level` notice names it whenever a worker with
+increments is paid at the amounts of a higher level left.
 
 Every run records a `seniority` decision with one of four reasons:
 

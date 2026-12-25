@@ -260,13 +260,17 @@ class SupplementBand(BaseModel):
         Raises:
             ValueError: When ``fixed_per_hour`` and ``per_shift`` are both
                 set, or ``per_day`` is set with either or on an added band,
-                or ``day_minimum`` without it.
+                or ``day_minimum`` without it, or ``base_of_premium`` on a
+                band whose hours the monthly pay holds.
         """
         if self.per_day and (self.fixed_per_hour or self.per_shift or self.added):
             msg = f"supplement band {self.code} paid per day is a share of the day"
             raise ValueError(msg)
         if self.day_minimum and not self.per_day:
             msg = f"supplement band {self.code} has a day_minimum but no per_day"
+            raise ValueError(msg)
+        if self.base_of_premium and not self.hours_paid_apart:
+            msg = f"supplement band {self.code} pays no hour of its own"
             raise ValueError(msg)
         if self.fixed_per_hour and self.per_shift:
             msg = f"supplement band {self.code} is paid per hour or per turn, not both"

@@ -30,6 +30,17 @@ if TYPE_CHECKING:
 __all__ = ["earned_seniority", "promoted_seniority"]
 
 
+def _priced_months(increments: SeniorityIncrements, months: int) -> int | None:
+    """Return the months that date each increment, for a CCNL that needs them.
+
+    Returns:
+        ``months`` when an increment keeps the amount in force when it
+        matured (Multiservizi art. 22), ``None`` when every one is priced
+        on the table of the run.
+    """
+    return months if increments.priced_at_maturation else None
+
+
 def earned_seniority(
     increments: SeniorityIncrements,
     level_code: str,
@@ -88,7 +99,7 @@ def earned_seniority(
             as_of,
             worker_category=worker_category,
             is_apprentice=False,
-            seniority_months=None,
+            seniority_months=_priced_months(increments, months_now),
             roles=roles,
         )
 
@@ -98,7 +109,7 @@ def earned_seniority(
 def promoted_seniority(
     increments: SeniorityIncrements,
     level_code: str,
-    promotion: SeniorityPromotion,
+    promotion: SeniorityPromotion | None,
     seniority: SeniorityFact,
     months_now: int,
     as_of: date,
@@ -118,7 +129,8 @@ def promoted_seniority(
     Args:
         increments: Seniority rules of the CCNL.
         level_code: Level of the run.
-        promotion: The promotion that led to it.
+        promotion: The promotion that led to it; ``None`` prices every
+            increment at ``level_code``.
         seniority: The recognised seniority, for the months on a promotion.
         months_now: Months of service on the run.
         as_of: Date the CCNL amounts are read at.
@@ -146,8 +158,6 @@ def promoted_seniority(
         )
 
     def priced(level: str, count: int) -> Decimal:
-        # Priced at its own month, an increment needs the service of the run.
-        service = months_now if increments.priced_at_maturation else None
         return _seniority_amount(
             increments,
             level,
@@ -155,7 +165,7 @@ def promoted_seniority(
             as_of,
             worker_category=worker_category,
             is_apprentice=False,
-            seniority_months=service,
+            seniority_months=_priced_months(increments, months_now),
             roles=roles,
         )
 

@@ -31,6 +31,16 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "the last run withholds the installment of an advance only, with a "
         "provisional employer_advance_residual issue naming whole_at_end",
     ),
+    "Employment.higher_duties": absence_is_fact("no duties of a higher level"),
+    "HigherDuties.ended_on": absence_is_fact("the duties still go on"),
+    "HigherDuties.replaces_absent": requires_fact(
+        "base_salary",
+        "employment.higher_duties.replaces_absent",
+        FactEnforcement.REPORTED,
+        "unknown whether the worker stands in for one absent who keeps the job: "
+        "the time counts towards the level, and the non-blocking "
+        "higher_duties_passage_reached notice asks for the fact",
+    ),
     "SeniorityPromotion.earlier": absence_is_fact(
         "no promotion before the last one, or an increment matured between them"
     ),

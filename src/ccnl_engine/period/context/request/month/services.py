@@ -14,6 +14,7 @@ from ccnl_engine.compensation.change.rules import (
     segment_shares,
 )
 from ccnl_engine.compensation.change.stretch.models import MonthChains
+from ccnl_engine.compensation.duties.rules import terms_day, with_duties
 from ccnl_engine.employment.contract.types import Permanent
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import InvalidInputError
@@ -164,12 +165,13 @@ def with_segments(
         )
         level = replace(contract, level=contract.ccnl.level_by_code(segment.level_code))
         chain, _ = base_chain(terms, level, worker_category)
+        day = segment.starts_on
+        chain = with_duties(chain, terms, contract.ccnl, day)
         parts.append((chain, share))
         stretches.append((segment.starts_on, chain))
-        full.append((
-            base_chain(terms, level, worker_category, part_time=False)[0],
-            share,
-        ))
+        whole, _ = base_chain(terms, level, worker_category, part_time=False)
+        whole = with_duties(whole, terms, contract.ccnl, day, part_time=False)
+        full.append((whole, share))
     month, full_time = (blended_segments(tuple(p)) for p in (parts, full))
     return MonthChains(
         month,
@@ -209,7 +211,8 @@ def month_chains(
     apprenticeship training ends inside the month, each priced at the
     contract in force on its first day; else a promotion inside the month,
     else the end of the training inside it (:func:`training_stretch`);
-    ``chains`` when the terms hold the whole month.
+    ``chains`` when the terms hold the whole month, with the difference for
+    higher duties done in all of it.
 
     Returns:
         The chains of the month, with the one of each stretch.
@@ -221,4 +224,11 @@ def month_chains(
     if change is not None:
         return with_change(request, contract, worker_category, change, chains)
     stretch = training_stretch(request, contract, worker_category, kind)
-    return MonthChains(*chains) if stretch is None else stretch
+    if stretch is not None:
+        return stretch
+    day, ccnl = terms_day(request, kind), contract.ccnl
+    whole, full_time = chains
+    return MonthChains(
+        with_duties(whole, request, ccnl, day),
+        with_duties(full_time, request, ccnl, day, part_time=False),
+    )
