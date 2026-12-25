@@ -36,7 +36,7 @@ def _charged(month: int) -> TimeSeries:
 
 def _share(
     fund: ContractualFund,
-    period: EmploymentPeriod,
+    period: EmploymentPeriod | None,
     day: date,
     paid: frozenset[str] | None = None,
 ) -> Decimal:
@@ -101,6 +101,30 @@ def test_a_worker_hired_again_in_the_year(
     """Once a year for who the same firm hires again (art. 10 bis)."""
     period = EmploymentPeriod(date(2026, 9, 7))
     assert _share(_fund(), period, date(2026, 9, 1), paid) == share
+
+
+@pytest.mark.parametrize(
+    ("late", "paid", "share"),
+    [
+        (True, None, 1),
+        (True, frozenset({"quas"}), 1),
+        (True, frozenset({"flexible_benefits"}), 0),
+        (False, frozenset({"flexible_benefits"}), 1),
+    ],
+    ids=["unstated", "another-fund", "paid", "without-the-rule"],
+)
+@pytest.mark.parametrize(
+    "period", [None, EmploymentPeriod(date(2025, 6, 1))], ids=["no-period", "period"]
+)
+def test_the_month_charged_when_already_paid(
+    period: EmploymentPeriod | None,
+    late: bool,
+    paid: frozenset[str] | None,
+    share: int,
+) -> None:
+    """February owes nothing for the fund named, with the rule alone."""
+    fund = _fund(late_entry_whole=late)
+    assert _share(fund, period, date(2026, 2, 1), paid) == share
 
 
 def test_nothing_before_the_first_year_of_the_series() -> None:

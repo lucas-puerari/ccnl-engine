@@ -19,6 +19,13 @@ pagamento del contributo viene sospeso".
 
 The quota una tantum of the enrolment is no such contribution: a month of
 hiring wholly in an unpaid leave still charges it.
+
+A welfare amount of the year is not suspended.  Each CCNL that gives one
+leaves out who is on leave for a whole period: "Sono esclusi i lavoratori in
+aspettativa non retribuita né indennizzata nel periodo 1° giugno-31 dicembre di
+ciascun anno" (Federmeccanica art. 17; Confapi art. 52, Unimatica art. 10 bis: the
+year).  The run of one month cannot tell how long the leave lasts: the amount
+stays, with a notice.
 """
 
 from __future__ import annotations
@@ -45,10 +52,12 @@ if TYPE_CHECKING:
     from ccnl_engine.fund.health.models import ContractualFund
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["SUSPENDED", "suspend", "suspension_notice"]
+__all__ = ["SUSPENDED", "WELFARE_IN_LEAVE", "suspend", "suspension_notice"]
 
 #: Code of the notice of the funds an unpaid leave suspends.
 SUSPENDED = "contractual_fund_suspended_in_unpaid_leave"
+#: Code of the notice of a welfare amount charged in an unpaid leave.
+WELFARE_IN_LEAVE = "welfare_charged_in_unpaid_leave"
 #: A fund left with its enrolment fee: an employer share of zero, no other.
 _NO_SHARES: dict[str, FundAmount | None] = {
     "employer": FundAmount.model_validate({
@@ -72,7 +81,8 @@ def suspend(
         The ``funds`` still owed and the notices of the others: those flagged
         ``suspended_in_unpaid_leave`` when the month is wholly in an
         ``unpaid_leave``, none otherwise.  A suspended fund the employer pays
-        stays among the owed with its enrolment fee alone, when one is due.
+        stays among the owed with its enrolment fee alone, when one is due; a
+        welfare amount stays whole, with its own notice.
     """
     if not unpaid_leave:
         return funds, ()
@@ -85,6 +95,36 @@ def suspend(
     return (*owed, *fees), (
         *suspension_notice(held, ctx.contract.tctx.competence),
         *first_enrolment_notice(tuple(f for f in held if f not in charged), ctx),
+        *_welfare_notice(tuple(f for f in owed if f.welfare)),
+    )
+
+
+def _welfare_notice(funds: tuple[ContractualFund, ...]) -> tuple[CalculationIssue, ...]:
+    """Return the notice of the welfare ``funds`` charged in an unpaid leave.
+
+    Returns:
+        A provisional, non-blocking notice with the leave that takes the right
+        away and how to leave the amount out; nothing without such funds.
+    """
+    if not funds:
+        return ()
+    named = ", ".join(f.code for f in funds)
+    return (
+        CalculationIssue(
+            code=WELFARE_IN_LEAVE,
+            message=(
+                f"{named} is charged and the whole month is in an unpaid leave: "
+                "it is not due if the leave, neither paid nor indemnified, lasts "
+                "the whole period of the clause, which ends on 31 December. In "
+                "that case name it in Employment.funds_paid_this_year, and the "
+                "run leaves it out. A leave with an indemnity, as a parental "
+                "leave paid by INPS, keeps the right"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.CONDITION,
+            capability=CAPABILITY,
+            blocks=False,
+        ),
     )
 
 

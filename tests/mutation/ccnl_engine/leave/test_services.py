@@ -233,10 +233,10 @@ def test_commercio_balance_before_the_termination(engine: PayrollEngine) -> None
     assert july.period_gross == Decimal("1783.75")
 
 
-def test_commercio_rol_taken_beyond_accrual_pays_nothing(
+def test_commercio_rol_taken_beyond_accrual_stays_out(
     engine: PayrollEngine,
 ) -> None:
-    """16 hours of ROL for a 2026 hire overdraw it: no residual is paid."""
+    """16 hours of ROL for a 2026 hire overdraw it: the other buckets are paid."""
     taken = {
         7: (LeaveTakenEvent(date(2026, 7, 20), LeaveBucket.ROL, Decimal(16)),),
     }
@@ -244,7 +244,7 @@ def test_commercio_rol_taken_beyond_accrual_pays_nothing(
     october = _run(year, "2026-10-regular")
 
     assert _balance(october, LeaveBucket.ROL).residual == Decimal(-16)
-    assert _settled(october) == {}
+    assert set(_settled(october)) == {"leave_ferie", "leave_ex_festivita"}
     assert _decision(october, "termination_residual_leave") == (
         "incomplete",
         "leave_taken_beyond_accrual",
