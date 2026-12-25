@@ -21,7 +21,7 @@ from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
 from ccnl_engine.compensation.hourly.models import HourlyPay
 from ccnl_engine.compensation.intermittent.models import IntermittentPay
 from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
-from ccnl_engine.compensation.payment_day.models import PaymentDay
+from ccnl_engine.compensation.payment_day.models import AccrualYear, PaymentDay
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
 from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
 from ccnl_engine.compensation.season_end.models import SeasonEndBonus
@@ -64,9 +64,9 @@ class CCNLParameters(BaseModel):
     """Contract-wide parameters.
 
     ``accrual_rule``: month threshold of an extra-month window; ``*_payment_day``: their
-    pay days; ``additional_months_by_category``: the payments of a category;
-    ``hourly_divisor_by_category``: the divisor of a category, in place of
-    ``hourly_divisor`` (Grafica Parte terza art. 3: impiegati "per 170");
+    pay days; ``fourteenth_accrual``: its twelve months, a run of another month refused;
+    ``additional_months_by_category``: the payments of a category;
+    ``hourly_divisor_by_category``: its divisor (Grafica Parte terza art. 3: 170);
     ``accrual_rule_by_category``: the clause on the fraction of a month of a
     category, ``accrual_rule`` holding that of the categories not listed;
     ``accrual_rule_fixed_term``: the clause of the fixed terms (Terme art. 37 III).
@@ -83,8 +83,7 @@ class CCNLParameters(BaseModel):
     ``fpls_discontinuity``: the workers whose fixed term owes the FPLS
     discontinuity regime (D.Lgs. 175/2023 art. 7); ``special_pension_fund``:
     the INPS fund that replaces the FPLD (Fondo di quiescenza ex IPOST).
-    Loyalty awards may recur annually or pay once at a service milestone,
-    with eligible worker categories and employer subsectors.
+    Loyalty awards recur or pay once, by worker category and employer subsector.
     ``daily_presence_allowances``: rates paid per counted qualifying day,
     rather than a fraction of monthly pay; ``meal_benefit_daily``: the
     non-remunerative meal voucher value per eligible day;
@@ -137,6 +136,7 @@ class CCNLParameters(BaseModel):
     accrual_rule_fixed_term: ExtraMonthAccrualRule | None = None
     thirteenth_payment_day: PaymentDay | None = None
     fourteenth_payment_day: PaymentDay | None = None
+    fourteenth_accrual: AccrualYear | None = None
     assistance_contribution: AssistanceContribution | None = None
     flat_pay_max_weekly_hours: int | None = Field(default=None, ge=1)
     contractual_fund_contribution: ContractualFundContribution | None = None
