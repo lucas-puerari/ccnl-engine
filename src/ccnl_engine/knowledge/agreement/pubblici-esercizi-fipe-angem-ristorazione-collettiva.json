@@ -464,6 +464,7 @@
     ],
     "accrual_rule": {
       "comparison": "cumulated_fractions",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -489,7 +490,7 @@
           "verified_at": "2026-10-13T06:13:39Z",
           "review_id": "2026-10-13-ai-production"
         },
-        "transformation": "A whole month accrues a rateo; the calendar days of the months worked in part (start, end, or reduced work) are summed: a rateo for each 30 days and one for a remainder of 15 days or more.",
+        "transformation": "A whole month accrues a rateo; the calendar days of the months worked in part (start, end, or reduced work) are summed: a rateo for each 30 days and one for a remainder of 15 days or more. Art. 183 c. 3 (2018 text, PDF p. 128): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti per una delle cause previste dal presente Contratto'; art. 184 c. 5 sends the quattordicesima there. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. The month left is a fraction of c. 2, its calendar days cumulated.",
         "note": "Scanned CCNL read by OCR and checked on the page images (pp. 127-128). Same wording for the tredicesima (art. 183 c. 2) and the quattordicesima (art. 184 c. 4)."
       }
     },
@@ -4352,7 +4353,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "d3ab669cf37256cc6a8fc497fb7fd2a5dd430dd29dae954be4ec078001e82b15",
+    "source_hash": "deb71ae40e34a6786a7a33c25ccdf8511f524b80112348a6f64e23f3096e7701",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7500,6 +7501,53 @@
           "Confirmed, as an inference from the words: 4 hours on five days, or 6, 6, 4, 2 and 2, have an 'orario giornaliero ridotto' every day and owe 15 euro from January 2027; 8 hours on two days and 4 on a third, or full time in some months only, are of the kinds the regulation keeps at 12.",
           "OPEN: neither text attaches the names 'verticale' and 'misto' to the kinds a), b) and c) of art. 77 c. 5. The file declares it.",
           "OPEN: for 5 hours on four days the reader infers 15 euro (less certain, each day worked is a reduced one) and for 8, 4, 4, 2 and 2 hours 12 euro (a full day beside reduced ones is the combination of c). The engine has 12 and 15. Both are declared with their amounts."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-unpaid-periods",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th and the 14th in the periods without pay: Art. 183 c. 3 and art. 184 c. 5 (2018 text, PDF p. 128).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 14th from 1,652.69 to 1,514.97, 13th from 1,692.69 to 1,551.63; a day or a week change nothing. Before, the caller had to state the suspension."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-unpaid-periods-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Restaurant, arts. 183 and 184 (2018 text, PDF pp. 127-128), on the text of the pages with nine cases, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths for a month without pay and for a leave from the 1st to the 16th; nothing lost for a day, two or a week; one twelfth lost for a leave from 16 April to 16 May; the same for the 14th; the words decide, not a choice of the parties.",
+          "OPEN: a leave of exactly fifteen days of April. The reader prefers to add up the days absent, and fifteen make a rateo lost; the file adds up the days left, and fifteen make a rateo kept, the reading more favourable to the worker (1,692.69 in place of 1,551.63 at level 4).",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay."
         ]
       },
       {

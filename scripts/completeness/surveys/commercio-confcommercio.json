@@ -1363,6 +1363,28 @@
       "quote": "i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione"
     },
     {
+      "id": "leave",
+      "variant": "permits_after_day_180_of_injury",
+      "clause": "Art. 193",
+      "requirement_ids": [
+        "leave_permits_after_day_180_of_injury"
+      ],
+      "text": 0,
+      "page": 211,
+      "quote": "resta esclusa la maturazione"
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Art. 224; Art. 225",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
+      ],
+      "text": 0,
+      "page": 232,
+      "quote": "saranno detratti i ratei"
+    },
+    {
       "id": "severance",
       "variant": "overtime_and_premiums_in_base",
       "clause": "Art. 253 (p. 245)",

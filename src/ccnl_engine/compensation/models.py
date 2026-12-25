@@ -88,12 +88,11 @@ class CCNLParameters(BaseModel):
     non-remunerative meal voucher value per eligible day;
     ``meal_indennity_daily``: the valore convenzionale of a meal owed and not given;
     ``meal_benefit_min_headcount``: the employees the employer needs for it.
-    ``equalisation_element`` retains the legacy single yearly element;
-    ``equalisation_elements`` adds other yearly elements without replacing it.
+    ``equalisation_element``: a yearly element; ``equalisation_elements``: others.
     ``apprenticeship_unsourced``: destinations the CCNL admits whose pay
     schedule is not sourced (:class:`UnsourcedDestination`).
-    ``apprentice_net_cap``: the clause that caps an apprentice's net pay at
-    the qualified worker's on the lower contributions (Turismo art. 58 c. 3).
+    ``apprentice_net_cap``: an apprentice's net pay capped at the qualified worker's
+    (Turismo art. 58 c. 3); ``net_cap_after_training``: the worker kept on too.
     ``employer_options``: the alternatives the employer chooses
     (``EmployerProfile.options``), by option code.
     ``parental_leave_accrual``: the extra months a parental leave accrues
@@ -116,6 +115,7 @@ class CCNLParameters(BaseModel):
     hourly_divisor: TimeSeries
     additional_months: TimeSeries
     apprentice_net_cap: RuleProvenance | None = None
+    net_cap_after_training: bool = False
     apprenticeship_unsourced: tuple[UnsourcedDestination, ...] = ()
     fourteenth_prior_extra_offset: FourteenthPriorExtraOffset | None = None
     parental_leave_accrual: ParentalLeaveAccrual | None = None

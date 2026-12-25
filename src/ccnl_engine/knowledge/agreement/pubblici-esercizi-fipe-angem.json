@@ -467,6 +467,7 @@
     ],
     "accrual_rule": {
       "comparison": "cumulated_fractions",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -492,7 +493,7 @@
           "verified_at": "2026-10-13T06:13:39Z",
           "review_id": "2026-10-13-ai-production"
         },
-        "transformation": "A whole month accrues a rateo; the calendar days of the months worked in part (start, end, or reduced work) are summed: a rateo for each 30 days and one for a remainder of 15 days or more.",
+        "transformation": "A whole month accrues a rateo; the calendar days of the months worked in part (start, end, or reduced work) are summed: a rateo for each 30 days and one for a remainder of 15 days or more. Art. 183 c. 3 (2018 text, PDF p. 128): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti per una delle cause previste dal presente Contratto'; art. 184 c. 5 sends the quattordicesima there. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. The month left is a fraction of c. 2, its calendar days cumulated.",
         "note": "Scanned CCNL read by OCR and checked on the page images (pp. 127-128). Same wording for the tredicesima (art. 183 c. 2) and the quattordicesima (art. 184 c. 4)."
       }
     },
@@ -1001,36 +1002,6 @@
           "verified_at": "2026-12-13T22:30:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-13-gpt-pubblici-esercizi-fipe-angem-fourteenth-july"
-        }
-      }
-    },
-    "fourteenth_accrual": {
-      "first_month": 7,
-      "provenance": {
-        "status": "verified",
-        "location": {
-          "source_document": {
-            "document_id": "fipe-ccnl-2018-02-08",
-            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
-            "kind": "associazione",
-            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
-            "published_on": "2018-02-08",
-            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
-          },
-          "page": "128",
-          "section": "Art. 184 cc. 3-4 - Quattordicesima mensilità",
-          "quote": "solo nel caso che abbiano prestato servizio nella stessa azienda per i dodici mesi precedenti il 1° luglio."
-        },
-        "transformation": "The twelve months before 1 July, the day of the payment or the one the clause counts from: 1 July to 30 June.",
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T22:55:00Z",
-          "effective_from": "2018-02-08",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T22:55:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-fourteenth-accrual"
         }
       }
     },
@@ -2129,6 +2100,36 @@
           "verified_at": "2026-12-23T02:11:35Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-last-rows"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "128",
+          "section": "Art. 184 cc. 3-4 - Quattordicesima mensilità",
+          "quote": "solo nel caso che abbiano prestato servizio nella stessa azienda per i dodici mesi precedenti il 1° luglio."
+        },
+        "transformation": "The twelve months before 1 July, the day of the payment or the one the clause counts from: 1 July to 30 June.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-fourteenth-accrual"
         }
       }
     }
@@ -7436,7 +7437,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "f695a52cc6366a8e18b5b45b2b27cbb713386ac5ab35abb003a7b3a7dcc0105e",
+    "source_hash": "388904f6c0798b87949d7e807ce6274da52cb14e0c6e4a21e301d24cac1dd059",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11455,6 +11456,53 @@
           "Confirmed: the words of art. 159 favour one deduction whether the day missed had six or two hours; no clause makes it depend on the hours of the day, for a full-timer or for a part-timer.",
           "OPEN: art. 78 c. 1 ('criteri di proporzionalità all'entità della prestazione lavorativa') also allows the 26th in proportion to the hours of the day missed. The file keeps the 26th and declares the amounts.",
           "OPEN: five hours on four days (fewer days, all of them shorter), and a full day beside shorter ones on the other four, are not classified by the text; the reader infers the first kind for the former and the combined kind of art. 77 c. 5 c) for the latter. The engine reads the number of days: the former is vertical or mixed, the latter horizontal."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-unpaid-periods",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th and the 14th in the periods without pay: Art. 183 c. 3 and art. 184 c. 5 (2018 text, PDF p. 128).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 13th and 14th from 1,692.69 to 1,551.63; a day or a week change nothing. Before, the caller had to state the suspension."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-unpaid-periods-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Restaurant, arts. 183 and 184 (2018 text, PDF pp. 127-128), on the text of the pages with nine cases, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths for a month without pay and for a leave from the 1st to the 16th; nothing lost for a day, two or a week; one twelfth lost for a leave from 16 April to 16 May; the same for the 14th; the words decide, not a choice of the parties.",
+          "OPEN: a leave of exactly fifteen days of April. The reader prefers to add up the days absent, and fifteen make a rateo lost; the file adds up the days left, and fifteen make a rateo kept, the reading more favourable to the worker (1,692.69 in place of 1,551.63 at level 4).",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay."
         ]
       },
       {
