@@ -71,6 +71,7 @@ def run(
     income: Decimal | None = None,
     dues_from: date | None = None,
     funds: frozenset[str] | None = None,
+    funds_paid: frozenset[str] | None = None,
     just_cause: bool = False,
     ccnl: str = "metalmeccanico-federmeccanica",
 ) -> PeriodResult:
@@ -79,7 +80,8 @@ def run(
     ``week`` is the weekly hours of the worker and of the full time,
     ``income`` the employment income of the year before, ``dues_from``
     the first month of a union delegation, ``funds`` the funds the employer
-    names, ``just_cause`` that of the end and ``ccnl`` the CCNL.
+    names, ``funds_paid`` those already paid this year, ``just_cause`` that
+    of the end and ``ccnl`` the CCNL.
 
     Returns:
         The payroll result with the events, after the ``earlier`` sickness
@@ -115,6 +117,7 @@ def run(
                 tfr_treasury_fund=False,
                 personal_withholdings=withholdings,
                 union_dues_from=dues_from,
+                funds_paid_this_year=funds_paid,
                 sector=None if income is None else EmploymentSector.PRIVATE,
                 weekly_hours=WeeklyHours(Decimal(week[0])) if week else None,
                 full_time_weekly_hours=WeeklyHours(Decimal(week[1])) if week else None,

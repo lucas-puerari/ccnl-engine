@@ -110,7 +110,9 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown whether an earlier employer paid the year of a fund the first "
         "employer of the year pays whole (QuAS regulation art. 3): the year is "
         "charged in the month of hiring with a non-blocking "
-        "fund_year_paid_before_unknown notice; an empty set states that none did",
+        "fund_year_paid_before_unknown notice; an empty set states that none did. "
+        "It leaves out the welfare of the year already given, or not due in an "
+        "unpaid leave",
     ),
     "Employment.paid_into_fund_before": requires_fact(
         "pension_fund_contribution",

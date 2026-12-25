@@ -61,8 +61,8 @@ def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
         and the dismissal of a fund with ``enrolment_twelfths``; zero for a
         worker hired in the year of a fund owed for the staff of the year
         before; one in the month a ``late_entry_whole`` fund first owes who
-        came after the month charged, unless ``Employment.funds_paid_this_year``
-        names it.
+        came after the month charged; zero all the year for such a fund when
+        ``Employment.funds_paid_this_year`` names it.
     """
     day = ctx.contract.tctx.competence
     charged = fund.charged_on(day)
@@ -92,12 +92,14 @@ def _staff_share(
     """Return the ``share`` of a fund charged whole, after a hiring in the year.
 
     Returns:
-        One in the month a ``late_entry_whole`` fund not yet paid this year
-        first owes; zero for who a ``prior_year_staff`` fund leaves out.
+        One in the month a ``late_entry_whole`` fund first owes; zero for one
+        already paid this year and for who a ``prior_year_staff`` fund leaves out.
     """
     day = ctx.contract.tctx.competence
     paid = ctx.request.funds_paid_this_year or frozenset()
-    if fund.code not in paid and _enters_late(fund, period, day):
+    if fund.late_entry_whole and fund.code in paid:
+        return Decimal(0)
+    if _enters_late(fund, period, day):
         return Decimal(1)
     if fund.prior_year_staff and period.started_on.year == day.year:
         return Decimal(0)

@@ -154,7 +154,7 @@ class Employment:
         fund_opt_ins: Funds whose optional worker share the worker pays (FASA, FIA
             unless waived, FAST of a fixed term); empty none, ``None`` unknown.
             ``funds_joined_before`` those an earlier employer enrolled it in and
-            ``funds_paid_this_year`` paid for the year of the hiring (QuAS, flex);
+            ``funds_paid_this_year`` paid, or not due, for the year (QuAS, flex);
             ``paid_into_fund_before`` if its TFR or share went to the CCNL's (Prevedi).
         elastic_clause_allowance: Yearly allowance in place of the clause premiums.
         tax_returns: The 730-4 statements the payslips settle.
