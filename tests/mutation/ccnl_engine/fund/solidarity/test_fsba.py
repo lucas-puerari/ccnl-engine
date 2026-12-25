@@ -23,6 +23,7 @@ from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.fund.solidarity.models import (
     SolidarityFund,
     SolidarityTier,
+    select_solidarity_fund,
     with_solidarity_headcount,
 )
 from ccnl_engine.fund.solidarity.services import (
@@ -85,7 +86,11 @@ def test_a_fixed_term_worker_is_charged() -> None:
 
 
 def test_every_artigianato_ccnl_has_the_fund() -> None:
-    """The eight CCNL of the INPS artigianato sector charge FSBA."""
+    """The eight CCNL of the INPS artigianato sector charge FSBA.
+
+    A CCNL with a part for firms that are not artisan (Comunicazione) lists
+    its funds by sector: the one of the artigianato is read.
+    """
     artisans = [
         str(c.ccnl_id)
         for c in list_contracts()
@@ -93,8 +98,9 @@ def test_every_artigianato_ccnl_has_the_fund() -> None:
     ]
     assert len(artisans) == 8
     for ccnl_id in artisans:
-        fund = load_ccnl(ccnl_id).parameters.solidarity_fund
-        assert fund is not None
+        ccnl = select_solidarity_fund(load_ccnl(ccnl_id), date(2026, 3, 1))
+        fund = ccnl.parameters.solidarity_fund
+        assert fund is not None, ccnl_id
         assert fund.code == "FSBA"
         assert fund.covers_fixed_term
 
