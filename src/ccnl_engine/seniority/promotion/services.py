@@ -49,16 +49,15 @@ def _kept_from_higher_level(ctx: RunContext) -> CalculationIssue | None:
     fact, rules = request.seniority, ccnl.parameters.seniority_increments
     if fact is None or fact.promotion is None or fact.earned is not None:
         return None
+    day, passage = ctx.contract.tctx.competence, fact.promotion
+    months = seniority_months_at(fact, day, rules.mid_month_days)
     if (
-        not ctx.chain.seniority
+        months is None
+        or not ctx.chain.seniority
         or isinstance(request.contract_type, Apprentice)
         or rules.on_promotion is None
         or not rules.on_promotion.keeps_matured(ctx.worker_category)
     ):
-        return None
-    day, passage = ctx.contract.tctx.competence, fact.promotion
-    months = seniority_months_at(fact, day, rules.mid_month_days)
-    if months is None:
         return None
     kept, own = (
         promoted_seniority(
