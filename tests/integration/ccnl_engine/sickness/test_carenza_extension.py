@@ -2,7 +2,7 @@
 
 Acconciatura-estetica-confartigianato, operaio level 3: 28 January to
 6 February is ten calendar days. Three payable waiting days (28-30
-January), at about EUR 56.6167 each, yield EUR 169.85. A
+January), of eight hours at 1,472.00 / 173, yield EUR 204.21. A
 certificate ending 31 January is four days and earns EUR 0 in January.
 """
 
@@ -56,19 +56,19 @@ def _carenza(result: PeriodResult) -> Decimal:
 
 
 def test_extension_settles_closed_waiting_days_once() -> None:
-    """EUR 0 + 169.85 equals EUR 169.85 paid when January knew the end.
+    """EUR 0 + 204.21 equals EUR 204.21 paid when January knew the end.
 
-    Three carenza days at the run's daily quota: 169.85 EUR. March has no
+    Three carenza days at the run's daily quota: 204.21 EUR. March has no
     overlapping days and cannot pay the same adjustment again.
     """
     early = _run(1, date(2026, 2, 6), PeriodState.zero())
     late = _run(1, date(2026, 1, 31), PeriodState.zero())
-    assert _carenza(early) == Decimal("169.85")
+    assert _carenza(early) == Decimal("204.21")
     assert _carenza(late) == Decimal(0)
     early_feb = _run(2, date(2026, 2, 6), early.closing_state)
     late_feb = _run(2, date(2026, 2, 6), late.closing_state)
     assert _carenza(early_feb) == Decimal(0)
-    assert _carenza(late_feb) == Decimal("169.85")
+    assert _carenza(late_feb) == Decimal("204.21")
     (adjusted,) = (
         item for item in late_feb.pay_items if "_crnz_extension" in item.item_id
     )
@@ -81,7 +81,7 @@ def test_extension_settles_closed_waiting_days_once() -> None:
     assert (entry.account, entry.pay_item_kind, entry.amount) == (
         AccountKind.CASH_EARNINGS,
         "sickness_item",
-        Decimal("169.85"),
+        Decimal("204.21"),
     )
     assert late_feb.closing_state.accrual.sickness_episodes[0].certified_until == date(
         2026, 2, 6

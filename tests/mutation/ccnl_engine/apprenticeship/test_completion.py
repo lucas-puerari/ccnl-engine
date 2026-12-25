@@ -5,7 +5,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.apprenticeship.completion import completed_contract
+from ccnl_engine.apprenticeship.completion import completed_contract, training_end
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.services import _resolve_chain
 from ccnl_engine.employment.inputs import Apprentice, Permanent
@@ -168,3 +168,47 @@ def test_a_percentage_track_needs_the_months_of_its_extension() -> None:
 
     with pytest.raises(ValueError, match="requires training_months"):
         type(track).model_validate(data)
+
+
+_BEAUTY = load_ccnl("acconciatura-estetica-confartigianato")
+
+
+def _beauty(*suspensions: int) -> Decimal | None:
+    apprentice = Apprentice(18, track="gruppo_2", suspension_days=suspensions)
+    level = _BEAUTY.level_by_code("3")
+    end = training_end(_BEAUTY, level, apprentice, date(2024, 9, 1))
+    return None if end is None else Decimal((end - date(2026, 2, 28)).days)
+
+
+@pytest.mark.parametrize(
+    ("suspensions", "days"),
+    [
+        ((), 0),
+        ((59,), 0),
+        ((60,), 60),
+        ((10, 50), 60),
+        ((9, 51), 0),
+        ((9, 61), 61),
+    ],
+)
+def test_the_suspensions_reach_the_total(
+    suspensions: tuple[int, ...], days: int
+) -> None:
+    """Acconciatura art. 25 point 6-bis: periods of ten days, sixty in all."""
+    assert _beauty(*suspensions) == days
+
+
+def test_the_total_needs_the_least_of_a_period() -> None:
+    """A total with no measure of the periods is refused, and one of a day is not."""
+    track = next(t for t in _BEAUTY.apprenticeship if t.name == "gruppo_2")
+    data = track.model_dump() | {"suspension_extension_over_days": None}
+
+    with pytest.raises(ValueError, match="needs suspension_extension_over_days"):
+        type(track).model_validate(data)
+    with pytest.raises(ValueError, match="greater than or equal to 1"):
+        type(track).model_validate(
+            track.model_dump() | {"suspension_extension_total_days": 0}
+        )
+    assert type(track).model_validate(
+        track.model_dump() | {"suspension_extension_total_days": 1}
+    )

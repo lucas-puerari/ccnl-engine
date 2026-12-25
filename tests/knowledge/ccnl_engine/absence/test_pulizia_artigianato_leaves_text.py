@@ -223,14 +223,15 @@ def test_twenty_days_of_the_law_after_violence() -> None:
 def test_twenty_days_more_at_seventy_per_cent() -> None:
     """70% of 1,110.96, and no ferie, twelfth or TFR for those days.
 
-    The TFR is (1,444.26 - 1,110.96) / 13.5 less 0.50% of the 1,111 of the INPS
-    base: 24.69 - 5.56.
+    The firm alone pays the twenty days, so the month has 26 days of pay and the
+    INPS base is their minimum, 26 x 58.13 = 1,511.38.  The TFR is (1,444.26 -
+    1,110.96) / 13.5 less 0.50% of 1,511: 24.69 - 7.56.
     """
     result = _run(_violence(before=90))
 
     assert _items(result) == _money({"abs": "1110.96", "own": "777.67"})
     assert _accrued(result) == ([Decimal(2)], [Decimal(0)] * 3)
-    assert tfr_quota(result) == Decimal("19.13")
+    assert tfr_quota(result) == Decimal("17.13")
 
 
 def test_the_leave_after_violence_by_the_hour() -> None:
