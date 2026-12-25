@@ -228,12 +228,14 @@ def test_a_part_time_keeps_whole_the_tasks_of_article_121() -> None:
         "yard_square_metres": "400",
         "waste_bags": "30",
     }
-    hours = {
-        "weekly_hours": WeeklyHours(Decimal(20)),
-        "full_time_weekly_hours": WeeklyHours(Decimal(40)),
-    }
+    result = _run(
+        "A4",
+        tasks,
+        weekly_hours=WeeklyHours(Decimal(20)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
 
-    assert _paid(_run("A4", tasks, **hours)) == {
+    assert _paid(result) == {
         "lifts": "1.27",
         "entrances": "26.77",
         "yard_square_metres": "1.94",
@@ -275,15 +277,17 @@ def test_what_a_run_says_of_the_tasks() -> None:
     """Unstated, beside an individual element, and at a level without tasks."""
     extra = IndividualElement("superminimo", Decimal(50))
 
-    def codes(level: str, tasks: dict[str, str] | None, **worker: object) -> set[str]:
-        issues = _run(level, tasks, **worker).issues
+    def codes(
+        level: str,
+        tasks: dict[str, str] | None,
+        elements: tuple[IndividualElement, ...] = (),
+    ) -> set[str]:
+        issues = _run(level, tasks, individual_elements=elements).issues
         return {i.code for i in issues if i.code.startswith("assigned_task")}
 
     assert codes("A3", None) == {"assigned_tasks_unstated"}
-    assert codes("A3", None, individual_elements=(extra,)) == {
-        "assigned_tasks_unstated"
-    }
-    assert codes("A3", {"lifts": "1"}, individual_elements=(extra,)) == {
+    assert codes("A3", None, elements=(extra,)) == {"assigned_tasks_unstated"}
+    assert codes("A3", {"lifts": "1"}, elements=(extra,)) == {
         "assigned_tasks_beside_individual_elements"
     }
     assert codes("A3", {}) == set()
