@@ -104,6 +104,11 @@ uv run python -m tests.knowledge.ccnl_engine.period.validation_packet.runner \
     --reason "why the values move"
 ```
 
+A total is `pending` when it is, or adds up, what we typed into the program: a
+pay element, a rate row, or the employer cost over a gross that holds one. What
+the program computes on a typed pay with a rate row, a tax scale and a divisor of
+its own (INPS, tax, net, TFR) is compared, and its explanation says what was typed.
+
 A scenario may have a second packet when one run cannot prove every total.
 `autoscuole-unasca_ordinary_month` compares the tax, the net and the TFR on
 equal pay, which was typed into the program, so its pay and its INPS stay
@@ -112,6 +117,8 @@ on the pay table and the INPS row of the program, with nothing typed: it
 explains the base salary, the gross, the INPS totals, the TFR and the employer cost.
 `aziende-termali-federterme` has the same two packets, at level 3 and at level 1.
 Its CCNL has no pension fund (art. 76 II), so its `employer_cost` packet has none.
+`turismo-federalberghi` has one, at level 5, on a pay typed whole: its base salary,
+its gross and its employer cost stay `pending`.
 `pubblici-esercizi-fipe-angem` has them at level 5 and at level 4, both on the
 INPS row of the program: at level 5 only the renewal and the two fund elements
 were typed, so the base salary and the gross stay `pending` there.
