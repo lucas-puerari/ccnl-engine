@@ -1,4 +1,4 @@
-"""Days a comporto window leaves out of its count, and an apprentice's window.
+"""Days a comporto window leaves out of its count, and the window of a worker.
 
 Igiene ambientale art. 43 B c. 3: the hospital stays "non si computano ai
 fini del raggiungimento dei periodi di conservazione del posto [...] fino ad
@@ -7,7 +7,8 @@ temporale"; c. 4: for a serious illness the stays "ed i giorni di assenza
 direttamente correlati alle citate terapie [...] fino ad un massimo
 complessivo di 300 giorni".  Art. 14 c. 14: the apprentice keeps the job
 for 240 days, "i periodi di franchigia [...] sono pari rispettivamente a 80
-e 200 giorni".
+e 200 giorni".  Multiservizi art. 11: that of a fixed-term contract is "limitata
+ad un periodo massimo pari ad un terzo della durata del contratto iniziale".
 """
 
 from __future__ import annotations
@@ -129,13 +130,21 @@ def excluded_days(
 def for_worker(
     window: ComportoWindow | None, worker: SicknessWorker
 ) -> ComportoWindow | None:
-    """Return the window of the worker: an apprentice's has its own limits.
+    """Return the window of the worker, with the limits of the contract.
 
     Returns:
         For an apprentice under a window with an ``apprentice`` comporto,
-        the window with its days and exclusions; else ``window``.
+        the window with its days and exclusions; for a fixed-term contract
+        of a stated length, the part of it when the CCNL sets one and it is
+        shorter; else ``window``.
     """
-    if window is None or window.apprentice is None or not worker.apprentice:
+    if window is None:
+        return None
+    share, months = window.fixed_term_share, worker.contract_months
+    if share is not None and worker.fixed_term and months is not None:
+        days = min(window.comporto_days, share.days(months))
+        window = window.model_copy(update={"comporto_days": days})
+    if window.apprentice is None or not worker.apprentice:
         return window
     own = window.apprentice
     return window.model_copy(

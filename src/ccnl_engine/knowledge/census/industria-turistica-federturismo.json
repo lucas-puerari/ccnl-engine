@@ -2570,6 +2570,32 @@
       "remediation": "An unpaid leave the worker asks for: stated as an unpaid absence. Recheck the linked tests against art. 127 (2016 text, PDF p. 130) when the text changes"
     },
     {
+      "id": "sickness_waiting_days_vertical",
+      "institute": "sickness",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 183"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-pubblici-esercizi-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-pubblici-esercizi-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-pubblici-esercizi-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-pubblici-esercizi-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-pubblici-esercizi-whole-week]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-whole-week]"
+      ],
+      "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
+    },
+    {
       "id": "sunday_holiday_sunday_rest_other_day",
       "institute": "sunday_holiday",
       "variant": "sunday_rest_other_day",

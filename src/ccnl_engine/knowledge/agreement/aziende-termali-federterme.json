@@ -4470,7 +4470,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "2578443ab1106696d6e6d3f24b97f25ee4f0ef0fa8072bb73e4321b4a606953b",
+    "source_hash": "bf62312638d46ec3eb910ad0b352a5428629a70340837602dc31ac4a1e69f380",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -4729,7 +4729,8 @@
           "verified_by": "claude-opus-5-6",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-aziende-termali-federterme-six-months-and-injury-holiday"
-        }
+        },
+        "note": "READING, vertical part time by the week (Employment.work_pattern): of the waiting days the CCNL does not pay whole only those agreed as days of work are taken off, at the quota of the CCNL, since a day without work due has no pay to lose. Three days a week, Monday to Wednesday, 24 hours of 40, level 3, third illness of the year, from Thursday to Sunday: nothing off, against a loss of 33.08 on the days of the calendar. From the fourth day the indemnity stands on every day INPS counts, worked or not (circular INPS 182 of 4 August 1997, par. 1: a week with 'giornate di totale inattivita'' is 'equiparabile [...] al part time orizzontale'). OPEN: circular INPS 41 of 13 March 2006, par. 6-2, on the part time 'verticale e misto', pays 'in misura ridotta' an illness that starts in a pause; it does not name the week, nor the circular of 1997. Taken, the first: an illness that starts on a day off of the week has the whole rate; other reading, the lower rate of who is out of work."
       }
     },
     "sickness_rules_by_category": {

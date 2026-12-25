@@ -142,6 +142,17 @@
       ]
     },
     {
+      "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 191",
+      "text": 0,
+      "page": 209,
+      "quote": "100% (cento per cento) per primi tre giorni",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "assistance_contribution",
       "variant": "apprentice",
       "clause": "Art. 57",

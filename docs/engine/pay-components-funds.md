@@ -229,9 +229,13 @@ element once. A fund may set
 a reduced employer share for a part-timer up to a number of weekly hours
 (`reduced_employer`, `reduced_up_to_weekly_hours`). A yearly amount charged
 whole in one month (`charged_in_month`) is posted only on the regular run of
-that month; a `welfare` fund (the flexible benefits of Federmeccanica) posts
-the employer amount as a non-cash benefit, an employer cost outside the pay,
-its bases and the TFR. A CCNL whose funds are not modelled
+that month; a `welfare` fund (the flexible benefits of Federmeccanica, Confapi
+and Unimatica) posts the employer amount as a non-cash benefit, an employer
+cost outside the pay, its bases and the TFR. With `late_entry_whole` who is
+hired, or ends the probation, later in the year has it whole in that month. A
+worker in an unpaid leave for the whole month is charged it with the notice
+`welfare_charged_in_unpaid_leave`: it is not due when the leave lasts the whole
+period of the clause, and `Employment.funds_paid_this_year` leaves it out. A CCNL whose funds are not modelled
 yet keeps its open limitation; for those, pass the amounts due in the period
 as a `BilateralFundEvent`.
 
