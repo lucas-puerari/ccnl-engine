@@ -849,11 +849,16 @@
         "section": "Art. 147; Tabella E"
       },
       "discriminant": "june_2026_2027",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:one_off_contract_vacancy",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.una_tantum",
       "calculation": "one_off_contract_vacancy",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement June 2026 and June 2027 installments per profile, 2023–2025 service and hours prorating and termination payout."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_june_pays_the_installment[A3-operaio-500.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_june_pays_the_installment[C1-impiegato-822.51]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_the_months_of_service[hired1-191.18]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_a_part_time_has_its_share"
+      ],
+      "remediation": "Recheck the linked tests against art. 147 c. 4 and Table E (PDF pp. 85 and 13) when the text changes."
     },
     {
       "id": "one_off_contract_vacancy_termination_accelerated",
@@ -864,11 +869,14 @@
         "section": "Art. 147, comma 5"
       },
       "discriminant": "termination_accelerated",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:one_off_contract_vacancy",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.una_tantum",
       "calculation": "one_off_contract_vacancy",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay unpaid 2026/27 installments at dismissal where work in 2023–2025 qualifies."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_only_a_dismissal_pays_the_balance",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_an_exit_without_a_cause_asks_for_it"
+      ],
+      "remediation": "Recheck the linked tests against art. 147 c. 5 (PDF p. 85: \"a seguito di licenziamento [...] sarà comunque dovuta l’intera somma\") when the text changes."
     },
     {
       "id": "overtime_a_with_housing_daytime",
@@ -1090,9 +1098,14 @@
       "discriminant": "a_c_d_daily_rates",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Existing engine sickness path reads 0.6, not the signed 65% through day 20 (minimum €28) and 75% thereafter (minimum €31). Correct bundle and engine tiers, then add an exact A/C/D CCNL sickness-pay test including minima and part-time scaling."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_employer_pays_a_porter[25-779.84]",
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_clerks_and_profile_d_have_the_same[C4-impiegato-115.46]",
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_clerks_and_profile_d_have_the_same[D1-operaio-109.50]",
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_no_table_reaches_the_minimums"
+      ],
+      "remediation": "Recheck the linked tests against art. 106 c. 1 (PDF p. 67: \"65% della retribuzione media globale lorda giornaliera [...] con un minimo di € 28,00\"; \"75% [...] con un minimo di € 31,00\") when the tables change: the minimums are not computed, no table reaches them."
     },
     {
       "id": "sickness_b_inps",
@@ -1103,11 +1116,13 @@
         "section": "Art. 108"
       },
       "discriminant": "b_inps",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules_by_level",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement B-profile statutory INPS sickness separately from A/C/D employer pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_cleaners_have_the_inps_indemnity_alone[5]"
+      ],
+      "remediation": "Recheck the linked test against art. 108 c. 2 (PDF p. 69: \"non si applica ai lavoratori con profili professionali B)\") when the text changes."
     },
     {
       "id": "sickness_new_hire_three_month_wait",
@@ -1118,11 +1133,13 @@
         "section": "Art. 106, comma 5"
       },
       "discriminant": "new_hire_three_month_wait",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules.entitlement",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement entitlement only after three months of service."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_nothing_in_the_first_three_months"
+      ],
+      "remediation": "Recheck the linked test against art. 106 c. 5 (PDF p. 68: \"decorre dal 1° giorno successivo al terzo mese dell'assunzione\") when the text changes."
     },
     {
       "id": "sickness_waiting_period_post_2022",
@@ -1133,11 +1150,15 @@
         "section": "Art. 106, comma 1"
       },
       "discriminant": "waiting_period_post_2022",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules.carenza_integration_rate",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules.carenza_min_days",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Current engine uses a flat zero carenza rate, without the post-2022 >8-day threshold or day-one payment. Add the duration-dependent bundle rule and an exact CCNL test of both a short and a >8-day spell."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_employer_pays_a_porter[8-172.41]",
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_employer_pays_a_porter[9-275.86]",
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_a_certificate_extended_in_the_next_month"
+      ],
+      "remediation": "Recheck the linked tests against art. 106 c. 1 lett. a (PDF p. 67: \"decorrerà dal 3° giorno di malattia\"; \"il periodo di carenza sarà indennizzato per le malattie di durata superiore a 8 giorni\") when the text changes."
     },
     {
       "id": "sunday_holiday_holiday_on_rest_day",

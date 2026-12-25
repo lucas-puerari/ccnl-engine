@@ -516,6 +516,21 @@
       "remediation": "No clause-specific bundle value and engine calculation found for Art. 12 (flexible_32_hours_10_percent; cited: Solo per tali 32 ore verrà corrisposta la maggiorazione del 10%). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
     },
     {
+      "id": "overtime_hours_account",
+      "institute": "overtime",
+      "variant": "hours_account",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2013-07-25",
+        "section": "Articolo nuovo, Banca ore"
+      },
+      "discriminant": "hours_account",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The worker chooses each year: the hours paid, rested, or half and half; the premium is paid in the month either way (pp. 4-5). No rule in the engine."
+    },
+    {
       "id": "overtime_part_time_elastic",
       "institute": "overtime",
       "variant": "part_time_elastic",
@@ -716,11 +731,17 @@
         "section": "Art. 46"
       },
       "discriminant": "three_months_2026_60_percent",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.insured_absence.parental",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Bundle contains only hourly parental provenance, not the 60% three-month pay rate; add the clause-specific value and calculation, and collect a dated this-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_parental_text.py::test_the_clause_covers_the_days_at_30_percent_of_two_parents[at-80]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_parental_text.py::test_the_clause_covers_the_days_at_30_percent_of_two_parents[only-parent]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_parental_text.py::test_the_rate_is_the_one_of_the_day[february]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_parental_text.py::test_the_rate_is_the_one_of_the_day[september]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_parental_text.py::test_the_top_up_ends_after_three_months"
+      ],
+      "remediation": "50% from 1 January 2024, 60% from 1 March 2026, one cap of three months. The daily base of INPS is our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 12) when the text changes."
     },
     {
       "id": "paternity_leave_extra_day",
@@ -897,6 +918,23 @@
       "remediation": "Bundle max_days 65 and reduced_integration_rate 0.5 match Art. 45 B; collected scenario checks 50% beyond comporto."
     },
     {
+      "id": "sickness_life_saving_therapy_out_of_comporto",
+      "institute": "sickness",
+      "variant": "life_saving_therapy_out_of_comporto",
+      "source": {
+        "document_id": "unionchimica-accordo-rinnovo-2023",
+        "section": "Art. 45"
+      },
+      "discriminant": "life_saving_therapy_out_of_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.excluded_treatment_days",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_life_saving_therapy_day_leaves_the_comporto_count"
+      ],
+      "remediation": "The renewal of 2013 (p. 6) has the same clause. The days are stated by the caller. Recheck the linked tests against the clause (PDF p. 11) when the text changes."
+    },
+    {
       "id": "sickness_probation",
       "institute": "sickness",
       "variant": "probation",
@@ -915,6 +953,24 @@
         "tests/knowledge/ccnl_engine/sickness/test_unionchimica_probation_text.py::test_the_firm_pays_after_the_probation_alone[operaio-in]"
       ],
       "remediation": "In the probation INPS alone pays. Recheck the linked tests against the clause (PDF p. 209) when the text changes."
+    },
+    {
+      "id": "sickness_restart_after_four_months",
+      "institute": "sickness",
+      "variant": "restart_after_four_months",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2013-07-25",
+        "section": "Art. 45"
+      },
+      "discriminant": "restart_after_four_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.cumulation.reset_after_days",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_restart_text.py::test_the_full_pay_starts_anew_after_four_months[after-four-months]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_restart_text.py::test_the_full_pay_starts_anew_after_four_months[within-four-months]"
+      ],
+      "remediation": "The restart 12 months after the full pay ended is in the same rule. Page 6 of the renewal ties an additional treatment to a fund: our reading is in the note of the rule. Recheck the linked tests against the clause (PDF p. 7) when the text changes."
     },
     {
       "id": "sickness_working_day_bands",

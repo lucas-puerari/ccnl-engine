@@ -76,6 +76,8 @@
       "inps": "assumed",
       "inps.employee_additional": "assumed",
       "inps.fis_reduction": "assumed",
+      "inps.insured_groups.fabbricati_impiegati": "assumed",
+      "inps.insured_groups.fabbricati_portieri": "assumed",
       "inps.minimum_base": "assumed",
       "inps.sick_pay_supplements.pubblici_esercizi": "assumed"
     },

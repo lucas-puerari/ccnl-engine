@@ -858,6 +858,36 @@
       }
     },
     {
+      "id": "rule_contribution_2027_terziario_inps_insured_groups_fa_8eede468",
+      "institute": "inps_employee",
+      "variant": "all",
+      "rule": "contribution/2027/terziario.json#inps.insured_groups.fabbricati_portieri",
+      "calculation": "inps_employee, inps_employer",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "contribution/2027/terziario.json#inps.insured_groups.fabbricati_portieri"
+        ]
+      }
+    },
+    {
+      "id": "rule_contribution_2027_terziario_inps_insured_groups_fa_9175cf42",
+      "institute": "inps_employee",
+      "variant": "all",
+      "rule": "contribution/2027/terziario.json#inps.insured_groups.fabbricati_impiegati",
+      "calculation": "inps_employee, inps_employer",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "contribution/2027/terziario.json#inps.insured_groups.fabbricati_impiegati"
+        ]
+      }
+    },
+    {
       "id": "rule_contribution_2027_terziario_inps_minimum_base",
       "institute": "inps_employee",
       "variant": "all",

@@ -588,6 +588,38 @@
           "Art. 4, renewal of 2016: part-time supplementary hours at 16%, 50% past 30% of the year; elastic clauses at 10%, 20% on short notice. The engine refused them.",
           "Reading declared, ferie of a month served in part: art. 21 is silent for the Chimica - Concia; a month of more than 15 days counts whole, as for the other sectors and for the tredicesima."
         ]
+      },
+      {
+        "id": "2026-12-25-ai-chimica-pmi-restart-parental",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Read on the page images: renewal of 25 July 2013, art. 45 (PDF pp. 6, 7); renewal of 5 December 2023, art. 46 (p. 12); renewal of 23 February 2026, art. 46 (p. 12). The rest of the renewal of 2013 on the text of the scan.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.cumulation",
+          "work_rules.insured_absence.parental"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1746",
+            "sha256": "63c7c1dc238597552bdbe3f2acdf63f63f70e4a4b7b67bdc7b96e919d45a3b3e"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf",
+            "sha256": "f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+            "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
+          }
+        ],
+        "findings": [
+          "Art. 45, renewal of 2013: the sickness pay starts anew after four months without illness, or 12 months after the full pay ended. The file counted every illness of the last 1,095 days.",
+          "Reading declared: the restart is applied although p. 6 of the renewal of 2013 ties an additional treatment to the income fund of ENFEA; no later text read confirms or removes it.",
+          "Art. 46: the parental leave is topped up to 50% from 1 January 2024 and to 60% from 1 March 2026, for three months. The file had no top-up."
+        ]
       }
     ]
   },
@@ -2793,7 +2825,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "9e49e81c03aea11d9ef6957e2c8c9fc11571d0d0db8314aea9ac37599a15e03e",
+    "source_hash": "9d7ed3e6424ba5ce8158e429df364425766504b99f3c382dc81407704e91580b",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -4082,6 +4114,8 @@
           "more_than_days": 0,
           "max_days": 65
         },
+        "reset_after_days": 120,
+        "restart_after_full_pay_months": 12,
         "working_days": true,
         "disability": {
           "valid_from": "2026-01-01",
@@ -4111,14 +4145,14 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T12:00:00Z",
+          "extraction_timestamp": "2026-12-25T18:00:00Z",
           "effective_from": "2009-12-17",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T12:00:00Z",
+          "verified_at": "2026-12-25T18:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+          "review_id": "2026-12-25-ai-chimica-pmi-restart-parental"
         },
-        "transformation": "Art. 45 A (PDF p. 208): the job is kept up to 215 working days up to 6 years of seniority, 260 above, summed over the last 1,095 days (bands of window_days 1095, counts in working days). B (p. 209): 'all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 85 giorni lavorativi per anzianità fino a 6 anni; [...] per i primi 85 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 110 giorni lavorativi per anzianità oltre 6 anni', counted over the same window (2/3 as 0.6667, the precision of the other CCNL files, rounded up). 'Non daranno corso al raggiungimento del periodo di comporto [...] le degenze ospedaliere debitamente certificate, per un periodo massimo complessivo di giorni 65 lavorativi', and past the comporto by those stays 'il trattamento economico per il periodo eccedente fino ad un massimo di giorni 65 lavorativi è pari al 50%': the stays leave the comporto count up to 65 working days, the pay count keeps them at the reduced 50%. A working day is a day of the worker's full-time week (Employment.full_time_week_days) that is no national holiday; an unstated week counts Mondays to Fridays (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). 'Oltre 6 anni' from 72 completed months (worker-favourable reading of the same date). Renewal of 5 December 2023 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf, sha256 f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c): 'vengono escluse dal computo del periodo di comporto le assenze per malattia effettuate per sottoporsi a terapie salvavita' (SicknessEpisode.excluded_comporto_days). The renewals of 2016, 2019 and 2023 keep these limits; the ipotesi of 23 February 2026 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf, sha256 eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b), in force from 1 January 2026 (art. 77, p. 17), lengthens them: 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto' (cumulation.disability, rate 0, Employment.roles certified_disability). The clause says 'giorni' beside limits in 'giorni lavorativi': the 90 are read as working days, the worker-favourable reading. Art. 45 states no daily quota. Art. 24 defines the daily pay for the whole contract, with no limit to its use: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25' (PDF p. 160): the sick or injured day is 1/25 of the monthly pay, Mondays to Saturdays (daily_divisor_method). The hours of the month of the same article are for the hours not worked; by them level C, injured 4-13 March 2026, would have 1,506.78 instead of 1,538.79. In a month partly employed the day is one of its working days, as its pay is. The treatment is for the 'lavoratore non in prova' (art. 45 B, p. 209): in the probation the worker has what INPS pays alone, an impiegato nothing (after_probation). An apprentice has it 'alle stesse condizioni' (renewal of 26 July 2016, p. 4)."
+        "transformation": "Art. 45 A (PDF p. 208): the job is kept up to 215 working days up to 6 years of seniority, 260 above, summed over the last 1,095 days (bands of window_days 1095, counts in working days). B (p. 209): 'all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 85 giorni lavorativi per anzianità fino a 6 anni; [...] per i primi 85 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 110 giorni lavorativi per anzianità oltre 6 anni', counted over the same window (2/3 as 0.6667, the precision of the other CCNL files, rounded up). 'Non daranno corso al raggiungimento del periodo di comporto [...] le degenze ospedaliere debitamente certificate, per un periodo massimo complessivo di giorni 65 lavorativi', and past the comporto by those stays 'il trattamento economico per il periodo eccedente fino ad un massimo di giorni 65 lavorativi è pari al 50%': the stays leave the comporto count up to 65 working days, the pay count keeps them at the reduced 50%. A working day is a day of the worker's full-time week (Employment.full_time_week_days) that is no national holiday; an unstated week counts Mondays to Fridays (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). 'Oltre 6 anni' from 72 completed months (worker-favourable reading of the same date). Renewal of 5 December 2023 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf, sha256 f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c): 'vengono escluse dal computo del periodo di comporto le assenze per malattia effettuate per sottoporsi a terapie salvavita' (SicknessEpisode.excluded_comporto_days). The renewals of 2016, 2019 and 2023 keep these limits; the ipotesi of 23 February 2026 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf, sha256 eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b), in force from 1 January 2026 (art. 77, p. 17), lengthens them: 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto' (cumulation.disability, rate 0, Employment.roles certified_disability). The clause says 'giorni' beside limits in 'giorni lavorativi': the 90 are read as working days, the worker-favourable reading. Art. 45 states no daily quota. Art. 24 defines the daily pay for the whole contract, with no limit to its use: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25' (PDF p. 160): the sick or injured day is 1/25 of the monthly pay, Mondays to Saturdays (daily_divisor_method). The hours of the month of the same article are for the hours not worked; by them level C, injured 4-13 March 2026, would have 1,506.78 instead of 1,538.79. In a month partly employed the day is one of its working days, as its pay is. The treatment is for the 'lavoratore non in prova' (art. 45 B, p. 209): in the probation the worker has what INPS pays alone, an impiegato nothing (after_probation). An apprentice has it 'alle stesse condizioni' (renewal of 26 July 2016, p. 4). Renewal of 25 July 2013 (art. 45, PDF p. 7, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1746, sha256 63c7c1dc238597552bdbe3f2acdf63f63f70e4a4b7b67bdc7b96e919d45a3b3e, the PDF being in the field model.fileContent), for 'i settori chimica concia e settori accorpati': 'Il trattamento economico suindicato ricomincia ex novo in caso di malattia e infortunio dopo un periodo di 4 mesi senza assenza per malattia o infortunio non sul lavoro o comunque dopo 12 mesi dal giorno in cui è cessato il diritto al trattamento economico al 100%'. The pay counts the working days of the episodes linked by fewer than 120 days without illness (reset_after_days, four months of 30 days) and starts anew with an episode from 12 months after the full pay ended (restart_after_full_pay_months); it never counts more than the last 1,095 days hold. The comporto keeps the window: the clause names the pay alone. Reading declared, the more favourable to the worker: p. 6 of the same renewal ties 'il trattamento economico aggiuntivo previsto' to the income fund of ENFEA and keeps the CCNL before it until a check due by 31 December 2013. The restart is an addition of its own on p. 7, and no later text read confirms or removes it."
       }
     },
     "sunday_holidays": {
@@ -4767,6 +4801,44 @@
             "verified_at": "2026-12-25T12:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+          }
+        }
+      },
+      "parental": {
+        "rate": "0.5",
+        "max_days": 90,
+        "valid_from": "2024-01-01",
+        "only_standard_rate": true,
+        "later_rates": [
+          {
+            "valid_from": "2026-03-01",
+            "rate": "0.6"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-accordo-rinnovo-2026",
+              "title": "Accordo di rinnovo CCNL Unionchimica Confapi, 23 febbraio 2026 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+              "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
+            },
+            "page": "12",
+            "section": "Art. 46 - Trattamento in caso di gravidanza e puerperio (normativa comune a tutti i settori)",
+            "quote": "Dal 1°marzo 2026, per il periodo di congedo parentale di cui all'art. 32 D.lgs. n.151/2001 lett. a) e b), l'indennità prevista nella misura del 30 % della retribuzione è integrata fino al 60% della retribuzione stessa per un periodo non superiore a tre mesi nell'arco del periodo di assenza, esclusi i periodi in cui è prevista dalla legge un'indennità superiore al 30%."
+          },
+          "transformation": "The page strikes out '50%' before '60%'. Renewal of 5 December 2023 (art. 46 B, PDF p. 12, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf, sha256 f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c): 'A far data dal 1° gennaio 2024 [...] è integrata fino al 50% della retribuzione stessa per un periodo non superiore a tre mesi': 50% on the days from 1 January 2024, 60% on those from 1 March 2026, one cap of three months, 90 days (the thirty-day convention of INPS). Only the days INPS pays at 30% qualify. Reading declared: the '30 % della retribuzione' is the daily base of INPS, so 'la retribuzione stessa' is that base, as for the same words of the CCNL of materials of construction of Confapi.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T18:00:00Z",
+            "effective_from": "2024-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T18:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-chimica-pmi-restart-parental"
           }
         }
       }
