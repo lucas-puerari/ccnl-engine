@@ -24,9 +24,7 @@ if TYPE_CHECKING:
         InsuredAbsenceRates,
         InsuredAbsenceRules,
     )
-    from ccnl_engine.absence.insured.parental.hourly.models import (
-        ParentalHourlyClause,
-    )
+    from ccnl_engine.absence.insured.parental.hourly.models import ParentalHourlyClause
     from ccnl_engine.absence.insured.public.rules import PublicPayer
     from ccnl_engine.absence.insured.weather.services import WeatherTerms
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
