@@ -67,12 +67,20 @@ class TemporalContext:
         payment: Date on which the payslip is paid.  Used for withholding
             timing and trattamento integrativo proration.
         fiscal_year_basis: Rule that attributed ``fiscal_year``.
+        pay_from: Day the pay is read on, when not ``competence``: that of a
+            quattordicesima paid at the pay in force when it is paid.
     """
 
     competence: date
     fiscal_year: int
     payment: date
     fiscal_year_basis: TaxYearBasis = TaxYearBasis.CASH
+    pay_from: date | None = None
+
+    @property
+    def pay(self) -> date:
+        """Day the pay elements of the run are read on."""
+        return self.pay_from or self.competence
 
     @classmethod
     def from_period(
