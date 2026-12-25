@@ -1207,7 +1207,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/informatica-pmi-unimatica",
       "ruleset_version": "2026.2",
-      "source_hash": "7b9bf8122239afad84af8972e3282d8179d9e9e4ded256e93ec8fde8430c0ff4",
+      "source_hash": "762bf585c8e7fbd1cd87205dd4448be034c432fce4b14a04fa3da29901d60e34",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/informatica-pmi-unimatica.json.gz"

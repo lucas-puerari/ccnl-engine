@@ -5,7 +5,8 @@ kept "per n° 325 gg. in caso di prestazione su 5 gg.", the days paid whole are 
 in place of 180, "riproporzionando le durate predette attraverso l'applicazione
 della percentuale di rapporto tra l'orario di lavoro individuale e l'orario di
 lavoro pieno".  The half lasts the six months of the article (p. 75), 129 days
-more, where the table still converts the 120 days of before (86): a reading.
+more, where the table still gives 86: the 120 days that the CCNL of 2006 paid,
+with the same table beside them, before the renewal of 2018.  A reading.
 
 Level 5, Monday to Wednesday, 23.4 hours of 39: 60%.  Whole pay for 77 agreed
 days (77.4), half up to 154 (154.8), the job kept for 195.  The illness of Monday
