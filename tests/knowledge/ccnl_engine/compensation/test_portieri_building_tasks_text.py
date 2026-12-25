@@ -53,7 +53,11 @@ _TASK_CODES = {"assigned_tasks_unstated", "assigned_task_by_default"}
 
 
 def _run(
-    level: str, tasks: dict[str, str] | None, *events: OvertimeEvent, **worker: object
+    level: str,
+    tasks: dict[str, str] | None,
+    *events: OvertimeEvent,
+    run: PayrollRun | None = None,
+    **worker: object,
 ) -> PeriodResult:
     stated = None if tasks is None else {c: Decimal(n) for c, n in tasks.items()}
     return commercio_run(
@@ -63,6 +67,9 @@ def _run(
         category=WorkerCategory.OPERAIO,
         employer=EmployerProfile(headcount=Headcount(1)),
         assigned_tasks=stated,
+        run=run,
+        month=run.month if run else 3,
+        facts=None,
         **worker,
     )
 
@@ -237,7 +244,7 @@ def test_a_part_time_keeps_whole_the_tasks_of_article_121() -> None:
 def test_the_thirteenth_counts_the_continuous_tasks() -> None:
     """The lifts and the collection, not the boilers: 1,379.32 + 2.54 + 50.00."""
     tasks = {"lifts": "1", "sums_collected": "10000", "boilers_gas": "1"}
-    result = _run("A3", tasks, month=12, run=PayrollRun.thirteenth(2026, 12))
+    result = _run("A3", tasks, run=PayrollRun.thirteenth(2026, 12))
 
     assert _paid(result) == {"lifts": "2.54", "sums_collected": "50.00"}
     assert result.period_gross == Decimal("1431.86")

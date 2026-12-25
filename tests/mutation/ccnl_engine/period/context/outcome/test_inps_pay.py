@@ -23,12 +23,14 @@ from ccnl_engine import (
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import OvertimeEvent
 from ccnl_engine.fund.health.rules import fund_rate_base
+from ccnl_engine.fund.health.services import contractual_funds
 from ccnl_engine.inputs import NoPensionFund, Permanent
 from ccnl_engine.period.context.outcome import services
 
 if TYPE_CHECKING:
     import pytest
 
+    from ccnl_engine.fund.health.services import FundOutcome
     from ccnl_engine.period.context.services import RunContext
 
 _ID = "portieri-fabbricati-confedilizia"
@@ -43,11 +45,10 @@ def _bases(
         The distinct ``inps_pay`` the funds of the run were assessed on.
     """
     seen: set[Decimal] = set()
-    assess = services.contractual_funds
 
-    def spy(ctx: RunContext, *, unpaid_leave: bool) -> services.FundOutcome:
+    def spy(ctx: RunContext, *, unpaid_leave: bool) -> FundOutcome:
         seen.add(ctx.inps_pay)
-        return assess(ctx, unpaid_leave=unpaid_leave)
+        return contractual_funds(ctx, unpaid_leave=unpaid_leave)
 
     monkeypatch.setattr(services, "contractual_funds", spy)
     PayrollEngine.bundled().calculate_period(

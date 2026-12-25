@@ -42,7 +42,8 @@ def test_a_divisible_task_counts_its_units_as_they_are() -> None:
     """The euros collected, beyond the free ones."""
     assert _task(divisible=True).count(Decimal("12.5")) == Decimal("12.5")
     free = _task(divisible=True, free=Decimal(10))
-    assert (free.count(Decimal("12.5")), free.count(Decimal(3))) == (Decimal("2.5"), 0)
+    assert free.count(Decimal("12.5")) == Decimal("2.5")
+    assert free.count(Decimal(3)) == Decimal(0)
 
 
 @pytest.mark.parametrize(
@@ -84,7 +85,8 @@ def test_a_task_is_whole_continuous_and_reduced_by_default() -> None:
     """What a task is when the data say nothing."""
     task = _task()
 
-    assert (task.free, task.step, task.maximum, task.group) == (0, 1, None, None)
+    assert (task.free, task.step) == (Decimal(0), Decimal(1))
+    assert (task.maximum, task.group) == (None, None)
     assert not task.divisible
     assert not task.full_time_default
     assert task.extra_months
