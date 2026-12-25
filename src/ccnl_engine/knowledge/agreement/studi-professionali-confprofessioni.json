@@ -2744,7 +2744,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "1b6ef9023d41a1a6656ba0e53e672a528d5f2fadb0cff9e8cc92b8b1cc8f8d7b",
+    "source_hash": "7e546da6850df2254d96f8c27d28829c494ac0affbe257493a4eebe4942b24f7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3786,7 +3786,8 @@
             "verified_at": "2026-12-24T13:37:53Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-studi-injury-average"
-          }
+          },
+          "note": "READING, vertical part time by the week (Employment.work_pattern): of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. Level 3S, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 48.91 lost with no day of work missed; the 60% on top of the whole month, 73.36 more. A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL."
         },
         "holiday": {
           "rate": "1",

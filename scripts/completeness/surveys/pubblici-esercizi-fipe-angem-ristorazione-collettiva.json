@@ -1276,6 +1276,17 @@
       ]
     },
     {
+      "id": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 191 comma 3",
+      "text": 0,
+      "page": 134,
+      "quote": "sessanta per cento della normale retribuzione giornaliera per i tre giorni",
+      "requirement_ids": [
+        "workplace_injury_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "termination_notice",
       "variant": "start_after_sickness_or_ferie",
       "clause": "Articolo 209 comma 4",

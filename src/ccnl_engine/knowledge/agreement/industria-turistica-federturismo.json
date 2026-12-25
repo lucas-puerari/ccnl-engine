@@ -14235,7 +14235,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "24efaf3eec144e3481ede278389ef4bbb7b9a4924fe7b6369d82a6a7949c0216",
+    "source_hash": "2dd02e40fc192cbf89b2b1e68bdffb1ab5dce1273e3ba314844068a3347a23fb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -19450,7 +19450,7 @@
             "section": "Art. 124 (Infortunio)",
             "quote": "Salvo quanto previsto per ciascun comparto nella parte speciale [...] l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza). L'azienda corrisponderà ai lavoratori assunti a tempo indeterminato, nel caso di infortunio sul lavoro, a titolo di anticipazione, l'importo dell'indennità per inabilità temporanea assoluta erogata dall'INAIL"
           },
-          "note": "The rule of the hotels (art. 185), the harbours, the travel firms (art. 213) and the open air firms (art. 348), whose special parts add nothing for the insured staff, and of the parks, whose part has no article on it. Not modelled: the staff INAIL does not insure. The renewal of 21 December 2024 does not touch the article and keeps the agreement in force to 31 December 2027 (its p. 37).",
+          "note": "The rule of the hotels (art. 185), the harbours, the travel firms (art. 213) and the open air firms (art. 348), whose special parts add nothing for the insured staff, and of the parks, whose part has no article on it. Not modelled: the staff INAIL does not insure. The renewal of 21 December 2024 does not touch the article and keeps the agreement in force to 31 December 2027 (its p. 37). READING, vertical part time by the week (Employment.work_pattern): of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. Level C1 in a hotel, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 52.01 lost with no day of work missed; the 60% on top of the whole month, 78.01 more. A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL.",
           "transformation": "The day of the injury whole, 60% for the three days after it, then the INAIL indemnity, advanced to the permanent staff.",
           "extraction": {
             "method": "ai",

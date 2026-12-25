@@ -23,7 +23,10 @@ from ccnl_engine.absence.insured.injury_integration import (
 )
 from ccnl_engine.absence.insured.payer.rules import advanced_part
 from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
-from ccnl_engine.absence.insured.waiting.rules import waiting_pay
+from ccnl_engine.absence.insured.waiting.rules import (
+    waiting_days_off,
+    waiting_pay,
+)
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -73,12 +76,14 @@ def injury_pay(
         The amounts, each rounded to the cent.
     """
     after = max(first, injury_on + timedelta(days=1))
-    units, deduction = pay.deducted(after, last)
     waiting_end = injury_on + timedelta(days=rates.carenza_days)
-    carenza_units, _ = pay.deducted(after, min(last, waiting_end))
     waiting = after, min(last, waiting_end)
+    law = rates.carenza_rate
+    off = waiting_days_off(rules, law, pay, injury_on, waiting, holidays)
+    units, deduction = pay.deducted(after, last, off)
+    carenza_units, _ = pay.deducted(*waiting, off)
     owed_waiting = pay.owed(*waiting)
-    carenza = money(waiting_pay(rules, rates.carenza_rate, pay, injury_on, waiting))
+    carenza = money(waiting_pay(rules, law, pay, injury_on, waiting, off))
     indemnified_from = max(after, waiting_end + timedelta(days=1))
     daily = counted_daily(
         rules,

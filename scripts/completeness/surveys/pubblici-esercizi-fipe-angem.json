@@ -413,6 +413,17 @@
       ]
     },
     {
+      "id": "injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 191 comma 3",
+      "text": 0,
+      "page": 134,
+      "quote": "sessanta per cento della normale retribuzione giornaliera per i tre giorni",
+      "requirement_ids": [
+        "injury_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "parental_leave",
       "variant": "hourly",
       "clause": "Articolo 201",
