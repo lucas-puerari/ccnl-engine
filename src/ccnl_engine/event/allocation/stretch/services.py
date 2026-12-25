@@ -252,7 +252,9 @@ def changed_absences(
         return on_its_days(ctx, event, None).hourly
 
     if room is None:
-        return month_deductions(events, ctx.hourly, own)
+        # The limit of a month whose level alone changes is all at the last one.
+        dated = own if ctx.hourly.hours_changes else lambda _: ctx.hourly
+        return month_deductions(events, ctx.hourly, dated)
     return rest_deductions(events, ctx.hourly, room, own)
 
 

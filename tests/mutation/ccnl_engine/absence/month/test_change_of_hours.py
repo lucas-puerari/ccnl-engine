@@ -51,8 +51,11 @@ def _deducted(
     after: WeeklyHours,
     events: tuple[WorkEvent, ...],
     ccnl: tuple[str, str] = (_CCNL, "3"),
+    opening: str | None = None,
 ) -> tuple[Decimal, bool]:
     """Return what the absences of April deduct, and whether a notice comes.
+
+    The level is that of ``ccnl``, or ``opening`` up to the 15th.
 
     Returns:
         The sum of the absences alone, without a sickness.
@@ -72,7 +75,7 @@ def _deducted(
             weekly_hours=after,
             full_time_weekly_hours=_FULL,
             month_segments=(
-                MonthSegment(date(2026, 4, 1), ccnl[1], before),
+                MonthSegment(date(2026, 4, 1), opening or ccnl[1], before),
                 MonthSegment(date(2026, 4, 16), ccnl[1], after),
             ),
             events=events,
@@ -344,3 +347,15 @@ def test_a_day_the_divisor_does_not_count_has_its_own_hours() -> None:
     event = _in_days(_off(19, 19, 4), 1)
 
     assert _deducted(_FULL, _HALF, (event,), _COMMERCIO)[0] == Decimal("34.26")
+
+
+def test_a_change_of_level_alone_keeps_the_quotas_before_it() -> None:
+    """Logistica from Q to 6J on the 16th: ten of eleven days at Q, all deducted."""
+    ccnl = ("logistica-trasporto-confetra", "6J")
+    day = _in_days(_off(1, 1, 8), 1)
+    ten = _in_days(_off(1, 14, 80), 10)
+
+    one = _deducted(_FULL, _FULL, (day,), ccnl, "Q")[0]
+
+    assert one == Decimal("119.39")
+    assert _deducted(_FULL, _FULL, (ten,), ccnl, "Q")[0] == Decimal("1193.92")
