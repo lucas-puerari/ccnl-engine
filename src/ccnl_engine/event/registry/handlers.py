@@ -80,6 +80,7 @@ from ccnl_engine.event.facade import (
     PieceworkEvent,
     PollingDutyEvent,
     PresenceWorkEvent,
+    SeparateWorkEvent,
     ShiftWorkEvent,
     SickLeaveEvent,
     SicknessEpisode,
@@ -122,6 +123,7 @@ from ccnl_engine.working_time.availability.handlers import _handle_availability
 from ccnl_engine.working_time.call_back.handlers import _handle_call_back
 from ccnl_engine.working_time.handlers import _handle_absence, _handle_standard
 from ccnl_engine.working_time.presence.handlers import _handle_presence_work
+from ccnl_engine.working_time.separate.handlers import _handle_separate_work
 from ccnl_engine.working_time.standby.handlers import _handle_standby
 from ccnl_engine.working_time.training.handlers import _handle_training_hours
 
@@ -174,6 +176,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     HardshipWorkEvent: _handle_hardship_work,
     TrainingHoursEvent: _handle_training_hours,
     CallBackEvent: _handle_call_back,
+    SeparateWorkEvent: _handle_separate_work,
     PollingDutyEvent: _handle_polling_duty,
     StudyPermitEvent: _handle_study_permit,
     PieceworkEvent: _handle_piecework,

@@ -55,6 +55,7 @@ from ccnl_engine.working_time.availability.models import IntermittentAvailabilit
 from ccnl_engine.working_time.call_back.models import CallBack
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.presence.models import PresenceWork
+from ccnl_engine.working_time.separate.models import SeparateWork
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.subsector.models import SubsectorRules
 from ccnl_engine.working_time.tfr.models import SupplementTfrRule
@@ -179,6 +180,7 @@ class CCNLWorkRules(BaseModel):
     (Commercio, agenzie di scommesse protocol arts. 5, 6 and 9);
     ``paid_training`` the training outside the shift paid out of the working
     time; ``call_back`` the hours a sudden call after the working time adds;
+    ``separate_work`` the premiums of the work apart from the normal hours;
     ``probation_exit`` the pay past the last day of an employment ended in
     probation; ``fixed_term_probation`` the longest probation of a fixed term;
     ``study_permits`` the hours of the paid study permits (Commercio
@@ -236,6 +238,7 @@ class CCNLWorkRules(BaseModel):
     union_dues: UnionDues | None = None
     paid_training: PaidTraining | None = None
     call_back: CallBack | None = None
+    separate_work: SeparateWork | None = None
     study_permits: StudyPermits | None = None
     probation_exit: ProbationExitPay | None = None
     fixed_term_probation: FixedTermProbation | None = None

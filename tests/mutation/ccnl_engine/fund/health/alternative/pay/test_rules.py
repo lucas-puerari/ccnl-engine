@@ -30,6 +30,7 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.census("commercio-confcommercio")
 
 _CCNL = load_ccnl("commercio-confcommercio")
+_GROUPED = "informatica-pmi-unimatica"
 _MARCH = date(2026, 3, 31)
 
 
@@ -133,6 +134,21 @@ def test_a_level_not_yet_in_force_has_no_rate() -> None:
     ccnl = _CCNL.model_copy(update={"parameters": parameters})
     (line,) = _added(frozenset(), ccnl=ccnl, day=date(2012, 1, 1))["4"]
     assert line.monthly.value_at(_MARCH) == 0
+
+
+@pytest.mark.parametrize(
+    ("paid", "codes"),
+    [
+        (set(), ["bilateralita_confapi_element"]),
+        ({"bilateralita_confapi"}, []),
+        ({"bilateralita_confapi_rls"}, []),
+    ],
+    ids=["none", "first-way", "second-way"],
+)
+def test_the_ways_of_a_group_owe_one_element(paid: set[str], codes: list[str]) -> None:
+    """The bilateral funds with an RLS or without one are the same funds."""
+    lines = _added(frozenset(paid), level="5", ccnl=load_ccnl(_GROUPED))["5"]
+    assert [a.code for a in lines] == codes
 
 
 def test_the_whole_runs() -> None:

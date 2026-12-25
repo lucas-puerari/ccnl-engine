@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -50,7 +50,8 @@ def excluded(
     term whose stated end comes before ``minimum_fixed_term_months``, a
     part-timer below ``minimum_weekly_hours`` and, for a fund that
     ``excludes_probation``, a month starting within the probation are left out
-    too, the months counted within the year of the run with
+    too (one ending within it, for a fund with ``late_entry_whole``, is
+    covered), the months counted within the year of the run with
     ``fixed_term_months_in_year``.  A fixed term without an end is covered.
 
     Returns:
@@ -73,7 +74,7 @@ def excluded(
         fund.excludes_probation
         and period is not None
         and period.probation_until is not None
-        and day <= period.probation_until
+        and day < _covered_from(fund, period.probation_until)
     ):
         return True
     if (
@@ -87,3 +88,14 @@ def excluded(
     if fund.fixed_term_months_in_year:
         start, end = max(start, date(day.year, 1, 1)), min(end, date(day.year, 12, 31))
     return falls_short(start, end, months, over=fund.fixed_term_over_months)
+
+
+def _covered_from(fund: ContractualFund, probation_until: date) -> date:
+    """Return the day from which a run covers a worker after the prova.
+
+    Returns:
+        The day after ``probation_until``, or the first of its month for a
+        fund with ``late_entry_whole``.
+    """
+    entered = probation_until + timedelta(days=1)
+    return entered.replace(day=1) if fund.late_entry_whole else entered
