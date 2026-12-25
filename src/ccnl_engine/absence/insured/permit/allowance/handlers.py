@@ -36,6 +36,7 @@ from ccnl_engine.absence.insured.permit.inputs import FEATURE
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -72,7 +73,15 @@ def handle_medical_permit(
 
     Returns:
         The items, entries, base deltas, decision and issues of the hours.
+
+    Raises:
+        InvalidInputError: When a day holds part of an hour: "è prevista
+            unicamente la fruizione di ore intere" (INPS circ. 152/2025 par. 4).
     """
+    if any(item.hours % 1 for item in event.hours):
+        name = "DisabilityPermitEvent.hours"
+        msg = f"{name}: INPS pays a medical permit in whole hours"
+        raise InvalidInputError(msg, field=name, feature=FEATURE)
     owed = hours_pay(event.hours, span, ctx.hourly, FEATURE, MEDICAL_HOURS_UNDERIVED)
     if isinstance(owed, CalculationIssue):
         return EventEffect(issues=[owed])

@@ -195,7 +195,7 @@ class CumulativeTreatment:
         if other is not None:
             hospital = self.cumulation.hospital_excluded_from_counts
             return sick - excluded_days(
-                episodes, first, day, hospital=hospital, other=other
+                episodes, first, day, hospital=hospital, other=other, days=days
             )
         return sick - lim.counted_out(self.cumulation, episodes, first, day, days)
 
