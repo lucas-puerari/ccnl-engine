@@ -302,6 +302,15 @@ it continues for a relapse. The index sets:
 | 21-180 | 66.66% | the same |
 | past the comporto | its band, within its 180 days of sickness a year | the INPS share alone, deducted like the other sick days, no CCNL top-up, `provisional` issue: the comporto ends the CCNL treatment and the protection of the job, not the INPS indemnity (art. 2110 c.c.) |
 
+A waiting day the CCNL does not pay whole takes nothing off on a day without work due:
+with a vertical part time by the week (`Employment.work_pattern`) only the agreed days
+are taken off, each at the quota of the CCNL. In FIPE, three days a week from Monday
+to Wednesday, ill from Thursday to Sunday: nothing off. The indemnified days, the
+quotas over 30 (domestic work: days of the calendar) and a worker without a stated
+pattern keep the days of the week. An illness that starts on a day off has the whole
+INPS rate (circular 182/1997 par. 1); circular 41/2006 par. 6-2 pays less an illness
+that starts in a pause and does not say whether a week has one: a declared reading.
+
 In a hospital stay (`SicknessEpisode.hospital_stays`) INPS pays a worker without
 dependants two fifths of the band until the day before the discharge (INPS circ.
 132/2021 point 2.3). `has_dependants=False` states it; not stated, the band is

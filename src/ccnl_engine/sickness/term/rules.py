@@ -37,12 +37,16 @@ class DailyQuota:
         daily_hours: Hours of one payable day, ``by_hourly`` only.
         rest_day: ``date.weekday()`` of the weekly rest of the worker, the
             day of the week without a quota.
+        days_off: Weekdays a vertical part time does not work, on which a
+            waiting day takes nothing off
+            (:func:`~ccnl_engine.sickness.term.pattern.rules.with_days_off`).
     """
 
     method: DailyDivisorMethod
     divisor: Decimal
     daily_hours: Decimal | None = None
     rest_day: int = SUNDAY
+    days_off: frozenset[int] = frozenset()
 
 
 @dataclass(frozen=True)

@@ -22,16 +22,17 @@ if TYPE_CHECKING:
 
 def _owed(
     episode: SicknessEpisode, last: date, terms: SicknessTerms
-) -> tuple[Decimal, Decimal]:
-    """Return the carenza and its payable units before this month's first day.
+) -> tuple[Decimal, Decimal, Decimal]:
+    """Return the pay of the waiting days before this month's first day.
 
     Returns:
-        The owed amount and the payable waiting units.
+        The carenza, the deduction of the closed days and the payable waiting
+        units.
     """
     history = SicknessHistory(terms.history.earlier(episode))
     prior_terms = replace(terms, history=history, counted=Decimal(0))
     pay = present(episode_pay(episode, (episode.started_on, last), prior_terms))
-    return pay.carenza, pay.units_of(SickDayKind.CARENZA)
+    return pay.carenza, pay.absence, pay.units_of(SickDayKind.CARENZA)
 
 
 def carenza_adjustment(
@@ -66,9 +67,10 @@ def carenza_adjustment(
         return None
     # The treatment reads ended_on as the length known to each run. Keep
     # closed days in the span but do not submit them to the monthly handler.
-    previous, _ = _owed(episode.through(old_end), last, terms)
-    current, units = _owed(episode.through(new_end), last, terms)
-    difference = current - previous
+    previous, taken, _ = _owed(episode.through(old_end), last, terms)
+    current, due, units = _owed(episode.through(new_end), last, terms)
+    # A day off neither taken off nor paid then has no pay to give back now.
+    difference = current - previous - (due - taken)
     if difference <= 0:
         return None
     decision = CalculationDecision(
