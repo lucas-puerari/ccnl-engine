@@ -75,6 +75,7 @@ def _beyond_rate(
         return rate
     index, first = segment.first_index, segment.first
     if segment.kind is SickDayKind.CARENZA:
+        # The rate of a waiting day already carries the share a missed check leaves.
         return rate
     day = rules.treatment(episode, terms.history)(index, first)
     return day.rate * share_kept(episode, rules, index, first)
