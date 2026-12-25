@@ -17,7 +17,8 @@ year; "La giornata è pari ad un quinto dell'orario medio settimanale", 7.8 hour
 22.5 days, 175.5 / 169 of a month.
 Art. 10 bis (renewal of 2025, p. 5): flex benefits of 258 "a partire dal mese
 di febbraio di ogni singolo anno", 300 for 2025, 2026 and 2027, "superato il
-periodo di prova", "non riproporzionabili per i lavoratori part time".
+periodo di prova, in forza al primo gennaio di ciascun anno o successivamente
+assunti entro il 31 dicembre", "non riproporzionabili per i lavoratori part time".
 """
 
 from __future__ import annotations
@@ -254,6 +255,79 @@ def test_the_flex_benefits_of_the_year(
         category=WorkerCategory.IMPIEGATO,
         full_time_weekly_hours=WeeklyHours(Decimal(39)),
         **worker,  # type: ignore[arg-type]
+    )
+
+    amounts = {i.item_id: i.amount for i in result.pay_items}
+    paid = amounts.get(f"flexible_benefits_2026-{month:02}-regular_welfare")
+    assert paid == (None if expected is None else Decimal(expected))
+
+
+@pytest.mark.parametrize(
+    ("month", "period", "expected"),
+    [
+        pytest.param(
+            1,
+            EmploymentPeriod(date(2020, 1, 1), date(2026, 1, 20)),
+            "300.00",
+            id="gone",
+        ),
+        pytest.param(
+            1,
+            EmploymentPeriod(date(2026, 1, 7), date(2026, 1, 30)),
+            "300.00",
+            id="hired-and-gone",
+        ),
+        pytest.param(
+            1,
+            EmploymentPeriod(
+                date(2025, 11, 3), date(2026, 1, 30), probation_until=date(2026, 1, 12)
+            ),
+            "300.00",
+            id="probation-over-in-january",
+        ),
+        pytest.param(
+            1,
+            EmploymentPeriod(
+                date(2025, 11, 3), date(2026, 1, 12), probation_until=date(2026, 1, 20)
+            ),
+            None,
+            id="gone-in-probation",
+        ),
+        pytest.param(
+            2,
+            EmploymentPeriod(date(2020, 1, 1), date(2026, 2, 13)),
+            "300.00",
+            id="gone-in-february",
+        ),
+        pytest.param(
+            3,
+            EmploymentPeriod(date(2020, 1, 1), date(2026, 3, 13)),
+            None,
+            id="gone-after",
+        ),
+        pytest.param(
+            1,
+            EmploymentPeriod(date(2020, 1, 1), date(2026, 2, 13)),
+            None,
+            id="not-in-january-before",
+        ),
+    ],
+)
+def test_the_flex_benefits_of_who_leaves(
+    month: int, period: EmploymentPeriod, expected: str | None
+) -> None:
+    """300 whole at the end for who was "in forza al primo gennaio".
+
+    "O successivamente assunti entro il 31 dicembre": who comes and goes in
+    January too; February is when the firms make the sum available.
+    """
+    result = commercio_run(
+        month=month,
+        ccnl_id=_ID,
+        level_code="5",
+        category=WorkerCategory.IMPIEGATO,
+        full_time_weekly_hours=WeeklyHours(Decimal(39)),
+        employment_period=period,
     )
 
     amounts = {i.item_id: i.amount for i in result.pay_items}

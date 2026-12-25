@@ -96,8 +96,7 @@ class ContractualFund(FundScope):
         fixed_term_only: Whether only fixed terms are covered (EBAN 0.60%).
         minimum_fixed_term_months: Months a fixed term must reach (FASDA: 12).
         fixed_term_over_months: Whether to exceed them (EASI: "superiore a 12").
-        fixed_term_months_in_year: Whether those months count only within the
-            calendar year of the run (FASA: nine months "nell'anno solare").
+        fixed_term_months_in_year: Whether those count in the year of the run (FASA).
         minimum_weekly_hours: Weekly hours a part-timer must reach (FASDA: 19).
         excludes_probation: Whether a month starting in the prova is left out.
         provinces: The only ISO 3166-2:IT work provinces, ``None`` for all.
@@ -122,11 +121,10 @@ class ContractualFund(FundScope):
             for a health fund, L. 166/1991 art. 9-bis).
         default_paid: Whether the fund is paid when the employer states no
             funds, with a notice, and only when named once it states them
-            (Sanedil: unless the employer's Cassa Edile collects it).
+            (Sanedil: unless the Cassa Edile collects it).
         on_statement: Whether only naming it posts the fund (Commercio art. 259).
-        minimum_hours: Hours a month a rate is read on at least, for a
-            worker paid by the hour, on the full-time hourly base of the named
-            elements (Sanedil: "un minimo di 120 ore"); ``None`` for no floor.
+        minimum_hours: Hours a month a rate is read on at least, for a worker paid
+            by the hour, on the full-time hourly base (Sanedil: 120); ``None``: none.
         alternative: Elemento distinto the worker is owed when the employer
             does not pay the fund, ``None`` when the CCNL grants none.
         alternative_in: Code of the fund, or name of the group, whose single
@@ -134,8 +132,8 @@ class ContractualFund(FundScope):
             EUR for CADIPROF and EBIPRO); owed once when either is not paid.
         alternative_extra_months: Whether the extra months pay the element.
         alternative_extra_payments: Payments a year beyond the monthly ones, a
-            twelfth on each regular run (Vigilanza FEDERDAT arts. 21 and 64: "per
-            14 mensilità"), or on the 13th for an element in the pay.
+            twelfth on each regular run (Vigilanza FEDERDAT arts. 21, 64), or on
+            the 13th for an element in the pay.
         alternative_tfr: Whether the element enters the TFR base.
         alternative_scaled: Whether the element follows the minimo of the run
             (part time, partial month); false when the text wants it whole.
@@ -146,12 +144,12 @@ class ContractualFund(FundScope):
         charged_in_months: Months of their equal instalments (FIA: January, June).
         late_entry_whole: Whether who is hired, or passes the prova, after
             ``charged_in_month`` has the year whole in that month.
+        leaver_whole: Whether who leaves before it has the year whole at the end.
         prior_year_staff: Whether a worker hired in the year is left out.
         enrolment_twelfths: For a fund with ``charged_in_months``: a worker
-            hired after 10 January owes, in the month of hiring, as many
-            twelfths as the months left after it and no instalment of that
-            year, and one dismissed owes in the month of leaving the
-            instalments not yet charged (FIA regulation 2025 arts. 6, 11, 15).
+            hired after 10 January owes, in the month of hiring, a twelfth for
+            each month left after it and no instalment of that year; one dismissed
+            owes at the end those not yet charged (FIA regulation arts. 6, 11, 15).
         enrolment_fee: Quota una tantum at the enrolment (``enrolment.rules``).
         first_year_whole_from: Day from which an enrolment is charged the year at
             once, the worker's share whole (``first_year.rules``); ``None``: never.
@@ -206,6 +204,7 @@ class ContractualFund(FundScope):
     charged_in_month: TimeSeries | None = None
     charged_in_months: frozenset[int] = frozenset()
     late_entry_whole: bool = False
+    leaver_whole: bool = False
     prior_year_staff: bool = False
     enrolment_twelfths: bool = False
     enrolment_fee: EnrolmentFee | None = None
@@ -233,6 +232,8 @@ class ContractualFund(FundScope):
             and yearly,
             "late_entry_whole needs charged_in_month": self.late_entry_whole
             and self.charged_in_month is None,
+            "leaver_whole needs late_entry_whole": self.leaver_whole
+            and not self.late_entry_whole,
             "enrolment_twelfths needs charged_in_months": self.enrolment_twelfths
             and not months,
             "charged_in_months are months 1-12": not months <= frozenset(range(1, 13)),

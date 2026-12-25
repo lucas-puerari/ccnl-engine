@@ -963,7 +963,7 @@
             "quote": "flex benefits per un importo di euro 258,00 che le aziende dovranno mettere a disposizione di tutti i dipendenti a partire dal mese di febbraio di ogni singolo anno [...] Per gli anni 2025, 2026 e 2027 tale importo è elevato a euro 300."
           },
           "transformation": "300 a year in February for 2025, 2026 and 2027, 258 after them; not reduced for a part-timer, outside the pay.",
-          "note": "The increase is transitory: at the end of 2027 the parties review it, so 258 from 2028 is the text as it stands. Who is hired after February, or ends the probation after it, has the whole amount in the month of the hiring or of the day after the probation ('superato il periodo di prova, in forza al primo gennaio di ciascun anno o successivamente assunti entro il 31 dicembre'). A probation that ends past 31 December gives the amount of the next year alone. A fixed term has it in the same month when its stated end leaves six months in the year. Who the same firm hires again in the year has it 'un'unica volta': state it in Employment.funds_paid_this_year. Who is 'in aspettativa non retribuita né indennizzata' from 1 January to 31 December has none: the engine charges it in February to them too, a cost of the firm more than owed. Who was in force on 1 January past the probation and leaves before February has the right by the same words, and the engine charges none: state a WelfareEvent of 300 euro in January. Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+          "note": "The increase is transitory: at the end of 2027 the parties review it, so 258 from 2028 is the text as it stands. Who is hired after February, or ends the probation after it, has the whole amount in the month of the hiring or of the day after the probation ('superato il periodo di prova, in forza al primo gennaio di ciascun anno o successivamente assunti entro il 31 dicembre'). A probation that ends past 31 December gives the amount of the next year alone. A fixed term has it in the same month when its stated end leaves six months in the year. Who the same firm hires again in the year has it 'un'unica volta': state it in Employment.funds_paid_this_year. Who is 'in aspettativa non retribuita né indennizzata' from 1 January to 31 December has none: the engine charges it in February to them too, a cost of the firm more than owed. Who was in force on 1 January, or was hired in January, and leaves in January past the probation has the right by the same words: the engine charges the whole amount in the month of the end. READING: 'a partire dal mese di febbraio' is when the firm makes it available, not a condition of the right; other reading, who is gone by February has none: 0 instead of 300. READING: a probation begun before and over in January gives it too; other reading, it must be over on 1 January. Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -975,7 +975,8 @@
             "review_id": "2026-12-24-ai-unimatica-pay-clauses"
           }
         },
-        "late_entry_whole": true
+        "late_entry_whole": true,
+        "leaver_whole": true
       },
       {
         "code": "enfea_salute",
@@ -3661,7 +3662,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "acf18d1681e33d1f75fb62c2187863ab346c43b5c0342c68cf5d59ef16798ec4",
+    "source_hash": "ea1afc094f6daf4205484352ff533f73c4ef7e304bfefe6e2a46dfc019dc759d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

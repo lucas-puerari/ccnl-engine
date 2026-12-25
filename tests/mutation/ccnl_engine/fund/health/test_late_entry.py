@@ -1,4 +1,4 @@
-"""The year of a fund owed whole to who comes after the month it is charged in."""
+"""The year of a fund owed whole to who comes after the month charged, or leaves."""
 
 from __future__ import annotations
 
@@ -76,7 +76,7 @@ def test_the_months_charged(
 @pytest.mark.parametrize(
     ("update", "months"),
     [
-        ({"late_entry_whole": False}, [2]),
+        ({"late_entry_whole": False, "leaver_whole": False}, [2]),
         ({"excludes_probation": False}, [2, 4]),
         ({"charged_in_month": _charged(0)}, []),
         ({"charged_in_month": _charged(1)}, [1, 7]),
@@ -123,8 +123,51 @@ def test_the_month_charged_when_already_paid(
     share: int,
 ) -> None:
     """February owes nothing for the fund named, with the rule alone."""
-    fund = _fund(late_entry_whole=late)
+    fund = _fund(late_entry_whole=late, leaver_whole=late)
     assert _share(fund, period, date(2026, 2, 1), paid) == share
+
+
+@pytest.mark.parametrize(
+    ("ended", "probation", "update", "months"),
+    [
+        (date(2026, 3, 31), None, {}, [3]),
+        (date(2026, 5, 31), None, {}, [5]),
+        (date(2026, 6, 1), None, {}, [6]),
+        (date(2026, 7, 1), None, {}, [6]),
+        (date(2027, 3, 31), None, {}, [6]),
+        (date(2026, 3, 31), None, {"leaver_whole": False}, [6]),
+        (date(2026, 3, 31), date(2026, 3, 30), {}, [3]),
+        (date(2026, 3, 31), date(2026, 3, 31), {}, [6]),
+        (date(2026, 3, 31), date(2026, 3, 31), {"excludes_probation": False}, [3]),
+        (date(2026, 3, 31), None, {"charged_in_month": _charged(0)}, []),
+    ],
+)
+def test_the_month_of_the_end_before_the_charge(
+    ended: date, probation: date | None, update: dict[str, object], months: list[int]
+) -> None:
+    """Charged in June: who leaves before it, past the probation, has it then.
+
+    The share alone: no run comes after the end of the employment.
+    """
+    period = EmploymentPeriod(date(2025, 6, 1), ended, probation_until=probation)
+    fund = _fund(**{"charged_in_month": _charged(6)} | update)
+    shares = {m: _share(fund, period, date(2026, m, 1)) for m in range(1, 13)}
+    last = ended.month if ended.year == 2026 and months == [ended.month] else 12
+    assert [m for m, share in shares.items() if share and m <= last] == months
+
+
+def test_who_leaves_has_it_once_a_year() -> None:
+    """Nothing at the end when the year was paid by the same firm."""
+    period = EmploymentPeriod(date(2026, 1, 7), date(2026, 1, 30))
+    day, paid = date(2026, 1, 1), frozenset({"flexible_benefits"})
+    assert _share(_fund(), period, day, paid) == 0
+    assert _share(_fund(), period, day) == 1
+
+
+def test_nothing_at_the_end_before_the_first_year_of_the_series() -> None:
+    """The fund starts in 2026: an end in January 2025 owes nothing."""
+    period = EmploymentPeriod(date(2020, 1, 1), date(2025, 1, 20))
+    assert _share(_fund(charged_in_month=_charged(2)), period, date(2025, 1, 1)) == 0
 
 
 def test_nothing_before_the_first_year_of_the_series() -> None:
@@ -149,7 +192,7 @@ def test_the_month_the_probation_ends_in(
     late: bool, probation: date, first: int
 ) -> None:
     """Covered whole with the rule, from the month after it without."""
-    fund = _fund(late_entry_whole=late)
+    fund = _fund(late_entry_whole=late, leaver_whole=late)
     request = SimpleNamespace(
         contract_type=Permanent(),
         employment_period=EmploymentPeriod(
@@ -166,6 +209,14 @@ def test_the_month_the_probation_ends_in(
         if not excluded(fund, request, date(2026, m, 1))  # type: ignore[arg-type]
     ]
     assert covered == list(range(first, 13))
+
+
+def test_the_end_needs_the_late_entry() -> None:
+    """Who leaves first and who comes later have the year by the same words."""
+    with pytest.raises(
+        ValueError, match=r"flexible_benefits: leaver_whole needs late_entry_whole\b"
+    ):
+        _fund(late_entry_whole=False)
 
 
 def test_the_rule_needs_the_month() -> None:
