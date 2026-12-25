@@ -18,6 +18,7 @@ from ccnl_engine.employment.contract.types import Permanent
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.period.context.request.chain import base_chain, with_change
+from ccnl_engine.period.context.request.month.seniority.rules import stretch_seniorities
 from ccnl_engine.period.context.request.net_cap.services import stretch_capped
 from ccnl_engine.run.models import RunKind
 
@@ -129,7 +130,9 @@ def with_segments(
     """Return the chain and the full-time chain of a month paid by stretches.
 
     Each stretch of ``request.month_segments`` is priced at its level and
-    weekly hours and weighs its share of the payable days of the month
+    weekly hours, with the increments of
+    :func:`~ccnl_engine.period.context.request.month.seniority.rules.stretch_seniorities`,
+    and weighs its share of the payable days of the month
     (:func:`~ccnl_engine.compensation.change.rules.segment_shares`).  An
     apprenticeship whose training ends on ``training_end`` adds a stretch
     from the next day, unless one starts on it, and every stretch from it
@@ -147,14 +150,17 @@ def with_segments(
         )
     shares = segment_shares(request, contract.ccnl)
     parts, full, stretches = [], [], []
-    shared = zip(request.month_segments, shares, strict=True)  # pragma: no mutate
-    for segment, share in shared:
+    owned = zip(  # pragma: no mutate
+        request.month_segments, shares, stretch_seniorities(request), strict=True
+    )
+    for segment, share, seniority in owned:
         qualified = training_end is not None and segment.starts_on > training_end
         terms = replace(
             request,
             level_code=segment.level_code,
             weekly_hours=segment.weekly_hours,
             contract_type=Permanent() if qualified else request.contract_type,
+            seniority=seniority,
         )
         level = replace(contract, level=contract.ccnl.level_by_code(segment.level_code))
         chain, _ = base_chain(terms, level, worker_category)
