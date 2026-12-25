@@ -117,6 +117,7 @@ def test_each_profile_has_its_column(
         ("A5", "floors_cleaned", "9", "15.92"),
         ("A5", "yard_square_metres", "426", "8.73"),
         ("A5", "yard_square_metres", "425", "7.76"),
+        ("A5", "yard_square_metres", "301", "5.82"),
         ("A3", "green_square_metres", "250", "4.85"),
         ("A3", "green_square_metres_machine_watered", "250", "2.43"),
         ("A6", "sums_collected", "12345.60", "61.73"),
