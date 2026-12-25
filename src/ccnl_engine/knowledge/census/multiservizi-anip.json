@@ -788,6 +788,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_pay_of_a_fixed_term_ends_with_a_third_of_it[anip]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_job_past_the_third_is_suspended[anip]",
         "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_length_of_the_contract_is_asked"
       ],
       "remediation": "Recheck art. 11 (renewal p. 10) at the next renewal."
@@ -1052,11 +1053,15 @@
         "section": "Articolo 31"
       },
       "discriminant": "multiperiod",
-      "rule": "ccnl/multiservizi-anip:time_bank",
-      "calculation": "time_bank",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The premium of the banked hours is paid (tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py); the hours themselves are not held: six months to rest and twelve to be paid run from each hour, the accounts of the engine by the year. Decide the term of the account, then add the test of the hours left."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "src/ccnl_engine: leave.bank",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_multiservizi_bank_text.py::test_the_hours_left_are_paid_in_june[anip]",
+        "tests/knowledge/ccnl_engine/leave/test_multiservizi_bank_text.py::test_the_hours_of_the_year_stay_in_the_bank[anip]",
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_the_overtime_of_the_bank_is_paid_its_premium[anip]"
+      ],
+      "remediation": "Recheck art. 31 at the next renewal. June of the next year is a reading: the clause counts its terms from each hour."
     },
     {
       "id": "transfer_allowance_family_status",

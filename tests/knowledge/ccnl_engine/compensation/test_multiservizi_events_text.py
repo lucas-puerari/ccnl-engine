@@ -272,6 +272,34 @@ def test_the_pay_of_a_fixed_term_ends_with_a_third_of_it(ccnl: str) -> None:
     assert _ill(ccnl, 6, end) == _ill(ccnl, None, end) == whole
 
 
+@pytest.mark.parametrize(
+    ("ccnl", "other"), [(ANIP, "340.65"), (COOP, "351.09")], ids=["anip", "cooperative"]
+)
+def test_the_job_past_the_third_is_suspended(ccnl: str, other: str) -> None:
+    """Art. 51 (p. 67): "il rapporto rimane sospeso", so March owes nothing.
+
+    To day 180, the other reading, the employer would pay what a contract of 24
+    months is paid.
+    """
+    ill = SicknessEpisode("ill", date(2026, 1, 1), date(2026, 3, 31))
+    short, long = (
+        _items(
+            month(
+                ccnl,
+                3,
+                "2",
+                OPERAIO,
+                ill,
+                contract_type=FixedTerm(planned_months=planned),
+            )
+        )
+        for planned in (6, 24)
+    )
+
+    assert "intg" not in short
+    assert long["intg"] == Decimal(other)
+
+
 def test_the_length_of_the_contract_is_asked() -> None:
     """From the 11th day of illness, the third of a contract of one month."""
     code = "sickness_contract_length_unknown"
