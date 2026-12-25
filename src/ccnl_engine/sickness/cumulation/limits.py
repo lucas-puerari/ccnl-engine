@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
 
 __all__ = [
+    "DayCount",
     "capped",
     "chain_window_first",
     "counted_out",
