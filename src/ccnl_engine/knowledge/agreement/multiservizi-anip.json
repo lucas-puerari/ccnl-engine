@@ -111,7 +111,7 @@
       {
         "kind": "info",
         "capability": "leave",
-        "text": "LEAVE (artt. 19, 41, 42 of the 2011 text): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 40 hours a year of reduced time (art. 42). At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The ex festività are compensatory permits for the abolished holidays worked (art. 41): not a bank, not accrued. The day of rest for one of them worked leaves the month whole; when it is not taken in the year the clause owes a daily quota, a 22nd of the globale (a 26th on six days), which the caller states as a BonusEvent. One that falls on the weekly rest day, the Sunday included (19 March 2028), pays the quota by itself (work_rules.sunday_holidays.ccnl_days): the clause sends it to comma 3, which names the holidays of letters b) and c) alone, and the run follows the sending, the reading that favours the worker; on the other nothing is owed, 59.25 less at level 2 in March 2026. The renewal of 2025, not signed by ANIP, does not touch arts. 41 and 42."
+        "text": "LEAVE (artt. 19, 41, 42 of the 2011 text): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 40 hours a year of reduced time (art. 42), in twelfths with the same count of the month, our reading. At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The ex festività are compensatory permits for the abolished holidays worked (art. 41): not a bank, not accrued. The day of rest for one of them worked leaves the month whole; when it is not taken in the year the clause owes a daily quota, a 22nd of the globale (a 26th on six days), which the caller states as a BonusEvent. One that falls on the weekly rest day, the Sunday included (19 March 2028), pays the quota by itself (work_rules.sunday_holidays.ccnl_days): the clause sends it to comma 3, which names the holidays of letters b) and c) alone, and the run follows the sending, the reading that favours the worker; on the other nothing is owed, 59.25 less at level 2 in March 2026. The renewal of 2025, not signed by ANIP, does not touch arts. 41 and 42."
       },
       {
         "kind": "info",
@@ -7997,7 +7997,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "9252c09df3ed060f7141de3c2909a553549893eb5919e3dfe0ff62c5da626013",
+    "source_hash": "4e7a631c1fbcc92f038f8e457b3c1ebc933957084c33111a2da68e0fb901a084",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -8949,7 +8949,7 @@
               "hours": "40"
             }
           ],
-          "month_credit": null,
+          "month_credit": "more_than_half",
           "provenance": {
             "status": "verified",
             "location": {
@@ -8965,7 +8965,7 @@
               "section": "Art. 42 (riduzione dell'orario)",
               "quote": "A partire dal 1° gennaio 1986 l’orario di lavoro è ridotto di 40 ore annue, di norma attraverso il riconoscimento di corrispondenti giornate di riposo"
             },
-            "transformation": "40 hours a year of reduced working time; the text does not say how a month fraction counts. The ex festività are compensatory permits for the abolished holidays actually worked (art. 41), not a yearly bank: not accrued.",
+            "transformation": "40 hours a year of reduced working time; by twelfths. The clause has no rule for a month worked in part. OUR READING: a month of more than 15 days counts whole, one of 15 or fewer does not (month_credit), the rule the same art. 42 has for the ferie. Who leaves on 20 March 2026 at level 2 has 25.12 for the month; by the days worked it would be 16.20, and nothing if a part month gave none. Who leaves on the 13th has nothing for the month. The ex festività are compensatory permits for the abolished holidays actually worked (art. 41), not a yearly bank: not accrued.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -11235,7 +11235,8 @@
           "work_rules.sunday_holidays",
           "work_rules.sickness_rules.owed",
           "work_rules.sickness_rules_by_category",
-          "work_rules.insured_absence.military_recall"
+          "work_rules.insured_absence.military_recall",
+          "work_rules.leave_rules.permits"
         ],
         "outcome": "corrected",
         "sources": [
@@ -11262,7 +11263,8 @@
           "Art. 43: a recall to arms has the indemnity of the law; the run had no rule for it.",
           "The clauses with no value of their own are listed in a note: higher duties, leaves without pay, resignations that owe the notice, penalties, refunds, sums of local agreements.",
           "The 2021 text the union put together agrees word by word with the signed texts of 31 May 2011 and 8 June 2021, but for the updated references to the laws, the abrogated arts. 13 and 14, the amounts of art. 10 for the parameters 115 and 125, and art. 69, whose long wording (accord of 2014) is only there.",
-          "Art. 73-bis: the check of June 2026 on 2025 gives no rise: actual 1.9%, below the forecast of 2.0%."
+          "Art. 73-bis: the check of June 2026 on 2025 gives no rise: actual 1.9%, below the forecast of 2.0%.",
+          "Art. 42, the 40 hours of reduced time: the text has no rule for a month worked in part, and the file left it open, so the end of an employment begun or ended inside a month was an estimate. READING: a month over 15 days counts whole, as for the ferie of the same article, 25.12 at level 2 for who leaves on 20 March 2026. A second model (gpt-6-sol), without our answer, found the text silent and chose no monthly reading."
         ]
       }
     ]
