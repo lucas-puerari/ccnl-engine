@@ -79,7 +79,32 @@ def test_the_run_of_a_tannery_says_what_the_annex_may_change(
     assert named == limits
 
 
+@pytest.mark.parametrize("roles", [frozenset(), _DISCONTINUOUS])
+@pytest.mark.parametrize(
+    ("subsector", "noticed"),
+    [(None, 1), ("chimica", 0), ("coibentazione", 0)],
+)
+def test_who_states_the_sector_sees_no_notice(
+    roles: frozenset[str], subsector: str | None, noticed: int
+) -> None:
+    """Once a run, it names the field and the annex, and the pay is the same."""
+    month = run(roles=roles, subsector=subsector)
+    notices = [i for i in month.issues if i.code == "subsector_default"]
+
+    assert month.period_gross == run(roles=roles, subsector="chimica").period_gross
+    assert [n.blocks for n in notices] == [False] * noticed
+    assert all("EmployerProfile.subsector" in n.message for n in notices)
+    assert all("annex 10 of the CCNL of 5 October 2006" in n.message for n in notices)
+
+
+def test_a_tannery_that_states_its_sector_sees_no_notice() -> None:
+    """It has the limitations of its own."""
+    month = run(subsector="concia")
+
+    assert "subsector_default" not in {i.code for i in month.issues}
+
+
 def test_the_hours_of_piecework_are_refused() -> None:
     """Art. 28 (p. 169): the 5% is of a minimo less a contingenza not held."""
-    with pytest.raises(CcnlEngineError, match="piecework"):
+    with pytest.raises(CcnlEngineError, match=r"art\. 19 of the CCNL of 14 May 1994"):
         run(PieceworkEvent(date(2026, 9, 10), Decimal(8), Decimal(4)))

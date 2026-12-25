@@ -44,11 +44,13 @@ def subsectors_of(ccnl: CCNL) -> frozenset[str]:
     """Return the sub-sectors the rules of ``ccnl`` name.
 
     Returns:
-        Every sub-sector code of the bands, role week, permits, travel
+        Every sub-sector code of the metadata, bands, role week, permits, travel
         allowance, contractual funds, una tantum, pay tables and levels.
     """
     rules = ccnl.work_rules
     named = set() if rules is None else _work_subsectors(rules)
+    main = ccnl.meta.main_subsector
+    named.update(() if main is None else (main.code, *main.elsewhere))
     named.update(getattr(ccnl.parameters.loyalty_premium, "subsectors", ()))
     for una in ccnl.parameters.una_tantum:
         named.update(una.subsectors, una.excluded_subsectors)

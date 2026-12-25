@@ -44,6 +44,9 @@ class RuleState(StrEnum):
             variant; the source states where.
         ABSENT: The rule applies and the engine does not compute it.
         UNVERIFIED: The engine computes it, the reading is not confirmed.
+        REFUSED: The rule applies, its text is not held and the run stops with
+            an error that names it. No open work, on a decision of the
+            maintainer for that row alone (``scripts/completeness/refused.py``).
     """
 
     IMPLEMENTED = "implemented"
@@ -51,6 +54,7 @@ class RuleState(StrEnum):
     NOT_APPLICABLE = "not_applicable"
     ABSENT = "absent"
     UNVERIFIED = "unverified"
+    REFUSED = "refused"
 
 
 class CensusOrigin(StrEnum):

@@ -60,6 +60,7 @@ from ccnl_engine.employment.fact.roles import (
     roles_issue,
     uncommon_role_issue,
 )
+from ccnl_engine.employment.fact.section.rules import main_subsector_issue
 from ccnl_engine.employment.fact.subsector import (
     SUBSECTOR_FACT,
     sector_issue,
@@ -258,6 +259,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         sector_issue(ctx),
         cigo_activity_issue(ctx),
         *subsector_issues(ctx),
+        main_subsector_issue(ctx),
         pay_table_issue(ctx),
         *reflected_issues(ctx),
         *province_issues(ctx),

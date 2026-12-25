@@ -899,9 +899,16 @@
       "discriminant": "group_four_minimum_five_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#ccnl/chimica-affini-pmi-unionchimica:piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 28 (text of 2009, PDF p. 169): the rates leave at least 5% 'dei minimi di paga base, detratta la contingenza di cui all'art. 19 del CCNL 14.5.1994'. The contingenza by level is in no text held (2009 art. 23 and pp. 185-186, renewals of 2016, 2019, 2021, 2023 and 2026) nor in the published copies searched. The hours of piecework are refused, so nobody is paid a wrong minimum. Find the table of art. 19 of the CCNL of 14 May 1994, then encode the 5%."
+      "state": "refused",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_hours_of_piecework_are_refused"
+      ],
+      "remediation": "Art. 28 (text of 2009, PDF p. 169): the rates leave at least 5% 'dei minimi di paga base, detratta la contingenza di cui all'art. 19 del CCNL 14.5.1994'. The contingenza by level is in no text held (2009 art. 23 and pp. 185-186, renewals of 2016, 2019, 2021, 2023 and 2026) nor in the published copies searched. The hours of piecework are refused, so nobody is paid a wrong minimum. Find the table of art. 19 of the CCNL of 14 May 1994, then encode the 5%.",
+      "links": {
+        "limitations": [
+          "chimica-affini-pmi-unionchimica/piecework_contingenza_1994"
+        ]
+      }
     },
     {
       "id": "production_bonus_absence_of_company_award_2019",
@@ -1533,9 +1540,16 @@
       "discriminant": "discontinuous_concia",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#ccnl/chimica-affini-pmi-unionchimica:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Note 1 of art. 16 (text of 2009, PDF p. 136): 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa'. No text held prints it. The run of a discontinuous worker of an employer that states the sub-sector concia is refused with the name of the annex; without a sector it is paid as Chimica with the notice role_week_subsector_unstated (tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py). Find the annex, then encode its week, its hours and its rates."
+      "state": "refused",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_discontinuous_worker_of_the_concia_is_refused"
+      ],
+      "remediation": "Note 1 of art. 16 (text of 2009, PDF p. 136): 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa'. No text held prints it. The run of a discontinuous worker of an employer that states the sub-sector concia is refused with the name of the annex; without a sector it is paid as Chimica with the notice role_week_subsector_unstated (tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py). Find the annex, then encode its week, its hours and its rates.",
+      "links": {
+        "limitations": [
+          "chimica-affini-pmi-unionchimica/concia_discontinuous"
+        ]
+      }
     },
     {
       "id": "worker_category_discontinuous_occupations",

@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | termination_residual_leave, tfr |
+| **Limits of this contract** | piecework, termination_residual_leave, tfr, worker_category |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -85,6 +85,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-25 | claude-opus-5-6 (ai) | Text of 2009, art. 1 (PDF p. 23, page image) on the sickness and injury of an apprentice, against the renewal of 26 July 2016 (p. 4); the dated sheets of Fondapi. | confirmed | The other reading of the apprentice's sickness gives him more than he earns at work: 927.63 against 805.39 for eleven days. |
 | 2026-12-25 | claude-opus-5-6 (ai) | Text of 2009, arts. 9, 12, 16, 21, 45 B, 49, 51, 57, 62, 63 and 68, the renewals of 25 July 2013 (pp. 5-6), 26 July 2016 (pp. 6 and 8), 5 December 2023 (p. 5) and 23 February 2026 (pp. 13-14), on the page images: hours and shifts, permits, sick pay in a cassa integrazione, notice, change of ownership, passage to impiegato and what the concia has elsewhere. | corrected | The 16 hours of the semicontinuous shifts, the 10% of the 32 hours the Direzione sets and the hours of the conto ore were missing.<br>The permits paid at 30%, the 60% of a reinsertion of the INAIL, the leave for gender violence of five months and the study permits were missing.<br>The sick pay in a cassa integrazione was the whole percentage in place of its 80%.<br>An apprentice and a fixed-term worker who left had the notice of the level; the notice in the probation was not said.<br>Half of the service as an operaio counts for the ferie of an impiegato: the file counted all of it.<br>A quadro who leaves within 90 days of a change of ownership has a third of the notice and owes none: he owed four months.<br>The concia sends arts. 11, 16, 21 and 63 to annex 10 of the CCNL of 5 October 2006, which is not held; art. 62 has no such note, as the file said.<br>The 5% of the piecework needs a contingenza by level that no text held prints: left open. |
 | 2026-12-25 | claude-opus-5-6 (ai) | Text of 2009, art. 45 A (PDF p. 208) and art. 34 (pp. 187-188), the renewals of 8 March 2019 (p. 8, the element of who does not join ENFEA) and of 23 February 2026 (p. 11, the days of a certified disability; p. 19, the increases of January and February), on the page images. | corrected | Past the 215 or 260 working days of the comporto the months of the 13th, the permits and the ferie above the four weeks went on maturing; they stop, in the 90 days of a certified disability too.<br>The average premium of the shifts was in no thirteenth, sickness, injury, maternity or ferie left at the end. The caller states it, and a run that pays one of these to a worker on shifts says when it is missing.<br>The 25 euro of who does not join ENFEA were paid beside the pay: 'incide su tutti gli istituti retributivi di legge e contrattuali [...] escluso il TFR'. They now enter the hour, the sick pay, the ratei, the notice and the leave left at the end. |
+| 2026-12-25 | claude-opus-5-6 (ai) | Text of 2009, note 1 of arts. 16, 21 and 63 (PDF pp. 136, 149, 266) and art. 28 (p. 169), and the renewals from 2013 to 2026, for annex 10 of the CCNL of 5 October 2006 and the contingenza of the CCNL of 14 May 1994. | corrected | Neither text is printed in the documents held. The hours of piecework and the discontinuous workers of the concia are refused with the name of the missing text.<br>A tannery that stated no sub-sector was paid as chimica in silence. The run says so now, and 'chimica' is a sub-sector an employer can state. |
 
 ## Salary table
 
@@ -147,6 +148,20 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `termination_residual_leave` applies.
 
     **Remediation:** Find annex 10 of the CCNL of 5 October 2006 and encode the days of ferie of the concia.
+
+!!! warning "chimica-affini-pmi-unionchimica/piecework_contingenza_1994 · piecework · impact unknown · unsourced"
+    PIECEWORK (art. 28, PDF p. 169): the rates must leave 'un utile di cottimo non inferiore al 5% dei minimi di paga base, detratta la contingenza di cui all'art. 19 del CCNL 14.5.1994, successivamente conglobata di minimi tabellari'. The contingenza by level is not in the texts held: art. 23 of 2009 folds it into the minimi, the table art. 22 names (pp. 185-186) is not attached, the tables of 2016 and 2021 are 'comprensivi di minimo, contingenza, E.d.r.', the others print the minimo alone; a search of the published copies found none. The hours of piecework are refused (PieceworkEvent): nobody is paid a wrong minimum. Missing: the contingenza by level of art. 19 of the CCNL of 14 May 1994.
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Find the contingenza by level of art. 19 of the CCNL of 14 May 1994, which art. 28 takes off the minimo before the 5%.
+
+!!! warning "chimica-affini-pmi-unionchimica/concia_discontinuous · worker_category · impact unknown · unsourced"
+    CONCIA, DISCONTINUOUS WORKERS: 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl' (note 1 of art. 16, PDF p. 136). No text held prints the annex: the run of a discontinuous worker of an employer that states the sub-sector concia is refused with the name of the annex, and nobody is paid a guessed week. An employer that states no sub-sector is paid as chimica, with a notice that names the annex and the field to state.
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Find annex 10 of the CCNL of 5 October 2006 and encode the week, the hours and the rates of the discontinuous workers of the concia.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -308,11 +323,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
-
-### Without monetary impact
-
-!!! note ""
-    PIECEWORK (art. 28, PDF p. 169): the rates must leave 'un utile di cottimo non inferiore al 5% dei minimi di paga base, detratta la contingenza di cui all'art. 19 del CCNL 14.5.1994, successivamente conglobata di minimi tabellari'. The contingenza by level is not in the texts held: art. 23 of 2009 folds it into the minimi, the table art. 22 names (pp. 185-186) is not attached, the tables of 2016 and 2021 are 'comprensivi di minimo, contingenza, E.d.r.', the others print the minimo alone; a search of the published copies found none. The hours of piecework are refused (PieceworkEvent): nobody is paid a wrong minimum. Missing: the contingenza by level of art. 19 of the CCNL of 14 May 1994.
 
 ## Sources
 

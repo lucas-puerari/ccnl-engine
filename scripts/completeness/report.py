@@ -60,6 +60,7 @@ from ccnl_engine.limitation.scope.models import LimitationTrigger
 from ccnl_engine.sector.raw.loaders import supported_tax_years
 from scripts.completeness import scenarios
 from scripts.completeness.accepted import BY_DESIGN, RULE_BACKED, accepted
+from scripts.completeness.refused import refused_errors
 from scripts.completeness.survey import load_survey, survey_gaps
 from scripts.provenance.rules import PayableRule, inventory
 
@@ -511,6 +512,7 @@ class Evidence:
         rules: Every payable rule id of the bundle.
         limitations: Every limitation id, of the CCNLs and of the engine.
         open_limitations: The ids of the limitations still open.
+        unsourced: The ids of the limitations declared without a source.
         collected: The pytest node ids collected from the test files the
             censuses name (:func:`scripts.completeness.scenarios.collect`).
     """
@@ -520,6 +522,7 @@ class Evidence:
     limitations: frozenset[str]
     open_limitations: frozenset[str]
     collected: frozenset[str]
+    unsourced: frozenset[str] = frozenset()
 
 
 def row_open(row: Requirement, evidence: Evidence) -> bool:
@@ -577,6 +580,10 @@ def census_state(
         )
         errors.extend(
             f"{row.id}: no rule {r}" for r in links.rules if r not in evidence.rules
+        )
+        errors.extend(
+            f"{row.id}: {error}"
+            for error in refused_errors(row, census.ccnl_id, evidence.unsourced)
         )
         if row_open(row, evidence):
             open_rows.append(row.id)
@@ -716,6 +723,9 @@ def build_report(today: date | None = None) -> Report:
         limitations=frozenset(lim.id for lim in every),
         open_limitations=frozenset(lim.id for lim in opened),
         collected=scenarios.collect(scenarios.scenario_files(named)),
+        unsourced=frozenset(
+            lim.id for lim in every if lim.status is LimitationStatus.UNSOURCED
+        ),
     )
     years = supported_tax_years()
     return Report(
