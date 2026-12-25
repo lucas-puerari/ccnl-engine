@@ -1,0 +1,60 @@
+"""The unpaid time of the month of a run, for its INPS minimum."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.compensation.entry.absences import daily_hours
+from ccnl_engine.contribution.minimum_base.day.models import NO_ABSENCE
+from ccnl_engine.contribution.minimum_base.day.rules import WorkedWeek, absent_time
+
+if TYPE_CHECKING:
+    from datetime import date
+
+    from ccnl_engine.contribution.minimum_base.day.models import AbsentTime
+    from ccnl_engine.period.context.services import RunContext
+
+__all__ = ["run_absent_time"]
+
+_WEEK_DAYS = 5
+
+
+def _worked_week(ctx: RunContext, on: date) -> WorkedWeek:
+    """Return the working days of the worker, at the hours in force ``on``.
+
+    Returns:
+        The days of ``Employment.work_pattern``; else the first five or
+        ``full_time_week_days`` days, all of the same hours.
+    """
+    request = ctx.request
+    pattern = request.work_pattern
+    stated = None if pattern is None else pattern.weekday_hours
+    if stated is not None:
+        hours = {day: value for day, value in enumerate(stated) if value}
+        return WorkedWeek(hours, stated=True)
+    each = daily_hours(request, ctx.contract.ccnl, ctx.contract.level, on)
+    days = request.full_time_week_days
+    return WorkedWeek(
+        dict.fromkeys(range(days or _WEEK_DAYS), each), stated=days is not None
+    )
+
+
+def run_absent_time(ctx: RunContext, span: tuple[date, date]) -> AbsentTime:
+    """Return the time the unpaid absences of the run leave without pay.
+
+    Args:
+        ctx: Context of the run.
+        span: First and last employed day of the month.
+
+    Returns:
+        The days and the hours, not known for an absence of a reason the
+        CCNL pays in part.
+    """
+    absences = [e for e in ctx.request.events if isinstance(e, AbsenceEvent)]
+    if not absences:
+        return NO_ABSENCE
+    work = ctx.contract.ccnl.work_rules
+    rules = None if work is None else work.absence_rules
+    paid = () if rules is None else (r.reason for r in rules.reasons if r.shares)
+    return absent_time(absences, span, _worked_week(ctx, span[0]), frozenset(paid))

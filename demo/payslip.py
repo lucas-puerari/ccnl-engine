@@ -1,8 +1,10 @@
 # ruff: file-ignore[implicit-namespace-package]
 """Read a payslip in the browser and keep only typed, minimal fields.
 
-The page extracts the text of a PDF with pdf.js and passes it here, in
-Pyodide: nothing leaves the browser.  :func:`read_payslip` returns what it
+The page extracts the words of a PDF with pdf.js, each with its place, and
+passes them here, in Pyodide: nothing leaves the browser.  Payroll software
+prints a value beside its label or, more often, in the row below it:
+:func:`_below` pairs the two by column.  :func:`read_payslip` returns what it
 found, each field with the text it was read from (shown to the visitor
 only), and the kinds of personal data it saw and dropped.  :func:`payload`
 turns the fields the visitor confirmed into the minimal case that may be
@@ -14,12 +16,14 @@ from the payslip, so no name can reach it even when the reading is wrong.
 from __future__ import annotations
 
 import json
+import operator
 import re
+import unicodedata
 import uuid
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal, InvalidOperation
-from typing import Any
+from typing import Any, NamedTuple
 
 #: Version of the payload a sent case follows.
 SCHEMA_VERSION = "1"
@@ -27,6 +31,8 @@ SCHEMA_VERSION = "1"
 ELEMENT_CODES: dict[str, tuple[str, ...]] = {
     "base_salary": (
         "paga base",
+        "retribuzione ordinaria",
+        "lavoro ordinario",
         "minimo tabellare",
         "minimo contrattuale",
         "stipendio",
@@ -52,12 +58,13 @@ SENSITIVE = (
     "maternit",
     "paternit",
     "parental",
-    "104",
     "sindacal",
     "pignorament",
     "cessione del quinto",
     "trattenuta giudiziaria",
 )
+#: Law 104/1992 (assistance to a disabled relative), never an amount (104,20).
+_LAW_104 = re.compile(r"(?<!\d)(?<!\d[.,])104(?!\d|[.,]\d)")
 #: Payroll software, by a name printed on the payslip.
 SOFTWARE = (
     "zucchetti",
@@ -105,25 +112,50 @@ _MONTHS = (
     "novembre",
     "dicembre",
 )
-_AMOUNT = r"(-?\d{1,3}(?:\.\d{3})*,\d{2}|-?\d+,\d{2}|-?\d+\.\d{2})"
+#: An amount has two decimals: 30,000 is a quantity, 9,34185 a unit rate.  Some
+#: software prints the minus after the digits.
+_AMOUNT = (
+    r"(?<![\d.,])(-?(?:\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2}|\d+\.\d{2})(?!\d)(?!\s?%)-?)"
+)
 #: Totals of the payslip: field, then the labels that introduce it.
 _TOTALS: dict[str, tuple[str, ...]] = {
-    "gross": ("totale competenze", "retribuzione lorda", "totale lordo", "lordo"),
+    "gross": (
+        "totale competenze",
+        "tot. competenze",
+        "retribuzione lorda",
+        "tot retrib lorda",
+        "totale lordo",
+        "lordo",
+    ),
     "inps_base": (
         "imponibile inps",
         "imponibile previdenziale",
         "imponibile contributivo",
+        "impon. previdenz",
+        "imponibile contrib",
     ),
     "employee_contributions": (
         "contributi inps",
         "ritenute previdenziali",
         "contributi previdenziali",
+        "tot. ctr. previd",
         "contributo ivs",
         "totale contributi",
     ),
-    "irpef_taxable": ("imponibile irpef", "imponibile fiscale"),
-    "irpef": ("irpef netta", "ritenute irpef", "irpef trattenuta", "ritenuta irpef"),
-    "regional_surtax": ("addizionale regionale", "add. regionale", "add.le reg"),
+    "irpef_taxable": ("imponibile irpef", "imponibile fiscale", "impon. fiscale"),
+    "irpef": (
+        "irpef netta",
+        "ritenute irpef",
+        "irpef trattenuta",
+        "ritenuta irpef",
+        "totale irpef mese",
+    ),
+    "regional_surtax": (
+        "addizionale regionale",
+        "add. regionale",
+        "add.le reg",
+        "addiz. region",
+    ),
     "municipal_surtax": ("addizionale comunale", "add. comunale", "add.le com"),
     "net": (
         "netto del mese",
@@ -169,6 +201,186 @@ _PERSONAL: dict[str, re.Pattern[str]] = {
 }
 
 
+#: Labels, other than the totals, whose value a payslip prints below them.
+_FACT_LABELS = re.compile(
+    r"\bliv(?:ello|\.|\b)|part[- ]?time|p\. ?time|\b(?:gg|giorni)\b|\bore\b"
+    r"|assunz|\bccnl\b|\bcontratto\b|\bmese\b|\bperiodo\b|\bcompetenza\b"
+)
+_CONTRACT_LABEL = re.compile(r"\bccnl\b|\bcontratto\b")
+#: How far below its label a value may stand, in points.
+_COLUMN_REACH = 40.0
+#: Words closer than this share of their height belong to one cell.
+_WORD_GAP = 0.7
+#: Rows closer than this, in points, are one.
+_ROW_GAP = 2.0
+#: A row with more amounts than this is a table of leave or of totals.
+_MOST_AMOUNTS = 4
+#: A row with more cells than this is the calendar, below the pay items.
+_CALENDAR_CELLS = 20
+
+
+class Cell(NamedTuple):
+    """Words printed together, with their left and right ends in points."""
+
+    left: float
+    right: float
+    text: str
+
+
+class Row(NamedTuple):
+    """The cells of one line of a page, from left to right."""
+
+    page: int
+    top: float
+    cells: tuple[Cell, ...]
+
+    @property
+    def text(self) -> str:
+        """The row as one line of text."""
+        return " ".join(cell.text for cell in self.cells)
+
+    @property
+    def is_header(self) -> bool:
+        """Whether every cell is words: a row of labels, with no value.
+
+        A label may hold a figure (``IMPOSTA SOSTITUTIVA 10%``); a value
+        starts or ends with one.
+        """
+        return not any(re.search(r"^\W*\d|\d-?$", cell.text) for cell in self.cells)
+
+
+def _joined(words: list[tuple[float, float, float, str]]) -> tuple[Cell, ...]:
+    """Join the words of a row that stand a space apart.
+
+    Args:
+        words: ``(left, right, height, text)`` of each word.
+
+    Returns:
+        The cells, from left to right; a word printed twice in one place
+        (a false bold) counts once.
+    """
+    cells: list[Cell] = []
+    before = (float("-inf"), "")
+    for left, right, height, text in sorted(words):
+        if text == before[1] and left - before[0] < 1:
+            continue
+        before = (left, text)
+        last = cells[-1] if cells else None
+        gap = left - last.right if last else 0.0
+        if last and gap <= _WORD_GAP * (height or 8.0):
+            space = " " if gap > 0.1 * (height or 8.0) else ""
+            cells[-1] = Cell(
+                last.left, max(right, last.right), last.text + space + text
+            )
+        else:
+            cells.append(Cell(left, right, text))
+    return tuple(cells)
+
+
+def rows_of_words(
+    words: list[tuple[int, float, float, float, float, str]],
+) -> list[Row]:
+    """Return the rows of a PDF from its words.
+
+    Args:
+        words: ``(page, top, left, right, height, text)`` of each word, the
+            distances in points from the top left corner of the page.
+
+    Returns:
+        The rows, page after page and from top to bottom.
+    """
+    rows: list[Row] = []
+    line: list[tuple[float, float, float, str]] = []
+    place: tuple[int, float] | None = None
+    for page, top, left, right, height, text in sorted(
+        words, key=operator.itemgetter(0, 1, 2)
+    ):
+        if place is None or page != place[0] or top - place[1] > _ROW_GAP:
+            if place is not None:
+                rows.append(Row(*place, _joined(line)))
+            place, line = (page, top), []
+        line.append((left, right, height, re.sub(r"\s+", " ", text).strip()))
+    if place is not None:
+        rows.append(Row(*place, _joined(line)))
+    return rows
+
+
+def rows_of_text(text: str) -> list[Row]:
+    """Return the rows of a plain text: two spaces or more divide the cells.
+
+    Returns:
+        The rows, a character taken as a point.
+    """
+    return [
+        Row(
+            1,
+            index * 10.0,
+            tuple(
+                Cell(float(m.start()), float(m.end()), m.group())
+                for m in re.finditer(r"\S+(?:\s\S+)*", line)
+            ),
+        )
+        for index, line in enumerate(text.splitlines())
+        if line.strip()
+    ]
+
+
+def _below(rows: list[Row]) -> list[str]:
+    """Return a line ``label value`` for each value printed below its label.
+
+    A row of words alone is a row of labels.  The column of a label goes from
+    its left end to the next label, since amounts are aligned to the right.
+    The first cell found there is its value; another label ends the search.
+
+    Returns:
+        One line for each pair, as if the value stood beside the label.
+    """
+    pairs: list[str] = []
+    for index, row in enumerate(rows):
+        if not row.is_header:
+            continue
+        ends = [cell.left for cell in row.cells[1:]] + [float("inf")]
+        for label, end in zip(row.cells, ends, strict=True):
+            low = _normal(label.text)
+            if not (_FACT_LABELS.search(low) or any(f[2] for f in _labels(low))):
+                continue
+            value = _first_below(rows[index + 1 :], row, label, end)
+            total = any(f[2] for f in _labels(low))
+            if value is not None and (not total or _is_amount(value)):
+                pairs.append(f"{label.text} {value}")
+    return pairs
+
+
+def _is_amount(text: str) -> bool:
+    return bool(re.fullmatch(rf"(?:\u20ac\s?)?{_AMOUNT}\s?\u20ac?", text))
+
+
+def _first_below(rows: list[Row], header: Row, label: Cell, end: float) -> str | None:
+    """Return the text of the first cell below ``label``, before ``end``.
+
+    Returns:
+        ``None`` when the column is empty or meets another row of labels.
+    """
+    for row in rows:
+        if row.page != header.page or row.top - header.top > _COLUMN_REACH:
+            return None
+        cell = next(
+            (
+                c
+                for c in row.cells
+                if c.right > label.left and (c.left + c.right) / 2 < end
+            ),
+            None,
+        )
+        if cell is not None and row.is_header and cell.left > label.right:
+            # A label of its own between the two: the column ends there.
+            end = cell.left
+        elif cell is not None:
+            words = row.is_header and not _CONTRACT_LABEL.search(_normal(label.text))
+            return None if words else cell.text
+    return None
+
+
 def _amount(text: str) -> Decimal | None:
     """Return an Italian amount ("1.234,56") as a Decimal.
 
@@ -176,6 +388,8 @@ def _amount(text: str) -> Decimal | None:
         The amount, ``None`` when ``text`` is not one.
     """
     raw = text.strip()
+    if raw.endswith("-"):
+        raw = "-" + raw.strip("-")
     if "," in raw:
         raw = raw.replace(".", "").replace(",", ".")
     try:
@@ -211,7 +425,9 @@ class Reading:
 
 
 def _normal(text: str) -> str:
-    return re.sub(r"\s+", " ", text.lower()).replace("à", "a").replace("è", "e")
+    plain = unicodedata.normalize("NFKD", text.lower())
+    plain = "".join(c for c in plain if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", plain)
 
 
 def _labels(low: str) -> list[tuple[int, int, str | None, int]]:
@@ -291,7 +507,9 @@ def _competence(lines: list[str]) -> tuple[tuple[int, int], str] | None:
         months = [
             (int(match.group(1)), index)
             for index, name in enumerate(_MONTHS, start=1)
-            for match in re.finditer(rf"\b{name}\s+(20\d\d)\b", low)
+            for match in re.finditer(
+                rf"\b(?:{name}|{name[:3]}\.?)[\s/-]+(20\d\d)\b", low
+            )
         ]
         if labelled:
             months += [
@@ -309,11 +527,21 @@ def _competence(lines: list[str]) -> tuple[tuple[int, int], str] | None:
     return month, line
 
 
-def _hire(text: str) -> date | None:
-    match = re.search(
-        r"(?:data assunzione|assunt[oa] il|assunzione)\D{0,5}(\d{2})[/.-](\d{2})[/.-](\d{4})",
-        text,
-        re.IGNORECASE,
+def _hire(lines: list[str]) -> date | None:
+    match = next(
+        filter(
+            None,
+            (
+                re.search(
+                    r"(?:assunt[oa] il|assunzione|data assunz\.?)"
+                    r"[^\d\n]{0,5}(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})",
+                    line,
+                    re.IGNORECASE,
+                )
+                for line in lines
+            ),
+        ),
+        None,
     )
     if match is None:
         return None
@@ -342,51 +570,187 @@ def _months_on_first(hired: date, competence: tuple[int, int]) -> int:
 
 
 def _contract_named(low: str) -> str | None:
-    if "apprendist" in low:
+    if re.search(r"\b(?:apprendista\b|appr\.)|apprendistato professionali", low):
         return "apprentice"
-    if "tempo determinato" in low or "t.d." in low:
+    if "tempo determinato" in low or re.search(r"\bt\.d\.", low):
         return "fixed_term"
-    if "tempo indeterminato" in low or "t.i." in low:
+    if "tempo indeterminato" in low or re.search(r"\bt\.i\.", low):
         return "permanent"
     return None
 
 
 def _category(low: str) -> str | None:
-    for name in ("quadro", "impiegato", "operaio"):
-        if re.search(rf"\b{name[:-1]}[ao]\b", low):
-            return name
+    """Return the category the text names.
+
+    Returns:
+        The category, ``None`` when the text names none or two.
+    """
+    named = [
+        name
+        for name in ("quadro", "impiegato", "operaio")
+        if re.search(rf"\b{name[:-1]}[ao]\b", low)
+    ]
+    return named[0] if len(named) == 1 else None
+
+
+#: A level as the CCNLs write it: 4, 4S, C3, IV, Q1, 2bis; never a word.
+_LEVEL = (
+    r"(\d{1,2}[\^\u00b0o]?\s?(?:bis|super|s|a|b|q)?|[a-z]{1,2}\d[a-z]?|[a-hq]s?"
+    r"|x|ix|iv|v?i{1,3}|vi{0,3}|quadr[oi])"
+)
+_LEVEL_AFTER = re.compile(rf"\bliv(?:ello|\.|\b)?\.?\s*:?\s*{_LEVEL}(?![a-z0-9.,/])")
+_LEVEL_BEFORE = re.compile(rf"(?<![a-z0-9.,/]){_LEVEL}\s*(?:livello|liv\.)")
+
+
+def _level(low: str) -> str | None:
+    """Return the level a row names, as in ``livello 4`` or ``2\u00b0 livello``.
+
+    Returns:
+        The level as printed, in capitals and without its ordinal sign.
+    """
+    match = _LEVEL_AFTER.search(low) or _LEVEL_BEFORE.search(low)
+    if match is None:
+        return None
+    return re.sub(r"[\s\^\u00b0]|(?<=\d)o$", "", match.group(1)).upper()
+
+
+#: Roman numbers a payslip may print for an arabic level, and the reverse.
+_ROMAN = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X")
+
+
+def match_level(raw: str, codes: list[str]) -> str | None:
+    """Return the level code of a CCNL a payslip writes in its own way.
+
+    ``04`` is ``4``, ``IV`` is ``4`` where the CCNL counts in arabic and the
+    other way round, ``4SUPER`` is ``4S``, ``QUADRO`` is ``Q``.
+
+    Returns:
+        The code, ``None`` when none or more than one answers to ``raw``.
+    """
+    plain = raw.upper().lstrip("0").replace("SUPER", "S")
+    names = {plain, "Q" if plain.startswith("QUADR") else plain}
+    if plain in _ROMAN:
+        names.add(str(_ROMAN.index(plain) + 1))
+    if plain.isdigit() and 0 < int(plain) <= len(_ROMAN):
+        names.add(_ROMAN[int(plain) - 1])
+    exact = [code for code in codes if code.upper() == plain]
+    found = exact or [code for code in codes if code.upper() in names]
+    return found[0] if len(found) == 1 else None
+
+
+def _share_stated(low: str) -> str | None:
+    """Return the part-time share a row states as a percentage.
+
+    Returns:
+        The share, 1 for a full time, ``None`` when the row states none.
+    """
+    match = re.search(
+        r"(?:part[- ]?time|p\. ?time)\D{0,10}(\d{1,3}(?:[.,]\d{1,4})?)(?!\d)", low
+    )
+    if match is None or "%" not in low:
+        return None
+    share = Decimal(match.group(1).replace(",", ".")) / 100
+    return format(share.normalize(), "f") if 0 < share <= 1 else None
+
+
+def _pay_column(rows: list[Row]) -> tuple[int, float] | None:
+    """Return where the pay items start: their header row and its first column.
+
+    Returns:
+        The index of the row that heads the columns of the amounts due and
+        withheld, and the left end of the first of the two; ``None`` when
+        the payslip has no such table.
+    """
+    for index, row in enumerate(rows):
+        heads = [
+            cell.left
+            for cell in row.cells
+            if re.fullmatch(r"competenz[ea]|trattenut[ae]", _normal(cell.text))
+        ]
+        if row.is_header and len(heads) > 1:
+            return index, min(heads)
     return None
 
 
-def _elements(lines: list[str], reading: Reading) -> None:
+def _paid(row: Row, column: float) -> str | None:
+    """Return the amount a row pays or withholds, right of ``column``.
+
+    Returns:
+        The last amount of the row, ``None`` when it has none.
+    """
+    amounts = [
+        match.group(1)
+        for cell in row.cells
+        if cell.right > column
+        for match in re.finditer(_AMOUNT, cell.text)
+    ]
+    return amounts[-1] if amounts else None
+
+
+def _elements(rows: list[Row], reading: Reading) -> None:
+    """Read the pay items: a known word and the amount of its row.
+
+    Where the payslip has columns for what is due and withheld, a number
+    outside them is a quantity or a rate.  A row of many amounts is a
+    calendar or a table of leave.
+    """
+    table = _pay_column(rows)
+    start, column = table or (0, 0.0)
     totals = {label for labels in _TOTALS.values() for label in labels}
-    for line in lines:
-        low = _normal(line)
-        if any(label in low for label in totals):
+    for row in rows[start:]:
+        if table and len(row.cells) > _CALENDAR_CELLS:
+            break
+        low = _normal(row.text)
+        amount = _paid(row, column)
+        if amount is None or any(label in low for label in totals):
             continue
-        if any(word in low for word in SENSITIVE):
-            if (
-                re.search(_AMOUNT, line)
-                and "sensitive_element" not in reading.discarded
-            ):
+        if len(re.findall(_AMOUNT, row.text)) > _MOST_AMOUNTS:
+            continue
+        if any(word in low for word in SENSITIVE) or _LAW_104.search(low):
+            if "sensitive_element" not in reading.discarded:
                 reading.discarded.append("sensitive_element")
             continue
-        amounts = re.findall(_AMOUNT, line)
-        if not amounts:
-            continue
         code = next(
-            (c for c, words in ELEMENT_CODES.items() if any(w in low for w in words)),
+            (
+                c
+                for c, words in ELEMENT_CODES.items()
+                if any(re.search(rf"(?<![a-z0-9]){re.escape(w)}", low) for w in words)
+            ),
             None,
         )
         if code is not None:
-            reading.elements.append({"code": code, "amount": str(_amount(amounts[-1]))})
+            reading.elements.append({"code": code, "amount": str(_amount(amount))})
 
 
-def read_payslip(text: str, catalog: list[dict[str, str]]) -> dict[str, Any]:
-    """Return the fields found in the text of a payslip.
+#: Days and hours, the worked ones before the paid ones.
+_COUNTS = (
+    ("days_worked", r"\b(?:giorni|gg\.?) lavorati\D{0,5}(\d{1,2})\b"),
+    ("days_worked", r"\b(?:giorni|gg\.?) retribuiti\D{0,5}(\d{1,2})\b"),
+    ("hours_worked", r"\bore (?:lavorate|ordinarie)\D{0,5}(\d{1,3}(?:,\d+)?)"),
+)
+
+
+def _contract_facts(lines: list[str], reading: Reading) -> None:
+    """Read the level, the share, the days, the hours and the region."""
+    for line in lines:
+        low = _normal(line)
+        reading.found("level", _level(low), line)
+        reading.found("part_time", _share_stated(low), line)
+        for name, code in REGIONS.items():
+            if ("regionale" in low or "regione" in low) and name in low:
+                reading.found("region", code, line)
+    for name, pattern in _COUNTS:
+        for line in lines:
+            match = re.search(pattern, _normal(line))
+            if match:
+                reading.found(name, str(_amount(match.group(1))), line)
+
+
+def read_payslip(rows: list[Row], catalog: list[dict[str, str]]) -> dict[str, Any]:
+    """Return the fields found in the rows of a payslip.
 
     Args:
-        text: Text of the PDF, page after page.
+        rows: Rows of the PDF, page after page (:func:`rows_of_words`).
         catalog: The CCNLs, ``{id, name}`` each, to recognise the one named.
 
     Returns:
@@ -394,9 +758,9 @@ def read_payslip(text: str, catalog: list[dict[str, str]]) -> dict[str, Any]:
         ``discarded`` (kinds of personal data dropped) and ``missing``.
     """
     reading = Reading()
-    # pdf.js joins the words of a row with runs of spaces: one space each.
-    text = "\n".join(re.sub(r"[ \t]+", " ", line).strip() for line in text.splitlines())
-    lines = [line for line in text.splitlines() if line]
+    printed = [re.sub(r"\s+", " ", row.text) for row in rows]
+    lines = printed + _below(rows)
+    text = "\n".join(lines)
     low = _normal(text)
     stated = _competence(lines)
     competence = None if stated is None else stated[0]
@@ -404,38 +768,16 @@ def read_payslip(text: str, catalog: list[dict[str, str]]) -> dict[str, Any]:
         (year, month), line = stated
         reading.found("competence", f"{year}-{month:02d}", line)
     _ccnl(lines, catalog, reading)
-    for line in lines:
-        line_low = _normal(line)
-        level = re.search(
-            r"\b(?:livello|liv\.?|lv\.?)\s*:?\s*([a-z0-9]{1,6})\b", line_low
-        )
-        if level:
-            reading.found("level", level.group(1).upper(), line)
-        part = re.search(
-            r"part[- ]?time\D{0,10}(\d{1,3}(?:[.,]\d{1,4})?)\s*%", line_low
-        )
-        if part:
-            percent = Decimal(part.group(1).replace(",", "."))
-            reading.found("part_time", str((percent / 100).normalize()), line)
-        days = re.search(r"giorni (?:lavorati|retribuiti)\D{0,5}(\d{1,2})\b", line_low)
-        if days:
-            reading.found("days_worked", days.group(1), line)
-        hours = re.search(
-            r"ore (?:lavorate|ordinarie)\D{0,5}(\d{1,3}(?:,\d+)?)", line_low
-        )
-        if hours:
-            reading.found("hours_worked", str(_amount(hours.group(1))), line)
-        for name, code in REGIONS.items():
-            if ("regionale" in line_low or "regione" in line_low) and name in line_low:
-                reading.found("region", code, line)
+    _contract_facts(lines, reading)
     reading.found("contract", _contract_named(low), "")
     reading.found("category", _category(low), "")
-    hired = _hire(text)
+    hired = _hire(lines)
     if hired is not None and competence is not None:
         reading.found("seniority_months", str(_months_on_first(hired, competence)), "")
-    reading.found("software", next((s for s in SOFTWARE if s in low), None), "")
+    software = (s for s in SOFTWARE if re.search(rf"\b{re.escape(s)}\b", low))
+    reading.found("software", next(software, None), "")
     _totals(lines, reading)
-    _elements(lines, reading)
+    _elements(rows, reading)
     reading.discarded += [
         kind for kind, pattern in _PERSONAL.items() if pattern.search(text)
     ]
@@ -479,9 +821,21 @@ def _ccnl(lines: list[str], catalog: list[dict[str, str]], reading: Reading) -> 
             "contratto",
             "collettivo",
             "nazionale",
+            "lavoro",
+        }
+        # STUDI PROF. names, once, each CCNL with a word that starts that way.
+        shorts = {
+            short: {
+                ccnl
+                for ccnl, tokens in names.items()
+                if any(token.startswith(short) for token in tokens)
+            }
+            for short in re.findall(r"\b([a-z]{3,})\.", low)
         }
         for ccnl, tokens in names.items():
-            score = round(sum(1 / frequency[token] for token in stated & tokens), 9)
+            whole = sum(1 / frequency[token] for token in stated & tokens)
+            short = sum(1 / len(found) for found in shorts.values() if ccnl in found)
+            score = round(whole + short, 9)
             if score > 0 and score > best.get(ccnl, (0.0, ""))[0]:
                 best[ccnl] = (score, line)
     if not best:
@@ -592,13 +946,23 @@ def _share(value: object) -> str | None:
     return str(share.quantize(Decimal("0.0001")))
 
 
-def read_payslip_json(text: str, catalog_json: str) -> str:
+def match_level_json(raw: str, codes_json: str) -> str:
+    """JSON glue of :func:`match_level` for the page.
+
+    Returns:
+        The level code as JSON, ``null`` when the CCNL has none.
+    """
+    return json.dumps(match_level(raw, json.loads(codes_json)))
+
+
+def read_payslip_json(words_json: str, catalog_json: str) -> str:
     """JSON glue of :func:`read_payslip` for the page.
 
     Returns:
         The reading as JSON.
     """
-    return json.dumps(read_payslip(text, json.loads(catalog_json)))
+    rows = rows_of_words([tuple(word) for word in json.loads(words_json)])
+    return json.dumps(read_payslip(rows, json.loads(catalog_json)))
 
 
 def payload_json(fields_json: str, lists_json: str) -> str:

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import TYPE_CHECKING, Self
+from typing import TYPE_CHECKING, Literal, Self
 
 from pydantic import Field, model_validator
 
@@ -15,7 +15,10 @@ from ccnl_engine.fund.health.subsector.models import EmployerSubsectors
 if TYPE_CHECKING:
     from ccnl_engine.employer.inputs import EmployerProfile
 
-__all__ = ["FundScope"]
+__all__ = ["FundScope", "RateBase"]
+
+#: Pay a rate of a fund is read on (``fund.health.rules.fund_rate_base``).
+type RateBase = Literal["minimum", "monthly_pay", "listed_pay", "inps_pay"]
 
 
 class FundScope(EmployerSubsectors):

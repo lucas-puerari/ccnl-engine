@@ -16,13 +16,15 @@ or not (:func:`~ccnl_engine.period.context.outcome.rules.in_unpaid_leave`).
 from __future__ import annotations
 
 from dataclasses import replace
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.renewal_minimum.services import assess_run
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
-from ccnl_engine.fund.health.services import contractual_funds
+from ccnl_engine.fund.health.services import FundOutcome, contractual_funds
 from ccnl_engine.period.context.outcome.rules import UNPAID_KINDS, in_unpaid_leave
 from ccnl_engine.period.step.input.services import variable_events
+from ccnl_engine.period.step.services import run_events
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.withholding.cap.services import run_net
 
@@ -58,6 +60,20 @@ def _fund_context(ctx: RunContext) -> RunContext:
     return replace(ctx, chain=proration.apply(ctx.chain), proration=proration)
 
 
+def _inps_pay(ctx: RunContext) -> Decimal:
+    """Return the pay of the run in its INPS base, for a fund that reads it.
+
+    Returns:
+        The gross of the run with its events and settlements, before the
+        funds, the minimum base and the rounding; zero without such a fund.
+    """
+    funds = ctx.contract.ccnl.parameters.health_funds
+    if not any(f.rate_base == "inps_pay" for f in funds):
+        return Decimal(0)
+    events = run_events(replace(ctx, funds=FundOutcome()))
+    return ctx.monthly_gross + events.totals.inps_base
+
+
 def with_outcomes(ctx: RunContext) -> RunContext:
     """Return ``ctx`` with its funds and its renewal regime assessed.
 
@@ -66,6 +82,7 @@ def with_outcomes(ctx: RunContext) -> RunContext:
         :attr:`~RunContext.renewal` set.
     """
     unpaid = _without_pay(ctx)
+    ctx = replace(ctx, inps_pay=_inps_pay(ctx))
     funds = contractual_funds(
         _fund_context(ctx) if unpaid else ctx,
         unpaid_leave=in_unpaid_leave(ctx, without_pay=unpaid),

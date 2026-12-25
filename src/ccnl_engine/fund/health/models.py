@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import Literal, Self
+from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -19,7 +19,7 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
-from ccnl_engine.fund.health.coverage.models import FundScope
+from ccnl_engine.fund.health.coverage.models import FundScope, RateBase
 from ccnl_engine.fund.health.enrolment.models import EnrolmentFee
 from ccnl_engine.fund.health.fixed_term.models import FixedTermOptIn
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
@@ -105,8 +105,8 @@ class ContractualFund(FundScope):
             EBM contribution of a firm with or without an internal RLS): the
             employer names the one it pays; none owes the first's element.
         rate_allowances: Codes of the allowances a rate reads besides the base.
-        rate_base: ``minimum`` for the base salary and the
-            ``rate_allowances``, ``monthly_pay``, ``listed_pay`` (rules).
+        rate_base: ``minimum`` (base salary and ``rate_allowances``),
+            ``monthly_pay``, ``listed_pay`` or ``inps_pay`` (rules).
         employer: Employer share a month; ``None`` when the CCNL prints none.
         reduced_employer: Share of the workers of ``reduced.rules``.
         reduced_up_to_weekly_hours: Weekly hours of the reduced shares.
@@ -183,7 +183,7 @@ class ContractualFund(FundScope):
     provinces: frozenset[str] | None = None
     group: str | None = None
     rate_allowances: frozenset[str] = frozenset()
-    rate_base: Literal["minimum", "monthly_pay", "listed_pay"] = "minimum"
+    rate_base: RateBase = "minimum"
     employer: FundAmount | None = None
     reduced_employer: FundAmount | None = None
     reduced_up_to_weekly_hours: Decimal | None = Field(default=None, gt=0)

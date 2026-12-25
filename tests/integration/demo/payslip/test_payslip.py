@@ -83,10 +83,16 @@ def payslip() -> types.ModuleType:
     return module
 
 
+def _reading(
+    payslip: types.ModuleType, text: str, catalog: list[dict[str, str]]
+) -> dict[str, Any]:
+    reading: dict[str, Any] = payslip.read_payslip(payslip.rows_of_text(text), catalog)
+    return reading
+
+
 def _read(payslip: types.ModuleType, name: str) -> dict[str, Any]:
     text = (_FIXTURES / f"{name}.txt").read_text(encoding="utf-8")
-    reading: dict[str, Any] = payslip.read_payslip(text, _CATALOG)
-    return reading
+    return _reading(payslip, text, _CATALOG)
 
 
 @pytest.mark.parametrize(
@@ -230,7 +236,7 @@ def test_a_sensitive_element_is_dropped_not_sent(payslip: types.ModuleType) -> N
         "Trattenuta sindacale 12,00\nPignoramento 150,00\n"
         "Totale competenze 1.377,46\nNetto del mese 1.000,00\n"
     )
-    reading = payslip.read_payslip(text, _CATALOG)
+    reading = _reading(payslip, text, _CATALOG)
     assert reading["elements"] == [{"code": "base_salary", "amount": "1257.46"}]
     assert "sensitive_element" in reading["discarded"]
     case = payslip.payload(
@@ -255,7 +261,7 @@ def test_the_spacing_of_pdfjs_and_the_whole_catalog(payslip: types.ModuleType) -
         for c in PayrollEngine.bundled().list_contracts()
     ]
     text = (_FIXTURES / "teamsystem_federmeccanica.txt").read_text(encoding="utf-8")
-    reading = payslip.read_payslip(text.replace(" ", "  "), catalog)
+    reading = _reading(payslip, text.replace(" ", "  "), catalog)
     assert reading["fields"]["ccnl"] == "metalmeccanico-federmeccanica"
     assert reading["fields"]["seniority_months"] == "14"
     assert {"name", "employer", "vat_number", "hire_date"} <= set(reading["discarded"])
@@ -303,7 +309,7 @@ def test_each_total_takes_the_amount_after_its_own_label(
     payslip: types.ModuleType, rows: str, expected: dict[str, str]
 ) -> None:
     """Two totals on one row keep their own amount; a full label wins."""
-    fields = payslip.read_payslip(_HEAD + rows, _CATALOG)["fields"]
+    fields = _reading(payslip, _HEAD + rows, _CATALOG)["fields"]
     assert {name: fields.get(name) for name in expected} == expected
 
 
@@ -311,8 +317,8 @@ def test_two_amounts_for_one_total_are_left_to_the_visitor(
     payslip: types.ModuleType,
 ) -> None:
     """Two rows of the same label with different amounts: nothing is guessed."""
-    reading = payslip.read_payslip(
-        _HEAD + "Netto a pagare 1.500,00\nNetto a pagare 1.450,00\n", _CATALOG
+    reading = _reading(
+        payslip, _HEAD + "Netto a pagare 1.500,00\nNetto a pagare 1.450,00\n", _CATALOG
     )
     assert "net" not in reading["fields"]
     assert "net" in reading["missing"]
@@ -332,7 +338,7 @@ def test_the_competence_is_the_month_of_the_period_row(
     payslip: types.ModuleType, rows: str
 ) -> None:
     """A conguaglio, arrears or the progressives never name the month paid."""
-    reading = payslip.read_payslip("Livello 4\n" + rows, _CATALOG)
+    reading = _reading(payslip, "Livello 4\n" + rows, _CATALOG)
     assert reading["fields"]["competence"] == "2026-03"
     assert "2026" in reading["sources"]["competence"]
     assert "03" in reading["sources"]["competence"] or "marzo" in (
@@ -344,8 +350,8 @@ def test_two_period_months_are_left_to_the_visitor(
     payslip: types.ModuleType,
 ) -> None:
     """Two rows with the period label and different months: not guessed."""
-    reading = payslip.read_payslip(
-        "Periodo dicembre 2025\nPeriodo gennaio 2026\n", _CATALOG
+    reading = _reading(
+        payslip, "Periodo dicembre 2025\nPeriodo gennaio 2026\n", _CATALOG
     )
     assert "competence" not in reading["fields"]
     assert "competence" in reading["missing"]
@@ -376,7 +382,7 @@ def test_a_fractional_part_time_keeps_its_four_places(
     payslip: types.ModuleType,
 ) -> None:
     """M29: 62,50% reads as 0.625 and reaches the engine as 25 hours of 40."""
-    reading = payslip.read_payslip("Part-time 62,50%", [])
+    reading = _reading(payslip, "Part-time 62,50%", [])
     assert reading["fields"]["part_time"] == "0.625"
     assert payslip.payload({"part_time": "0,625"}, _LISTS)["part_time"] == "0.6250"
     assert payslip.payload({"part_time": "0.625"}, _LISTS)["part_time"] == "0.6250"
@@ -395,7 +401,7 @@ def test_the_months_of_service_are_those_on_the_first_of_the_month(
     payslip: types.ModuleType, hired: str, months: str
 ) -> None:
     """M30: a March 2026 payslip counts the months completed on 1 March."""
-    reading = payslip.read_payslip(f"Mese 03/2026\nAssunzione {hired}", [])
+    reading = _reading(payslip, f"Mese 03/2026\nAssunzione {hired}", [])
     assert reading["fields"]["seniority_months"] == months
     assert "hire_date" in reading["discarded"]
     assert hired not in json.dumps(payslip.payload(reading["fields"], _LISTS))
@@ -411,11 +417,11 @@ def test_an_ambiguous_ccnl_is_left_to_confirm(payslip: types.ModuleType) -> None
         {"id": "metalmeccanico-artigianato", "name": "Metalmeccanico Artigianato"},
     ]
     for entries in (catalog, catalog[::-1]):
-        generic = payslip.read_payslip("CCNL Metalmeccanico", entries)
+        generic = _reading(payslip, "CCNL Metalmeccanico", entries)
         assert "ccnl" not in generic["fields"]
         assert "ccnl" in generic["missing"]
-        specific = payslip.read_payslip(
-            "CCNL Metalmeccanico\nContratto Federmeccanica", entries
+        specific = _reading(
+            payslip, "CCNL Metalmeccanico\nContratto Federmeccanica", entries
         )
         assert specific["fields"]["ccnl"] == "metalmeccanico-federmeccanica"
 
@@ -433,3 +439,156 @@ def test_a_case_without_totals_is_incomplete_before_the_engine(
     }
     result = json.loads(payslip.compare_payslip(json.dumps(case)))
     assert result == {"error": "no_totals"}
+
+
+def test_a_value_below_its_label_is_read_by_column(payslip: types.ModuleType) -> None:
+    """Payroll software prints rows of labels and the values below them."""
+    reading = _read(payslip, "columns_commercio")
+    fields = reading["fields"]
+
+    assert {name: fields.get(name) for name in fields if name != "software"} == {
+        "ccnl": "commercio-confcommercio",
+        "level": "4",
+        "category": "impiegato",
+        "competence": "2026-02",
+        "part_time": "0.75",
+        "days_worked": "19",
+        "hours_worked": "102.00",
+        "seniority_months": "23",
+        "gross": "1459.43",
+        "inps_base": "1459.43",
+        "employee_contributions": "138.31",
+        "irpef_taxable": "1321.12",
+        "irpef": "82.40",
+        "net": "1239.00",
+    }
+    assert reading["missing"] == []
+    assert reading["sources"]["net"] == "NETTO IN BUSTA 1.239,00"
+
+
+def test_a_quantity_or_the_calendar_is_no_pay_item(payslip: types.ModuleType) -> None:
+    """32,000 hours of leave pay nothing; the sick days are dropped."""
+    reading = _read(payslip, "columns_commercio")
+
+    assert reading["elements"] == [{"code": "base_salary", "amount": "1337.81"}]
+    assert "sensitive_element" in reading["discarded"]
+
+
+def test_an_empty_column_never_takes_the_value_of_another(
+    payslip: types.ModuleType,
+) -> None:
+    """A label with nothing below it stays for the visitor."""
+    rows = "TOTALE COMPETENZE   NETTO IN BUSTA\n         1.459,43\nTFR   ALTRO\n"
+    reading = _reading(payslip, rows, _CATALOG)
+    assert reading["fields"]["gross"] == "1459.43"
+    assert "net" in reading["missing"]
+
+    empty = "NETTO IN BUSTA\nTOTALE COMPETENZE\n1.459,43\n"
+    reading = _reading(payslip, empty, _CATALOG)
+    assert "net" in reading["missing"]
+
+
+@pytest.mark.parametrize(
+    ("row", "level"),
+    [
+        ("OPERAIO EDILE 2° LIVELLO", "2"),
+        ("2^ livello", "2"),
+        ("Livello: 4S", "4S"),
+        ("Liv. C3 Impiegata", "C3"),
+        ("Livello IV", "IV"),
+        ("Livello ore settimanali", None),
+        ("Livello", None),
+        ("Livello 1.257,46", None),
+    ],
+)
+def test_the_level_is_never_a_word(
+    payslip: types.ModuleType, row: str, level: str | None
+) -> None:
+    """The number may stand before its label; ELLO and ORE are no levels."""
+    assert _reading(payslip, row, _CATALOG)["fields"].get("level") == level
+
+
+@pytest.mark.parametrize(
+    ("raw", "codes", "code"),
+    [
+        ("4", ["4", "4S"], "4"),
+        ("04", ["4", "5"], "4"),
+        ("4", ["III", "IV"], "IV"),
+        ("IV", ["3", "4"], "4"),
+        ("4SUPER", ["4", "4S"], "4S"),
+        ("QUADRO", ["1", "Q"], "Q"),
+        ("QUADRO", ["Q1", "Q2"], None),
+        ("9", ["1", "2"], None),
+    ],
+)
+def test_a_level_takes_the_code_of_its_ccnl(
+    payslip: types.ModuleType, raw: str, codes: list[str], code: str | None
+) -> None:
+    """Roman and arabic, a zero in front and words in full are one level."""
+    assert json.loads(payslip.match_level_json(raw, json.dumps(codes))) == code
+
+
+def test_the_words_of_a_pdf_become_rows_and_cells(payslip: types.ModuleType) -> None:
+    """Words a space apart are one cell; a false bold counts once."""
+    words = [
+        [1, 100.4, 30, 45, 8, "NETTO"],
+        [1, 100.0, 47, 53, 8, "IN"],
+        [1, 100.0, 55, 80, 8, "BUSTA"],
+        [1, 100.0, 55.2, 80.2, 8, "BUSTA"],
+        [1, 100.0, 10, 20, 8, "A"],
+        [1, 112.0, 60, 80, 8, "1.050"],
+        [1, 112.0, 80, 90, 8, ",00"],
+        [2, 100.0, 60, 80, 8, "9,00"],
+    ]
+    rows = payslip.rows_of_words([tuple(word) for word in words])
+
+    assert [[cell.text for cell in row.cells] for row in rows] == [
+        ["A", "NETTO IN BUSTA"],
+        ["1.050,00"],
+        ["9,00"],
+    ]
+    reading = json.loads(payslip.read_payslip_json(json.dumps(words), "[]"))
+    assert reading["fields"]["net"] == "1050.00"
+
+
+@pytest.mark.parametrize(
+    ("rows", "expected"),
+    [
+        ("Netto del mese 38,09-", {"net": "-38.09"}),
+        ("Accantonamento netto 14,20% Netto in busta 1.646,99", {"net": "1646.99"}),
+        ("Netto a pagare 1.500,0000", {"net": None}),
+    ],
+    ids=["minus-after", "percentage", "four-decimals"],
+)
+def test_an_amount_has_two_decimals_and_its_sign(
+    payslip: types.ModuleType, rows: str, expected: dict[str, str | None]
+) -> None:
+    """A rate or a percentage is no amount; a minus may follow the digits."""
+    fields = _reading(payslip, rows, _CATALOG)["fields"]
+    assert {name: fields.get(name) for name in expected} == expected
+
+
+def test_two_categories_or_a_blank_label_state_none(payslip: types.ModuleType) -> None:
+    """A heading that names every category or "mesi apprendistato" is no fact."""
+    text = "QUALIFICA OPERAIO IMPIEGATO QUADRO\nMESI APPRENDISTATO\n"
+    fields = _reading(payslip, text, _CATALOG)["fields"]
+    assert "category" not in fields
+    assert "contract" not in fields
+
+
+def test_104_in_an_amount_is_no_health_data(payslip: types.ModuleType) -> None:
+    """104,20 is an amount; the permits of L. 104 are dropped."""
+    text = "Straordinari 104,20\nPermessi L.104 80,00\nPermessi L. 104/92 1.104,00\n"
+    reading = _reading(payslip, text, _CATALOG)
+    assert reading["elements"] == [{"code": "overtime", "amount": "104.20"}]
+
+
+def test_an_abbreviated_ccnl_is_recognised(payslip: types.ModuleType) -> None:
+    """STUDI PROF. names the professional studios, not the driving schools."""
+    catalog = [
+        {"id": "autoscuole", "name": "autoscuole, scuole nautiche e studi"},
+        {"id": "studi-professionali", "name": "studi e attività professionali"},
+        {"id": "ced", "name": "CED, professioni digitali"},
+    ]
+    text = "CONTRATTO DI LAVORO\nSTUDI PROF. 5gg settimanali\n"
+    assert _reading(payslip, text, catalog)["fields"]["ccnl"] == "studi-professionali"

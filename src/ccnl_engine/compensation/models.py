@@ -27,6 +27,7 @@ from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
 from ccnl_engine.compensation.season_end.models import SeasonEndBonus
 from ccnl_engine.compensation.seasonal.models import SeasonalSupplement
 from ccnl_engine.compensation.service_percentage.models import ServicePercentage
+from ccnl_engine.compensation.task.models import TaskAllowances
 from ccnl_engine.compensation.una_tantum.models import UnaTantum
 from ccnl_engine.compensation.welfare.models import WelfareCredit
 from ccnl_engine.contribution.fpls.models import FplsDiscontinuousWorkers
@@ -101,13 +102,11 @@ class CCNLParameters(BaseModel):
     element is owed on, noticed when the employer states no share of it.
     ``site_meal_codes``: the allowances that are the indennità sostitutiva di
     mensa of a site worker, exempt up to a daily cap (TUIR art. 51 c. 2 lett. c).
-    ``cassa_edile_inps_base_share``: the share of the sums paid to the Cassa
-    Edile other than the accrual that enters the INPS base (L. 153/1969
-    art. 12 c. 6: 15%), on the provincial fund rates and the caller's
-    ``BilateralFundEvent``, the worker's sums leaving the base in full;
-    ``None`` for a CCNL without a Cassa Edile.
-    ``welfare_credit``: the welfare the employer makes available each year,
-    noticed in January (Autoscuole art. 51).
+    ``cassa_edile_inps_base_share``: the share of the sums paid to the Cassa Edile
+    other than the accrual in the INPS base (L. 153/1969 art. 12 c. 6: 15%), on the
+    provincial fund rates and ``BilateralFundEvent``; ``None`` without a Cassa Edile.
+    ``welfare_credit``: yearly welfare, noticed in January (Autoscuole art. 51).
+    ``task_allowances``: tasks paid by the units of a building (Portieri art. 115).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -156,6 +155,7 @@ class CCNLParameters(BaseModel):
     renewals: tuple[RenewalAgreement, ...] = ()
     health_funds: tuple[ContractualFund, ...] = ()
     una_tantum: tuple[UnaTantum, ...] = ()
+    task_allowances: TaskAllowances | None = None
     welfare_credit: WelfareCredit | None = None
     equalisation_element: EqualisationElement | None = None
     equalisation_elements: tuple[EqualisationElement, ...] = ()
