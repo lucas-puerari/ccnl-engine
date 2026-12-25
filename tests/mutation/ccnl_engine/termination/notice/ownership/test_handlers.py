@@ -10,11 +10,13 @@ import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.events import NoticeIndemnityEvent, TerminationTFREvent
 from ccnl_engine.inputs import TerminationCause, WorkerCategory
 from ccnl_engine.ledger.models import AccountKind
+from ccnl_engine.termination.notice.ownership import handlers
 from ccnl_engine.termination.notice.ownership.models import OwnershipChange
 from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
 
@@ -88,6 +90,39 @@ def test_the_change_does_not_follow_the_act() -> None:
     assert refused.value.field == "NoticeIndemnityEvent.ownership_changed_on"
     with pytest.raises(InvalidInputError):
         NoticeIndemnityEvent(_ACT, ownership_changed_on="2026")  # type: ignore[arg-type]
+
+
+def test_the_fact_the_band_misses_is_asked(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The issue is given back as it is, for a dismissal, and nothing is paid."""
+    asked: list[TerminationCause] = []
+    issue = CalculationIssue(
+        "a_fact",
+        "state the fact",
+        CalculationStatus.PROVISIONAL,
+        cause=IssueCause.CONDITION,
+        blocks=False,
+    )
+
+    def unstated(_: object, cause: TerminationCause) -> EventEffect:
+        asked.append(cause)
+        return EventEffect(issues=[issue])
+
+    monkeypatch.setattr(handlers, "_unstated", unstated)
+    month = run(_EVENT)
+
+    assert set(asked) == {TerminationCause.DISMISSAL}
+    assert "a_fact" in {i.code for i in month.issues}
+    assert _REASON not in {d.reason_code for d in month.decisions}
+
+
+def test_a_level_without_a_band_follows_the_ordinary_rules(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """No notice of a dismissal to take the third of."""
+    monkeypatch.setattr(handlers, "service_band", lambda *_: (None, None))
+    month = run(_EVENT)
+
+    assert _REASON not in {d.reason_code for d in month.decisions}
 
 
 @pytest.mark.parametrize("wrong", [{"within_days": 0}, {"divisor": 0}])
