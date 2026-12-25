@@ -57,6 +57,7 @@ if TYPE_CHECKING:
         MothersExemption,
     )
     from ccnl_engine.employment.category.models import WorkerCategory
+    from ccnl_engine.employment.duties.inputs import HigherDuties
     from ccnl_engine.employment.lodging.inputs import ServiceLodging
     from ccnl_engine.event.facade import WorkEvent
     from ccnl_engine.extra_month.days import PlanAccrualDays
@@ -83,7 +84,8 @@ class PeriodCalculationRequest:
             and is propagated to every ledger entry and pay item.
         ccnl_id: Slug (``metalmeccanico-federmeccanica``) or CNEL code (``E042``).
         level_code: Contractual level code, e.g. ``C3``.
-        level_started_on: Date the worker entered the level, if known.
+        level_started_on: Date the worker entered the level, if known;
+            ``higher_duties`` his periods on the duties of a higher one.
         opening_state: State entering this period, with the history of the
             employment: :meth:`PeriodState.zero` only for the first run of an
             employment whose start is stated, ``close_tax_year`` for the first
@@ -125,8 +127,8 @@ class PeriodCalculationRequest:
         commission: Fixed part and averages of a worker paid by commission;
             ``agreed_diaria_*``, ``service_percentage_*``, ``holidays_as_permit``:
             PeriodFacts.
-        category: Worker category; ``None`` takes the one the level fixes, which it
-            must match; required when the seniority of the level differs by category.
+        category: Worker category declared on the employment; ``None`` takes the one
+            the level fixes.  Required when the level's increments differ by it.
         withholding_schedule: Withholding slots of the tax year, one per payment, used
             by the IRPEF projection and conguaglio.  A year or tax-year plan passes the
             schedule of its payments.  ``None`` builds it from the payments closed,
@@ -144,8 +146,7 @@ class PeriodCalculationRequest:
             as extra-month earnings; ``None`` derives them
             (:mod:`~ccnl_engine.extra_month.liquidation.services`).
         sector: Private or public sector, ``None`` unknown; read by one-sector regimes.
-        prior_year: Prior-year income and written waivers, read by every
-            preferential tax regime.
+        prior_year: Prior-year income and written waivers, for the tax regimes.
         current_year: Income of the tax year beyond this employment (family
             deductions, somma esente); ``None`` unknown.  When its tax year is the
             run's competence year, its INPS base of other employments is stated in
@@ -159,8 +160,7 @@ class PeriodCalculationRequest:
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
         una_tantum_reduced_months: Full-time months of an una tantum period lost.
         elastic_clause_allowance: Yearly allowance in place of clause premiums.
-        prior_extra_month_amount: Extra monthly pay already received beyond
-            the thirteenth at entry, merit bonuses out; zero none, ``None`` unknown.
+        prior_extra_month_amount: Extra monthly pay at entry; ``Employment``.
         erc_amount: Annual ERC of the CCNL grafici editoriali, if known;
             ``public_end_of_service`` the regime of a public employee.
         union_dues_from: First month of the union delegation, of ``union_dues_amount``.
@@ -202,6 +202,7 @@ class PeriodCalculationRequest:
     weekly_rest_day: Weekday = Weekday.SUNDAY
     employment_period: EmploymentPeriod | None = None
     level_started_on: date | None = None
+    higher_duties: tuple[HigherDuties, ...] = ()
     seniority: SeniorityFact | None = None
     roles: frozenset[str] | None = None
     fund_opt_ins: frozenset[str] | None = None

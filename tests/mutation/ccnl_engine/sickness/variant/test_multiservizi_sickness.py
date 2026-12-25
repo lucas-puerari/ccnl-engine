@@ -80,7 +80,7 @@ def test_four_day_episode_by_category(
     ("category", "last_full", "first_half", "last_half"),
     [
         (WorkerCategory.OPERAIO, 180, 181, 270),
-        (WorkerCategory.IMPIEGATO, 150, 151, 360),
+        (WorkerCategory.IMPIEGATO, 150, 151, 365),
     ],
 )
 def test_episode_band_boundaries(
@@ -88,12 +88,12 @@ def test_episode_band_boundaries(
 ) -> None:
     """A EUR 100 gross daily quota: full = EUR 100, half = EUR 50.
 
-    The rolling 36-month window keeps the job for 360 days independently
+    The rolling 36-month window keeps the job for 365 days independently
     of the end of the operai integration at day 270.
     """
     rules = _rules(category)
     first = date(2026, 1, 1)
-    episode = SicknessEpisode("ill", first, first + timedelta(days=360))
+    episode = SicknessEpisode("ill", first, first + timedelta(days=365))
     for index, rate in (
         (last_full, 1),
         (first_half, Decimal("0.5")),
@@ -108,21 +108,32 @@ def test_episode_band_boundaries(
     assert segments[0].worker_rate == 0
     if category is WorkerCategory.OPERAIO:
         assert segments[0].kind is not SickDayKind.BEYOND_COMPORTO
-        last_day = first + timedelta(days=359)
+        last_day = first + timedelta(days=364)
         assert (
             classify_days(episode, (last_day, last_day), SicknessHistory(), rules)[
                 0
             ].kind
             is not SickDayKind.BEYOND_COMPORTO
         )
-    beyond_day = first + timedelta(days=360)
+    beyond_day = first + timedelta(days=365)
     assert (
         classify_days(episode, (beyond_day, beyond_day), SicknessHistory(), rules)[
             0
         ].kind
         is SickDayKind.BEYOND_COMPORTO
     )
-    assert rules.ccnl.comporto_windows[0].comporto_days == 360
+    assert rules.ccnl.comporto_windows[0].comporto_days == 365
+
+
+def test_the_quadri_have_the_rule_of_the_impiegati() -> None:
+    """Art. 10, Quadri, point 7: the rule itself, with its own source."""
+    quadro = _rules(WorkerCategory.QUADRO).ccnl
+    impiegato = _rules(WorkerCategory.IMPIEGATO).ccnl
+    source = {"provenance": impiegato.provenance}
+    assert quadro.model_copy(update=source) == impiegato
+    assert quadro.provenance is not None
+    assert quadro.provenance.location is not None
+    assert quadro.provenance.location.page == "20"
 
 
 def test_the_operai_band_past_day_180_is_of_the_gross_pay() -> None:

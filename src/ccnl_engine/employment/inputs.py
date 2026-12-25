@@ -22,6 +22,7 @@ from ccnl_engine.contribution.exemption.inputs import (
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.category.models import WorkerCategory, stated_category
 from ccnl_engine.employment.contract.types import Contract, Permanent, _role
+from ccnl_engine.employment.duties.inputs import HigherDuties, check_higher_duties
 from ccnl_engine.employment.fact.inputs import (
     FEATURE,
     PublicEndOfService,
@@ -83,6 +84,7 @@ class Employment:
             also holds the role ``quadro``, which raises with any other one.
         employment_period: Start and optional end; ``None`` gives a year full ratei.
         level_started_on: Entry date for time-limited levels (Confetra 6J).
+        higher_duties: Periods on the duties of a higher level, in date order.
         weekly_hours: Contracted weekly hours, required for domestic CCNLs (INPS
             bracket); below ``full_time_weekly_hours`` it scales the pay.
         full_time_weekly_hours: Full-time weekly hours, at least ``weekly_hours``.
@@ -177,6 +179,7 @@ class Employment:
     category: WorkerCategory | None = None
     employment_period: EmploymentPeriod | None = None
     level_started_on: date | None = None
+    higher_duties: tuple[HigherDuties, ...] = ()
     weekly_hours: WeeklyHours | SharedWeeklyHours | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None
@@ -249,6 +252,8 @@ class Employment:
         object.__setattr__(self, "weekly_rest_day", rest)
         check_week_days(self.full_time_week_days)
         object.__setattr__(self, "rota", check_rota(self.rota))
+        duties = check_higher_duties(self.higher_duties)
+        object.__setattr__(self, "higher_duties", duties)
         elements = check_individual_elements(
             self.individual_elements, "Employment.individual_elements"
         )

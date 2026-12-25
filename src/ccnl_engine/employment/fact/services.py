@@ -27,6 +27,7 @@ from ccnl_engine.absence.named.rules import leave_seniority_issue
 from ccnl_engine.agreement.cohort.rules import cohort_issue
 from ccnl_engine.apprenticeship.completion import benefit_hire_issue
 from ccnl_engine.apprenticeship.valuation.rules import valuation_issue
+from ccnl_engine.compensation.duties.services import duties_issues
 from ccnl_engine.compensation.entry.step.rules import chain_entry, hired_within_wait
 from ccnl_engine.compensation.equalisation.issues import equalisation_issues
 from ccnl_engine.compensation.legacy_section.services import section_issues
@@ -206,9 +207,8 @@ def full_time_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the missing-fact issue of contracted hours without a full time.
 
     Returns:
-        An incomplete issue naming ``full_time_weekly_hours`` when the
-        weekly hours are stated and the full time is not, else ``None``;
-        never on a flat-pay regime, whose pay does not depend on it.
+        An incomplete issue naming ``full_time_weekly_hours`` when only the
+        weekly hours are stated, else ``None``; never on a flat-pay regime.
     """
     request = ctx.request
     hours = request.weekly_hours
@@ -273,6 +273,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         roles_issue(ctx),
         uncommon_role_issue(ctx),
         *passage_issues(ctx),
+        *duties_issues(ctx),
         *piecework_issues(ctx),
         *presence_issues(ctx),
         provincial_issue(ctx),

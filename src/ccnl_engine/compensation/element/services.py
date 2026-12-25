@@ -187,7 +187,7 @@ def _resolve_chain(
             seniority is not None
             and seniority.promotion is not None
             and seniority_months is not None
-            and _reprices_on_promotion(ccnl)
+            and _reprices_on_promotion(ccnl, worker_category)
             and eligible_for_seniority
         ):
             promotion = seniority.promotion
