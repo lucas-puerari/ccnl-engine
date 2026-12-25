@@ -35,6 +35,7 @@ from ccnl_engine.absence.month.rules import (
     shares,
     span_days,
 )
+from ccnl_engine.absence.part_time.hours.rules import days_worked, hours_notices
 from ccnl_engine.absence.policies import paid_share_of, resolve_absence
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.types import present
@@ -44,6 +45,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.absence.insured.services import InsuredTerms
+    from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["insured_in_room", "month_room", "rest_deductions"]
@@ -104,15 +106,20 @@ def month_room(
     }
     taken: set[date] = set()
     left: Decimal | int = payable(month - held - absent, quota.method, week)
+    of_month: Decimal | int = payable(month, quota.method, week)
     if quota.method is DailyDivisorMethod.BY_HOURLY:
+        hours = present(quota.daily_hours) * terms.day_share
         taken = {day for e in derived.values() for day in e.days}
-        full = payable(month - held - (absent - taken), quota.method, week)
-        left = hours_left(full, derived.values(), present(quota.daily_hours))
-    of_month = payable(month, quota.method, week)
+        rest = month - held - (absent - taken)
+        full = days_worked(rest, terms, quota.method, hours)
+        left = hours_left(full, derived.values(), hours)
+        of_month = days_worked(month, terms, quota.method, hours)
     paid = paid_quotas(left, per_day=quota_per_absent_day(terms))
     out = days_out(terms, quota.method)
-    limit = deduction_limit(pay, day_quota(insured.pay, terms), paid, of_month, out)
-    if stretches:
+    by_hours = quota.method is DailyDivisorMethod.BY_HOURLY and terms.hours_changes
+    a_day = stretches[-1].quota if stretches else day_quota(insured.pay)
+    limit = deduction_limit(pay, a_day, paid, of_month, out)
+    if stretches and not by_hours:
         days = [day for day in month if payable((day,), quota.method, week)]
         gone = tuple(day for day in days if day in held | absent | taken)
         there = tuple(day for day in days if day not in held | absent)
@@ -176,6 +183,7 @@ def rest_deductions(
     derived = _derived(events)
     if not derived:
         return {}
+    notices: dict[int, CalculationIssue] = {}
     if room.covered:
         weights = tuple(Decimal(len(event.days)) for event in derived.values())
     else:
@@ -183,8 +191,13 @@ def rest_deductions(
             money(resolve_absence(e, own).amount * (1 - paid_share_of(e, own)))
             for e, own in ((e, on_its_days(e)) for e in derived.values())
         )
-        if sum(weights, _ZERO) <= room.left:
-            return {}
+        total = sum(weights, _ZERO)
+        notices = hours_notices(derived, terms, room.taken + total, room.pay)
+        if total <= room.left:
+            return {
+                i: MonthDeduction(None, False, room.pay, room.days_left, notice=notice)
+                for i, notice in notices.items()
+            }
     counted = replace(terms, holiday_paid=True)
 
     def part_of(value: Decimal) -> tuple[Decimal, ...]:
@@ -204,6 +217,7 @@ def rest_deductions(
             room.days_left,
             in_kind=kind,
             outside_tfr=outside,
+            notice=notices.get(i),
             rest=True,
         )
         for i, (cash, kind, outside) in zip(derived, parts, strict=True)

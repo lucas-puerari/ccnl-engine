@@ -409,6 +409,7 @@
     "accrual_rule": {
       "min_days": 15,
       "comparison": "at_least",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -433,7 +434,8 @@
           "verified_at": "2026-10-13T07:21:14Z",
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
-        }
+        },
+        "transformation": "Art. 142 (PDF p. 74): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi in cui non sia stata corrisposta dal datore di lavoro la retribuzione per una delle cause previste dal presente contratto', the maternity, the paternity and the parental leave kept in; art. 143: 'in tutti gli altri casi valgono le disposizioni del precedente articolo'. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. A month keeps its twelfth with fifteen days paid or more (art. 130)."
       }
     },
     "thirteenth_payment_day": {
@@ -2711,7 +2713,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "9f72362b83129f33365b2c5a3dc4371df7023cc770ee0d99e6bd743e9bd6d2dc",
+    "source_hash": "e4610a861eed943408c268444ae1e60ea280432ef03689ece8c54429a21550d1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3367,6 +3369,7 @@
               "transformation": "The hires within the term of the contract, from 16 February 2024 to 15 February 2027 (Validità del contratto, p. 1: 'ha durata triennale dal 16 febbraio 2024 fino al 15 febbraio 2027'), read as the workers the clause limits. Nothing before the twelfth month, 50% from the twelfth month after the hire, 75% from the twenty-fourth to the thirty-sixth, 100% after: the months counted are those the engine completes at the end of a month (11 completed months at the end of the twelfth), so the steps are 0, 11, 23 and 36. The 50/75/100% of the contratto di reimpiego (c.4) is not modelled. Art. 91 c.4 (p. 47): 'Con riferimento ai lavoratori assunti con contratto di reimpiego di cui al Titolo XII art. 56 del presente CCNL, i permessi di cui alle lettere A e B saranno maturati nella misura del 50% a partire dal sesto mese successivo all’assunzione e nella misura del 75% a partire dal dodicesimo mese dalla data di assunzione fino al diciottesimo mese; nella misura del 100% per i mesi successivi': entry_ramp for a worker on the entry pay of art. 56 (Permanent.entry_pay), steps 0, 5, 11, 18 completed months as the ramp of c.3 reads them, nothing before the sixth month."
             }
           },
+          "unpaid_days_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3392,7 +3395,7 @@
               "verification_status": "verified",
               "review_id": "2026-10-31-ai-leave-accrual"
             },
-            "transformation": "40 hours: the reduction of the week of five days (lett. A, Monday to Friday), the schedule the file assumes for the 22 days of ferie (Art. 99); the six-day week of lett. B has 66 hours (week_days_annual_days). A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 130 (PDF p. 68): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiore o uguali a 15 (quindici) giorni.' The clause of the permits (art. 91 c. 6, PDF p. 47) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the text of 10 April 2026 (PDF pp. 90 and 120, sha256 35cc1ec4...) has the same two clauses. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
+            "transformation": "40 hours: the reduction of the week of five days (lett. A, Monday to Friday), the schedule the file assumes for the 22 days of ferie (Art. 99); the six-day week of lett. B has 66 hours (week_days_annual_days). A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 130 (PDF p. 68): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiore o uguali a 15 (quindici) giorni.' The clause of the permits (art. 91 c. 6, PDF p. 47) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the text of 10 April 2026 (PDF pp. 90 and 120, sha256 35cc1ec4...) has the same two clauses. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Every day without any pay is out, a strike too, whatever the caller states of the other institutes (suspends_accrual); a day worked in part is worked, and an absence the CCNL pays in part, a sickness and an injury keep a right to pay and stay in. READING: the words reach also the days the INPS or the INAIL pays in place of the employer; those of maternity, parental leave, sickness and injury stay in (the table of the parental leave, PDF p. 59, counts it for 'ferie, permessi'; the general criterion for the others)."
           },
           "entry_ramp": [
             {
@@ -5770,6 +5773,108 @@
           "Silent or ambiguous for it, and declared readings of the file: the premium of the work on the weekly rest day (30%, art. 97 F), the ratei inside the INPS indemnity of maternity (art. 113), the payslips that withhold the union dues (art. 10), the scatti in the hour of the intermittent worker (art. 58), a month of permits served in part (arts. 91 and 130), the day the ramp of the permits moves (art. 91).",
           "It finds no allowance for who handles cash: the CCNL has none.",
           "The printed totals for the staff of Confedertecnica are above the sum of their parts by 0.06 at level 2 and 0.10 at level 3S from March 2024 to November 2026, and equal to it from December 2026: the file pays the parts."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-studi-professionali-confprofessioni-permits-unpaid-absence",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The paid permits in a period without pay: art. 91 c. 6 (2024 text, PDF p. 47, page image; the text of 10 April 2026, p. 90, has the same words) and art. 98.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
+            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+          },
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "The note already read the days without pay as not served, but the run took them out only when the caller stated that they suspend the accrual: a month of unpaid leave of April 2026 still matured 3.33 hours. It now matures none; one day or a week keep the month, which has fifteen days or more left (art. 130).",
+          "Unchanged: the 32 hours of art. 98 have no such clause ('i permessi di cui al presente articolo' are those of art. 91)."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-studi-professionali-confprofessioni-permits-unpaid-absence-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 91, 98, 101 and 130 and the table of the parental leave (2024 text, PDF pp. 47, 51, 59, 68), on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-studi-professionali-confprofessioni-permits-unpaid-absence"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
+            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+          },
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "Confirmed: 40 hours a year on five days; nothing in a month without pay nor with fourteen days left; the whole twelfth with fifteen, by art. 130; the parental leave counts for the permits.",
+          "OPEN: the stricter reading of 'per ogni mese intero' would lose the twelfth for one hour; the reader too prefers art. 130. The pages do not say whether the employer owes the pay of a maternity leave or of a sickness; the file keeps the permits in both."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-studi-professionali-confprofessioni-unpaid-periods",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th and the 14th in the periods without pay: Arts. 142, 143 and 130 (2024 text, PDF pp. 68 and 74).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
+            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 14th from 1,595.42 to 1,462.47, 13th from 1,614.12 to 1,479.61; fifteen days paid keep the twelfth. Before, the caller had to state the suspension."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-studi-professionali-confprofessioni-unpaid-periods-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 130, 142 and 143 (2024 text, PDF pp. 68 and 74), on the text of the pages with nine cases, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-studi-professionali-confprofessioni-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
+            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths for a month without pay and for a leave from the 1st to the 16th; nothing lost with fifteen days or more paid; the parental leave stays in; the 14th follows 'in tutti gli altri casi'; the words decide, not a choice of the parties.",
+          "OPEN: the reader sees two other measures, less supported: a twelfth lost from fifteen days absent, or a share of the days of the month.",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay."
         ]
       }
     ],

@@ -818,6 +818,59 @@
       "remediation": "Recheck the linked test against arts. 93 and 94 when the text changes"
     },
     {
+      "id": "leave_permits_after_day_180_of_injury",
+      "institute": "leave",
+      "variant": "permits_after_day_180_of_injury",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 193"
+      },
+      "discriminant": "permits_after_day_180_of_injury",
+      "rule": "work_rules.insured_absence.injury.extra_months_until",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_commercio_long_injury_permits_text.py::test_no_permit_is_left_to_pay",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_long_injury_permits_text.py::test_the_operatori_di_vendita_keep_theirs",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_long_injury_permits_text.py::test_the_permits_stop_after_day_180[fifteen-days]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_long_injury_permits_text.py::test_the_permits_stop_after_day_180[fourteen-days]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_long_injury_permits_text.py::test_the_permits_stop_after_day_180[july]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_long_injury_permits_text.py::test_the_permits_stop_after_day_180[june]"
+      ],
+      "remediation": "The ferie of the law and the TFR go on: maintainer criterion. Recheck the linked tests against art. 193 (2026 text, PDF p. 211) when the text changes"
+    },
+    {
+      "id": "leave_unpaid_absence",
+      "institute": "leave",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 161; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 6 (PDF pp. 187, 495)"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_a_month_without_pay_leaves_no_hours_to_pay",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[half-4]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[half-OV1]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[hour-4]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[hour-OV1]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[month-4]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[month-OV1]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[parental-4]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[parental-OV1]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[strike-4]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[strike-OV1]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[to-the-16th-4]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[to-the-16th-OV1]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[week-4]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[week-OV1]"
+      ],
+      "remediation": "The days the INPS or the INAIL pays stay in: our reading, in the note of the rule. KNOWN LIMIT: art. 202 keeps the permits in a parental leave from 1 March 2026, the engine in January and February 2026 too. Recheck the linked tests against art. 161 when the text changes"
+    },
+    {
       "id": "maternity_leave_all",
       "institute": "maternity_leave",
       "variant": "all",
@@ -1969,6 +2022,25 @@
         "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr"
       ],
       "remediation": "Recheck the linked test against art. 253 when the text changes"
+    },
+    {
+      "id": "thirteenth_month_unpaid_periods",
+      "institute": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 224; Art. 225"
+      },
+      "discriminant": "unpaid_periods",
+      "rule": "parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_calendar_unpaid_periods_text.py::test_a_month_with_fewer_than_fifteen_days_paid_is_lost[commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/extra_month/test_calendar_unpaid_periods_text.py::test_a_month_with_fewer_than_fifteen_days_paid_is_lost[operatori-di-vendita]",
+        "tests/knowledge/ccnl_engine/extra_month/test_calendar_unpaid_periods_text.py::test_fifteen_days_left_in_two_months[commercio-confcommercio]"
+      ],
+      "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause when the text changes"
     },
     {
       "id": "travel_allowance_agenti_immobiliari",

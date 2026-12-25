@@ -12,10 +12,12 @@ from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.fund.health.models import cassa_edile_share
 from ccnl_engine.fund.health.probation.rules import arrears_months
+from ccnl_engine.variable_pay.piecework.element.rules import with_contractual_profit
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.fund.health.models import ContractualFund
     from ccnl_engine.fund.health.services import FundOutcome
     from ccnl_engine.period.context.services import RunContext
@@ -78,10 +80,10 @@ def fund_rate_base(ctx: RunContext, fund: ContractualFund, *, ratei: bool) -> De
     """Return the pay a rate of ``fund`` is read on.
 
     ``minimum``: the paid minimo and the allowances the fund names in
-    ``rate_allowances``, with the ratei of the extra months a termination
-    settles for the shares (``ratei``) of a fund due on them, on at least
-    ``minimum_hours`` of a worker paid by the hour.  ``monthly_pay``: the
-    whole cash pay of the run,
+    ``rate_allowances`` (and the ``rate_individual`` elements), with the
+    ratei of the extra months a termination settles for the shares
+    (``ratei``) of a fund due on them, on at least ``minimum_hours`` of a
+    worker paid by the hour.  ``monthly_pay``: the whole cash pay of the run,
     seniority, every cash allowance and the percentages a worker paid by
     the hour earns on the hours (Operai agricoli art. 7: EBAN on the
     "retribuzione imponibile ai fini previdenziali", which holds the terzo
@@ -99,8 +101,7 @@ def fund_rate_base(ctx: RunContext, fund: ContractualFund, *, ratei: bool) -> De
         return chain.base + chain.seniority + chain.allowances_total + hourly
     if fund.rate_base == "listed_pay":
         return _listed_pay(ctx, fund)
-    named = (v for a, v in chain.allowances if a.code in fund.rate_allowances)
-    base = chain.base + sum(named, Decimal(0))
+    base = chain.base + _counted(ctx, fund, chain)
     if ratei and fund.extra_months:
         base += base * _settled_ratei(ctx)
     floor, basis = fund.minimum_hours, ctx.proration.hourly
@@ -109,6 +110,30 @@ def fund_rate_base(ctx: RunContext, fund: ContractualFund, *, ratei: bool) -> De
     if basis.hours + (basis.holiday_hours or Decimal(0)) >= floor:
         return base
     return _hourly_base(ctx, fund) * floor
+
+
+def _counted(ctx: RunContext, fund: ContractualFund, chain: MonthlyPayChain) -> Decimal:
+    """Return the allowances of ``chain`` a rate of ``fund`` is read on.
+
+    Returns:
+        Those the fund names and, when it reads the paga base di fatto, the
+        individual elements, a piecework profit up to the least of the CCNL.
+    """
+    if fund.rate_individual:
+        contract = ctx.contract
+        chain = with_contractual_profit(
+            chain,
+            contract.ccnl,
+            contract.level.code,
+            ctx.request.roles,
+            contract.tctx.competence,
+        )
+    counted = (
+        value
+        for a, value in chain.allowances
+        if a.code in fund.rate_allowances or (fund.rate_individual and a.individual)
+    )
+    return sum(counted, Decimal(0))
 
 
 def _settled_ratei(ctx: RunContext) -> Decimal:
@@ -147,9 +172,7 @@ def _hourly_base(ctx: RunContext, fund: ContractualFund) -> Decimal:
     """
     day = ctx.contract.tctx.competence
     full, codes = ctx.full_time_chain, fund.rate_allowances
-    monthly = full.base + sum(
-        (v for a, v in full.allowances if a.code in codes), Decimal(0)
-    )
+    monthly = full.base + _counted(ctx, fund, full)
     divisor = ctx.contract.ccnl.parameters.hourly_divisor.value_at(day)
     return monthly / divisor + hourly_elements(full, day, lambda a: a.code in codes)
 

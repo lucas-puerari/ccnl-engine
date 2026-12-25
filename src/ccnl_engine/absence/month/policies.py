@@ -16,8 +16,6 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.types import present
-from ccnl_engine.working_time.hourly.components import SENIORITY
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Mapping
@@ -34,61 +32,28 @@ __all__ = [
     "days_out",
     "five_day_notice",
     "hours_left",
-    "quota_pay",
 ]
 
 #: Notice of a week stated as five days to a CCNL that divides by 26.
 FIVE_DAY_WEEK = "absence_week_of_five_twenty_sixths"
 
 
-def day_quota(
-    base: HourlyBase,
-    rules: AbsenceRules,
-    terms: HourlyTerms,
-    day: date,
-    *,
-    in_days: bool,
-) -> Decimal:
+def day_quota(base: HourlyBase, rules: AbsenceRules, day: date) -> Decimal:
     """Return the pay of one payable day the limit leaves to a day worked.
 
     Args:
         base: The pay a day of absence divides
             (:func:`~ccnl_engine.absence.policies.day_base`).
         rules: The verified absence rule of the CCNL.
-        terms: The hourly terms of the run.
         day: A day of the month.
-        in_days: Whether an absence of the month is stated in working days.
 
     Returns:
-        The daily quota, ``daily_hours`` at the hourly one for a CCNL that
-        deducts by the hour; zero, so that the pay alone limits the absences,
-        for a part-timer there, or whose absences are all stated in hours.
+        The daily quota of a CCNL that deducts by the day.
     """
     method = rules.daily_divisor_method
-    by_hour = method is DailyDivisorMethod.BY_HOURLY
-    if terms.part_time and (by_hour or not in_days):
-        return Decimal(0)
-    if by_hour:
-        return base.monthly / base.divisor * present(rules.daily_hours)
     if method is DailyDivisorMethod.BY_MONTH_HOURS:
         return base.monthly / month_working_days(day)
     return base.monthly / DAILY_DIVISORS[method]
-
-
-def quota_pay(quota: AbsenceQuota, terms: HourlyTerms) -> Decimal:
-    """Return the pay of the run the quotas of the CCNL divide.
-
-    The quota base can leave out an allowance the month pays (Logistica
-    maneggio denaro), which then pays no day worked, or count a benefit in
-    kind (the board of a live-in domestic worker), which is no cash.
-
-    Returns:
-        The elements of the quota base in the pay chain of the run.
-    """
-    chain = present(terms.pay_chain)
-    codes = {code for code, _ in quota.base.components}
-    paid = sum((v for a, v in chain.allowances if a.code in codes), chain.base)
-    return paid + (chain.seniority if SENIORITY in codes else Decimal(0))
 
 
 def days_out(terms: HourlyTerms, method: DailyDivisorMethod) -> int:
@@ -112,7 +77,9 @@ def days_out(terms: HourlyTerms, method: DailyDivisorMethod) -> int:
     return int(month_working_days(first)) - payable_days(method, first, last)
 
 
-def hours_left(days: int, absences: Iterable[AbsenceEvent], hours: Decimal) -> Decimal:
+def hours_left(
+    days: Decimal | int, absences: Iterable[AbsenceEvent], hours: Decimal
+) -> Decimal:
     """Return the days worked in a month whose absences are stated in hours.
 
     Args:

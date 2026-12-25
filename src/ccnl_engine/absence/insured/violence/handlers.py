@@ -11,9 +11,10 @@ the days covered by figurative contributions).  The deducted days keep the
 TFR base, and the leave counts for the seniority, the ferie, the 13th and
 the TFR (art. 24 c. 4): the days do not suspend the accruals.  The days a
 CCNL adds after the statutory 90 are the employer's, paid back at its rate
-of the deduction (``absence_integration_item``: ordinary pay).  The pay share
+of the deduction (``absence_integration_item``: ordinary pay); under
+``no_accrual`` the TFR base loses them.  The pay share
 of an agreed diaria is a line of its own, the employer's on every day; whole, it
-enters the TFR base, as the fixed pay of the days does.
+enters the TFR base, as the fixed pay of the days that accrue does.
 
 The daily base holds the daily share of the extra months of the CCNL, as
 the maternity base of art. 23 c. 2 does, while the employer still pays the
@@ -156,10 +157,14 @@ def _handle_gender_violence_leave(
         ),
         ctx,
     )
+    accrues = rules is None or not rules.no_accrual
     normal = replace(terms.pay, agreed_share=terms.pay.tfr_share)
     effect.tfr_delta += money(
-        agreed_pay(shares, hours, normal, monthly_hours, Decimal(1))
+        agreed_pay(shares, hours, normal, monthly_hours, Decimal(accrues))
     )
+    if not accrues:
+        lost = _employer_pay(shares, event, terms.pay, ctx, Decimal(1))
+        effect.tfr_delta -= money(lost * (1 - terms.pay.outside_tfr))
     pay = InsuredPay(
         units + hour_units, deduction + hourly, indemnity, len(shares), own + diaria
     )

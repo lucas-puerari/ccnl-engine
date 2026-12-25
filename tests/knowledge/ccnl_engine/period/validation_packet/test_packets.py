@@ -57,6 +57,7 @@ _PILOTS = (
     "aziende-termali-federterme",
     "metalmeccanico-confapi",
     "studi-professionali-confprofessioni",
+    "pulizia-artigianato-confartigianato",
     "terziario-confesercenti",
     "lavoro-domestico-convivente",
     "lavoro-domestico-convivente-orario-ridotto",
@@ -93,6 +94,7 @@ _DOMESTIC = tuple(c for c in _PILOTS if c.startswith("lavoro-domestico"))
 _PROVIDED = {
     **{f"{ccnl}_ordinary_month": tuple(READER_OF) for ccnl in _DOMESTIC},
     **{name: tuple(READER_OF) for name in _EXTRA if _CATERING in name},
+    "pulizia-artigianato-confartigianato_ordinary_month": tuple(READER_OF),
     "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
     "autoscuole-unasca_ordinary_month_own_table": (
         "base_salary",

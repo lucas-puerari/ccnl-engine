@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.absence.paid import AbsenceReason
 from ccnl_engine.absence.policies import absence_decision, resolve_absence
 from ccnl_engine.absence.tfr.rules import tfr_beside_deduction
 from ccnl_engine.catalog.loaders import load_ccnl
@@ -317,3 +318,37 @@ def test_a_benefit_in_kind_stays_out_of_a_base_of_its_own() -> None:
     ccnl = _with_base((), HourlyBaseMethod.GROSS_INCL_ALLOWANCES)
 
     assert resolve_absence(_absence(2), _housed(ccnl, _BOARD)).amount == Decimal(80)
+
+
+@pytest.mark.parametrize(
+    ("reason", "amount"),
+    [("strike", "60"), ("lateness", "65"), (None, "65")],
+    ids=["strike", "another-reason", "no-reason"],
+)
+def test_a_strike_may_keep_the_pay_of_the_hour(reason: str | None, amount: str) -> None:
+    """1560 / 26 for the strike, with IND_FUNZIONE and IND_CASSA for the rest."""
+    ccnl = _with_base((), HourlyBaseMethod.MINIMO_TABELLARE)
+    assert ccnl.work_rules is not None
+    rules = ccnl.work_rules.absence_rules
+    assert rules is not None
+    assert rules.provenance is not None
+    strike = AbsenceReason(
+        reason="strike", hourly_base=True, provenance=rules.provenance
+    )
+    work = ccnl.work_rules.model_copy(
+        update={"absence_rules": rules.model_copy(update={"reasons": (strike,)})}
+    )
+    chain = replace(
+        _CHAIN,
+        base=Decimal(1560),
+        seniority=Decimal(0),
+        allowances=(
+            (_ALLOWANCES["IND_FUNZIONE"], Decimal(78)),
+            (_ALLOWANCES["IND_CASSA"], Decimal(52)),
+        ),
+    )
+    terms = _terms(ccnl.model_copy(update={"work_rules": work}), chain=chain)
+
+    quota = resolve_absence(replace(_absence(1), reason=reason), terms)
+
+    assert quota.amount == Decimal(amount)

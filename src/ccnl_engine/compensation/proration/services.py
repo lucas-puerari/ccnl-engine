@@ -66,6 +66,7 @@ from ccnl_engine.compensation.proration.policies import (
 from ccnl_engine.compensation.proration.results import FULL_MONTH, RunProration
 from ccnl_engine.compensation.proration.rules import MonthProration
 from ccnl_engine.compensation.service_percentage.policies import percentage_basis
+from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.types import present
 
@@ -140,6 +141,19 @@ def _hourly_basis(
             elements_unknown=rate is not None and request.hourly_pay_elements is None,
         ),
     )
+
+
+def _exit_clause(
+    clause: ProbationExitPay | None, request: PeriodCalculationRequest
+) -> ProbationExitPay | None:
+    """Return the clause unless it leaves the apprentice out.
+
+    Returns:
+        ``clause``, ``None`` for an apprentice it is not for.
+    """
+    if clause is None or clause.apprentices:
+        return clause
+    return None if isinstance(request.contract_type, Apprentice) else clause
 
 
 def _exit_rule(
@@ -225,7 +239,11 @@ def _table_proration(
     source = None if provenance is None else provenance.location
     period = request.employment_period
     exit_pay = owed_clause(
-        work_rules.probation_exit, period, span[1], request.level_code, worker_category
+        _exit_clause(work_rules.probation_exit, request),
+        period,
+        span[1],
+        request.level_code,
+        worker_category,
     )
     until = paid_until(exit_pay, period, span[1], worker_category)
     notice = probation_unknown(exit_pay, period, span[1], worker_category)

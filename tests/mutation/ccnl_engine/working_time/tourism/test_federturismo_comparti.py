@@ -109,6 +109,7 @@ def test_the_night_hours_of_a_comparto(
     assert _supplement(subsector, _night(), roles) == Decimal(amount)
 
 
+@pytest.mark.census("industria-turistica-federturismo")
 @pytest.mark.parametrize(
     ("subsector", "amount"),
     [

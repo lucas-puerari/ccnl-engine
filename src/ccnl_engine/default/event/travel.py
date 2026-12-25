@@ -55,6 +55,11 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "a mission within two calendar months; a longer one is a fact the "
         "event records, which lowers the diaria further where the CCNL says so"
     ),
+    "TravelAllowanceEvent.host_province": absence_is_fact(
+        "works in the province of the ordinary pay; another one, whose higher "
+        "indennità territoriale is due on the days with the overnight stay "
+        "(Edilizia ANCE operai art. 21 A), is a fact the event records"
+    ),
     "TravelAllowanceEvent.meals": absence_is_fact(
         "read only by a CCNL that pays the trasferta by meals and lodging "
         "(Federmeccanica): there, unstated, the event without daily_amount is "

@@ -19,6 +19,8 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employment.full_time.rules import is_vertical
+
 if TYPE_CHECKING:
     from ccnl_engine.employment.fact.inputs import WorkPattern
     from ccnl_engine.sickness.cumulation.worker import SicknessWorker
@@ -82,12 +84,12 @@ def vertical_beyond(
         Whether the agreed days the episodes cover in the 365 days that end
         on ``day`` exceed ``vertical_agreed_share`` of all the agreed days
         of those 365; ``None`` when the band has no share, the worker no
-        pattern, or the episode is a serious illness, whose extension (Arts.
+        vertical pattern, or the episode is a serious illness, whose extension (Arts.
         196-197) stays counted in calendar days.
     """
     band, worker = treatment.band, treatment.worker
     share = None if band is None else band.vertical_agreed_share
-    if share is None or worker.work_pattern is None:
+    if share is None or not is_vertical(worker.work_pattern, worker.week_days):
         return None
     if treatment.episode.serious_illness:
         return None

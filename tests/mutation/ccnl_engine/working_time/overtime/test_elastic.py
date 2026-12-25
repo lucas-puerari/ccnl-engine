@@ -13,8 +13,24 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    WeeklyHours,
+    WorkPattern,
+)
 from tests.mutation.ccnl_engine.working_time.overtime.test_supplementary import (
     _pay,
     _run,
@@ -41,3 +57,41 @@ def test_a_ccnl_without_the_clause_has_no_band() -> None:
     event = OvertimeEvent(_DAY, hours=Decimal(10), kind=OvertimeKind.ELASTIC_PLACEMENT)
     with pytest.raises(MissingRuleError, match="elastica_collocazione"):
         _run("alimentari-federalimentare", "3", event)
+
+
+@pytest.mark.parametrize(
+    ("hours", "limited"),
+    [((8, 8, 4, 0, 0, 0, 0), True), ((4, 4, 4, 4, 4, 0, 0), False), (None, False)],
+)
+def test_the_yearly_share_limits_a_vertical_part_time_alone(
+    hours: tuple[int, ...] | None, *, limited: bool
+) -> None:
+    """Autoscuole: the 201st elastic hour of 1,000 agreed is past the fifth."""
+    week = None if hours is None else tuple(Decimal(h) for h in hours)
+    event = OvertimeEvent(
+        date(2026, 2, 10),
+        hours=Decimal(2),
+        kind=OvertimeKind.ELASTIC_INCREASE,
+        yearly_overtime_hours_before=Decimal(199),
+        agreed_annual_hours=Decimal(1000),
+    )
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 2),
+            payment_date=date(2026, 2, 27),
+            employment=Employment(
+                ccnl_id="autoscuole-unasca",
+                level_code="4",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(date(2025, 1, 2)),
+                pension_fund=NoPensionFund(),
+                weekly_hours=WeeklyHours(Decimal(20)),
+                full_time_weekly_hours=WeeklyHours(Decimal(39)),
+                work_pattern=None if week is None else WorkPattern(weekday_hours=week),
+            ),
+            employer=EmployerProfile(headcount=Headcount(10)),
+            facts=PeriodFacts(events=(event,)),
+        )
+    )
+    codes = {i.code for i in result.issues}
+    assert ("elastic_annual_limit_passed" in codes) is limited

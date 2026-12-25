@@ -17,6 +17,7 @@ one. Packets live in
 | `outputs` | per output: `output`, `value`, `perimeter`, `tolerance`, `rounding`, `result`, `explanation` | One entry per compared total |
 | `review` | `reviewer`, `date`, `owner`, `review_by` | Who checked the comparison, who answers for it, when it is looked at again |
 | `versions` | `engine`, `bundle`, `provider` | What the comparison ran on |
+| `limits` (optional) | per limit: `limit`, `text_evidence` | What the artifact does not prove, and the text that stands for it: the [validation matrix](validation-matrix.md) lists them |
 
 `scenario` is one of `ordinary_month`, `partial_month`, `variable`,
 `extra_month`, `annual_conguaglio`, `termination` and `employer_cost`.

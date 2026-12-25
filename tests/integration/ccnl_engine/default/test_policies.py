@@ -362,6 +362,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/fund/health/test_enrolment_rules.py shows "
         "the notice and the stated values"
     ),
+    "Employment.funds_paid_this_year": (
+        "read only for a quadro of QuAS in the month of the hiring, which no "
+        "registry pair states; tests/knowledge/ccnl_engine/fund/"
+        "test_quas_first_year_text.py shows the notice and the stated values"
+    ),
     "Dependent.birth_date": (
         "a child without it raises InvalidInputError, and no other dependant "
         "reads it: no result to compare"

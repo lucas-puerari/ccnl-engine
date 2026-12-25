@@ -31,6 +31,7 @@ from ccnl_engine.pay_item.services import (
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from datetime import date
 
     from ccnl_engine.compensation.hourly.absence.rules import (
@@ -98,6 +99,7 @@ def post_absence(
     days: tuple[tuple[date, int], ...],
     length: int | None,
     ctx: _EventHandlerCtx,
+    kept: Mapping[date, Decimal] | None = None,
 ) -> None:
     """Add the percentages of the absence ``days`` of an event to its effect.
 
@@ -110,8 +112,9 @@ def post_absence(
         length: Days of the illness, its relapses counted; ``None``
             for an injury.
         ctx: Context of the event.
+        kept: Share of a day a missed medical check leaves, by its date.
     """
-    amounts = absence_amounts(terms, kind, days, length)
+    amounts = absence_amounts(terms, kind, days, length, kept)
     if terms is None or not amounts:
         return
     earning = _require_resolution(ctx.resolver, _EARNING, ctx.context)

@@ -158,10 +158,12 @@ def run_contributions(inp: _AmountsInput) -> tuple[ContributionBreakdown, Decima
             inp, with_minor_ceiling(inp, _ordinary_breakdown(inp, base), base)
         )
         # The pension base of the credit and ASV contributions stops at the
-        # IVS massimale, like the IVS share itself.
+        # IVS massimale, like the IVS share itself, and holds the pay a leave
+        # took off (INPS circ. 81/2015 par. 1.1).
         pension_base = ivs_employer_base(breakdown)
         special = with_fund_contributions(inp, breakdown, pension_base)
         breakdown, pension_base = special.breakdown, pension_base + special.uplift
+        pension_base += inp.event_figurative_pay
         breakdown, credit = with_public_credit(inp, breakdown, pension_base)
         breakdown, life = with_life_insurance(inp, breakdown, pension_base)
         breakdown, enam = with_enam(inp, breakdown)

@@ -671,11 +671,14 @@
         "section": "Art. 129, comma 1"
       },
       "discriminant": "disability_18_hours_month",
-      "rule": "ccnl/enti-ricerca-aran:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement disability caregiving leave 3 days or 18 monthly hours; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-law-104]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-law-104-by-the-hour]"
+      ],
+      "remediation": "Recheck Art. 129 c. 1 (permessi previsti da particolari disposizioni di legge), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 155)."
     },
     {
       "id": "paid_leave_exams_eight_days",
@@ -791,11 +794,14 @@
         "section": "Art. 9, comma 5"
       },
       "discriminant": "child_sickness_thirty_days",
-      "rule": "ccnl/enti-ricerca-aran:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay up to 30 days per child-year before third birthday; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-child-sickness]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[enti-ricerca-aran]"
+      ],
+      "remediation": "Recheck Art. 132 c. 4 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 158)."
     },
     {
       "id": "parental_leave_first_thirty_days",
@@ -806,11 +812,14 @@
         "section": "Art. 132, commi 3-4"
       },
       "discriminant": "first_thirty_days",
-      "rule": "ccnl/enti-ricerca-aran:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay first 30 parental days in full shared across parents, and 30 paid child sickness days per year until age three; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-parental]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[enti-ricerca-aran]"
+      ],
+      "remediation": "Recheck Art. 132 c. 3 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 158)."
     },
     {
       "id": "parental_leave_hourly_six_hours",
@@ -836,11 +845,14 @@
         "section": "Art. 132, comma 2"
       },
       "discriminant": "maternity_full_pay",
-      "rule": "ccnl/enti-ricerca-aran:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Full monthly fixed salary, thirteenth and recurring accessory pay on maternity/paternity; exclude overtime and hardship; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-paternity]"
+      ],
+      "remediation": "Recheck Art. 132 c. 2 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 158)."
     },
     {
       "id": "parental_leave_multiple_birth_rest",
@@ -1033,11 +1045,14 @@
         "section": "Art. 17, comma 3"
       },
       "discriminant": "violence_paid",
-      "rule": "ccnl/enti-ricerca-aran:protected_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "protected_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay up to 120 working days of violence-protection leave at maternity-leave rate; implement hourly and daily use; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-violence]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[enti-ricerca-aran]"
+      ],
+      "remediation": "Recheck Art. 17 c. 3 (congedi per le donne vittime di violenza), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 28)."
     },
     {
       "id": "radiation_allowance_eligible",

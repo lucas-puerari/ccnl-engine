@@ -64,6 +64,9 @@ def test_one_quota_for_each_day_ignores_the_hours() -> None:
     month = replace(_LIMIT, left=5, worked=3, hours=_D(900), per_day=True)
     assert month.amount() == _D(2100)
     assert month.amount(5) == _D(2200)
+    assert replace(month, one=_D("0.5")).amount() == _D(2150)
+    assert replace(month, one=2).amount() == _D(2000)
+    assert replace(month, one=2, per_day=False, hours=_D(0)).amount() == _D(1700)
 
 
 def test_the_pay_of_the_run_is_a_cap() -> None:

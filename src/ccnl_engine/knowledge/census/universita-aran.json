@@ -296,11 +296,14 @@
         "section": "Art. 31 c. 5"
       },
       "discriminant": "under_three",
-      "rule": "sono riconosciuti trenta giorni per ciascun anno",
+      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "child_sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model child_sickness_under_three in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-child-sickness]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[universita-aran]"
+      ],
+      "remediation": "Recheck Art. 31 c. 5 (congedi parentali), CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato) (PDF p. 25)."
     },
     {
       "id": "contract_vacancy_advance_2022_only",
@@ -386,11 +389,14 @@
         "section": "Art. 31 c. 2"
       },
       "discriminant": "full",
-      "rule": "spetta l’intera retribuzione fissa mensile",
+      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model maternity_leave_full in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-paternity]"
+      ],
+      "remediation": "Recheck Art. 31 c. 2 (congedi parentali), CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato) (PDF p. 25)."
     },
     {
       "id": "maternity_leave_vertical_part_time",
@@ -716,11 +722,14 @@
         "section": "Art. 31 c. 4"
       },
       "discriminant": "first_thirty_days",
-      "rule": "i primi trenta giorni, computati complessivamente per entrambi i genitori",
+      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model parental_leave_first_thirty_days in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-parental]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[universita-aran]"
+      ],
+      "remediation": "Recheck Art. 102 c. 1 (congedi dei genitori), new c. 4 of art. 31 CCNL 16.10.2008, CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 121)."
     },
     {
       "id": "parental_leave_hourly",
@@ -958,11 +967,14 @@
         "section": "Art. 99 c. 1"
       },
       "discriminant": "law_104",
-      "rule": "Three days disability leave or up to 18 hours monthly; counts for vacation and thirteenth.",
+      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "protected_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model protected_leave_law_104 in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-law-104]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-law-104-by-the-hour]"
+      ],
+      "remediation": "Recheck Art. 99 c. 1 (permessi previsti da particolari disposizioni di legge), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 118)."
     },
     {
       "id": "protected_leave_violence_120_days",
@@ -973,11 +985,14 @@
         "section": "Art. 17 cc. 1-5"
       },
       "discriminant": "violence_120_days",
-      "rule": "per un periodo massimo di congedo di 120 giorni lavorativi",
+      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "protected_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model protected_leave_violence_120_days in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-violence]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[universita-aran]"
+      ],
+      "remediation": "Recheck Art. 17 c. 3 (congedi per le donne vittime di violenza), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 28)."
     },
     {
       "id": "radiation_risk_eligible",

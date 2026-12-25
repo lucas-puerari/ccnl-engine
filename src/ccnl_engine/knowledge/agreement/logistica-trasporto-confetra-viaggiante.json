@@ -807,7 +807,7 @@
             "section": "Sezione quarta - Artigiana, art. 1 e accordo interconfederale 17 dicembre 2021",
             "quote": "la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad euro 11,65 mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese non aderenti alla Bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a € 30 lordi mensili per 13 mensilità"
           },
-          "transformation": "EUR 11.65 a month on 12 months from an employer of the artisan section (EmployerProfile.subsector artigianato), in full for part-time workers and apprentices, in place of the Ebilog. An employer outside the bilateralità owes EUR 30 on 13 payments: EUR 390 a year, a twelfth (32.50) with each monthly pay, since the CCNL pays 14 months. The EUR 30 on 13 replace the EUR 25 on 14 of art. 1 point 4 (p. 103), which the 2021 agreement, 'parte integrante' from 1 January 2022, updates. Out of the TFR and in proportion to the hours of a part-timer and to the percentage of an apprentice (art. 1 point 4). The FSBA is charged apart, by the solidarity fund FSBA. The section applies 'a tutte le imprese artigiane' (p. 103) without distinction of staff, and its arts. 3, 7 and 10 speak of drivers: it covers the travelling staff.",
+          "transformation": "EUR 11.65 a month on 12 months from an employer of the artisan section (EmployerProfile.subsector artigianato), in full for part-time workers and apprentices, in place of the Ebilog. An employer outside the bilateralità owes EUR 30 on 13 payments: EUR 390 a year, a twelfth (32.50) with each monthly pay, since the CCNL pays 14 months. The EUR 30 on 13 replace the EUR 25 on 14 of art. 1 point 4 (p. 103), which the 2021 agreement, 'parte integrante' from 1 January 2022, updates. Out of the TFR and in proportion to the hours of a part-timer and to the percentage of an apprentice (art. 1 point 4). The FSBA is charged apart, by the solidarity fund FSBA. The section applies 'a tutte le imprese artigiane' (p. 103) without distinction of staff, and its arts. 3, 7 and 10 speak of drivers: it covers the travelling staff. solidarity_rate: INPS 10% (L. 166/1991 art. 9-bis) on the EUR 43.84 a year of the EUR 139.80 that pay for services and the EBR, 10% x 43.84 / 139.80 = 3.1359% of the quota, EUR 0.37 a month, as EBNA states for the artisan firms (\"Contributo di solidarietà\", http://www.ebna.it/wp-content/uploads/2024/11/CONTRIBUTO_DI_SOLIDARIETA-1.pdf, sha256 77c72ce5232dd5ac9da2d3cec642642ee98682f8d9679b312c3575536a14c2eb); the employer's cost only.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -818,7 +818,8 @@
             "verified_at": "2026-12-23T01:20:00Z",
             "review_id": "2026-12-23-ai-logistica-viaggiante-section-holidays"
           }
-        }
+        },
+        "solidarity_rate": "0.031359"
       },
       {
         "code": "sanarti",
@@ -10849,7 +10850,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "378ebcacef4d2a64cd8dbd52f54c8e07705605ce1565476cb7e4784d42c62972",
+    "source_hash": "3f8c16a63685cfa1357f328d3bae4304d0914f55f42ade13722394171f0ed9f4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12452,6 +12453,8 @@
             }
           ],
           "month_credit": "more_than_half",
+          "absences_by_day": true,
+          "parental_by_day": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -12467,7 +12470,7 @@
               "section": "Art. 11 c. 11 - Orario di lavoro del personale viaggiante",
               "quote": "al personale viaggiante sono riconosciute, a decorrere dall’1 luglio 2000, 4,5 giornate di permesso retribuito in ragione di anno di servizio o frazione di esso. Le suddette giornate vengono riproporzionate su base annua in rapporto alle assenze non retribuite"
             },
-            "transformation": "4.5 days a year, counted in days and valued at the daily pay of art. 61 c. 3 (monthly pay over 22). They accrue a twelfth a month; the unpaid absences that suspend the accrual (AbsenceEvent.suspends_accrual) reduce them. The month fraction follows the only rule the CCNL states for its yearly institutes (art. 18, 19 and 24 c. 2: more than 15 days counts as a month). A part-time worker keeps the 4.5 days valued at the own daily pay (art. 56 c. 20 applies the clauses in proportion to the pay): maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the days of a horizontal part time are its own shorter days. The reduced amounts of art. 4 bis apply only to hires under the company or territorial agreements it requires: the run grants the full days.",
+            "transformation": "4.5 days a year, counted in days and valued at the daily pay of art. 61 c. 3 (monthly pay over 22). They accrue a twelfth a month. The month fraction follows the only rule the CCNL states for its yearly institutes (art. 18, 19 and 24 c. 2: more than 15 days counts as a month). A part-time worker keeps the 4.5 days valued at the own daily pay (art. 56 c. 20 applies the clauses in proportion to the pay): maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the days of a horizontal part time are its own shorter days. The reduced amounts of art. 4 bis apply only to hires under the company or territorial agreements it requires: the run grants the full days. Art. 11 c. 11 (PDF p. 32): 'riproporzionate su base annua in rapporto alle assenze non retribuite (assenze facoltative post-partum, aspettativa ecc.)' (read on the page image). A proportion, not a month lost: an absence without pay takes off its share of the working days of the month from the twelfth (absences_by_day), a strike and an absence of some hours too. The clause names the parental leave ('assenze facoltative post-partum'), which leaves the hours too (parental_by_day): art. 34 c. 5 D.Lgs. 151/2001 keeps ferie, riposi and 13th in it 'salvo quanto diversamente previsto dalla contrattazione collettiva'. READING: the share is taken month by month, and the sixth month the employer tops up (art. 64) is one of the absences the clause names. The other count, on the calendar days, would leave 25/30 for five days from Monday to Friday where this one leaves 16/21. The hours of a parental leave taken by the hour are not taken off. In the cooperatives art. 61 c. 1 of their section (p. 98) matures the permits 'per ogni ora comunque giustificata': there only an absence that suspends the accrual takes them off.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -16384,6 +16387,54 @@
           "Confirmed: art. 61 c. 3 divides the monthly pay by 22, by 26 for the non-travelling staff on a week of six days, and by 168 for an hour; that these are also what an absence deducts is an inference, for a full-timer too.",
           "Confirmed: art. 56 cc. 19-20 proportions the pay and the clauses of a part-timer. For half the hours on the same days the reader finds the pay at his hours over 22 or 26.",
           "OPEN: the text does not settle the day of a worker present on fewer days of the week. The file does not derive it."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-permits-unpaid-absence",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 4.5 days in an absence without pay: art. 11 c. 11 (PDF p. 32), on the page image; art. 14 for the abolished festivities (p. 40).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The clause reduces the 4.5 days in proportion to the absences without pay and names the parental leave and the aspettativa. The run took off only an absence the caller stated as suspending the accrual, and by the rule of more than fifteen days. Now: April 2026, a month of either 0, five days of twenty-one 0.286 days of 0.375, one day 0.357.",
+          "Unchanged: art. 14 has no such words for the 32 hours of the abolished festivities."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-viaggiante-permits-unpaid-absence-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Travelling staff, arts. 9, 11 and 14 (PDF pp. 28, 32, 40), on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-permits-unpaid-absence"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Confirmed: the 4.5 days follow the absences without pay in proportion, with no threshold; on the working days April 2026 gives 0.196 days for the second half, 0.286 without five days, 0.357 without a strike day, nothing in a month without pay.",
+          "OPEN: the clause names no divisor; on the calendar days the same cases give 0.188, 0.313 and 0.363 days. The text has no measure for an hour; the file takes its share.",
+          "OPEN: the reader would give the drivers the 40 hours of art. 9 c. 14 too, with moderate confidence. Art. 9 is the working time 'per il personale non viaggiante' by its heading, which was not among the pages given; the file does not give them."
         ]
       }
     ],

@@ -442,7 +442,7 @@ def test_daily_hours_of_the_worker(
         employment=employment,
         employer=EmployerProfile(headcount=Headcount(1)),
     ).calculation_request()
-    assert daily_hours(request, agreement, level) == expected
+    assert daily_hours(request, agreement, level, date(2026, 1, 1)) == expected
 
 
 def test_hours_of_the_run_move_the_end() -> None:

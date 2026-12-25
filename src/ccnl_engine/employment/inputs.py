@@ -66,6 +66,7 @@ __all__ = ["Apprentice", "Contract", "Employment", "FixedTerm", "Permanent"]
 
 #: A CCNL file name of the bundle: no directory, no other extension.
 _CCNL_ID = re.compile(r"[a-z0-9][a-z0-9-]*|[A-Z][A-Z0-9]{3}")
+_CODE_SETS = ("roles", "fund_opt_ins", "funds_joined_before", "funds_paid_this_year")
 
 
 @dataclass(frozen=True)
@@ -97,29 +98,26 @@ class Employment:
             for PAR hours from 18 or 21 (Federmeccanica art. 5).
         rota: Rota of a security guard (``5+1``, ``6+1+1``, ``5+2``), for a CCNL that
             sets the ferie by rota (FEDERDAT art. 89); ``None`` the default days.
-        work_pattern: Vertical or mixed part time: the hours of each day of the week,
+        work_pattern: How a part time is spread: the hours of each day of the week,
             summing to ``weekly_hours`` (which they state when omitted), and the
             months of the year the worker works: the others pay no monthly pay and
             accrue no extra-month rateo.  ``None``: horizontal or full time all year.
         weekly_rest_day: Day of the week of the weekly rest, Sunday unless stated
             (L. 370/1934 art. 3); a CCNL that pays a holiday falling on the rest day
             pays it on this day.  A rest day that rotates is not modelled.
-        seniority: Recognised seniority, aged by the engine to each run. ``None`` means
-            not known: a run whose level pays seniority increments or service-gated
-            allowances then has a ``missing_fact`` blocker and leaves them out.
+        seniority: Recognised seniority, aged by the engine to each run. ``None``, not
+            known: a run whose level pays on it has a blocker and leaves that pay out.
         roles: Role codes for contractual allowances, legacy holiday clauses
             (``former_legal_operaio``, ``former_part_one_2008``) and kept ferie
             (``ferie_trenta_giorni``, Commercio betting agencies), non-blank strings
             in a frozenset; empty: the worker holds no role.  ``None``, not known: a run
             whose level has a role-restricted allowance blocks and leaves it out.
         contribution_history: First enrolment in a mandatory pension scheme and
-            contributory option, which set whether the IVS massimale applies.  ``None``
-            means not known: a run whose INPS base crosses the massimale then has an
-            undetermined contribution and a ``missing_fact`` blocker.
-        sector: Private or public sector of the employment, for the regimes restricted
-            to one sector.  ``None`` means not known: those regimes are then ``unknown``
-            and the result provisional; not derived from the CCNL (a public employer
-            may apply a private one).
+            contributory option, which decide the IVS massimale.  ``None``, not known: a
+            run whose INPS base crosses it has a ``missing_fact`` blocker.
+        sector: Private or public sector, for the regimes restricted to one.  ``None``,
+            not known: those regimes are ``unknown`` and the result provisional; not
+            derived from the CCNL (a public employer may apply a private one).
         pension_fund: Enrolment in a complementary pension fund of the CCNL, or
             :class:`~ccnl_engine.pension_fund.inputs.NoPensionFund` to state that the
             worker is not enrolled: no fund contribution is computed, and on a CCNL that
@@ -155,7 +153,8 @@ class Employment:
             monthly amount agreed in place of the CCNL share, updated by the caller.
         fund_opt_ins: Funds whose optional worker share the worker pays (FASA, FIA
             unless waived, FAST of a fixed term); empty none, ``None`` unknown.
-            ``funds_joined_before`` those an earlier employer enrolled it in;
+            ``funds_joined_before`` those an earlier employer enrolled it in and
+            ``funds_paid_this_year`` paid for the year of the hiring (QuAS, flex);
             ``paid_into_fund_before`` if its TFR or share went to the CCNL's (Prevedi).
         elastic_clause_allowance: Yearly allowance in place of the clause premiums.
         tax_returns: The 730-4 statements the payslips settle.
@@ -211,6 +210,7 @@ class Employment:
     type_b_detainee: bool | None = None
     fund_opt_ins: frozenset[str] | None = None
     funds_joined_before: frozenset[str] | None = None
+    funds_paid_this_year: frozenset[str] | None = None
     paid_into_fund_before: bool | None = None
     elastic_clause_allowance: Decimal | None = None
     service_lodging: ServiceLodging | None = None
@@ -230,7 +230,7 @@ class Employment:
         )
         require_instances("Employment", self._typed_fields(), feature=FEATURE)
         check_level_start(self.level_started_on, self.employment_period)
-        for name in ("roles", "fund_opt_ins", "funds_joined_before"):
+        for name in _CODE_SETS:
             if (codes := getattr(self, name)) is not None:
                 path = f"Employment.{name}"
                 codes = frozenset_of(codes, path, _role, feature=FEATURE)

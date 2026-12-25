@@ -26,7 +26,15 @@ class EqualisationElement(BaseModel):
     Attributes:
         code: Identifier of the element in the CCNL.
         yearly: Amount of a whole year of service, in EUR.
-        paid_in_month: Month of the regular run that pays it, 1-12.
+        paid_in_month: Month of the regular run that pays it, 1-12; ``None``
+            for an element paid :attr:`platform_month` after a platform.
+        platform_month: Months from the one in which the unions presented the
+            company or territorial platform
+            (``EmployerProfile.platform_presented_on``) to the one that pays
+            the element, once in the life of the platform (Industria
+            turistica art. 24: "con la retribuzione relativa al settimo mese
+            dalla presentazione della piattaforma"); none is owed without a
+            platform.
         month_min_days: Days of service that make a month of the year
             before ("la frazione di mese superiore a 15 giorni", 16).
         yearly_by_level: Amount by level code, in place of :attr:`yearly`
@@ -73,7 +81,7 @@ class EqualisationElement(BaseModel):
             cc. 10, 11 and 13).
         welfare_yearly: The welfare amount the option ``welfare`` gives in
             its place, in proportion to a part time (Turismo art. 13 c. 11:
-            140).
+            140); ``None`` for the amount of the element itself.
         termination_ratei: Whether a termination run also pays the months
             of its own year up to the last day, when that year is the
             element's competence year (Igiene ambientale art. 2 lett. C
@@ -106,7 +114,8 @@ class EqualisationElement(BaseModel):
     reference_year_before: bool = True
     in_service_payment_month: bool = False
     deduct_individual: bool = True
-    paid_in_month: int = Field(ge=1, le=12)
+    paid_in_month: int | None = Field(default=None, ge=1, le=12)
+    platform_month: int | None = Field(default=None, ge=1)
     month_min_days: int = Field(default=16, ge=1, le=31)
     worked_days: bool = False
     employer_option: bool = False
@@ -119,6 +128,9 @@ class EqualisationElement(BaseModel):
     def _one_amount(self) -> Self:
         if (self.yearly is None) == (not self.yearly_by_level):
             msg = f"element {self.code}: set yearly or yearly_by_level, not both"
+            raise ValueError(msg)
+        if (self.paid_in_month is None) == (self.platform_month is None):
+            msg = f"element {self.code}: set paid_in_month or platform_month, not both"
             raise ValueError(msg)
         if (self.floor is None) != (self.taper_until is None):
             msg = f"element {self.code}: floor and taper_until come together"

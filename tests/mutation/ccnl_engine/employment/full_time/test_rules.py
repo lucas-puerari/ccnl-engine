@@ -23,12 +23,18 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.employment.full_time.rules import part_time_ratio
+from ccnl_engine.compensation.change.rules import MonthSegment
+from ccnl_engine.employment.full_time.rules import (
+    hours_changes,
+    is_vertical,
+    part_time_ratio,
+)
 from ccnl_engine.inputs import (
     ContributableHours,
     Permanent,
     SharedWeeklyHours,
     WeeklyHours,
+    WorkPattern,
 )
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
@@ -142,3 +148,64 @@ def test_the_part_time_ratio(
     )
 
     assert part_time_ratio(cast("PeriodCalculationRequest", request)) == ratio
+
+
+def _week(*hours: int) -> WorkPattern:
+    return WorkPattern(weekday_hours=tuple(Decimal(h) for h in hours))
+
+
+@pytest.mark.parametrize(
+    ("pattern", "week_days", "vertical"),
+    [
+        (None, None, False),
+        (_week(4, 4, 4, 4, 4, 0, 0), None, False),
+        (_week(4, 4, 4, 4, 4, 0, 0), 5, False),
+        (_week(4, 4, 4, 4, 4, 0, 0), 6, True),
+        (_week(4, 4, 4, 4, 4, 4, 0), 6, False),
+        (_week(4, 4, 4, 4, 4, 4, 0), 5, False),
+        (_week(0, 5, 5, 5, 5, 4, 0), None, False),
+        (_week(8, 8, 4, 4, 0, 0, 0), None, True),
+        (WorkPattern(months=frozenset({1, 2})), None, True),
+        (
+            WorkPattern(_week(4, 4, 4, 4, 4, 0, 0).weekday_hours, frozenset({1, 2})),
+            None,
+            True,
+        ),
+    ],
+)
+def test_fewer_days_or_months_are_a_vertical_part_time(
+    pattern: WorkPattern | None, week_days: int | None, *, vertical: bool
+) -> None:
+    """Hours on all the days of the full-time week, five unless stated, are not."""
+    assert is_vertical(pattern, week_days) is vertical
+
+
+def _from(day: int, hours: int | None, level: str = "4") -> MonthSegment:
+    weekly = None if hours is None else WeeklyHours(Decimal(hours))
+    return MonthSegment(date(2026, 4, day), level, weekly)
+
+
+@pytest.mark.parametrize(
+    ("segments", "expected"),
+    [
+        ((), ()),
+        ((_from(1, 20), _from(16, 20, "3")), ()),
+        ((_from(1, None), _from(16, 40)), ()),
+        ((_from(1, 20), _from(16, None)), ((1, "0.5"), (16, "1"))),
+        ((_from(1, 40), _from(16, 10)), ((1, "1"), (16, "0.25"))),
+        (
+            (_from(1, 20), _from(10, 20, "3"), _from(16, 30), _from(20, 20)),
+            ((1, "0.5"), (16, "0.75"), (20, "0.5")),
+        ),
+    ],
+)
+def test_the_days_the_hours_change_on(
+    segments: tuple[MonthSegment, ...], expected: tuple[tuple[int, str], ...]
+) -> None:
+    """Another level at the same hours is no change; no hours are full time."""
+    request = SimpleNamespace(
+        month_segments=segments, full_time_weekly_hours=WeeklyHours(Decimal(40))
+    )
+    days = tuple((date(2026, 4, day), Decimal(share)) for day, share in expected)
+
+    assert hours_changes(cast("PeriodCalculationRequest", request)) == days

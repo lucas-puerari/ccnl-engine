@@ -85,7 +85,7 @@ class PeriodCalculationRequest:
         opening_state: State entering this period, with the history of the
             employment: :meth:`PeriodState.zero` only for the first run of an
             employment whose start is stated, ``close_tax_year`` for the first
-            of a later tax year; else a ``missing_fact opening_state`` issue.
+            of a later tax year; else a ``missing_fact opening_state``.
         employer: The employer: headcount for INPS rates, activity for regimes.
         contribution_history: Pension history of the IVS massimale; ``None``
             unknown, a ``missing_fact`` blocker when the base crosses it.
@@ -97,9 +97,8 @@ class PeriodCalculationRequest:
         work_province: ISO 3166-2:IT province of work (``"IT-RG"``), ``None`` unknown.
         weekly_hours: Contracted weekly hours, positive: the INPS bracket of
             a domestic CCNL, the part time below ``full_time_weekly_hours``.
-        contributable_hours: Hours worked and paid subject to INPS
-            contributions (domestic CCNLs).  ``ordinary_hours_worked``: the
-            ordinary hours worked, for ``hourly_pay`` and Prevedi, by month in
+        contributable_hours: Hours worked and paid subject to INPS (domestic CCNLs);
+            ``ordinary_hours_worked`` for ``hourly_pay`` and Prevedi, by month in
             ``earlier_ordinary_hours``; ``paid_holiday_days`` the paid holidays.
         full_time_weekly_hours: Full-time weekly hours, at least ``weekly_hours``;
             ``full_time_week_days`` its days, 5 or 6; ``rota`` a guard's rota.
@@ -116,13 +115,13 @@ class PeriodCalculationRequest:
             unknown, a ``missing_fact`` blocker when the level pays on seniority.
         roles: Role codes of allowances and former-worker pay; ``None`` unknown.
         fund_opt_ins: Funds whose optional worker share the worker pays, or
-            it joins; ``funds_joined_before``, ``paid_into_fund_before``: Employment.
+            it joins; ``Employment`` documents the other ``funds_*`` fields.
         presence_days: Days present at work in the month, ``site_presence_days``
             those at the work site; ``None`` means the count is missing, not zero.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
         hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
-        commission: Fixed part and averages of a worker paid by commission, with
-            ``agreed_diaria_*``, ``service_percentage_*``: PeriodFacts.
+        commission: Fixed part and averages of commissions; as ``agreed_diaria_*``,
+            ``service_percentage_*``, ``holidays_as_permit``: PeriodFacts.
         days_without_commissions: Set by the run, never by a caller.
         category: Worker category declared on the employment.  ``None``
             takes the one the level fixes, which it must match; required when
@@ -208,6 +207,7 @@ class PeriodCalculationRequest:
     roles: frozenset[str] | None = None
     fund_opt_ins: frozenset[str] | None = None
     funds_joined_before: frozenset[str] | None = None
+    funds_paid_this_year: frozenset[str] | None = None
     paid_into_fund_before: bool | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
