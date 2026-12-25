@@ -75,11 +75,15 @@
       },
       {
         "kind": "info",
-        "text": "SALARY MODEL — CONGLOBATED: base_salary values are the total contractual retribuzione mensile (paga base + contingenza + EDR + indennità di funzione for Q) at each tranche date. Contingenza per level is frozen since 1994 and sourced from Allegato 24 of the G029 CCNL 09/03/2021 PDF. EDR = EUR 10.33 (all levels). Q level includes indennità di funzione = EUR 51.65 introduced from 01/01/2025 (sourced from kitech.it April 2025 tables, component-level breakdown). fixed_allowances is empty for all levels."
+        "text": "RENEWAL OF 2025 IN FORCE: the deposit has the ipotesi of 8 April 2025, subject to the assemblies by 10 May. The national secretariats of the three unions told Confapi on 20 May 2025, 'a seguito della consultazione svoltasi', 'il positivo scioglimento della riserva' (letter reproduced by ilccnl.it, https://ilccnl.it/ccnl/comunicazione---piccola-industria/comunicazione---piccola-industria-dal-010801, which prints 8 April 2024 for the date of the ipotesi; IPSOA reports the same of 8 April 2025). Secondary evidence: the letter itself has not been found on the site of a signatory."
       },
       {
         "kind": "info",
-        "text": "CONGLOBATED CHECK (non-circular): paga_base values from the April 14 2025 corrected tables (cdltorino.it) plus frozen contingenza (Allegato 24 PDF) plus EDR 10.33 independently sum to the kitech Jan 2026 totals to within EUR 0.01 on all 11 levels. Example at Jan 2026: level 5 paga_base 1529.38 + contingenza 525.47 + EDR 10.33 = 2065.18 (kitech ✓); level 10: 903.38 + 512.87 + 10.33 = 1426.58 (kitech ✓); Q: 2242.26 + 541.65 + 10.33 + 51.65 = 2845.89 (kitech ✓). The kitech values ARE the conglobated total, not paga_base only."
+        "text": "SALARY MODEL — CONGLOBATED: base_salary values are the total monthly pay at each date: minimo of the table signed on 14 April 2025 (CNEL 216350, p. 12), contingenza of annex 24 of the printed edition of 2021, frozen since 1994, and EDR of EUR 10.33. No level has a function allowance: the EUR 51.65 a month of art. 88 are only of the quadri of the graphic and publishing sector in force on 16 March 1993. fixed_allowances is empty for all levels."
+      },
+      {
+        "kind": "info",
+        "text": "CONGLOBATED CHECK: level 5 at 1 January 2026: 1529.38 + 525.47 + 10.33 = 2065.18; level 10: 903.38 + 512.87 + 10.33 = 1426.58; Q: 2242.26 + 541.65 + 10.33 = 2794.24. The table of a private site (kitech, April 2025) agrees on every level but Q, to which it adds the 51.65."
       },
       {
         "kind": "info",
@@ -126,11 +130,6 @@
       {
         "kind": "info",
         "text": "EDR ROLL-UP: rolling EDR (EUR 10.33) into base_salary is safe for G029 because G029 uses under_classification apprenticeship, meaning the apprentice pay is determined by the classified level's base_salary directly. The EDR percentage-of-base exemption (Art. 3 L. 537/1993) does not apply to under_classification."
-      },
-      {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 82 starts on the 1st or **15th**, not the data model's 1st or 16th. A further two months of actual work after recent training cannot be expressed; source is the agreement's cited 2021 text.",
-        "capability": "termination_notice"
       }
     ]
   },
@@ -269,6 +268,97 @@
         ],
         "findings": [
           "Art. 67 letter b) lists the 'giorno del Patrono della località dove ha sede lo stabilimento' and pays a 26th for 'una o più festività di cui alle lettere a) e b)' on a Sunday, unless the day is moved."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-unimatica-pay-clauses",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Minimi, travel allowance, ferie, overtime of the night-shift staff, premiums of the discontinuous workers, flex benefits, maternity, work injury and notice, read on the signed deposits of 2018, 2021 and 2025 and on the printed edition of 2021.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance",
+          "work_rules.leave_rules",
+          "levels[].base_salary",
+          "work_rules.time_supplements",
+          "work_rules.absence_rules",
+          "work_rules.insured_absence",
+          "work_rules.notice",
+          "parameters.health_funds[flexible_benefits]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+            "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          }
+        ],
+        "findings": [
+          "Art. 47: the file had the struck rates of the redline, 50/35/20%; the text in force has 30/20/10%. Level 5, March 2026: 28.59 a day, the fifth of the 39 hours over 169, instead of 39.72.",
+          "Art. 69: 175 hours and 30 minutes a year, 22.5 days of a week of five, with their accrual and their pay at the end; the file had 26 days without a source and no accrual.",
+          "Quadro: the 51.65 of the graphic sector were in the pay: 2,794.24 instead of 2,845.89 in 2026. The other levels match the table signed on 14 April 2025.",
+          "Art. 36: 61% for the overtime at night and on holidays of the staff of a night shift, 15% for the Sunday and the night of guards, drivers, custodians and porters: the file paid 55% to all.",
+          "Art. 10 bis: the flex benefits, 300 a year until 2027, were missing.",
+          "Arts. 53, 71, 74 and 82: the whole pay in the maternity leave and in the work injury and the notice were missing.",
+          "Day of absence: 1/26 had no clause behind it, only the quota of a holiday on a Sunday. It is now 7.8 hours over 169, the only day the CCNL defines: 97.18 instead of 80.98 at level 5 with two increments."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-unimatica-pay-clauses-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind recheck of the same clauses by a separate model, on the text of the pages without signatures and, for the trasferta, on a crop of the scanned article; it had neither the values nor the readings of the file.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance",
+          "work_rules.leave_rules",
+          "levels[].base_salary",
+          "work_rules.time_supplements",
+          "work_rules.insured_absence",
+          "work_rules.notice",
+          "parameters.health_funds[flexible_benefits]"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+            "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          }
+        ],
+        "findings": [
+          "Trasferta: a first reading from the OCR alone, where the struck figures stand beside the new ones, took 50/35/20% as in force; on the image and the printed article it reads 30% and 150 km, 50 and 50 struck, then 20 and 10%, for the days of work. No divisor of the day in either edition: the day of the ferie, a fifth of the 39 hours, is a declared reading.",
+          "The eleven minimi at the three dates, the premiums of 55, 61 and 15%, the levels 7 and 9 of the discontinuous workers, the flex benefits, the 51.65 of the graphic sector alone, the whole pay in the maternity and in the injury and the notice terms are the same.",
+          "Notice: it reads the levels 8 and 10 as absent from the groups and level 8 as one of operai in the classification, 'Fino al 3° livello' as open between level 3 alone and level 3 and those below it, and the quadri as not named in the general terms: the file declares its reading of each.",
+          "Ferie: it reads 175 hours and 30 minutes in the signed text and 173 hours and 15 minutes in the print and does not choose; the file follows the signed text, the only figure that is four and a half weeks of the 39 hours."
+        ],
+        "rechecks": [
+          "2026-12-24-ai-unimatica-pay-clauses"
         ]
       }
     ]
@@ -497,7 +587,69 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "health_funds": [
+      {
+        "code": "flexible_benefits",
+        "description": "Flex benefits, art. 10 bis",
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2028-01-01",
+                "value": "300.00"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "258.00"
+              }
+            ]
+          }
+        },
+        "charged_in_month": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "2"
+            }
+          ]
+        },
+        "welfare": true,
+        "excludes_probation": true,
+        "minimum_fixed_term_months": 6,
+        "fixed_term_months_in_year": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unimatica-rinnovo-2025-cnel-216350",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+              "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+            },
+            "page": "5",
+            "section": "Art. 10 bis - Flex benefits",
+            "quote": "flex benefits per un importo di euro 258,00 che le aziende dovranno mettere a disposizione di tutti i dipendenti a partire dal mese di febbraio di ogni singolo anno [...] Per gli anni 2025, 2026 e 2027 tale importo è elevato a euro 300."
+          },
+          "transformation": "300 a year in February for 2025, 2026 and 2027, 258 after them; not reduced for a part-timer, outside the pay.",
+          "note": "The increase is transitory: at the end of 2027 the parties review it, so 258 from 2028 is the text as it stands. A worker hired after February has the whole amount too, which the engine does not post: its month is February. Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:51:21Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:51:21Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -511,21 +663,30 @@
             "valid_until": "2026-01-01",
             "value": "1391.07",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2025: livello 10, 867.87"
               },
+              "transformation": "Minimo 867.87 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 512.87 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -534,21 +695,30 @@
             "valid_until": "2027-01-01",
             "value": "1426.58",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2026: livello 10, 903.38"
               },
+              "transformation": "Minimo 903.38 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 512.87 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -557,21 +727,30 @@
             "valid_until": null,
             "value": "1444.33",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2027: livello 10, 921.13"
               },
+              "transformation": "Minimo 921.13 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 512.87 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           }
@@ -608,21 +787,30 @@
             "valid_until": "2026-01-01",
             "value": "1514.56",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2025: livello 9, 988.83"
               },
+              "transformation": "Minimo 988.83 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 515.40 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -631,21 +819,30 @@
             "valid_until": "2027-01-01",
             "value": "1555.04",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2026: livello 9, 1029.31"
               },
+              "transformation": "Minimo 1029.31 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 515.40 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -654,21 +851,30 @@
             "valid_until": null,
             "value": "1575.27",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2027: livello 9, 1049.54"
               },
+              "transformation": "Minimo 1049.54 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 515.40 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           }
@@ -705,21 +911,30 @@
             "valid_until": "2026-01-01",
             "value": "1612.01",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2025: livello 8, 1084.33"
               },
+              "transformation": "Minimo 1084.33 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 517.35 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -728,21 +943,30 @@
             "valid_until": "2027-01-01",
             "value": "1656.39",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2026: livello 8, 1128.71"
               },
+              "transformation": "Minimo 1128.71 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 517.35 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -751,21 +975,30 @@
             "valid_until": null,
             "value": "1678.58",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2027: livello 8, 1150.90"
               },
+              "transformation": "Minimo 1150.90 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 517.35 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           }
@@ -802,21 +1035,30 @@
             "valid_until": "2026-01-01",
             "value": "1705.20",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2025: livello 7, 1175.24"
               },
+              "transformation": "Minimo 1175.24 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 519.63 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -825,21 +1067,30 @@
             "valid_until": "2027-01-01",
             "value": "1752.42",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2026: livello 7, 1222.46"
               },
+              "transformation": "Minimo 1222.46 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 519.63 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -848,21 +1099,30 @@
             "valid_until": null,
             "value": "1776.03",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2027: livello 7, 1246.07"
               },
+              "transformation": "Minimo 1246.07 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 519.63 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           }
@@ -899,21 +1159,30 @@
             "valid_until": "2026-01-01",
             "value": "1887.79",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2025: livello 6, 1354.45"
               },
+              "transformation": "Minimo 1354.45 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 523.01 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -922,21 +1191,30 @@
             "valid_until": "2027-01-01",
             "value": "1941.05",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2026: livello 6, 1407.71"
               },
+              "transformation": "Minimo 1407.71 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 523.01 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -945,21 +1223,30 @@
             "valid_until": null,
             "value": "1967.68",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2027: livello 6, 1434.34"
               },
+              "transformation": "Minimo 1434.34 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 523.01 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           }
@@ -996,21 +1283,30 @@
             "valid_until": "2026-01-01",
             "value": "2005.18",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2025: livello 5, 1469.38"
               },
+              "transformation": "Minimo 1469.38 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 525.47 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -1019,21 +1315,30 @@
             "valid_until": "2027-01-01",
             "value": "2065.18",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2026: livello 5, 1529.38"
               },
+              "transformation": "Minimo 1529.38 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 525.47 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -1042,21 +1347,30 @@
             "valid_until": null,
             "value": "2095.18",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2027: livello 5, 1559.38"
               },
+              "transformation": "Minimo 1559.38 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 525.47 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           }
@@ -1093,21 +1407,30 @@
             "valid_until": "2026-01-01",
             "value": "2121.11",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2025: livello 4, 1582.75"
               },
+              "transformation": "Minimo 1582.75 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 528.03 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -1116,21 +1439,30 @@
             "valid_until": "2027-01-01",
             "value": "2185.72",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2026: livello 4, 1647.36"
               },
+              "transformation": "Minimo 1647.36 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 528.03 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -1139,21 +1471,30 @@
             "valid_until": null,
             "value": "2218.03",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2027: livello 4, 1679.67"
               },
+              "transformation": "Minimo 1679.67 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 528.03 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           }
@@ -1190,21 +1531,30 @@
             "valid_until": "2026-01-01",
             "value": "2233.09",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2025: livello 3, 1692.36"
               },
+              "transformation": "Minimo 1692.36 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 530.40 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -1213,21 +1563,30 @@
             "valid_until": "2027-01-01",
             "value": "2302.32",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2026: livello 3, 1761.59"
               },
+              "transformation": "Minimo 1761.59 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 530.40 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -1236,21 +1595,30 @@
             "valid_until": null,
             "value": "2336.94",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2027: livello 3, 1796.21"
               },
+              "transformation": "Minimo 1796.21 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 530.40 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           }
@@ -1287,21 +1655,30 @@
             "valid_until": "2026-01-01",
             "value": "2356.73",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2025: livello 2, 1813.21"
               },
+              "transformation": "Minimo 1813.21 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 533.19 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -1310,21 +1687,30 @@
             "valid_until": "2027-01-01",
             "value": "2430.93",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2026: livello 2, 1887.41"
               },
+              "transformation": "Minimo 1887.41 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 533.19 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -1333,21 +1719,30 @@
             "valid_until": null,
             "value": "2468.03",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2027: livello 2, 1924.51"
               },
+              "transformation": "Minimo 1924.51 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 533.19 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           }
@@ -1384,21 +1779,30 @@
             "valid_until": "2026-01-01",
             "value": "2695.96",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2025: livello 1, 2145.64"
               },
+              "transformation": "Minimo 2145.64 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 539.99 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -1407,21 +1811,30 @@
             "valid_until": "2027-01-01",
             "value": "2783.65",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2026: livello 1, 2233.33"
               },
+              "transformation": "Minimo 2233.33 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 539.99 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
@@ -1430,21 +1843,30 @@
             "valid_until": null,
             "value": "2827.50",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2027: livello 1, 2277.18"
               },
+              "transformation": "Minimo 2277.18 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 539.99 and EDR 10.33 (printed edition of 2021, annex 24).",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           }
@@ -1473,75 +1895,102 @@
     {
       "code": "Q",
       "order": 11,
-      "description": "Quadro — manager, exceptional leadership and innovative thinking (PAR 248 + indennità funzione 51.65)",
+      "description": "Quadro — manager, exceptional leadership and innovative thinking (PAR 248)",
       "base_salary": {
         "periods": [
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
-            "value": "2757.85",
+            "value": "2706.20",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2025: livello Q, 2154.22"
               },
+              "transformation": "Minimo 2154.22 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 541.65 and EDR 10.33 (printed edition of 2021, annex 24). No function allowance: the EUR 51.65 of art. 88 are of the quadri of the graphic and publishing sector in force on 16 March 1993.",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
           {
             "valid_from": "2026-01-01",
             "valid_until": "2027-01-01",
-            "value": "2845.89",
+            "value": "2794.24",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2026: livello Q, 2242.26"
               },
+              "transformation": "Minimo 2242.26 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 541.65 and EDR 10.33 (printed edition of 2021, annex 24). No function allowance: the EUR 51.65 of art. 88 are of the quadri of the graphic and publishing sector in force on 16 March 1993.",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           },
           {
             "valid_from": "2027-01-01",
             "valid_until": null,
-            "value": "2889.92",
+            "value": "2838.27",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "informatica-pmi-unimatica",
-                  "title": "informatica-pmi-unimatica",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
                 },
-                "section": "Tabella retributiva"
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+                "quote": "minimo al 01/01/2027: livello Q, 2286.29"
               },
+              "transformation": "Minimo 2286.29 of the table signed on 14 April 2025, which replaces that of 8 April, plus contingenza 541.65 and EDR 10.33 (printed edition of 2021, annex 24). No function allowance: the EUR 51.65 of art. 88 are of the quadri of the graphic and publishing sector in force on 16 March 1993.",
+              "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:51:21Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:51:21Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-unimatica-pay-clauses"
               }
             }
           }
@@ -1687,7 +2136,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "4ee70c3d825f99ce0910e63913eba50765c6ba9651c0bbbdbbecc7d1fc3f2c3c",
+    "source_hash": "6590f8e061d3e606b85324e8f96ebc31835bdcb398c71b910da5c1e50a591c22",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -1781,7 +2230,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-16-ai-unimatica-supplements"
             }
-          }
+          },
+          "shift_workers": false
         },
         {
           "code": "OT_FESTIVO",
@@ -1825,7 +2275,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-16-ai-unimatica-supplements"
             }
-          }
+          },
+          "shift_workers": false
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -1868,6 +2319,142 @@
               "verified_at": "2026-11-16T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-16-ai-unimatica-supplements"
+            }
+          },
+          "shift_workers": false
+        },
+        {
+          "code": "OT_NOTTURNO_ADDETTI_TURNO",
+          "description": "Straordinario notturno degli addetti a turno notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.61"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-rinnovo-2021-cnel-133946",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 9 marzo 2021 (CNEL 133946)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+                "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+              },
+              "page": "12",
+              "section": "Art. 36 - Tabella maggiorazioni, settori grafico-editoriale e informatico-servizi innovativi",
+              "quote": "Maggiorazioni straordinario notturno e festivo per i lavoratori addetti a turno notturno: a) lavoro notturno 60% 60,90% 61%"
+            },
+            "transformation": "0.61 from 1 January 2022, for the 'addetti a turno notturno', whom the event names as a worker on shifts (in_periodic_shift): a worker whose shifts are never at night is not one of them and is stated as not on shifts.",
+            "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:51:21Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:51:21Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_ADDETTI_TURNO",
+          "description": "Straordinario festivo degli addetti a turno notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.61"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-rinnovo-2021-cnel-133946",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 9 marzo 2021 (CNEL 133946)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+                "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+              },
+              "page": "12",
+              "section": "Art. 36 - Tabella maggiorazioni, settori grafico-editoriale e informatico-servizi innovativi",
+              "quote": "Maggiorazioni straordinario notturno e festivo per i lavoratori addetti a turno notturno: b) lavoro festivo 60% 60,90% 61%"
+            },
+            "transformation": "0.61 from 1 January 2022, for the 'addetti a turno notturno', whom the event names as a worker on shifts (in_periodic_shift): a worker whose shifts are never at night is not one of them and is stated as not on shifts.",
+            "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:51:21Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:51:21Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_ADDETTI_TURNO",
+          "description": "Straordinario notturno festivo degli addetti a turno notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.61"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-rinnovo-2021-cnel-133946",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 9 marzo 2021 (CNEL 133946)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+                "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+              },
+              "page": "12",
+              "section": "Art. 36 - Tabella maggiorazioni, settori grafico-editoriale e informatico-servizi innovativi",
+              "quote": "Maggiorazioni straordinario notturno e festivo per i lavoratori addetti a turno notturno: b) lavoro festivo 60% 60,90% 61%"
+            },
+            "transformation": "0.61 from 1 January 2022, for the 'addetti a turno notturno', whom the event names as a worker on shifts (in_periodic_shift): a worker whose shifts are never at night is not one of them and is stated as not on shifts.",
+            "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:51:21Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:51:21Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-pay-clauses"
             }
           }
         }
@@ -2151,55 +2738,267 @@
               "review_id": "2026-11-16-ai-unimatica-supplements"
             }
           }
+        },
+        {
+          "code": "U_SUNDAY_DISCONTINUI",
+          "description": "Lavoro domenicale dei lavoratori discontinui (guardiani, autisti, custodi, portieri)",
+          "work": "sunday",
+          "role": "discontinuo",
+          "levels": [
+            "7",
+            "9"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 9 marzo 2021, edizione a stampa (SLC-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "90",
+              "section": "Art. 41 - Lavoro straordinario, notturno e festivo",
+              "quote": "Per i lavoratori discontinui, intendendosi per tali i guardiani, gli autisti, i custodi ed i portieri, è considerato lavoro festivo quello compiuto in un giorno di lavoro compensativo mentre in caso di prestazione domenicale la retribuzione oraria dovuta sarà maggiorata del 15%."
+            },
+            "transformation": "0.15 on the Sunday hours of a worker of role discontinuo; the hours are in the monthly pay. The classification has the drivers at level 7 and the custodians, guards and porters at level 9 (pp. 141-142): both among the operai: the role is asked of the operai of those levels only.",
+            "note": "Printed edition published by the signatory union. The signed agreement of 9 July 2018 (p. 69) had 14.54% from 2019; the renewal of 2021 brought the rates of these workers to 15% from 1 January 2022.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:51:21Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:51:21Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_DISCONTINUI",
+          "description": "Lavoro notturno dei lavoratori discontinui",
+          "work": "night",
+          "role": "discontinuo",
+          "levels": [
+            "7",
+            "9"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-rinnovo-2021-cnel-133946",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 9 marzo 2021 (CNEL 133946)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+                "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+              },
+              "page": "11",
+              "section": "Art. 36 - Tabella maggiorazioni, settori grafico-editoriale e informatico-servizi innovativi",
+              "quote": "Discontinui notturno 14,40% 14,22% 15%"
+            },
+            "transformation": "0.15 from 1 January 2022 on the night hours of a worker of role discontinuo, operai of the levels 7 and 9 in the classification.",
+            "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:51:21Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:51:21Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+            }
+          }
         }
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "7.8",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-unigec-unimatica-2018",
-            "title": "CCNL UNIGEC/UNIMATICA — PMI Comunicazione e Informatica 2018",
-            "kind": "tabella_retributiva",
-            "url": "https://slc.cgil.it/ccnl/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf"
+            "document_id": "unimatica-ccnl-2018-cnel-90438",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "81",
+          "section": "Art. 69 - Ferie",
+          "quote": "La giornata è pari ad un quinto dell'orario medio settimanale."
         },
+        "transformation": "A reading: no clause gives a day of absence. Its hours are deducted at the hourly quota, the month over 169 (art. 105): a day is 7.8 hours, the fifth of the 39 hours the ferie define, 1/21.67 of the month. 1/26 is only the quota of a holiday that falls on a Sunday or on another one (arts. 67 and 76 of the print). By it a day at level 5 would be 80.98, not 97.18.",
+        "note": "Read in the OCR of the page; the same words are in art. 77 of the printed edition of 2021 (p. 122).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2018-07-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:51:21Z",
+          "effective_from": "2019-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:51:21Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-unimatica-pay-clauses"
         }
       }
     },
     "leave_rules": {
-      "default_annual_days": "26",
+      "default_annual_days": "22.5",
       "entitlement_tiers": [
         {
           "service_months_min": 0,
-          "annual_days": "26"
+          "annual_days": "22.5"
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-unigec-unimatica-2018",
-            "title": "CCNL UNIGEC/UNIMATICA — PMI Comunicazione e Informatica 2018",
-            "kind": "tabella_retributiva",
-            "url": "https://slc.cgil.it/ccnl/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf"
+            "document_id": "unimatica-ccnl-2018-cnel-90438",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
           },
-          "section": "Art. ferie — 26 giorni lavorativi annui"
+          "page": "80",
+          "section": "Art. 69 - Ferie",
+          "quote": "settori grafico-editoriale, informatico-servizi innovativi: 173 ore e 15 minuti fino alla data del 31 dicembre 2018; 175 ore e 30 minuti dal 1° gennaio 2019."
         },
+        "transformation": "Working days of the week of five the CCNL counts on: 'La giornata è pari ad un quinto dell'orario medio settimanale' (p. 81), 7.8 hours of 39; 175.5 / 7.8 = 22.5 days, four weeks and a half. A month of 169 hours has 169 / 7.8 = 21.67 of them: 22.5 days are 175.5 / 169 of a monthly pay.",
+        "note": "The printed edition of 2021 (art. 77) still has 173 hours and 15 minutes, 4.5 weeks of the 38.5 hours of 2018: the signed text has the figure for the 39 hours. For the operai art. 68 of the print (p. 111) has 'quattro settimane e mezzo' and a week 'pari all'orario medio settimanale': the same 175 hours and 30 minutes. Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2018-07-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:51:21Z",
+          "effective_from": "2019-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:51:21Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+        }
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "27",
+          "ferie_divisor": "26",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "81",
+              "section": "Art. 69 - Ferie",
+              "quote": "La settimana è pari all'orario medio settimanale."
+            },
+            "transformation": "The same four weeks and a half on a week of six days: 27 days, over the 26 of a month; 27 / 26 = 175.5 / 169.",
+            "note": "Read in the OCR of the page; the same words are in art. 77 of the printed edition of 2021 (p. 122).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:51:21Z",
+              "effective_from": "2019-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:51:21Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+            }
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unimatica-ccnl-2018-cnel-90438",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+              "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+            },
+            "page": "80-81",
+            "section": "Art. 69 - Ferie",
+            "quote": "In caso di risoluzione nel corso dell'anno, l'impiegato non in prova ha diritto alle ferie stesse in proporzione dei mesi di servizio prestato."
+          },
+          "transformation": "A twelfth for each month. The clause does not say how a part of a month counts for the impiegati; for the operai art. 68 of the print counts 'i mesi interi di servizio prestato'. A month served in part accrues nothing and the accrual is told as not exact.",
+          "note": "Read in the OCR of the page; the same words are in art. 77 of the printed edition of 2021 (p. 122).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:51:21Z",
+            "effective_from": "2019-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:51:21Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+          }
+        }
+      },
+      "termination": {
+        "ferie_divisor": "21.66666666666666666666666667",
+        "permits_hourly": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unimatica-ccnl-2018-cnel-90438",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+              "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+            },
+            "page": "81",
+            "section": "Art. 69 - Ferie",
+            "quote": "La giornata è pari ad un quinto dell'orario medio settimanale."
+          },
+          "transformation": "A day is 7.8 hours, the pay of an hour is the month over 169 (art. 105): the month over 21.67. The permits of art. 35 are not in the file yet.",
+          "note": "Read in the OCR of the page; the same words are in art. 77 of the printed edition of 2021 (p. 122).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:51:21Z",
+            "effective_from": "2019-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:51:21Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+          }
         }
       }
     },
@@ -2314,14 +3113,14 @@
       }
     },
     "travel_allowance": {
-      "habitual_discount": "0.6",
-      "long_mission_discount": "0.3",
-      "two_month_mission_discount": "0.6",
+      "habitual_discount": "0.6666666666666666666666666667",
+      "long_mission_discount": "0.3333333333333333333333333333",
+      "two_month_mission_discount": "0.6666666666666666666666666667",
       "tfr_base": "none",
       "daily_share": {
-        "rate": "0.5",
+        "rate": "0.3",
         "base": "pay",
-        "divisor": "26"
+        "divisor": "21.66666666666666666666666667"
       },
       "provenance": {
         "status": "verified",
@@ -2335,19 +3134,392 @@
           },
           "page": "73",
           "section": "Art. 47 - Missioni/Trasferte",
-          "quote": "Se la trasferta ha una durata superiore alle 24 ore, l'indennità di cui sopra verrà calcolata moltiplicando il 50% della retribuzione giornaliera per il numero dei giorni di prestazione lavorativa"
+          "quote": "Se la trasferta ha una durata superiore alle 24 ore, l'indennità di cui sopra verrà calcolata moltiplicando il 30% della retribuzione giornaliera per il numero dei giorni di prestazione lavorativa."
         },
-        "transformation": "50% of the daily pay for each day, from 50 km for a day trip; after the first month 35% (0.3 off), after the second 20% (0.6 off), habitual travel 20% (0.6 off); outside the pay to every effect: no TFR. The daily pay is the monthly over 26, the fraction the CCNL uses for a day (art. on festività). The scan is a redline: the struck 30/20/10% and the 12-hour and 150 km conditions are not in force.",
-        "note": "Scanned PDF: the quote is read from the OCR of the page; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+        "transformation": "30% of the daily pay for each day of work away; after the first month 20% (a third off), after the second 10% (two thirds off), habitual travel 10% (two thirds off); outside the pay to every effect: no TFR. The clause gives no divisor for the daily pay: a reading, the only day the CCNL defines, a fifth of the 39 hours (art. 69, ferie) at the hourly quota of 169, the month over 21.67. By the 1/26 of a holiday on a Sunday (art. 76 of the print) a day at level 5 with two increments would be 24.29, not 29.15. The scan is a redline: the struck 50/35/20% and 50 km are the old text; 30/20/10% and 150 km, printed beside them, are in force, as in art. 54 of the printed edition of 2021. A day trip owes it outside the comune of the firm, from 150 km and 'per le ore eccedenti il normale orario di lavoro': a shorter one is not a trasferta of this allowance, which the caller tells by not stating the event.",
+        "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-16T00:00:00Z",
-          "effective_from": "2022-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-16T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:51:21Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:51:21Z",
           "verification_status": "verified",
-          "review_id": "2026-11-16-ai-unimatica-supplements"
+          "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+        }
+      }
+    },
+    "insured_absence": {
+      "maternity": {
+        "integration_rate": "1",
+        "integration_whole_leave": true,
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi 9 marzo 2021, edizione a stampa (SLC-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            },
+            "page": "100",
+            "section": "Art. 53 - Tutela della maternità e della paternità",
+            "quote": "Durante il periodo di astensione obbligatoria dal lavoro, le lavoratrici hanno diritto alla retribuzione intera, con deduzione di quanto percepiscono allo stesso titolo dall’INPS."
+          },
+          "transformation": "The whole pay for the whole compulsory leave, less the INPS indemnity; the clause measures the pay without saying netta.",
+          "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:51:21Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:51:21Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+          }
+        }
+      },
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unimatica-ccnl-2018-cnel-90438",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+              "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+            },
+            "page": "76",
+            "section": "Trattamento in caso di infortunio sul lavoro e malattia professionale",
+            "quote": "corresponsione da parte dell'azienda, oltre l'intera retribuzione per la giornata nella quale è avvenuto l'infortunio, di un'integrazione, a partire dal giorno seguente l'infortunio e fino alla scadenza dell'anzidetto periodo di conservazione del posto, dell'indennità erogata dall'INAIL fino a raggiungere il 100% della retribuzione giornaliera normale di fatto (escluso l'eventuale compenso per lavoro straordinario)"
+          },
+          "transformation": "100% from the day after the injury for as long as INAIL pays, the waiting days included, for operai and impiegati alike. The measure is not net: the clause on the sickness beside it says netta and this one does not. The text does not make the employer advance the INAIL indemnity.",
+          "note": "Read in the OCR of the page; the same words are in art. 71 of the printed edition of 2021 (p. 115), which art. 79 extends to the impiegati.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:51:21Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:51:21Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+          }
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "Q",
+            "1",
+            "2"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "Q",
+            "1",
+            "2"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3,
+          "up_to_months": 120,
+          "days": 15
+        },
+        {
+          "levels": [
+            "Q",
+            "1",
+            "2"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4,
+          "days": 15
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "up_to_months": 120,
+          "days": 15
+        },
+        {
+          "levels": [
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "Q",
+            "1",
+            "2"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 4,
+          "up_to_months": 120,
+          "roles": [
+            "area_tecnica"
+          ]
+        },
+        {
+          "levels": [
+            "Q",
+            "1",
+            "2"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 4,
+          "days": 15,
+          "roles": [
+            "area_tecnica"
+          ]
+        },
+        {
+          "levels": [
+            "3"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 3,
+          "up_to_months": 120,
+          "roles": [
+            "area_tecnica"
+          ]
+        },
+        {
+          "levels": [
+            "3"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 3,
+          "days": 15,
+          "roles": [
+            "area_tecnica"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 14,
+          "starts": "monday",
+          "indemnity_months": "0.4615384615384615384615384615",
+          "tfr_base": false
+        }
+      ],
+      "starts": "first_or_fifteenth",
+      "tfr_base": true,
+      "training_extensions": [
+        {
+          "levels": [
+            "Q",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "months": 2
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "unimatica-ccnl-2018-cnel-90438",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          "page": "81-83",
+          "section": "Art. 74 - Preavviso di licenziamento e di dimissioni",
+          "quote": "I termini di disdetta decorrono dal 1° o dal 15° giorno di ciascun mese. La parte che risolve il rapporto senza l'osservanza dei predetti termini di preavviso deve corrispondere all'altra un'indennità pari all'importo della retribuzione per il periodo di mancato preavviso. La retribuzione corrisposta in caso di preavviso viene computata nella retribuzione annua ai fini del trattamento di fine rapporto."
+        },
+        "transformation": "Impiegati by level and service, and the quadri with levels 1 and 2 (their clauses are those of the impiegati). The list of the third group is '5- 6-7-9': the classification has only operai at the levels 8 and 10, whose notice is that of art. 74. An impiegato at one of them, as at the end of the automatic path of the technical area, has the terms of the third group: a reading. Resignation in the area tecnica (role area_tecnica): 4 months, 4.5 past ten years, for Q, 1 and 2; 3 and 3.5 'Fino al 3° livello', read as level 3 alone, the reading more favourable to the worker, with the general terms for the levels below. Operai (art. 74 of the print, p. 116): two weeks from the Monday after the act, given 'l'ultimo giorno lavorativo della settimana'; the indemnity is the pay of the missing hours, 78 of 169, and its place in the TFR is stated for the graphic sector only. Resignation after training: two months more. 'La retribuzione corrisposta in caso di preavviso' follows the sentence on the indemnity: read as the indemnity too, since the pay of a notice worked is in the base by law. The other reading, level 3 and those below it, would make a level 5 with six years owe three months, 6,842.78, not one and a half, 3,421.39.",
+        "note": "Read in the OCR of the pages; the same words are in art. 82 of the printed edition of 2021 (pp. 124-125). The further two months of who has a professional certification paid by the firm are not modelled: the event states the hours of a training, not a certificate.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:51:21Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:51:21Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-unimatica-pay-clauses"
         }
       }
     }

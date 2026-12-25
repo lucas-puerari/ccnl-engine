@@ -53,6 +53,9 @@ class GenderViolenceRules(BaseModel):
         employer_days: Working days the employer pays after the statutory
             ones.
         employer_rate: _Share of the pay of each such day the employer pays.
+        no_accrual: Whether those days accrue no ferie, extra months or TFR
+            (Pulizia artigianato art. 12 bis: the indemnity "non ha effetti
+            sugli istituti indiretti e differiti").
         provenance: The clause.
     """
 
@@ -60,4 +63,5 @@ class GenderViolenceRules(BaseModel):
 
     employer_days: int = Field(ge=1)
     employer_rate: _Share
+    no_accrual: bool = False
     provenance: RuleProvenance

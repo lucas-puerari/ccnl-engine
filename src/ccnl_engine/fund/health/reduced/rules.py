@@ -11,6 +11,8 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.proration.hourly_rules import hourly_ratio
+from ccnl_engine.employment.full_time.rules import is_vertical
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from ccnl_engine.fund.health.models import ContractualFund
@@ -41,12 +43,12 @@ def _vertical_or_mixed(request: PeriodCalculationRequest) -> bool:
     """Return whether the worker is on a vertical or mixed part time.
 
     Returns:
-        True with a ``work_pattern`` that leaves months out, or that spreads
-        fewer hours than the full time.
+        True with a ``work_pattern`` that states the months worked, or fewer
+        hours than the full time on fewer days than its week.
     """
     pattern = request.work_pattern
-    if pattern is None:
+    if not is_vertical(pattern, request.full_time_week_days):
         return False
-    return pattern.months is not None or (
+    return present(pattern).months is not None or (
         hourly_ratio(request.weekly_hours, request.full_time_weekly_hours) < 1
     )
