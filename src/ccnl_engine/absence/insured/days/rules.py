@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
     from ccnl_engine.absence.insured.rules import MonthPay
 
-__all__ = ["deducted_days", "month_of_leave"]
+__all__ = ["deducted_days", "month_of_leave", "part_month_of_leave"]
 
 _ZERO = Decimal(0)
 _FRIDAY, _SATURDAY = 4, 5
@@ -72,3 +72,23 @@ def month_of_leave(pay: MonthPay, days: tuple[date, ...]) -> tuple[Decimal, Deci
         return deducted_days(pay, (*days, *(() if six else _saturdays(away))))
     part = pay.chain
     return pay.quota.divisor, part.base + part.seniority + part.absence_total
+
+
+def part_month_of_leave(
+    pay: MonthPay, days: tuple[date, ...], *, others: tuple[date, ...]
+) -> tuple[Decimal, Decimal]:
+    """Return the units and the pay of ``days`` in a month shared with ``others``.
+
+    For the month in which the days of INPS end and those of a leave measured in
+    months begin.  INPS pays its working days one by one, so ``others`` are
+    counted as they are; the Saturdays inside the rest are counted with it, as in
+    :func:`month_of_leave`, as many as the month has room for.
+
+    Returns:
+        :func:`deducted_days` of ``days`` and of those Saturdays.
+    """
+    if any(day.weekday() == _SATURDAY for day in (*days, *others)):
+        return deducted_days(pay, days)
+    room = int(pay.quota.divisor - deducted_days(pay, tuple({*days, *others}))[0])
+    inside = sorted(_saturdays(set(days) - set(others)))[:room]
+    return deducted_days(pay, (*days, *inside))

@@ -14,7 +14,11 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.days.rules import deducted_days, month_of_leave
+from ccnl_engine.absence.insured.days.rules import (
+    deducted_days,
+    month_of_leave,
+    part_month_of_leave,
+)
 from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.absence.insured.violence.models import GenderViolenceRules
 from ccnl_engine.absence.insured.violence.rules import clause_pay, split_leave
@@ -212,3 +216,36 @@ def test_a_saturday_named_is_a_working_day() -> None:
     six = tuple(sorted({*_days(date(2026, 8, 3), date(2026, 8, 31)), date(2026, 8, 8)}))
 
     assert month_of_leave(_by_26(), six) == (Decimal(22), Decimal(2200))
+
+
+@pytest.mark.parametrize(
+    ("others", "own", "units"),
+    [
+        ((date(2026, 10, 1), date(2026, 10, 9)), (12, 30), 17),
+        ((date(2026, 10, 1), date(2026, 10, 2)), (5, 30), 23),
+        ((date(2026, 10, 1), date(2026, 10, 10)), (12, 30), 15),
+    ],
+    ids=["two-saturdays", "none-between-the-two", "a-week-of-six-days"],
+)
+def test_the_month_the_leave_shares_with_inps(
+    others: tuple[date, date], own: tuple[int, int], units: int
+) -> None:
+    """The Saturdays inside the days of the firm alone, not those of INPS."""
+    inps = _days(*others)
+    if others[1].day == 10:
+        inps = (*inps, others[1])
+    firm = _days(*(date(2026, 10, day) for day in own))
+
+    assert part_month_of_leave(_by_26(), firm, others=inps)[0] == units
+    assert part_month_of_leave(_by_26(), inps, others=inps)[0] == len(inps)
+    whole = part_month_of_leave(_by_26(), (*inps, *firm), others=inps)
+    assert whole == (Decimal(len(inps) + units), Decimal(100 * (len(inps) + units)))
+
+
+def test_the_shared_month_is_never_more_than_a_month() -> None:
+    """June 2026, one day of INPS: 21 days and 4 Saturdays of the firm, 26 in all."""
+    inps, firm = (date(2026, 6, 1),), _days(date(2026, 6, 2), date(2026, 6, 30))
+    july = _days(date(2026, 7, 2), date(2026, 7, 31))
+
+    assert part_month_of_leave(_by_26(), firm, others=inps)[0] == 25
+    assert part_month_of_leave(_by_26(), july, others=(date(2026, 7, 1),))[0] == 25

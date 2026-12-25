@@ -31,11 +31,18 @@ pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 _FIRST = date(2026, 8, 3)
 
 
-def _leave(first: date, last: date, month: int, **worker: Any) -> PeriodResult:  # noqa: ANN401
+def _leave(
+    first: date,
+    last: date,
+    month: int,
+    *,
+    taken: int = 90,
+    **worker: Any,  # noqa: ANN401
+) -> PeriodResult:
     span = (first + timedelta(days=n) for n in range((last - first).days + 1))
     event = GenderViolenceLeaveEvent(
         days=tuple(day for day in span if day.weekday() <= 4),
-        days_taken_before=Decimal(90),
+        days_taken_before=Decimal(taken),
     )
     return artisan(event, month=month, **worker)
 
@@ -73,6 +80,19 @@ def test_a_month_across_two_is_a_month() -> None:
 
     assert october == {"abs": Decimal("1182.52"), "own": Decimal("354.76")}
     assert november == {"abs": Decimal("639.89"), "own": Decimal("191.97")}
+
+
+def test_the_month_in_which_the_ninety_days_end() -> None:
+    """1 to 9 October seven days of INPS, then 12 to 30 October of the firm.
+
+    15 days and the Saturdays 17 and 24, 17 / 26 of 1,808.56 at 30%; with the
+    seven of INPS 24 / 26 are deducted.  Without the Saturdays 22 were, and
+    313.02 was paid.
+    """
+    result = _event(_leave(date(2026, 10, 1), date(2026, 10, 30), 10, taken=83))
+
+    assert result["abs"] == Decimal("1669.44")
+    assert result["own"] == Decimal("354.76")
 
 
 def test_the_increments_are_left_out_of_the_thirty_per_cent() -> None:
