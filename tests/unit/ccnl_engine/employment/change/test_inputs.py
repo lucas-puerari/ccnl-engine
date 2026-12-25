@@ -125,6 +125,19 @@ def test_a_promotion_inside_a_month_is_recorded_on_the_seniority() -> None:
     )
 
 
+def test_the_return_to_a_level_puts_back_its_seniority() -> None:
+    """Level 3 for ten days, then 4: the seniority stated on the employment."""
+    changes = (
+        EmploymentChange(date(2026, 3, 10), level_code="3"),
+        EmploymentChange(date(2026, 3, 21), level_code="4"),
+    )
+
+    (up, back) = timeline(_SENIOR, changes, 2026, "p")
+
+    assert back[1].seniority == _SENIOR.seniority
+    assert changes[1].applied_to(up[1]).seniority == _SENIOR.seniority
+
+
 def test_a_change_on_the_hire_day_is_rejected() -> None:
     """The terms of the first day belong on the employment itself."""
     hired = Employment(
