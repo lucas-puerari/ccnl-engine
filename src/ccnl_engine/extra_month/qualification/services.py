@@ -18,6 +18,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
+from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.employment.category.models import parse_worker_category
 from ccnl_engine.event.facade import AbsenceEvent
 from ccnl_engine.extra_month.injury.rules import late_injury_days
@@ -35,6 +36,7 @@ from ccnl_engine.extra_month.unpaid.rules import (
 )
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.run.models import PayrollRun
+from ccnl_engine.sickness.cumulation.worker import worker_facts
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -51,7 +53,7 @@ if TYPE_CHECKING:
     from ccnl_engine.extra_month.parental.services import KindDays
     from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
     from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.seniority.inputs import SeniorityFact
+    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
     from ccnl_engine.sickness.models import SicknessEpisode
 
 
@@ -70,7 +72,7 @@ __all__ = [
 def non_accruing_days(
     events: Iterable[WorkEvent],
     ccnl: CCNL | None = None,
-    seniority: SeniorityFact | None = None,
+    worker: SicknessWorker | None = None,
     recorded: Iterable[SicknessEpisode] = (),
 ) -> frozenset[date]:
     """Return the days of the year's absences that suspend accrual.
@@ -79,8 +81,7 @@ def non_accruing_days(
         events: Every event of the year, of any run.
         ccnl: The contract, whose clauses may end the accrual of a long
             injury or sickness and suspend it in an unpaid parental leave.
-        seniority: The recognised seniority, for a clause that ends the
-            accrual by seniority.
+        worker: The facts of a clause by seniority or within the comporto.
         recorded: The sickness episodes the opening state records.
 
     Returns:
@@ -94,8 +95,8 @@ def non_accruing_days(
     return (
         _absence_days(events, suspends=True)
         | unaccrued_days(events, ccnl)
-        | late_injury_days(events, ccnl, seniority)
-        | late_sickness_days(events, recorded, ccnl, seniority)
+        | late_injury_days(events, ccnl, None if worker is None else worker.seniority)
+        | late_sickness_days(events, recorded, ccnl, worker)
     )
 
 
@@ -105,11 +106,11 @@ def run_non_accruing_days(
     """Return the days of the absences one run knows that suspend accrual.
 
     Returns:
-        :func:`non_accruing_days` of its events, its seniority and the
-        sickness its opening state records, and the :func:`unpaid_days`.
+        Its :func:`non_accruing_days`, recorded too, and :func:`unpaid_days`.
     """
     recorded = request.opening_state.accrual.sickness_episodes
-    days = non_accruing_days(request.events, ccnl, request.seniority, recorded)
+    worker = worker_facts(request, load_national_holidays())
+    days = non_accruing_days(request.events, ccnl, worker, recorded)
     return days | unpaid_days(request.events, ccnl, request)
 
 

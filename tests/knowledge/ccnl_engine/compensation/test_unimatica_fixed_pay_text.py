@@ -7,7 +7,10 @@ minimi of each level from 1 January 2025, 2026 and 2027.  Contingenza of annex
 - level 5 in 2026: 1,529.38 + 525.47 + 10.33 = 2,065.18;
 - quadro in 2026: 2,242.26 + 541.65 + 10.33 = 2,794.24.  The 51.65 of the
   "Norma transitoria per il settore grafico-editoriale" (art. 88) are only of
-  the quadri of that sector "in forza al 16 marzo 1993".
+  the quadri of that sector "in forza al 16 marzo 1993";
+- level 4 before the renewal is 1,518.13 in this table and in art. 108 of the
+  printed edition of 2021, 1,518.10 in the text of 9 March 2021 (p. 14), in the
+  table of 8 April 2025 (p. 8) and in annex 24.
 
 Art. 69 (agreement of 9 July 2018, p. 80): 175 hours and 30 minutes of ferie a
 year; "La giornata è pari ad un quinto dell'orario medio settimanale", 7.8 hours:
@@ -63,6 +66,35 @@ def test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr(
         found.base_salary.value_at(date(year, 1, 1)) for year in (2025, 2026, 2027)
     ] == [minimo + contingenza + Decimal("10.33") for minimo in minimi]
     assert [a.code for a in found.fixed_allowances] == ["MANEGGIO_DENARO"]
+
+
+#: Level: the minimo before the renewal, the signed increases of 2025 and 2026.
+_INCREASES = {
+    "Q": ("2066.17", "88.05", "88.05"),
+    "1": ("2057.95", "87.69", "87.69"),
+    "2": ("1739.01", "74.20", "74.20"),
+    "3": ("1623.13", "69.23", "69.23"),
+    "4": ("1518.13", "64.62", "64.62"),
+    "5": ("1409.38", "60.00", "60.00"),
+    "6": ("1301.20", "53.25", "53.25"),
+    "7": ("1128.02", "47.22", "47.22"),
+    "8": ("1039.95", "44.38", "44.38"),
+    "9": ("948.36", "40.47", "40.47"),
+    "10": ("832.37", "35.50", "35.50"),
+}
+
+
+@pytest.mark.parametrize("level", list(_INCREASES))
+def test_the_month_before_the_renewal(level: str) -> None:
+    """Column "minimi" of the same table; its increases lead to 2026 to the cent."""
+    before, *increases = map(Decimal, _INCREASES[level])
+    contingenza = Decimal(_TABLE[level][3])
+    (found,) = (lv for lv in load_ccnl(_ID).levels if lv.code == level)
+    december = found.base_salary.value_at(date(2024, 12, 31))
+    total = found.base_salary.value_at(date(2026, 1, 1)) - december
+
+    assert december == before + contingenza + Decimal("10.33")
+    assert abs(total - sum(increases)) <= Decimal("0.02")
 
 
 @pytest.mark.parametrize(

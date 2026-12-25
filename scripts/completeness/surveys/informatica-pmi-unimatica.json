@@ -683,6 +683,17 @@
       ]
     },
     {
+      "id": "thirteenth_month",
+      "variant": "sickness_past_comporto",
+      "clause": "Art. 72",
+      "text": 0,
+      "page": 81,
+      "quote": "nei limiti della conservazione al posto, nonché per gravidanza e puerperio",
+      "requirement_ids": [
+        "thirteenth_month_sickness_past_comporto"
+      ]
+    },
+    {
       "id": "travel_allowance",
       "variant": "day_trip",
       "clause": "Art. 47",
@@ -1065,6 +1076,17 @@
       "quote": "potranno essere invece concessi permessi retribuiti nella misura di 15 giorni annui",
       "requirement_ids": [
         "paid_leave_union"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "ferie_past_comporto",
+      "clause": "Art. 68, p. 112",
+      "text": 3,
+      "page": 112,
+      "quote": "periodi di assenza: per malattia ed infortunio nei limiti della conservazione del posto",
+      "requirement_ids": [
+        "paid_leave_ferie_past_comporto"
       ]
     }
   ],
