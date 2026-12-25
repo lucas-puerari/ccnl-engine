@@ -16,7 +16,13 @@ from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.seniority.definitions import PromotionRepricing
+from ccnl_engine.seniority.inputs import (
+    SeniorityFact,
+    SeniorityPromotion,
+    SenioritySource,
+)
 from ccnl_engine.seniority.maturation import matured_amount
+from ccnl_engine.seniority.models import SeniorityIncrements
 from ccnl_engine.seniority.repricing.rules import promoted_seniority
 from ccnl_engine.seniority.rules import _seniority_amount
 
@@ -120,21 +126,69 @@ def test_operai_quota_is_the_fixed_sector_amount() -> None:
     ) == Decimal("82.99")
 
 
-def test_promotion_keeps_the_matured_scatti_fixed() -> None:
-    """Two level-5 scatti at promotion to 6, a third later: 2 x 80.03 + 95.22."""
+_MARCH_2026 = date(2026, 3, 1)
+
+
+def _promoted(
+    level: str,
+    passages: tuple[tuple[str, int], ...],
+    now: int,
+    rules: SeniorityIncrements = _RULES,
+) -> Decimal:
+    """Return the seniority in March 2026 at ``now`` months of service.
+
+    Args:
+        level: Level of the run.
+        passages: Each level left with the months of service on the day.
+        now: Months of service on the first of March 2026.
+        rules: Seniority rules of the CCNL.
+
+    Returns:
+        The monthly amount.
+    """
+    promotion = None
+    for left, months in passages:
+        year, month = divmod(2026 * 12 + 2 - now + months, 12)
+        promotion = SeniorityPromotion(date(year, month + 1, 1), left, promotion)
+    assert promotion is not None
+    return promoted_seniority(
+        rules,
+        level,
+        promotion,
+        SeniorityFact(now, _MARCH_2026, SenioritySource.EMPLOYER_RECORDS),
+        now,
+        _MARCH_2026,
+        worker_category=WorkerCategory.IMPIEGATO,
+    )
+
+
+@pytest.mark.parametrize(
+    ("level", "passages", "now", "amount"),
+    [
+        # Level 5 of March 2022 and March 2024, level 6 of March 2026:
+        # 73.60 + 77.62 + 95.22.
+        ("6", (("5", 50),), 72, "246.44"),
+        # A month earlier for the service, none since: due in April 2022
+        # and April 2024, 73.60 + 77.62.
+        ("6", (("5", 50),), 71, "151.22"),
+        # One at each level: 68.79 of March 2022 at level 4, 77.62 of
+        # March 2024 at level 5, 95.22.
+        ("6", (("4", 30), ("5", 50)), 72, "241.63"),
+        # Two promotions and no scatto between: both of level 4,
+        # 68.79 + 72.46.
+        ("6", (("4", 50), ("5", 60)), 71, "141.25"),
+    ],
+    ids=["one", "none-since", "one-at-each-level", "none-between"],
+)
+def test_promotion_keeps_the_matured_scatti_fixed(
+    level: str, passages: tuple[tuple[str, int], ...], now: int, amount: str
+) -> None:
+    """Each scatto at the level and at the tranche it matured at."""
     rule = _RULES.on_promotion
     assert rule is not None
     assert rule.kept_fixed
     assert not rule.at_next_increment
-    assert promoted_seniority(
-        _RULES,
-        "6",
-        "5",
-        50,
-        72,
-        date(2026, 3, 1),
-        worker_category=WorkerCategory.IMPIEGATO,
-    ) == Decimal("255.28")
+    assert _promoted(level, passages, now) == Decimal(amount)
 
 
 _AUTOSCUOLE = load_ccnl("autoscuole-unasca").parameters.seniority_increments
@@ -159,15 +213,7 @@ def test_the_amount_kept_counts_in_fractions(
     level: str, origin: str, then: int, now: int, amount: str
 ) -> None:
     """Autoscuole art. 17 c. 5: 14.98 at level 3, 16.01 at level 4."""
-    assert promoted_seniority(
-        _AUTOSCUOLE,
-        level,
-        origin,
-        then,
-        now,
-        date(2026, 3, 1),
-        worker_category=WorkerCategory.IMPIEGATO,
-    ) == Decimal(amount)
+    assert _promoted(level, ((origin, then),), now, _AUTOSCUOLE) == Decimal(amount)
 
 
 def test_the_maximum_counts_increments_kept() -> None:

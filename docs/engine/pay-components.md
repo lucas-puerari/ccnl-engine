@@ -205,7 +205,10 @@ promotion; from the next increment every increment takes the amount of the
 new level. The promotion is `SeniorityFact.promotion`, a
 `SeniorityPromotion(effective_on, from_level)`: a `CompetenceYearPlan`
 records it from an `EmploymentChange` of level; state it for a promotion
-before the plan. Federmeccanica art. 6, Confapi art. 41 and Studi art. 134
+before the plan. Two promotions with no increment between them keep the amount
+of the first level: the plan records the chain, and `SeniorityPromotion.earlier`
+states it. Multiservizi art. 22 keeps each increment at the level and at the pay
+table of the month it matured in. Federmeccanica art. 6, Confapi art. 41 and Studi art. 134
 reprice at once, as a CCNL without the clause does.
 
 A worker put on the duties of a higher level for some days goes back to the
