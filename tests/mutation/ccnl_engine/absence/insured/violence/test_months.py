@@ -45,7 +45,6 @@ def _pay() -> MonthPay:
         extra_months=1,
         employee_rate=Decimal("0.0919"),
         agreed_share=Decimal(100),
-        piecework={_MARCH: Decimal(5)},
     )
 
 
@@ -129,10 +128,9 @@ def test_a_part_month_is_its_days(days: tuple[date, ...], hours: int) -> None:
 
 
 def test_the_pay_of_a_clause_of_the_minimo() -> None:
-    """The increments, the agreed share and the piecework stay out."""
+    """The increments and the agreed share stay out."""
     whole = clause_pay(_pay(), _rules(employer_months=2))
     minimo = clause_pay(_pay(), _rules(employer_months=2, of_minimum=True))
 
     assert whole == _pay()
     assert (minimo.monthly, minimo.agreed_share) == (Decimal(1730), Decimal(0))
-    assert minimo.piecework == {}

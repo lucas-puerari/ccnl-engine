@@ -70,7 +70,10 @@ def _gross(month: int = 3, run: PayrollRun | None = None, **worker: Any) -> Deci
 )
 def test_the_minimo_of_a_new_hire(level: str, march: str, october: str) -> None:
     """The two tables of 2026."""
-    new = {"level_code": level, "employment_period": EmploymentPeriod(date(2026, 1, 1))}
+    new: dict[str, Any] = {
+        "level_code": level,
+        "employment_period": EmploymentPeriod(date(2026, 1, 1)),
+    }
 
     assert [_gross(3, **new), _gross(10, **new)] == [Decimal(march), Decimal(october)]
 
@@ -107,7 +110,7 @@ def test_a_change_of_level_reprices_the_increments() -> None:
 
 def test_the_pay_of_a_half_time() -> None:
     """1,495.25 / 2."""
-    half = {
+    half: dict[str, Any] = {
         "weekly_hours": WeeklyHours(Decimal(20)),
         "full_time_weekly_hours": WeeklyHours(Decimal(40)),
     }

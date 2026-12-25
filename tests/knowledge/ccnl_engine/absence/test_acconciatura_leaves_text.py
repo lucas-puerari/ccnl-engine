@@ -217,8 +217,10 @@ def test_the_injury_in_the_probation() -> None:
     injury = WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 31))
     hired = date(2026, 1, 1)
     trial, past = (
-        _items(_run(injury, employment_period=EmploymentPeriod(hired, **end)))
-        for end in ({"probation_until": date(2026, 3, 31)}, {})
+        _items(
+            _run(injury, employment_period=EmploymentPeriod(hired, probation_until=end))
+        )
+        for end in (date(2026, 3, 31), None)
     )
 
     assert trial == past
