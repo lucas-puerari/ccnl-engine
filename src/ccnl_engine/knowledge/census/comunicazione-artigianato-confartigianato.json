@@ -373,6 +373,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_every_hour_of_a_week_of_36[156]",
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_ten_hours_with_three_increments[third-shift]",
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_hours_of_who_rotates_in_the_week_of_the_third_shift[day-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_hours_of_who_rotates_in_the_week_of_the_third_shift[holiday-worked-impiegato]",
         "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_shifts[third-impiegato]",
         "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_shifts[third-operaio]"
       ],

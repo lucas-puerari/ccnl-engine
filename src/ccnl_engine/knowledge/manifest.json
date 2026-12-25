@@ -507,7 +507,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/comunicazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "221e6ce765630bd2686a9235c55c60020aa90eb46c41362fee0346d63204d9dd",
+      "source_hash": "e63b55961f992467454e17cf15567d5c2970a02d0611e35b695e2fc6d68664da",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/comunicazione-artigianato-confartigianato.json.gz"
@@ -3018,7 +3018,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1c72fa0da488c68d3ebf1c48396edc31508756b5ad09910ac1f37a9493780698",
+      "source_hash": "e0dcfaa91d5eaec9ddf2bbfec4b9d45bf8602865ec7ca5e1d624586855add5af",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/comunicazione-artigianato-confartigianato.json.gz",

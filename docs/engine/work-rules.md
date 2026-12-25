@@ -138,7 +138,11 @@ which does not block the run. Overtime of a
 CCNL with a rate of its own for the workers on shifts (Telecomunicazioni: 40% at
 night and not 50%; Energia: the weekday overtime of the quadri) is paid as that
 of a worker not on shifts, with the notice `overtime_shift_status_unknown`,
-until `in_periodic_shift` is stated. A CCNL whose bands for the kind all start beyond a
+until `in_periodic_shift` is stated. Where the week of the third shift has an
+hour of its own (Area comunicazione: 36 hours at the same pay, the month over 156 and
+not 173), `third_shift_week` on the overtime, holiday or night event of a worker who
+rotates prices it on that hour; unstated, the hour is that of the other weeks, with the
+notice `third_shift_week_unknown`, which does not block. A CCNL whose bands for the kind all start beyond a
 threshold, or are not in force on the event date gives no multiplier. A
 kind with no percentage band but a band in EUR per hour (`indennita_per_hour`:
 the PA tables of fixed hourly amounts, e.g. the scuola ATA Tabella E1.7) is

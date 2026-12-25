@@ -154,6 +154,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "unpaid_absence_days": "PriorYearTaxFacts.unpaid_absence_days",
     "extra_deduction": "PensionFundEnrolment.extra_deduction",
     "in_periodic_shift": "OvertimeEvent.in_periodic_shift",
+    "third_shift_week": "OvertimeEvent.third_shift_week",
     "supplementary_hours_before": "OvertimeEvent.supplementary_hours_before",
     "agreed_annual_hours": "OvertimeEvent.agreed_annual_hours",
     "weekly_supplementary_hours_before": (

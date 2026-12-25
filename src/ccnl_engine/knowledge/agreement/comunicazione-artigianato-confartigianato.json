@@ -5451,7 +5451,7 @@
     "effective_until": null,
     "source": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
     "verification_status": "unverified",
-    "source_hash": "221e6ce765630bd2686a9235c55c60020aa90eb46c41362fee0346d63204d9dd",
+    "source_hash": "e63b55961f992467454e17cf15567d5c2970a02d0611e35b695e2fc6d68664da",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5510,8 +5510,7 @@
             "3",
             "2",
             "1B"
-          ],
-          "exception": "a worker who rotates, in the week of 36 hours of his third shift, whose hour is the month over 156 (arts. 25 and 60: 1.4971 in place of 1.35)"
+          ]
         },
         {
           "code": "OT_NOTTURNO",
@@ -5556,7 +5555,7 @@
               "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
             }
           },
-          "exception": "the night of a Saturday or of the eve of a holiday, for which art. 27 prints no rate; or a worker who rotates, in the week of 36 hours of his third shift, whose hour is the month over 156 (arts. 25 and 60: 1.6080 in place of 1.45)",
+          "exception": "the night of a Saturday or of the eve of a holiday, for which art. 27 prints no rate",
           "levels": [
             "6",
             "5",
@@ -5618,8 +5617,7 @@
             "3",
             "2",
             "1B"
-          ],
-          "exception": "a worker who rotates, in the week of 36 hours of his third shift, whose hour is the month over 156 (arts. 25 and 60: 1.6635 in place of 1.50)"
+          ]
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -5672,8 +5670,7 @@
             "3",
             "2",
             "1B"
-          ],
-          "exception": "a worker who rotates, in the week of 36 hours of his third shift, whose hour is the month over 156 (arts. 25 and 60: 1.8298 in place of 1.65)"
+          ]
         },
         {
           "code": "OT_DIURNO_QUADRI",
@@ -6462,14 +6459,14 @@
               "section": "Articolo 60 Determinazione della retribuzione oraria; Articolo 65 (impiegati, p. 54); Articolo 25 (p. 25)",
               "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173. In caso di orario settimanale di 36 ore la retribuzione oraria si ottiene dividendo la retribuzione mensile per 156. [Art. 25] l'orario per il 3° turno è di 36 ore settimanali a parità di retribuzione."
             },
-            "transformation": "A worker always on the third shift states full_time_weekly_hours 36: the monthly pay is that of the 40 hours and every hour is paid over 156. For who rotates between the shifts only the 24% of the third shift is over 156; an hour of overtime in that week keeps 173, and a notice gives the multiplier on 156: ten hours by day of a level 4 are 141.13 in place of 156.51.",
+            "transformation": "A worker always on the third shift states full_time_weekly_hours 36: the monthly pay is that of the 40 hours and every hour is paid over 156. Who rotates has that week in his weeks of the third shift alone: the event of overtime, holiday or night work states it (third_shift_week), and the hour and its maggiorazione are the month over 156. Ten hours by day of a level 4 are 156.51 there and 141.13 in the other weeks. An event that does not say is paid over 173 with a notice.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T17:24:17Z",
+              "extraction_timestamp": "2026-12-25T18:08:27Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T17:24:17Z",
+              "verified_at": "2026-12-25T18:08:27Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
             },
@@ -9295,7 +9292,7 @@
         ],
         "findings": [
           "The hours an elastic clause ADDS to a part time were refused; they take the 10% of the supplementary work, ten hours of a level 4 115.00.",
-          "The overtime of who rotates, in the week of the third shift, is still paid on 1/173, and now says so with the multiplier on 1/156.",
+          "The overtime, the holiday and the night worked by who rotates, in the week of the third shift, were paid on 1/173: the event now states the week and the run pays them on 1/156 (arts. 25, 60 and 65). Ten hours of overtime by day at 1,846.51 a month: 144.09 before, 159.79 now.",
           "An impiegato or a quadro injured at work in the probation had the three days of the law at 60% alone, 125.21: art. 21 gives them the top-up. From 2 to 31 March 2026 a level 4 has 208.68 for the three days and 352.49 beside INAIL, 561.17 in all. The amount is a reading: art. 21 names none.",
           "In the month in which the 90 days of INPS end, the Saturdays inside the days of the firm were left out: from 1 to 30 October 2026, seven days of INPS and then the firm's, a level 4 had 1,530.32 taken off and 313.02 paid; now 1,669.44 and 354.76.",
           "The levels and the allowance of the quadri are cited on the signed text, and no more on an aggregator.",
@@ -9399,10 +9396,11 @@
           "MATCH: the sickness of the operai (nothing for three days, the whole for ten, nothing after the 180th) and of the impiegati (six months, and half of it for four more past six years); twelve months of comporto in 21; the injury; the maternity on the net; the month at 30% of the minimo, 542.57; the 15 days of marriage leave; a holiday on a Sunday, 71.16 and 71.02; the illness in the notice.",
           "MATCH: the notice of the operai, 50, 40, 30, 25 and 20 working days (2,561.63 at level 4, by the hour and not at the 26th), and of the impiegati in the three bands of service, also in the ICT, from the next 1st or 15th; the notice in the TFR; 5 twelfths on 15 June and 6 on 16 June; twenty days of ferie left 1,707.75; the first day of an increment after the path of art. 24, and at twenty years for an impiegato.",
           "MATCH on the home workers, 1,000.00 by the tariffs: 220.00 at 22%, 74.00 at 7.4% without the 22% in its base (medium, two packets), 30.00 of expenses; the 30.00 and 25.00 of who pays no fund are owed to them too (medium). The least of 120 hours without the increments, 1,342.31 (medium), 28.17 less than with them, the reading the first packet leaned to.",
-          "MATCH on two readings that weigh against the worker: the premiums of the regular shifts are in the ferie and in the thirteenth alone (high); the training before 2025 matures no increment for who was in training then (high), and it is open for who was kept on before that day.",
+          "MATCH on a reading that weighs against the worker, open in part: the training before 2025 matures no increment for who was in training then (high), and it is open for who was kept on before that day.",
           "CORRECTED after the reading: ten hours ADDED to a part time by an elastic clause were refused. One packet gives them the 10% of the supplementary work (better grounded), another no premium (medium). The text does not settle it, and the file pays 115.00 at level 4 without increments, the reading for the worker.",
-          "THE READER LEANS THE OTHER WAY, for the worker, at 1,846.51 a month. (1) Overtime in the week of the third shift of who rotates on 1/156 (high): ten hours 159.79, the file 144.09 with a notice that gives the multiplier. (2) 4 October 2026, a Sunday: 71.02 or 71.16 (medium); the file nothing, the lists of arts. 59 and 64 being closed. (3) The four rests of who is hired in the year: all four (medium); the file by twelfths, two for a hire on 1 July, 170.78 less. (4) The 25.00 of SAN.ARTI. whole at half time in one packet, 12.50 in another (medium); the file 12.50. (5) A home worker with no work in the month: 30.00 and 25.00 owed all the same (low); the file nothing, 68.75 with the 22% and the 3%. (6) The month at 30% on the days of leave alone when it stops and starts again (medium); the file runs on the calendar.",
-          "THE READER LEANS THE OTHER WAY, against the worker; the file keeps the reading for the worker. (1) The 90 days more of a certified disability for the operai alone (medium). (2) A closure gives four weeks also to who has a longer notice (high): 1,707.76 at level 4, the file 2,561.63. (3) The fixed term of art. 38 bis: a level 4 paid as a level 6 and then as a 5, without counting the 5bis; the file as a 5 and then a 5bis. (4) The halves of a term made longer are those of the new term (medium). (5) Overtime at night on a Saturday: 35% or 40%, no rate being printed; the file 45%, with a notice.",
+          "ADOPTED: overtime in the week of the third shift of who rotates is on 1/156 (high), ten hours 159.79 at 1,846.51 a month. The file had 144.09, with a notice.",
+          "THE READER LEANS THE OTHER WAY, for the worker, at 1,846.51 a month. (1) 4 October 2026, a Sunday: 71.02 or 71.16 (medium); the file nothing, the lists of arts. 59 and 64 being closed. (2) The four rests of who is hired in the year: all four (medium); the file by twelfths, two for a hire on 1 July, 170.78 less. (3) The 25.00 of SAN.ARTI. whole at half time in one packet, 12.50 in another (medium); the file 12.50. (4) A home worker with no work in the month: 30.00 and 25.00 owed all the same (low); the file nothing, 68.75 with the 22% and the 3%. (5) The month at 30% on the days of leave alone when it stops and starts again (medium); the file runs on the calendar.",
+          "THE READER LEANS THE OTHER WAY, against the worker; the file keeps the reading for the worker. (1) The 90 days more of a certified disability for the operai alone (medium). (2) A closure gives four weeks also to who has a longer notice (high): 1,707.76 at level 4, the file 2,561.63. (3) The fixed term of art. 38 bis: a level 4 paid as a level 6 and then as a 5, without counting the 5bis; the file as a 5 and then a 5bis. (4) The halves of a term made longer are those of the new term (medium). (5) Overtime at night on a Saturday: 35% or 40%, no rate being printed; the file 45%, with a notice. (6) The premiums of the regular shifts in the ferie and the thirteenth alone, the two art. 34 names (high); the file has their average in the sickness, the injury, the maternity, the notice and a holiday on a Sunday too, 178.08 more in a whole month of sickness or maternity with eight third shifts a month.",
           "THE READER LEANS THE OTHER WAY, with no side: the level of a term of 15 months goes up after seven months and a half (medium), the file after seven. A day of absence or of sickness of an impiegato at eight hours of 1/173 in one packet, 85.39, at a 26th in another (low), 71.02, as in the file.",
           "OPEN for the reader and declared in the file: which of the three months of the violence leave is paid; the months of whole pay of a second illness of an impiegato; the rests and the ferie left at the end; the 80% of art. 37 on the element of the bilateral bodies (24.00) or beside it (30.00, the file).",
           "FOUND and not modelled: the impiegati in service on 1 January 1979 reach twelve increments (art. 67). The INPS rates of the qualified workers and the agreement of 17 December 2021 were not asked.",
