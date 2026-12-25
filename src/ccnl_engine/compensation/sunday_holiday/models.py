@@ -14,6 +14,8 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 __all__ = ["AddedHolidays", "ExHolidayPay", "SundayHolidayPay", "WeekDaysDivisor"]
 
 _SUNDAY = 6
+#: The festa nazionale, 25 April and 1 May (L. 260/1949 art. 5).
+STATUTORY = frozenset({"04-25", "05-01", "06-02"})
 
 
 class ExHolidayPay(BaseModel):
@@ -134,6 +136,10 @@ class SundayHolidayPay(BaseModel):
             absence and any other cause imputable to the worker).
         permit_on_request: Day codes whose further day the worker may take as a
             paid permit instead (:mod:`~.permit.rules`; FISM art. 65).
+        statutory_only_roles: Roles (``Employment.roles``) the clause does not
+            pay: their holders keep the civil holidays of the law, at the quota
+            of the clause (Chimica art. 11: the day more is for the "lavoratore
+            giornaliero" and the "addetto al turno 2x5 o 2x6").
         by_category: The clause of a worker category in place of this one
             (operai paid in hours, impiegati a 26th); on a CCNL that has it
             an unknown category reads no clause.
@@ -166,6 +172,7 @@ class SundayHolidayPay(BaseModel):
     unpaid_in_suspension: tuple[str, ...] = ()
     unpaid_reasons: tuple[str, ...] = (DISCIPLINARY_SUSPENSION,)
     permit_on_request: tuple[str, ...] = ()
+    statutory_only_roles: tuple[str, ...] = ()
     by_category: dict[WorkerCategory, SundayHolidayPay] = Field(default_factory=dict)
     legacy_section: SundayHolidayPay | None = None
     provenance: RuleProvenance
@@ -183,3 +190,15 @@ class SundayHolidayPay(BaseModel):
             code for a in self.added_from if a.valid_from <= day for code in a.holidays
         )
         return frozenset((*self.holidays, *added))
+
+    def for_roles(self, roles: frozenset[str] | None) -> SundayHolidayPay:
+        """Return the clause as it pays a worker holding ``roles``.
+
+        Returns:
+            The clause itself, or for a holder of one of
+            ``statutory_only_roles`` its civil holidays of the law alone.
+        """
+        if not roles or roles.isdisjoint(self.statutory_only_roles):
+            return self
+        law = tuple(code for code in self.holidays if code in STATUTORY)
+        return self.model_copy(update={"holidays": law, "added_from": ()})
