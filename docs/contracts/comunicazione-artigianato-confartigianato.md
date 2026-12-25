@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 46 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 50 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-18 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-25 |
 | **Latest salary tranche** | 2026-11-01 |
 
 ## Review history
@@ -80,6 +80,7 @@ termine del periodo di apprendistato al lordo delle ritenute previdenziali. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The PMI tables, the category of level 1A, the absorption of the quadri allowance and the monthly cap of the trasferta. | corrected | The PMI table of the verbale (p. 3, read on the page image) was missing: now the levels' table of sub-sector 'pmi', micro non artigiane included.<br>Level 1A is the quadri (Art. 24, p. 19: 'Profili: quadri').<br>The quadri allowance of Art. 71 was paid whole whatever the superminimo: it now absorbs the absorbable superminimo up to half its amount.<br>The 10.00 a day of Art. 53 was paid past the tenth day of the month: now capped at ten. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 49, 63, 69, 70 and 70 bis of the consolidated text and the renewal of 18 November 2024. | corrected | The notice was not encoded; the ICT companies have their own impiegati table (art. 70 bis), now the ict subsector. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Overtime: artt. 27 and 71, PDF p. 28 and 71 (page images) of the coordinated text; art. 27 is the same in the text of 2018, p. 26 (page image). | corrected | Weekday overtime was 25%: art. 27 has 35%.<br>Night overtime was 50%: 45%.<br>Night overtime on a holiday had no rate and was refused: 65%.<br>50% on a holiday matches.<br>The quadri take art. 27 with a notice: art. 71 sends them to the company treatment. |
+| 2026-12-25 | claude-opus-5-6 (ai) | Arts. 25, 26, 32, 43, 59, 60, 62, 64 and 65 of the signed text of 2018, read on the OCR and on the images of pp. 25, 26, 28, 51 and 52; the tables of the verbale of 25 November 2024, read on the images of pp. 2-3. | corrected | Ferie: 20 days (22 after five years) of an aggregator became the 180 hours of art. 32; they accrue, and what is left is paid at the end.<br>The 16 hours of permits and the four days for the abolished holidays were missing.<br>Operaio sick for up to six days: the first three days were paid, the text does not pay them.<br>The hour of the third shift is over 156, not 173.<br>The renewal increments in the minimo are measured on the table of 30 November 2024. |
 
 ## Salary table
 
@@ -357,27 +358,25 @@ Each simplification below is a model limitation of the registry. An open limitat
 | SOURCE: ADAPT Farecontrattazione.it — Academic analysis of the Nov 2024 rinnovo. Confirms: aziende artigiane total increase EUR 200 over 4 tranches (Dec 2024, Jul 2025, Mar 2026, Nov 2026). Apprenticeship new rules: operai/tecnici 5 years max, amministrativi 3 years, centraliniste 2 years. Apprentice seniority accrual improved in rinnovo. CNEL G016, INPS ARTIGIANATO sector. | altro | 2024-11-18 | [↗](https://farecontrattazione.adapt.it/per-una-storia-della-contrattazione-collettiva-in-italia-247-il-nuovo-ccnl-artigianato-area-comunicazione-un-rinnovo-contrattuale-al-passo-con-i-tempi/) |
 
 ??? note "Coverage notes"
-    SALARY MODEL: conglobated (minimi tabellari conglobati). Confirmed: ilccnl.it shows contingenza=0.00 for all levels. Back-calculation at Jul 2025: livello 4=1763.56/173=10.194 EUR/h, livello 1B=2160.15/173=12.487 EUR/h, livello 6=1452.42/173=8.394 EUR/h — all values divide to proportional hourly rates consistent with divisor 173, confirming conglobated model.
+    SALARY MODEL: the minimi of the verbale integrativo of 25 November 2024 (pp. 2-3, read on the page images) are one amount for each level, with no contingenza or EDR beside it.
     
-    CNEL CODE: G016 confirmed from kitech.it and ADAPT farecontrattazione.it.
+    CNEL CODE: G016, archive of the CNEL, deposit 198585 (verbale integrativo of 25 November 2024).
     
-    TRANCHE DATES: four tranches — 2024-12-01 (from Nov 2024 verbale integrativo), 2025-07-01, 2026-03-01, 2026-11-01. Source: redigo.info. Cross-validated Mar 2026 values against kitech.it.
+    TRANCHE DATES: 1 December 2024, 1 July 2025, 1 March 2026 and 1 November 2026, the columns of the verbale integrativo of 25 November 2024, pp. 2-3.
     
-    HOURLY DIVISOR: 173. Source: ilccnl.it explicit '173.00 ore'. Cross-validated via back-calculation across 3 levels (see conglobated check above).
+    HOURLY DIVISOR: 173 for the week of 40 hours, 156 for that of 36: arts. 60 (operai, p. 52) and 65 (impiegati, p. 54), signed text of 27 February 2018 (sha256 0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513).
     
-    ADDITIONAL MONTHS: 13 (tredicesima only). Source: ilccnl.it ('una mensilita globale di fatto'). No quattordicesima.
+    ADDITIONAL MONTHS: the thirteenth alone, arts. 61 (operai) and 66 (impiegati, p. 55), signed text of 27 February 2018 (sha256 0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513).
     
-    SENIORITY: biennale (every 24 months), maximum 5 scatti. Per-level EUR amounts from two independent aggregators (kitech.it, lavoro-economia.it): 1A=16.01, 1B=16.01, 2=14.20, 3=13.43, 4=12.65, 5bis=11.88, 5=11.36, 6=10.33. Cadence confirmed '5 aumenti biennali' from lavoro-economia.it. SIMPLIFICATION: primary source (CCNL PDF or official signatory site) not fetched; amounts not disputed by the 2024 rinnovo analysis (informaimpresa.it mentions only the NEW EUR 10 apprentice scatto, not a change to permanent scatti).
+    SENIORITY: an increment every two years, five at most, arts. 58 (operai) and 67 (impiegati), signed text of 27 February 2018 (sha256 0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513): 1A and 1B 16.01, 2 14.20, 3 13.43, 4 12.65, 5bis 11.88, 5 11.36, 6 10.33.
     
     APPRENTICE SENIORITY: EUR 10.00 from 2025-01-01. New clause introduced by Nov 2024 rinnovo ('Migliorata la norma relativa agli apprendisti che andranno a maturare gli scatti di anzianita'). Amount EUR 10.00 from CNA Ancona official communication. Zero before Jan 2025.
-    
-    LEVEL 1A FUNCTION ALLOWANCE: indennita di funzione EUR 51.65, confirmed kitech.it Mar 2026 (base 2490.07 + allowance 51.65 = total 2541.72). Assumed constant from Dec 2024; no primary source shows a change in this amount through the 2024 rinnovo.
     
     LEVEL ORDERING: 6 (lowest) < 5 < 5bis < 4 < 3 < 2 < 1B < 1A (highest). Level 5bis has higher salary than level 5 — this is correct per the CCNL (5bis = specializzato BIS, above the basic specializzato).
     
     APPRENTICESHIP PERCENTAGES (Art. 36 c. 6-7, signed renewal of 18 November 2024, CNA, PDF pp. 7-9, read on the page images), on the retribuzione tabellare of the destination level: 1st group (levels 3, 2, 1B, 1A) and 2nd group (4, 5bis), 5 years, 60, 60, 70, 70, 85, 85, 90, 90, 100, 100% by semester; the 5bis figures of 3 years ('sbobinatura [...] con l'interpretazione dei contenuti, correzione bozze, battitura testi') 60, 60, 75, 75, 90, 90%; 3rd group (level 5), 4 years, 60, 60, 70, 70, 90, 90, 100, 100%; the level 5 figures of 2 years 60, 80, 85, 95%; impiegati amministrativi of every level, 3 years, 60, 60, 70, 70, 90, 90%. These are the tracks of the file; the PMI tracks are those of Parte II art. 3 (p. 20).
     
-    INPS: reuses 2026-artigianato.json (ARTIGIANATO sector).
+    INPS SECTOR OF THE EMPLOYER: the CCNL has a Parte I for the artisan firms and a Parte II for the PMI and the micro-imprese that are not artisan. An artisan firm is classified artigianato; the others by the activity they carry out (art. 49 L. 88/1989), industria (printing) or terziario (agencies, web, photography). The employer states EmployerProfile.inps_sector; until it does the run is computed on the rates of the artigianato and has a missing_fact blocker. The FSBA is of the artisan firms alone (solidarity_funds.sectors).
     
     PMI NON ARTIGIANE: the verbale integrativo of 25 November 2024 (pp. 2-3) has a table of the 'Imprese artigiane' and one of the 'PMI', 7.00 higher at level 4 from November 2026. An employer that is not artisan states EmployerProfile.subsector 'pmi' and is paid the PMI table (levels base_salary_by_subsector); the micro-imprese non artigiane, which the CCNL puts in the same Parte II ('alle micro-imprese non artigiane così come definite dalle normative vigenti'), take it too, the higher table (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). An employer stating no sub-sector is paid the artisan table.
     
