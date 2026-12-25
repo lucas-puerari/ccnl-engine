@@ -28,7 +28,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Callable, Iterable
 
     from ccnl_engine.sickness.models import SicknessEpisode
 
@@ -74,20 +74,21 @@ def excluded_days(
     *,
     hospital: bool,
     other: CountExclusions | None,
+    days: Callable[[date, date], int] | None = None,
 ) -> int:
     """Return the sick days from ``first`` to ``last`` the counts leave out.
 
     Returns:
         The days of the hospital stays when ``hospital``, of the therapy
         days and of the long serious episodes up to their maximum under
-        ``other``, each day once.
+        ``other``, each day once; of them, those ``days`` counts when given.
     """
     ordered = sorted(episodes, key=lambda e: e.started_on)
     left: set[date] = set()
     if hospital:
         left.update(_stay_days(ordered, first, last))
     if other is None:
-        return len(left)
+        return _counted(left, days)
     if other.therapy_days:
         left.update(
             d
@@ -97,7 +98,11 @@ def excluded_days(
         )
     serious = [d for d in _serious_days(ordered, first, last, other) if d not in left]
     left.update(serious[: other.serious_max_days])
-    return len(left)
+    return _counted(left, days)
+
+
+def _counted(left: set[date], days: Callable[[date, date], int] | None) -> int:
+    return len(left) if days is None else sum(days(d, d) for d in left)
 
 
 def _stay_days(episodes: list[SicknessEpisode], first: date, last: date) -> list[date]:

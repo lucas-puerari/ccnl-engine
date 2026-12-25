@@ -435,8 +435,8 @@
       "calculation": "compensation.duties",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_higher_duties_text.py::test_the_difference_from_the_pay_of_the_worker",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_higher_duties_text.py::test_five_months_in_a_row_give_the_level"
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_higher_duties_text.py::test_the_difference_from_the_pay_of_the_worker[three-increments]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_higher_duties_text.py::test_five_months_in_a_row_give_the_level[five-months-on-31-march]"
       ],
       "remediation": "Recheck art. 37 (signed text p. 72) at the next renewal: the difference from the pay in fact, the level after five months in a row or more than six in nine. The caller states the periods in Employment.higher_duties and the promotion as a change of level."
     },
@@ -1160,9 +1160,12 @@
       "discriminant": "vertical_part_time",
       "rule": "work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "A vertical part-timer keeps the job 325 working days (390 on six days a week) and has 129 (154) whole and 86 (103) at a half, each in proportion to the hours, in place of the calendar days (art. 27, p. 26). The engine counts the calendar days for this CCNL: the pay changes past the 180th day alone."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_vertical_sickness_text.py::test_the_days_agreed_set_the_pay[eleven-illnesses]",
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_vertical_sickness_text.py::test_the_days_agreed_set_the_pay[six-illnesses]"
+      ],
+      "remediation": "Recheck the table of art. 27 (signed text p. 26) against the article on sickness at the next renewal: it still has fifteen months, the article twelve. The caller states the days in Employment.work_pattern."
     },
     {
       "id": "sunday_holiday_discontinuous_sunday",

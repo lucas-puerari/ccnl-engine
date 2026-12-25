@@ -58,6 +58,8 @@ from ccnl_engine.run.types import PeriodId
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
 
+pytestmark = pytest.mark.census("informatica-pmi-unimatica")
+
 _NONE = SeniorityFact(0, date(2026, 3, 1), "payslip")
 _THREE = SeniorityFact(75, date(2026, 3, 1), "payslip")
 _MARCH = (HigherDuties("5", date(2026, 3, 10), date(2026, 3, 20)),)

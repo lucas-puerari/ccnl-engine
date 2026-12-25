@@ -572,10 +572,12 @@
         "date": "2026-12-25",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The duties of a higher level done for a time (art. 37).",
+        "scope": "The duties of a higher level done for a time (art. 37) and the sickness of a vertical part time (art. 27).",
         "independence": "same_process",
         "checked": [
-          "work_rules.higher_duties"
+          "work_rules.higher_duties",
+          "work_rules.sickness_rules",
+          "work_rules.apprentice_sickness_rules"
         ],
         "outcome": "corrected",
         "sources": [
@@ -585,7 +587,8 @@
           }
         ],
         "findings": [
-          "The stretch of a month at the higher level paid the difference between the two levels to who has increments too (51.11 for nine weekdays of 22 from level 6 to 5 with three increments, March 2026); the clause owes the difference from the pay the worker has (34.62)."
+          "The stretch of a month at the higher level paid the difference between the two levels to who has increments too (51.11 for nine weekdays of 22 from level 6 to 5 with three increments, March 2026); the clause owes the difference from the pay the worker has (34.62).",
+          "The sick days of a vertical part-timer were counted by the calendar against 180 and 365; the text counts the days agreed against 129, 86 and 325, in proportion to the hours."
         ]
       }
     ]
@@ -3188,7 +3191,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "66a500928e71e556732cf02f9ee64c212eb3832923ead8d7e95d3aa00b41987e",
+    "source_hash": "41809e6a45c4fc71d5ac7c359bff3af095f828dd8497b187b5ed352bdfa242e6",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4594,6 +4597,49 @@
             }
           ],
           "rate": "0"
+        },
+        "vertical": {
+          "weeks": [
+            {
+              "week_days": 5,
+              "full_pay_days": 129,
+              "reduced_days": 86,
+              "comporto_days": 325
+            },
+            {
+              "week_days": 6,
+              "full_pay_days": 154,
+              "reduced_days": 103,
+              "comporto_days": 390
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "26",
+              "section": "Art. 27 Lavoro a tempo parziale, dichiarazione a verbale",
+              "quote": "il periodo di conservazione del posto di lavoro in caso di malattia o di infortunio non sul lavoro è trasformato in giornate lavorative per n° 325 gg. in caso di prestazione su 5 gg., e di 390 gg. in caso di prestazione su 6 gg."
+            },
+            "transformation": "A vertical or mixed part time is counted in the days it agreed to work: whole pay for 129 days (154 on six days a week), half for the next 86 (103), the job kept for 325 (390), each times the hours of the worker over those of the full time, over the same 36 months.",
+            "note": "The table and the article on sickness of the same signed text (pp. 74-76) do not match: 325 days of five a week are fifteen months and 86 days are 120 of the calendar, where the article keeps the job twelve months and pays a half for six. READING: the table is the rule for the vertical part time and holds as printed; on the article it would be 261 days and 131 at a half. READING on the rest: the months of the year worked count in the proportion; holidays are no agreed days; the 90 days a disability adds and the quarter of a fixed term take the rate of the table (129 for 180); the 90 days of the long absences left out stay days of the calendar, of which only those agreed are counted. Same words in the printed edition, art. 29, pp. 49-50.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T02:05:32Z",
+              "effective_from": "2018-08-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T02:05:32Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
+            }
+          }
         }
       },
       "provenance": {
@@ -5210,6 +5256,49 @@
             }
           ],
           "rate": "0"
+        },
+        "vertical": {
+          "weeks": [
+            {
+              "week_days": 5,
+              "full_pay_days": 129,
+              "reduced_days": 86,
+              "comporto_days": 325
+            },
+            {
+              "week_days": 6,
+              "full_pay_days": 154,
+              "reduced_days": 103,
+              "comporto_days": 390
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "26",
+              "section": "Art. 27 Lavoro a tempo parziale, dichiarazione a verbale",
+              "quote": "il periodo di conservazione del posto di lavoro in caso di malattia o di infortunio non sul lavoro è trasformato in giornate lavorative per n° 325 gg. in caso di prestazione su 5 gg., e di 390 gg. in caso di prestazione su 6 gg."
+            },
+            "transformation": "A vertical or mixed part time is counted in the days it agreed to work: whole pay for 129 days (154 on six days a week), half for the next 86 (103), the job kept for 325 (390), each times the hours of the worker over those of the full time, over the same 36 months.",
+            "note": "The table and the article on sickness of the same signed text (pp. 74-76) do not match: 325 days of five a week are fifteen months and 86 days are 120 of the calendar, where the article keeps the job twelve months and pays a half for six. READING: the table is the rule for the vertical part time and holds as printed; on the article it would be 261 days and 131 at a half. READING on the rest: the months of the year worked count in the proportion; holidays are no agreed days; the 90 days a disability adds and the quarter of a fixed term take the rate of the table (129 for 180); the 90 days of the long absences left out stay days of the calendar, of which only those agreed are counted. Same words in the printed edition, art. 29, pp. 49-50.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T02:05:32Z",
+              "effective_from": "2018-08-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T02:05:32Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
+            }
+          }
         }
       },
       "provenance": {
@@ -5826,10 +5915,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T01:55:07Z",
+          "extraction_timestamp": "2026-12-25T02:05:32Z",
           "effective_from": "2018-07-09",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T01:55:07Z",
+          "verified_at": "2026-12-25T02:05:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-unimatica-open-rows"
         }
