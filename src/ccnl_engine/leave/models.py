@@ -1,10 +1,9 @@
 """Paid leave rules of a CCNL: ferie, ROL and ex festività, and their payout.
 
 The ferie days of a year (:class:`LeaveRules`) are read by every CCNL file.
-A CCNL whose text was read for the accrual also states how the days accrue
-month by month (:class:`FerieAccrual`), the hours of each permit bucket
-(:class:`PermitRules`) and the basis of the indemnity for the leave left
-at the end (:class:`LeaveTermination`); without them nothing accrues nor is paid.
+A CCNL read for the accrual also states how the days accrue by month
+(:class:`FerieAccrual`), the hours of each permit bucket (:class:`PermitRules`)
+and the basis of the indemnity at the end (:class:`LeaveTermination`).
 """
 
 from __future__ import annotations
@@ -74,13 +73,15 @@ class FerieAccrual(BaseModel):
 
     Attributes:
         month_credit: Which months accrue a twelfth of the days; ``None``
-            when the text does not say how a month fraction counts: a month
-            served in part accrues nothing and the accrual is not exact.
+            when the text does not say: a month served in part accrues
+            nothing and the accrual is not exact.
         settlement_step: Days the ferie accrued round up to when the
             employment ends: half a day in Logistica (art. 24 c. 3), a
             hundredth in Autoscuole (art. 22 c. 5: "al secondo decimale
             superiore nel caso di pagamento per cessazione di rapporto");
             ``None`` does not round them.
+        operaio_service_share: Share of the service as an operaio before the
+            passage to impiegato the days count (Chimica PMI art. 9); ``None`` all.
         provenance: Source of the twelfths and of the month rule.
     """
 
@@ -88,6 +89,7 @@ class FerieAccrual(BaseModel):
 
     month_credit: MonthCredit | None = None
     settlement_step: Decimal | None = Field(default=None, gt=_ZERO)
+    operaio_service_share: Decimal | None = Field(default=None, ge=_ZERO, lt=_ONE)
     provenance: RuleProvenance | None = None
 
 
@@ -192,11 +194,9 @@ class LeaveRules(BaseModel):
     ``permit_deadline`` pays the permits of a year not taken by its deadline.
     ``rota_annual_days`` replace ``default_annual_days`` for the rota of a guard
     (``Employment.rota``).  ``flexibility`` sets the permits a flexible week
-    earns.  ``banked_overtime`` is the account of the banked overtime hours
-    (``OvertimeEvent.banked``); ``None`` keeps them out.  ``period_hours`` pays
-    the days at the hours of the months they matured in.
-
-    ``provenance`` links this rule to its CCNL article.
+    earns.  ``banked_overtime`` is the account of the hours of
+    ``OvertimeEvent.banked``.  ``period_hours`` pays the days at the hours of
+    the months they matured in.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)

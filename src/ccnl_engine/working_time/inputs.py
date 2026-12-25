@@ -267,7 +267,7 @@ class ShiftWorkEvent:
             CCNL band of ``kind`` and hourly base, both then required.
         hours: Hours of the shift, above 0 and at most 744.
         kind: The shift of the rotation; ``None`` when not stated.
-        shifts: Days of shift worked, for a CCNL that pays the day (Sanità).
+        shifts: Days of shift worked (Sanità); 0 on a paid day off (Chimica PMI).
         service: The kind of rotation, by the code of the CCNL band (Mobilità AF).
         regular: Whether the work is not occasional, which puts its pay in the
             TFR of a CCNL silent on it; ``None`` counts as regular.

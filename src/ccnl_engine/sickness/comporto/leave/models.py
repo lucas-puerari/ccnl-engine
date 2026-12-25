@@ -25,6 +25,13 @@ class LeavePastComporto(BaseModel):
             stop on every day past the comporto; empty for none.
         disability_days: Whether the days a certified disability adds stop the
             ferie above the four weeks and the permits, for every category.
+        permits: Whether the permits stop on every day past the comporto, for
+            every category (Unionchimica art. 45 A: "agli effetti di tutti gli
+            istituti contrattuali entro i limiti della conservazione del posto").
+        ferie_in_fifths: Whether a day of ferie is a fifth of the week however many
+            days it is worked on, so that the four weeks are 20 of them on a
+            six-day week too (Unionchimica art. 21: "La giornata è pari ad un
+            quinto dell'orario medio settimanale").
         provenance: The clauses.
     """
 
@@ -32,4 +39,6 @@ class LeavePastComporto(BaseModel):
 
     ferie_categories: frozenset[WorkerCategory] = frozenset()
     disability_days: bool = False
+    permits: bool = False
+    ferie_in_fifths: bool = False
     provenance: RuleProvenance

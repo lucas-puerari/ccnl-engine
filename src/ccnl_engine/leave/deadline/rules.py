@@ -4,15 +4,35 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+
 if TYPE_CHECKING:
     from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.leave.deadline.models import PermitDeadline
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.run.types import PeriodId
 
-__all__ = ["carries_permits", "deadline_of", "lapsing_year"]
+__all__ = [
+    "PERMIT_CARRYOVER_UNKNOWN",
+    "carries_permits",
+    "deadline_of",
+    "lapsing_year",
+]
 
 _DECEMBER = 12
+
+#: The employer's choice for the permits of a year left untaken is unknown.
+PERMIT_CARRYOVER_UNKNOWN = CalculationIssue(
+    code="permit_carryover_unknown",
+    message=(
+        "the CCNL pays the permits not taken within their year at its end or "
+        "at the deadline of the next year, at the employer's choice: state "
+        "EmployerProfile.permit_carryover; nothing is paid"
+    ),
+    status=CalculationStatus.PROVISIONAL,
+    fact="permit_carryover",
+    capability="leave",
+)
 
 
 def deadline_of(rules: LeaveRules | None, month: int) -> PermitDeadline | None:

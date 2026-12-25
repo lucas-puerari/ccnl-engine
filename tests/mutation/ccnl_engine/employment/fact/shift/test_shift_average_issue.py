@@ -59,6 +59,7 @@ def _ctx(
     ratei: tuple[tuple[ExtraMonthKind, int], ...] = (),
     closes: bool = False,
     ccnl: str = "informatica-pmi-unimatica",
+    roles: frozenset[str] = frozenset(),
 ) -> RunContext:
     return cast(
         "RunContext",
@@ -75,12 +76,14 @@ def _ctx(
                 qualifying_shifts=qualifying,
                 shift_premium_average=average,
                 events=events,
+                held_roles=roles,
             ),
         ),
     )
 
 
 _JUNE = RunKind.REGULAR
+_ROTAS = ("ciclo_continuo", "turno_2x7", "turno_3x7", "turno_semicontinuo")
 _HOLDING = (
     GenderViolenceLeaveEvent((_DAY,)),
     MaternityLeaveEvent(_DAY, _DAY),
@@ -107,6 +110,10 @@ def _nothing_of_the_month(monkeypatch: pytest.MonkeyPatch) -> None:
         _ctx(weekly=None, events=(object(), _shift(regular=None))),
         _ctx(weekly=None, events=(_shift(regular=True),)),
         _ctx(weekly=None, events=(_night(regular=True),)),
+        *(
+            _ctx(weekly=None, roles=frozenset({"operaio_viaggiante", role}))
+            for role in _ROTAS
+        ),
         _ctx(_JUNE, ratei=((_THIRTEENTH, 6),)),
         _ctx(_JUNE, ratei=((_FOURTEENTH, 6), (_THIRTEENTH, 1))),
         _ctx(_JUNE, closes=True),
@@ -118,6 +125,7 @@ def _nothing_of_the_month(monkeypatch: pytest.MonkeyPatch) -> None:
         "a-shift",
         "regular",
         "night",
+        *_ROTAS,
         "ratei",
         "both-ratei",
         "the-end",
@@ -153,6 +161,7 @@ def test_a_worker_on_shifts_is_asked(ctx: RunContext) -> None:
         _ctx(_JUNE, ratei=((_THIRTEENTH, 0),)),
         _ctx(_JUNE, ratei=((_FOURTEENTH, 6),)),
         _ctx(weekly=None),
+        _ctx(weekly=None, roles=frozenset({"guardiano"})),
         _ctx(weekly=0, qualifying=False),
         _ctx(weekly=None, events=(object(), _shift(regular=False))),
         _ctx(weekly=None, events=(_night(regular=None), _night(regular=False))),
@@ -166,6 +175,7 @@ def test_a_worker_on_shifts_is_asked(ctx: RunContext) -> None:
         "no-ratei",
         "ratei-of-the-other",
         "unknown",
+        "another-role",
         "day-worker",
         "occasional",
         "a-night",

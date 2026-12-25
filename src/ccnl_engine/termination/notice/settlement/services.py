@@ -40,8 +40,12 @@ if TYPE_CHECKING:
 __all__ = ["RATE_UNKNOWN", "NoticeTax", "notice_tax"]
 
 _KIND = "notice_indemnity_item"
-#: The items taxed apart at the TFR rate: the notice and the fixed-term ones.
-_KINDS = frozenset({_KIND, "fixed_term_indemnity_item"})
+#: The items taxed apart at the TFR rate, one for each act that ends the contract.
+_KINDS = frozenset({
+    _KIND,
+    "fixed_term_indemnity_item",
+    "ownership_change_indemnity_item",
+})
 _CAPABILITY = "termination_notice"
 #: Issue of an indemnity the run cannot tax: no TFR rate in the run.
 RATE_UNKNOWN = "notice_indemnity_tax_rate_unknown"

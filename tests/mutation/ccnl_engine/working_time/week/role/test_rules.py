@@ -10,7 +10,8 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.working_time.week.role.rules import with_role_week
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.working_time.week.role.rules import role_week_of, with_role_week
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -88,3 +89,30 @@ def test_a_ccnl_without_the_clause_is_left_as_it_is() -> None:
     ccnl = load_ccnl("commercio-confcommercio")
 
     assert with_role_week(ccnl, _48, _ROLE) is ccnl
+
+
+@pytest.mark.parametrize("hours", [_48, None])
+def test_the_role_of_a_text_not_held_is_refused_whatever_the_week(
+    hours: WeeklyHours | None,
+) -> None:
+    """The concia alone; another role of it and another sector are paid."""
+    ccnl = _ccnl()
+    with pytest.raises(InvalidInputError) as refused:
+        with_role_week(ccnl, hours, _ROLE, "concia")
+
+    assert refused.value.field == "Employment.roles"
+    assert refused.value.feature == "worker_category"
+    assert (
+        "the 'discontinuo' workers of 'concia' are under annex 10 of the CCNL of 5 "
+        "October 2006, which no source of this CCNL prints: their week and rates "
+        "are not known"
+    ) in str(refused.value)
+    assert with_role_week(ccnl, hours, frozenset({"guardiano"}), "concia") is ccnl
+    paid = with_role_week(ccnl, hours, _ROLE, "coibentazione")
+    assert paid == with_role_week(ccnl, hours, _ROLE)
+
+
+def test_a_ccnl_without_the_clause_has_no_role_week() -> None:
+    """The Federmeccanica has supplements and no such week."""
+    assert role_week_of(load_ccnl("metalmeccanico-federmeccanica")) is None
+    assert role_week_of(_ccnl().model_copy(update={"work_rules": None})) is None

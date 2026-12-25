@@ -59,6 +59,17 @@ def test_the_bands_of_a_level_grow_to_an_open_end(
         NoticeRules(bands=bands, provenance=RULES.provenance)
 
 
+@pytest.mark.parametrize("name", ["housed_bands", "apprentice_bands"])
+def test_the_bands_kept_apart_grow_to_an_open_end_too(name: str) -> None:
+    """A ceiling with nothing after it is refused, like among the bands."""
+    data = {"bands": (_band(None),), "provenance": RULES.provenance}
+    valid = NoticeRules.model_validate({**data, name: (_band(None),)})
+
+    assert getattr(valid, name) == (_band(None),)
+    with pytest.raises(ValidationError, match="must grow in service"):
+        NoticeRules.model_validate({**data, name: (_band(60),)})
+
+
 def test_the_seasonal_bands_grow_to_an_open_end_too() -> None:
     """Seasonal bands are checked as a ladder of their own."""
     valid = NoticeRules(

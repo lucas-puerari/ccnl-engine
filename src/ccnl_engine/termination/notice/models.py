@@ -21,6 +21,7 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.band.rules import applies, covers, fits, in_force
 from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
+from ccnl_engine.termination.notice.ownership.models import OwnershipChange
 from ccnl_engine.termination.notice.protection.models import ProbationNotice
 from ccnl_engine.termination.notice.training.models import TrainingExtension
 from ccnl_engine.termination.notice.types import NoticeAbsence, NoticeStart
@@ -122,6 +123,8 @@ class NoticeRules(BaseModel):
         housed_bands: The bands of a worker who has an independent dwelling
             of the employer (``Employment.service_lodging``), in place of
             ``bands`` (Lavoro domestico art. 40 c. 3); empty for none.
+        apprentice_bands: The bands of an apprentice, in place of ``bands``
+            (Chimica PMI art. 62: "un mese"); empty for none.
         probation_notice: The notice within the probation of some workers.
         worker_debt_without_ratei: Whether the worker who resigns without
             notice owes the monthly pay alone, without the ratei of the
@@ -142,6 +145,7 @@ class NoticeRules(BaseModel):
         hourly_elements: Whether the pay of the indemnity counts the elements
             paid by the hour (Edilizia ANCE art. 24 n. 5: "ogni altro compenso
             di carattere continuativo").
+        ownership_change: What a worker who resigns after a change of owner has.
         provenance: Source of the clause.
     """
 
@@ -168,12 +172,14 @@ class NoticeRules(BaseModel):
     protected_resignation_is_reading: bool = False
     doubled_after_maternity_days: int | None = Field(default=None, ge=1)
     housed_bands: tuple[NoticeBand, ...] = ()
+    apprentice_bands: tuple[NoticeBand, ...] = ()
     probation_notice: ProbationNotice | None = None
     worker_debt_without_ratei: bool = False
     conventional_seniority_max_months: int | None = Field(default=None, ge=1)
     early_end_indemnity: bool = False
     service_from_hire: bool = False
     hourly_elements: bool = False
+    ownership_change: OwnershipChange | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -181,13 +187,13 @@ class NoticeRules(BaseModel):
         if self.apprentice_end_by_level and self.apprentice_end_days is not None:
             msg = "the notice at the end of the training is in days or by level"
             raise ValueError(msg)
-        for name in ("seasonal_bands", "housed_bands"):
-            if apart := getattr(self, name):
+        apart = ("seasonal_bands", "housed_bands", "apprentice_bands")
+        for name in apart:
+            if bands := getattr(self, name):
                 type(self).model_validate({
                     **self.__dict__,
-                    "bands": apart,
-                    "seasonal_bands": (),
-                    "housed_bands": (),
+                    **dict.fromkeys(apart, ()),
+                    "bands": bands,
                 })
         for level, cause, category, cohort, grounds, roles, hours, acts in ladders(
             self.bands

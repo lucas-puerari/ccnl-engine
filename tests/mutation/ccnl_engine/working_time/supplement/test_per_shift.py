@@ -15,7 +15,12 @@ import pytest
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.event.facade import HolidayWorkEvent, HolidayWorkKind, NightShiftEvent
+from ccnl_engine.event.facade import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    NightShiftEvent,
+    ShiftWorkEvent,
+)
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
 from ccnl_engine.period.services import (
@@ -122,3 +127,14 @@ def test_an_event_of_turns_alone_is_valid_and_needs_something() -> None:
         NightShiftEvent(_DAY)
     with pytest.raises(InvalidInputError, match="shifts"):
         HolidayWorkEvent(_DAY, shifts=0)
+
+
+def test_the_shift_of_a_paid_day_off_has_no_turn() -> None:
+    """Zero turns with the hours, for the shift event alone; not on their own."""
+    assert ShiftWorkEvent(_DAY, hours=Decimal(8), shifts=0).shifts == 0
+    with pytest.raises(InvalidInputError, match="turns"):
+        ShiftWorkEvent(_DAY, shifts=0)
+    with pytest.raises(InvalidInputError, match=">= 0"):
+        ShiftWorkEvent(_DAY, hours=Decimal(8), shifts=-1)
+    with pytest.raises(InvalidInputError, match=">= 1"):
+        NightShiftEvent(_DAY, hours=Decimal(8), shifts=0)

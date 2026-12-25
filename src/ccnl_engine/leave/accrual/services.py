@@ -109,11 +109,14 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         )
         if cut.permits
         else None,
-        week_days=request.full_time_week_days or 5,
+        week_days=5 if cut.fifths else request.full_time_week_days or 5,
         festivities=festivities_served(competence, period, unpaid.whole | suspended),
         headcount=request.employer.headcount.value,
         hired_on=None if period is None else period.started_on,
         seniority_months=seniority_months_at(request.seniority, competence),
+        operaio_months=None
+        if request.seniority is None
+        else request.seniority.operaio_months,
         part_time_ratio=ratio,
         hours_ratio=None if rules.period_hours is None else ratio,
         full_time_week=None if week is None else week.value,

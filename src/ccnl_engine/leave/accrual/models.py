@@ -54,6 +54,8 @@ class AccrualFacts:
         hired_on: First day of the employment, ``None`` when not stated.
         seniority_months: Months of recognised service, ``None`` when not
             known.
+        operaio_months: Those served as an operaio before the passage to
+            impiegato (``SeniorityFact.operaio_months``).
         part_time_ratio: Weekly hours over the full-time hours of a part
             time worker, ``None`` for a full-time worker.
         full_time_week: Full-time weekly hours of the contract, ``None``
@@ -93,7 +95,8 @@ class AccrualFacts:
         permit_service: The days served that mature the permits, in a month with
             sick days that do not, by its month rule; ``None`` for
             :attr:`service`.
-        week_days: Working days of the full-time week.
+        week_days: Days of ferie in a week: the working days of the full-time
+            week, or five where the CCNL counts them in fifths.
         hours_ratio: Part-time ratio of the month the days accrued keep,
             ``None`` under a CCNL that does not pay them at it.
     """
@@ -104,6 +107,7 @@ class AccrualFacts:
     headcount: int
     hired_on: date | None = None
     seniority_months: int | None = None
+    operaio_months: int | None = None
     part_time_ratio: Decimal | None = None
     full_time_week: Decimal | None = None
     subsector: str | None = None

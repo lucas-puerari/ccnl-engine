@@ -13,7 +13,11 @@ integrazione, and past them nothing is due.  The other reading, the amount of
 the sick pay as a ceiling, pays less in the months at half pay.
 
 INPS pays the illness only when the hours are reduced (circ. 197/2015 par.
-1.8).  In a suspension at zero hours "il trattamento di integrazione salariale
+1.8).  Unionchimica art. 45 B owes a share of its sick pay instead: "ad
+integrazione delle quote INPS, fino a raggiungere l'80% delle percentuali di
+retribuzione sopra indicate, al lordo dei contributi dovuti per legge".
+
+In a suspension at zero hours "il trattamento di integrazione salariale
 sostituisce [...] l'indennità giornaliera di malattia, nonché la eventuale
 integrazione contrattualmente prevista" (D.Lgs. 148/2015 art. 3 c. 7).
 """
@@ -72,6 +76,43 @@ def _whole_and_insurer(
     return whole, insurer
 
 
+def _at_share(
+    pay: EpisodePay, episode: SicknessEpisode, terms: SicknessTerms
+) -> EpisodePay:
+    """Return ``pay`` at the share the CCNL owes in a cassa integrazione.
+
+    The sick pay of a day, INPS included, falls to the share of what the CCNL
+    gives in an ordinary illness: the waiting days by the share, the integration
+    of the others by what INPS leaves of the cut.
+
+    Returns:
+        ``pay`` with the waiting days and the integration cut.
+
+    Raises:
+        MissingRuleError: When the CCNL has no such clause.
+    """
+    rules, chain, quota = terms.rules, terms.chain, terms.quota
+    owed = None if rules is None else rules.ccnl.owed
+    share = None if owed is None else owed.wage_guarantee_share
+    if share is None or chain is None or quota is None:
+        msg = "the CCNL states no share of its sick pay for a cassa integrazione"
+        raise MissingRuleError(msg, as_of=episode.started_on, feature="sickness")
+    cut = _ZERO
+    for segment, unit in zip(pay.segments, pay.units, strict=True):
+        if segment.kind is SickDayKind.INDEMNIFIED and _within_limits(segment):
+            own = segment.ccnl_rate
+            rate = segment.worker_rate if own is None else own
+            value = month_quota(chain, unit, quota.divisor)
+            owed_now = value * rate
+            insurer = inps_share(segment, value, pay.inps_base, terms)
+            cut += min(owed_now * (1 - share), max(owed_now - insurer, _ZERO))
+    return replace(
+        pay,
+        carenza=money(pay.carenza * share),
+        integration=max(money(pay.integration - cut), _ZERO),
+    )
+
+
 def within_wage_guarantee(
     pay: EpisodePay | None, episode: SicknessEpisode, terms: SicknessTerms
 ) -> EpisodePay | None:
@@ -85,11 +126,14 @@ def within_wage_guarantee(
 
     Returns:
         ``pay`` unchanged without a stated net pay; else with the waiting
-        days and the integration that add up to that amount.
+        days and the integration that add up to that amount, or cut to the
+        share of a CCNL that owes one.
 
     Raises:
         MissingRuleError: When the CCNL has no such clause.
     """
+    if pay is not None and episode.in_wage_guarantee:
+        return _at_share(pay, episode, terms)
     net, rules = episode.wage_guarantee_net, terms.rules
     chain, quota = terms.chain, terms.quota
     if pay is None or net is None or rules is None or chain is None or quota is None:

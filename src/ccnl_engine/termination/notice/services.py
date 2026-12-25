@@ -22,6 +22,7 @@ from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.employment.period.causes import TerminationCause
 from ccnl_engine.termination.notice.absences import notice_absences, open_absences
+from ccnl_engine.termination.notice.apprentice.rules import apprentice_notice
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
 from ccnl_engine.termination.notice.fixed_term.rules import closure_covered
 from ccnl_engine.termination.notice.period.rules import period_terms
@@ -29,6 +30,7 @@ from ccnl_engine.termination.notice.protection.rules import housed_notice
 from ccnl_engine.termination.notice.regime.rules import regime_unknown
 from ccnl_engine.variable_pay.commission.window.rules import Window
 from ccnl_engine.variable_pay.reflection.services import run_pay_share
+from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 if TYPE_CHECKING:
@@ -231,6 +233,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     work = ccnl.work_rules
     rules = _seasonal(ctx, None if work is None else work.notice)
     rules = housed_notice(rules, request.service_lodging)
+    rules = apprentice_notice(rules, request.contract_type)
     resigned = _fixed_term_resigned(ctx, rules)
     chain = ctx.month_chains.closing
     board = free_board_value(request.events, HourlyTerms(ccnl=ccnl, pay_chain=chain))
@@ -262,7 +265,8 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         + board,
         yearly_payments=payments,
         extra_unpaid=extra_months_unpaid(chain, payments) + board * (payments - 12),
-        outside_tfr=outside_tfr(chain, payments),
+        outside_tfr=outside_tfr(chain, payments)
+        + shift_average_outside_tfr(ccnl, request) * payments / 12,
         rule=f"{name}:work_rules.notice",
         rule_version=str(day.year) if ccnl.ruleset is None else ccnl.ruleset.version,
         source=None if rules is None else rules.provenance.location,

@@ -1,4 +1,9 @@
-"""The notice of a withdrawal at the end of an apprenticeship.
+"""The notice of an apprentice, during the training and at its end.
+
+During the training a CCNL may set a notice of its own
+(:attr:`.NoticeRules.apprentice_bands`): Chimica PMI art. 62, one month "per i
+lavoratori assunti con contratti di apprendistato, per i quali il rapporto di
+lavoro si risolva prima dell'eventuale trasformazione a tempo indeterminato".
 
 At the end of the training either party may withdraw "ai sensi
 dell'articolo 2118 del codice civile, con un preavviso di trenta giorni
@@ -14,6 +19,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.service.rules import service_band
 from ccnl_engine.termination.notice.types import NoticeStart
@@ -22,12 +28,31 @@ from ccnl_engine.termination.notice.workdays import period_of
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.employment.contract.types import Permanent
+    from ccnl_engine.employment.fixed_term.inputs import FixedTerm
     from ccnl_engine.employment.period.inputs import TerminationCause
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from ccnl_engine.termination.notice.models import NoticeRules
     from ccnl_engine.termination.notice.rules import NoticePeriod
     from ccnl_engine.termination.notice.services import NoticeTerms
 
-__all__ = ["apprentice_end_period"]
+__all__ = ["apprentice_end_period", "apprentice_notice"]
+
+
+def apprentice_notice(
+    rules: NoticeRules | None, contract: Permanent | Apprentice | FixedTerm
+) -> NoticeRules | None:
+    """Return the notice of the contract, that of the apprentices for one.
+
+    Returns:
+        ``rules`` with its ``apprentice_bands`` in place of its bands for an
+        apprentice; else ``rules``, as for a worker kept on after the training.
+    """
+    if rules is None or not rules.apprentice_bands:
+        return rules
+    if not isinstance(contract, Apprentice):
+        return rules
+    return rules.model_copy(update={"bands": rules.apprentice_bands})
 
 
 def apprentice_end_period(

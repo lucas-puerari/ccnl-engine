@@ -36,6 +36,8 @@ def with_worker_week(
     level, full_time = request.level_code, request.full_time_weekly_hours
     own = with_level_divisor(ccnl, level, request.category)
     flat = flat_pay_divisor(own, request.weekly_hours, level)
-    of_role = with_role_week(flat, full_time, request.held_roles)
+    of_role = with_role_week(
+        flat, full_time, request.held_roles, request.employer.subsector
+    )
     divided = with_week_divisor(of_role, full_time, category, level)
     return with_rota(with_week_days(divided, request.full_time_week_days), request.rota)

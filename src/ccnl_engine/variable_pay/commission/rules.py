@@ -57,8 +57,12 @@ def with_commission(
     amount: Decimal,
     code: str = COMMISSION_AVERAGE,
     description: str = "average commissions (istituti riflessi)",
+    *,
+    tfr: bool = True,
 ) -> MonthlyPayChain:
     """Return ``chain`` paying the average ``amount`` as an allowance.
+
+    ``tfr`` is false for an element the CCNL leaves out of the TFR base.
 
     Returns:
         ``chain`` itself for a zero amount.
@@ -75,6 +79,7 @@ def with_commission(
         ),
         part_time_proportionable=False,
         apprenticeship_pct_relevant=False,
+        tfr_relevant=tfr,
     )
     return replace(chain, allowances=(*chain.allowances, (added, amount)))
 
