@@ -566,6 +566,79 @@
         "rechecks": [
           "2026-12-24-ai-unimatica-pay-clauses"
         ]
+      },
+      {
+        "id": "2026-12-25-ai-unimatica-open-rows",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The duties of a higher level done for a time (art. 37) and the sickness of a vertical part time (art. 27) and of the notice (p. 77).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.higher_duties",
+          "work_rules.sickness_rules",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.notice_sickness",
+          "parameters.additional_months",
+          "parameters.accrual_rule",
+          "parameters.health_funds",
+          "parameters.employer_funds",
+          "levels",
+          "work_rules.sunday_holidays",
+          "work_rules.separate_work",
+          "work_rules.insured_absence",
+          "work_rules.union_dues",
+          "work_rules.fine_caps",
+          "work_rules.study_permits",
+          "work_rules.supplement_tfr"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+            "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
+          }
+        ],
+        "findings": [
+          "The stretch of a month at the higher level paid the difference between the two levels to who has increments too (51.11 for nine weekdays of 22 from level 6 to 5 with three increments, March 2026); the clause owes the difference from the pay the worker has (34.62).",
+          "The sick days of a vertical part-timer were counted by the calendar against 180 and 365; the text counts the days agreed against 129 whole, 129 at a half and 325 of comporto, in proportion to the hours.",
+          "The 86 days at a half that the table gives a vertical part-timer are four months: the CCNL of 2006 has the same table beside an article that pays four; the renewal of 2018 made them six in the article and left the table.",
+          "An illness of the notice was paid as any other: up to the net pay, half past the 180 days; the text owes the normal pay less the INPS indemnity.",
+          "Seventeen clauses rested on the printed edition of 2021 alone; each is now cited from the signed text that holds it (2018, 2013, 2010) or from the CCNL of 2006 as printed by the union, with the edition as proof that it is still in the text. The Enfea Salute contribution and the 15% of the Sunday of the discontinuous workers stay on the printed edition: the first comes from an agreement of 25 October 2018 not found, while the signed renewal of Unionchimica of 2019 recites one of the same day with the same terms; the second is 14.54% in the text signed in 2018."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-unimatica-open-rows-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind recheck by a separate model of the higher duties, the sickness of a vertical part time and of the notice, on the text of the pages without signatures or names, and a list of every clause on money in the articles of the printed edition not read before; it had neither the values nor the readings of the file.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.higher_duties",
+          "work_rules.sickness_rules",
+          "work_rules.notice_sickness"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          }
+        ],
+        "findings": [
+          "Same amounts: 34.62, 50.78 and nothing for the nine days of higher duties; 77.4 days whole and 195 of comporto for three days of five, 77 and 195 for three of six; 1,651.98 for the notice of an impiegato, whatever the days sick before.",
+          "It leaves open what the file declares as a reading: the half pay of a vertical part time for 86 days or for six months, the overtime, the thirteenth and the TFR on the difference of the higher duties, the INPS indemnity set against the gross pay in the notice.",
+          "No clause on money without a row or an exclusion in the articles it listed."
+        ]
       }
     ]
   },
@@ -589,17 +662,18 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-2021.pdf",
-                "title": "Art. 80 (impiegati); art. 72 (operai)",
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
               },
-              "page": "123",
-              "section": "Art. 80 (impiegati); art. 72 (operai)",
-              "quote": "L’azienda corrisponderà una tredicesima mensilità pari a 30/26 della normale retribuzione mensile percepita dall’impiegato. Dal 1° gennaio 2019 la tredicesima mensilità è fissata nella normale retribuzione mensile percepita."
+              "page": "81",
+              "section": "Art. 72 - Tredicesima mensilità (impiegati)",
+              "quote": "L'azienda corrisponderà una tredicesima mensilità pari a 30/26 della normale retribuzione mensile percepita dall'impiegato. Dal 1° gennaio 2019 la tredicesima mensilità è fissata nella normale retribuzione mensile percepita."
             },
-            "transformation": "13 monthly pays: twelve and the additional months the article sets."
+            "transformation": "13 monthly pays: twelve and the additional months the article sets.",
+            "note": "Held by the text signed on 9 July 2018, whose art. 64 (p. 78) gives the operai 169 hours from the same day; printed edition of 2021, arts. 80 and 72. | Held by the text signed on 9 July 2018, whose art. 64 (p. 78) gives the operai 169 hours from the same day; printed edition of 2021, arts. 80 and 72."
           }
         }
       ]
@@ -770,15 +844,14 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "informatica-pmi-unimatica-ccnl-testo",
-            "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+            "document_id": "unimatica-ccnl-2018-cnel-90438",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
             "kind": "associazione",
-            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-            "published_on": "2021-03-09",
-            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
           },
-          "page": "123",
-          "section": "Art. 80 - Tredicesima mensilità (impiegati)",
+          "page": "81",
+          "section": "Art. 72 - Tredicesima mensilità (impiegati)",
           "quote": "Nel caso di inizio o di cessazione del rapporto durante il corso dell'anno, l'impiegato non in prova avrà diritto a tanti dodicesimi dell'ammontare della 13ª mensilità per quanti sono i mesi di servizio prestato. La frazione di mese non superiore ai 15 giorni non sarà considerata, mentre sarà considerata come mese intero la frazione di mese superiore a 15 giorni."
         },
         "transformation": "Fractions of a month of more than 15 days count as a whole month.",
@@ -787,11 +860,12 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-18T11:00:00Z",
           "effective_from": "2025-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T11:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T02:29:53Z",
           "verification_status": "verified",
-          "review_id": "2026-10-18-ai-accrual-rule"
-        }
+          "review_id": "2026-12-25-ai-unimatica-open-rows"
+        },
+        "note": "Held by the text signed on 9 July 2018; art. 64 (p. 78) has the same count for the operai; printed edition of 2021, art. 80, p. 123. | Held by the text signed on 9 July 2018; art. 64 (p. 78) has the same count for the operai; printed edition of 2021, art. 80, p. 123."
       }
     },
     "health_funds": [
@@ -889,7 +963,7 @@
             "quote": "La contribuzione annua dovuta ad Enfea Salute è fissata in euro 120,00 anno (euro 10,00 mese) per ciascun lavoratore a carico dell'azienda. [...] Sono iscritti ad Enfea Salute i lavoratori dipendenti – superato il periodo di prova – rientranti nelle seguenti tipologie contrattuali: • contratti a tempo indeterminato [...] • contratti a tempo determinato di durata non inferiore a 6 mesi a decorrere dalla data di assunzione; • apprendistato."
           },
           "transformation": "10.00 a month of the employer from 1 January 2019, whole for a part-timer, with the INPS solidarity contribution of 10% (L. 166/1991 art. 9-bis). A month that starts in the periodo di prova owes nothing. The clause names no element for the firm that does not pay.",
-          "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+          "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one. The edition recites the agreement of 25 October 2018 by which Unigec, Unimatica and the unions brought the fund into the CCNL; no copy of it was found. The signed renewal of Unionchimica of 8 March 2019 (sha256 2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13, p. 9) recites an agreement of the same day for its own CCNL, with the same 120 euro, start on 1 January 2019 and workers enrolled.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -897,8 +971,8 @@
             "effective_from": "2019-01-01",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T22:35:15Z",
-            "review_id": "2026-12-24-ai-unimatica-funds"
+            "verified_at": "2026-12-25T02:29:53Z",
+            "review_id": "2026-12-25-ai-unimatica-open-rows"
           }
         }
       },
@@ -946,19 +1020,18 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "informatica-pmi-unimatica-ccnl-testo",
-              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "document_id": "unimatica-testi-2006-2013-fistel",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
               "kind": "associazione",
-              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-              "published_on": "2021-03-09",
-              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+              "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
             },
-            "page": "21-23",
-            "section": "Art. 7 - Diritto alle prestazioni della Bilateralità, points 3 to 5",
-            "quote": "18,00 euro annui (1,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende prive del Rappresentante dei Lavoratori per la Sicurezza Territoriale; - 6,00 euro annui (0,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende con il RLS b) [...] 6,00 euro annui [...] per ciascun lavoratore a tempo pieno [...] 3,00 euro annui (0,25 euro mensili per 12 mensilità) per ciascun lavoratore part-time fino a 20 ore c) [...] 28,00 euro annui [...] d) [...] 8,00 euro annui [...] 12,00 euro annui"
+            "page": "4",
+            "section": "Ipotesi 2 luglio 2013, art. sulla bilateralità, punti 3 e 5",
+            "quote": "18,00 euro annui (1,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende prive del Rappresentante dei Lavoratori per la Sicurezza territoriale; [...] 6,00 euro annui (0,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende con il RLS [...] 6,00 euro annui [...] per ciascun lavoratore a tempo pieno [...] 3,00 euro annui (0,25 euro mensili per 12 mensilità) per ciascun lavoratore part-time fino a 20 ore [...] 28,00 euro annui (2,33 euro mensili per 12 mensilità) per ciascun lavoratore [...] 8,00 euro annui (0,66 euro mensili per 12 mensilità) [...] 12,00 euro annui (1,00 euro mensile per 12 mensilità)"
           },
           "transformation": "Point 5: 18 + 6 + 28 + 8 + 12 = 72 euro a year without an RLS, 6 + 6 + 28 + 8 + 12 = 60 with one, 3 less for a part-timer up to 20 hours; a twelfth a month (the monthly amounts printed, 5.99 and 4.99, are rounded). The employer names `bilateralita_confapi_rls` when the firm has its own RLS, `bilateralita_confapi` otherwise. Points 3 and 4: the firm that names neither pays 25.00 a month for thirteen months, 'incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR': pay of the worker like the minimo, in proportion to the hours and to the percentage of an apprentice, out of the TFR.",
-          "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+          "note": "Held by the renewal agreed on 2 July 2013 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 7, pp. 21-23; no later signed text found changes it. | Held by the renewal agreed on 2 July 2013 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same words, art. 7, pp. 21-23; no later signed text found changes it.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -966,8 +1039,8 @@
             "effective_from": "2013-07-29",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T22:35:15Z",
-            "review_id": "2026-12-24-ai-unimatica-funds"
+            "verified_at": "2026-12-25T02:29:53Z",
+            "review_id": "2026-12-25-ai-unimatica-open-rows"
           }
         }
       },
@@ -1015,19 +1088,18 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "informatica-pmi-unimatica-ccnl-testo",
-              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "document_id": "unimatica-testi-2006-2013-fistel",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
               "kind": "associazione",
-              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-              "published_on": "2021-03-09",
-              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+              "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
             },
-            "page": "21-23",
-            "section": "Art. 7 - Diritto alle prestazioni della Bilateralità, points 3 to 5",
-            "quote": "18,00 euro annui (1,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende prive del Rappresentante dei Lavoratori per la Sicurezza Territoriale; - 6,00 euro annui (0,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende con il RLS b) [...] 6,00 euro annui [...] per ciascun lavoratore a tempo pieno [...] 3,00 euro annui (0,25 euro mensili per 12 mensilità) per ciascun lavoratore part-time fino a 20 ore c) [...] 28,00 euro annui [...] d) [...] 8,00 euro annui [...] 12,00 euro annui"
+            "page": "4",
+            "section": "Ipotesi 2 luglio 2013, art. sulla bilateralità, punti 3 e 5",
+            "quote": "18,00 euro annui (1,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende prive del Rappresentante dei Lavoratori per la Sicurezza territoriale; [...] 6,00 euro annui (0,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende con il RLS [...] 6,00 euro annui [...] per ciascun lavoratore a tempo pieno [...] 3,00 euro annui (0,25 euro mensili per 12 mensilità) per ciascun lavoratore part-time fino a 20 ore [...] 28,00 euro annui (2,33 euro mensili per 12 mensilità) per ciascun lavoratore [...] 8,00 euro annui (0,66 euro mensili per 12 mensilità) [...] 12,00 euro annui (1,00 euro mensile per 12 mensilità)"
           },
           "transformation": "Point 5: 18 + 6 + 28 + 8 + 12 = 72 euro a year without an RLS, 6 + 6 + 28 + 8 + 12 = 60 with one, 3 less for a part-timer up to 20 hours; a twelfth a month (the monthly amounts printed, 5.99 and 4.99, are rounded). The employer names `bilateralita_confapi_rls` when the firm has its own RLS, `bilateralita_confapi` otherwise. Points 3 and 4: the firm that names neither pays 25.00 a month for thirteen months, 'incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR': pay of the worker like the minimo, in proportion to the hours and to the percentage of an apprentice, out of the TFR.",
-          "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+          "note": "Held by the renewal agreed on 2 July 2013 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 7, pp. 21-23; no later signed text found changes it. | Held by the renewal agreed on 2 July 2013 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same words, art. 7, pp. 21-23; no later signed text found changes it.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1035,8 +1107,8 @@
             "effective_from": "2013-07-29",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T22:35:15Z",
-            "review_id": "2026-12-24-ai-unimatica-funds"
+            "verified_at": "2026-12-25T02:29:53Z",
+            "review_id": "2026-12-25-ai-unimatica-open-rows"
           }
         }
       }
@@ -1068,19 +1140,18 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "informatica-pmi-unimatica-ccnl-testo",
-              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "document_id": "unimatica-testi-2006-2013-fistel",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
               "kind": "associazione",
-              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-              "published_on": "2021-03-09",
-              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+              "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
             },
-            "page": "103",
-            "section": "Art. 59 - Previdenza complementare, Contribuzione",
-            "quote": "In via paritetica, il contributo a FONDAPI viene elevato, con decorrenza dall'01.01.2011, dall'1% all'1.2%."
+            "page": "26",
+            "section": "Ipotesi 16 settembre 2010, art. Previdenza complementare",
+            "quote": "In via paritetica, il contributo a FONDAPI viene elevato, con decorrenza dall'01.01.2011, dall'1% all'1,2%."
           },
           "transformation": "1.2% of the employer and 1.2% at least of the worker who enrols. The base is the pay of the TFR: the article does not name it, the fund does: 'Aliquota stabilita dal CCNL [...] calcolata su \"Retribuzione TFR\"', 1.20% each, for this CCNL (Fondapi, Nota informativa, 'I destinatari e i contributi', p. 5, deposited at COVIP on 30 October 2026, https://www.fondapi.it/documenti/i-destinatari-e-i-contributi, sha256 9ebe01690c2934a5d60a456bd9f82d8577046fff9225804d37697029c6e5cf27).",
-          "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+          "note": "Held by the renewal agreed on 16 September 2010 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 59, p. 103; no later signed text found changes it. | Held by the renewal agreed on 16 September 2010 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same words, art. 59, p. 103; no later signed text found changes it.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1088,8 +1159,8 @@
             "effective_from": "2011-01-01",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T22:35:15Z",
-            "review_id": "2026-12-24-ai-unimatica-funds"
+            "verified_at": "2026-12-25T02:29:53Z",
+            "review_id": "2026-12-25-ai-unimatica-open-rows"
           }
         },
         "enrolment_fee": {
@@ -1115,19 +1186,18 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
               },
-              "page": "104",
-              "section": "Art. 59 - Previdenza complementare, Quota di iscrizione e quota associativa",
-              "quote": "La quota di iscrizione al Fondo è fissata in Euro 11,36 complessive per ciascun iscritto, suddivisa in parti eguali tra lavoratore e impresa, da versarsi al momento della iscrizione"
+              "page": "132",
+              "section": "CCNL 12 aprile 2006, art. 49 - Previdenza complementare, quota di iscrizione",
+              "quote": "La quota di iscrizione al Fondo è fissata in € 11,36 complessive per ciascun iscritto, suddivisa in parti eguali tra lavoratore e impresa, da versarsi al momento della iscrizione"
             },
             "transformation": "5.68 of the employer and 5.68 of the worker, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on).",
-            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 49, p. 91 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 59, p. 104; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 49, p. 91 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 59, p. 104; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1135,8 +1205,8 @@
               "effective_from": "2011-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:35:15Z",
-              "review_id": "2026-12-24-ai-unimatica-funds"
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           }
         }
@@ -1271,19 +1341,18 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
               },
-              "page": "125-126",
-              "section": "Art. 83 - Indennità di cassa",
+              "page": "158",
+              "section": "CCNL 12 aprile 2006, art. 72 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1291,8 +1360,8 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:35:15Z",
-              "review_id": "2026-12-24-ai-unimatica-funds"
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
           "months_per_year": 12
@@ -1444,19 +1513,18 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
               },
-              "page": "125-126",
-              "section": "Art. 83 - Indennità di cassa",
+              "page": "158",
+              "section": "CCNL 12 aprile 2006, art. 72 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1464,8 +1532,8 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:35:15Z",
-              "review_id": "2026-12-24-ai-unimatica-funds"
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
           "months_per_year": 12
@@ -1617,19 +1685,18 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
               },
-              "page": "125-126",
-              "section": "Art. 83 - Indennità di cassa",
+              "page": "158",
+              "section": "CCNL 12 aprile 2006, art. 72 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1637,8 +1704,8 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:35:15Z",
-              "review_id": "2026-12-24-ai-unimatica-funds"
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
           "months_per_year": 12
@@ -1790,19 +1857,18 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
               },
-              "page": "125-126",
-              "section": "Art. 83 - Indennità di cassa",
+              "page": "158",
+              "section": "CCNL 12 aprile 2006, art. 72 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1810,8 +1876,8 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:35:15Z",
-              "review_id": "2026-12-24-ai-unimatica-funds"
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
           "months_per_year": 12
@@ -1963,19 +2029,18 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
               },
-              "page": "125-126",
-              "section": "Art. 83 - Indennità di cassa",
+              "page": "158",
+              "section": "CCNL 12 aprile 2006, art. 72 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1983,8 +2048,8 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:35:15Z",
-              "review_id": "2026-12-24-ai-unimatica-funds"
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
           "months_per_year": 12
@@ -2136,19 +2201,18 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
               },
-              "page": "125-126",
-              "section": "Art. 83 - Indennità di cassa",
+              "page": "158",
+              "section": "CCNL 12 aprile 2006, art. 72 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2156,8 +2220,8 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:35:15Z",
-              "review_id": "2026-12-24-ai-unimatica-funds"
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
           "months_per_year": 12
@@ -2309,19 +2373,18 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
               },
-              "page": "125-126",
-              "section": "Art. 83 - Indennità di cassa",
+              "page": "158",
+              "section": "CCNL 12 aprile 2006, art. 72 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2329,8 +2392,8 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:35:15Z",
-              "review_id": "2026-12-24-ai-unimatica-funds"
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
           "months_per_year": 12
@@ -2482,19 +2545,18 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
               },
-              "page": "125-126",
-              "section": "Art. 83 - Indennità di cassa",
+              "page": "158",
+              "section": "CCNL 12 aprile 2006, art. 72 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2502,8 +2564,8 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:35:15Z",
-              "review_id": "2026-12-24-ai-unimatica-funds"
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
           "months_per_year": 12
@@ -2655,19 +2717,18 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
               },
-              "page": "125-126",
-              "section": "Art. 83 - Indennità di cassa",
+              "page": "158",
+              "section": "CCNL 12 aprile 2006, art. 72 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2675,8 +2736,8 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:35:15Z",
-              "review_id": "2026-12-24-ai-unimatica-funds"
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
           "months_per_year": 12
@@ -2828,19 +2889,18 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
               },
-              "page": "125-126",
-              "section": "Art. 83 - Indennità di cassa",
+              "page": "158",
+              "section": "CCNL 12 aprile 2006, art. 72 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2848,8 +2908,8 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:35:15Z",
-              "review_id": "2026-12-24-ai-unimatica-funds"
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
           "months_per_year": 12
@@ -3001,19 +3061,18 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
               },
-              "page": "125-126",
-              "section": "Art. 83 - Indennità di cassa",
+              "page": "158",
+              "section": "CCNL 12 aprile 2006, art. 72 - Indennità di cassa",
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3021,8 +3080,8 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:35:15Z",
-              "review_id": "2026-12-24-ai-unimatica-funds"
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
           "months_per_year": 12
@@ -3167,7 +3226,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "d0a87170d7dd38f391ae29e9eaacd61d9d2d0ba723479f10b80bfe98058d9136",
+    "source_hash": "762bf585c8e7fbd1cd87205dd4448be034c432fce4b14a04fa3da29901d60e34",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4573,6 +4632,49 @@
             }
           ],
           "rate": "0"
+        },
+        "vertical": {
+          "weeks": [
+            {
+              "week_days": 5,
+              "full_pay_days": 129,
+              "reduced_days": 129,
+              "comporto_days": 325
+            },
+            {
+              "week_days": 6,
+              "full_pay_days": 154,
+              "reduced_days": 154,
+              "comporto_days": 390
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "26",
+              "section": "Art. 27 Lavoro a tempo parziale, dichiarazione a verbale",
+              "quote": "il periodo di conservazione del posto di lavoro in caso di malattia o di infortunio non sul lavoro è trasformato in giornate lavorative per n° 325 gg. in caso di prestazione su 5 gg., e di 390 gg. in caso di prestazione su 6 gg."
+            },
+            "transformation": "A vertical or mixed part time is counted in the days it agreed to work: whole pay for 129 days (154 on six days a week), half for the next 129 (154), the six months of the article at the measure the table gives 180 days, the job kept for 325 (390), each times the hours of the worker over those of the full time, over the same 36 months.",
+            "note": "The table and the article on sickness of the same signed text (pp. 74-76) do not match, and the history says why. The CCNL of 12 April 2006 (union's printed copy, sha256 f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27) already prints this table, word for word (p. 70), and there it matches the articles: after the first 180 days, 120 more for the operai (p. 144), 'successivi 4 mesi' at a half for the impiegati (p. 154), the job kept for 15 months. The text signed on 9 July 2018 brought a 'nuova disciplina sulle malattie' from 1 August 2018, a half for six months and the job for twelve, with a transitional rule for who counted on the fifteen, and copied the table as it was: 86 (103) days are the four months of before, not a shorter term agreed for the part time. READING: for the half pay the six months of the article, 129 (154) days, as the table converts 'i valori contrattualmente previsti'; a part time also has no less than a full time in proportion (art. 7 D.Lgs. 81/2015). Whole pay as printed. The 325 (390) days of comporto are the fifteen months of before too: they stay as printed, since the text states them and they are more favourable than twelve months converted, and nothing is paid on them past the two terms of pay. On the 86 days as printed, after 127 agreed days of a worker of three days in five at level 5 the 23 days of June 2026 would be paid 58.31 instead of 495.59. READING on the rest: the months of the year worked count in the proportion; holidays are no agreed days; the 90 days a disability adds and the quarter of a fixed term take the rate of the table (129 for 180); the 90 days of the long absences left out stay days of the calendar, of which only those agreed are counted. LIMIT: the agreed days set the treatment, the money of the absence is spread evenly on the weekdays, as for every part time: three agreed days of eleven at a half are 135.16 of the 991.18, the run pays the five weekdays of that week at a half, 145.77. Same words in the printed edition, art. 29, pp. 49-50.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T02:29:53Z",
+              "effective_from": "2018-08-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T02:29:53Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
+            }
+          }
         }
       },
       "provenance": {
@@ -4625,19 +4727,18 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "informatica-pmi-unimatica-ccnl-testo",
-            "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+            "document_id": "unimatica-ccnl-2018-cnel-90438",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
             "kind": "associazione",
-            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-            "published_on": "2021-03-09",
-            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
           },
-          "page": "110-111",
-          "section": "Art. 67 - Riposo settimanale e giorni festivi",
+          "page": "78",
+          "section": "Art. 60 - Riposo settimanale e giorni festivi",
           "quote": "In caso di coincidenza di una o più festività di cui alle lettere a) e b) del presente articolo tra di loro, o con la domenica, o con il giorno destinato al riposo compensativo, qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di un 1/26 dell'intera retribuzione stessa. [...] Per quanto riguarda la festività nazionale del 4 novembre, la cui celebrazione è spostata alla domenica successiva, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica."
         },
         "transformation": "The festività of letters a) and b) of art. 67 on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26. The patron saint day of the plant (letter b), 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
-        "note": "Two festività on the same weekday (Easter Monday on 25 April) and a festività on the rest day of a worker resting on another day are not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its Sunday stays open. A patron saint on another paid festività is moved to a day agreed locally: that day is the one to state.",
+        "note": "Held by the text signed on 9 July 2018 for the operai; its p. 80 has the same clauses for the impiegati; printed edition of 2021, art. 67, pp. 110-111. | Two festività on the same weekday (Easter Monday on 25 April) and a festività on the rest day of a worker resting on another day are not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its Sunday stays open. A patron saint on another paid festività is moved to a day agreed locally: that day is the one to state.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4645,8 +4746,8 @@
           "effective_from": "2021-03-09",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T04:54:00Z",
-          "review_id": "2026-12-23-ai-patron-saint-holiday"
+          "verified_at": "2026-12-25T02:29:53Z",
+          "review_id": "2026-12-25-ai-unimatica-open-rows"
         }
       }
     },
@@ -4716,27 +4817,27 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-              "title": "CCNL UNIGEC/UNIMATICA Confapi 9 marzo 2021, edizione a stampa (SLC-CGIL)",
+              "document_id": "unimatica-testi-2006-2013-fistel",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
               "kind": "associazione",
-              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+              "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
             },
-            "page": "100",
-            "section": "Art. 53 - Tutela della maternità e della paternità",
-            "quote": "Durante il periodo di astensione obbligatoria dal lavoro, le lavoratrici hanno diritto alla retribuzione intera, con deduzione di quanto percepiscono allo stesso titolo dall’INPS."
+            "page": "128",
+            "section": "CCNL 12 aprile 2006, art. 43 - Tutela della maternità",
+            "quote": "Durante il periodo di astensione obbligatoria dal lavoro di cui sopra, le lavoratrici hanno diritto alla retribuzione intera, con deduzione di quanto percepiscono allo stesso titolo dall'INPS."
           },
           "transformation": "The whole pay for the whole compulsory leave, less the INPS indemnity; the clause measures the pay without saying netta.",
-          "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+          "note": "Held by the CCNL signed on 12 April 2006, art. 43, p. 87 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 53, p. 100; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 43, p. 87 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 53, p. 100; no later signed text found changes it.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
             "extraction_timestamp": "2026-12-24T21:51:21Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:51:21Z",
+            "verified_at": "2026-12-25T02:29:53Z",
             "verification_status": "verified",
-            "review_id": "2026-12-24-ai-unimatica-pay-clauses"
+            "review_id": "2026-12-25-ai-unimatica-open-rows"
           }
         }
       },
@@ -5189,6 +5290,49 @@
             }
           ],
           "rate": "0"
+        },
+        "vertical": {
+          "weeks": [
+            {
+              "week_days": 5,
+              "full_pay_days": 129,
+              "reduced_days": 129,
+              "comporto_days": 325
+            },
+            {
+              "week_days": 6,
+              "full_pay_days": 154,
+              "reduced_days": 154,
+              "comporto_days": 390
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+              },
+              "page": "26",
+              "section": "Art. 27 Lavoro a tempo parziale, dichiarazione a verbale",
+              "quote": "il periodo di conservazione del posto di lavoro in caso di malattia o di infortunio non sul lavoro è trasformato in giornate lavorative per n° 325 gg. in caso di prestazione su 5 gg., e di 390 gg. in caso di prestazione su 6 gg."
+            },
+            "transformation": "A vertical or mixed part time is counted in the days it agreed to work: whole pay for 129 days (154 on six days a week), half for the next 129 (154), the six months of the article at the measure the table gives 180 days, the job kept for 325 (390), each times the hours of the worker over those of the full time, over the same 36 months.",
+            "note": "The table and the article on sickness of the same signed text (pp. 74-76) do not match, and the history says why. The CCNL of 12 April 2006 (union's printed copy, sha256 f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27) already prints this table, word for word (p. 70), and there it matches the articles: after the first 180 days, 120 more for the operai (p. 144), 'successivi 4 mesi' at a half for the impiegati (p. 154), the job kept for 15 months. The text signed on 9 July 2018 brought a 'nuova disciplina sulle malattie' from 1 August 2018, a half for six months and the job for twelve, with a transitional rule for who counted on the fifteen, and copied the table as it was: 86 (103) days are the four months of before, not a shorter term agreed for the part time. READING: for the half pay the six months of the article, 129 (154) days, as the table converts 'i valori contrattualmente previsti'; a part time also has no less than a full time in proportion (art. 7 D.Lgs. 81/2015). Whole pay as printed. The 325 (390) days of comporto are the fifteen months of before too: they stay as printed, since the text states them and they are more favourable than twelve months converted, and nothing is paid on them past the two terms of pay. On the 86 days as printed, after 127 agreed days of a worker of three days in five at level 5 the 23 days of June 2026 would be paid 58.31 instead of 495.59. READING on the rest: the months of the year worked count in the proportion; holidays are no agreed days; the 90 days a disability adds and the quarter of a fixed term take the rate of the table (129 for 180); the 90 days of the long absences left out stay days of the calendar, of which only those agreed are counted. LIMIT: the agreed days set the treatment, the money of the absence is spread evenly on the weekdays, as for every part time: three agreed days of eleven at a half are 135.16 of the 991.18, the run pays the five weekdays of that week at a half, 145.77. Same words in the printed edition, art. 29, pp. 49-50.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T02:29:53Z",
+              "effective_from": "2018-08-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T02:29:53Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
+            }
+          }
         }
       },
       "provenance": {
@@ -5318,16 +5462,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
               },
-              "page": "165",
-              "section": "Art. 98 - Reperibilità, Indennità per Intervento",
-              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22,00 [...] 15% [...] Dalle 22,00 alle 06,00 [...] 27% [...] Festivo [...] 30%. Intervento effettuato \"in loco\" [...] 30% [...] 54% [...] 60%"
+              "page": "85",
+              "section": "Reperibilità, Indennità per Intervento",
+              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22.00 [...] dalle 22.00 alle 06.00 [...] Festivo [...] Maggiorazione del 15% [...] del 27% [...] del 30% [...] del 30% [...] del 54% [...] del 60%"
             },
             "transformation": "The hour worked on a call with this premium. 'Gli importi erogati, sia a titolo di indennità di reperibilità che per indennità di intervento, sono ad ogni effetto onnicomprensivi dell'incidenza su qualsiasi istituto contrattuale e/o di legge': out of the TFR. The table was drawn in the signed text of 2018 (p. 85), with the same figures.",
             "extraction": {
@@ -5337,9 +5480,10 @@
               "effective_from": "2018-07-09",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:50:11Z",
-              "review_id": "2026-12-24-ai-unimatica-hours"
-            }
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
+            },
+            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
           }
         },
         {
@@ -5358,16 +5502,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
               },
-              "page": "165",
-              "section": "Art. 98 - Reperibilità, Indennità per Intervento",
-              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22,00 [...] 15% [...] Dalle 22,00 alle 06,00 [...] 27% [...] Festivo [...] 30%. Intervento effettuato \"in loco\" [...] 30% [...] 54% [...] 60%"
+              "page": "85",
+              "section": "Reperibilità, Indennità per Intervento",
+              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22.00 [...] dalle 22.00 alle 06.00 [...] Festivo [...] Maggiorazione del 15% [...] del 27% [...] del 30% [...] del 30% [...] del 54% [...] del 60%"
             },
             "transformation": "The hour worked on a call with this premium. 'Gli importi erogati, sia a titolo di indennità di reperibilità che per indennità di intervento, sono ad ogni effetto onnicomprensivi dell'incidenza su qualsiasi istituto contrattuale e/o di legge': out of the TFR. The table was drawn in the signed text of 2018 (p. 85), with the same figures.",
             "extraction": {
@@ -5377,9 +5520,10 @@
               "effective_from": "2018-07-09",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:50:11Z",
-              "review_id": "2026-12-24-ai-unimatica-hours"
-            }
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
+            },
+            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
           }
         },
         {
@@ -5398,16 +5542,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
               },
-              "page": "165",
-              "section": "Art. 98 - Reperibilità, Indennità per Intervento",
-              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22,00 [...] 15% [...] Dalle 22,00 alle 06,00 [...] 27% [...] Festivo [...] 30%. Intervento effettuato \"in loco\" [...] 30% [...] 54% [...] 60%"
+              "page": "85",
+              "section": "Reperibilità, Indennità per Intervento",
+              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22.00 [...] dalle 22.00 alle 06.00 [...] Festivo [...] Maggiorazione del 15% [...] del 27% [...] del 30% [...] del 30% [...] del 54% [...] del 60%"
             },
             "transformation": "The hour worked on a call with this premium. 'Gli importi erogati, sia a titolo di indennità di reperibilità che per indennità di intervento, sono ad ogni effetto onnicomprensivi dell'incidenza su qualsiasi istituto contrattuale e/o di legge': out of the TFR. The table was drawn in the signed text of 2018 (p. 85), with the same figures.",
             "extraction": {
@@ -5417,9 +5560,10 @@
               "effective_from": "2018-07-09",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:50:11Z",
-              "review_id": "2026-12-24-ai-unimatica-hours"
-            }
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
+            },
+            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
           }
         },
         {
@@ -5438,16 +5582,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
               },
-              "page": "165",
-              "section": "Art. 98 - Reperibilità, Indennità per Intervento",
-              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22,00 [...] 15% [...] Dalle 22,00 alle 06,00 [...] 27% [...] Festivo [...] 30%. Intervento effettuato \"in loco\" [...] 30% [...] 54% [...] 60%"
+              "page": "85",
+              "section": "Reperibilità, Indennità per Intervento",
+              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22.00 [...] dalle 22.00 alle 06.00 [...] Festivo [...] Maggiorazione del 15% [...] del 27% [...] del 30% [...] del 30% [...] del 54% [...] del 60%"
             },
             "transformation": "The hour worked on a call with this premium. 'Gli importi erogati, sia a titolo di indennità di reperibilità che per indennità di intervento, sono ad ogni effetto onnicomprensivi dell'incidenza su qualsiasi istituto contrattuale e/o di legge': out of the TFR. The table was drawn in the signed text of 2018 (p. 85), with the same figures.",
             "extraction": {
@@ -5457,9 +5600,10 @@
               "effective_from": "2018-07-09",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:50:11Z",
-              "review_id": "2026-12-24-ai-unimatica-hours"
-            }
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
+            },
+            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
           }
         },
         {
@@ -5478,16 +5622,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
               },
-              "page": "165",
-              "section": "Art. 98 - Reperibilità, Indennità per Intervento",
-              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22,00 [...] 15% [...] Dalle 22,00 alle 06,00 [...] 27% [...] Festivo [...] 30%. Intervento effettuato \"in loco\" [...] 30% [...] 54% [...] 60%"
+              "page": "85",
+              "section": "Reperibilità, Indennità per Intervento",
+              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22.00 [...] dalle 22.00 alle 06.00 [...] Festivo [...] Maggiorazione del 15% [...] del 27% [...] del 30% [...] del 30% [...] del 54% [...] del 60%"
             },
             "transformation": "The hour worked on a call with this premium. 'Gli importi erogati, sia a titolo di indennità di reperibilità che per indennità di intervento, sono ad ogni effetto onnicomprensivi dell'incidenza su qualsiasi istituto contrattuale e/o di legge': out of the TFR. The table was drawn in the signed text of 2018 (p. 85), with the same figures.",
             "extraction": {
@@ -5497,9 +5640,10 @@
               "effective_from": "2018-07-09",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:50:11Z",
-              "review_id": "2026-12-24-ai-unimatica-hours"
-            }
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
+            },
+            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
           }
         },
         {
@@ -5518,16 +5662,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "informatica-pmi-unimatica-ccnl-testo",
-                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "document_id": "unimatica-ccnl-2018-cnel-90438",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
                 "kind": "associazione",
-                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-                "published_on": "2021-03-09",
-                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+                "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
               },
-              "page": "165",
-              "section": "Art. 98 - Reperibilità, Indennità per Intervento",
-              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22,00 [...] 15% [...] Dalle 22,00 alle 06,00 [...] 27% [...] Festivo [...] 30%. Intervento effettuato \"in loco\" [...] 30% [...] 54% [...] 60%"
+              "page": "85",
+              "section": "Reperibilità, Indennità per Intervento",
+              "quote": "Intervento effettuato \"da remoto\" [...] Fino alle 22.00 [...] dalle 22.00 alle 06.00 [...] Festivo [...] Maggiorazione del 15% [...] del 27% [...] del 30% [...] del 30% [...] del 54% [...] del 60%"
             },
             "transformation": "The hour worked on a call with this premium. 'Gli importi erogati, sia a titolo di indennità di reperibilità che per indennità di intervento, sono ad ogni effetto onnicomprensivi dell'incidenza su qualsiasi istituto contrattuale e/o di legge': out of the TFR. The table was drawn in the signed text of 2018 (p. 85), with the same figures.",
             "extraction": {
@@ -5537,9 +5680,10 @@
               "effective_from": "2018-07-09",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:50:11Z",
-              "review_id": "2026-12-24-ai-unimatica-hours"
-            }
+              "verified_at": "2026-12-25T02:29:53Z",
+              "review_id": "2026-12-25-ai-unimatica-open-rows"
+            },
+            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
           }
         }
       ]
@@ -5610,15 +5754,14 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "informatica-pmi-unimatica-ccnl-testo",
-            "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+            "document_id": "unimatica-testi-2006-2013-fistel",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
             "kind": "associazione",
-            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-            "published_on": "2021-03-09",
-            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+            "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
           },
-          "page": "40",
-          "section": "Art. 21 - Versamento dei contributi sindacali",
+          "page": "60",
+          "section": "CCNL 12 aprile 2006, art. 16 - Versamento dei contributi sindacali",
           "quote": "L'azienda opererà la trattenuta in percentuale nella misura dell'1% sullo stipendio o salario contrattuale previo rilascio di delega individuale firmata dall'interessato. Tale trattenuta verrà rapportata su un numero convenzionale di 166 ore e 30 minuti mensili per gli operai e sullo stipendio mensile per gli impiegati e sarà effettuata ogni mese"
         },
         "transformation": "1% of the base salary each month, on the twelve monthly payslips: no extra month is named. Two readings, both of cents at level 5 in 2026 (20.65 a month): the file holds the EDR of 10.33 with the minimo, which art. 115 leaves out (20.55 without it); the 166.5 hours of the operai were the whole month before 2019 and are read as that month, not as 166.5 of the 169 of today (20.24). An exact amount goes in Employment.union_dues_amount.",
@@ -5629,9 +5772,10 @@
           "effective_from": "2021-03-09",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T22:58:53Z",
-          "review_id": "2026-12-24-ai-unimatica-general-part"
-        }
+          "verified_at": "2026-12-25T02:29:53Z",
+          "review_id": "2026-12-25-ai-unimatica-open-rows"
+        },
+        "note": "Held by the CCNL signed on 12 April 2006, art. 16, p. 19 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 21, p. 40; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 16, p. 19 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 21, p. 40; no later signed text found changes it."
       }
     },
     "fine_caps": [
@@ -5654,15 +5798,14 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "informatica-pmi-unimatica-ccnl-testo",
-              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "document_id": "unimatica-testi-2006-2013-fistel",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
               "kind": "associazione",
-              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-              "published_on": "2021-03-09",
-              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+              "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
             },
-            "page": "105",
-            "section": "Art. 61 - Disciplina del Lavoro",
+            "page": "134",
+            "section": "CCNL 12 aprile 2006, art. 51 - Disciplina del Lavoro",
             "quote": "3) multa non superiore a 3 ore di normale retribuzione"
           },
           "transformation": "Three hours of the hourly base, below the four of art. 7 c. 4 L. 300/1970. A suspension of at most three days 'con trattenuta sulla retribuzione' is an absence the caller states.",
@@ -5673,9 +5816,10 @@
             "effective_from": "2021-03-09",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T22:58:53Z",
-            "review_id": "2026-12-24-ai-unimatica-general-part"
-          }
+            "verified_at": "2026-12-25T02:29:53Z",
+            "review_id": "2026-12-25-ai-unimatica-open-rows"
+          },
+          "note": "Held by the CCNL signed on 12 April 2006, art. 51, p. 93 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 61, p. 105; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 51, p. 93 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 61, p. 105; no later signed text found changes it."
         }
       }
     ],
@@ -5688,15 +5832,14 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "informatica-pmi-unimatica-ccnl-testo",
-              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "document_id": "unimatica-testi-2006-2013-fistel",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
               "kind": "associazione",
-              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-              "published_on": "2021-03-09",
-              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+              "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
             },
-            "page": "96",
-            "section": "Art. 50 - Diritto allo studio",
+            "page": "125",
+            "section": "CCNL 12 aprile 2006, art. 40 - Diritto allo studio",
             "quote": "I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro-capite per triennio, utilizzabili anche in un solo anno, sempreché il corso al quale il lavoratore intende partecipare si svolga per un numero di ore doppio di quelle richieste come permesso retribuito."
           },
           "transformation": "150 paid hours in three years, whole for a part-timer, whom the clause does not reduce. The pool of the firm (ten hours a year for each employee), the 2.5% absent together and the hours of the course are of the firm.",
@@ -5707,9 +5850,10 @@
             "effective_from": "2021-03-09",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T22:58:53Z",
-            "review_id": "2026-12-24-ai-unimatica-general-part"
-          }
+            "verified_at": "2026-12-25T02:29:53Z",
+            "review_id": "2026-12-25-ai-unimatica-open-rows"
+          },
+          "note": "Held by the CCNL signed on 12 April 2006, art. 40, p. 84 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 50, p. 96; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 40, p. 84 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 50, p. 96; no later signed text found changes it."
         }
       },
       "exam_preparation": {
@@ -5720,16 +5864,15 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "informatica-pmi-unimatica-ccnl-testo",
-              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "document_id": "unimatica-testi-2006-2013-fistel",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
               "kind": "associazione",
-              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-              "published_on": "2021-03-09",
-              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+              "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
             },
-            "page": "97",
-            "section": "Art. 51 - Lavoratori studenti",
-            "quote": "saranno concessi permessi retribuiti, per esigenze di studio, nella misura di una settimana di calendario all'anno. Tali permessi si aggiungeranno ai permessi giornalieri retribuiti per sostenere prove di esame previsti dall'art. 10 della legge n. 300/1970."
+            "page": "126",
+            "section": "CCNL 12 aprile 2006, art. 41 - Lavoratori studenti",
+            "quote": "saranno concessi permessi retribuiti, per esigenze di studio, nella misura di una settimana di calendario all'anno. Tali permessi si aggiungeranno ai permessi giornalieri retribuiti per sostenere prove di esame previsti dall'art. 10 della legge 20 maggio 1970, n. 300."
           },
           "transformation": "A calendar week a year, the 39 hours of the full time and the week of a part-timer. The second week of the article is without pay: an absence the caller states.",
           "extraction": {
@@ -5739,9 +5882,10 @@
             "effective_from": "2021-03-09",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T22:58:53Z",
-            "review_id": "2026-12-24-ai-unimatica-general-part"
-          }
+            "verified_at": "2026-12-25T02:29:53Z",
+            "review_id": "2026-12-25-ai-unimatica-open-rows"
+          },
+          "note": "Held by the CCNL signed on 12 April 2006, art. 41, p. 85 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 51, p. 97; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 41, p. 85 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 51, p. 97; no later signed text found changes it."
         }
       }
     },
@@ -5752,15 +5896,14 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "informatica-pmi-unimatica-ccnl-testo",
-            "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+            "document_id": "unimatica-testi-2006-2013-fistel",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
             "kind": "associazione",
-            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-            "published_on": "2021-03-09",
-            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+            "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
           },
-          "page": "102",
-          "section": "Art. 56 - Trattamento di fine rapporto",
+          "page": "130-131",
+          "section": "CCNL 12 aprile 2006, art. 46 - Trattamento di fine rapporto",
           "quote": "un trattamento di fine rapporto calcolato sommando per ciascun anno di servizio una quota pari alla retribuzione globale dovuta per l'anno stesso divisa per 13,5. [...] Per quanto non previsto si rinvia alle norme della Legge 29 maggio 1982, n. 297"
         },
         "transformation": "The article takes the whole pay owed for the year, names no pay for hours worked left out and sends the rest to L. 297/1982, so art. 2120 c. 2 c.c. decides: what is paid 'a titolo non occasionale' is in. The standby and the calls (art. 98: 'onnicomprensivi dell'incidenza su qualsiasi istituto') and the part-time premiums have their own rule. The premium of the Sunday worked with a compensatory rest is always in (art. 115).",
@@ -5771,10 +5914,76 @@
           "effective_from": "2021-03-09",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T22:58:53Z",
-          "review_id": "2026-12-24-ai-unimatica-general-part"
+          "verified_at": "2026-12-25T02:29:53Z",
+          "review_id": "2026-12-25-ai-unimatica-open-rows"
         },
-        "note": "The premiums of the shifts not occasional also count in the thirteenth 'in base alla media maturata nell'anno' and in the ferie as if at work (art. 114, p. 174): the run of the thirteenth has no input for that average, and the shift hours a worker on ferie would have done are stated as ShiftWorkEvent."
+        "note": "Held by the CCNL signed on 12 April 2006, art. 46, pp. 89-90 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 56, p. 102; no later signed text found changes it. | The premiums of the shifts not occasional also count in the thirteenth 'in base alla media maturata nell'anno' and in the ferie as if at work (art. 114, p. 174): the run of the thirteenth has no input for that average, and the shift hours a worker on ferie would have done are stated as ShiftWorkEvent."
+      }
+    },
+    "higher_duties": {
+      "left_out": [
+        "MANEGGIO_DENARO"
+      ],
+      "passage_months": 5,
+      "split_passage": {
+        "above_months": 6,
+        "within_months": 9
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "unimatica-ccnl-2018-cnel-90438",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          "page": "72",
+          "section": "Art. 37 Mutamento di mansioni",
+          "quote": "dovrà essere corrisposto un compenso di importo pari alla differenza fra la retribuzione di fatto percepita e quella minima del predetto livello superiore"
+        },
+        "transformation": "The minimum of the higher level (minimo, contingenza and EDR, annex 24) less the pay of the worker, on the weekdays of the period over those of the month. The level is acquired after five months in a row, or more than six in nine, but not by who stands in for a worker absent who keeps the job.",
+        "note": "READING on the pay compared: the clause takes the 'retribuzione di fatto percepita', what the worker is in fact paid, not the minimum of the own level: minimo, contingenza, EDR, increments and individual elements, so a superminimo of 200.00 above the gap of 124.13 from level 6 to 5 leaves nothing owed; the cash allowance is out, as art. 115 of the printed edition (p. 174) leaves it out of the normal pay, and so are the premiums of the shifts, which would lower the sum. READING on what the sum enters: it is owed for duties 'non occasionalmente' done, so it is normal pay ('quanto compete al lavoratore quale corrispettivo in via ordinaria', art. 115): the hour of overtime (art. 113, the monthly pay by 169), sickness and holidays of the period, the thirteenth when the period is running on the day it is paid ('normale retribuzione mensile percepita', art. 80), INPS and the TFR (art. 2120 c. 2 c.c.). A thirteenth paid after the period has ended holds none of it. Same words in the printed edition, art. 43.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T02:29:53Z",
+          "effective_from": "2018-07-09",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T02:29:53Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-unimatica-open-rows"
+        }
+      }
+    },
+    "notice_sickness": {
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "unimatica-ccnl-2018-cnel-90438",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          "page": "77",
+          "section": "Trattamento in caso di infortunio sul lavoro e malattia professionale, ultimo comma",
+          "quote": "Se il lavoratore cade ammalato mentre presta la propria opera durante il periodo di preavviso, il datore di lavoro [...] corrisponderà la normale retribuzione per le ore lavorative mancanti al compimento del periodo di preavviso, con la detrazione di quanto è dovuto, per i giorni stessi, dall'INPS."
+        },
+        "transformation": "An illness that starts while the notice is worked is paid the normal pay to the end of the notice, less the INPS indemnity.",
+        "note": "READING: the normal pay less what INPS owes is a difference between gross amounts, where the ordinary treatment tops up to the net; the days sick before do not lower it, neither past the 180 days nor past the twelve months; the notice ends with the employment and the illness does not suspend it. The clause closes the article common to operai and impiegati. Same words in the printed edition, art. 71, p. 115.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T02:29:53Z",
+          "effective_from": "2018-08-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T02:29:53Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-unimatica-open-rows"
+        }
       }
     }
   }

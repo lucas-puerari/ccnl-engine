@@ -44,6 +44,8 @@ state types.
 
 ::: ccnl_engine.inputs.Rota
 
+::: ccnl_engine.inputs.HigherDuties
+
 ::: ccnl_engine.inputs.CommissionFacts
 
 ::: ccnl_engine.inputs.ContributableHours
