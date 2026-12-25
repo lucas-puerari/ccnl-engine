@@ -265,8 +265,7 @@ def _own_work_rules(
     """Return the work rules with those the sub-sector sets in their place.
 
     Returns:
-        ``work`` with the rules that are set, the absence rules of ``category``
-        and the leave rules.
+        ``work`` with the rules set, absence of ``category`` and leave included.
     """
     absence = rules.absence_rules_by_category.get(category) if category else None
     leave = work.leave_rules
@@ -288,6 +287,7 @@ def _own_work_rules(
         "commission_pay": rules.commission_pay,
         "commission_guarantee": rules.commission_guarantee,
         "absence_rules": absence,
+        "absence_rules_by_category": {} if absence else None,
         "leave_rules": leave,
     }
     update: dict[str, object] = {k: v for k, v in own.items() if v is not None}

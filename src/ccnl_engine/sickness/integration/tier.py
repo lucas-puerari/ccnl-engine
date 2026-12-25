@@ -33,10 +33,6 @@ class SicknessTier(BaseModel):
         calendar_months: Whether the months of one unbroken sickness are those
             of the calendar, from its first day (Terme art. 44: "fino a sei
             mesi").  The days of a relapse add up to months of 30 days.
-        seniority_months_from: Months of service on the first day of the
-            sickness from which the tier holds, before one of less service from
-            the same month (Comunicazione artigianato art. 69: half of the pay
-            for four months more "per anzianità di servizio oltre i 6 anni").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -45,18 +41,6 @@ class SicknessTier(BaseModel):
     month_until: int | None = Field(default=None, ge=2)
     integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
     calendar_months: bool = False
-    seniority_months_from: int = Field(default=0, ge=0)
-
-    def needs_service(self, days: int) -> bool:
-        """Tell whether a sickness of ``days`` can reach a tier of service.
-
-        Returns:
-            Whether the tier is of a length of service and the days pass the
-            months before it.
-        """
-        return self.seniority_months_from > 0 and days > _MONTH_DAYS * (
-            self.month_from - 1
-        )
 
     def holds(self, index: int, started_on: date | None) -> bool:
         """Tell whether the tier applies on day ``index`` of a sickness.

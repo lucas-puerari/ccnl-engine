@@ -3610,7 +3610,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "b294db167d61f11ca46e5ed746965e756354586119c5abf55306378411981548",
+    "source_hash": "7a7658b111a5b2e044eda5c8d247c3fb0741020fbe54c276966a735e57a4dd31",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4057,10 +4057,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T03:36:41Z",
+              "extraction_timestamp": "2026-12-25T03:43:49Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T03:36:41Z",
+              "verified_at": "2026-12-25T03:43:49Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
             },
@@ -4102,10 +4102,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T03:36:41Z",
+              "extraction_timestamp": "2026-12-25T03:43:49Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T03:36:41Z",
+              "verified_at": "2026-12-25T03:43:49Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
             },
@@ -4146,10 +4146,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T03:36:41Z",
+              "extraction_timestamp": "2026-12-25T03:43:49Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T03:36:41Z",
+              "verified_at": "2026-12-25T03:43:49Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
             },
@@ -4618,10 +4618,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T03:36:41Z",
+            "extraction_timestamp": "2026-12-25T03:43:49Z",
             "effective_from": "2022-05-16",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T03:36:41Z",
+            "verified_at": "2026-12-25T03:43:49Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },
@@ -4650,10 +4650,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T03:36:41Z",
+          "extraction_timestamp": "2026-12-25T03:43:49Z",
           "effective_from": "2018-02-27",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T03:36:41Z",
+          "verified_at": "2026-12-25T03:43:49Z",
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
         },
@@ -4845,10 +4845,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-25T03:36:41Z",
+                  "extraction_timestamp": "2026-12-25T03:43:49Z",
                   "effective_from": "2018-02-27",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-25T03:36:41Z",
+                  "verified_at": "2026-12-25T03:43:49Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
                 },
@@ -4964,30 +4964,38 @@
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "after_probation": true,
-      "tiers": [
-        {
-          "month_from": 7,
-          "month_until": null,
-          "integration_rate": "0",
-          "calendar_months": true
-        },
-        {
-          "month_from": 7,
-          "month_until": 11,
-          "integration_rate": "0.5",
-          "calendar_months": true,
-          "seniority_months_from": 72
-        }
-      ],
-      "comporto_windows": [
-        {
-          "seniority_months_from": 0,
-          "window_months": 21,
-          "comporto_days": 365
-        }
-      ],
-      "max_duration_days": 365,
-      "disabled_comporto_days": 455,
+      "cumulation": {
+        "window_years": 2,
+        "reset_after_days": 1,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 180,
+            "comporto_days": 365,
+            "window_months": 21,
+            "full_pay_months": 6,
+            "comporto_months": 12
+          },
+          {
+            "seniority_months_from": 72,
+            "full_pay_days": 180,
+            "comporto_days": 365,
+            "window_months": 21,
+            "full_pay_months": 6,
+            "comporto_months": 12,
+            "treatment_months": 10,
+            "steps": [
+              {
+                "day_from": 181,
+                "day_until": 301,
+                "integration_rate": "0.5"
+              }
+            ]
+          }
+        ],
+        "disabled_comporto_increase": "0.2459"
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -5002,14 +5010,14 @@
           "section": "Articolo 69 Malattia ed infortunio",
           "quote": "1) per anzianità di servizio fino a 6 anni: conservazione del posto per mesi 12 e l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione per 6 mesi. 2) per anzianità di servizio oltre i 6 anni: conservazione del posto per 12 mesi e l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione per 6 mesi e della metà di essa per altri 4 mesi. [...] Resta fermo quanto previsto dall'art. 43. Comma 2."
         },
-        "transformation": "Impiegati and quadri past the probation: the whole pay from the first day for six calendar months, whatever INPS pays, then nothing up to six years of service and half of the pay for four months more over six. The service is the one of the first day of the sickness. DECLARED READING: the months are of each illness, since the clause speaks of the single 'interruzione del servizio'; counted over the 21 months of art. 43, a second illness would find them partly used. The place is kept 12 months, of one illness or of several in 21 months. The 90 days more of a worker with a certified disability (renewal of 2024, art. 62, p. 17) are written in the article of the operai on the comporto 'di cui al presente articolo', which is the one of art. 43 for everybody: they are given to the impiegati too.",
+        "transformation": "Impiegati and quadri past the probation: the whole pay from the first day for six calendar months, whatever INPS pays, then nothing up to six years of service and half of the pay for four months more over six. The service is the one of the first day of the sickness. DECLARED READING: the months are of each illness, since the clause speaks of the single 'interruzione del servizio'; counted over the 21 months of art. 43, a second illness would find them partly used. The place is kept 12 months, of one illness or of several in 21 months. The 90 days more of a worker with a certified disability (renewal of 2024, art. 62, p. 17) are written in the article of the operai on the comporto 'di cui al presente articolo', which is the one of art. 43 for everybody: they are given to the impiegati too, without pay: 0.2459 of the comporto, rounded up, is 90 days on 365 and on 366.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T03:36:41Z",
+          "extraction_timestamp": "2026-12-25T03:43:49Z",
           "effective_from": "2024-11-18",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T03:36:41Z",
+          "verified_at": "2026-12-25T03:43:49Z",
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
         },
@@ -5825,10 +5833,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T03:36:41Z",
+            "extraction_timestamp": "2026-12-25T03:43:49Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T03:36:41Z",
+            "verified_at": "2026-12-25T03:43:49Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },
@@ -5863,10 +5871,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T03:36:41Z",
+            "extraction_timestamp": "2026-12-25T03:43:49Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T03:36:41Z",
+            "verified_at": "2026-12-25T03:43:49Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },
@@ -5895,10 +5903,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T03:36:41Z",
+            "extraction_timestamp": "2026-12-25T03:43:49Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T03:36:41Z",
+            "verified_at": "2026-12-25T03:43:49Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },
@@ -5960,10 +5968,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T03:36:41Z",
+            "extraction_timestamp": "2026-12-25T03:43:49Z",
             "effective_from": "2024-11-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T03:36:41Z",
+            "verified_at": "2026-12-25T03:43:49Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },
@@ -6023,10 +6031,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T03:36:41Z",
+            "extraction_timestamp": "2026-12-25T03:43:49Z",
             "effective_from": "2024-11-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T03:36:41Z",
+            "verified_at": "2026-12-25T03:43:49Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },

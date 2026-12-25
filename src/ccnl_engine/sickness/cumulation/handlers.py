@@ -252,9 +252,8 @@ def year_issues(
             year.seniority_reach,
             SENIORITY_UNKNOWN,
             (
-                f"{name}: the days pass the comporto or the pay of the first "
-                "seniority band, and the seniority is not known; the first band is "
-                "applied"
+                f"{name}: the days pass the comporto of the first seniority band, "
+                "and the seniority is not known; the first band is applied"
             ),
             "seniority",
         ),
