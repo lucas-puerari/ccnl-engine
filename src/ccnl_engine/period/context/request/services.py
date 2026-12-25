@@ -203,8 +203,17 @@ def build_context(
     schedule = resolve_withholding_schedule(request, payment, contract.ccnl, competence)
     opening = request.opening_state
     withholding = schedule.position(payment, opening.cash.paid_runs)
+    proration = with_level_hours(
+        run_proration(request, contract.ccnl, kind, worker_category),
+        request,
+        contract,
+        worker_category,
+        repo,
+    )
+    basis = proration.hourly
+    regular_chain = chain if basis is None else basis.recurring(chain)
     upcoming_gross = upcoming_recurring_gross(
-        chain,
+        regular_chain,
         withholding.upcoming,
         request.employment_period,
         month_accrual_rule(contract.ccnl, worker_category),
@@ -214,15 +223,7 @@ def build_context(
         paid_days(request),
     )
     accrual = run_accrual(request, contract.ccnl, competence)
-    regular_chain = chain
-    proration = with_level_hours(
-        run_proration(request, contract.ccnl, kind, worker_category),
-        request,
-        contract,
-        worker_category,
-        repo,
-    )
-    if proration.hourly is not None:
+    if basis is not None:
         upcoming_gross += upcoming_percentages(
             contract.ccnl,
             chain,

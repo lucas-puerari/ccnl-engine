@@ -119,7 +119,9 @@ def _measured(
 
     Returns:
         The minimo of the chain with its increment and that of the
-        allowances the renewals name, ``None`` without the table before.
+        allowances the renewals name, ``None`` without the table before and
+        for a home worker: the tariffs follow the minimo, which is a part of
+        them the run does not know.
     """
     contract = ctx.contract
     competence = contract.tctx.competence
@@ -134,6 +136,9 @@ def _measured(
         contract.level.code,
         ctx.request.employer.subsector,
     )
+    basis = ctx.proration.hourly
+    if basis is not None and basis.by_piece:
+        return RenewalMinimum(chain.base, table_from, pre_renewal=pre)
     increment = _increment(chain.base, series.value_at(competence), pre)
     if increment is None:
         return RenewalMinimum(chain.base, table_from, pre_renewal=pre)

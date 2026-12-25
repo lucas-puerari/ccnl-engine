@@ -51,6 +51,7 @@ from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
 if TYPE_CHECKING:
     from ccnl_engine.calendar.payment.models import PaymentId
     from ccnl_engine.compensation.change.rules import MonthSegment
+    from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
     from ccnl_engine.compensation.individual.inputs import IndividualElement
     from ccnl_engine.contribution.exemption.inputs import (
         ContributionExemption,
@@ -120,7 +121,8 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
         hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
         commission: Fixed part and averages of a worker paid by commission;
-            ``agreed_diaria_*``, ``service_percentage_*``, ``holidays_as_permit``:
+            ``agreed_diaria_*``, ``service_percentage_*``, ``holidays_as_permit``,
+            ``home_work``:
             PeriodFacts.
         category: Worker category declared on the employment; ``None`` takes the one
             the level fixes.  Required when the level's increments differ by it.
@@ -187,6 +189,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     agreed_diaria_days: Decimal | None = None
     shift_premium_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
+    home_work: HomeWorkFacts | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None
     rota: Rota | None = None

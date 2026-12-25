@@ -87,6 +87,16 @@ class HourlyBasis:
         return True
 
     @property
+    def by_piece(self) -> bool:
+        """Whether the tariffs of the home work pay the worker, not the table."""
+        return False
+
+    @property
+    def tfr_apart(self) -> bool:
+        """Whether the TFR is no share of the pay: the rate or a percentage is it."""
+        return self.rate is not None or self.by_piece
+
+    @property
     def nothing_due(self) -> bool:
         """Whether the caller states a month without any pay due."""
         return False
@@ -128,6 +138,14 @@ class HourlyBasis:
         if self.missing:
             return _HOURS_ISSUE
         return _ELEMENTS_NOTICE if self.elements_unknown else None
+
+    def recurring(self, chain: MonthlyPayChain) -> MonthlyPayChain:  # noqa: PLR6301
+        """Return the pay the months to come are expected to have.
+
+        Returns:
+            ``chain``, the pay of a month wholly worked.
+        """
+        return chain
 
     def apply(self, chain: MonthlyPayChain) -> MonthlyPayChain:
         """Return the chain paid on the hours worked.

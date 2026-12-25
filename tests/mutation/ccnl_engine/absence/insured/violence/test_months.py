@@ -42,6 +42,13 @@ def _days(first: date, last: date) -> tuple[date, ...]:
     return tuple(day for day in span if day.weekday() <= 4)
 
 
+def _by_26() -> MonthPay:
+    quota = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26))
+    return replace(
+        _pay(), chain=MonthlyPayChain(Decimal(2600), Decimal(0), ()), quota=quota
+    )
+
+
 def _pay() -> MonthPay:
     return MonthPay(
         chain=MonthlyPayChain(Decimal(1730), Decimal(173), ()),
@@ -164,3 +171,42 @@ def test_the_pay_of_a_clause_of_the_minimo() -> None:
 
     assert whole == _pay()
     assert (minimo.monthly, minimo.agreed_share) == (Decimal(1730), Decimal(0))
+
+
+@pytest.mark.parametrize(
+    ("days", "units"),
+    [
+        (_days(date(2026, 8, 3), date(2026, 8, 31)), 26),
+        (_days(date(2026, 10, 1), date(2026, 10, 31)), 26),
+        (_days(date(2026, 6, 1), date(2026, 6, 30)), 26),
+        (_days(date(2026, 8, 3), date(2026, 8, 7)), 5),
+        (_days(date(2026, 8, 3), date(2026, 8, 10)), 7),
+        (_days(date(2026, 8, 7), date(2026, 8, 11)), 4),
+        (_days(date(2026, 8, 10), date(2026, 8, 14)), 5),
+        ((date(2026, 8, 7), date(2026, 8, 11)), 2),
+        ((date(2026, 8, 6), date(2026, 8, 10)), 2),
+    ],
+    ids=[
+        "from-a-monday",
+        "to-a-saturday",
+        "with-a-holiday",
+        "a-week",
+        "to-the-monday",
+        "from-the-friday",
+        "before-a-saturday-holiday",
+        "no-monday",
+        "no-friday",
+    ],
+)
+def test_a_quota_by_the_26th_holds_the_saturdays_inside(
+    days: tuple[date, ...], units: int
+) -> None:
+    """2,600.00 a month: 100.00 a day, the Saturday between two days of leave too."""
+    assert month_of_leave(_by_26(), days) == (Decimal(units), Decimal(units * 100))
+
+
+def test_a_saturday_named_is_a_working_day() -> None:
+    """A week of six days: those left out are worked, the month is not whole."""
+    six = tuple(sorted({*_days(date(2026, 8, 3), date(2026, 8, 31)), date(2026, 8, 8)}))
+
+    assert month_of_leave(_by_26(), six) == (Decimal(22), Decimal(2200))

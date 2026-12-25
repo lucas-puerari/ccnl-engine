@@ -18,6 +18,7 @@ from ccnl_engine.compensation.entry.models import LevelPassage, TransitionHireBa
 from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.fixed_term.models import FixedTermPay
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
+from ccnl_engine.compensation.home_work.models import HomeWorkRules
 from ccnl_engine.compensation.hourly.models import HourlyPay
 from ccnl_engine.compensation.intermittent.models import IntermittentPay
 from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
@@ -121,9 +122,7 @@ class CCNLParameters(BaseModel):
     additional_months_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )
-    hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = Field(
-        default_factory=dict
-    )
+    hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = {}
     seniority_increments: SeniorityIncrements
     seniority_increments_by_subsector: dict[str, SeniorityIncrements] = Field(
         default_factory=dict
@@ -147,6 +146,7 @@ class CCNLParameters(BaseModel):
     solidarity_funds: tuple[SolidarityFund, ...] = ()
     hourly_pay: HourlyPay | None = None
     service_percentage: ServicePercentage | None = None
+    home_work: HomeWorkRules | None = None
     fixed_term_pay: FixedTermPay | None = None
     intermittent_pay: IntermittentPay | None = None
     seasonal_supplement: SeasonalSupplement | None = None

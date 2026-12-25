@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.collection.validators import items_of_type, tuple_of
+from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
 from ccnl_engine.compensation.presence.inputs import validate_presence_days
 from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.event.facade import WORK_EVENT_TYPES
@@ -100,6 +101,10 @@ class PeriodFacts:
             included, before any day paid on the table; it takes the place
             of the paga base.  ``None`` is unknown: the run then has a
             ``missing_fact`` blocker.  Zero is a month without percentage.
+        home_work: What the work handed back in the month earned a home worker by
+            the piecework tariffs (Comunicazione art. 54, role
+            ``lavorante_a_domicilio``): it takes the place of the monthly pay.
+            ``None`` is unknown: the run then has a ``missing_fact`` blocker.
         hourly_pay_elements: Sum of additional hourly remuneration elements
             applicable to contractual hourly pay, excluding monthly elements
             already in monthly pay: the permits paid at their deadline, and
@@ -108,8 +113,9 @@ class PeriodFacts:
             155).  ``None`` means unknown, zero confirms none.
         paid_holiday_days: Caller-stated eligible holidays in this run, distinct
             from hours worked; ``None`` leaves holiday treatment unrequested.
-        presence_days: Days actually present at work in this month; ``None``
-            means not supplied, zero means no qualifying days.
+        presence_days: Days actually present at work in this month, for a home
+            worker the days paid; ``None`` means not supplied, zero means no
+            qualifying days.
         site_presence_days: Of those days, days actually present at the
             contractual work site; ``None`` means not supplied.
         holidays_as_permit: Day codes (``MM-DD``, ``patron``) of the holidays of
@@ -167,6 +173,7 @@ class PeriodFacts:
     agreed_diaria_days: Decimal | None = None
     shift_premium_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
+    home_work: HomeWorkFacts | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
     holidays_as_permit: tuple[str, ...] = ()
@@ -196,6 +203,7 @@ class PeriodFacts:
                 ),
                 ("paid_holiday_days", self.paid_holiday_days, PaidHolidayDays, True),
                 ("commission", self.commission, CommissionFacts, True),
+                ("home_work", self.home_work, HomeWorkFacts, True),
                 (
                     "family_composition",
                     self.family_composition,

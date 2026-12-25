@@ -49,6 +49,7 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     FamilyComposition,
     FixedTerm,
+    HomeWorkFacts,
     InpsBaseYtd,
     NaspiCase,
     NaspiExclusion,
@@ -322,6 +323,23 @@ def _service_percentage(received: Decimal | None) -> PeriodInput:
     facts = replace(
         FACTS, service_percentage_pay=received, paid_holiday_days=PaidHolidayDays(2)
     )
+    return replace(_january(employment), facts=facts)
+
+
+def _home_work(work: HomeWorkFacts | None) -> PeriodInput:
+    """Build the January run of a home worker of the Area comunicazione.
+
+    Returns:
+        The run with every other fact explicit.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="comunicazione-artigianato-confartigianato",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"lavorante_a_domicilio"}),
+    )
+    facts = replace(FACTS, home_work=work, presence_days=20)
     return replace(_january(employment), facts=facts)
 
 
@@ -1025,6 +1043,18 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             _service_percentage(Decimal(2000)),
             _service_percentage(None),
             "service_percentage_pay",
+        ),
+    ),
+    "PeriodFacts.home_work": (
+        DefaultCase(
+            _home_work(HomeWorkFacts(Decimal(0))), _home_work(None), "home_work"
+        ),
+    ),
+    "HomeWorkFacts.measured_hours": (
+        DefaultCase(
+            _home_work(HomeWorkFacts(Decimal(1300), measured_hours=Decimal(80))),
+            _home_work(HomeWorkFacts(Decimal(1300))),
+            "measured_hours",
         ),
     ),
     "PeriodFacts.hourly_pay_elements": (

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import calendar
+from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -16,6 +17,7 @@ if TYPE_CHECKING:
 __all__ = ["deducted_days", "month_of_leave"]
 
 _ZERO = Decimal(0)
+_FRIDAY, _SATURDAY = 4, 5
 
 
 def deducted_days(pay: MonthPay, days: tuple[date, ...]) -> tuple[Decimal, Decimal]:
@@ -34,25 +36,39 @@ def deducted_days(pay: MonthPay, days: tuple[date, ...]) -> tuple[Decimal, Decim
     return units, part.base + part.seniority + part.absence_total
 
 
+def _saturdays(away: set[date]) -> set[date]:
+    """Return the Saturdays between a Friday and a Monday of ``away``.
+
+    Returns:
+        The Saturdays a leave holds in a five-day week.
+    """
+    after = {day + timedelta(days=1) for day in away if day.weekday() == _FRIDAY}
+    return {day for day in after if day + timedelta(days=2) in away}
+
+
 def month_of_leave(pay: MonthPay, days: tuple[date, ...]) -> tuple[Decimal, Decimal]:
     """Return the units and the pay of ``days``, a whole month being the divisor.
 
     For a leave measured in months, whose working days of a month make the
     monthly pay whatever their number.  A weekday holiday is no working day: the
-    month is whole without it.
+    month is whole without it.  Nor is the Saturday of a five-day week, which a
+    quota by the 26th counts all the same: the month is whole without it, and in
+    a part of a month those inside the leave are deducted with it.
 
     Returns:
-        :func:`deducted_days` of ``days``, the divisor and the monthly pay when
-        no other day of the month is payable.
+        :func:`deducted_days` of ``days`` and of those Saturdays, the divisor and
+        the monthly pay when no other day of the month is payable.
     """
     if not days:
         return deducted_days(pay, days)
     first = days[0]
     last = calendar.monthrange(first.year, first.month)[1]
     away = {*days, *load_national_holidays().in_year(first.year)}
+    six = any(day.weekday() == _SATURDAY for day in days)
     month = (first.replace(day=n) for n in range(1, last + 1))
-    left, _ = deducted_days(pay, tuple(day for day in month if day not in away))
+    others = (d for d in month if d not in away and (six or d.weekday() != _SATURDAY))
+    left, _ = deducted_days(pay, tuple(others))
     if left:
-        return deducted_days(pay, days)
+        return deducted_days(pay, (*days, *(() if six else _saturdays(away))))
     part = pay.chain
     return pay.quota.divisor, part.base + part.seniority + part.absence_total

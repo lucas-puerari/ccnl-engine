@@ -409,6 +409,40 @@
         "note": "Scanned text read by OCR; the same sentence is in the consolidated text published by CNA Parma. Not amended by the ipotesi of 16 May 2022 and 18 November 2024."
       }
     },
+    "home_work": {
+      "role": "lavorante_a_domicilio",
+      "minimum_gain": "0.07",
+      "indirect_share": "0.22",
+      "tfr_share": "0.074",
+      "expenses_share": "0.03",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-comunicazione-2018",
+            "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          "page": "49",
+          "section": "Articolo 54 Regolamento del lavoro a domicilio, punti 5 e 6",
+          "quote": "b) Ad ogni periodo di paga, oppure in coincidenza con le ferie o con le festività natalizie, sarà corrisposta ai lavoratori a domicilio - a titolo di indennità sostitutiva della gratifica natalizia, delle ferie annuali e delle festività nazionali e infrasettimanali - una maggiorazione del 22% da computarsi sull'ammontare complessivo della retribuzione globale percepita dal lavoratore stesso nel corso del periodo considerato. c) In applicazione della legge n. 297/1982 l'indennità sostitutiva del t.f.r. viene determinata dal 1° gennaio 1990 nella misura del 7,4% da calcolarsi sulla retribuzione globale comprensiva delle maggiorazioni di cui al punto a)."
+        },
+        "transformation": "Point 5 (p. 48): the pay of the operai of the firm as 'una tariffa di cottimo pieno'. The caller states what the tariffs yield (PeriodFacts.home_work): no tariff is national. Point 6 a): the piecework yields 'un guadagno minimo del 7%, oltre la normale retribuzione prevista dal presente contratto per i lavoratori interni della stessa categoria': the minimo of the level over 173, times the hours of the measured times, times 1.07. b): 22%, paid with each run, the first of the two times the clause gives. c): 7.4%, set aside each month and paid at the end 'con le rivalutazioni previste dalla legge'; the 0.50% of L. 297/1982 art. 3 c. 16 comes off it as off any TFR. d): 3% 'dell'ammontare complessivo della retribuzione globale percepita di cui al precedente punto 5' for machines, premises, energy and accessories. On 1,000.00 by the tariffs: 220.00, 74.00 and 30.00. DECLARED READINGS. (1) c) names 'le maggiorazioni di cui al punto a)', the 2014 text the same: the 7.4% is on the pay brought up to the minimum of a), without the 22% of b). a) is a minimum and only b) calls itself a 'maggiorazione': with the 22% in the base the TFR would be 90.28. (2) The top-up of a) is in the base of the 3%, the reading more favourable to the worker: 0.03 for each euro of top-up. (3) The elements in place of EBNA (30.00) and of SAN.ARTI. (25.00) are paid whole, being owed 'a ciascun lavoratore' (accordo of 17 December 2021), and are in the base of the 22% ('incide su tutti gli istituti retributivi', art. 17 n. 4), out of the 7.4% ('escluso il TFR') and of the 3%; without them a month has 55.00 and 12.10 less. (4) The seniority increments are not in the pay of a), whose elements point 5 b) lists: 'paga base, percentuale di maggiorazione per il lavoro a cottimo, indennità di contingenza ed indennità accessorie'. The renewal regime of L. 199/2025 stays not quantified: point 5 d) moves the tariffs with the paga base, a part of them the run does not know. CONTRIBUTIONS: those of an operaio of the firm (L. 877/1973 art. 9; for the wage integration INPS messaggio 637/2022 par. 1 and FSBA regolamento art. 5), on at least 58.13 a day (INPS circ. 6/2026 par. 3.3). TAX of the 3%: in both bases, no rule found exempts it (art. 51 c. 1 TUIR); on the other reading it would be out of them. 'Le maggiorazioni di cui al punto 6) saranno assorbite fino a concorrenza, da quelle eventualmente già concordate' is a case of the firm: the caller states a tariff without them.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T15:27:53Z",
+          "effective_from": "2018-02-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T15:27:53Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+      }
+    },
     "solidarity_funds": [
       {
         "code": "FSBA",
@@ -5340,7 +5374,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "e886740d636eb7ebf62f809b11437a6e932cf5cbe2c9ebd6e501458c077f7037",
+    "source_hash": "2b7e85ed27c96be1411f77fe7d2d4c18281eb55c91d7fc20dab8105ee2f6de41",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8166,6 +8200,39 @@
           },
           "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
         }
+      },
+      "gender_violence": {
+        "employer_months": 1,
+        "employer_rate": "0.30",
+        "of_minimum": true,
+        "no_accrual": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "comunicazione-rinnovo-2024-fistel",
+              "title": "Accordo di rinnovo CCNL Area Comunicazione 18 novembre 2024 (firmato)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+              "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+            },
+            "page": "14",
+            "section": "Art. nuovo - Congedi per vittime di violenza di genere",
+            "quote": "Il contratto stabilisce come condizione di miglior favore ulteriori 3 mesi di aspettativa. Durante quest'ultimo periodo per 1 mese il dipendente/la dipendente ha diritto ad una indennità erogata dall'azienda, pari al 30% della retribuzione tabellare. L'indennità di cui al periodo precedente non ha effetti sugli istituti indiretti e differiti."
+          },
+          "transformation": "After the three months of art. 24 D.Lgs. 80/2015 (90 working days, INPS circ. 65/2016), 30% of the minimo tabellare for one calendar month, from the first day of the further leave; those days accrue no ferie, thirteenth or TFR (no_accrual). The other two months are 'aspettativa' without pay. DECLARED READING: the paid month is the first of the three, the clause not saying which; a later one would pay the same sum.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T15:27:53Z",
+            "effective_from": "2024-11-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T15:27:53Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
       }
     },
     "injury_rules_by_category": {
@@ -8440,6 +8507,33 @@
         },
         "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       }
+    },
+    "regular_shift_premiums": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-area-comunicazione-2018",
+          "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+          "kind": "associazione",
+          "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+          "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+        },
+        "page": "31",
+        "section": "Articolo 34 Conteggi perequativi",
+        "quote": "Le maggiorazioni per lavoro a turno del presente contratto, salvo i casi in cui le stesse siano state corrisposte per prestazioni occasionali, saranno computate nei vari istituti contrattuali come segue, ad eccezione delle condizioni in atto eventualmente più favorevoli: - per le ferie, in base a quanto avrebbe percepito il lavoratore se avesse prestato servizio; - per la tredicesima mensilità e la gratifica natalizia, in base alla media maturata nell'anno ai titoli di cui sopra."
+      },
+      "transformation": "PeriodFacts.shift_premium_average: the average of the year, a month, of the premiums paid for the shifts that are not occasional. Eight third shifts of eight hours a month at level 4 in March 2026 are 178.08 (8 x 8 x 1,808.56 / 156 x 24%). The thirteenth holds it, of which the run pays the twelfths. In the ferie taken the premiums are those of the shifts the worker would have done: the caller states their hours as ShiftWorkEvent. DECLARED READING on the other institutes, the one more favourable to the worker: the clause has the premiums count 'nei vari istituti contrattuali' and says how in two of them, not that they are the only ones, and the bases of the others are the pay in fact: 'mensilità globale di fatto' (art. 61, p. 52), 'paga globale di fatto' for sickness and injury (art. 62), 'retribuzione di fatto netta' for the maternity (art. 44, p. 43), 'intera retribuzione' for the sickness of the impiegati (art. 69). So the average is in the sickness, the injury, the maternity, the notice (arts. 63 and 70), a holiday on a Sunday (art. 64) and the leave left at the end. On the other reading, the list closed, those eight shifts are 178.08 less in a whole month of sickness or maternity, 171.23 less in the injury of 2 to 31 March 2026, 223.03 less in the 25 days of notice of an operaio and 6.86 less in a holiday on a Sunday.",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-25T15:27:53Z",
+        "effective_from": "2018-02-27",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-25T15:27:53Z",
+        "verification_status": "verified",
+        "review_id": "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence"
+      },
+      "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
     }
   },
   "verification": {
@@ -9004,6 +9098,39 @@
         "findings": [
           "The fixed term of reinsertion of art. 38 bis was missing: its workers were paid at the level of the duties.",
           "No artisan firm outside the ICT could state its notice, and a PMI of the ICT had no value for its table and its notice together."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 34, 44, 54, 61 and 62 of the signed text of 2018 and the clause on gender violence of the renewal of 2024, read on the OCR and on the images of the pages; art. 54 in the text of 2014 too; arts. 17 and 18 of the agreement on the bilateral bodies of 17 December 2021, read on the OCR.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.home_work",
+          "work_rules.regular_shift_premiums",
+          "work_rules.insured_absence.gender_violence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+            "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2022/02/Accordo-interconfederale-Bilateralita-17-dicembre-2021.pdf",
+            "sha256": "68e8ad7ebba848813d96929ad290445b1933e2c9b4d65d9e07e40ed725912ecc"
+          }
+        ],
+        "findings": [
+          "The home workers were paid as the workers inside the firm: their tariffs, the least of them, the 22%, the 7.4% and the 3% were missing.",
+          "The average of the premiums of the shifts was in no institute.",
+          "The month at 30% the firm adds to the leave of a worker who suffered gender violence was missing."
         ]
       }
     ]

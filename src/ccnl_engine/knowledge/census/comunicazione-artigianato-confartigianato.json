@@ -585,11 +585,14 @@
         "section": "Art. 54"
       },
       "discriminant": "expenses_three_percent",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:home_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.home_work",
       "calculation": "src/ccnl_engine: home_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the home_work_expenses_three_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_refund_is_taxed_and_said",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_tariffs_and_the_percentages"
+      ],
+      "remediation": "Taxed, with a notice that does not block: no rule found exempts it. Recheck at the next renewal."
     },
     {
       "id": "home_work_indirect_twenty_two_percent",
@@ -600,11 +603,18 @@
         "section": "Art. 54"
       },
       "discriminant": "indirect_twenty_two_percent",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:home_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.home_work",
       "calculation": "src/ccnl_engine: home_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the home_work_indirect_twenty_two_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_no_thirteenth_and_no_leave_accrue",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_elements_in_place_of_the_funds",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_run_of_the_thirteenth_is_refused",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_tariffs_and_the_percentages",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_what_a_home_worker_is_not_owed_is_refused[ferie]",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_what_a_home_worker_is_not_owed_is_refused[overtime]"
+      ],
+      "remediation": "Paid with each run, the first of the two times the clause gives. Recheck at the next renewal."
     },
     {
       "id": "home_work_minimum_seven_percent",
@@ -615,11 +625,14 @@
         "section": "Art. 54"
       },
       "discriminant": "minimum_seven_percent",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:home_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.home_work",
       "calculation": "src/ccnl_engine: home_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the home_work_minimum_seven_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_tariffs_yield_seven_per_cent_more_than_inside",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_what_the_run_asks"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "home_work_piecework",
@@ -630,11 +643,18 @@
         "section": "Art. 54"
       },
       "discriminant": "piecework",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:home_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.home_work",
       "calculation": "src/ccnl_engine: home_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the home_work_piecework clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_a_month_without_work_pays_nothing",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_contributions_are_those_of_an_operaio_on_the_minimum_at_least",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_facts_are_refused_for_an_inside_worker",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_seniority_adds_nothing_to_the_tariffs",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_tariffs_and_the_percentages",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_what_the_run_asks"
+      ],
+      "remediation": "No tariff is national (art. 54 point 5 e): the caller states what the tariffs yield. A sickness or a maternity of a home worker is refused, the clause does not say what the firm owes. Recheck at the next renewal."
     },
     {
       "id": "home_work_tfr_seven_point_four_percent",
@@ -645,11 +665,15 @@
         "section": "Art. 54"
       },
       "discriminant": "tfr_seven_point_four_percent",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:home_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.home_work",
       "calculation": "src/ccnl_engine: home_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the home_work_tfr_seven_point_four_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_elements_in_place_of_the_funds",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_tariffs_and_the_percentages",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_tariffs_yield_seven_per_cent_more_than_inside"
+      ],
+      "remediation": "On the pay with the minimum of point a) and without the 22%: 74.00 on 1,000.00, 90.28 on the other reading. Recheck at the next renewal."
     },
     {
       "id": "leave_assembly",
@@ -743,11 +767,20 @@
         "section": "Art. nuovo - Congedi per vittime di violenza di genere"
       },
       "discriminant": "gender_violence",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.insured_absence.gender_violence",
       "calculation": "src/ccnl_engine: leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the leave_gender_violence clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_a_month_across_two_is_a_month",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_one_month_at_thirty_per_cent[1-and-2-september-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_one_month_at_thirty_per_cent[1-and-2-september-operaio]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_one_month_at_thirty_per_cent[august-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_one_month_at_thirty_per_cent[august-operaio]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_the_day_after_the_month_no_one_pays",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_the_increments_are_left_out_of_the_thirty_per_cent",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_the_month_has_no_effect_on_the_rest"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "leave_marriage",
@@ -1122,11 +1155,23 @@
         "section": "Art. 34"
       },
       "discriminant": "average_in_thirteenth",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:shift_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.regular_shift_premiums",
       "calculation": "src/ccnl_engine: shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 34, 'Conteggi perequativi' (p. 31): the premiums of the shifts not occasional count in the tredicesima by their average of the year. Eight third shifts a month are 178.08 at level 4 in March 2026. The engine has no input for that average. In the ferie they are paid as if at work: the caller states the shift hours of those days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_comunicazione_shift_average_text.py::test_a_month_of_work_pays_the_shifts_as_such",
+        "tests/knowledge/ccnl_engine/variable_pay/test_comunicazione_shift_average_text.py::test_a_worker_on_shifts_is_asked_for_the_average",
+        "tests/knowledge/ccnl_engine/variable_pay/test_comunicazione_shift_average_text.py::test_an_absence_is_paid_on_the_average[injury-impiegato]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_comunicazione_shift_average_text.py::test_an_absence_is_paid_on_the_average[injury-operaio]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_comunicazione_shift_average_text.py::test_an_absence_is_paid_on_the_average[maternity-impiegato]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_comunicazione_shift_average_text.py::test_an_absence_is_paid_on_the_average[maternity-operaio]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_comunicazione_shift_average_text.py::test_an_absence_is_paid_on_the_average[sickness-impiegato]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_comunicazione_shift_average_text.py::test_an_absence_is_paid_on_the_average[sickness-operaio]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_comunicazione_shift_average_text.py::test_the_notice_and_the_end_hold_the_average",
+        "tests/knowledge/ccnl_engine/variable_pay/test_comunicazione_shift_average_text.py::test_the_thirteenth_holds_the_average_of_the_year[impiegato]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_comunicazione_shift_average_text.py::test_the_thirteenth_holds_the_average_of_the_year[operaio]"
+      ],
+      "remediation": "PeriodFacts.shift_premium_average holds the average. In the ferie the caller states the shift hours of those days. Recheck at the next renewal."
     },
     {
       "id": "shift_work_first_second_six_percent",

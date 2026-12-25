@@ -54,6 +54,7 @@ def _regular(ccnl_id: str, level: str, subsector: str | None) -> Decimal:
         ),
         request=SimpleNamespace(employer=SimpleNamespace(subsector=subsector)),
         var_pay_rules=SimpleNamespace(rinnovo=_RINNOVO),
+        proration=SimpleNamespace(hourly=None),
         regular_chain=MonthlyPayChain(
             base=own.value_at(_JUNE), seniority=Decimal(0), allowances=()
         ),

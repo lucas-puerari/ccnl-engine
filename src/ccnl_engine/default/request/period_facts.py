@@ -140,6 +140,24 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "missing_fact service_percentage_pay blocker; zero is a month without "
         "percentage; for any other worker a stated amount is rejected",
     ),
+    "PeriodFacts.home_work": requires_fact(
+        "base_salary",
+        "facts.home_work",
+        _PERIOD_REPORTED,
+        "unknown pay by the piecework tariffs: the pay of the month of a home "
+        "worker (Comunicazione art. 54, role lavorante_a_domicilio) is left out, "
+        "with a missing_fact home_work blocker; a tariff_pay of zero is a month "
+        "without work; for any other worker a stated pay is rejected",
+    ),
+    "HomeWorkFacts.measured_hours": requires_fact(
+        "base_salary",
+        "facts.home_work.measured_hours",
+        _PERIOD_REPORTED,
+        "unknown hours of the measured times: a CCNL with a minimum gain over "
+        "the inside worker (Comunicazione art. 54 point 6 a) pays the tariffs "
+        "without comparing them, with a missing_fact measured_hours blocker; a "
+        "CCNL without one does not read them",
+    ),
     "PeriodFacts.hourly_pay_elements": requires_fact(
         "leave",
         "facts.hourly_pay_elements",
