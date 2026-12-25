@@ -187,6 +187,7 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
 #: Pilots whose middle level drops under Milan's threshold once the renewal
 #: increment is taxed at 5% and leaves the IRPEF base.
 _UNDER_MILAN_THRESHOLD_TAXED: Final = frozenset({
+    "informatica-pmi-unimatica",
     "terziario-confesercenti",
     "commercio-confcommercio",
     "logistica-trasporto-confetra",
