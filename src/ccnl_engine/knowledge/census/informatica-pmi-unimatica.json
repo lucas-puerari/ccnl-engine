@@ -229,8 +229,8 @@
       "institute": "bilateral_funds",
       "variant": "contributions",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 7 point 5, p. 22"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "Ipotesi 2 luglio 2013, punto 5, p. 4"
       },
       "discriminant": "contributions",
       "rule": "parameters.health_funds[bilateralita_confapi,bilateralita_confapi_rls]",
@@ -250,8 +250,8 @@
       "institute": "bilateral_funds",
       "variant": "firm_out",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 7 point 3, p. 22"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "Ipotesi 2 luglio 2013, punto 3, p. 4"
       },
       "discriminant": "firm_out",
       "rule": "parameters.health_funds[bilateralita_confapi].alternative",
@@ -270,8 +270,8 @@
       "institute": "disciplinary_fine",
       "variant": "three_hours",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 61, p. 105"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 51, p. 134"
       },
       "discriminant": "three_hours",
       "rule": "work_rules.fine_caps",
@@ -287,8 +287,8 @@
       "institute": "fixed_allowance",
       "variant": "cash_handling",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 83, p. 125"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 72, p. 158"
       },
       "discriminant": "cash_handling",
       "rule": "levels[].fixed_allowances[MANEGGIO_DENARO]",
@@ -522,8 +522,8 @@
       "institute": "maternity",
       "variant": "whole_pay",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 53, p. 100"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 43, p. 128"
       },
       "discriminant": "whole_pay",
       "rule": "work_rules.insured_absence.maternity",
@@ -761,8 +761,8 @@
       "institute": "paid_leave",
       "variant": "right_to_study",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 50, p. 96"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 40, p. 125"
       },
       "discriminant": "right_to_study",
       "rule": "work_rules.study_permits.right_to_study",
@@ -794,8 +794,8 @@
       "institute": "paid_leave",
       "variant": "students",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 51, p. 97"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 41, p. 126"
       },
       "discriminant": "students",
       "rule": "work_rules.study_permits.exam_preparation",
@@ -899,8 +899,8 @@
       "institute": "pension_fund",
       "variant": "fondapi",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 59, pp. 103-104"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "Ipotesi 16 settembre 2010, p. 26; CCNL 2006, art. 49, p. 132"
       },
       "discriminant": "fondapi",
       "rule": "parameters.employer_funds[FONDAPI]",
@@ -1522,8 +1522,8 @@
       "institute": "union_dues",
       "variant": "one_percent",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 21, p. 40"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 16, p. 60"
       },
       "discriminant": "one_percent",
       "rule": "work_rules.union_dues",
