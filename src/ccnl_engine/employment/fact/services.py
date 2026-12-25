@@ -38,7 +38,7 @@ from ccnl_engine.compensation.seasonal.validators import (
     seasonal_rate_excluded_issue,
 )
 from ccnl_engine.compensation.sunday_holiday.issues import sunday_holiday_issues
-from ccnl_engine.compensation.task.issues import task_issues
+from ccnl_engine.compensation.task.validators import task_issues
 from ccnl_engine.compensation.una_tantum.validators import una_tantum_issues
 from ccnl_engine.compensation.welfare.rules import welfare_issue
 from ccnl_engine.decision.models import (

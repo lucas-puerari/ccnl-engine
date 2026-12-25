@@ -102,7 +102,7 @@
       },
       {
         "kind": "info",
-        "text": "CONGLOBATED MINIMUMS: base_salary values are the monthly conglobated tabular minimums (paga base + contingenza rolled in), as published by Confedilizia at confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati. fixed_allowances is empty for all levels. Back-calculation: B1 2026 = 1519.10 / 173 = 8.78 EUR/h; C3 2026 = 1795.94 / 173 = 10.38 EUR/h; D1 2026 = 1439.90 / 173 = 8.32 EUR/h — consistent divisor confirmed."
+        "text": "CONGLOBATED MINIMUMS: base_salary values are the monthly conglobated tabular minimums (paga base + contingenza rolled in), as published by Confedilizia at confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati. The allowances of the tasks on the building are apart: see BUILDING TASKS. Back-calculation: B1 2026 = 1519.10 / 173 = 8.78 EUR/h; C3 2026 = 1795.94 / 173 = 10.38 EUR/h; D1 2026 = 1439.90 / 173 = 8.32 EUR/h — consistent divisor confirmed."
       },
       {
         "kind": "info",
@@ -187,7 +187,7 @@
       {
         "kind": "source",
         "capability": "base_salary",
-        "text": "BUILDING TASKS (arts. 20, 21, 23, 43, 44, 114, 115, 118; Tables A to A-quater and D): Employment.assigned_tasks states the units of each task entrusted in the month of the run, by code (parameters.task_allowances): lifts, stairs, cadastral rooms, square metres, units that produce waste, and so on. A stated mapping is complete: a task it does not name is not entrusted; without one no task is paid and the run says so. One exception: the on-call duty (EUR 12.52) is part of the full-time contract (art. 44 c. 1), so a full-time A2, A4, A7 or A9 is paid it, with a notice, unless on_call is stated as 0. Whoever stated these allowances as Employment.individual_elements removes them from there when stating the task, or they are paid twice; a run with both carries a notice. Limits: the sum collected is stated by run, and in a month employed in part it is reduced by the days like the other allowances; a calculation of the whole year pays the same tasks in every month, so the boilers are stated run by run; the ad personam conditions of 1991 (art. 23 c. 3) and of A5 before 2000 are Employment.individual_elements; the local agreements (arts. 23 c. 1, 118 c. 1) are the employer's second-level elements."
+        "text": "BUILDING TASKS (arts. 20, 21, 23, 43, 46, 114, 115, 118; Tables A to A-quater and D): Employment.assigned_tasks states the units of each task entrusted in the month of the run, by code (parameters.task_allowances): lifts, stairs, cadastral rooms, square metres, units that produce waste, and so on. A stated mapping is complete: a task it does not name is not entrusted; without one no task is paid and the run says so. One exception: the on-call duty (EUR 12.52) is part of the full-time contract (art. 46 c. 1), so a full-time A2, A4, A7 or A9 is paid it, with a notice, unless on_call is stated as 0. Whoever stated these allowances as Employment.individual_elements removes them from there when stating the task, or they are paid twice; a run with both carries a notice. Limits: the sum collected is stated by run, and in a month employed in part it is reduced by the days like the other allowances; a calculation of the whole year pays the same tasks in every month, so the boilers are stated run by run; the ad personam conditions of 1991 (art. 23 c. 3) and of A5 before 2000 are Employment.individual_elements; the local agreements (arts. 23 c. 1, 118 c. 1) are the employer's second-level elements."
       }
     ]
   },
@@ -1743,7 +1743,7 @@
         },
         {
           "code": "on_call",
-          "description": "Reperibilità (art. 44)",
+          "description": "Reperibilità (art. 46)",
           "prices": [
             {
               "levels": [
@@ -1970,7 +1970,7 @@
           "section": "Artt. 114, 115, 118 e 121; Tabelle A, A-bis, A-ter, A-quater e D",
           "quote": "Ai lavoratori con profilo professionale A), per ogni altra prestazione eccedente i limiti indicati al precedente art. 114, nonché riferita alle mansioni tipiche del portiere, così come indicate all'art. 20, competono al portiere le indennità nelle misure previste ed indicate alle tabelle da A ad A-quater"
         },
-        "transformation": "The amounts are those of the tables, the same for 2026, 2027 and 2028, read on the page images; a level the table leaves empty has no price. Two boilers of one room in use pay 1.5 times the amount (notes 4), the green watered by a machine half (notes 3), each entrance beyond the second its own amount up to six (art. 23 c. 1). READINGS. Yards and green: the square metres beyond 300 and 100 are counted, as art. 115 c. 1 pays what exceeds the limits; counting the whole area once it passes the limit, a yard of 400 square metres would pay 7.76 in place of 1.94. Part time (art. 121): the tasks it lists are paid whole, and the waste too, a 'minimum' on the 'effective number' of units (art. 118); reduced by the hours, 20 units of bags at half time would pay 5.00 in place of 10.00. The others are reduced. 13th (arts. 119 c. 1 lett. c, 130): the continuous allowances are in it, the collection too, an amount that varies for a task that does not: 0.50% of the sums stated on the run of the 13th, against nothing if left out; the boilers are not, limited to the season. On call (art. 44 c. 1): compulsory in the full-time contract, so a full-time porter with lodging is paid 12.52 unless the caller states 0. The table prints no mail amount for B5, to whom art. 21 c. 4 gives the same service: the amounts of the porters, the same as D3's, are paid.",
+        "transformation": "The amounts are those of the tables, the same for 2026, 2027 and 2028, read on the page images; a level the table leaves empty has no price. Two boilers of one room in use pay 1.5 times the amount (notes 4), the green watered by a machine half (notes 3), each entrance beyond the second its own amount up to six (art. 23 c. 1). READINGS. Yards and green: the square metres beyond 300 and 100 are counted, as art. 115 c. 1 pays what exceeds the limits; counting the whole area once it passes the limit, a yard of 400 square metres would pay 7.76 in place of 1.94. Part time (art. 121): the tasks it lists are paid whole, and the waste too, a 'minimum' on the 'effective number' of units (art. 118); reduced by the hours, 20 units of bags at half time would pay 5.00 in place of 10.00. The others are reduced. 13th (arts. 119 c. 1 lett. c, 130): the continuous allowances are in it, the collection too, an amount that varies for a task that does not: 0.50% of the sums stated on the run of the 13th, against nothing if left out; the boilers are not, limited to the season. On call (art. 46 c. 1): compulsory in the full-time contract, so a full-time porter with lodging is paid 12.52 unless the caller states 0. The table prints no mail amount for B5, to whom art. 21 c. 4 gives the same service: the amounts of the porters, the same as D3's, are paid.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -6380,7 +6380,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "bfa3906145794c060d7175b86204b6253c14d8203686245d6c70e5247ab11728",
+    "source_hash": "6ae62f97630a507629f5682ac1dadd4ef794ed799a3e2c0c12072a79da567d64",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7944,7 +7944,7 @@
         "date": "2026-12-25",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 6, 11, 113 to 121 and Tables A to A-quater and D of the ipotesi of 30 October 2025 (pp. 2-9, 12, 13, 16, 17, 70-74), read on the page images.",
+        "scope": "Arts. 6, 11, 20, 21, 23, 43, 46, 113 to 121, 130 and Tables A to A-quater and D of the ipotesi of 30 October 2025 (pp. 2-9, 12, 13, 16, 17, 25-30, 41-43, 70-74, 78), read on the page images.",
         "outcome": "corrected",
         "sources": [
           {
@@ -7954,11 +7954,14 @@
         ],
         "findings": [
           "The assistance contribution of art. 6 was missing: 0.40% of the worker, 1.70% of the employer (0.40% for profiles B).",
-          "The health fund of art. 113 was missing: 6.00 EUR a month of the employer, 12.00 from February 2027."
+          "The health fund of art. 113 was missing: 6.00 EUR a month of the employer, 12.00 from February 2027.",
+          "The allowances of the tasks on the building (arts. 20, 21, 23, 43, 46, 115 and 118, 29 of them) were left to Employment.individual_elements: they are data now, paid on the units the caller states; the on-call duty is paid to a full-time porter with lodging unless stated as 0."
         ],
         "independence": "same_process",
         "checked": [
-          "parameters.health_funds"
+          "parameters.health_funds",
+          "parameters.task_allowances",
+          "work_rules.time_supplements.hourly_base_excluded"
         ]
       }
     ]

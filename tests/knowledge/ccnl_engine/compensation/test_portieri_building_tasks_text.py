@@ -193,7 +193,7 @@ def test_two_tasks_that_exclude_each_other_are_refused(one: str, other: str) -> 
 
 
 def test_the_on_call_duty_is_part_of_the_full_time_contract() -> None:
-    """Art. 44 c. 1: owed to a full-time porter with lodging, zero leaves it out."""
+    """Art. 46 c. 1: owed to a full-time porter with lodging, zero leaves it out."""
     unstated, stated = _run("A4", None), _run("A4", {"lifts": "1"})
 
     assert _paid(unstated) == {"on_call": "12.52"}

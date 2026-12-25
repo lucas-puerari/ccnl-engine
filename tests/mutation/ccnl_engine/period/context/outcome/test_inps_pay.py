@@ -1,0 +1,101 @@
+"""The pay in the INPS base a fund rate is read on.
+
+Portieri A3 in March 2026: 1,359.32 a month; an hour of overtime at 15%,
+1,359.32 / 195 x 1.15 = 8.0165, 8.02.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.events import OvertimeEvent
+from ccnl_engine.fund.health.rules import fund_rate_base
+from ccnl_engine.inputs import NoPensionFund, Permanent
+from ccnl_engine.period.context.outcome import services
+
+if TYPE_CHECKING:
+    import pytest
+
+    from ccnl_engine.period.context.services import RunContext
+
+_ID = "portieri-fabbricati-confedilizia"
+
+
+def _bases(
+    monkeypatch: pytest.MonkeyPatch, *events: OvertimeEvent, ccnl_id: str, level: str
+) -> set[Decimal]:
+    """Run March 2026 and return the bases the context was given.
+
+    Returns:
+        The distinct ``inps_pay`` the funds of the run were assessed on.
+    """
+    seen: set[Decimal] = set()
+    assess = services.contractual_funds
+
+    def spy(ctx: RunContext, *, unpaid_leave: bool) -> services.FundOutcome:
+        seen.add(ctx.inps_pay)
+        return assess(ctx, unpaid_leave=unpaid_leave)
+
+    monkeypatch.setattr(services, "contractual_funds", spy)
+    PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id=ccnl_id,
+                level_code=level,
+                contract_type=Permanent(),
+                pension_fund=NoPensionFund(),
+                assigned_tasks={} if ccnl_id == _ID else None,
+            ),
+            employer=EmployerProfile(headcount=Headcount(1)),
+            facts=PeriodFacts(events=events),
+        )
+    )
+    return seen
+
+
+def test_the_base_is_the_pay_with_its_events(monkeypatch: pytest.MonkeyPatch) -> None:
+    """1,359.32 alone; 1,367.34 with the overtime, not raised or rounded."""
+    hours = OvertimeEvent(
+        date(2026, 3, 10), Decimal(1), None, daily_hours_before=Decimal(8)
+    )
+
+    assert _bases(monkeypatch, ccnl_id=_ID, level="A3") == {Decimal("1359.32")}
+    assert _bases(monkeypatch, hours, ccnl_id=_ID, level="A3") == {Decimal("1367.34")}
+
+
+def test_a_ccnl_without_such_a_fund_has_no_base(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The contributions of the Commercio read their own bases."""
+    bases = _bases(monkeypatch, ccnl_id="commercio-confcommercio", level="4")
+
+    assert bases == {Decimal(0)}
+
+
+def test_the_rate_reads_the_base_of_the_run() -> None:
+    """The base of the run as it is, ratei or not."""
+    fund = next(
+        f
+        for f in load_ccnl(_ID).parameters.health_funds
+        if f.code == "assistenza_contrattuale"
+    )
+    ctx = cast("RunContext", SimpleNamespace(chain=None, inps_pay=Decimal("1234.567")))
+
+    assert fund.rate_base == "inps_pay"
+    assert fund_rate_base(ctx, fund, ratei=True) == Decimal("1234.567")
+    assert fund_rate_base(ctx, fund, ratei=False) == Decimal("1234.567")

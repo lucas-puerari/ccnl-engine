@@ -70,7 +70,7 @@ def test_the_notices_of_a_porter_with_lodging() -> None:
     assert unstated.message.endswith("is paid; state Employment.assigned_tasks")
     assert default.message == (
         "part of the full-time contract, paid without being stated: on_call "
-        "(Reperibilità (art. 44)); Employment.assigned_tasks leaves it out with 0"
+        "(Reperibilità (art. 46)); Employment.assigned_tasks leaves it out with 0"
     )
 
 
