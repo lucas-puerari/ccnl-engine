@@ -218,7 +218,11 @@ def test_more_than_six_months_in_nine_give_the_level() -> None:
 
     # 123 days, then 61 and 62.
     assert not _notices(first, HigherDuties("5", date(2026, 1, 30), date(2026, 3, 31)))
-    assert _notices(first, HigherDuties("5", date(2026, 1, 29), date(2026, 3, 31)))
+    last = HigherDuties("5", date(2026, 1, 29), date(2026, 3, 31))
+    assert _notices(first, last)
+    # A period that ended before the nine months counts for nothing.
+    old = HigherDuties("5", date(2025, 3, 1), date(2025, 6, 30))
+    assert _notices(old, first, last) == _notices(first, last)
 
 
 @pytest.mark.parametrize(

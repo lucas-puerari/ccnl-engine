@@ -51,8 +51,6 @@ def _in_a_row(
     clause: HigherDutiesPay, periods: tuple[HigherDuties, ...], last: date
 ) -> tuple[HigherDuties, str] | None:
     months = clause.passage_months
-    if months is None:
-        return None
     for period in periods:
         done = months_later(period.started_on, months) - timedelta(days=1)
         if done <= last and (period.ended_on is None or period.ended_on >= done):
@@ -61,7 +59,7 @@ def _in_a_row(
 
 
 def _split(
-    rule: SplitPassage | None, periods: tuple[HigherDuties, ...], last: date
+    rule: SplitPassage, periods: tuple[HigherDuties, ...], last: date
 ) -> tuple[HigherDuties, str] | None:
     """Return the periods that exceed the months of the rule, if they do.
 
@@ -71,8 +69,6 @@ def _split(
     Returns:
         The last period of the window and what was counted.
     """
-    if rule is None:
-        return None
     first = months_later(last + timedelta(days=1), -rule.within_months)
     limit = (months_later(first, rule.above_months) - first).days
     days, latest = 0, None

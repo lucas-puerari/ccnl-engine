@@ -37,14 +37,14 @@ class HigherDutiesPay(BaseModel):
         left_out: Codes of the allowances that are no part of the pay
             compared, as they are owed at either level.
         passage_months: Months in a row after which the worker acquires the
-            level; ``None`` when the CCNL sets none.
-        split_passage: The same for periods added up; ``None`` for none.
+            level.
+        split_passage: The same for periods added up.
         provenance: Source of the clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     left_out: tuple[str, ...] = ()
-    passage_months: int | None = Field(default=None, ge=1)
-    split_passage: SplitPassage | None = None
+    passage_months: int = Field(ge=1)
+    split_passage: SplitPassage
     provenance: RuleProvenance
