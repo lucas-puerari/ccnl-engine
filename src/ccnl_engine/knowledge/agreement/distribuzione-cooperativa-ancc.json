@@ -718,6 +718,57 @@
         "findings": [
           "No amount changes. The text gives two ways to count the levels below the destination: the one in use pays the apprentice more, and the other one is now declared."
         ]
+      },
+      {
+        "id": "2026-12-25-ai-distribuzione-cooperativa-ancc-unpaid-periods",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th, the 14th and the paid permits in the periods without pay: arts. 115 and 190 (text of 2011, PDF pp. 153 and 202-203).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+            "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 14th from 1,236.43 to 1,133.39, 13th from 1,271.43 to 1,165.48; a leave to the 15th costs the same, because fifteen days are not more than fifteen.",
+          "The permits do not change: the clause is for a year cut short by the start or the end of the employment."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-distribuzione-cooperativa-ancc-unpaid-periods-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 115 and 190 (text of 2011, PDF pp. 153 and 202-203), on the text of the pages, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-distribuzione-cooperativa-ancc-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+            "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths of the 13th and of the 14th for a month without pay, if the absence is one of the causes of the agreement.",
+          "Confirmed for the permits: twelve months, because the clause opens with the start and the end of the employment; the reader gives eleven as the other reading.",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.",
+          "OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say."
+        ]
       }
     ]
   },
@@ -913,6 +964,7 @@
     "accrual_rule": {
       "min_days": 15,
       "comparison": "more_than",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -927,7 +979,7 @@
           "section": "Art. 190 - Mensilita' supplementari (13a e 14a)",
           "quote": "il lavoratore avrà diritto a tanti dodicesimi dell'ammontare della 13a mensilità, per quanti sono i mesi interi di servizio prestati nella cooperativa intendendosi per tali le frazioni di mese superiori ai 15 giorni."
         },
-        "transformation": "Fractions of a month of more than 15 days count as a whole month.",
+        "transformation": "Fractions of a month of more than 15 days count as a whole month. Art. 190 c. 3 (text of 2011, PDF p. 202): 'Dall'ammontare della 13a mensilità saranno detratti i ratei relativi ai periodi in cui non sia stata corrisposta dal datore di lavoro la retribuzione per una delle cause previste dal presente contratto'; c. 4 (p. 203) gives the 14a 'le stesse norme e modalità previste per la 13a mensilità'. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. A month keeps its twelfth with more than fifteen days paid: with fifteen exactly it is lost (art. 190 c. 2).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3614,7 +3666,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
     "verification_status": "unverified",
-    "source_hash": "de66297b9fb06028dd779b3ff44564893a65eaaccee221b1878822c42d6c549a",
+    "source_hash": "51d515852f94ebeb08fec6acb0b89d51ba974ebee0b1c1e718b3253962e30d07",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4322,7 +4374,7 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-permits"
             },
-            "transformation": "A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 181 c. 1 (PDF p. 195): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori a 15 giorni.' The clause of the permits (art. 115 c. 5, PDF p. 153) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the clause of the permits is for a year cut short by the 'inizio o cessazione del rapporto di lavoro' ('mese intero di anzianità di servizio'). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
+            "transformation": "A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 181 c. 1 (PDF p. 195): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori a 15 giorni.' The clause of the permits (art. 115 c. 5, PDF p. 153) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the clause of the permits is for a year cut short by the 'inizio o cessazione del rapporto di lavoro' ('mese intero di anzianità di servizio'). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. READING: a leave without pay inside the year keeps its hours. Art. 115 c. 5 (PDF p. 153) leaves out 'i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione', but for a 'prestazione lavorativa ridotta, dovuta ad inizio o cessazione del rapporto di lavoro'. By the other reading an unpaid month would lose 2.67 hours at level 4."
           }
         },
         {
@@ -4416,7 +4468,7 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-permits"
             },
-            "transformation": "A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 181 c. 1 (PDF p. 195): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori a 15 giorni.' The clause of the permits (art. 115 c. 5, PDF p. 153) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the clause of the permits is for a year cut short by the 'inizio o cessazione del rapporto di lavoro' ('mese intero di anzianità di servizio'). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
+            "transformation": "A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 181 c. 1 (PDF p. 195): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori a 15 giorni.' The clause of the permits (art. 115 c. 5, PDF p. 153) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the clause of the permits is for a year cut short by the 'inizio o cessazione del rapporto di lavoro' ('mese intero di anzianità di servizio'). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. READING: a leave without pay inside the year keeps its hours. Art. 115 c. 5 (PDF p. 153) leaves out 'i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione', but for a 'prestazione lavorativa ridotta, dovuta ad inizio o cessazione del rapporto di lavoro'. By the other reading an unpaid month would lose 2.67 hours at level 4."
           },
           "extra_hours": [
             {

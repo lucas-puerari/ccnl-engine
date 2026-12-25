@@ -63,7 +63,6 @@ __all__ = [
     "AbsenceQuota",
     "absence_decision",
     "day_base",
-    "deducted_reason_path",
     "paid_share_of",
     "resolve_absence",
     "unpaid_part",
@@ -136,21 +135,36 @@ def verified_rules(terms: HourlyTerms, day: date) -> AbsenceRules | str:
     return rules
 
 
-def _pay_divided(day: date, terms: HourlyTerms, rules: AbsenceRules) -> HourlyBase:
-    """Return the monthly pay an absence on ``day`` divides.
+def _own_base(event: AbsenceEvent, rules: AbsenceRules) -> tuple[str, ...] | None:
+    """Return what the base of the absence rule leaves out for ``event``.
+
+    Returns:
+        ``AbsenceRules.base_excluded``; ``None``, the hourly base, for a
+        reason whose clause names that pay.
+    """
+    named = any(r.hourly_base and r.reason == event.reason for r in rules.reasons)
+    return None if named else rules.base_excluded
+
+
+def _pay_divided(
+    event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
+) -> HourlyBase:
+    """Return the monthly pay ``event`` divides.
 
     Returns:
         The elements ``AbsenceRules.base_excluded`` leaves, those of the
         hourly base without it; never the allowances paid in kind.
     """
-    excluded = rules.base_excluded
+    day, excluded = event.event_date, _own_base(event, rules)
     method = None if excluded is None else HourlyBaseMethod.GROSS_INCL_ALLOWANCES
     base = terms.base(day, _FIELD, _FEATURE, method, excluded=excluded)
     return base.without(in_kind(terms.chain))
 
 
-def day_base(day: date, terms: HourlyTerms, rules: AbsenceRules) -> HourlyBase:
-    """Return the monthly pay a whole day of absence on ``day`` divides.
+def day_base(
+    event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
+) -> HourlyBase:
+    """Return the monthly pay a whole day of ``event`` divides.
 
     Returns:
         The pay an absence divides, of a whole month at the hours of the worker
@@ -158,7 +172,7 @@ def day_base(day: date, terms: HourlyTerms, rules: AbsenceRules) -> HourlyBase:
     """
     if terms.part_time:
         terms = replace(terms, chain=terms.month_chain)
-    return _pay_divided(day, terms, rules)
+    return _pay_divided(event, terms, rules)
 
 
 def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
@@ -180,7 +194,7 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
         reject_underived(_FIELD, _FEATURE, day, units, _WHOLE_MONTH)
     count, days = units
     whole = event.working_days is not None and days is not None
-    base = (day_base if whole else _pay_divided)(day, terms, rules)
+    base = (day_base if whole else _pay_divided)(event, terms, rules)
     if days is None:
         return AbsenceQuota(
             money(count * base.rate),
@@ -245,23 +259,7 @@ def paid_share_of(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
     if paid.base is None:
         return paid.share
     part = terms.base(day, _FIELD, _FEATURE, paid.base)
-    return paid.share * part.monthly / _pay_divided(day, terms, rules).monthly
-
-
-def deducted_reason_path(event: AbsenceEvent, terms: HourlyTerms) -> tuple[str, ...]:
-    """Return the path of an absence deducted although it states its reason.
-
-    A CCNL that pays the absences of a reason in full, which no
-    ``AbsenceRules.reasons`` can say yet, declares the path as a limitation
-    (Comparto Sanità art. 44 c. 4: the sickness of a child).
-
-    Returns:
-        ``<ccnl_id>/<reason>_deducted`` for a stated reason without a share
-        of its own; nothing for the other absences.
-    """
-    if terms.ccnl is None or event.reason is None or paid_share_of(event, terms):
-        return ()
-    return (f"{terms.ccnl.meta.ccnl_id}/{event.reason}_deducted",)
+    return paid.share * part.monthly / _pay_divided(event, terms, rules).monthly
 
 
 def unpaid_part(event: AbsenceEvent, terms: HourlyTerms, rate: Decimal) -> AbsenceEvent:

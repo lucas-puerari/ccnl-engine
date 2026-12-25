@@ -181,6 +181,8 @@ class EventEffect:
         insurer_ferie: Part of an INAIL indemnity for the ferie, which the CCNL
             withholds as they are taken.
         limitations: Ids of the engine limitations whose path it took.
+        figurative_pay: Pay a public employee loses in a leave, on which the
+            credit and life insurance contributions are due all the same.
         work_tfr: Place in the TFR base of the overtime or premium it pays.
     """
 
@@ -189,6 +191,7 @@ class EventEffect:
     inps_delta: Decimal = _ZERO
     tfr_delta: Decimal = _ZERO
     irpef_delta: Decimal = _ZERO
+    figurative_pay: Decimal = _ZERO
     separate_irpef_delta: Decimal = _ZERO
     substitute_delta: Decimal = _ZERO
     apart_inps_delta: Decimal = _ZERO

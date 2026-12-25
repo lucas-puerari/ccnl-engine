@@ -41,6 +41,7 @@ from ccnl_engine.event.facade import (
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
+    SeparateWorkEvent,
     ShiftWorkEvent,
     SickLeaveEvent,
     TerminationTFREvent,
@@ -76,6 +77,7 @@ from ccnl_engine.events import (
     StandbyEvent,
     StudyPermitEvent,
     TrainingHoursEvent,
+    WeatherStopEvent,
     WorkInjuryEvent,
 )
 from ccnl_engine.inputs import NoPensionFund, Permanent, Weekday
@@ -398,6 +400,7 @@ def test_report_leaves_out_declared_amounts() -> None:
 #: records its own decision.
 _FACTS_ONLY = frozenset({
     CallBackEvent,
+    SeparateWorkEvent,
     StandbyEvent,
     IntermittentAvailabilityEvent,
     SicknessEpisode,
@@ -405,6 +408,7 @@ _FACTS_ONLY = frozenset({
     PaternityLeaveEvent,
     GenderViolenceLeaveEvent,
     MilitaryRecallEvent,
+    WeatherStopEvent,
     MonthlyRateiEvent,
     ParentalLeaveEvent,
     DisabilityPermitEvent,

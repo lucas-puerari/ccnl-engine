@@ -15,7 +15,10 @@ from ccnl_engine import (
     PeriodResult,
 )
 from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employment.fact.inputs import ContributableHours, WeeklyHours
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
+from ccnl_engine.employment.fact.inputs import (
+    WeeklyHours,
+)
 from ccnl_engine.inputs import NoPensionFund, Permanent, WorkerCategory
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.period.facts.inputs import PeriodFacts

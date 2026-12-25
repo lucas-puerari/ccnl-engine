@@ -33,6 +33,7 @@ from ccnl_engine.absence.insured.permit.inputs import (
 from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
+from ccnl_engine.absence.insured.weather.inputs import WeatherStopDay, WeatherStopEvent
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.balance.serializers import STATE_TYPES
@@ -60,8 +61,9 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.change.inputs import EmploymentChange
+from ccnl_engine.employment.duties.inputs import HigherDuties
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     PublicEndOfService,
     WeeklyHours,
     WorkPattern,
@@ -174,6 +176,11 @@ from ccnl_engine.working_time.inputs import (
     ShiftWorkEvent,
 )
 from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
+from ccnl_engine.working_time.separate.inputs import (
+    SeparateWorkEvent,
+    SeparateWorkKind,
+    SeparateWorkTime,
+)
 from ccnl_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
 from ccnl_engine.working_time.supplement.employer.inputs import (
     RateUnit,
@@ -220,6 +227,9 @@ _EVENTS: dict[type, WorkEvent] = {
         DisabilityPermitEvent((_DAY,), kind=InsuredPermitKind.MARRIAGE),
         ExtraordinaryLeaveEvent(_DAY, _DAY, Decimal("2000.00")),
         MilitaryRecallEvent(_DAY, _DAY, Decimal("1000.00"), 1),
+        WeatherStopEvent(
+            (WeatherStopDay(_DAY, Decimal(8), Decimal("2.5")),), Decimal(40)
+        ),
         NursingRestEvent((LeaveHours(_DAY, Decimal(2)),), date(2026, 1, 15)),
         BoardLodgingEvent(_DAY, 5),
         MealIndennityEvent(_DAY, 5),
@@ -247,6 +257,9 @@ _EVENTS: dict[type, WorkEvent] = {
         AbsentTeammateEvent(_DAY, Decimal(90), 3),
         PollingDutyEvent((date(2026, 3, 8),), compensatory_rest=False),
         CallBackEvent(_DAY, at_night=True),
+        SeparateWorkEvent(
+            _DAY, Decimal(1), SeparateWorkKind.DETACHED_OVERTIME, SeparateWorkTime.NIGHT
+        ),
         StudyPermitEvent(_DAY, StudyPermitKind.RIGHT_TO_STUDY, Decimal(6), Decimal(10)),
         HourlyParentalLeaveEvent(
             (LeaveHours(_DAY, Decimal(4)), LeaveHours(date(2026, 3, 11), Decimal(4))),
@@ -335,6 +348,10 @@ def _employment(contract: Contract) -> Employment:
         full_time_weekly_hours=WeeklyHours(Decimal(40)),
         full_time_week_days=5,
         rota=Rota.SIX_ONE_ONE,
+        higher_duties=(
+            HigherDuties("C4", date(2026, 3, 10), date(2026, 3, 20), True),
+            HigherDuties("C4", date(2026, 5, 4)),
+        ),
         work_pattern=WorkPattern(
             weekday_hours=(Decimal(6),) * 5 + (Decimal(0),) * 2,
             months=frozenset(range(1, 12)),
@@ -447,7 +464,9 @@ def _family() -> FamilyComposition:
 def _facts(events: tuple[WorkEvent, ...]) -> PeriodFacts:
     return PeriodFacts(
         contributable_hours=ContributableHours(Decimal(120)),
-        ordinary_hours_worked=None,
+        ordinary_hours_worked=ContributableHours(
+            Decimal(120), at_levels=(LevelHours("4", Decimal(40)),)
+        ),
         paid_holiday_days=PaidHolidayDays(1),
         events=events,
         regione="IT-45",

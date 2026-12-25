@@ -20,6 +20,7 @@ from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
 from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
+from ccnl_engine.absence.insured.weather.inputs import WeatherStopEvent
 from ccnl_engine.compensation.board.inputs import BoardLodgingEvent
 from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
@@ -55,6 +56,7 @@ from ccnl_engine.working_time.inputs import (
     ShiftWorkEvent,
 )
 from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
+from ccnl_engine.working_time.separate.inputs import SeparateWorkEvent
 from ccnl_engine.working_time.standby.inputs import StandbyEvent
 from ccnl_engine.working_time.training.inputs import TrainingHoursEvent
 
@@ -75,6 +77,7 @@ WorkEvent = (
     | PaternityLeaveEvent
     | GenderViolenceLeaveEvent
     | MilitaryRecallEvent
+    | WeatherStopEvent
     | ParentalLeaveEvent
     | DisabilityPermitEvent
     | NursingRestEvent
@@ -99,6 +102,7 @@ WorkEvent = (
     | HardshipWorkEvent
     | TrainingHoursEvent
     | CallBackEvent
+    | SeparateWorkEvent
     | PollingDutyEvent
     | StudyPermitEvent
     | PieceworkEvent
@@ -122,6 +126,7 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     PaternityLeaveEvent,
     GenderViolenceLeaveEvent,
     MilitaryRecallEvent,
+    WeatherStopEvent,
     ParentalLeaveEvent,
     DisabilityPermitEvent,
     NursingRestEvent,
@@ -146,6 +151,7 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     HardshipWorkEvent,
     TrainingHoursEvent,
     CallBackEvent,
+    SeparateWorkEvent,
     PollingDutyEvent,
     StudyPermitEvent,
     PieceworkEvent,

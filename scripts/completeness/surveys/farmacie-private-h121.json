@@ -401,6 +401,28 @@
       ]
     },
     {
+      "id": "paid_permits",
+      "variant": "unpaid_absence",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 16,
+      "quote": "si intendono",
+      "requirement_ids": [
+        "paid_permits_unpaid_absence"
+      ]
+    },
+    {
+      "id": "paid_permits",
+      "variant": "parental_leave",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 16,
+      "quote": "astensione facoltativa post-partum",
+      "requirement_ids": [
+        "paid_permits_parental_leave"
+      ]
+    },
+    {
       "id": "part_time",
       "variant": "elastic",
       "clause": "Art. 15",
@@ -838,6 +860,17 @@
       "quote": "un importo pari ad una mensilità della retribuzione di fatto.",
       "requirement_ids": [
         "thirteenth_month_standard"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Artt. 62-63",
+      "text": 0,
+      "page": 25,
+      "quote": "saranno detratti i ratei relativi",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
       ]
     },
     {

@@ -33,7 +33,8 @@ def _with(rate: str) -> Any:  # noqa: ANN401
 def test_every_rate_adds_up(monkeypatch: pytest.MonkeyPatch) -> None:
     """0.0919 + 0.001 + 0.002 + 0.004 + 0.008 + 0.016 + 0.032 = 0.1549.
 
-    The credit reads the IVS base plus the uplift of the special fund.
+    The credit reads the IVS base, 7, plus the uplift of the special fund, 7 + 3,
+    and the 30 of pay a leave took off.
     """
     seen: list[tuple[object, object]] = []
     credit_bases: list[object] = []
@@ -69,12 +70,13 @@ def test_every_rate_adds_up(monkeypatch: pytest.MonkeyPatch) -> None:
         rules=SimpleNamespace(inps=object()),
         monthly_gross=Decimal(1000),
         event_inps_base=Decimal(0),
+        event_figurative_pay=Decimal(30),
         contract_type=_CONTRACT,
         category=_CATEGORY,
     )
     _, employee = services.run_contributions(cast("_AmountsInput", inp))
     assert employee == Decimal("0.1549")
-    assert credit_bases == [Decimal(17)]
+    assert credit_bases == [Decimal(47)]
     assert seen == [(_CONTRACT, _CATEGORY)]
 
 
@@ -123,6 +125,7 @@ def test_the_ceiling_nets_the_ordinary_breakdown(
         rules=SimpleNamespace(inps=object()),
         monthly_gross=Decimal(1000),
         event_inps_base=Decimal(5),
+        event_figurative_pay=Decimal(0),
         contract_type=_CONTRACT,
         category=_CATEGORY,
     )

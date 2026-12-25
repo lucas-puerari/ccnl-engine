@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-07-01 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | University sections of the CCNL 18.1.2024 (art. 95) and art. 35 of the CCNL Università 2008, against the shared scuola rules. | confirmed | Leave and sickness rules of the university staff match the shared rules. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 43 c. 4 (PDF p. 32): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the 13th: the rateo rests on the civil code. The amount does not change. |
 | 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.<br>Silent on the indemnity in the TFR base: out of it, as the file has it by default. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Leaves the administration pays itself: CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato), Art. 31 c. 2 (congedi parentali); CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato), Art. 31 c. 2 (congedi parentali); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 102 c. 1 (congedi dei genitori), new c. 4 of art. 31 CCNL 16.10.2008; CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato), Art. 31 c. 5 (congedi parentali); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 17 c. 3 (congedi per le donne vittime di violenza); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 99 c. 1 (permessi previsti da particolari disposizioni di legge). | corrected | The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted. |
 
 ## Salary table
 

@@ -36,9 +36,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | absence, base_salary, disability_permits, gender_violence_leave, maternity_leave, parental_leave, paternity_leave, sickness |
+| **Limits of this contract** | base_salary, sickness |
 
-8 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -70,6 +70,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 53 cc. 4 and 9 (PDF pp. 80-81): the pay of the indemnity in lieu of notice, against arts. 2118 and 2121 c.c. and art. 2 c. 2 D.Lgs. 165/2001 (Normattiva). | corrected | The provenance did not say why the run pays the rateo of the 13th, which c. 9 does not name. The amount stays and the reason is written; the reading is worker-favourable and open to the opposite one, that 'retribuzione fissa' is the monthly pay alone. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Fixed monthly pay the file left out: CCNL 2.11.2022 arts. 24, 26-27, 31-33, 38, 92-93, 99, 106, 108-109, 111 and Tabelle H-K; CCNL 27.10.2025 arts. 2 c. 6, 22-23, 59-61; the RGS table of the advance of 2025; L. 207/2024 art. 1 c. 128 on Normattiva. | corrected | The professionisti had no base assignment allowance (1,000 a year), assistenti, operatori and supporto no qualification allowance (71.53 and 9.55 a month), no profile its specific allowance (Tabella J), the elevata qualificazione no position allowance (10,000 a year) and nobody the statutory advance (1% from July 2025).<br>The shift allowance of 2.07 started on 27 October 2025 instead of 1 January 2023.<br>The role infermiere of OPERATORI and ASSISTENTI held the puericultrice too, whose specific allowance is another. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Clauses of the census read against the two signed texts: CCNL 27.10.2025 arts. 12, 25, 27, 31, 35, 40-45, 51, 53, 57, 59-60, 67-68; CCNL 2.11.2022 arts. 19, 26, 47-48, 50-55, 62, 75, 84, 91-92 and Tabella E. | corrected | A day of parental leave by the hour was 6 hours for every worker: on a five-day week it is 7 hours and 12 minutes (art. 45 c. 4).<br>A work injury had the statutory pay alone (the 60% of the waiting days, nothing after them) in place of the whole pay (art. 42 c. 1).<br>The file held no notice for a resignation, no standby pay, no supplementary hours, no ferie accrual, and refused the overtime and the strike of a worker with a differenziale.<br>The overtime was paid to the elevata qualificazione too, whose position allowance absorbs it (art. 26 c. 9). It was paid to the holders of an incarico di elevata complessità as well, over the 5,000 a year that absorb it (CCNL 27.10.2025 art. 23 c. 6). |
+| 2026-12-24 | claude-opus-5-6 (ai) | Leaves the ente pays itself: CCNL 27.10.2025 arts. 39 c. 1, 44, 45, 51 c. 1, 59, 60 and CCNL 2.11.2022 art. 53, with D.Lgs. 151/2001 arts. 2, 22, 27-bis, 32, 34, 35, 42, 47, 57. | corrected | The maternity, the paternity, the first thirty days of parental leave, the violence leave and the permits of L. 104/1992 had the INPS indemnity of the private sector, free of contributions, in place of the ordinary pay of the ente: a nurse on leave for March 2026 had 2,070.18 in place of 2,298.21.<br>Thirty days a year of the sickness of a child were deducted as an unpaid absence: 399.34 a week. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The pay an unpaid absence divides, apart from that of a strike: CCNL 27.10.2025 arts. 57 and 59. | corrected | An unpaid day took off the tabellare alone, the base art. 57 names for the strike: a nurse lost 79.87 in place of 88.39 a day. |
 
 ## Salary table
 
@@ -98,48 +100,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `base_salary` applies; from 2025-01-01.
 
     **Remediation:** Model the 2025-2027 increases once the ipotesi is certified and signed.
-
-!!! warning "sanita-aran/maternity_paid_by_ente · maternity_leave · impact yes · open"
-    MATERNITY LEAVE. The ente pays the whole pay with every contribution (CCNL 27.10.2025 art. 44 c. 2, PDF p. 64). The run pays the INPS indemnity of the private sector, free of contributions: a nurse on leave for the whole of March 2026 has 2,070.18 in place of 2,298.21.
-
-    **Applies when:** `maternity_leave` applies.
-
-    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
-
-!!! warning "sanita-aran/paternity_paid_by_ente · paternity_leave · impact yes · open"
-    PATERNITY LEAVE. The ente pays the whole pay with every contribution (CCNL 27.10.2025 art. 44 c. 2, PDF p. 64). The run pays the INPS indemnity, free of contributions: five days of a nurse have 417.38 in place of 441.95.
-
-    **Applies when:** `paternity_leave` applies.
-
-    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
-
-!!! warning "sanita-aran/parental_paid_by_ente · parental_leave · impact yes · open"
-    PARENTAL LEAVE. The first thirty days have the whole pay (CCNL 27.10.2025 art. 44 c. 3, PDF p. 64), paid by the ente with every contribution. The run pays the INPS indemnity, free of contributions: the first week of a nurse has 333.90 in place of 441.95. The later days are paid as an INPS indemnity too.
-
-    **Applies when:** `parental_leave` applies.
-
-    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
-
-!!! warning "sanita-aran/violence_leave_paid_by_ente · gender_violence_leave · impact yes · open"
-    LEAVE OF THE VICTIMS OF VIOLENCE. The pay is that of the maternity leave (CCNL 2.11.2022 art. 53 c. 3, PDF p. 77), paid by the ente with every contribution. The run pays the INPS indemnity, free of contributions: five days of a nurse have 417.38 in place of 441.95.
-
-    **Applies when:** `gender_violence_leave` applies.
-
-    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
-
-!!! warning "sanita-aran/disability_permits_paid_by_ente · disability_permits · impact yes · open"
-    PERMITS OF L. 104/1992. The three days a month are paid by the ente (CCNL 27.10.2025 art. 39 c. 1, PDF p. 57), with every contribution. The run pays them as an INPS indemnity: the gross is right, but no contribution is withheld, and three days of a nurse have 18.59 of net too much.
-
-    **Applies when:** `disability_permits` applies.
-
-    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
-
-!!! warning "sanita-aran/child_sickness_deducted · absence · impact yes · open"
-    SICKNESS OF A CHILD. Thirty days a year up to the third year of the child have the whole pay (CCNL 27.10.2025 art. 44 c. 4, PDF p. 64). An AbsenceEvent of reason child_sickness is deducted as an unpaid absence: a week of a nurse loses 399.34 that is due. Without the reason the run cannot tell it from an unpaid absence.
-
-    **Applies when:** `absence` applies; the run takes the engine code path.
-
-    **Remediation:** Allow an absence reason the employer pays in full, and list child_sickness with it.
 
 !!! warning "sanita-aran/life_saving_therapy_counted · sickness · impact yes · open"
     LIFE-SAVING THERAPY. The days of the therapies, of the hospital stays and of their side effects are out of the comporto and have the whole pay (CCNL 27.10.2025 art. 41 cc. 1 and 3, PDF pp. 61-62). The run counts them as sickness: past the ninth month a nurse has 229.82 a month less, past the twelfth 1,149.10 less. In the first nine months, when every day is paid in full, the pay is right.

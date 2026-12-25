@@ -615,7 +615,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model disciplinary_suspension/no_pay from Art. 50(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Model disciplinary_suspension/no_pay from Art. 50(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node. The deduction of the days is the unpaid absence of art. 74 c. 4 (test_funzioni_locali_absence_text.py)."
     },
     {
       "id": "education_allowance_educator_plus_200",
@@ -956,11 +956,14 @@
         "section": "Art. 35(2)"
       },
       "discriminant": "full_pay",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for maternity/full_pay identified (checked Art. 35(2)).",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model maternity/full_pay from Art. 35(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-paternity]"
+      ],
+      "remediation": "Recheck Art. 29 c. 2 (congedi dei genitori), CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026 (PDF p. 37)."
     },
     {
       "id": "maternity_part_time_vertical",
@@ -1378,11 +1381,14 @@
         "section": "Art. 35(4)"
       },
       "discriminant": "child_sick",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for parental_leave/child_sick identified (checked Art. 35(4)).",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model parental_leave/child_sick from Art. 35(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-child-sickness]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[funzioni-locali-aran]"
+      ],
+      "remediation": "Recheck Art. 29 c. 4 (congedi dei genitori), CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026 (PDF p. 38)."
     },
     {
       "id": "parental_leave_first_thirty_days",
@@ -1393,11 +1399,14 @@
         "section": "Art. 35(3)"
       },
       "discriminant": "first_thirty_days",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for parental_leave/first_thirty_days identified (checked Art. 35(3)).",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model parental_leave/first_thirty_days from Art. 35(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-parental]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[funzioni-locali-aran]"
+      ],
+      "remediation": "Recheck Art. 29 c. 3 (congedi dei genitori), CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026 (PDF p. 38)."
     },
     {
       "id": "parental_leave_full_thirteenth_accrual",
@@ -1483,11 +1492,14 @@
         "section": "Art. 43(3)"
       },
       "discriminant": "violence",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for protected_leave/violence identified (checked Art. 43(3)).",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model protected_leave/violence from Art. 43(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[funzioni-locali-aran-violence]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[funzioni-locali-aran]"
+      ],
+      "remediation": "Recheck Art. 43 c. 3 (congedi per le donne vittime di violenza), CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022 (PDF p. 52)."
     },
     {
       "id": "responsibility_allowance_all",
@@ -1894,11 +1906,14 @@
         "section": "Art. 83(1)"
       },
       "discriminant": "hourly",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for strike_deduction/hourly identified (checked Art. 83(1)).",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.absence_rules",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model strike_deduction/hourly from Art. 83(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[a-day]",
+        "tests/knowledge/ccnl_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[two-hours]"
+      ],
+      "remediation": "Recheck CCNL 16.11.2022 art. 83 c. 1 (PDF p. 103)."
     },
     {
       "id": "sunday_holiday_midweek_shift",

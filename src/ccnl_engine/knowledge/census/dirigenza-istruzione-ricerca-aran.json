@@ -146,11 +146,14 @@
         "section": "Art. 14 c. 4 CCNL 7/8/2024"
       },
       "discriminant": "under_three",
-      "rule": "not encoded in this bundle",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 30 days per child-year before age 3 shared by parents at full pay; add a collected test exercising exactly this CCNL and clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-istruzione-ricerca-aran-child-sickness]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[dirigenza-istruzione-ricerca-aran]"
+      ],
+      "remediation": "Recheck Art. 14 c. 4 (congedi dei genitori), CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario) (PDF p. 20)."
     },
     {
       "id": "contractual_advance_renewal_2025_2027",
@@ -176,11 +179,14 @@
         "section": "Art. 15 c. 3 CCNL 7/8/2024"
       },
       "discriminant": "all",
-      "rule": "not encoded in this bundle",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement entitlement and selection facts for this variant, then add a contract-specific collected pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-istruzione-ricerca-aran-violence]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[dirigenza-istruzione-ricerca-aran]"
+      ],
+      "remediation": "Recheck Art. 15 c. 3 (congedi per le donne vittime di violenza), CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario) (PDF p. 21)."
     },
     {
       "id": "maternity_leave_all",
@@ -191,11 +197,14 @@
         "section": "Art. 14 c. 2 CCNL 7/8/2024"
       },
       "discriminant": "all",
-      "rule": "not encoded in this bundle",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute full fixed pay plus position, and result pay when performance evaluable; add a collected test exercising exactly this CCNL and clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-istruzione-ricerca-aran-maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-istruzione-ricerca-aran-paternity]"
+      ],
+      "remediation": "Recheck Art. 14 c. 2 (congedi dei genitori), CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario) (PDF p. 20)."
     },
     {
       "id": "paid_leave_bereavement",
@@ -281,11 +290,14 @@
         "section": "Art. 14 c. 3 CCNL 7/8/2024"
       },
       "discriminant": "first_thirty_days",
-      "rule": "not encoded in this bundle",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute first 30 shared days at full pay, with preserved leave and service; add a collected test exercising exactly this CCNL and clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-istruzione-ricerca-aran-parental]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[dirigenza-istruzione-ricerca-aran]"
+      ],
+      "remediation": "Recheck Art. 14 c. 3 (congedi dei genitori), CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario) (PDF p. 20)."
     },
     {
       "id": "position_pay_first_fascia_fixed",
