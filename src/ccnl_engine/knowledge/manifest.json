@@ -354,7 +354,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/carta-cartone-assocarta",
       "ruleset_version": "2026.2",
-      "source_hash": "4cc84feb8783ce69fa27cb42ef4b0809900dc2d2b42425567a6930c69ccfcb53",
+      "source_hash": "89256757e0b717a8e9081de0f77486835b4674102783eb39dd34eb4cfcbbf194",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/carta-cartone-assocarta.json.gz"
@@ -2818,7 +2818,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "a1020d144d1d55e9a1eba6f5a3514fc3d69eb170e3930076bc7823f8f88ff027",
+      "source_hash": "b00ed2f21f8d4361e3454eb8e33a0764bad3954b3d30f4eb90ed0502eccea437",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/carta-cartone-assocarta.json.gz",
