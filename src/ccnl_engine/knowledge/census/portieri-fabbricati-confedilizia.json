@@ -333,11 +333,18 @@
         "section": "Art. 6"
       },
       "discriminant": "a_c_d_vs_b",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:contractual_assistance_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.health_funds",
       "calculation": "contractual_assistance_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker 0.40%, employer 1.70% for A/C/D or 0.40% B on applicable 13-month gross basis."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_assistance_contribution_by_profile[A3-operaio-shares0]",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_assistance_contribution_by_profile[B4-operaio-shares1]",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_contribution_follows_the_pay_in_the_inps_base[overtime]",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_contribution_follows_the_pay_in_the_inps_base[sickness]",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_thirteenth_owes_the_contribution_and_not_the_health_fund",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_last_month_counts_the_ratei_and_the_one_off_not_the_tfr"
+      ],
+      "remediation": "Recheck the linked tests against art. 6 cc. 2 and 6 (PDF pp. 16-17) when the rates change."
     },
     {
       "id": "death_benefit_housing_release",
@@ -755,11 +762,15 @@
         "section": "Art. 113"
       },
       "discriminant": "employer_2027_increase",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement employer €6 monthly, adding €6 from February 2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_health_fund_doubles_in_february_2027[2026-12-shares0]",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_health_fund_doubles_in_february_2027[2027-1-shares1]",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_health_fund_doubles_in_february_2027[2027-2-shares2]"
+      ],
+      "remediation": "Recheck the linked test against art. 113 c. 2 (PDF p. 71) when the amounts change; the parties meet by December 2026 to verify the fund (c. 3)."
     },
     {
       "id": "marriage_leave_fifteen_days",
