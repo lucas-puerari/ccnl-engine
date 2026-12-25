@@ -89,6 +89,50 @@
       ]
     },
     {
+      "id": "apprenticeship",
+      "variant": "artisan_group_three",
+      "clause": "Art. 36 par. 7",
+      "text": 1,
+      "page": 9,
+      "quote": "3° 60 60 70 70 90 90 100 100",
+      "requirement_ids": [
+        "apprenticeship_artisan_group_three"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "pmi",
+      "clause": "Parte II Art. 3",
+      "text": 1,
+      "page": 20,
+      "quote": "PMI",
+      "requirement_ids": [
+        "apprenticeship_pmi"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "net_pay_cap",
+      "clause": "Art. 36 par. 7",
+      "text": 1,
+      "page": 8,
+      "quote": "La retribuzione dell'apprendista non potrà superare",
+      "requirement_ids": [
+        "apprenticeship_net_pay_cap"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "end_of_the_training",
+      "clause": "Art. 36 par. 6",
+      "text": 1,
+      "page": 7,
+      "quote": "la durata massima",
+      "requirement_ids": [
+        "apprenticeship_end_of_the_training"
+      ]
+    },
+    {
       "id": "banked_hours",
       "variant": "four_percent_bonus",
       "clause": "Art. 28",
@@ -251,6 +295,17 @@
       "quote": "10,42 euro men",
       "requirement_ids": [
         "health_fund_monthly_contribution"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "not_enrolled_twentyfive",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 16,
+      "quote": "25€ lordi mensili per 13 mensilità",
+      "requirement_ids": [
+        "health_fund_not_enrolled_twentyfive"
       ]
     },
     {
@@ -562,6 +617,17 @@
       ]
     },
     {
+      "id": "seniority",
+      "variant": "professional_path",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 50,
+      "quote": "seguono iter professionali predeterminati",
+      "requirement_ids": [
+        "seniority_professional_path"
+      ]
+    },
+    {
       "id": "shift_work",
       "variant": "first_second_six_percent",
       "clause": "Art. 26",
@@ -636,6 +702,17 @@
       "quote": "Questo dal 42 al 180° giorno.",
       "requirement_ids": [
         "sickness_operai"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "during_notice",
+      "clause": "Artt. 62 and 69",
+      "text": 0,
+      "page": 52,
+      "quote": "In caso di malattia del lavoratore durante il periodo di preavviso",
+      "requirement_ids": [
+        "sickness_during_notice"
       ]
     },
     {
@@ -846,6 +923,28 @@
       "requirement_ids": [
         "workplace_injury_impiegati_topup"
       ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "all",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 42,
+      "quote": "Il richiamo alle armi non risolve il rapporto di lavoro",
+      "requirement_ids": [
+        "military_recall"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "fine_three_hours",
+      "clause": "Art. 46",
+      "text": 1,
+      "page": 15,
+      "quote": "multa sino a tre ore di lavoro normale",
+      "requirement_ids": [
+        "disciplinary_deduction_fine_three_hours"
+      ]
     }
   ],
   "exclusions": [
@@ -904,14 +1003,6 @@
       "page": 5,
       "quote": "Ulteriori ipotesi di stagionalità potranno essere individuate dalla contrattazione collettiva regionale.",
       "reason": "Eligibility and permissible duration, not a distinct payroll amount."
-    },
-    {
-      "institute": "discipline",
-      "clause": "Art. 46",
-      "text": 1,
-      "page": 15,
-      "quote": "Per infrazioni disciplinari l'impresa potrà applicare i seguenti provvedimenti:",
-      "reason": "Employer discretionary sanction, not an owed institute."
     },
     {
       "institute": "telework",

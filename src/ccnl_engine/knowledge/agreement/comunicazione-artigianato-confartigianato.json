@@ -97,7 +97,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY: EUR 10.00 from 2025-01-01. New clause introduced by Nov 2024 rinnovo ('Migliorata la norma relativa agli apprendisti che andranno a maturare gli scatti di anzianita'). Amount EUR 10.00 from CNA Ancona official communication. Zero before Jan 2025."
+        "text": "APPRENTICE SENIORITY (art. 36 n. 19, renewal of 18 November 2024, PDF p. 12): EUR 10.00 every two years, counted from 1 January 2025 for who was in training on that day, and the amounts of the level once kept on. The months of an apprenticeship before 2025 mature no increment (art. 36 n. 16 of 2018, p. 37): for a worker kept on and given as Permanent, state in SeniorityFact the service without them."
       },
       {
         "kind": "info",
@@ -138,7 +138,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (art. 36 Parte I, art. 3 Parte II, renewal 18 November 2024): each row of the table is a track (artigiane groups 1-3 with their 'figure a 2/3 anni', impiegati amministrativi, PMI); the caller picks the track with Apprentice.track where a level has several. The last percentage of each track holds past its semesters on purpose: art. 6-bis prolongs the apprenticeship by every suspension of at least 30 days and counts the suspension towards the pay progression (renewal p. 8), so an apprentice may be past the table; the caller ends the apprenticeship (Apprentice) at its end. Level 6 is not apprenticeable."
+        "text": "APPRENTICESHIP (art. 36 Parte I, art. 3 Parte II, renewal 18 November 2024): each row of the table is a track (artigiane groups 1-3 with their 'figure a 2/3 anni', impiegati amministrativi, PMI); the caller picks the track with Apprentice.track where a level has several. The training ends after the months of the track, and the worker kept on has the pay of the level from the next day. Art. 6-bis (renewal p. 8) prolongs it by the suspensions of at least 30 days in all, and a school title may shorten it by a year (pp. 7-8): the caller then states Apprentice.training_ends_on. Level 6 is not apprenticeable."
       },
       {
         "kind": "simplification",
@@ -325,14 +325,14 @@
           "section": "Articolo 58 (operai) and Articolo 67 (impiegati) Aumenti periodici di anzianità",
           "quote": "sarà corrisposto per ogni biennio e fino ad un massimo di 5 bienni un aumento in cifra fissa differenziata per ciascun livello retributivo. [...] seguono iter professionali predeterminati ai sensi dell'art. 24, l'anzianità utile ai fini della maturazione degli aumenti periodici decorre dal 1° giorno del mese successivo a quello in cui il lavoratore avrà completato il proprio iter professionale."
         },
-        "transformation": "Five increments of two years. The service counts after the predetermined path of art. 24: 12 months at level 6 and 24 at level 5 (12 for who comes from the apprenticeship). The run does not know at which level the worker was hired: the roles iter_dal_livello_6, iter_dal_livello_5 and iter_dal_livello_5_ex_apprendista leave 36, 24 and 12 months out; without one the service counts from the hire. At a promotion the matured increments take the amount of the new level.",
+        "transformation": "Five increments of two years. The service counts after the predetermined path of art. 24: 12 months at level 6 and 24 at level 5 (12 for who comes from the apprenticeship). The run does not know at which level the worker was hired: the roles iter_dal_livello_6, iter_dal_livello_5 and iter_dal_livello_5_ex_apprendista leave 36, 24 and 12 months out; without one the service counts from the hire. At a promotion the matured increments take the amount of the new level. APPRENTICES: art. 36 n. 16 of 2018 (PDF p. 37) counts the training as service 'ad esclusione degli aumenti periodici di anzianità'; the renewal of 2024 drops those words (p. 11) and its n. 19 (p. 12) counts from 1 January 2025 who was in training on that day. So no month of training before 2025 matures an increment, also for who was qualified before: level 4, hired on 1 December 2019 and qualified after five years, has 0.00 in March 2026. OTHER READING: the words of 2024 also for the past, 37.95.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T04:12:13Z",
+          "extraction_timestamp": "2026-12-25T04:20:17Z",
           "effective_from": "2018-02-27",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T04:12:13Z",
+          "verified_at": "2026-12-25T04:20:17Z",
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
         },
@@ -344,6 +344,7 @@
         "iter_dal_livello_5_ex_apprendista": 12
       },
       "apprentice_counted_from": "2025-01-01",
+      "former_training_excluded": true,
       "counted_from_age": {
         "age": 20,
         "hired_from": "1990-07-01",
@@ -369,10 +370,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:12:13Z",
+            "extraction_timestamp": "2026-12-25T04:20:17Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:12:13Z",
+            "verified_at": "2026-12-25T04:20:17Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
           },
@@ -553,10 +554,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:12:13Z",
+            "extraction_timestamp": "2026-12-25T04:20:17Z",
             "effective_from": "2022-06-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:12:13Z",
+            "verified_at": "2026-12-25T04:20:17Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
           },
@@ -610,10 +611,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:12:13Z",
+            "extraction_timestamp": "2026-12-25T04:20:17Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:12:13Z",
+            "verified_at": "2026-12-25T04:20:17Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
           },
@@ -662,10 +663,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:12:13Z",
+            "extraction_timestamp": "2026-12-25T04:20:17Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:12:13Z",
+            "verified_at": "2026-12-25T04:20:17Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
           },
@@ -673,6 +674,7 @@
         }
       }
     ],
+    "net_cap_after_training": true,
     "apprentice_net_cap": {
       "status": "verified",
       "location": {
@@ -691,10 +693,10 @@
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-6",
-        "extraction_timestamp": "2026-12-25T04:12:13Z",
+        "extraction_timestamp": "2026-12-25T04:20:17Z",
         "effective_from": "2018-02-27",
         "verified_by": "claude-opus-5-6",
-        "verified_at": "2026-12-25T04:12:13Z",
+        "verified_at": "2026-12-25T04:20:17Z",
         "verification_status": "verified",
         "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
       },
@@ -870,10 +872,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:12:13Z",
+              "extraction_timestamp": "2026-12-25T04:20:17Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:12:13Z",
+              "verified_at": "2026-12-25T04:20:17Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
             },
@@ -1053,10 +1055,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:12:13Z",
+              "extraction_timestamp": "2026-12-25T04:20:17Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:12:13Z",
+              "verified_at": "2026-12-25T04:20:17Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
             },
@@ -1233,10 +1235,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:12:13Z",
+              "extraction_timestamp": "2026-12-25T04:20:17Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:12:13Z",
+              "verified_at": "2026-12-25T04:20:17Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
             },
@@ -1416,10 +1418,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:12:13Z",
+              "extraction_timestamp": "2026-12-25T04:20:17Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:12:13Z",
+              "verified_at": "2026-12-25T04:20:17Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
             },
@@ -1596,10 +1598,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:12:13Z",
+              "extraction_timestamp": "2026-12-25T04:20:17Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:12:13Z",
+              "verified_at": "2026-12-25T04:20:17Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
             },
@@ -1925,10 +1927,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:12:13Z",
+              "extraction_timestamp": "2026-12-25T04:20:17Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:12:13Z",
+              "verified_at": "2026-12-25T04:20:17Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
             },
@@ -2254,10 +2256,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:12:13Z",
+              "extraction_timestamp": "2026-12-25T04:20:17Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:12:13Z",
+              "verified_at": "2026-12-25T04:20:17Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
             },
@@ -2583,10 +2585,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:12:13Z",
+              "extraction_timestamp": "2026-12-25T04:20:17Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:12:13Z",
+              "verified_at": "2026-12-25T04:20:17Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
             },
@@ -2912,10 +2914,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:12:13Z",
+              "extraction_timestamp": "2026-12-25T04:20:17Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:12:13Z",
+              "verified_at": "2026-12-25T04:20:17Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
             },
@@ -3332,10 +3334,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:12:13Z",
+              "extraction_timestamp": "2026-12-25T04:20:17Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:12:13Z",
+              "verified_at": "2026-12-25T04:20:17Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
             },
@@ -4302,7 +4304,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "2129bef76ce26a33bb778b80f7e74931a05833e43a7bc8f85bae07af4bd165a5",
+    "source_hash": "e44e55952d125289b8af57e9cbcf954758fa12935b142cde83d0d090803bb5f1",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5319,6 +5321,34 @@
           },
           "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
         }
+      },
+      "overtime_bank_share": "0",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-comunicazione-2018",
+            "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          "page": "27",
+          "section": "Articolo 28 Banca ore",
+          "quote": "possibile recuperare tutte le ore di lavoro supplementare e straordinario svolto compresa la traduzione in termini di quantità orarie delle relative maggiorazioni spettanti secondo le modalità di cui al suddetto art. 27, purché tale volontà risulti da un atto sottoscritto tra l'impresa ed il lavoratore."
+        },
+        "transformation": "The premium becomes hours of rest: nothing of it is paid with the month.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T04:20:17Z",
+          "effective_from": "2018-02-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:20:17Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       }
     },
     "absence_rules": {
@@ -5678,10 +5708,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:12:13Z",
+            "extraction_timestamp": "2026-12-25T04:20:17Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:12:13Z",
+            "verified_at": "2026-12-25T04:20:17Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
           },
@@ -6689,10 +6719,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:12:13Z",
+            "extraction_timestamp": "2026-12-25T04:20:17Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:12:13Z",
+            "verified_at": "2026-12-25T04:20:17Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
           },
@@ -6718,10 +6748,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:12:13Z",
+            "extraction_timestamp": "2026-12-25T04:20:17Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:12:13Z",
+            "verified_at": "2026-12-25T04:20:17Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
           },
@@ -6876,10 +6906,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T04:12:13Z",
+          "extraction_timestamp": "2026-12-25T04:20:17Z",
           "effective_from": "2018-02-27",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T04:12:13Z",
+          "verified_at": "2026-12-25T04:20:17Z",
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
         },
@@ -6918,10 +6948,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:12:13Z",
+            "extraction_timestamp": "2026-12-25T04:20:17Z",
             "effective_from": "2024-11-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:12:13Z",
+            "verified_at": "2026-12-25T04:20:17Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
           },
@@ -6952,10 +6982,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:12:13Z",
+            "extraction_timestamp": "2026-12-25T04:20:17Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:12:13Z",
+            "verified_at": "2026-12-25T04:20:17Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
           },
@@ -6992,10 +7022,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T04:12:13Z",
+          "extraction_timestamp": "2026-12-25T04:20:17Z",
           "effective_from": "2018-02-27",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T04:12:13Z",
+          "verified_at": "2026-12-25T04:20:17Z",
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
         },
@@ -7533,11 +7563,57 @@
         ],
         "findings": [
           "The contributions to EBNA, SAN.ARTI. and Fon.Te. and the pay owed in their place were missing.",
-          "The increments of the apprentices counted the service before 1 January 2025.",
+          "The increments counted the months of training before 1 January 2025.",
           "The passages from level 6 to 5 and from 5 to 5bis gave no notice.",
           "The apprentice at 100% was paid more than the net pay of a qualified worker, and the last percentage held after the end of the training."
         ]
       }
     ]
+  },
+  "entry_pay": {
+    "periods": [
+      {
+        "months_from": 0,
+        "months_until": 6,
+        "levels_below": 0,
+        "percentage": "0.80"
+      }
+    ],
+    "excluded_levels": [
+      "1A",
+      "1B",
+      "2",
+      "3",
+      "4",
+      "5bis",
+      "6"
+    ],
+    "provenance": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-area-comunicazione-2018",
+          "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+          "kind": "associazione",
+          "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+          "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+        },
+        "page": "38",
+        "section": "Articolo 37 Tirocinio",
+        "quote": "I lavoratori assunti ai sensi dell'art. 22, L. n. 56/1987 percepiranno per un periodo di sei mesi un trattamento economico pari all'80% della retribuzione globale, al lordo delle ritenute previdenziali, prevista dal presente c.c.n.l. per il lavoratore inquadrato nel 5° livello."
+      },
+      "transformation": "80% of the minimum of level 5 for the first six months of a hire the employer states (Permanent.entry_pay); in them the pay of the level has no other element.",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-25T04:20:17Z",
+        "effective_from": "2018-02-27",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-25T04:20:17Z",
+        "verification_status": "verified",
+        "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+      },
+      "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+    }
   }
 }
