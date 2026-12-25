@@ -635,6 +635,57 @@
         ]
       },
       {
+        "id": "2026-12-24-ai-industria-turistica-federturismo-unpaid-periods",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th and the 14th in the periods without pay: Art. 116 c. 3 and art. 117 c. 5 (text of 14 November 2016, PDF pp. 123-124).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.ferie_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/154401",
+            "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level C2: 13th and 14th from 1,706.59 to 1,564.37; a strike day to 1,701.12; from the 1st to the 15th to 1,635.48. Before, the caller had to state the suspension, and then a day of February cost three twenty-sixths and one of July none.",
+          "Art. 88 (PDF p. 106): the ferie of a month worked in part mature in twenty-sixths. A day that suspends the accrual now takes 1/26 off the rateo, 2.0833 days of 2.1667; before it cost three twenty-sixths in February and nothing in July. The pages do not name the unpaid leave for the ferie: that it suspends them stays for the caller to state."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-industria-turistica-federturismo-unpaid-periods-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Hotel, arts. 116 and 117 (2016 text, PDF pp. 123-124), on the text of the pages with nine cases, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.ferie_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-industria-turistica-federturismo-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/154401",
+            "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths for a month without pay, in the 13th and in the 14th; 13/26 and 12/26 of April to the 15th and to the 16th; five twenty-sixths for a week, one for a day; for a day of February and one of July the reader prefers two twenty-sixths to the count of the days served; the words decide, not a choice of the parties.",
+          "OPEN: art. 117 c. 5 sends the quattordicesima to the second paragraph of art. 116, where the rule on the unpaid periods is the third; the reader finds a reference to the third plausible. The file reads it so.",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.",
+          "Ferie: the reader prefers the days served over 26, a day of February 1.9167 and a day of July 2.1667, and gives as its other reading the share of the days of the month, 2.0764 and 2.0864. OPEN: the file takes 1/26 for each day, 2.0833 in every month, as for the permits. The pages do not say whether an unpaid leave suspends the ferie."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-industria-turistica-federturismo-absence-hour",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -11416,6 +11467,7 @@
     },
     "accrual_rule": {
       "comparison": "working_days_26",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "derived",
         "location": {
@@ -11438,7 +11490,8 @@
           "verification_status": "unverified",
           "effective_from": "2016-11-14"
         },
-        "note": "CNEL archive API: the response is JSON with the file in base64; the sha256 is of the decoded file. The renewal of 21 December 2024 is not deposited at the CNEL and was not read."
+        "note": "CNEL archive API: the response is JSON with the file in base64; the sha256 is of the decoded file. The renewal of 21 December 2024 is not deposited at the CNEL and was not read.",
+        "transformation": "Art. 116 c. 3 (PDF p. 123): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti per una delle cause previste dal presente Contratto'; art. 117 c. 5 (p. 124) for the quattordicesima names 'il secondo comma del precedente articolo', a slip: the periods without pay are in the third. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. Each day from Monday to Saturday takes a twenty-sixth off the month, as for the paid permits: a day of February costs as one of July."
       }
     },
     "employer_options": {
@@ -13944,7 +13997,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "bc80c6eaa9eaa9eef49d1f6a2676b0564b25fda5931dece71b990441c2f22c87",
+    "source_hash": "8d60df3107d43b989c959847d8cf47ada17f1b96b5659fe90fc019fa2e2e5040",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15323,7 +15376,7 @@
             "section": "Art. 88 - Ferie, frazioni di mese",
             "quote": "i giorni lavorati – determinati in 26mi – relativi alle frazioni di mese non interamente lavorato, daranno diritto alla maturazione di un ugual numero di 26mi di un rateo di ferie"
           },
-          "transformation": "A month worked in part matures as many 26ths of a twelfth as its days worked.",
+          "transformation": "A month worked in part matures as many 26ths of a twelfth as its days worked. READING: each day of a leave that suspends the accrual takes a twenty-sixth off the rateo, in February as in July.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",

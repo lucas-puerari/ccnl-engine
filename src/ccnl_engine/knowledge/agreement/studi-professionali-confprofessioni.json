@@ -409,6 +409,7 @@
     "accrual_rule": {
       "min_days": 15,
       "comparison": "at_least",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -433,7 +434,8 @@
           "verified_at": "2026-10-13T07:21:14Z",
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
-        }
+        },
+        "transformation": "Art. 142 (PDF p. 74): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi in cui non sia stata corrisposta dal datore di lavoro la retribuzione per una delle cause previste dal presente contratto', the maternity, the paternity and the parental leave kept in; art. 143: 'in tutti gli altri casi valgono le disposizioni del precedente articolo'. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. A month keeps its twelfth with fifteen days paid or more (art. 130)."
       }
     },
     "thirteenth_payment_day": {
@@ -2711,7 +2713,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "fd9892e5cc269e8c85a31a10f15e9048acf3c1a372afb43f5de3ecf004690be5",
+    "source_hash": "1bdbea16ca3930f4fe19092430100c40f22d312fa9089b74001e1e4aa4de8c11",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5855,6 +5857,53 @@
         "findings": [
           "Confirmed: 40 hours a year on five days; nothing in a month without pay nor with fourteen days left; the whole twelfth with fifteen, by art. 130; the parental leave counts for the permits.",
           "OPEN: the stricter reading of 'per ogni mese intero' would lose the twelfth for one hour; the reader too prefers art. 130. The pages do not say whether the employer owes the pay of a maternity leave or of a sickness; the file keeps the permits in both."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-studi-professionali-confprofessioni-unpaid-periods",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th and the 14th in the periods without pay: Arts. 142, 143 and 130 (2024 text, PDF pp. 68 and 74).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
+            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 14th from 1,595.42 to 1,462.47, 13th from 1,614.12 to 1,479.61; fifteen days paid keep the twelfth. Before, the caller had to state the suspension."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-studi-professionali-confprofessioni-unpaid-periods-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 130, 142 and 143 (2024 text, PDF pp. 68 and 74), on the text of the pages with nine cases, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-studi-professionali-confprofessioni-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
+            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths for a month without pay and for a leave from the 1st to the 16th; nothing lost with fifteen days or more paid; the parental leave stays in; the 14th follows 'in tutti gli altri casi'; the words decide, not a choice of the parties.",
+          "OPEN: the reader sees two other measures, less supported: a twelfth lost from fifteen days absent, or a share of the days of the month.",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay."
         ]
       },
       {

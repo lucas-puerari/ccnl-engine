@@ -523,6 +523,7 @@
     ],
     "accrual_rule": {
       "comparison": "working_days_26",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -548,7 +549,8 @@
           "verified_at": "2026-10-13T07:33:05Z",
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
-        }
+        },
+        "transformation": "Art. 160 c. 3 (agreement of 5 July 2024, p. 45): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti per una delle cause previste dal presente Contratto'; art. 161 c. 5 (p. 46) sends the quattordicesima there. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. Each day from Monday to Saturday takes a twenty-sixth off the month, as for the paid permits: a day of February costs as one of July."
       }
     },
     "renewals": [
@@ -5300,7 +5302,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "16956e61e1cdce985207301dce2bf7c34908added8ece97b36d333fe3f2fa393",
+    "source_hash": "4f069a55c1d62600a6735a6a35a96ea8137825380f2cef6a1b93827a97bc0939",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6140,7 +6142,7 @@
             "verification_status": "verified",
             "review_id": "2026-12-18-ai-turismo-federalberghi-leave-twenty-sixths"
           },
-          "note": "Twelfths of the 26 days. In alberghi and campeggi the days worked in a partial month, counted in 26ths, accrue as many 26ths of a monthly rateo of ferie and permessi (art. 225 c. 1, p. 183; art. 277 for the campeggi): month_credit twenty_sixths. A hire on 16 March 2026 serves 14 working days: 14/26 of a twelfth."
+          "note": "Twelfths of the 26 days. In alberghi and campeggi the days worked in a partial month, counted in 26ths, accrue as many 26ths of a monthly rateo of ferie and permessi (art. 225 c. 1, p. 183; art. 277 for the campeggi): month_credit twenty_sixths. A hire on 16 March 2026 serves 14 working days: 14/26 of a twelfth. READING: each day of a leave that suspends the accrual takes a twenty-sixth off the rateo, in February as in July."
         }
       },
       "permits": [
@@ -8969,6 +8971,65 @@
           "The reader's days served over 26 gave no loss for a day of July and 7.67 hours in February, and the reader wrote that this is a reason not to take that count as established: the file takes a twenty-sixth off for each day absent, the same in every month.",
           "OPEN: no clause says how the days of a week of five become twenty-sixths; the count on the 21 working days would give 8.25 hours for the strike day of April. The text has no measure for an hour, which the file leaves in.",
           "OPEN: the pages do not say whether a sickness is an absence without a right to pay; the file keeps the permits in it."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-turismo-federalberghi-unpaid-periods",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th and the 14th in the periods without pay: Art. 160 c. 3 and art. 161 c. 5 (agreement of 5 July 2024, PDF pp. 45-46), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.ferie_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 13th and 14th from 1,695.69 to 1,554.38; a strike day to 1,690.26; from the 1st to the 15th to 1,625.04. Before, the caller had to state the suspension, and then a day of February cost three twenty-sixths and one of July none.",
+          "Art. 225 c. 1 (2010 text) (PDF p. 183): the ferie of a month worked in part mature in twenty-sixths. A day that suspends the accrual now takes 1/26 off the rateo, 2.0833 days of 2.1667; before it cost three twenty-sixths in February and nothing in July. The pages do not name the unpaid leave for the ferie: that it suspends them stays for the caller to state."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-turismo-federalberghi-unpaid-periods-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Hotel, arts. 160 and 161 (agreement of 5 July 2024, PDF pp. 45-46), on the text of the pages with nine cases, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.ferie_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-turismo-federalberghi-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths for a month without pay, in the 13th and in the 14th; the parental leave stays in the 13th; the words decide, not a choice of the employer or of the worker.",
+          "OPEN: how the days become twenty-sixths. Counted from Monday to Saturday the reader has 12/26 or 13/26 of April as the file; it prefers the days worked of a week of five over 26, where a strike day of April would cost 5/26 of a rateo (28.85 of 150 euro) and not 1/26 (5.77). The file keeps the measure more favourable to the worker, the same as for the permits.",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.",
+          "Ferie: the reader confirms one twenty-sixth for a day of February and for one of July, 2.0833 days, and 1.0833 for a leave to the 15th of April. OPEN: the pages do not say which absences are not taken off the ferie."
         ]
       },
       {

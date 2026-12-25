@@ -4,12 +4,38 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.seniority.freeze.models import SeniorityFreeze
+
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.seniority.freeze.models import SeniorityFreeze
+    from ccnl_engine.seniority.models import SeniorityIncrements
 
-__all__ = ["months_in_cohort", "months_without_freeze"]
+__all__ = ["frozen_training", "months_in_cohort", "months_without_freeze"]
+
+
+def frozen_training(
+    rules: SeniorityIncrements, hired_on: date | None, training_end: date | None
+) -> SeniorityIncrements:
+    """Return ``rules`` with the training that matures no increment left out.
+
+    Args:
+        rules: Seniority rules of the CCNL.
+        hired_on: First day of the apprenticeship, ``None`` when unknown.
+        training_end: Its last day, ``None`` while it lasts.
+
+    Returns:
+        ``rules`` with a freeze from the hire to ``apprentice_counted_from``;
+        ``rules`` itself without the clause, for a later hire or for a
+        training over before that day.
+    """
+    start = rules.apprentice_counted_from
+    if start is None or hired_on is None or hired_on >= start:
+        return rules
+    if training_end is not None and training_end < start:
+        return rules
+    freeze = SeniorityFreeze(valid_from=hired_on, valid_until=start)
+    return rules.model_copy(update={"freezes": (*rules.freezes, freeze)})
 
 
 def _whole_months(start: date, end: date) -> int:

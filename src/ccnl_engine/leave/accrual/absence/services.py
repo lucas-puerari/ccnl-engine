@@ -42,5 +42,5 @@ def month_absences(ctx: RunContext, suspended: frozenset[date]) -> MonthAbsences
             if isinstance(event, AbsenceEvent) and event.reason not in paid
         ],
         suspended,
-        daily_hours(request, ccnl, ctx.contract.level),
+        daily_hours(request, ccnl, ctx.contract.level, month.replace(day=1)),
     )

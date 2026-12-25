@@ -74,6 +74,11 @@ class AbsenceEvent:
             days count as accruing, and a rateo they could change has a
             ``missing_fact`` blocker, unless the CCNL names the ``reason`` as
             out of the seniority.
+            A CCNL that takes the periods without pay off the
+            extra months (``parameters.accrual_rule.unpaid_periods_deducted``,
+            Turismo art. 160 c. 3) decides by itself: the days absent whole
+            accrue none, whatever is stated here; an absence worth a day or
+            more that does not fill its days is still asked.
         no_pay_due: ``True`` when no pay at all is due for every calendar
             day of the absence (aspettativa senza assegni): the days leave
             the days of the art. 13 TUIR deductions (AdE circ. 15/E/2007 par.
