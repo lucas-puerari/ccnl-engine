@@ -6,51 +6,9 @@ from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.month.room.rules import deduction_order
+from ccnl_engine.absence.payer.models import DayCover
 from ccnl_engine.balance.cash.account.models import RegimeCapAccount
-from ccnl_engine.event.facade import (
-    AbsenceEvent,
-    AbsentTeammateEvent,
-    ArrearsEvent,
-    BilateralFundEvent,
-    BoardLodgingEvent,
-    BoardTakenEvent,
-    CallBackEvent,
-    DisabilityPermitEvent,
-    DisciplinaryFineEvent,
-    ExtraordinaryLeaveEvent,
-    FlexibilityWeekEvent,
-    FringeEvent,
-    GenderViolenceLeaveEvent,
-    HardshipWorkEvent,
-    HolidayWorkEvent,
-    HourlyParentalLeaveEvent,
-    IntermittentAvailabilityEvent,
-    LeaveTakenEvent,
-    MaternityLeaveEvent,
-    MealIndennityEvent,
-    MilitaryRecallEvent,
-    NightShiftEvent,
-    NoticeIndemnityEvent,
-    NursingRestEvent,
-    OvertimeEvent,
-    ParentalLeaveEvent,
-    PaternityLeaveEvent,
-    PieceworkEvent,
-    PollingDutyEvent,
-    PresenceWorkEvent,
-    SeparateWorkEvent,
-    ShiftWorkEvent,
-    SickLeaveEvent,
-    SicknessEpisode,
-    StandbyEvent,
-    StudyPermitEvent,
-    TerminationTFREvent,
-    TfrAdvanceEvent,
-    TrainingHoursEvent,
-    TravelAllowanceEvent,
-    WelfareEvent,
-    WorkInjuryEvent,
-)
+from ccnl_engine.event.total.policies import EVENT_FEATURES
 from ccnl_engine.pay_item.services import _ZERO
 from ccnl_engine.sickness.models import SicknessHistory
 from ccnl_engine.working_time.tfr.rules import TfrShare, tfr_notices
@@ -69,52 +27,6 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.variable_pay.arrears.models import ApartArrears
 
-#: Catalog feature of each event type; a bonus has the ``bonus_pdr`` decision.
-EVENT_FEATURES: dict[type, str] = {
-    OvertimeEvent: "overtime",
-    CallBackEvent: "overtime",
-    SeparateWorkEvent: "overtime",
-    NightShiftEvent: "night_work",
-    HolidayWorkEvent: "holiday_work",
-    ShiftWorkEvent: "shift_work",
-    StandbyEvent: "standby",
-    IntermittentAvailabilityEvent: "standby",
-    PresenceWorkEvent: "presence_work",
-    AbsenceEvent: "absence",
-    SickLeaveEvent: "sickness",
-    SicknessEpisode: "sickness",
-    MaternityLeaveEvent: "maternity_leave",
-    PaternityLeaveEvent: "paternity_leave",
-    GenderViolenceLeaveEvent: "gender_violence_leave",
-    MilitaryRecallEvent: "military_recall",
-    ParentalLeaveEvent: "parental_leave",
-    DisabilityPermitEvent: "disability_permits",
-    NursingRestEvent: "nursing_rests",
-    HourlyParentalLeaveEvent: "parental_leave",
-    NoticeIndemnityEvent: "termination_notice",
-    ExtraordinaryLeaveEvent: "extraordinary_leave",
-    WorkInjuryEvent: "workplace_injury",
-    FringeEvent: "fringe_benefit",
-    TravelAllowanceEvent: "travel_allowance",
-    WelfareEvent: "welfare",
-    ArrearsEvent: "contract_renewal_arrears",
-    BilateralFundEvent: "bilateral_funds",
-    TerminationTFREvent: "termination_tfr",
-    TfrAdvanceEvent: "termination_tfr",
-    LeaveTakenEvent: "leave",
-    FlexibilityWeekEvent: "leave",
-    BoardLodgingEvent: "board_lodging",
-    BoardTakenEvent: "board_price",
-    DisciplinaryFineEvent: "disciplinary_fine",
-    MealIndennityEvent: "meal_indennity",
-    HardshipWorkEvent: "hardship_allowance",
-    TrainingHoursEvent: "paid_training",
-    PollingDutyEvent: "polling_duty",
-    StudyPermitEvent: "leave",
-    PieceworkEvent: "piecework",
-    AbsentTeammateEvent: "absent_teammate",
-}
-
 
 def _has_effect(effect: EventEffect) -> bool:
     """Return whether a handler posted a non-zero amount or took a decision.
@@ -124,6 +36,19 @@ def _has_effect(effect: EventEffect) -> bool:
     """
     decided = bool(effect.decisions or effect.apart_arrears)
     return decided or any(i.amount for i in effect.intents)
+
+
+def _known_cover(effect: EventEffect) -> tuple[DayCover, ...]:
+    """Return who pays the days of the event, when the effect settles it.
+
+    Returns:
+        Nothing for an event without days off, and for days no insurer pays
+        in an effect that misses a fact: with the fact it may pay them.
+    """
+    if effect.cover is None:
+        return ()
+    known = not any(issue.blocks for issue in effect.issues)
+    return (effect.cover,) if known or effect.cover is DayCover.INSURER else ()
 
 
 @dataclass(frozen=True)
@@ -138,6 +63,9 @@ class _EventTotals:
     what is paid for them; ``insurer_ratei`` and ``insurer_ferie`` the parts
     of the insurer indemnities for the extra months and the ferie.
     ``renewal_taxed`` are the increments taxed at 5%, ``renewal`` the decision.
+    ``covers`` says who pays the days of each sickness and insured leave, but
+    not that an insurer does not when the leave misses a fact;
+    ``end_inps_base`` is the part of ``inps_base`` paid beside the month.
     """
 
     inps_base: Decimal
@@ -163,6 +91,8 @@ class _EventTotals:
     insurer_ferie: Decimal = _ZERO
     renewal_taxed: Decimal = _ZERO
     renewal: CalculationDecision | None = None
+    covers: tuple[DayCover, ...] = ()
+    end_inps_base: Decimal = _ZERO
 
 
 @dataclass
@@ -205,6 +135,7 @@ class _EventAccumulator:
     renewal_taxed: Decimal = _ZERO
     sick_days: set[date] = field(default_factory=set)
     limitations: set[str] = field(default_factory=set)
+    covers: list[DayCover] = field(default_factory=list)
     work_tfr: TfrShare = field(default_factory=TfrShare)
 
     def add(self, event: WorkEvent, result: EventEffect) -> None:
@@ -250,6 +181,7 @@ class _EventAccumulator:
         self.insurer_ferie += result.insurer_ferie
         self.renewal_taxed += result.renewal_taxed
         self.sick_days.update(result.sick_days)
+        self.covers.extend(_known_cover(result))
 
     def room_left(self, room: SubstituteRoom | None) -> SubstituteRoom | None:
         """Return what the events so far leave of ``room`` to the next one.
@@ -296,4 +228,5 @@ class _EventAccumulator:
             insurer_ratei=self.insurer_ratei,
             insurer_ferie=self.insurer_ferie,
             renewal_taxed=self.renewal_taxed,
+            covers=tuple(self.covers),
         )

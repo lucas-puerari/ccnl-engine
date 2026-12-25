@@ -13,7 +13,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.contribution.minimum_base.services import (
+from ccnl_engine.contribution.minimum_base.notice.services import (
     EXTRA_MONTH_CODE,
     ISSUE_CODE,
 )

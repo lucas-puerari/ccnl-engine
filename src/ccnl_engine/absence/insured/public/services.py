@@ -6,6 +6,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.posting.services import post_lines
+from ccnl_engine.absence.payer.models import DayCover
 from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -100,7 +101,8 @@ def post_public_leave(
         path: Path of the rule in the agreement.
 
     Returns:
-        The items, entries, base deltas and decision of the leave.
+        The items, entries, base deltas and decision of the leave, and who pays
+        its days: the administration, never an insurer.
     """
     effect = post_lines(
         (
@@ -112,11 +114,13 @@ def post_public_leave(
     never = Decimal(0) if terms.pay is None else terms.pay.outside_tfr
     effect.tfr_delta = -money(pay.outside_tfs * (1 - never))
     effect.figurative_pay = pay.figurative
+    unpaid = pay.deduction and not pay.paid
+    effect.cover = DayCover.NOBODY if unpaid else DayCover.EMPLOYER
     effect.decisions = [
         CalculationDecision(
             capability=capability,
             status=CalculationStatus.FINAL,
-            reason_code=UNPAID if pay.deduction and not pay.paid else EMPLOYER_PAYS,
+            reason_code=UNPAID if unpaid else EMPLOYER_PAYS,
             rule=terms.rule.replace("insured_absence", path),
             rule_version=terms.rule_version,
             inputs={

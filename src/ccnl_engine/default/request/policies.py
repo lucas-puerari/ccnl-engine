@@ -8,6 +8,7 @@ from ccnl_engine.default.models import FactEnforcement, absence_is_fact, require
 from ccnl_engine.default.request.apprentice_policies import APPRENTICE_DEFAULTS
 from ccnl_engine.default.request.period_facts import PERIOD_FACT_DEFAULTS
 from ccnl_engine.default.request.role_policies import ROLE_DEFAULTS
+from ccnl_engine.default.request.week.policies import WEEK_DEFAULTS
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -120,12 +121,6 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "the run takes; without weekly_hours the INAIL daily base takes the week "
         "of the CCNL, else 40 hours, and an hour a full_time_week_default notice",
     ),
-    "Employment.full_time_week_days": absence_is_fact(
-        "the daily divisor of the CCNL absence rule, whatever the week"
-    ),
-    "Employment.rota": absence_is_fact(
-        "the leave days of the CCNL default rota (FEDERDAT: 5+1, 25 days)"
-    ),
     "Employment.qualifying_shifts": requires_fact(
         "leave",
         "employment.qualifying_shifts",
@@ -134,18 +129,7 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "inexact where the clause can grant them, and hours paid with the "
         "thirteenth wait for the rotation and the sub-sector",
     ),
-    "Employment.work_pattern": requires_fact(
-        "sunday_holiday",
-        "employment.work_pattern",
-        FactEnforcement.REPORTED,
-        "a horizontal part time or a full time: every month is worked and "
-        "weekly_hours alone sets the part-time ratio; a holiday of an hourly "
-        "domestic worker counts as worked and a day of absence of a part-timer as "
-        "one of the full-time week, all alike, with a non-blocking notice on it",
-    ),
-    "Employment.weekly_rest_day": absence_is_fact(
-        "the rest on Sunday, the day of L. 370/1934 art. 3"
-    ),
+    **WEEK_DEFAULTS,
     "Employment.individual_elements": absence_is_fact("no element above the minimo"),
     "Employment.personal_withholdings": absence_is_fact("no order notified"),
     "Employment.union_dues_from": absence_is_fact("no union delegation signed"),
