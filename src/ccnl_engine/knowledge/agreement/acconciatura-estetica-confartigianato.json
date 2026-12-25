@@ -22,41 +22,53 @@
     ],
     "sources": [
       {
-        "document_id": "confartigianatomarcatrevigiana-it-wp-content-uploads-2024-09-ccnl-benessere-app-",
-        "title": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf",
-        "kind": "altro",
-        "url": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf",
-        "pages": [],
-        "published_on": "2024-05-20"
-      },
-      {
-        "document_id": "studiomion-it-tabelle-retributive-tabelle-retributive-acconciatura-estetica",
-        "title": "https://www.studiomion.it/tabelle-retributive/tabelle-retributive-acconciatura-estetica/",
-        "kind": "tabella_retributiva",
-        "url": "https://www.studiomion.it/tabelle-retributive/tabelle-retributive-acconciatura-estetica/",
-        "pages": [],
-        "published_on": "2024-05-20"
-      },
-      {
-        "document_id": "ilccnl-it-contratto-acconciatura-estetica",
-        "title": "https://www.ilccnl.it/contratto/acconciatura-estetica/",
-        "kind": "tabella_retributiva",
-        "url": "https://www.ilccnl.it/contratto/acconciatura-estetica/",
-        "pages": [],
-        "published_on": null
-      },
-      {
         "document_id": "confartigianato-benessere-2024-05-20",
-        "title": "CCNL Area Benessere (acconciatura, estetica, tricologia, tatuaggio, piercing, centri benessere), rinnovo 20 maggio 2024, scansione firmata",
+        "title": "Ipotesi di accordo per il rinnovo del CCNL Area Acconciatura ed Estetica, 20 maggio 2024 (scansione firmata)",
         "kind": "associazione",
         "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
         "published_on": "2024-05-20",
         "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96",
-        "pages": [
-          "4",
-          "5",
-          "6"
-        ],
+        "pages": [],
+        "jurisdiction": "it"
+      },
+      {
+        "document_id": "acconciatura-rinnovo-2022-10-10",
+        "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 10 ottobre 2022, con le tabelle del 14 ottobre (scansione firmata)",
+        "kind": "associazione",
+        "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+        "published_on": "2022-10-10",
+        "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70",
+        "pages": [],
+        "jurisdiction": "it"
+      },
+      {
+        "document_id": "acconciatura-rinnovo-2014-09-08",
+        "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 8 settembre 2014 (scansione firmata, copia CNA)",
+        "kind": "associazione",
+        "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+        "published_on": "2014-09-08",
+        "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982",
+        "pages": [],
+        "jurisdiction": "it"
+      },
+      {
+        "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+        "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+        "kind": "associazione",
+        "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+        "published_on": "2011-10-03",
+        "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a",
+        "pages": [],
+        "jurisdiction": "it"
+      },
+      {
+        "document_id": "accordo-interconfederale-artigianato-bilateralita-2021-12-17",
+        "title": "Accordo interconfederale artigianato sulla bilateralità, 17 dicembre 2021 (scansione firmata, copia CNA)",
+        "kind": "associazione",
+        "url": "https://www.cna.it/wp-content/uploads/2022/02/Accordo-interconfederale-Bilateralita-17-dicembre-2021.pdf",
+        "published_on": "2021-12-17",
+        "sha256": "68e8ad7ebba848813d96929ad290445b1933e2c9b4d65d9e07e40ed725912ecc",
+        "pages": [],
         "jurisdiction": "it"
       }
     ],
@@ -73,31 +85,31 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: conglobated (minimi tabellari conglobati — contingenza and EDR fully absorbed). Back-calculation: May 2024 L3=1379.00/173=7.97 EUR/h; L2=1454.58/173=8.41 EUR/h; L1=1592.29/173=9.20 EUR/h — consistent divisor confirms conglobated model (lexplain.it + ilccnl.it)."
+        "text": "SCOPE: the hairdressers, beauty centres, tricologia, tattoo and piercing firms, wellness centres and pet groomers whose associations are Confartigianato, CNA, Casartigiani and CLAAI (art. 1; art. 13 of 2024, pp. 10-16)."
       },
       {
         "kind": "info",
-        "text": "TRANCHE DATES: four tranches — 2024-05-01 (retroactive, renewal signed 20 May 2024), 2025-01-01, 2026-01-01, 2026-10-01. Source: studiomion.it salary tables; cross-checked ilccnl.it for Jan 2026 values."
+        "text": "TEXTS: the CCNL of 3 October 2011 (stesura of 7 May 2012), the renewals of 8 September 2014 (arts. 2, 12, 17, 19, 22, 25, 31 and 40), 10 October 2022 (arts. 2, 9, 9 bis, 11, 13, 22, 25, 32, 44, 46, 59 and 61) and 20 May 2024 (arts. 2, 13, 22, 25, 38 and 61 bis), each read whole on the signed copy, with the accordo interconfederale of 17 December 2021 on the bilateral fund and the verbale of 21 May 2024 on the notice. Each renewal names the one before."
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 173, derived from 40-hour work week (Art. 12 CCNL). Formula: 40 h/week × 52/12 = 173.33, rounded to 173 per contract usage. Confirmed: 1379.00/7.97=173.0 (L3 May 2024)."
+        "text": "SALARY: one conglobated tabellare, without contingenza nor EDR. The renewal of 20 May 2024 raises level 3 by 183.00: 70.00 in May 2024, 50.00 in January 2025, 43.00 in January 2026, 20.00 in October 2026 (tables, pp. 17 and 20-21). Before it, the last tranche of the renewal of 2022, from February 2023: 1,511.46, 1,380.74, 1,309.00 and 1,234.19. The contract ends on 31 December 2026 and goes on until the next renewal (art. 2). The lump sum of 80 euro of 2024 (p. 17) was paid in June and July 2024: a run of those months does not hold it."
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13 (tredicesima only). Source: ilccnl.it Art. 40; informaimpresa.it ('tredici mensilità' explicitly stated as basis for Responsabile Tecnico allowance calculation)."
+        "text": "HOURLY DIVISOR: 173 (art. 14 of 2011, p. 22), for 40 hours a week."
       },
       {
         "kind": "info",
-        "text": "SENIORITY: biennale (every 24 months), maximum 5 scatti. Per-level amounts: L1=9.30, L2=8.26, L3=7.75, L4=7.23 EUR/scatto. Source: ilccnl.it (current database), cross-checked CISL 2013 PDF (amounts unchanged by 2024 renewal, which only introduced a 6 EUR apprentice-specific scatto)."
+        "text": "ADDITIONAL MONTHS: thirteen. The firm may pay the twelfths of the thirteenth by the month with the consent of the worker (art. 40 of 2014, p. 15): the run pays it once, for the same sum in the year."
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP Gruppo 1 (acconciatori, estetisti, tricologi, tatuatori → destination level 3, max 5 years), track 'gruppo_1'. Primary source: Confartigianato Marca Trevigiana PDF (ccnl-benessere-app.prof-fino-30.9.24.pdf) for the pre-Oct-2024 table; post-Oct-2024 update (filcams.cgil.it + fisascat.it) raised months 1-12 from 65% to 70%, making months 1-18 uniformly 70%. Modelled table: 0-18=70%, 18-24=78%, 24-36=85%, 36-48=90%, 48-54=95%, 54+=100%."
+        "text": "APPRENTICES (art. 25 of 2024, pp. 3-9): the percentages of the four tables from 1 October 2024, for the contracts in force too (p. 6); level 3 is the destination of several tracks, so state Apprentice.track. The training ends at the months of the group, moved by the suspensions of ten days or more that reach sixty together (Apprentice.suspension_days; empty for none, asked only when the months are over). State Apprentice.training_ends_on for the months served with another firm and for the three years at most of a small or medium firm that is not artisan. The tables before October 2024 (renewal of 2022, p. 9) had the first year at 65% and the first half-year of the second group at 63%: they are not in the file."
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY: apprentice-specific scatto of 6 EUR (Art. 25 of the 2024 renewal, from 2024-10-01) modelled as seniority_increments.apprentice_amount."
+        "text": "PAID LEAVES WITHOUT AN EVENT: three working days for the serious illness of a relative (art. 48), three for a bereavement or a calamity (art. 49), the day of a gift of blood (art. 51), the days of exam (art. 55), twenty hours a year of professional training (art. 58), the hours of the union officers (art. 8: two for each employee, eight a year at least, none in a firm with one qualified employee): all 'retribuiti', so the month stays whole and the caller states nothing. The run does not check their number."
       },
       {
         "kind": "info",
@@ -105,15 +117,7 @@
       },
       {
         "kind": "info",
-        "text": "PRE-MAY-2024 SALARY: the final tranche of the 2022 renewal (from 2023-02-01: L1=1511.46, L2=1380.74, L3=1309.00, L4=1234.19) is modelled; earlier periods are not."
-      },
-      {
-        "kind": "info",
         "text": "INPS: reuses 2026-artigianato.json (ARTIGIANATO sector)."
-      },
-      {
-        "kind": "info",
-        "text": "APPRENTICESHIP Gruppo 3 (impiegati amministrativi, destination level 2, 3 anni / 6 semestri): 70/70/70/78/85/85 per semester. Source: consulenza.it circolare acconciatura 2024; lexplain.it tabella apprendistato acconciatori (medium-high confidence: two concordant secondary sources; primary accordo tables not online)."
       },
       {
         "kind": "source",
@@ -122,10 +126,6 @@
       {
         "kind": "info",
         "text": "APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate."
-      },
-      {
-        "kind": "info",
-        "text": "APPRENTICESHIP from 1 October 2024 (renewal of 20 May 2024, scanned p. 6 read on the image), percentages by semester of the pay of the final level: Tabella 1, gruppo 1 (5 years) 70 70 70 78 85 85 90 90 95 100: track gruppo_1; Tabella 3, gruppo 1 with a post-compulsory school title or qualification (4 years and 6 months, p. 4) 70 70 70 78 85 85 90 90 100: track gruppo_1_ridotto; Tabella 2, gruppo 2 (18 months) 70 80 100: track gruppo_2; Tabella 4, gruppo 3 (3 years) 70 70 70 78 85 85: track gruppo_3. Level 3 is the destination of several tracks: state Apprentice.track. Not modelled: the 3-year cap of the apprentices of non-artisan small and medium firms and the extension of the duration by a suspension of 60 calendar days or more, periods of 10 days or more added together (p. 4): state Apprentice.training_ends_on, without it the pay of the qualified worker starts at the end of the months."
       }
     ]
   },
@@ -146,21 +146,31 @@
           "valid_until": null,
           "value": "13",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "acconciatura.pdf",
-                "title": "Art. 40 – Gratifica natalizia",
+                "document_id": "acconciatura-rinnovo-2014-09-08",
+                "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 8 settembre 2014 (scansione firmata, copia CNA)",
                 "kind": "associazione",
-                "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
-                "sha256": "916b03a4d5c4d7eb2638a639e1019dc6ee3ab3ac2b841e8cbdd231184fd7df2a"
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+                "published_on": "2014-09-08",
+                "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
               },
-              "page": "43",
-              "section": "Art. 40 – Gratifica natalizia",
-              "quote": "Dal 1° gennaio 1980 la gratifica natalizia viene elevata ad una mensilità di\nretribuzione globale, rapportata all'orario di lavoro contrattuale."
+              "page": "15",
+              "section": "Nuovo art. 40 - Gratifica natalizia",
+              "quote": "Dal 1° gennaio 1980 la gratifica natalizia viene elevata ad una mensilità di retribuzione globale, rapportata all'orario di lavoro contrattuale."
             },
-            "transformation": "13 monthly pays: twelve and the additional months the article sets.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "transformation": "Thirteen monthly pays: twelve and the gratifica natalizia. LIMIT: the firm may pay the twelfths by the month 'previo consenso del lavoratore interessato', with the balance in December: the run pays the thirteenth once; the sum of the year is the same.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:30:00Z",
+              "effective_from": "2014-09-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-whole-text"
+            }
           }
         }
       ]
@@ -221,21 +231,30 @@
         ]
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
-            "title": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
+            "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+            "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
             "kind": "associazione",
-            "url": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf"
+            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "published_on": "2011-10-03",
+            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
           },
-          "section": "Scatti di anzianità"
+          "page": "42",
+          "section": "Art. 36 - Aumenti periodici di anzianità",
+          "quote": "sarà corrisposto per ogni biennio e fino ad un massimo di 5 bienni, un aumento in cifra fissa differenziata per ciascun livello retributivo. [...] 1° livello = 9,30 Euro 2° livello = 8,26 Euro 3° livello = 7,75 Euro 4° livello = 7,23 Euro [...] in caso di passaggio di livello, compresi i casi di passaggio da operaio ad impiegato, si farà luogo alla rivalutazione degli scatti maturati al valore corrispondente al livello acquisito"
         },
+        "transformation": "One amount for each two years of service, five at most, from the month after the two years; a change of level reprices them at once. Apprentices: 6 euro from 1 October 2024 (renewal of 20 May 2024, art. 25 point 18, p. 9). The renewals of 2014, 2022 and 2024 leave the article. Who follows a set path (level 4 to level 3, 24 months at most, art. 13) counts the seniority from the end of the path: the caller states it (SeniorityFact).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2011-10-03",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
         }
       }
     },
@@ -243,28 +262,31 @@
       "min_days": 15,
       "comparison": "more_than",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-acconciatura-estetica-2011",
-            "title": "CCNL Acconciatura, Estetica, Tricologia non curativa, Tatuaggio, Piercing e Centri Benessere, 3 ottobre 2011 (stesura 7 maggio 2012)",
+            "document_id": "acconciatura-rinnovo-2014-09-08",
+            "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 8 settembre 2014 (scansione firmata, copia CNA)",
             "kind": "associazione",
-            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
-            "published_on": "2011-10-03",
-            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+            "published_on": "2014-09-08",
+            "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
           },
-          "section": "Art. 40 c. 3 (gratifica natalizia)",
-          "quote": "La frazione di mese superiore a 15 giorni si considera come mese intero.",
-          "page": "43"
+          "page": "15",
+          "section": "Nuovo art. 40 - Gratifica natalizia",
+          "quote": "La frazione di mese superiore a 15 giorni si considera come mese intero."
         },
+        "transformation": "16 days of the month mature the twelfth, 15 do not.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T07:59:31Z",
-          "verification_status": "unverified",
-          "effective_from": "2011-10-03"
-        },
-        "note": "Restated by the renewal of 8 September 2014 and not amended by the ipotesi of 20 May 2024 (scans read by OCR)."
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2014-09-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
+        }
       }
     },
     "solidarity_fund": {
@@ -733,23 +755,31 @@
       ],
       "category": "operaio",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
-            "title": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
+            "document_id": "confartigianato-benessere-2024-05-20",
+            "title": "Ipotesi di accordo per il rinnovo del CCNL Area Acconciatura ed Estetica, 20 maggio 2024 (scansione firmata)",
             "kind": "associazione",
-            "url": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf"
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "published_on": "2024-05-20",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
           },
-          "section": "Livelli contrattuali"
+          "page": "11-16",
+          "section": "Art. 13 - Classificazione del personale",
+          "quote": "Vi appartengono quei lavoratori che non hanno compiuto l'apprendistato nel settore [...] La permanenza a detto livello non può superare i 24 mesi. I lavoratori adibiti alle sole mansioni di pulizia dei locali e degli arredi sono inquadrati permanentemente al 4° livello retributivo."
         },
+        "transformation": "Category: art. 13 of the agreement of 20 May 2024 (pp. 11-12) has at this level those learning the work of level 3 and those 'adibiti alle sole mansioni di pulizia': operaio. The article classifies the staff of the hairdressers, the beauty centres, the tricologia, the tattoo and piercing firms and the pet groomers on the same four levels: the caller states the level.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        },
-        "transformation": "Category: art. 13 of the agreement of 20 May 2024 (pp. 11-12) has at this level those learning the work of level 3 and those 'adibiti alle sole mansioni di pulizia': operaio."
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2024-05-20",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
+        }
       }
     },
     {
@@ -958,23 +988,31 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
-            "title": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
+            "document_id": "confartigianato-benessere-2024-05-20",
+            "title": "Ipotesi di accordo per il rinnovo del CCNL Area Acconciatura ed Estetica, 20 maggio 2024 (scansione firmata)",
             "kind": "associazione",
-            "url": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf"
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "published_on": "2024-05-20",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
           },
-          "section": "Livelli contrattuali"
+          "page": "11-16",
+          "section": "Art. 13 - Classificazione del personale",
+          "quote": "Vi appartengono quei lavoratori in grado di offrire assistenza ai clienti ed eventualmente di eseguire le più semplici tecniche di acconciatura"
         },
+        "transformation": "Category: art. 13 of the agreement of 20 May 2024 has at this level the hairdressers and beauticians who assist (pp. 11, 13) and, in the firms of tattoo and piercing and of pet grooming, the 'attività di segreteria, relazione con i clienti, cassiere' (pp. 15-16). The caller states the category. The article classifies the staff of the hairdressers, the beauty centres, the tricologia, the tattoo and piercing firms and the pet groomers on the same four levels: the caller states the level.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        },
-        "transformation": "Category: art. 13 of the agreement of 20 May 2024 has at this level the hairdressers and beauticians who assist (pp. 11, 13) and, in the firms of tattoo and piercing and of pet grooming, the 'attività di segreteria, relazione con i clienti, cassiere' (pp. 15-16). The caller states the category."
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2024-05-20",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
+        }
       }
     },
     {
@@ -1136,23 +1174,31 @@
         ]
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
-            "title": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
+            "document_id": "confartigianato-benessere-2024-05-20",
+            "title": "Ipotesi di accordo per il rinnovo del CCNL Area Acconciatura ed Estetica, 20 maggio 2024 (scansione firmata)",
             "kind": "associazione",
-            "url": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf"
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "published_on": "2024-05-20",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
           },
-          "section": "Livelli contrattuali"
+          "page": "11-15",
+          "section": "Art. 13 - Classificazione del personale",
+          "quote": "Vi appartengono quei lavoratori in possesso di qualifica che, sotto la guida del titolare o di altro lavoratore inquadrato al 1° livello, siano in grado di proporre alla clientela e di eseguire"
         },
+        "transformation": "Category: art. 13 of the agreement of 20 May 2024 (p. 11) has at this level the hairdressers 'in possesso di qualifica' and also 'gli impiegati con mansioni amministrative [...], il cassiere e l'addetto/addetta alla reception'. The caller states the category. The CCNL of 2011 (art. 13, p. 19) had both too. The article classifies the staff of the hairdressers, the beauty centres, the tricologia, the tattoo and piercing firms and the pet groomers on the same four levels: the caller states the level.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        },
-        "transformation": "Category: art. 13 of the agreement of 20 May 2024 (p. 11) has at this level the hairdressers 'in possesso di qualifica' and also 'gli impiegati con mansioni amministrative [...], il cassiere e l'addetto/addetta alla reception'. The caller states the category. The CCNL of 2011 (art. 13, p. 19) had both too."
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2024-05-20",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
+        }
       },
       "fixed_allowances": [
         {
@@ -1455,23 +1501,31 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
-            "title": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
+            "document_id": "confartigianato-benessere-2024-05-20",
+            "title": "Ipotesi di accordo per il rinnovo del CCNL Area Acconciatura ed Estetica, 20 maggio 2024 (scansione firmata)",
             "kind": "associazione",
-            "url": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf"
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "published_on": "2024-05-20",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
           },
-          "section": "Livelli contrattuali"
+          "page": "10-16",
+          "section": "Art. 13 - Classificazione del personale",
+          "quote": "Vi appartengono quei lavoratori in possesso dell'abilitazione professionale che hanno competenze di esecuzione, gestione e supervisione delle lavorazioni eseguite dentro e fuori il salone."
         },
+        "transformation": "Category: art. 13 of the agreement of 20 May 2024 (pp. 10 and 12) has at this level the workers 'in possesso dell'abilitazione professionale' and also those 'con mansioni impiegatizie di concetto'. The caller states the category. The CCNL of 2011 (art. 13, p. 18) had both too. The article classifies the staff of the hairdressers, the beauty centres, the tricologia, the tattoo and piercing firms and the pet groomers on the same four levels: the caller states the level.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        },
-        "transformation": "Category: art. 13 of the agreement of 20 May 2024 (pp. 10 and 12) has at this level the workers 'in possesso dell'abilitazione professionale' and also those 'con mansioni impiegatizie di concetto'. The caller states the category. The CCNL of 2011 (art. 13, p. 18) had both too."
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2024-05-20",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
+        }
       }
     }
   ],
@@ -1514,7 +1568,36 @@
           "percentage": "1.00"
         }
       ],
-      "training_months": 60
+      "training_months": 60,
+      "suspension_extension_over_days": 9,
+      "suspension_extension_total_days": 60,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confartigianato-benessere-2024-05-20",
+            "title": "Ipotesi di accordo per il rinnovo del CCNL Area Acconciatura ed Estetica, 20 maggio 2024 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "published_on": "2024-05-20",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+          },
+          "page": "4-6",
+          "section": "Art. 25, punti 5, 6, 6-bis e 7 - Apprendistato professionalizzante",
+          "quote": "la durata del rapporto di apprendistato è prorogata oltre la scadenza iniziale per un periodo pari a quello di sospensione, a condizione che questo abbia avuto una durata di almeno 60 giorni di calendario. Ai fini del calcolo di tale periodo devono essere presi in considerazione anche più periodi sospensivi di breve durata di almeno 10 giorni consecutivi di calendario."
+        },
+        "transformation": "First group, five years (p. 4), percentages by half-year from 1 October 2024 (p. 6, read on the image): 70 70 70 78 85 85 90 90 95 100. The suspensions of ten days or more count when they reach sixty together, and move the end by their whole length (Apprentice.suspension_days). The months served with other firms of the sector, with a break of twelve months at most, count whole (point 5): they are in Apprentice.months_elapsed, and the caller states Apprentice.training_ends_on, since the end does not follow from the hire. The three years at most of the apprentices of the small and medium firms that are not artisan (point 6, 'a tutti gli effetti retributivi') are stated by the same date.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -1549,7 +1632,36 @@
           "percentage": "1.00"
         }
       ],
-      "training_months": 54
+      "training_months": 54,
+      "suspension_extension_over_days": 9,
+      "suspension_extension_total_days": 60,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confartigianato-benessere-2024-05-20",
+            "title": "Ipotesi di accordo per il rinnovo del CCNL Area Acconciatura ed Estetica, 20 maggio 2024 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "published_on": "2024-05-20",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+          },
+          "page": "4-6",
+          "section": "Art. 25, punti 5, 6, 6-bis e 7 - Apprendistato professionalizzante",
+          "quote": "la durata del rapporto di apprendistato è prorogata oltre la scadenza iniziale per un periodo pari a quello di sospensione, a condizione che questo abbia avuto una durata di almeno 60 giorni di calendario. Ai fini del calcolo di tale periodo devono essere presi in considerazione anche più periodi sospensivi di breve durata di almeno 10 giorni consecutivi di calendario."
+        },
+        "transformation": "First group with a school title after the compulsory school or a qualification, four years and six months: 70 70 70 78 85 85 90 90 100. The suspensions of ten days or more count when they reach sixty together, and move the end by their whole length (Apprentice.suspension_days). The months served with other firms of the sector, with a break of twelve months at most, count whole (point 5): they are in Apprentice.months_elapsed, and the caller states Apprentice.training_ends_on, since the end does not follow from the hire. The three years at most of the apprentices of the small and medium firms that are not artisan (point 6, 'a tutti gli effetti retributivi') are stated by the same date.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -1574,7 +1686,36 @@
           "percentage": "1.00"
         }
       ],
-      "training_months": 18
+      "training_months": 18,
+      "suspension_extension_over_days": 9,
+      "suspension_extension_total_days": 60,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confartigianato-benessere-2024-05-20",
+            "title": "Ipotesi di accordo per il rinnovo del CCNL Area Acconciatura ed Estetica, 20 maggio 2024 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "published_on": "2024-05-20",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+          },
+          "page": "4-6",
+          "section": "Art. 25, punti 5, 6, 6-bis e 7 - Apprendistato professionalizzante",
+          "quote": "la durata del rapporto di apprendistato è prorogata oltre la scadenza iniziale per un periodo pari a quello di sospensione, a condizione che questo abbia avuto una durata di almeno 60 giorni di calendario. Ai fini del calcolo di tale periodo devono essere presi in considerazione anche più periodi sospensivi di breve durata di almeno 10 giorni consecutivi di calendario."
+        },
+        "transformation": "Second group, manicure and pedicure, eighteen months: 70 80 100. The suspensions of ten days or more count when they reach sixty together, and move the end by their whole length (Apprentice.suspension_days). The months served with other firms of the sector, with a break of twelve months at most, count whole (point 5): they are in Apprentice.months_elapsed, and the caller states Apprentice.training_ends_on, since the end does not follow from the hire. The three years at most of the apprentices of the small and medium firms that are not artisan (point 6, 'a tutti gli effetti retributivi') are stated by the same date.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -1614,7 +1755,36 @@
           "percentage": "0.85"
         }
       ],
-      "training_months": 36
+      "training_months": 36,
+      "suspension_extension_over_days": 9,
+      "suspension_extension_total_days": 60,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confartigianato-benessere-2024-05-20",
+            "title": "Ipotesi di accordo per il rinnovo del CCNL Area Acconciatura ed Estetica, 20 maggio 2024 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "published_on": "2024-05-20",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+          },
+          "page": "4-6",
+          "section": "Art. 25, punti 5, 6, 6-bis e 7 - Apprendistato professionalizzante",
+          "quote": "la durata del rapporto di apprendistato è prorogata oltre la scadenza iniziale per un periodo pari a quello di sospensione, a condizione che questo abbia avuto una durata di almeno 60 giorni di calendario. Ai fini del calcolo di tale periodo devono essere presi in considerazione anche più periodi sospensivi di breve durata di almeno 10 giorni consecutivi di calendario."
+        },
+        "transformation": "The impiegati, three years, destination level 2: 70 70 70 78 85 85. The suspensions of ten days or more count when they reach sixty together, and move the end by their whole length (Apprentice.suspension_days). The months served with other firms of the sector, with a break of twelve months at most, count whole (point 5): they are in Apprentice.months_elapsed, and the caller states Apprentice.training_ends_on, since the end does not follow from the hire. The three years at most of the apprentices of the small and medium firms that are not artisan (point 6, 'a tutti gli effetti retributivi') are stated by the same date.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -1622,9 +1792,9 @@
     "version": "2026.2",
     "effective_from": "2023-02-01",
     "effective_until": null,
-    "source": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf",
+    "source": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
     "verification_status": "unverified",
-    "source_hash": "3b5d90462485c87114ee2ce4c1191bb62b1d462f522292f535a494373ce01c8d",
+    "source_hash": "30a2de49dd0d3b97bc7e0e57d04132c4a5e3ca35808daf7d90aa87614dda8023",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1930,7 +2100,7 @@
               "section": "Nuovo art. 19 - Lavoro a tempo parziale, lett. b)",
               "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva del 10% calcolata sulla retribuzione oraria del lavoratore. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15%. [...] Le maggiorazioni retributive di cui al presente punto B) sono comprensive dell'incidenza su tutti gli istituti contrattuali e di legge."
             },
-            "transformation": "The premium on the hourly pay of art. 14, out of the TFR ('comprensive dell'incidenza su tutti gli istituti'). The hours moved are inside the monthly pay: the premium alone is added. LIMIT: the 3% and 4% of the hours moved in up to 24 weekends a year and the 3% of July and August (points 1 and 2) have no kind of their own: such hours stated as moved are paid at 10%.",
+            "transformation": "The premium on the hourly pay of art. 14, out of the TFR ('comprensive dell'incidenza su tutti gli istituti'). The hours moved are inside the monthly pay: the premium alone is added. LIMIT: the 3% and 4% of the hours moved in up to 24 weekends a year and the 3% of July and August (points 1 and 2) have no kind of their own: state OvertimeEvent.multiplier (0.03 or 0.04, the premium alone), without it such hours take the 10%.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2333,7 +2503,36 @@
     "absence_rules": {
       "daily_divisor_method": "by_hourly",
       "daily_hours": "8",
-      "hours_at_hourly_quota": true,
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+              "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+              "kind": "associazione",
+              "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+              "published_on": "2011-10-03",
+              "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+            },
+            "page": "22",
+            "section": "Art. 14 - Orario di lavoro",
+            "quote": "Per la determinazione della retribuzione oraria, a partire dal periodo di paga in corso al 30 giugno 1992, si divide la retribuzione mensile per 173."
+          },
+          "transformation": "DECLARED READING: no clause prices the hours of a late arrival or of a short leave. Each is deducted at the hour of art. 14, the month over 173, 8.64 for a level 3 with three increments in March 2026. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker. It moves nothing on five days, where the day is 8 of those hours; on six days a day of more than 6.65 hours stops at the 1/26, 57.51.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:56:20Z",
+            "effective_from": "2011-10-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:56:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+          }
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -2390,6 +2589,194 @@
               "verified_at": "2026-12-25T03:56:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+            }
+          }
+        }
+      ],
+      "reasons": [
+        {
+          "reason": "drug_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "acconciatura-rinnovo-2022-10-10",
+                "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 10 ottobre 2022, con le tabelle del 14 ottobre (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+                "published_on": "2022-10-10",
+                "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+              },
+              "page": "21-22",
+              "section": "Art. 46 - Lavoratori tossicodipendenti e loro familiari (dipendenze da sostanze, alcol e gioco)",
+              "quote": "hanno diritto alla conservazione del posto di lavoro per il tempo in cui la sospensione della prestazione lavorativa è dovuta all'esecuzione del trattamento riabilitativo e, comunque, per un periodo non superiore a tre anni. [...] L'aspettativa di cui al presente articolo non comporta alcun costo diretto, indiretto e differito per l'impresa e non sarà ritenuta utile ai fini di alcun trattamento contrattuale e di legge."
+            },
+            "transformation": "No pay, no thirteenth, ferie, permits, increments or TFR. The caller states the days (AbsenceEvent.reason); the three years at most are not counted.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:30:00Z",
+              "effective_from": "2022-10-10",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-whole-text"
+            }
+          }
+        },
+        {
+          "reason": "alcohol_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "acconciatura-rinnovo-2022-10-10",
+                "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 10 ottobre 2022, con le tabelle del 14 ottobre (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+                "published_on": "2022-10-10",
+                "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+              },
+              "page": "22",
+              "section": "Art. 46 - Lavoratori tossicodipendenti e loro familiari (dipendenze da sostanze, alcol e gioco)",
+              "quote": "Le tutele di cui al presente articolo trovano applicazione, alle medesime condizioni [...] anche nei confronti dei lavoratori a tempo indeterminato di cui sia stato accertato lo stato di alcool-dipendenza o di dipendenza dal gioco di azzardo"
+            },
+            "transformation": "No pay, no thirteenth, ferie, permits, increments or TFR. The same terms as the drug rehabilitation.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:30:00Z",
+              "effective_from": "2022-10-10",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-whole-text"
+            }
+          }
+        },
+        {
+          "reason": "gambling_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "acconciatura-rinnovo-2022-10-10",
+                "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 10 ottobre 2022, con le tabelle del 14 ottobre (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+                "published_on": "2022-10-10",
+                "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+              },
+              "page": "22",
+              "section": "Art. 46 - Lavoratori tossicodipendenti e loro familiari (dipendenze da sostanze, alcol e gioco)",
+              "quote": "Le tutele di cui al presente articolo trovano applicazione, alle medesime condizioni [...] anche nei confronti dei lavoratori a tempo indeterminato di cui sia stato accertato lo stato di alcool-dipendenza o di dipendenza dal gioco di azzardo"
+            },
+            "transformation": "No pay, no thirteenth, ferie, permits, increments or TFR. The same terms as the drug rehabilitation.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:30:00Z",
+              "effective_from": "2022-10-10",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-whole-text"
+            }
+          }
+        },
+        {
+          "reason": "family_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "acconciatura-rinnovo-2022-10-10",
+                "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 10 ottobre 2022, con le tabelle del 14 ottobre (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+                "published_on": "2022-10-10",
+                "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+              },
+              "page": "21-22",
+              "section": "Art. 46 - Lavoratori tossicodipendenti e loro familiari (dipendenze da sostanze, alcol e gioco)",
+              "quote": "I lavoratori, familiari di un tossicodipendente, per il quale il servizio pubblico per le tossicodipendenze attesti la necessità di concorrere al programma di riabilitazione, possono richiedere di essere posti in aspettativa. [...] L'aspettativa di cui al presente articolo non comporta alcun costo diretto, indiretto e differito per l'impresa e non sarà ritenuta utile ai fini di alcun trattamento contrattuale e di legge."
+            },
+            "transformation": "No pay, no thirteenth, ferie, permits, increments or TFR. In periods of a week or more; the three years at most are not counted.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:30:00Z",
+              "effective_from": "2022-10-10",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-whole-text"
+            }
+          }
+        },
+        {
+          "reason": "training_leave",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+                "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+                "kind": "associazione",
+                "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+                "published_on": "2011-10-03",
+                "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+              },
+              "page": "49-50",
+              "section": "Art. 56 - Congedi per formazione",
+              "quote": "Durante il congedo il dipendente ha diritto alla sola conservazione del posto. Tale periodo non è computabile nell'anzianità di servizio"
+            },
+            "transformation": "No pay, no thirteenth, ferie, permits, increments or TFR. Eleven months at most in the working life, not counted by the run.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:30:00Z",
+              "effective_from": "2011-10-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-whole-text"
+            }
+          }
+        },
+        {
+          "reason": "personal_leave",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "acconciatura-rinnovo-2022-10-10",
+                "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 10 ottobre 2022, con le tabelle del 14 ottobre (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+                "published_on": "2022-10-10",
+                "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+              },
+              "page": "22",
+              "section": "Art. 59 - Permessi ed aspettative non retribuiti",
+              "quote": "Periodi di aspettativa oltre a quelli previsti dalle norme vigenti, possono essere concessi [...] senza che ciò comporti nessun onere a carico dell'impresa [...] I periodi di aspettativa di cui al presente Capo non sono retribuiti e non devono comportare alcun onere per l'azienda, incluso il trattamento di fine rapporto."
+            },
+            "transformation": "No pay, no thirteenth, ferie, permits, increments or TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:30:00Z",
+              "effective_from": "2022-10-10",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-whole-text"
             }
           }
         }
@@ -2733,7 +3120,8 @@
       ],
       "carenza_min_days": 8,
       "net_basis": true,
-      "max_duration_days": 365,
+      "excluded_treatment_days": true,
+      "max_duration_days": 730,
       "comporto_windows": [
         {
           "seniority_months_from": 0,
@@ -2751,29 +3139,31 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-acconciatura-estetica-2011-10-03",
-            "title": "Accordo 3 ottobre 2011 di rinnovo del CCNL Acconciatura, Estetica, Tricologia non curativa, Tatuaggio, Piercing e Centri Benessere, firmato (InformaImpresa)",
+            "document_id": "acconciatura-rinnovo-2014-09-08",
+            "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 8 settembre 2014 (scansione firmata, copia CNA)",
             "kind": "associazione",
-            "url": "https://www.informaimpresa.it/wp-content/uploads/2011/12/CCNL-Acconciatura-3-ottobre-b39.pdf",
-            "published_on": "2011-10-03",
-            "sha256": "ab86542148ce91718bcbf09cc11a35e24dfb2891f291f2507ca0ad43c63b22b7"
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+            "published_on": "2014-09-08",
+            "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
           },
-          "page": "16-17",
-          "section": "Articolo 26 - Trattamento in caso di malattia ed infortunio (modifiche)",
+          "page": "7-8",
+          "section": "Nuovo art. 31 - Trattamento in caso di malattia ed infortunio",
           "quote": "In caso di interruzione del servizio per malattia ed infortunio non sul lavoro, il lavoratore non in prova ha diritto alla conservazione del posto secondo i seguenti termini: - mesi 9 per anzianità fino a 5 anni; - mesi 12 per anzianità oltre i 5 anni. In caso di più assenze, i periodi di conservazione del posto suindicato si intendono riferiti ad un arco temporale pari a 24 mesi. [...] calcolato sulla normale retribuzione di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente i seguenti importi: - in caso di malattia o infortunio non sul lavoro superiore a 8 giorni, le aziende garantiranno ai lavoratori un'integrazione economica fino al raggiungimento del 100% a partire dal 1º giorno e fino al 180º giorno; - in caso di malattia di durata inferiore o pari a 8 giorni viene riconosciuta al lavoratore una integrazione economica a carico dell'azienda fino al raggiungimento del 100% della retribuzione a partire dal 4º giorno."
         },
-        "transformation": "Each illness is integrated to 100% of the net pay from day 1 to day 180 when it lasts more than 8 days, from day 4 otherwise (carenza_min_days 8); from day 181 (the seventh month of 30 days) the integration target is 0. Comporto: 9 months (274 days, months of 365/12 days) up to 5 years of seniority and 12 months (365 days) above, the sick days summed over the 24 months that end on the day ('un arco temporale pari a 24 mesi'); the band from 60 months reads 'oltre i 5 anni' as five completed years. The signed renewal of 8 September 2014 rewrites the article as new art. 31 with the same terms (pay from 1 December 2011). Read on 2026-10-31. Serious illness (2014, p. 8): 'un prolungamento del periodo di comporto per ulteriori 12 mesi in un periodo di 24 mesi consecutivi senza oneri aggiuntivi per l'azienda', 639 and 730 days in the 24 months (SicknessEpisode.serious_illness). Vertical or mixed part time (art. 20 of 2011, p. 26): 'non superiore alla metà delle giornate lavorative concordate fra le parti in un anno solare', half of the days agreed in the 365 days that end on the sick day.",
+        "transformation": "Each illness is integrated to 100% of the net pay from day 1 to day 180 when it lasts more than 8 days, from day 4 otherwise (carenza_min_days 8); from day 181 (the seventh month of 30 days) the integration target is 0. Comporto: 9 months (274 days, months of 365/12 days) up to 5 years of seniority and 12 months (365 days) above, the sick days summed over the 24 months that end on the day ('un arco temporale pari a 24 mesi'); the band from 60 months reads 'oltre i 5 anni' as five completed years. Serious illness (2014, p. 8): 'un prolungamento del periodo di comporto per ulteriori 12 mesi in un periodo di 24 mesi consecutivi senza oneri aggiuntivi per l'azienda', 639 and 730 days in the 24 months (SicknessEpisode.serious_illness). Vertical or mixed part time (art. 20 of 2011, p. 26): 'non superiore alla metà delle giornate lavorative concordate fra le parti in un anno solare', half of the days agreed in the 365 days that end on the sick day. One illness has no limit of its own beside these windows: max_duration_days is the longest of them, 730. Tuberculosis (art. 50 of 2011, pp. 47-48) keeps the place eighteen months, and the illnesses of art. 53 (p. 48: cancer with disabling treatments, stroke, multiple sclerosis, transplants, AIDS) 'a guarigione avvenuta': state their days in SicknessEpisode.excluded_comporto_days, which the count leaves out. Of tuberculosis 'sarà riconosciuto nell'anzianità di servizio un periodo massimo di 180 giorni': the days past them count for no increment and no notice (state Employment.seniority without them). The thirteenth, the ferie and the TFR go on: art. 40 counts the illness 'nell'ambito dei previsti periodi di assenza' (2014, p. 15), art. 2110 c.c. and art. 2120 c. 3 the rest. The thirty days of leave for cures of a disability of 50% or more (art. 53) are paid by the firm and not by INPS, 'La retribuzione del congedo [...] è a carico del datore di lavoro': DECLARED READING, the whole pay from the first day, out of the comporto (D.Lgs. 119/2011 art. 7); the month stays whole and the caller states no event. By the terms of an illness the first three days of a leave of eight or fewer would not be paid, 207.43 at level 3.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-31T12:00:00Z",
-          "effective_from": "2011-11-01",
-          "verification_status": "unverified"
-        },
-        "note": "Not modelled: the 12 more months of comporto, unpaid, in 24 consecutive months for the oncological and serious illnesses. The renewals of 2022 and 2024 were not read in full; their summaries list no change to the sickness article."
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2014-09-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
+        }
       }
     },
     "sunday_holidays": {
@@ -2798,39 +3188,44 @@
       "exclude_compensatory_rest_day": false,
       "fourth_november_on_sunday": false,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-acconciatura-estetica-2010",
-            "title": "CCNL Acconciatura ed estetica 2010",
+            "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+            "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
             "kind": "associazione",
             "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "published_on": "2011-10-03",
             "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
           },
           "page": "37",
-          "section": "art. 28, punti 3-4",
+          "section": "Art. 28, punti 3 e 4",
           "quote": "3) Oltre ai giorni di cui sopra sono considerati festivi:\n      1) Capodanno 1º gennaio;\n      2) Epifania 6 gennaio;\n      3) Giorno dell'Angelo Lunedì di Pasqua;\n      4) Anniversario della Liberazione 25 aprile;\n      5) Festa del Lavoro 1º maggio;\n      6) Festa della Repubblica 2 giugno;\n      7) Assunzione di M.V. 15 agosto;\n      8) Ognissanti 1º novembre;\n      9) Immacolata Concezione 8 dicembre;\n      10) S. Natale 25 dicembre;\n      11) S. Stefano 26 dicembre;\n      12) Il giorno del S. Patrono del luogo dove ha sede l'impresa.\nLa festività civile (4 novembre) spostata alla domenica (legge n. 54/1977) e quelle di cui al punto 3 cadenti di domenica, verranno retribuite con un importo pari a 1/26 della retribuzione mensile."
         },
-        "transformation": "Il punto 4 paga con 1/26 della retribuzione mensile le festività del punto 3 cadenti di domenica e il 4 novembre spostato alla domenica. Sono inclusi 25 aprile, 1° maggio e 2 giugno; il lunedì di Pasqua non può cadere di domenica. Nessun altro flag è previsto espressamente.",
+        "transformation": "Point 4 pays 1/26 of the monthly pay for a holiday of the list that falls on a Sunday and for 4 November, moved to the Sunday by L. 54/1977: 58.28 each for a level 3 with three increments in November 2026. Easter Monday never falls on a Sunday. The list is closed, so the national holiday of 4 October 2026, a Sunday, is not paid.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-14T00:00:00Z",
-          "effective_from": null,
-          "verification_status": "unverified"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2011-10-03",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
         }
       }
     },
     "parental_hourly": {
       "effective_from": "2022-10-10",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "",
-            "title": "Accordo di rinnovo CCNL acconciatura ed estetica del 10 ottobre 2022",
+            "document_id": "acconciatura-rinnovo-2022-10-10",
+            "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 10 ottobre 2022, con le tabelle del 14 ottobre (scansione firmata)",
             "kind": "associazione",
             "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+            "published_on": "2022-10-10",
             "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
           },
           "page": "19",
@@ -2838,7 +3233,16 @@
           "quote": "Per il solo congedo parentale, in caso di modalità di fruizione del congedo su base oraria da parte del genitore, la fruizione è consentita in misura pari alla metà dell'orario medio giornaliero del periodo di paga mensile precedente a quello nel corso del quale ha avuto inizio il congedo parentale"
         },
         "transformation": "La metà dell'orario medio giornaliero del mese precedente definisce la misura della fruizione oraria, non un numero fisso di ore equiparato a una giornata: day_hours = null. Nessun riproporzionamento esplicito per il part-time: part_time_scaled = false. L'art. 2 fa decorrere le modifiche dalla sottoscrizione dell'accordo del 10 ottobre 2022.",
-        "note": "Scanned PDF: the quote is read from the OCR of the page."
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:30:00Z",
+          "effective_from": "2022-10-10",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-whole-text"
+        }
       }
     },
     "capability_basis": {
@@ -3029,6 +3433,7 @@
         }
       },
       "maternity": {
+        "extra_month_share": "0.20",
         "provenance": {
           "status": "verified",
           "location": {
@@ -3044,7 +3449,7 @@
             "section": "Art. 32 - Tutela della Maternità e Paternità, Congedo di maternità e paternità",
             "quote": "I periodi di congedo di maternità devono essere computati nell'anzianità di servizio a tutti gli effetti contrattualmente previsti, compresi quelli relativi alla tredicesima mensilità, alle ferie ed al trattamento di fine rapporto. Durante il periodo di congedo di maternità o di paternità [...] la lavoratrice/ore ha diritto ad una indennità, calcolata secondo quanto previsto dall'art. 23 del d. lgs 151/2001, pari all'80% della retribuzione, posta a carico dell'Inps [...] e anticipata dal datore di lavoro"
           },
-          "transformation": "The employer advances the INPS indemnity and adds nothing: the clause names no share of its own. The leave counts for the tredicesima, the ferie and the TFR. No clause tops up a holiday in the leave.",
+          "transformation": "The employer advances the INPS indemnity and adds nothing: the clause names no share of its own. The leave counts for the tredicesima, the ferie and the TFR. No clause tops up a holiday in the leave. THIRTEENTH (art. 40, rewritten by the renewal of 8 September 2014, p. 15): 'Agli effetti della liquidazione della gratifica natalizia verranno computate le sospensioni dalle prestazioni di lavoro dovute a [...] gravidanza e puerperio, in applicazione delle specifiche disposizioni di legge, ad integrazione delle quote erogate dagli Istituti preposti'. The months of the compulsory leave count, and the firm adds to the share INPS pays: the INPS indemnity holds the twelfth of the thirteenth at 80% (D.Lgs. 151/2001 art. 23 c. 2), the firm the other 20% (extra_month_share, as ANASTE art. 45 c. 23). DECLARED READING, against the worker who would read a whole thirteenth beside the INPS share: five months of leave of a level 3 with three increments take 505.08 off the thirteenth of 2026 (1,515.25 x 5/12 x 80%), which INPS has paid.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -3708,6 +4113,53 @@
           "Missing, with a notice of a clause not modelled: the maternity and the parental leave at the INPS indemnity alone, the marriage leave with the seven days INPS owes to the operai, the recall to arms.",
           "Missing and refused: the overtime put in the bank of hours, the hours of a part time moved or added under an elastic clause (10% and 15%), the notice at the end of an apprenticeship.",
           "Missing and not signalled: the twelve months more of comporto of a serious illness, the comporto of a vertical part time, the cap of the fine at three hours, the 150 hours of study, the 1% a side of Fon.Te."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-acconciatura-whole-text",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Every article of the four signed texts, against the file and its census: the clauses with no rule, the records with no verified source, the notes.",
+        "independence": "same_process",
+        "checked": [
+          "levels",
+          "parameters.seniority_increments",
+          "parameters.additional_months",
+          "parameters.accrual_rule",
+          "apprenticeship",
+          "work_rules.absence_rules",
+          "work_rules.insured_absence.maternity",
+          "work_rules.sickness_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.parental_hourly",
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+            "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+            "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+          }
+        ],
+        "findings": [
+          "Art. 40 of 2014 has the firm top up the share of the thirteenth INPS pays in the compulsory leave: 20% of those months, where the file paid them whole.",
+          "Missing: the training lengthened by suspensions of sixty days in all, the leaves out of the seniority (rehabilitation, training, personal reasons), and the days of tuberculosis out of the comporto.",
+          "Seniority, classification, thirteenth, sickness, Sunday holidays and hourly parental leave rested on a summary, an unsigned copy or an earlier renewal: each now cites the signed page. No amount changes.",
+          "The notes quoted web pages of third parties for the pay and the percentages: rewritten on the signed texts.",
+          "One illness was held to 365 days, below the 639 and 730 of a serious illness: a worker with cancer was reported past the comporto from the second year."
         ]
       }
     ]

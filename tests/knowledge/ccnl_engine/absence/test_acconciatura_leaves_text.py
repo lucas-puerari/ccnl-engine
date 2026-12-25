@@ -29,6 +29,7 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import (
     DisabilityPermitEvent,
     DisciplinaryFineEvent,
+    HourlyParentalLeaveEvent,
     InpsSicknessBase,
     InsuredPermitKind,
     LeaveHours,
@@ -115,6 +116,25 @@ def test_the_month_of_parental_leave(before: int, inps: str) -> None:
     assert _accrued(result) == _accrued(_run(month=6))
 
 
+@pytest.mark.parametrize(
+    ("days", "taken", "inps"),
+    [(2, "69.14", "43.20"), (4, "138.29", "86.39")],
+    ids=["one-day", "two-days"],
+)
+def test_the_parental_leave_by_the_half_day(days: int, taken: str, inps: str) -> None:
+    """Art. 32 (p. 19): two halves of a day are an INPS day, 53.9951 x 80%."""
+    hours = tuple(LeaveHours(date(2026, 3, 9 + n), Decimal(4)) for n in range(days))
+    leave = HourlyParentalLeaveEvent(
+        hours,
+        date(2025, 6, 1),
+        ParentalLeaveTaken(0, 0, 0),
+        Decimal(8),
+        parental_base_pay=_BASE,
+    )
+
+    assert _items(_run(leave)) == _money(abs=taken, inps=inps)
+
+
 def test_five_days_of_the_father() -> None:
     """5 x 53.9951 of INPS; forty hours come off, 340.35 and 5.38."""
     days = tuple(date(2026, 3, day) for day in range(2, 7))
@@ -166,7 +186,7 @@ def test_a_month_of_recall_to_arms() -> None:
     ("before", "worker"), [(142, {}), (67, _HALF)], ids=["full-time", "half-time"]
 )
 def test_the_hours_of_study(before: int, worker: dict[str, Any]) -> None:
-    """Eight hours to the 150th, or to the 75th, stay in the month; one more does not."""
+    """Eight hours to the 150th, or the 75th, stay in the month; one more does not."""
 
     def study(taken: int) -> StudyPermitEvent:
         return StudyPermitEvent(

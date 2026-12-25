@@ -21,7 +21,8 @@ of INPS x 1 / 0.9081:
 
 from __future__ import annotations
 
-from datetime import date
+from dataclasses import replace
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
@@ -31,7 +32,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import Apprentice, EmploymentPeriod, WorkerCategory
 from ccnl_engine.sickness.comporto.models import window_of
 from tests.integration.ccnl_engine.sickness.builders import sickness_episode
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
@@ -49,6 +50,10 @@ def _ill(last: date, *, first: date = date(2026, 3, 9), **worker: Any) -> Period
     return commercio_run(
         sickness_episode("s", first, last), month=last.month, ccnl_id=_ID, **fields
     )
+
+
+def _days(first: date, count: int) -> tuple[date, ...]:
+    return tuple(first + timedelta(days=n) for n in range(count))
 
 
 def _items(result: PeriodResult) -> dict[str, Decimal]:
@@ -134,3 +139,32 @@ def test_the_months_the_place_is_kept(months: int, days: int, serious: int) -> N
     assert window.window_months == 24
     assert (window.comporto_days, window.serious_comporto_days) == (days, serious)
     assert window.vertical_agreed_share == Decimal("0.5")
+
+
+@pytest.mark.parametrize(
+    ("facts", "ended"),
+    [
+        ({}, True),
+        ({"serious_illness": True}, False),
+        ({"excluded_comporto_days": _days(date(2025, 1, 1), 455)}, False),
+        ({"excluded_comporto_days": _days(date(2025, 1, 1), 89)}, True),
+        ({"excluded_comporto_days": _days(date(2025, 1, 1), 90)}, False),
+    ],
+    ids=["ordinary", "serious", "tuberculosis", "365-counted-plus-1", "365-counted"],
+)
+def test_an_illness_of_455_days(facts: dict[str, Any], *, ended: bool) -> None:
+    """From 1 January 2025 to 31 March 2026, five years of service at the start.
+
+    Past the 365 days, within the 730 of a serious illness; tuberculosis is out of the
+    count (art. 50, "fino a diciotto mesi").  The month accrues in every case.
+    """
+    episode = replace(
+        sickness_episode("s", date(2025, 1, 1), date(2026, 3, 31)), **facts
+    )
+    result = commercio_run(
+        episode, ccnl_id=_ID, level_code="3", category=WorkerCategory.OPERAIO
+    )
+
+    assert ("sickness_beyond_comporto" in {i.code for i in result.issues}) is ended
+    assert [m.months for m in result.extra_months] == [Decimal(3)]
+    assert amounts(result, "tfr") == [Decimal("110.76")]

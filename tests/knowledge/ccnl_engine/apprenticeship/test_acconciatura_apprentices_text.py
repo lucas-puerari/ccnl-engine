@@ -12,6 +12,11 @@ Point 7 (p. 5): never more than the net pay of a worker of the level: 1,472.00 x
 9.19%) / (1 - 5.84%) = 1,419.63.  Point 6 (p. 4): level 3, "ad esclusione degli
 impiegati che vengono inquadrati a partire dal 2° livello".
 
+Point 6-bis (pp. 4-5): the training is extended by the suspensions of "almeno 60 giorni
+di calendario", adding up those "di almeno 10 giorni consecutivi".  Point 5 (p. 4): the
+months with another firm count, with a break of twelve months at most.  Point 6 (p. 4):
+three years at most in the small and medium firms that are not artisan.
+
 Minimi of March 2026: level 3, 1,472.00; level 2, 1,552.68.
 """
 
@@ -19,10 +24,11 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
-from ccnl_engine.errors import OutOfScopeError
+from ccnl_engine.errors import MissingRequiredFactError, OutOfScopeError
 from ccnl_engine.inputs import Apprentice, EmploymentPeriod
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 
@@ -32,12 +38,12 @@ _FIRST, _TITLE = "gruppo_1", "gruppo_1_ridotto"
 _SECOND, _THIRD = "gruppo_2", "gruppo_3"
 
 
-def _pay(track: str, elapsed: int, level: str) -> Decimal:
+def _pay(track: str, elapsed: int, level: str, **facts: Any) -> Decimal:  # noqa: ANN401
     return commercio_run(
         ccnl_id="acconciatura-estetica-confartigianato",
         level_code=level,
-        employment_period=EmploymentPeriod(date(2026, 1, 1)),
-        contract_type=Apprentice(months_elapsed=elapsed, track=track),
+        employment_period=EmploymentPeriod(facts.pop("hired", date(2026, 1, 1))),
+        contract_type=Apprentice(months_elapsed=elapsed, track=track, **facts),
     ).period_gross
 
 
@@ -80,3 +86,63 @@ def test_the_level_a_group_leads_to(track: str, level: str) -> None:
     """The run stops at the other level."""
     with pytest.raises(OutOfScopeError):
         _pay(track, 0, level)
+
+
+@pytest.mark.parametrize(
+    ("suspensions", "pay"),
+    [
+        ((), "1472.00"),
+        ((59,), "1472.00"),
+        ((60,), "1419.63"),
+        ((20, 20, 20), "1419.63"),
+        ((20, 20, 19), "1472.00"),
+        ((51, 9), "1472.00"),
+    ],
+    ids=["none", "59", "60", "three-periods", "three-short", "one-of-nine"],
+)
+def test_the_suspensions_of_sixty_days(suspensions: tuple[int, ...], pay: str) -> None:
+    """Eighteen months end on 28 February 2026: March is of the third half-year or not.
+
+    Hired from the benefit of unemployment, the cap of the training does not go on.
+    """
+    paid = _pay(
+        _SECOND,
+        18,
+        "3",
+        hired=date(2024, 9, 1),
+        suspension_days=suspensions,
+        hired_on_unemployment_benefit=True,
+    )
+
+    assert paid == Decimal(pay)
+
+
+def test_the_end_of_the_months_asks_for_the_suspensions() -> None:
+    """The run does not guess that there was none."""
+    with pytest.raises(MissingRequiredFactError):
+        _pay(_SECOND, 18, "3", hired=date(2024, 9, 1))
+
+
+@pytest.mark.parametrize(
+    ("track", "elapsed", "end", "pay"),
+    [
+        (_FIRST, 20, date(2029, 6, 30), "1148.16"),
+        (_FIRST, 60, date(2026, 2, 28), "1472.00"),
+        (_FIRST, 36, date(2026, 2, 28), "1472.00"),
+        (_FIRST, 35, date(2026, 3, 31), "1251.20"),
+    ],
+    ids=["served-elsewhere", "ended-early", "three-years", "last-month-of-three-years"],
+)
+def test_the_end_of_the_training_the_caller_states(
+    track: str, elapsed: int, end: date, pay: str
+) -> None:
+    """The months served elsewhere set the half-year; the date ends the training."""
+    paid = _pay(
+        track,
+        elapsed,
+        "3",
+        training_ends_on=end,
+        hired_on_unemployment_benefit=True,
+    )
+
+    assert paid == Decimal(pay)

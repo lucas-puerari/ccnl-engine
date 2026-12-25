@@ -102,7 +102,7 @@ def test_the_first_month(day: int, accrued: set[str]) -> None:
 
 
 def test_the_permits_of_a_part_time() -> None:
-    """Art. 20 (pp. 28-29): the hours by the ratio, the days of ferie whole."""
+    """Art. 20 (p. 26): the hours by the ratio, the days of ferie whole."""
     half = WeeklyHours(Decimal(20))
     result = _march(weekly_hours=half, full_time_weekly_hours=WeeklyHours(Decimal(40)))
 

@@ -36,7 +36,9 @@ _OPERAIO = WorkerCategory.OPERAIO
 _DISMISSAL, _RESIGNATION = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 
 
-@pytest.mark.parametrize(("level", "days"), [("1", 20), ("2", 20), ("3", 20), ("4", 15)])
+@pytest.mark.parametrize(
+    ("level", "days"), [("1", 20), ("2", 20), ("3", 20), ("4", 15)]
+)
 def test_the_length_of_the_notice(level: str, days: int) -> None:
     """The same after one year and after eleven, whoever ends the employment."""
     for cause in (_DISMISSAL, _RESIGNATION):
