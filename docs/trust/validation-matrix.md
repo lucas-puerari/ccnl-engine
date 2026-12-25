@@ -59,6 +59,7 @@ output, or list what it still misses at each level in
 | `pulizia-artigianato-confartigianato` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 | `studi-professionali-confprofessioni` | 3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 | `terziario-confesercenti` | IV | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tfr | employee_contributions, employer_contributions, tax, net | base_salary, gross, employer_cost |
+| `turismo-federalberghi-alberghi-minori` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | base_salary, gross, employee_contributions, employer_contributions, tax, net, tfr, employer_cost | — |
 | `turismo-federalberghi` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | tfr | employee_contributions, employer_contributions, tax, net | base_salary, gross, employer_cost |
 | `turismo-federalberghi` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
 
@@ -111,8 +112,9 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `pulizia-artigianato-confartigianato` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `studi-professionali-confprofessioni` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `turismo-federalberghi` | independent | explained | explained | explained | explained | explained | independent | explained |
+| `turismo-federalberghi-alberghi-minori` | explained | explained | explained | explained | explained | explained | explained | explained |
 
-Totals with an independent match: 59 of 152; net 4 of 19; employer cost 1 of 19.
+Totals with an independent match: 59 of 160; net 4 of 20; employer cost 1 of 20.
 
 What the output of the provider does not prove, and the text that does:
 
@@ -129,6 +131,15 @@ What the output of the provider does not prove, and the text that does:
 | `pulizia-artigianato-confartigianato` | INPS minimum base in a month not paid in full: the program was run on a full month only; the engine counts the minimum on the days paid, which is our reading | 58,13 EUR a day: INPS circ. 6 of 30 January 2026, p. 3; a full month, 26 days, is 1.511,38 EUR: INAIL circ. 25 of 28 May 2026, p. 9; the days paid: same circular, p. 7; six days a week: UniEMENS technical document 4.33 of 29 September 2026, pp. 55-56 |
 | `pulizia-artigianato-confartigianato` | INAIL premium: neither side computes it | none: the rate is a fact of the employer's INAIL position, and the engine asks for it |
 | `pulizia-artigianato-confartigianato` | employer cost as a total of the program: the 1,895.69 is our sum of its gross, INPS and TFR | what the sum leaves out: FSBA, regulation of 11 September 2024, art. 3; EBNA, accord of 17 December 2021, pp. 2-3; SAN.ARTI., regulation, art. 7 |
+| `turismo-federalberghi-alberghi-minori` | pay since October 2015: the table of the program stops there, so the increases of April 2016, July 2024 and June 2025 are proved by the signed tables alone | level 5: 1.447,07 in the renewal of 18 January 2014, art. 152 c. 2, PDF p. 18; 1.513,73 and 1.551,24 in the agreement of 5 July 2024, art. 152 c. 2, PDF p. 43 |
+| `turismo-federalberghi-alberghi-minori` | levels other than 5, not run | ten levels in the same two tables, PDF p. 18 and p. 43, read by a second model on the page images |
+| `turismo-federalberghi-alberghi-minori` | cook, waiter and barman of level 5: the reduced pay is not theirs, so they take the file of the other hotels | agreement of 5 July 2024, art. 152 c. 2, PDF p. 43 |
+| `turismo-federalberghi-alberghi-minori` | seniority increments: the worker of the case has none | six, one every three years, with the amounts by level: art. 158 of the CCNL of 20 February 2010, PDF pp. 140-141 |
+| `turismo-federalberghi-alberghi-minori` | overtime, holidays, absences, sickness, extra months and the end of the employment, not run | the clauses of the census, each with a test on amounts worked out by hand; no other program computed them |
+| `turismo-federalberghi-alberghi-minori` | INAIL premium: neither side computes it | none: the rate is a fact of the employer's INAIL position, and the engine asks for it |
+| `turismo-federalberghi-alberghi-minori` | employer cost as a total of the program: the 1,973.46 is our sum of its gross, INPS and TFR | what the sum leaves out: nothing in this case, since the employer pays no fund and no INAIL is on either side |
+| `turismo-federalberghi-alberghi-minori` | a part-timer hired or leaving inside the month, below the INPS minimum: the amounts are shown and not released for payment, since the hours of the minimum have two counts. Levels 6 and 7, and 6s when the employer pays the two funds | INPS circ. 6/2026 par. 1 and D.Lgs. 81/2015 art. 11 c. 1: neither says how the hours of a part month are counted |
+| `turismo-federalberghi-alberghi-minori` | a sickness of up to three days, below the INPS minimum: the amounts are shown and not released for payment, since nobody pays some of those days. Levels 6s, 6 and 7, and 5 when the employer pays the two funds | INPS circ. 6/2026 par. 1 and D.L. 463/1983 art. 7 c. 1: neither says how a day of sickness paid by nobody is counted |
 
 <!-- validation-summary:end -->
 
@@ -166,6 +177,7 @@ What the output of the provider does not prove, and the text that does:
 | `sanita-aran` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked) | — | — | match | 2026-12-25 | 2027-01-31 |
 | `studi-professionali-confprofessioni` | production | payslip generated on fictitious data, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of December, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-25 | 2027-04-30 |
 | `terziario-confesercenti` | reviewed | payslip generated on fictitious data, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount above 15, tranche of November, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (provider output), employer_contributions (provider output), employer_cost (hand oracle), gross (hand oracle), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-25 | 2027-03-31 |
+| `turismo-federalberghi-alberghi-minori` | production | payslip generated on fictitious data, validation packet | — | — | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance | 2026-12-25 | 2027-04-30 |
 | `turismo-federalberghi` | production | payslip or official example, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of May, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-25 | 2027-04-30 |
 
-31 CCNLs listed; 0 without any evidence.
+32 CCNLs listed; 0 without any evidence.
