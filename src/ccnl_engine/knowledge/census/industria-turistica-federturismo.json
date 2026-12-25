@@ -579,7 +579,8 @@
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_monthly_minimum_of_the_commission_staff[imprese_viaggi_turismo-1000-expected0]",
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_monthly_minimum_of_the_commission_staff[agenzie_viaggio_minori-1000-expected1]",
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_monthly_minimum_of_the_commission_staff[imprese_viaggi_turismo-1300-expected2]",
-        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_a_hotel_has_no_such_minimum"
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_a_hotel_has_no_such_minimum",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_days_inail_alone_pays_do_not_count_for_the_minimum"
       ],
       "remediation": "The engine pays the monthly minimum; the average over the longer period the parties choose, up to a year, is settled by the employer at its end. Recheck the linked tests against art. 204 (2016 text, PDF p. 177) when the text changes"
     },

@@ -34,6 +34,7 @@ from ccnl_engine.event.facade import (
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.sickness.cure.rules import cure_terms
 from ccnl_engine.sickness.day.rules import SickDayKind
+from ccnl_engine.sickness.handlers import _span as episode_span
 from ccnl_engine.sickness.history import SicknessHistory
 from ccnl_engine.sickness.pay.handlers import episode_pay
 from ccnl_engine.sickness.services import sickness_terms
@@ -48,6 +49,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.sickness.base.inputs import InpsSicknessBase
     from ccnl_engine.sickness.day.rules import SickDaySegment
+    from ccnl_engine.sickness.pay.handlers import EpisodePay
     from ccnl_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["days_without_commissions"]
@@ -84,6 +86,17 @@ def _holds(segment: SickDaySegment, *, excluded: bool, base: Decimal | None) -> 
     return segment.ccnl_rate is None and segment.worker_rate > segment.inps_rate
 
 
+def _unheld(pay: EpisodePay, *, excluded: bool) -> Iterator[date]:
+    """Yield the days of an episode whose pay holds no commissions.
+
+    Yields:
+        Those of the segments without them (:func:`_holds`).
+    """
+    for segment in pay.segments:
+        if not _holds(segment, excluded=excluded, base=pay.inps_base):
+            yield from _span(segment.first, segment.last)
+
+
 def _sick_days(
     episodes: tuple[SicknessEpisode, ...], terms: SicknessTerms
 ) -> Iterator[date]:
@@ -94,14 +107,16 @@ def _sick_days(
     """
     for episode in episodes:
         own = cure_terms(terms, episode)
-        span = None if own.employed is None else episode.within(*own.employed)
-        pay = None if span is None else episode_pay(episode, span, own)
-        if span is None or pay is None or own.rules is None:
-            continue
-        excluded = own.rules.ccnl.apprentices_excluded and own.apprentice
-        for segment in pay.segments:
-            if not _holds(segment, excluded=excluded, base=pay.inps_base):
-                yield from _span(segment.first, segment.last)
+        span = episode_span(episode, own)
+        pay = episode_pay(episode, span, own)
+        rules = own.rules
+        yield from (
+            ()
+            if pay is None or rules is None
+            else _unheld(
+                pay, excluded=rules.ccnl.apprentices_excluded and own.apprentice
+            )
+        )
         history = SicknessHistory(terms.history.with_episode(episode.through(span[1])))
         terms = replace(terms, history=history)
 
@@ -136,15 +151,14 @@ def _maternity_days(event: MaternityLeaveEvent, terms: InsuredTerms) -> Iterator
     """Yield the days of a maternity leave INPS pays alone and without a base.
 
     Yields:
-        The days past the last period the CCNL tops up.
+        The days past the period the CCNL tops up: those with a minimum of the
+        commissions have one.
     """
     if _computable(event.maternity_base_pay, terms):
         return
     since = counted_from(event)
     rules, _ = top_up_of_category(terms.rules, terms.category, since, event.started_on)
     end = None if rules is None else rules.integration_end(since)
-    if rules is not None and end is not None and rules.next_integration_rate:
-        end = rules.next_integration_end(end)
     for day in _span(event.started_on, event.ended_on):
         if end is None or day > end:
             yield day

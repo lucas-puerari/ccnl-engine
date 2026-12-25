@@ -3798,7 +3798,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "235e5340363a37214ddbb25bebd08cfb84ea64d3c0dc27668ae59c19663c4f1c",
+      "source_hash": "9501d638cf3c5ec7b855472fc2863eb12c293e62a68ba97397469d9b3f5f5541",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/industria-turistica-federturismo.json.gz",

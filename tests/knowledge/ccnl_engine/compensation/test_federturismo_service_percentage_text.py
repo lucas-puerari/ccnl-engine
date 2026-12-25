@@ -30,6 +30,13 @@ Travel firms, by commission:
   "nei dodici mesi precedenti": 1,656.59 + 300.00.  Art. 193, p. 173: the
   overtime on the "media dell'ultimo semestre solare": (1,686.59 + 172.00) / 172
   x 10 x 130% = 140.47.
+- Art. 148, pp. 144-145: the TFR "in base a quanto stabilito dalla legge 29 maggio
+  1982 n. 297", art. 2120 c. 3 c.c.: five days of sickness hold 500 x 5 / 26 =
+  96.15 of the average commissions, a month 500.00.
+- Art. 124, p. 129: hurt on 31 August, 60% of three days, then INAIL alone.  The
+  three days count for the minimum, 500 x 3 / 26 = 57.69: 770.92 - 57.69 =
+  713.23 are due, of which 500 x 23 / 26 = 442.31 out of the TFR base, which
+  holds the average of those days.
 """
 
 from __future__ import annotations
@@ -45,9 +52,12 @@ from ccnl_engine.events import (
     BonusEvent,
     LeaveBucket,
     LeaveTakenEvent,
+    MaternityLeaveEvent,
     NightShiftEvent,
     OvertimeEvent,
+    SicknessEpisode,
     WorkEvent,
+    WorkInjuryEvent,
 )
 from ccnl_engine.inputs import CommissionFacts
 from tests.knowledge.ccnl_engine.federturismo_cases import amount, items, run
@@ -161,3 +171,54 @@ def test_the_overtime_hour_holds_the_average_of_the_half_year() -> None:
         facts={"commission": CommissionFacts(half_year_average=Decimal(172))},
     )
     assert amount(result, "_evt0") == Decimal("140.47")
+
+
+def _tfr_base(average: str, event: WorkEvent, fixed: str = "1800") -> Decimal:
+    result = run(
+        9,
+        _TRAVEL,
+        events=(event,),
+        facts={
+            "commission": CommissionFacts(
+                fixed_part=Decimal(fixed), twelve_month_average=Decimal(average)
+            )
+        },
+    )
+    (decision,) = (d for d in result.decisions if d.capability == "tfr")
+    return Decimal(str(decision.inputs["base"]))
+
+
+@pytest.mark.parametrize(
+    ("event", "more"),
+    [
+        (SicknessEpisode("a", date(2026, 9, 7), date(2026, 9, 11)), "96.15"),
+        (SicknessEpisode("a", date(2026, 9, 1), date(2026, 9, 30)), "500.00"),
+        (MaternityLeaveEvent(date(2026, 9, 7), date(2026, 9, 11)), "96.15"),
+        (WorkInjuryEvent(date(2026, 8, 31), date(2026, 9, 30)), "500.00"),
+    ],
+    ids=["sickness-week", "sickness-month", "maternity-week", "injury-month"],
+)
+def test_the_days_away_hold_the_average_in_the_tfr(event: WorkEvent, more: str) -> None:
+    """Of a fixed part over the minimum."""
+    assert _tfr_base("0", event) == Decimal(1800)
+    assert _tfr_base("500", event) - _tfr_base("0", event) == Decimal(more)
+
+
+def test_the_days_inail_alone_pays_do_not_count_for_the_minimum() -> None:
+    """713.23 instead of 270.92; the base is the minimum, 1,770.92."""
+    injury = WorkInjuryEvent(date(2026, 8, 31), date(2026, 9, 30))
+    result = run(
+        9,
+        _TRAVEL,
+        events=(injury,),
+        facts={
+            "commission": CommissionFacts(
+                fixed_part=Decimal(1000), twelve_month_average=Decimal(500)
+            )
+        },
+    )
+    assert sorted(items(result, "guarantee").values()) == [
+        Decimal("270.92"),
+        Decimal("442.31"),
+    ]
+    assert _tfr_base("500", injury, "1000") == Decimal("1770.92")
