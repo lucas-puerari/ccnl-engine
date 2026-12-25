@@ -57,46 +57,61 @@ class _Work:
 
 #: The work, then what is taken off and paid back by the day of the injury.
 _CASES = {
-    "fipe": (_Work(_FIPE, "3"), "84.72 50.83", "42.36 25.42", "0 0"),
-    "ristorazione": (
+    "pubblici-esercizi-fipe-angem": (
+        _Work(_FIPE, "3"),
+        "84.72 50.83",
+        "42.36 25.42",
+        "0 0",
+    ),
+    "pubblici-esercizi-fipe-angem-ristorazione-collettiva": (
         _Work("pubblici-esercizi-fipe-angem-ristorazione-collettiva", "3"),
         "82.71 49.63",
         "41.35 24.81",
         "0 0",
     ),
-    "turismo": (
+    "turismo-federalberghi": (
         _Work("turismo-federalberghi", "4"),
         "81.31 48.79",
         "40.66 24.40",
         "0 0",
     ),
-    "federturismo": (_Work(_FEDERTURISMO, "C1"), "86.68 52.01", "43.34 26.00", "0 0"),
-    "federturismo-travel": (
+    "industria-turistica-federturismo": (
+        _Work(_FEDERTURISMO, "C1"),
+        "86.68 52.01",
+        "43.34 26.00",
+        "0 0",
+    ),
+    "industria-turistica-federturismo-travel": (
         _Work(_FEDERTURISMO, "C1", subsector="imprese_viaggi_turismo"),
         "84.23 50.54",
         "42.12 25.27",
         "0 0",
     ),
-    "commercio": (_Work(_COMMERCIO, "5"), "78.39 47.03", "39.20 23.52", "0 0"),
-    "commercio-apprentice": (
+    "commercio-confcommercio": (
+        _Work(_COMMERCIO, "5"),
+        "78.39 47.03",
+        "39.20 23.52",
+        "0 0",
+    ),
+    "commercio-confcommercio-apprentice": (
         _Work(_COMMERCIO, "5", Apprentice(6)),
         "66.23 39.74",
         "33.11 19.87",
         "0 0",
     ),
-    "studi": (
+    "studi-professionali-confprofessioni": (
         _Work("studi-professionali-confprofessioni", "3S"),
         "81.51 48.91",
         "40.76 24.46",
         "0 0",
     ),
-    "autoscuole-probation": (
+    "autoscuole-unasca-probation": (
         _Work("autoscuole-unasca", "1", period=_PROBATION),
         "69.48 41.69",
         "34.73 20.84",
         "0 0",
     ),
-    "ance-impiegati-probation": (
+    "edilizia-ance-impiegati-probation": (
         _Work(
             "edilizia-ance-impiegati",
             "7",
@@ -168,7 +183,7 @@ def test_the_indemnified_days_keep_their_deduction() -> None:
     The four days from Sunday to Wednesday are three of the quota, 127.08, and
     INAIL and FIPE bring them to it.
     """
-    items = _injured(_CASES["fipe"][0], date(2026, 6, 10), date(2026, 6, 17))
+    items = _injured(_CASES[_FIPE][0], date(2026, 6, 10), date(2026, 6, 17))
     assert items == {
         "abs": Decimal("127.08"),
         "inail": Decimal("119.53"),
@@ -181,7 +196,7 @@ def test_a_holiday_on_a_day_off_keeps_its_own_rule() -> None:
 
     Two days of 42.36 off, 60% back and the rest as holidays: nothing lost.
     """
-    items = _injured(_CASES["fipe"][0], date(2026, 12, 23), date(2026, 12, 26))
+    items = _injured(_CASES[_FIPE][0], date(2026, 12, 23), date(2026, 12, 26))
     assert items == {
         "abs": Decimal("84.72"),
         "crnz": Decimal("50.83"),

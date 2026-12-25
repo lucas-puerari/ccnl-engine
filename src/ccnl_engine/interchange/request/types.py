@@ -9,6 +9,7 @@ from ccnl_engine.absence.insured.hours.inputs import LeaveHours
 from ccnl_engine.absence.insured.inputs import MaternityVariablePay
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveTaken
 from ccnl_engine.absence.insured.permit.inputs import InsuredPermitKind
+from ccnl_engine.absence.insured.weather.inputs import WeatherStopDay
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.balance.serializers import STATE_TYPES
 from ccnl_engine.calendar.inputs import CalendarOverride, CalendarOverrideReason
@@ -29,8 +30,8 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount, InailCoverag
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.change.inputs import EmploymentChange
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     PublicEndOfService,
     WeeklyHours,
     WorkPattern,
@@ -138,6 +139,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             CompetenceYearPlan,
             CollectiveDismissal,
             ContributableHours,
+            LevelHours,
             ContributionHistory,
             CurrentYearTaxFacts,
             DamageClaim,
@@ -195,6 +197,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             PersonalWithholding,
             PersonalWithholdingKind,
             LeaveHours,
+            WeatherStopDay,
             PeriodFacts,
             CommissionFacts,
             PeriodId,

@@ -427,9 +427,9 @@
       "calculation": "src/ccnl_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[ance-impiegati-probation-monday]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[ance-impiegati-probation-tuesday]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[ance-impiegati-probation-wednesday]"
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[edilizia-ance-impiegati-probation-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[edilizia-ance-impiegati-probation-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[edilizia-ance-impiegati-probation-wednesday]"
       ],
       "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     },

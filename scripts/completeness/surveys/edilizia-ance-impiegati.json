@@ -299,6 +299,17 @@
       ]
     },
     {
+      "id": "injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 67 TRATTAMENTO IN CASO DI INFORTUNIO O DI MALATTIA PROFESSIONALE",
+      "text": 5,
+      "page": 52,
+      "quote": "Il trattamento economico contrattuale sopra stabilito sarà assicurato dall’impresa sotto forma di integrazione di\nquanto spettante al lavoratore a titolo di indennità temporanea a carico dell’INAIL.",
+      "requirement_ids": [
+        "injury_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "marriage_leave",
       "variant": "all",
       "clause": "Art. 68 CONGEDO MATRIMONIALE",

@@ -474,6 +474,17 @@
     },
     {
       "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 23 D c. 1",
+      "text": 0,
+      "page": 25,
+      "quote": "corresponsione dell'intera retribuzione globale mensile per 3 mesi",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "tbc_exclusion",
       "clause": "Art. 23 A c. 8",
       "text": 0,
@@ -657,6 +668,17 @@
       "quote": "Il trattamento sopra stabilito non si cumula con le indennità",
       "requirement_ids": [
         "workplace_injury_integration"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 23 D",
+      "text": 0,
+      "page": 25,
+      "quote": "Il trattamento sopra stabilito non si cumula con le indennità",
+      "requirement_ids": [
+        "workplace_injury_waiting_days_vertical"
       ]
     },
     {

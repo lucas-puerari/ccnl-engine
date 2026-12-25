@@ -127,6 +127,17 @@
       "quote": "pari al sessanta per cento della normale"
     },
     {
+      "id": "work_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 170 comma 3",
+      "requirement_ids": [
+        "work_injury_waiting_days_vertical"
+      ],
+      "text": 0,
+      "page": 149,
+      "quote": "pari al sessanta per cento della normale"
+    },
+    {
       "id": "health_funds",
       "variant": "historical_quas_quadro",
       "clause": "Art. 144",
@@ -1533,6 +1544,17 @@
       "text": 0,
       "page": 184,
       "quote": "in misura ridotta. il datore di lavoro non è tenu10 ad integrare la ptlCt"
+    },
+    {
+      "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 228 comma 5",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ],
+      "text": 0,
+      "page": 184,
+      "quote": "eccedente i detti tre giomi l'intero periodo di carenza sarà a carico del datore di lavoro"
     },
     {
       "id": "sickness",
