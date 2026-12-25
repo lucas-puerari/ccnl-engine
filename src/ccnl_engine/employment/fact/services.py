@@ -52,7 +52,7 @@ from ccnl_engine.employment.fact.entry_clause.rules import entry_clause_issue
 from ccnl_engine.employment.fact.passage.rules import passage_issues
 from ccnl_engine.employment.fact.pay_table.rules import pay_table_issue
 from ccnl_engine.employment.fact.premium import premium_issue
-from ccnl_engine.employment.fact.province import province_issues
+from ccnl_engine.employment.fact.province import province_issues, provincial_issue
 from ccnl_engine.employment.fact.reflection.services import reflected_issues
 from ccnl_engine.employment.fact.roles import (
     ROLES_FACT,
@@ -85,7 +85,6 @@ __all__ = [
     "level_start_issue",
     "no_pay_issue",
     "premium_issue",
-    "provincial_issue",
     "roles_issue",
     "sector_issue",
     "subsector_issues",
@@ -93,7 +92,6 @@ __all__ = [
 
 FULL_TIME_FACT = "full_time_weekly_hours"
 NO_PAY_FACT = "no_pay_due"
-PROVINCIAL_FACT = "provincial_pay_element"
 LEVEL_START_FACT = "level_started_on"
 
 
@@ -226,31 +224,6 @@ def full_time_issue(ctx: RunContext) -> CalculationIssue | None:
         ),
         status=CalculationStatus.INCOMPLETE,
         fact=FULL_TIME_FACT,
-    )
-
-
-def provincial_issue(ctx: RunContext) -> CalculationIssue | None:
-    """Return the missing-fact issue of a national element left out.
-
-    Returns:
-        An incomplete issue naming ``provincial_pay_element`` when the level
-        has an element a provincial one replaces and the employer does not
-        say whether one is in force, else ``None``.
-    """
-    unknown = ctx.contract.provincial_unknown
-    if not unknown:
-        return None
-    return CalculationIssue(
-        code="provincial_pay_element_unknown",
-        capability="base_salary",
-        message=(
-            f"the level pays {', '.join(unknown)} only where no provincial "
-            "element replaces it, and the employer does not say whether one "
-            "is in force: the amounts shown leave it out; state "
-            "EmployerProfile.provincial_pay_element"
-        ),
-        status=CalculationStatus.INCOMPLETE,
-        fact=PROVINCIAL_FACT,
     )
 
 

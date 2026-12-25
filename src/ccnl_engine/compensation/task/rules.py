@@ -48,7 +48,8 @@ def defaulted_tasks(
     Returns:
         Those the CCNL makes part of the full-time contract
         (``full_time_default``) and the caller does not name; none of a part
-        time.
+        time.  Hours not stated, or without their full time, are a full time,
+        as they are for the pay of the month.
     """
     hours, full = request.weekly_hours, request.full_time_weekly_hours
     if hours is not None and full is not None and hours.value < full.value:

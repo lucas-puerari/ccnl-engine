@@ -20,6 +20,8 @@ is 1,511: the contribution stays on the pay.
   24.05 and 5.66.
 - A3 ill from 2 to 20 March, seventeen days of 53.0508 at 65%: 1,379.32 -
   901.86 + 586.21 = 1,063.67: 18.08 and 4.25.
+- B4 ill on the same days on the INPS indemnity alone, which is not in the base:
+  1,370.02 - 17 x 52.6931 = 474.24: 1.90 each; ill the whole month, nothing.
 - A3 dismissed on 31 March: three twelfths of the 13th and the two installments
   of the one-off still due, 1,379.32 + 344.83 + 1,000.00 = 2,724.15: 46.31 and
   10.90, the TFR out of it.
@@ -104,6 +106,33 @@ def test_the_contribution_follows_the_pay_in_the_inps_base(
     )
 
     assert _shares(result) == shares
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "shares"), [(2, 20, ["1.90", "1.90"]), (1, 31, [])]
+)
+def test_the_indemnity_of_inps_is_not_in_the_base(
+    first: int, last: int, shares: list[str]
+) -> None:
+    """A profile B has the INPS indemnity alone (art. 108 c. 2)."""
+    ill = SicknessEpisode("s", date(2026, 3, first), date(2026, 3, last))
+    result = commercio_run(
+        ill, ccnl_id=_ID, level_code="B4", category=_OPERAIO, employer=_EMPLOYER
+    )
+
+    assert _shares(result) == shares
+
+
+def test_the_base_is_the_pay_where_inps_takes_the_minimum() -> None:
+    """INPS on 1,511.00, the contribution on 1,379.32 (art. 6 c. 6)."""
+    result = commercio_run(
+        ccnl_id=_ID, level_code="A3", category=_OPERAIO, employer=_EMPLOYER
+    )
+    (inps,) = [d.inputs for d in result.decisions if d.capability == "inps_employee"]
+
+    assert inps["actual_base"] == Decimal("1379.32")
+    assert inps["base"] == Decimal("1511.00")
+    assert _shares(result) == ["23.45", "5.52"]
 
 
 def test_the_thirteenth_owes_the_contribution_and_not_the_health_fund() -> None:
