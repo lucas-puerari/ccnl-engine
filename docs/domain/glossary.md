@@ -458,7 +458,7 @@ a directory uses it.
 `domestic`, `element`, `eligibility`, `enam`, `enrolment`, `entitlement`,
 `extraction`, `fact`, `fis`, `fixed_term`, `foreign`, `gap`, `headcount`,
 `health`, `hourly`, `indemnity`, `individual`, `input`, `insured`,
-`integration`, `issue`, `jurisdiction`, `ladder`, `lifecycle`, `line`,
+`insured_group`, `integration`, `issue`, `jurisdiction`, `ladder`, `lifecycle`, `line`,
 `liquidation`, `metadata`, `minimum`, `minimum_base`, `month`, `naspi`,
 `net`, `obligation`, `opening`, `other_employment`, `other_income`,
 `override`, `overtime`, `pay`, `payment`, `payslip`, `permit`,
