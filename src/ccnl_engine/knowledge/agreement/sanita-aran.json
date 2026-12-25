@@ -5100,7 +5100,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
     "verification_status": "unverified",
-    "source_hash": "b5e20510c916f6e5c9d88049672e136168745a620eecaa5605c50b7617c2ed71",
+    "source_hash": "910a6b5b91fb7debeb1e19e9d8c0676325a3a55f01954499fac393c4801f844a",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6019,7 +6019,7 @@
             "section": "Art. 59 c. 4 (retribuzione oraria); art. 57 cc. 1-2",
             "quote": "La retribuzione oraria si ottiene dividendo le corrispondenti retribuzioni mensili di cui al comma 2 per 156."
           },
-          "transformation": "An hour without pay is the monthly pay over 156. No clause stops the hours of a date at the day (art. 59 c. 3, over 26): that they do is our reading, the one more favourable to the worker. A nurse, 2,298.21 a month, March 2026: 14.73 for one hour, 44.20 for three, 88.39 for a day of 7 hours and 12 minutes, the 1/26; 106.07 with each hour whatever the day costs, the other reading. A strike shorter than the day has its own clause, art. 57 c. 1 (p. 84): 'la trattenuta per ogni ora', so each hour of it has its price and the day is no limit. A strike of the whole day is stated in working days.",
+          "transformation": "An hour without pay is the monthly pay over 156. No clause stops the hours of a date at the day (art. 59 c. 3, over 26): that they do is our reading, the one more favourable to the worker. A nurse, 2,298.21 a month, March 2026: 14.73 for one hour, 44.20 for three, 88.39 for a day of 7 hours and 12 minutes, the 1/26; 106.07 with each hour whatever the day costs, the other reading; for a professionista without a role, 2,174.27 a month, 83.63 and 100.35. A strike shorter than the day has its own clause, art. 57 c. 1 (p. 84): 'la trattenuta per ogni ora', so each hour of it has its price and the day is no limit. A strike of the whole day is stated in working days.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",

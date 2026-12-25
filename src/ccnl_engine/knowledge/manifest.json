@@ -1904,7 +1904,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "b5e20510c916f6e5c9d88049672e136168745a620eecaa5605c50b7617c2ed71",
+      "source_hash": "910a6b5b91fb7debeb1e19e9d8c0676325a3a55f01954499fac393c4801f844a",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-aran.json.gz"
