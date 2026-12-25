@@ -359,6 +359,7 @@ def test_the_complete_ccnls() -> None:
         "autoscuole-unasca",
         "aziende-termali-federterme",
         "commercio-confcommercio",
+        "comunicazione-artigianato-confartigianato",
         "cooperative-sociali",
         "dmo-federdistribuzione",
         "edilizia-ance-impiegati",

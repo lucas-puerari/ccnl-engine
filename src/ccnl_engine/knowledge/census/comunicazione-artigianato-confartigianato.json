@@ -779,7 +779,8 @@
         "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_one_month_at_thirty_per_cent[august-operaio]",
         "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_the_day_after_the_month_no_one_pays",
         "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_the_increments_are_left_out_of_the_thirty_per_cent",
-        "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_the_month_has_no_effect_on_the_rest"
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_the_month_has_no_effect_on_the_rest",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_violence_text.py::test_the_month_in_which_the_ninety_days_end"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -974,6 +975,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_comunicazione_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
+    },
+    {
+      "id": "part_time_elastic_added_hours",
+      "institute": "part_time",
+      "variant": "elastic_added_hours",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 39"
+      },
+      "discriminant": "elastic_added_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands[11]",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_hours_of_a_part_timer[elastica_aumento-115.00]"
+      ],
+      "remediation": "Recheck art. 39 at the next renewal: it prints no premium for the hours added, which take the 10% of the supplementary work by a declared reading."
     },
     {
       "id": "part_time_elastic_eight_percent",
@@ -1682,7 +1700,8 @@
       "calculation": "src/ccnl_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_injury_is_topped_up_to_the_whole_pay[impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_injury_is_topped_up_to_the_whole_pay[impiegato-after-the-probation]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_injury_is_topped_up_to_the_whole_pay[impiegato-in-the-probation]",
         "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_the_eighth_month_of_an_injury[impiegato-ten-years]",
         "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_the_eighth_month_of_an_injury[impiegato]"
       ],
@@ -1701,7 +1720,7 @@
       "calculation": "src/ccnl_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_injury_is_topped_up_to_the_whole_pay[operaio]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_injury_is_topped_up_to_the_whole_pay[operaio-after-the-probation]",
         "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_the_eighth_month_of_an_injury[operaio]"
       ],
       "remediation": "Recheck at the next renewal."

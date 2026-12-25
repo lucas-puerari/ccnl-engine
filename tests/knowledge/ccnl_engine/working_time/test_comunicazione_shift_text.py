@@ -89,10 +89,14 @@ def test_every_hour_of_a_week_of_36(week: int, paid: str) -> None:
     [
         (OvertimeKind.SUPPLEMENTARY, "115.00"),
         (OvertimeKind.ELASTIC_PLACEMENT, "8.36"),
+        (OvertimeKind.ELASTIC_INCREASE, "115.00"),
     ],
 )
 def test_the_hours_of_a_part_timer(kind: OvertimeKind, paid: str) -> None:
-    """Ten hours: 10 x 10.4541 x 1.10, and 8% of hours already in the pay."""
+    """Ten hours: 10 x 10.4541 x 1.10, and 8% of hours already in the pay.
+
+    Art. 39 prints no premium for the hours a clause adds: the 10% again.
+    """
     result = commercio_run(
         OvertimeEvent(_DAY, hours=Decimal(10), kind=kind),
         ccnl_id=_CCNL,

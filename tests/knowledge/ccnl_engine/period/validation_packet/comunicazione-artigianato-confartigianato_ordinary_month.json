@@ -1,0 +1,215 @@
+{
+  "_description": "comunicazione-artigianato-confartigianato level 4, 2026: Ordinary month, full time, the month of the hire, compared with an independent payroll program on synthetic data.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/comunicazione-artigianato-confartigianato/4-2026-03-own-inps-row",
+    "kind": "provider_output",
+    "sha256": "b1bf76f7e7878879e8fc8c08d2951b96b3df9e50f2f99736d190b7a1d4ad9f04"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 19 ('Comunicazione (aziende artigiane)', CNEL G016), level 4, hired on 1 March; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-25",
+    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from ccnl-engine. No amount of pay and no rate was entered by us: the 1808.56 is its row of 1 March 2026 (element 5), and INPS is its row 1044, 'Artigiani, Operai' (worker 9.19%, employer 26.93%, dated 2019), chosen by content and not changed. Its divisors, 26 and 173, and its 13 payments a year are its own. The hours of the calendar, 8 a day on five days, are facts of the case.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "comunicazione-artigianato-confartigianato",
+    "level_code": "4",
+    "year": 2026,
+    "month": 3,
+    "headcount": 10,
+    "contract_type": "permanent",
+    "category": "operaio",
+    "hired_on": "2026-03-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 0,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "ebna",
+      "sanarti"
+    ],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1808.56",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 1808.56 a month, the row of its own pay table of 1 March 2026 (contract detail 19, level 4, element 5), read in its database and not entered by us; the supplementary minutes of 25 November 2024 print the same amount in the table of the artisan firms. Its rows of that date for the other seven levels are the signed ones too."
+    },
+    {
+      "output": "gross",
+      "value": "1808.56",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 1808.56, one daily line of 69.56 x 26. The worker is hired on 1 March and has no seniority increment."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "168.96",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 166.25 = 1809 x 9.19% on its own row, engine 168.96 = 1809 x 9.34%. The 2.71 is the worker's quarter of FSBA, 0.15% up to fifteen employees (FSBA regulation of 11 September 2024, art. 3), which the program does not know."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "496.71",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 487.16 = 1809 x 26.93% on its own row, engine 496.71. The 9.55 is 8.14 of FSBA, 0.45% of the same base (art. 3 of its regulation), and the 10% INPS solidarity contribution (art. 9-bis D.L. 103/1991, converted by L. 166/1991): 1.04 on the 10.42 of SAN.ARTI. and 0.37 on the 43.84 a year of the EBNA quota that pay for services. The program knows neither fund. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "93.03",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 136.15 against 93.03 (85.03 of IRPEF + 8.00 of substitute tax). Three causes. (1) -0.84, the 2.71 of FSBA out of the taxable pay and of the income of the year. (2) -50.28, the 160.00 of the renewal of 18 November 2024 (1808.56 less the 1648.56 in force before it), out of the IRPEF base and of the income of the year, and (3) +8.00, the 5% on it (L. 199/2025 art. 1 c. 7), due with 30,000 of employment income in 2025: the program computes no substitute tax by itself."
+    },
+    {
+      "output": "net",
+      "value": "1617.59",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1577.33 = 1808.56 - 166.25 - 136.15 + 71.17, engine 1617.59 = 1808.56 - 168.96 - 93.03 + 71.02. The 40.26 is 43.12 less of tax, 2.71 more of contributions and 0.15 less in the last term, the somma esente of art. 1 c. 4 L. 207/2024, 4.8% on both sides. Its 0.15: 7.66 more because the program pays a twelfth of the income from March to December, thirteenth included, and the engine the month, as AdE circ. 4/E of 16 May 2025, pp. 14-15: the employer 'riconosce la somma spettante applicando tale percentuale al reddito effettivamente corrisposto mensilmente'; 7.68 less for the 160.00 taxed at 5%, out of the income of the month; 0.13 less for FSBA. EBNA and SAN.ARTI. take nothing from the worker."
+    },
+    {
+      "output": "tfr",
+      "value": "124.92",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "1808.56 / 13.5 - 0.5% x 1809 = 124.92 on both sides (art. 2120 c.c., INPS adjustment of art. 3 L. 297/1982)."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2452.26",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 2420.64 = gross 1808.56 + INPS 487.16 + TFR 124.92: the sum is ours, not a figure of the program, which stores no employer cost, and it computes neither the bilateral funds nor INAIL. Engine 2452.26 = 1808.56 + 496.71 + 124.92 + 11.65 of EBNA (accord of 17 December 2021, pp. 2-3) + 10.42 of SAN.ARTI. (its regulation, art. 7). The 31.62 is 9.55 of INPS and FSBA and the 22.07 of the two funds."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-25",
+    "owner": "maintainer",
+    "review_by": "2027-06-25"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "1808.56",
+      "gross": "1808.56",
+      "employee_contributions": "166.25",
+      "employer_contributions": "487.16",
+      "tax": "136.15",
+      "net": "1577.33",
+      "tfr": "124.92",
+      "employer_cost": "2420.64"
+    },
+    "pending": [],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "not employed: the worker of the case is hired on 1 March 2026",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no bilateral fund, no INAIL and no employer cost total in the provider: the cost is the sum of its components"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-25",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Base salary, gross and TFR equal from its own table; the contributions differ by FSBA and by the solidarity contribution on EBNA and SAN.ARTI.; tax and net by FSBA, by the 5% on the 160.00 of the renewal of 2024 and by the somma esente paid on the month, each to the cent",
+    "artifact_sha256": "b1bf76f7e7878879e8fc8c08d2951b96b3df9e50f2f99736d190b7a1d4ad9f04",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "limits": [
+    {
+      "limit": "an ordinary month alone: the case is the month of the hire, worked in full, with nothing before it",
+      "text_evidence": "minimo of level 4 from 1 March 2026, 1.808,56 EUR: supplementary minutes of 25 November 2024, table of the artisan firms, p. 2"
+    },
+    {
+      "limit": "the pay from 1 November 2026: the table of the program ends with the rows of 1 March 2026",
+      "text_evidence": "level 4 from 1 November 2026, 1.848,56 EUR: supplementary minutes of 25 November 2024, p. 2"
+    },
+    {
+      "limit": "seniority increments: the program was run on a worker without any; its rows for the eight levels, one every 24 months, are the signed ones, read in its database and not computed",
+      "text_evidence": "10,33 to 16,01 EUR by level: whole text signed on 18 November 2024, art. 58, p. 62, and art. 67, p. 67"
+    },
+    {
+      "limit": "the tables of the PMI and of the firms that are not artisan: the program has no contract for them",
+      "text_evidence": "table of the PMI: supplementary minutes of 25 November 2024, p. 3"
+    },
+    {
+      "limit": "home workers, events, absences, part time, apprentices, the thirteenth and the end of the employment were not run in the program: they rest on the text and on amounts worked out by hand",
+      "text_evidence": "whole text signed on 18 November 2024: home work art. 54, pp. 59-60; overtime art. 27, p. 28; sickness arts. 62 and 69, pp. 64 and 68; apprentices art. 36, pp. 34-41; thirteenth arts. 61 and 66, pp. 64 and 67; notice arts. 63 and 70, pp. 65 and 69"
+    },
+    {
+      "limit": "INPS minimum base in a month not paid in full: the program was run on a full month only; the engine counts the minimum on the days paid, which is our reading",
+      "text_evidence": "58,13 EUR a day: INPS circ. 6 of 30 January 2026, p. 3; a full month, 26 days, is 1.511,38 EUR: INAIL circ. 25 of 28 May 2026, p. 9; the days paid: same circular, p. 7; six days a week: UniEMENS technical document 4.33 of 29 September 2026, pp. 55-56"
+    },
+    {
+      "limit": "INAIL premium: neither side computes it",
+      "text_evidence": "none: the rate is a fact of the employer's INAIL position, and the engine asks for it"
+    },
+    {
+      "limit": "employer cost as a total of the program: the 2,420.64 is our sum of its gross, INPS and TFR",
+      "text_evidence": "what the sum leaves out: FSBA, regulation of 11 September 2024, art. 3; EBNA, accord of 17 December 2021, pp. 2-3; SAN.ARTI., regulation, art. 7"
+    }
+  ]
+}

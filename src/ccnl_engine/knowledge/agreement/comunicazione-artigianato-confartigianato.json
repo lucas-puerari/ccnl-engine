@@ -23,36 +23,25 @@
     ],
     "sources": [
       {
-        "document_id": "redigo-info-ccnl-comunicazione-artigianato",
-        "title": "SOURCE: Redigo.info — Verbale integrativo sottoscritto il 25 novembre 2024 (accordo siglato 18 novembre 2024). Salary tables for aziende artigiane (Art. 33): 8 tranches starting Dec 2024. All 8 level values confirmed. Level 1A total includes indennita di funzione 51.65 EUR.",
-        "kind": "tabella_retributiva",
-        "url": "https://www.redigo.info/ccnl/comunicazione-artigianato",
-        "pages": [],
-        "published_on": "2024-11-18"
+        "document_id": "ccnl-area-comunicazione-cna-2025",
+        "title": "CCNL Area Comunicazione, testo coordinato sottoscritto il 18 novembre 2024 (scansione firmata, copia CNA)",
+        "kind": "associazione",
+        "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+        "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700",
+        "published_on": "2024-11-18",
+        "pages": []
       },
       {
-        "document_id": "kitech-it-ccnl-comunicazione-artigianato",
-        "title": "SOURCE: Kitech.it — CNEL code G016 confirmed. Mar 2026 salary table cross-validated: 1A base 2490.07 + indennita funzione 51.65 = 2541.72 total. Hourly divisor 173 confirmed. Seniority amounts per level confirmed: 1A=16.01, 1B=16.01, 2=14.20, 3=13.43, 4=12.65, 5bis=11.88, 5=11.36, 6=10.33. Cadence 24m, max 5 scatti.",
-        "kind": "tabella_retributiva",
-        "url": "https://www.kitech.it/ccnl/comunicazione-artigianato",
-        "pages": [],
-        "published_on": "2024-11-18"
-      },
-      {
-        "document_id": "lavoro-economia-it-ccnl-ccnl-aspx-c-155",
-        "title": "SOURCE: Lavoro-Economia.it — Aggregator showing CCNL text. Per-level seniority amounts independently match kitech.it: 1A=16.01, 1B=16.01, 2=14.20, 3=13.43, 4=12.65, 5bis=11.88, 5=11.36, 6=10.33. Hourly divisor 173 confirmed (40h/week table). Page reflects pre-2024 CCNL base text; amounts not changed by 2024 rinnovo. NOTE: aggregator source, not verified against CCNL PDF.",
-        "kind": "tabella_retributiva",
-        "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=155",
-        "pages": [],
-        "published_on": "2024-11-18"
-      },
-      {
-        "document_id": "farecontrattazione-adapt-it-per-una-storia-della-contrattazione-collettiva-in-it",
-        "title": "SOURCE: ADAPT Farecontrattazione.it — Academic analysis of the Nov 2024 rinnovo. Confirms: aziende artigiane total increase EUR 200 over 4 tranches (Dec 2024, Jul 2025, Mar 2026, Nov 2026). Apprenticeship new rules: operai/tecnici 5 years max, amministrativi 3 years, centraliniste 2 years. Apprentice seniority accrual improved in rinnovo. CNEL G016, INPS ARTIGIANATO sector.",
-        "kind": "altro",
-        "url": "https://farecontrattazione.adapt.it/per-una-storia-della-contrattazione-collettiva-in-italia-247-il-nuovo-ccnl-artigianato-area-comunicazione-un-rinnovo-contrattuale-al-passo-con-i-tempi/",
-        "pages": [],
-        "published_on": "2024-11-18"
+        "document_id": "doc-d1c98be93c3e",
+        "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+        "kind": "cnel",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+        "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca",
+        "published_on": "2024-11-25",
+        "pages": [
+          "2",
+          "3"
+        ]
       }
     ],
     "extraction": {
@@ -141,9 +130,8 @@
         "text": "APPRENTICESHIP (art. 36 Parte I, art. 3 Parte II, renewal 18 November 2024): each row of the table is a track (artigiane groups 1-3 with their 'figure a 2/3 anni', impiegati amministrativi, PMI); the caller picks the track with Apprentice.track where a level has several. The training ends after the months of the track, and the worker kept on has the pay of the level from the next day. Art. 6-bis (renewal p. 8) prolongs it by the suspensions of at least 30 days in all, and a school title may shorten it by a year (pp. 7-8): the caller then states Apprentice.training_ends_on. Level 6 is not apprenticeable."
       },
       {
-        "kind": "simplification",
-        "text": "Both apprenticeship tracks (operai_tecnici and amministrativi) are assigned to all 8 destination levels. In practice, the CCNL differentiates by job role, not only by destination level. Firms must select the correct track by role type.",
-        "monetary_impact": "no"
+        "kind": "info",
+        "text": "APPRENTICESHIP TRACKS: a destination level can have several rows (the group, the figures of 2 or 3 years, the impiegati amministrativi), and the caller names the one of the job with Apprentice.track. The impiegati addetti al centralino have two years (art. 36 point 6) and no row of their own in the table: the caller names impiegati_amministrativi and states Apprentice.training_ends_on; without the date the third year is paid at 90%, 158.17 a month less than a level 5 in March 2026."
       },
       {
         "kind": "info",
@@ -181,6 +169,14 @@
         "kind": "info",
         "text": "TERMINATION NOTICE: operai art. 63 in working days from the next Monday; impiegati art. 70 by level and service from the next 1st or 15th, the ICT companies art. 70 bis (EmployerProfile.subsector 'ict' or 'pmi_ict', against 'artigianato' or 'pmi'; asked for an impiegato alone); sickness and injury suspend the notice. Levels 2 to 6 hold operai and impiegati: Employment.category is asked. A closure gives the operai of 5 and 6 four weeks; a closure in bankruptcy, which art. 49 excludes, is not told apart. The apprentice's notice, which sickness does not suspend, is not distinguished.",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "info",
+        "text": "TEXT IN FORCE: the CCNL signed on 18 November 2024 was published whole, with the renewal inside, by CNA (sha256 68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700). The clauses cited here on the signed text of 27 February 2018 are printed there with the same measures: art. 32 p. 30, arts. 25-28 pp. 27-28, art. 39 pp. 45-46, arts. 41-46 pp. 53-57, arts. 53-55 pp. 58-61, arts. 58-64 pp. 62-66, arts. 65-71 pp. 66-71. It is in force until 31 December 2026 (art. 2, p. 7), and after it until the next renewal."
+      },
+      {
+        "kind": "info",
+        "text": "REVIEWED READINGS: the clauses on which the independent reader leans the other way, or that it finds open, are listed with the amounts in the findings of the review 2026-12-25-gpt-comunicazione-artigianato-whole-recheck."
       }
     ]
   },
@@ -325,16 +321,16 @@
           "section": "Articolo 58 (operai) and Articolo 67 (impiegati) Aumenti periodici di anzianità",
           "quote": "sarà corrisposto per ogni biennio e fino ad un massimo di 5 bienni un aumento in cifra fissa differenziata per ciascun livello retributivo. [...] seguono iter professionali predeterminati ai sensi dell'art. 24, l'anzianità utile ai fini della maturazione degli aumenti periodici decorre dal 1° giorno del mese successivo a quello in cui il lavoratore avrà completato il proprio iter professionale."
         },
-        "transformation": "Five increments of two years. The service counts after the predetermined path of art. 24: 12 months at level 6 and 24 at level 5 (12 for who comes from the apprenticeship). The run does not know at which level the worker was hired: the roles iter_dal_livello_6, iter_dal_livello_5 and iter_dal_livello_5_ex_apprendista leave 36, 24 and 12 months out; without one the service counts from the hire. At a promotion the matured increments take the amount of the new level. APPRENTICES: art. 36 n. 16 of 2018 (PDF p. 37) counts the training as service 'ad esclusione degli aumenti periodici di anzianità'; the renewal of 2024 drops those words (p. 11) and its n. 19 (p. 12) counts from 1 January 2025 who was in training on that day. So no month of training before 2025 matures an increment, also for who was qualified before: level 4, hired on 1 December 2019 and qualified after five years, has 0.00 in March 2026. OTHER READING: the words of 2024 also for the past, 37.95.",
+        "transformation": "Five increments of two years. The service counts after the predetermined path of art. 24: 12 months at level 6 and 24 at level 5 (12 for who comes from the apprenticeship). The run does not know at which level the worker was hired: the roles iter_dal_livello_6, iter_dal_livello_5 and iter_dal_livello_5_ex_apprendista leave 36, 24 and 12 months out; without one the service counts from the hire. At a promotion the matured increments take the amount of the new level. APPRENTICES: art. 36 n. 16 of 2018 (PDF p. 37) counts the training as service 'ad esclusione degli aumenti periodici di anzianità'; the renewal of 2024 drops those words (p. 11) and its n. 19 (p. 12) counts from 1 January 2025 who was in training on that day. So no month of training before 2025 matures an increment, also for who was qualified before: level 4, hired on 1 December 2019 and qualified after five years, has 0.00 in March 2026. OTHER READING: the words of 2024 also for the past, 37.95. NOT MODELLED: 'Gli impiegati in servizio al 1° gennaio 1979 hanno diritto alla maturazione di un importo massimo complessivo corrispondente a 12 scatti' (art. 67): the run stops at five also for them, and the seven more, 88.55 a month at level 4, are to be stated as an individual element.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T04:24:47Z",
+          "extraction_timestamp": "2026-12-25T17:24:17Z",
           "effective_from": "2018-02-27",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T04:24:47Z",
+          "verified_at": "2026-12-25T17:24:17Z",
           "verification_status": "verified",
-          "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
         },
         "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       },
@@ -429,16 +425,16 @@
           "section": "Articolo 54 Regolamento del lavoro a domicilio, punti 5 e 6",
           "quote": "b) Ad ogni periodo di paga, oppure in coincidenza con le ferie o con le festività natalizie, sarà corrisposta ai lavoratori a domicilio - a titolo di indennità sostitutiva della gratifica natalizia, delle ferie annuali e delle festività nazionali e infrasettimanali - una maggiorazione del 22% da computarsi sull'ammontare complessivo della retribuzione globale percepita dal lavoratore stesso nel corso del periodo considerato. c) In applicazione della legge n. 297/1982 l'indennità sostitutiva del t.f.r. viene determinata dal 1° gennaio 1990 nella misura del 7,4% da calcolarsi sulla retribuzione globale comprensiva delle maggiorazioni di cui al punto a)."
         },
-        "transformation": "Point 5 (p. 48): the pay of the operai of the firm as 'una tariffa di cottimo pieno'. The caller states what the tariffs yield (PeriodFacts.home_work): no tariff is national. Point 6 a): the piecework yields 'un guadagno minimo del 7%, oltre la normale retribuzione prevista dal presente contratto per i lavoratori interni della stessa categoria': the minimo of the level over 173, times the hours of the measured times, times 1.07. b): 22%, paid with each run, the first of the two times the clause gives. c): 7.4%, set aside each month and paid at the end 'con le rivalutazioni previste dalla legge'; the 0.50% of L. 297/1982 art. 3 c. 16 comes off it as off any TFR. d): 3% 'dell'ammontare complessivo della retribuzione globale percepita di cui al precedente punto 5' for machines, premises, energy and accessories. On 1,000.00 by the tariffs: 220.00, 74.00 and 30.00. DECLARED READINGS. (1) c) names 'le maggiorazioni di cui al punto a)', the 2014 text the same: the 7.4% is on the pay brought up to the minimum of a), without the 22% of b). a) is a minimum and only b) calls itself a 'maggiorazione': with the 22% in the base the TFR would be 90.28. (2) The top-up of a) is in the base of the 3%, the reading more favourable to the worker: 0.03 for each euro of top-up. (3) The elements in place of EBNA (30.00) and of SAN.ARTI. (25.00) are paid whole, being owed 'a ciascun lavoratore' (accordo of 17 December 2021), and are in the base of the 22% and of the 3% ('incide su tutti gli istituti retributivi', art. 17 n. 4), out of the 7.4% ('escluso il TFR'); without them a month has 55.00, 12.10 and 1.65 less. A month without work pays none of them, as an inside worker absent the whole month without pay has none: 68.75 less than if they were owed all the same. (4) The seniority increments are not in the pay of a), whose elements point 5 b) lists: 'paga base, percentuale di maggiorazione per il lavoro a cottimo, indennità di contingenza ed indennità accessorie', and point 6 a) names the pay 'prevista dal presente contratto' for the category; with the three increments of a level 4, 37.95 a month, the least for 120 hours would be 28.17 more. The renewal regime of L. 199/2025 stays not quantified: point 5 d) moves the tariffs with the paga base, a part of them the run does not know. CONTRIBUTIONS: those of an operaio of the firm (L. 877/1973 art. 9; for the wage integration INPS messaggio 637/2022 par. 1 and FSBA regolamento art. 5), on at least 58.13 a day (INPS circ. 6/2026 par. 3.3). TAX of the 3%: in both bases, no rule found exempts it (art. 51 c. 1 TUIR); on the other reading it would be out of them. 'Le maggiorazioni di cui al punto 6) saranno assorbite fino a concorrenza, da quelle eventualmente già concordate' is a case of the firm: the caller states a tariff without them.",
+        "transformation": "Point 5 (p. 48): the pay of the operai of the firm as 'una tariffa di cottimo pieno'. The caller states what the tariffs yield (PeriodFacts.home_work): no tariff is national. Point 6 a): the piecework yields 'un guadagno minimo del 7%, oltre la normale retribuzione prevista dal presente contratto per i lavoratori interni della stessa categoria': the minimo of the level over 173, times the hours of the measured times, times 1.07. b): 22%, paid with each run, the first of the two times the clause gives. c): 7.4%, set aside each month and paid at the end 'con le rivalutazioni previste dalla legge'; the 0.50% of L. 297/1982 art. 3 c. 16 comes off it as off any TFR. d): 3% 'dell'ammontare complessivo della retribuzione globale percepita di cui al precedente punto 5' for machines, premises, energy and accessories. On 1,000.00 by the tariffs: 220.00, 74.00 and 30.00. DECLARED READINGS. (1) c) names 'le maggiorazioni di cui al punto a)', the 2014 text the same: the 7.4% is on the pay brought up to the minimum of a), without the 22% of b). a) is a minimum and only b) calls itself a 'maggiorazione': with the 22% in the base the TFR would be 90.28. (2) The top-up of a) is in the base of the 3%, the reading more favourable to the worker: 0.03 for each euro of top-up. (3) The elements in place of EBNA (30.00) and of SAN.ARTI. (25.00) are paid whole, being owed 'a ciascun lavoratore' (accordo of 17 December 2021), and are in the base of the 22% and of the 3% ('incide su tutti gli istituti retributivi', art. 17 n. 4), out of the 7.4% ('escluso il TFR'); without them a month has 55.00, 12.10 and 1.65 less. A month without work pays none of them, as an inside worker absent the whole month without pay has none: 68.75 less than if they were owed all the same. (4) The seniority increments are not in the pay of a), whose elements point 5 b) lists: 'paga base, percentuale di maggiorazione per il lavoro a cottimo, indennità di contingenza ed indennità accessorie', and point 6 a) names the pay 'prevista dal presente contratto' for the category; art. 58 has them 'non [...] considerati ai fini dei cottimi e delle altre forme di lavoro ad incentivo'; with the three increments of a level 4, 37.95 a month, the least for 120 hours would be 28.17 more. The renewal regime of L. 199/2025 stays not quantified: point 5 d) moves the tariffs with the paga base, a part of them the run does not know. CONTRIBUTIONS: those of an operaio of the firm (L. 877/1973 art. 9; for the wage integration INPS messaggio 637/2022 par. 1 and FSBA regolamento art. 5), on at least 58.13 a day (INPS circ. 6/2026 par. 3.3). TAX of the 3%: in both bases, no rule found exempts it (art. 51 c. 1 TUIR); on the other reading it would be out of them. 'Le maggiorazioni di cui al punto 6) saranno assorbite fino a concorrenza, da quelle eventualmente già concordate' is a case of the firm: the caller states a tariff without them.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T15:27:53Z",
+          "extraction_timestamp": "2026-12-25T17:24:17Z",
           "effective_from": "2018-02-27",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T15:27:53Z",
+          "verified_at": "2026-12-25T17:24:17Z",
           "verification_status": "verified",
-          "review_id": "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence"
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
         },
         "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       }
@@ -652,16 +648,16 @@
             "section": "Art. 18 Assistenza sanitaria integrativa - SAN.ARTI.",
             "quote": "è attivato un contributo a carico dell'azienda pari a 10,42 euro mensili per 12 mensilità. A decorrere dal 1° giugno 2014, sono iscritti al Fondo anche i lavoratori a tempo determinato se il rapporto ha una durata iniziale almeno pari a 12 mesi [...] La mancata iscrizione al suddetto fondo sanitario, SAN.ARTI. determina l'obbligo per il datore di lavoro di erogare un importo forfetario [...] pari a 25€ lordi mensili per 13 mensilità così come previsto dal presente CCNL."
           },
-          "transformation": "EUR 10.42 a month on 12 months from the employer, artisan or PMI, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis). An employer that does not enrol the worker owes EUR 25 on 13 months. DECLARED READING: 25 as printed; the element of art. 17, which the clause recalls with 'così come previsto dal presente CCNL', is 30 from 1 June 2022, but no renewal touches art. 18. OUR READING, the one more favourable to the worker: the clause names the 'elemento aggiuntivo della retribuzione (E.A.R.)' and adds 'così come previsto dal presente CCNL', so it has the effects art. 17 n. 4 gives to that element, 'su tutti gli istituti retributivi di legge e contrattuali [...] escluso il TFR'. alternative_in_pay: the element is pay of the month. On the other reading it is a sum apart: without SAN.ARTI. alone, ten hours of overtime at level 4 are 141.13 in place of 143.08.",
+          "transformation": "EUR 10.42 a month on 12 months from the employer, artisan or PMI, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis). An employer that does not enrol the worker owes EUR 25 on 13 months. DECLARED READING: 25 as printed; the element of art. 17, which the clause recalls with 'così come previsto dal presente CCNL', is 30 from 1 June 2022, but no renewal touches art. 18. OUR READING, the one more favourable to the worker: the clause names the 'elemento aggiuntivo della retribuzione (E.A.R.)' and adds 'così come previsto dal presente CCNL', so it has the effects art. 17 n. 4 gives to that element, 'su tutti gli istituti retributivi di legge e contrattuali [...] escluso il TFR'. alternative_in_pay: the element is pay of the month. On the other reading it is a sum apart: without SAN.ARTI. alone, ten hours of overtime at level 4 are 141.13 in place of 143.08. As the element of art. 17 it is in proportion to the hours of a part-timer and to the percentage of an apprentice, 12.50 at half time; art. 18 does not repeat it, and read alone it would give the whole 25.00.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:55:41Z",
+            "extraction_timestamp": "2026-12-25T17:24:17Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:55:41Z",
+            "verified_at": "2026-12-25T17:24:17Z",
             "verification_status": "verified",
-            "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
           },
           "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
         },
@@ -931,22 +927,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "comunicazione-artigianato",
-            "title": "comunicazione-artigianato",
-            "kind": "tabella_retributiva",
-            "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+            "document_id": "ccnl-area-comunicazione-cna-2025",
+            "title": "CCNL Area Comunicazione, testo coordinato sottoscritto il 18 novembre 2024 (scansione firmata, copia CNA)",
+            "kind": "associazione",
+            "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+            "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
           },
-          "section": "Livelli contrattuali"
+          "page": "26",
+          "section": "Articolo 24 Classificazione professionale unica",
+          "quote": "La permanenza a questo livello dei lavoratori viene fissata in 12 mesi, trascorso tale periodo - ad eccezione degli addetti alle pulizie, ed ai lavoratori di manovalanza comune, - i lavoratori passano automaticamente al 5° livello di inquadramento."
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "effective_from": "2024-11-18",
+          "verification_status": "verified",
+          "extraction_timestamp": "2026-12-25T17:24:17Z",
+          "verified_at": "2026-12-25T17:24:17Z",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck",
+          "model": "claude-opus-5-6",
+          "verified_by": "claude-opus-5-6"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -1422,22 +1427,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "comunicazione-artigianato",
-            "title": "comunicazione-artigianato",
-            "kind": "tabella_retributiva",
-            "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+            "document_id": "ccnl-area-comunicazione-cna-2025",
+            "title": "CCNL Area Comunicazione, testo coordinato sottoscritto il 18 novembre 2024 (scansione firmata, copia CNA)",
+            "kind": "associazione",
+            "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+            "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
           },
-          "section": "Livelli contrattuali"
+          "page": "25",
+          "section": "Articolo 24 Classificazione professionale unica",
+          "quote": "La permanenza a questo livello dei lavoratori, viene fissata in 24 mesi e ridotta a 12 per quelli provenienti dall'apprendistato - ad eccezione degli addetti al magazzino e/o dei lavoratori che svolgono semplici e generiche operazioni complementari"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "effective_from": "2024-11-18",
+          "verification_status": "verified",
+          "extraction_timestamp": "2026-12-25T17:24:17Z",
+          "verified_at": "2026-12-25T17:24:17Z",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck",
+          "model": "claude-opus-5-6",
+          "verified_by": "claude-opus-5-6"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -1913,22 +1927,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "comunicazione-artigianato",
-            "title": "comunicazione-artigianato",
-            "kind": "tabella_retributiva",
-            "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+            "document_id": "ccnl-area-comunicazione-cna-2025",
+            "title": "CCNL Area Comunicazione, testo coordinato sottoscritto il 18 novembre 2024 (scansione firmata, copia CNA)",
+            "kind": "associazione",
+            "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+            "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
           },
-          "section": "Livelli contrattuali"
+          "page": "24",
+          "section": "Articolo 24 Classificazione professionale unica",
+          "quote": "Tutti i lavoratori provenienti dal 2° gruppo dell'apprendistato e quelli provenienti dal 3° gruppo dopo la permanenza nel 5° livello per il periodo previsto (due anni)."
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "effective_from": "2024-11-18",
+          "verification_status": "verified",
+          "extraction_timestamp": "2026-12-25T17:24:17Z",
+          "verified_at": "2026-12-25T17:24:17Z",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck",
+          "model": "claude-opus-5-6",
+          "verified_by": "claude-opus-5-6"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -2370,22 +2393,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "comunicazione-artigianato",
-            "title": "comunicazione-artigianato",
-            "kind": "tabella_retributiva",
-            "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+            "document_id": "ccnl-area-comunicazione-cna-2025",
+            "title": "CCNL Area Comunicazione, testo coordinato sottoscritto il 18 novembre 2024 (scansione firmata, copia CNA)",
+            "kind": "associazione",
+            "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+            "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
           },
-          "section": "Livelli contrattuali"
+          "page": "22",
+          "section": "Articolo 24 Classificazione professionale unica",
+          "quote": "Lavoratori che, nell'ambito delle direttive e delle istruzioni ricevute svolgono mansioni per le quali sono richiesti specifici gradi di specializzazione e di responsabilità operativa"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "effective_from": "2024-11-18",
+          "verification_status": "verified",
+          "extraction_timestamp": "2026-12-25T17:24:17Z",
+          "verified_at": "2026-12-25T17:24:17Z",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck",
+          "model": "claude-opus-5-6",
+          "verified_by": "claude-opus-5-6"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -2827,22 +2859,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "comunicazione-artigianato",
-            "title": "comunicazione-artigianato",
-            "kind": "tabella_retributiva",
-            "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+            "document_id": "ccnl-area-comunicazione-cna-2025",
+            "title": "CCNL Area Comunicazione, testo coordinato sottoscritto il 18 novembre 2024 (scansione firmata, copia CNA)",
+            "kind": "associazione",
+            "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+            "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
           },
-          "section": "Livelli contrattuali"
+          "page": "21",
+          "section": "Articolo 24 Classificazione professionale unica",
+          "quote": "Lavoratori che, nell'ambito delle istruzioni ricevute, con piena e completa responsabilità svolgono attività che richiedono un livello professionale superiore alla specializzazione"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "effective_from": "2024-11-18",
+          "verification_status": "verified",
+          "extraction_timestamp": "2026-12-25T17:24:17Z",
+          "verified_at": "2026-12-25T17:24:17Z",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck",
+          "model": "claude-opus-5-6",
+          "verified_by": "claude-opus-5-6"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -3284,22 +3325,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "comunicazione-artigianato",
-            "title": "comunicazione-artigianato",
-            "kind": "tabella_retributiva",
-            "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+            "document_id": "ccnl-area-comunicazione-cna-2025",
+            "title": "CCNL Area Comunicazione, testo coordinato sottoscritto il 18 novembre 2024 (scansione firmata, copia CNA)",
+            "kind": "associazione",
+            "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+            "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
           },
-          "section": "Livelli contrattuali"
+          "page": "21",
+          "section": "Articolo 24 Classificazione professionale unica",
+          "quote": "Lavoratori che nell'ambito tecnico o amministrativo siano chiamati ad esplicare, con autonomia gestionale, particolari mansioni di responsabilità e di eventuale coordinamento e controllo di altri lavoratori"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "effective_from": "2024-11-18",
+          "verification_status": "verified",
+          "extraction_timestamp": "2026-12-25T17:24:17Z",
+          "verified_at": "2026-12-25T17:24:17Z",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck",
+          "model": "claude-opus-5-6",
+          "verified_by": "claude-opus-5-6"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -3741,22 +3791,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "comunicazione-artigianato",
-            "title": "comunicazione-artigianato",
-            "kind": "tabella_retributiva",
-            "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+            "document_id": "ccnl-area-comunicazione-cna-2025",
+            "title": "CCNL Area Comunicazione, testo coordinato sottoscritto il 18 novembre 2024 (scansione firmata, copia CNA)",
+            "kind": "associazione",
+            "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+            "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
           },
-          "section": "Livelli contrattuali"
+          "page": "20",
+          "section": "Articolo 24 Classificazione professionale unica",
+          "quote": "Lavoratori muniti di approfondite conoscenze tecnico-pratiche che nell'ambito tecnico o amministrativo siano chiamati ad esplicare in modo prevalente mansioni di coordinamento"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "effective_from": "2024-11-18",
+          "verification_status": "verified",
+          "extraction_timestamp": "2026-12-25T17:24:17Z",
+          "verified_at": "2026-12-25T17:24:17Z",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck",
+          "model": "claude-opus-5-6",
+          "verified_by": "claude-opus-5-6"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -4219,22 +4278,31 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "comunicazione-artigianato",
-                "title": "comunicazione-artigianato",
-                "kind": "tabella_retributiva",
-                "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+                "document_id": "ccnl-area-comunicazione-cna-2025",
+                "title": "CCNL Area Comunicazione, testo coordinato sottoscritto il 18 novembre 2024 (scansione firmata, copia CNA)",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+                "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
               },
-              "section": "Tabella retributiva"
+              "page": "71",
+              "section": "Articolo 71, norme particolari per i quadri",
+              "quote": "al personale con qualifica di quadro sarà riconosciuta una indennità di funzione di euro 51,65 con assorbimento del superminimo individuale fino a concorrenza del 50% di tale importo."
             },
+            "transformation": "A line of its own from 1 August 2026: the minutes of 15 July 2026, cited on each period.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
-            }
+              "method": "ai",
+              "effective_from": "2024-11-18",
+              "verification_status": "verified",
+              "extraction_timestamp": "2026-12-25T17:24:17Z",
+              "verified_at": "2026-12-25T17:24:17Z",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck",
+              "model": "claude-opus-5-6",
+              "verified_by": "claude-opus-5-6"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
           },
           "apprenticeship_pct_relevant": false,
           "absorbed_by_individual_excess": true,
@@ -4289,22 +4357,31 @@
       ],
       "category": "quadro",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "comunicazione-artigianato",
-            "title": "comunicazione-artigianato",
-            "kind": "tabella_retributiva",
-            "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+            "document_id": "ccnl-area-comunicazione-cna-2025",
+            "title": "CCNL Area Comunicazione, testo coordinato sottoscritto il 18 novembre 2024 (scansione firmata, copia CNA)",
+            "kind": "associazione",
+            "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+            "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
           },
-          "section": "Livelli contrattuali"
+          "page": "20",
+          "section": "Articolo 24 Classificazione professionale unica",
+          "quote": "Lavoratori con responsabilità direttive aventi discrezionalità di poteri nella gestione aziendale e/o nelle trattative con i committenti esterni, e con responsabilità nel conseguire gli obiettivi prefissati. [...] Profili: quadri"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "effective_from": "2024-11-18",
+          "verification_status": "verified",
+          "extraction_timestamp": "2026-12-25T17:24:17Z",
+          "verified_at": "2026-12-25T17:24:17Z",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck",
+          "model": "claude-opus-5-6",
+          "verified_by": "claude-opus-5-6"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -5372,11 +5449,11 @@
     "version": "2026.2",
     "effective_from": "2024-12-01",
     "effective_until": null,
-    "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
+    "source": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
     "verification_status": "unverified",
-    "source_hash": "6954ca7e298f3f80cf43779098443810667c529660dff8a5dbb21b52298b7e8c",
+    "source_hash": "a9e9b26fd37441f6882415db9e1d407847e00ae1381a39ce807c9b09cc034bc2",
     "published_at": "2026-09-07",
-    "source_type": "commercial_secondary"
+    "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
@@ -5417,12 +5494,12 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "extraction_timestamp": "2026-12-25T17:24:17Z",
               "effective_from": "2022-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T14:24:08Z",
+              "verified_at": "2026-12-25T17:24:17Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-rates"
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
             }
           },
           "levels": [
@@ -5433,7 +5510,8 @@
             "3",
             "2",
             "1B"
-          ]
+          ],
+          "exception": "a worker who rotates, in the week of 36 hours of his third shift, whose hour is the month over 156 (arts. 25 and 60: 1.4971 in place of 1.35)"
         },
         {
           "code": "OT_NOTTURNO",
@@ -5470,15 +5548,15 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "extraction_timestamp": "2026-12-25T17:24:17Z",
               "effective_from": "2022-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T14:24:08Z",
+              "verified_at": "2026-12-25T17:24:17Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-rates"
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
             }
           },
-          "exception": "the night of a Saturday or of the eve of a holiday, for which art. 27 prints no rate",
+          "exception": "the night of a Saturday or of the eve of a holiday, for which art. 27 prints no rate; or a worker who rotates, in the week of 36 hours of his third shift, whose hour is the month over 156 (arts. 25 and 60: 1.6080 in place of 1.45)",
           "levels": [
             "6",
             "5",
@@ -5524,12 +5602,12 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "extraction_timestamp": "2026-12-25T17:24:17Z",
               "effective_from": "2022-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T14:24:08Z",
+              "verified_at": "2026-12-25T17:24:17Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-rates"
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
             }
           },
           "levels": [
@@ -5540,7 +5618,8 @@
             "3",
             "2",
             "1B"
-          ]
+          ],
+          "exception": "a worker who rotates, in the week of 36 hours of his third shift, whose hour is the month over 156 (arts. 25 and 60: 1.6635 in place of 1.50)"
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -5576,12 +5655,12 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "extraction_timestamp": "2026-12-25T17:24:17Z",
               "effective_from": "2022-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T14:24:08Z",
+              "verified_at": "2026-12-25T17:24:17Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-rates"
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
             }
           },
           "hour_paid": true,
@@ -5593,7 +5672,8 @@
             "3",
             "2",
             "1B"
-          ]
+          ],
+          "exception": "a worker who rotates, in the week of 36 hours of his third shift, whose hour is the month over 156 (arts. 25 and 60: 1.8298 in place of 1.65)"
         },
         {
           "code": "OT_DIURNO_QUADRI",
@@ -5862,16 +5942,16 @@
               "section": "Art. 39 Lavoro a tempo parziale",
               "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva dell'8%."
             },
-            "transformation": "8% of the hour for each hour worked at another time. The hours the clause adds ('variare in aumento la durata') have no premium in the text: none is computed.",
+            "transformation": "8% of the hour for each hour worked at another time. The hours the clause adds are OT_ELASTICA_AUMENTO.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:03:32Z",
+              "extraction_timestamp": "2026-12-25T17:24:17Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:03:32Z",
+              "verified_at": "2026-12-25T17:24:17Z",
               "verification_status": "verified",
-              "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
             },
             "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
           }
@@ -5916,6 +5996,50 @@
               "verified_at": "2026-12-25T04:03:32Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Part time: ore aggiunte per clausola elastica, 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "41",
+              "section": "Art. 39 Lavoro a tempo parziale",
+              "quote": "è consentita, con il consenso del lavoratore, la prestazione di lavoro supplementare fino al raggiungimento del 50% del normale orario di lavoro annuo. Tale lavoro supplementare, verrà compensato, salvo condizioni di miglior favore, con la maggiorazione del 10%."
+            },
+            "transformation": "The hours added are paid, with the premium. DECLARED READING: art. 39 prints its 8% for the 'variazioni della collocazione temporale' alone, and no premium for 'variare in aumento la durata'. The hours added stay within the whole time, so they take the 10% of the supplementary work. Ten hours of a level 4 are 115.00 in March 2026, without increments; with no premium they would be 104.54.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T17:24:17Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T17:24:17Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
             },
             "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
           }
@@ -6338,16 +6462,16 @@
               "section": "Articolo 60 Determinazione della retribuzione oraria; Articolo 65 (impiegati, p. 54); Articolo 25 (p. 25)",
               "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173. In caso di orario settimanale di 36 ore la retribuzione oraria si ottiene dividendo la retribuzione mensile per 156. [Art. 25] l'orario per il 3° turno è di 36 ore settimanali a parità di retribuzione."
             },
-            "transformation": "A worker always on the third shift states full_time_weekly_hours 36: the monthly pay is that of the 40 hours and every hour is paid over 156. For who rotates between the shifts only the 24% of the third shift is over 156; an hour of overtime in that week keeps 173, less than the text gives, unless the caller states the 36 hours.",
+            "transformation": "A worker always on the third shift states full_time_weekly_hours 36: the monthly pay is that of the 40 hours and every hour is paid over 156. For who rotates between the shifts only the 24% of the third shift is over 156; an hour of overtime in that week keeps 173, and a notice gives the multiplier on 156: ten hours by day of a level 4 are 141.13 in place of 156.51.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T03:20:06Z",
+              "extraction_timestamp": "2026-12-25T17:24:17Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T03:20:06Z",
+              "verified_at": "2026-12-25T17:24:17Z",
               "verification_status": "verified",
-              "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
             },
             "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
           }
@@ -7361,15 +7485,15 @@
           "section": "Artt. 49, 63, 69 e 70 - Preavviso",
           "quote": "I termini di disdetta decorrono dal 1° al 15° di ciascun mese."
         },
-        "transformation": "Art. 70, impiegati, for either cause, up to 5 years of service, up to 10 and beyond: 1A and 1B 2 1/2, 3 1/2, 4 1/2 months; 2 and 3 1 1/2, 2, 2 1/2; 4 to 6 1, 1 1/2, 2. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th. The pay of an operaio not given his notice is of 'le ore lavorative mancanti al compimento del preavviso' (art. 63), an hour being the month over 173 (art. 60): eight hours a day are 21.625 days a month, not 22: 30 days of a level 4 hired in 2020 are EUR 2,775.10 in March 2026, not 2,727.80.",
+        "transformation": "Art. 70, impiegati, for either cause, up to 5 years of service, up to 10 and beyond: 1A and 1B 2 1/2, 3 1/2, 4 1/2 months; 2 and 3 1 1/2, 2, 2 1/2; 4 to 6 1, 1 1/2, 2. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. DECLARED READING: 'sarà portato a quattro settimane' raises a shorter term and lowers none; four weeks for everybody would pay a level 4 with three increments 1,707.76 in place of 2,561.63. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th. The pay of an operaio not given his notice is of 'le ore lavorative mancanti al compimento del preavviso' (art. 63), an hour being the month over 173 (art. 60): eight hours a day are 21.625 days a month, not 22: 30 days of a level 4 hired in 2020 are EUR 2,775.10 in March 2026, not 2,727.80.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-17T00:00:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-17T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T17:24:17Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T17:24:17Z",
           "verification_status": "verified",
-          "review_id": "2026-12-16-ai-comunicazione-notice"
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
         }
       }
     },
@@ -7632,16 +7756,16 @@
               "section": "Norme speciali per le imprese dell'ICT - Preavviso (art. 70 bis of the consolidated text)",
               "quote": "In caso di dimissioni e licenziamento dei soli lavoratori dipendenti non in prova delle imprese operanti nel settore dell'ICT il periodo di preavviso dovuto ex art. 70 è stabilito nella seguente misura: A) Per gli impiegati che non hanno superato i 5 anni di servizio: 1) 3 mesi e 20 gg per gli impiegati dei livelli 1° A e 1° B; 2) 2 mesi e 7 gg per gli impiegati dei livelli 2° e 3°; 3) 1 mese e 15 gg per gli impiegati dei livelli 4°, 5° bis, 5° e 6°."
             },
-            "transformation": "Art. 70 bis, impiegati of ICT companies: 1A and 1B 3 months 20 days, 5 months, 6 months 20 days; 2 and 3 2 months 7 days, 3 months, 3 months 20 days; 4 to 6 1 1/2, 2 1/2, 3 months; the rest of art. 70 applies. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th. The pay of an operaio not given his notice is of 'le ore lavorative mancanti al compimento del preavviso' (art. 63), an hour being the month over 173 (art. 60): eight hours a day are 21.625 days a month, not 22: 30 days of a level 4 hired in 2020 are EUR 2,775.10 in March 2026, not 2,727.80.",
+            "transformation": "Art. 70 bis, impiegati of ICT companies: 1A and 1B 3 months 20 days, 5 months, 6 months 20 days; 2 and 3 2 months 7 days, 3 months, 3 months 20 days; 4 to 6 1 1/2, 2 1/2, 3 months; the rest of art. 70 applies. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. DECLARED READING: 'sarà portato a quattro settimane' raises a shorter term and lowers none; four weeks for everybody would pay a level 4 with three increments 1,707.76 in place of 2,561.63. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th. The pay of an operaio not given his notice is of 'le ore lavorative mancanti al compimento del preavviso' (art. 63), an hour being the month over 173 (art. 60): eight hours a day are 21.625 days a month, not 22: 30 days of a level 4 hired in 2020 are EUR 2,775.10 in March 2026, not 2,727.80.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T05:06:30Z",
+              "extraction_timestamp": "2026-12-25T17:24:17Z",
               "effective_from": "2022-05-16",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T05:06:30Z",
+              "verified_at": "2026-12-25T17:24:17Z",
               "verification_status": "verified",
-              "review_id": "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows"
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
             },
             "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
           }
@@ -8220,16 +8344,16 @@
             "section": "Art. nuovo - Congedi per vittime di violenza di genere",
             "quote": "Il contratto stabilisce come condizione di miglior favore ulteriori 3 mesi di aspettativa. Durante quest'ultimo periodo per 1 mese il dipendente/la dipendente ha diritto ad una indennità erogata dall'azienda, pari al 30% della retribuzione tabellare. L'indennità di cui al periodo precedente non ha effetti sugli istituti indiretti e differiti."
           },
-          "transformation": "After the three months of art. 24 D.Lgs. 80/2015 (90 working days, INPS circ. 65/2016), 30% of the minimo tabellare for one calendar month, from the first day of the further leave; those days accrue no ferie, thirteenth or TFR (no_accrual). The other two months are 'aspettativa' without pay. DECLARED READING: the paid month is the first of the three, the clause not saying which; a later one would pay the same sum.",
+          "transformation": "After the three months of art. 24 D.Lgs. 80/2015 (90 working days, INPS circ. 65/2016), 30% of the minimo tabellare for one calendar month, from the first day of the further leave; those days accrue no ferie, thirteenth or TFR (no_accrual). The other two months are 'aspettativa' without pay. DECLARED READING: the paid month is the first of the three, the clause not saying which; a later one would pay the same sum. In the month in which the 90 days end the Saturdays inside the days of the firm are counted with them. DECLARED READING: the month runs on the calendar also when the leave stops and starts again, being 'aspettativa' in months; ten days of work inside it leave out up to ten days at 30%, 208.68 at 20.87 each for a level 4.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T15:27:53Z",
+            "extraction_timestamp": "2026-12-25T17:24:17Z",
             "effective_from": "2024-11-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T15:27:53Z",
+            "verified_at": "2026-12-25T17:24:17Z",
             "verification_status": "verified",
-            "review_id": "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence"
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
           },
           "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
         }
@@ -8238,7 +8362,6 @@
     "injury_rules_by_category": {
       "impiegato": {
         "carenza_rate": "1",
-        "after_probation": "everyone",
         "seniority_bands": [
           {
             "seniority_months_from": 0,
@@ -8285,16 +8408,16 @@
             "section": "Articolo 69 Malattia ed infortunio",
             "quote": "Nel caso di interruzione del servizio dovuta a malattia od infortunio non determinato da eventi gravemente colposi imputabili all'impiegato, verrà accordato all'impiegato non in prova il seguente trattamento: 2) per anzianità di servizio oltre i 6 anni: conservazione del posto per 12 mesi e l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione per 6 mesi e della metà di essa per altri 4 mesi."
           },
-          "transformation": "Impiegati and quadri past the probation: the whole pay for six months, then nothing up to six years of service and half of it for four months more over six. DECLARED READING: 'infortunio' is the work injury too, since a later paragraph equates to the sickness 'anche' the injuries outside the work; read of these alone, the injured impiegato would have INAIL and the days of the law only.",
+          "transformation": "Impiegati and quadri: the whole pay for six months, then nothing up to six years of service and half of it for four months more over six. DECLARED READING: 'infortunio' is the work injury too, since a later paragraph equates to the sickness 'anche' the injuries outside the work; read of these alone, the injured impiegato would have INAIL and the days of the law only. In the probation too: art. 69 is of the 'impiegato non in prova', but art. 21 (whole text of 18 November 2024, p. 19) adds that 'Nei casi di infortuni sul lavoro e malattie professionali intervenuti durante il periodo di prova è dovuta a carico del datore di lavoro, l'integrazione economica'. DECLARED READING: art. 21 names no amount and no duration; the whole pay of art. 69 is taken, the more favourable. For 2 to 31 March 2026 at level 4 it gives 561.17 beside INAIL; without a contractual amount the three days of the law alone would be 125.21.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:03:32Z",
+            "extraction_timestamp": "2026-12-25T17:26:28Z",
             "effective_from": "2024-11-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:03:32Z",
+            "verified_at": "2026-12-25T17:26:28Z",
             "verification_status": "verified",
-            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
           },
           "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
         }
@@ -8537,6 +8660,12 @@
     }
   },
   "verification": {
+    "confidence": "verified",
+    "readiness": "production",
+    "verified_cases": 0,
+    "owner": "maintainer",
+    "review_due": "2027-01-31",
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read",
@@ -9132,6 +9261,156 @@
           "The average of the premiums of the shifts was in no institute.",
           "The month at 30% the firm adds to the leave of a worker who suffered gender violence was missing."
         ]
+      },
+      {
+        "id": "2026-12-25-ai-comunicazione-artigianato-after-recheck",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses on which the blind reading differs, and the articles no row cites, read on the images of the pages of the whole text signed on 18 November 2024 (arts. 18, 21, 25, 27, 36, 38 bis, 39, 45 bis, 49, 58, 60 and 67).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.injury_rules_by_category",
+          "work_rules.insured_absence.gender_violence",
+          "parameters.home_work",
+          "parameters.seniority_increments",
+          "parameters.health_funds",
+          "fixed_term_entry_pay",
+          "work_rules.notice",
+          "work_rules.subsector_rules.ict.notice",
+          "coverage.notes",
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+            "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+            "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+          }
+        ],
+        "findings": [
+          "The hours an elastic clause ADDS to a part time were refused; they take the 10% of the supplementary work, ten hours of a level 4 115.00.",
+          "The overtime of who rotates, in the week of the third shift, is still paid on 1/173, and now says so with the multiplier on 1/156.",
+          "An impiegato injured at work in the probation had the three days of the law at 60% alone, 125.21: art. 21 gives him the top-up. From 2 to 31 March 2026 a level 4 has 208.68 for the three days and 352.49 beside INAIL, 561.17 in all. The amount is a reading: art. 21 names none.",
+          "In the month in which the 90 days of INPS end, the Saturdays inside the days of the firm were left out: from 1 to 30 October 2026, seven days of INPS and then the firm's, a level 4 had 1,530.32 taken off and 313.02 paid; now 1,669.44 and 354.76.",
+          "The levels and the allowance of the quadri are cited on the signed text, and no more on an aggregator.",
+          "The increments of the impiegati in service on 1 January 1979, twelve and not five, are not modelled: declared."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-comunicazione-artigianato-whole-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Every clause that moves money, in eleven blind packets of 104 questions (home work, pay, hours, absences, apprentices, their table of 2018, end of the employment, FSBA, the injury in the trial period, and two that set the possible readings side by side), read on the images of the pages alone (for FSBA the text of its regulation too), without our values and, in the two of choices, without saying which reading is ours. Signatures, names and stamps were cut away. The INPS rates of the apprentices were read by the same model on 24 December 2026 for another artisan CCNL, on circ. 108/2018 and 140/2012. The answers were compared with the file by claude-opus-5-6.",
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-11-08-ai-comunicazione-artigianato-confartigianato-fsba",
+          "2026-11-08-ai-comunicazione-artigianato-apprenticeship",
+          "2026-11-14-ai-apprenticeship-percentages",
+          "2026-11-14-ai-function-allowance",
+          "2026-11-14-ai-artigianato-apprentice-inps",
+          "2026-11-15-ai-comunicazione-artigianato-confartigianato-comporto-window",
+          "2026-11-15-ai-comunicazione-artigianato-confartigianato-previgente-apprenticeship",
+          "2026-11-29-ai-comunicazione-artigianato-sunday-holidays",
+          "2026-12-16-ai-comunicazione-notice",
+          "2026-12-23-ai-overtime-rates",
+          "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift",
+          "2026-12-25-ai-comunicazione-artigianato-absence-part-time",
+          "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other",
+          "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows",
+          "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence",
+          "2026-12-25-ai-comunicazione-artigianato-after-recheck"
+        ],
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "fixed_term_entry_pay",
+          "levels",
+          "levels.1A.fixed_allowances",
+          "parameters.apprentice_net_cap",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.home_work",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "parameters.solidarity_funds",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules_by_category",
+          "work_rules.fine_caps",
+          "work_rules.injury_rules_by_category",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.regular_shift_premiums",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.comporto_windows",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.study_permits",
+          "work_rules.subsector_rules",
+          "work_rules.subsector_rules.ict.notice",
+          "work_rules.sunday_holidays",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.union_dues"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+            "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+            "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2026/09/Verbale-integrativo-del-CCNL-Area-Comunicazione-Norme-particolari-per-i-quadri-15-luglio-2026.pdf",
+            "sha256": "b446156243c13ea1a6e738004e846a9d1aeb546cebbcdf1da6ebea726b0954de"
+          },
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2018/11/Circolare_397/Allegati/5081_Circolare-numero-108-del-14-11-2018.pdf",
+            "sha256": "67b393337ceae0a16ffef8047de183a28eb9fc379c8aa33e9d4f3270d188a35e"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20140%20del%2014-12-2012.pdf",
+            "sha256": "180abca51ece055417944b22e482fbe49ce57d9f2a02ec3b5c947e3fa96edfe7"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          }
+        ],
+        "findings": [
+          "MATCH: the 64 minimi, eight levels at four dates in the two tables, each the one before plus the printed increase; the increments of 16.01 to 10.33, five of two years, from the month after; 1/173 and 1/156; the thirteenth, 1,538.76 for a hire on 16 March and 1,384.88 on the 17th at 1,846.51 a month; the cash allowance at 7% (126.60); the 51.65 of the quadri from 1 August 2026, less 25.82 at most for a superminimo; every percentage of the tables of the apprentices, that of 2018 included, and their five, four, three and two years; the net cap; the 10 euro of their increments.",
+          "MATCH: overtime at 35, 45, 50 and 65% (ten hours 144.09); the night at 40%, the holiday at 45% (eight hours of 1 May 123.81 beside the month), 60 and 10%; the shifts at 6% and 24%, eight hours of the third 22.73 on 1/156; the bank, ten hours for 14.04; the 10 and 20% of the flexible weeks; the 180 hours of ferie, the 16 of permits, the 32 of rests, 27 days and 26.67 hours on six days; the supplementary 10% and the 8% of the hours moved; ten days of travel allowance.",
+          "MATCH: the sickness of the operai (nothing for three days, the whole for ten, nothing after the 180th) and of the impiegati (six months, and half of it for four more past six years); twelve months of comporto in 21; the injury; the maternity on the net; the month at 30% of the minimo, 542.57; the 15 days of marriage leave; a holiday on a Sunday, 71.16 and 71.02; the illness in the notice.",
+          "MATCH: the notice of the operai, 50, 40, 30, 25 and 20 working days (2,561.63 at level 4, by the hour and not at the 26th), and of the impiegati in the three bands of service, also in the ICT, from the next 1st or 15th; the notice in the TFR; 5 twelfths on 15 June and 6 on 16 June; twenty days of ferie left 1,707.75; the first day of an increment after the path of art. 24, and at twenty years for an impiegato.",
+          "MATCH on the home workers, 1,000.00 by the tariffs: 220.00 at 22%, 74.00 at 7.4% without the 22% in its base (medium, two packets), 30.00 of expenses; the 30.00 and 25.00 of who pays no fund are owed to them too (medium). The least of 120 hours without the increments, 1,342.31 (medium), 28.17 less than with them, the reading the first packet leaned to.",
+          "MATCH on two readings that weigh against the worker: the premiums of the regular shifts are in the ferie and in the thirteenth alone (high); the training before 2025 matures no increment for who was in training then (high), and it is open for who was kept on before that day.",
+          "CORRECTED after the reading: ten hours ADDED to a part time by an elastic clause were refused. One packet gives them the 10% of the supplementary work (better grounded), another no premium (medium). The text does not settle it, and the file pays 115.00 at level 4 without increments, the reading for the worker.",
+          "THE READER LEANS THE OTHER WAY, for the worker, at 1,846.51 a month. (1) Overtime in the week of the third shift of who rotates on 1/156 (high): ten hours 159.79, the file 144.09 with a notice that gives the multiplier. (2) 4 October 2026, a Sunday: 71.02 or 71.16 (medium); the file nothing, the lists of arts. 59 and 64 being closed. (3) The four rests of who is hired in the year: all four (medium); the file by twelfths, two for a hire on 1 July, 170.78 less. (4) The 25.00 of SAN.ARTI. whole at half time in one packet, 12.50 in another (medium); the file 12.50. (5) A home worker with no work in the month: 30.00 and 25.00 owed all the same (low); the file nothing, 68.75 with the 22% and the 3%. (6) The month at 30% on the days of leave alone when it stops and starts again (medium); the file runs on the calendar.",
+          "THE READER LEANS THE OTHER WAY, against the worker; the file keeps the reading for the worker. (1) The 90 days more of a certified disability for the operai alone (medium). (2) A closure gives four weeks also to who has a longer notice (high): 1,707.76 at level 4, the file 2,561.63. (3) The fixed term of art. 38 bis: a level 4 paid as a level 6 and then as a 5, without counting the 5bis; the file as a 5 and then a 5bis. (4) The halves of a term made longer are those of the new term (medium). (5) Overtime at night on a Saturday: 35% or 40%, no rate being printed; the file 45%, with a notice.",
+          "THE READER LEANS THE OTHER WAY, with no side: the level of a term of 15 months goes up after seven months and a half (medium), the file after seven. A day of absence or of sickness of an impiegato at eight hours of 1/173 in one packet, 85.39, at a 26th in another (low), 71.02, as in the file.",
+          "OPEN for the reader and declared in the file: which of the three months of the violence leave is paid; the months of whole pay of a second illness of an impiegato; the rests and the ferie left at the end; the 80% of art. 37 on the element of the bilateral bodies (24.00) or beside it (30.00, the file).",
+          "FOUND and not modelled: the impiegati in service on 1 January 1979 reach twelve increments (art. 67). The INPS rates of the qualified workers and the agreement of 17 December 2021 were not asked.",
+          "The payslip of March 2026 at level 4 was computed by another payroll program from its own table: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet.",
+          "FSBA: the same amounts, 8.14 and 2.71 on 1,808.56 up to fifteen employees, 13.56 and 4.52 above. Over fifteen the CCNL (p. 16) still writes 0.45% and 0.15%, 8.14 and 2.71: the reader finds the regulation of the fund (art. 3) better grounded, as the file does. It leaves open whether 'il semestre precedente' of the headcount is the calendar one.",
+          "OPEN, injury at work in the trial period: art. 21 (p. 19) binds the firm to 'l'integrazione economica' for operai and impiegati, with no amount and no duration. The reader finds the figures of art. 69 less grounded there, since they are of the impiegato 'non in prova'. The file takes them as the reading more favourable to the worker: 561.17 for 2 to 31 March 2026 against 125.21 of the law alone."
+        ]
       }
     ]
   },
@@ -9211,16 +9490,16 @@
         "section": "Articolo 38 bis Contratto a termine per il reinserimento al lavoro",
         "quote": "4) durante il rapporto di lavoro la categoria di inquadramento sarà così determinata: prima metà del periodo: inferiore di due livelli rispetto a quello spettante per le mansioni per il cui svolgimento è stato stipulato il contratto; seconda metà del periodo: inferiore di un livello [...] fino a 120 giorni nel caso di rapporto di lavoro fino a 12 mesi e fino a 150 giorni nel caso di rapporto di lavoro di durata fino a 24 mesi."
       },
-      "transformation": "For a fixed term of at most 24 months, extensions included, that the employer states (FixedTerm.entry_pay, with the level of the duties and the agreed months). The whole classification is lower, with the 'trattamento economico e normativo': a level 4 is paid as a level 5 (EUR 1,581.74 in March 2026) and then as a level 5bis (1,654.35), not 1,808.56. No level is excluded: a level 5 loses one level in both halves, a level 6 none. The job is kept for 120 or 150 sick days in all, in place of the 12 months of art. 43, with the pay of arts. 62 and 69 and the 90 days more of a certified disability. DECLARED READINGS: (1) half of an odd term is rounded down, so the level goes up earlier: 15 months are 7 and 8; at seven months and a half a level 4 has EUR 36.31 less. (2) an extension leaves the halves of the term first agreed, so nobody goes back down; with the halves of the extended term, a term of 12 months made 18 goes up three months later, EUR 217.83 less for a level 4 at the pay of March 2026.",
+      "transformation": "For a fixed term of at most 24 months, extensions included, that the employer states (FixedTerm.entry_pay, with the level of the duties and the agreed months). The whole classification is lower, with the 'trattamento economico e normativo': a level 4 is paid as a level 5 (EUR 1,581.74 in March 2026) and then as a level 5bis (1,654.35), not 1,808.56. No level is excluded: a level 5 loses one level in both halves, a level 6 none. The job is kept for 120 or 150 sick days in all, in place of the 12 months of art. 43, with the pay of arts. 62 and 69 and the 90 days more of a certified disability. DECLARED READINGS: (1) half of an odd term is rounded down, so the level goes up earlier: 15 months are 7 and 8; at seven months and a half a level 4 has EUR 36.31 less. (2) an extension leaves the halves of the term first agreed, so nobody goes back down; with the halves of the extended term, a term of 12 months made 18 goes up three months later, EUR 217.83 less for a level 4 at the pay of March 2026. (3) level 5bis counts as a level, so two levels below a level 4 is level 5; without it a level 4 would be paid as a level 6 and then as a level 5, EUR 92.26 and 72.61 a month less in March 2026.",
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-6",
-        "extraction_timestamp": "2026-12-25T05:06:30Z",
+        "extraction_timestamp": "2026-12-25T17:24:17Z",
         "effective_from": "2018-02-27",
         "verified_by": "claude-opus-5-6",
-        "verified_at": "2026-12-25T05:06:30Z",
+        "verified_at": "2026-12-25T17:24:17Z",
         "verification_status": "verified",
-        "review_id": "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows"
+        "review_id": "2026-12-25-ai-comunicazione-artigianato-after-recheck"
       },
       "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
     }
