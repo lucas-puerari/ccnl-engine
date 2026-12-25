@@ -29,6 +29,8 @@ class StandbyKind(StrEnum):
 
     Attributes:
         HOURS: Hours of standby, paid at the working-day rate per hour.
+        HOLIDAY_HOURS: Hours of standby on a holiday, for a CCNL that pays them
+            a share of the normal hour (``StandbyRules.hour_shares``).
         WORKED_DAY: Day of 16 hours on a working day.
         REST_DAY: Day of 24 hours on a rest day.
         HOLIDAY: Day of 24 hours on a public holiday.
@@ -49,6 +51,7 @@ class StandbyKind(StrEnum):
     """
 
     HOURS = "hours"
+    HOLIDAY_HOURS = "holiday_hours"
     WORKED_DAY = "worked_day"
     REST_DAY = "rest_day"
     HOLIDAY = "holiday"
