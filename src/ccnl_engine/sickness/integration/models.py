@@ -20,6 +20,7 @@ from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.integration.band.models import SicknessDayBand
 from ccnl_engine.sickness.integration.condition.models import CarenzaByEvent
 from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+from ccnl_engine.sickness.integration.entitlement.models import SicknessEntitlement
 from ccnl_engine.sickness.integration.hourly import HourlyEmployerIntegration
 from ccnl_engine.sickness.integration.share import FixedTermDailyShare
 from ccnl_engine.sickness.integration.tier import SicknessTier
@@ -44,8 +45,7 @@ class SicknessRules(BaseModel):
 
     Attributes:
         carenza_integration_rate: Fraction of gross daily pay the company
-            covers during the waiting period (days 1-``carenza_days``).
-            ``1.0`` = full pay; ``0.0`` = no company coverage.  With
+            covers during the waiting period (days 1-``carenza_days``).  With
             ``cumulation`` the waiting day takes the lower of this rate and
             the rate of the day.
         full_pay_integration_rate: Target fraction of gross daily pay the
@@ -53,11 +53,10 @@ class SicknessRules(BaseModel):
             pays the difference above the INPS indemnity.  The flat rate
             without ``tiers`` or the cumulated history.
         tiers: Optional list of month-gated integration tiers for CCNLs
-            that reduce the integration rate after several months of
-            sickness (e.g. 100% for months 1-9, 90% for months 10-12).
+            that reduce the rate after months of sickness.
         day_bands: Day-gated integration bands, for CCNLs that set the rate
-            by the day of the episode; a day in a band takes its rate
-            before any tier.
+            by the day of the episode, before any tier.
+        entitlement: From when the CCNL pays, by service and length.
         serious_day_bands: Rates of the added days of a serious illness.
         excluded_treatment_days: Stated treatment days are out of the comporto.
         comporto_calendar_year: Whether ``max_duration_days`` counts the
@@ -180,6 +179,7 @@ class SicknessRules(BaseModel):
     full_pay_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
     tiers: tuple[SicknessTier, ...] = Field(default=())
     day_bands: tuple[SicknessDayBand, ...] = Field(default=())
+    entitlement: SicknessEntitlement | None = None
     serious_day_bands: tuple[SicknessDayBand, ...] = Field(default=())
     excluded_treatment_days: bool = False
     comporto_calendar_year: bool = False

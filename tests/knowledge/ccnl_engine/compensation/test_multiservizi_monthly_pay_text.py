@@ -179,3 +179,11 @@ def test_the_bilateral_body_by_hours(ccnl: str, hours: int, share: str) -> None:
         AccountKind.BILATERAL_FUND_EMPLOYER: Decimal(share),
         AccountKind.BILATERAL_FUND_EMPLOYEE: Decimal(share),
     }
+
+
+def test_the_check_of_2025_gives_no_rise() -> None:
+    """Art. 73-bis (p. 84): an actual IPCA below the forecast raises nothing.
+
+    ISTAT, 15 June 2026: 1.9% for 2025, forecast 2.0% on 12 June 2025.
+    """
+    assert month(ANIP, 7).period_gross == month(ANIP, 6).period_gross

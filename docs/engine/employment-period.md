@@ -26,6 +26,9 @@ with its provenance:
 - `by_30`: one thirtieth per day of a 30-day commercial month (a span to the
   month end runs to day 30, day 31 counts as day 30);
 - `by_hourly`: `daily_hours / hourly_divisor` per employed Monday to Friday;
+  with `absence_rules.part_month_less_hours` the whole month less the same
+  quota for each Monday to Friday out of the employment, never below the hours
+  worked once half of the month is out (Chimica art. 16 point 1 b);
 - `by_month_hours`: one share per employed Monday to Friday out of the
   Mondays to Fridays of the month (weekday holidays included), for a CCNL
   that deducts unworked hours in proportion to the working hours of the
@@ -222,14 +225,31 @@ print(len(short.period_results))  # 3: July, August, September
 print(short.annual_gross)  # 6243.15: three months plus 3/12 of each extra month
 ```
 
-```python
-from ccnl_engine.inputs import CalendarOverride, CalendarOverrideReason, WorkCalendar
+Many clauses accrue the quattordicesima from 1 July to 30 June and pay it at
+the beginning of July. Its run is the one of June, whatever the day of the
+payment: a run of July would count one month too many, and is refused. To pay
+it with the July salary, move the day:
 
-july = CalendarOverride(
-    calendar=WorkCalendar.from_additional_months(
-        2026, 14, fourteenth_payment_month=7
+```python
+july = CompetenceYearPlan(
+    year=2026,
+    employment=Employment(
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        contract_type=Permanent(),
     ),
-    reason=CalendarOverrideReason.PAYMENT_MONTH,
-    note="quattordicesima paid with the July salary",
+    employer=employer,
+    payment_dates={"2026-06-fourteenth": date(2026, 7, 27)},
 )
 ```
+
+It is computed on the pay of June, that of the clause ("in atto al 30 giugno").
+Eight clauses name no day of that pay (Multiservizi, Autorimesse, Noleggio
+autobus, Recapito, Vigilanza): paid from 1 July, their quattordicesima is
+computed on the pay in force in July, so on a rise of that day.
+
+The refusal reads the run and the calendar alone: a caller who states
+`extra_month_accrual` decides the months of the extra month.
+
+Where the CCNL names no accrual period, a `CalendarOverride` with the reason
+`PAYMENT_MONTH` can move the run itself, and the twelve months with it.

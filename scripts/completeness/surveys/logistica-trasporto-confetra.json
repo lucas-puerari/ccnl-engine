@@ -809,6 +809,17 @@
     },
     {
       "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 54 bis",
+      "text": 0,
+      "page": 66,
+      "quote": "riguardante i primi tre giorni sarà disciplinato come di seguito",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "section_one_tenure",
       "clause": "Art. 63",
       "text": 0,

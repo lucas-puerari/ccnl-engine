@@ -596,6 +596,35 @@
         "note": "Quote read by OCR of a scanned PDF."
       }
     },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "termali.pdf",
+            "title": "Art. 37 – 13° e 14° mensilità",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "47",
+          "section": "Art. 37 cc. I-II - 13a e 14a mensilità",
+          "quote": "con la retribuzione del mese di giugno l’Azienda erogherà altresì una 14a mensilità [...] Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell’anno, la lavoratrice e il lavoratore ha diritto a tanti dodicesimi"
+        },
+        "transformation": "The clause names the payment and not the twelve months: ours is that of the twelfths that end with the month of the payment, 1 July to 30 June (declared reading).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-aziende-termali-federterme-fourteenth-accrual"
+        }
+      }
+    },
     "accrual_rule_fixed_term": {
       "comparison": "working_days_26",
       "provenance": {
@@ -4469,7 +4498,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "d955f644edaac5e35c7eb815580d5bd4f6d545ef7db7b2099b54b70613eb69c3",
+    "source_hash": "58f6a97976f465888722a24ffb343802f964d63c053cbbdd09740aac55db30b2",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -4728,7 +4757,8 @@
           "verified_by": "claude-opus-5-6",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-aziende-termali-federterme-six-months-and-injury-holiday"
-        }
+        },
+        "note": "READING, vertical part time by the week (Employment.work_pattern): of the waiting days the CCNL does not pay whole only those agreed as days of work are taken off, at the quota of the CCNL, since a day without work due has no pay to lose. Three days a week, Monday to Wednesday, 24 hours of 40, level 3, third illness of the year, from Thursday to Sunday: nothing off, against a loss of 33.08 on the days of the calendar. From the fourth day the indemnity stands on every day INPS counts, worked or not (circular INPS 182 of 4 August 1997, par. 1: a week with 'giornate di totale inattivita'' is 'equiparabile [...] al part time orizzontale'). OPEN: circular INPS 41 of 13 March 2006, par. 6-2, on the part time 'verticale e misto', pays 'in misura ridotta' an illness that starts in a pause; it does not name the week, nor the circular of 1997. Taken, the first: an illness that starts on a day off of the week has the whole rate; other reading, the lower rate of who is out of work."
       }
     },
     "sickness_rules_by_category": {
@@ -8342,6 +8372,53 @@
           "Confirmed: art. 35 lett. b) deducts each normal hour not worked at the monthly pay over 173.33 and prints no divisor for a whole day of absence.",
           "OPEN: art. 20 proportions the treatment of a part-timer and does not say which monthly pay art. 35 divides for him, his own or an hourly basis consistent with the proportion. The file takes the full-time pay and declares the other.",
           "OPEN: the 1/26 the page prints for a holiday on a Sunday could be read for a day of absence too. The file keeps the hours, which the clause on absences names, and declares the amount."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-aziende-termali-federterme-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 37 cc. I-II - 13a e 14a mensilità, p. 47 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The clause names the payment and not the twelve months: July to June is our reading, the one the run of June already computed."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-aziende-termali-federterme-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the OCR text of p. 47 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-aziende-termali-federterme-fourteenth-accrual"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "AMBIGUOUS: the words name the payment with the June pay and no twelve months. Its own reading is July to June, with low confidence; the calendar year is also possible. The file declares July to June.",
+          "On July to June, July 2026 does not count and a payment in the July payslip changes nothing.",
+          "Not settled by the page it was shown: the day of the pay the quattordicesima is computed on."
         ]
       }
     ],

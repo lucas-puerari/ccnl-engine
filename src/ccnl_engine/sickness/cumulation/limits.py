@@ -1,8 +1,7 @@
 """The window, the hospital stays and the caps of a cumulated comporto.
 
-The pieces of :class:`~ccnl_engine.sickness.cumulation.rules.CumulativeTreatment`
-that read :class:`~ccnl_engine.sickness.comporto.chain.ChainComporto` (ANIA
-artt. 44 and 46) and the fixed-term cap of the cumulation.
+The pieces of ``CumulativeTreatment`` that read ``ChainComporto`` (ANIA artt. 44
+and 46) and the fixed-term cap of the cumulation.
 """
 
 from __future__ import annotations
@@ -26,6 +25,7 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
 
 __all__ = [
+    "DayCount",
     "capped",
     "chain_window_first",
     "counted_out",

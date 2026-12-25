@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-09-13 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2026-09-01 |
 
 ## Review history
@@ -71,6 +71,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Holidays on a Sunday, Saturday or another holiday, art. 17. | corrected | The rule was derived from another copy; checked on the signed text: 1/22 on a Sunday, a Saturday or another holiday, nothing on the compensatory rest day. 4 October, a national holiday from 2026, was missing although art. 17 takes in every variation set by the authority. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 42 bis of the CCNL of 30 July 2021 (p. 42) and the renewal of 13 September 2024 (p. 11), the Cassa Mutua contribution. | corrected | The bundle had no Cassa Mutua: 21 euro a month from 2014 and 26 from October 2024, with the 10% solidarity contribution. The 2024 welfare (60 a year, 150 in January 2025 and 2026) is paid on a welfare platform or as ticket compliments: not a pay item. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The overtime bands: art. 19 (p. 24, page image) of the CCNL 2021-2023, and the renewal of 13 September 2024 (read by OCR). | confirmed | The four bands cited a secondary site: art. 19 confirms 25%, 50%, 65% and 75%. The renewal of 2024 does not name the article. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The months the quattordicesima accrues over, Art. 25 - Quattordicesima mensilità, p. 27 (text layer). | corrected | Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused. |
+| 2026-12-24 | gpt-6-sol (ai) | Blind reading of the clause by a separate model on the text layer of p. 27 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading. | confirmed | MATCH: the clause names the twelve months, 1 July to 30 June.<br>MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months. |
 
 ## Salary table
 

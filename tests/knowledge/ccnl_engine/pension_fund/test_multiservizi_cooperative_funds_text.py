@@ -3,6 +3,10 @@
 1% each of the "minimo tabellare e indennità di contingenza 1/1/2001" of the
 level: 12.23 at the quadri, 10.90 at level 6, 9.77 at level 5, 8.93 at level 2.
 Fondapi for the Confapi firms, Previdenza Cooperativa for the cooperatives.
+
+The joining fee, once, with the first contribution: Fondapi 5.68 and 5.68
+(circular of the fund for 2026, PDF p. 8, and Allegato 19 of the CCNL),
+Previdenza Cooperativa 10.00 of the employer alone (circular 2/2026, PDF p. 7).
 """
 
 from __future__ import annotations
@@ -50,3 +54,24 @@ def test_the_funds_on_the_bases_of_2001(
     )
 
     assert posted(run) == shares(share, share, solidarity)
+
+
+@pytest.mark.parametrize(
+    ("fund", "march"),
+    [
+        ("FONDAPI", ("14.61", "14.61", "1.46")),
+        ("PREVIDENZA_COOPERATIVA", ("18.93", "8.93", "1.89")),
+    ],
+)
+def test_the_joining_fee_of_the_fund(fund: str, march: tuple[str, str, str]) -> None:
+    """Joined in March, level 2: 8.93 and the fee, in April 8.93 alone."""
+    joined = date(2026, 3, 10)
+    first, second = (
+        member_run(
+            COOP, "2", (fund, "0.01"), m, joined, category=WorkerCategory.OPERAIO
+        )
+        for m in (3, 4)
+    )
+
+    assert posted(first) == shares(*march)
+    assert posted(second) == shares("8.93", "8.93", "0.89")

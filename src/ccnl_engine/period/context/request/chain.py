@@ -26,6 +26,7 @@ from ccnl_engine.seniority.freeze.rules import (
     months_in_cohort,
     months_without_freeze,
 )
+from ccnl_engine.seniority.promotion.rules import before_promotion
 from ccnl_engine.seniority.services import seniority_months_at
 from ccnl_engine.working_time.flat_pay.rules import job_shared
 
@@ -100,7 +101,7 @@ def _category_chain(
     """
     months = seniority_months_at(
         request.seniority,
-        contract.tctx.competence,
+        contract.tctx.pay,
         contract.ccnl.parameters.seniority_increments.mid_month_days,
     )
     if months is not None and seniority_conversion(contract.ccnl, request):
@@ -114,16 +115,16 @@ def _category_chain(
                 age_rule(increments.counted_from_age, worker_category),
                 request.seniority.birth_date,
                 None if period is None else period.started_on,
-                contract.tctx.competence,
+                contract.tctx.pay,
             ),
             increments.freezes,
             request.seniority.as_of,
-            contract.tctx.competence,
+            contract.tctx.pay,
         )
         months = months_in_cohort(
             months,
             increments.hired_until,
-            contract.tctx.competence,
+            contract.tctx.pay,
             None if period is None else period.started_on,
         )
     # An unknown apprenticeship duration counts the service alone (a lower
@@ -135,7 +136,7 @@ def _category_chain(
         contract.ccnl,
         contract.level,
         request.contract_type,
-        contract.tctx.competence,
+        contract.tctx.pay,
         seniority_months=months,
         increment_months=increment_months,
         roles=request.held_roles,
@@ -158,14 +159,14 @@ def _category_chain(
             None
             if request.seniority is None
             else request.seniority.career_months_in_month(
-                contract.tctx.competence.year, contract.tctx.competence.month
+                contract.tctx.pay.year, contract.tctx.pay.month
             )
         ),
     )
     chain = job_shared(chain, contract.ccnl, request.weekly_hours)
     chain = with_seasonal_supplement(chain, contract.ccnl, request)
     lodging = request.service_lodging
-    return with_lodging(chain, lodging, contract.tctx.competence), scaling
+    return with_lodging(chain, lodging, contract.tctx.pay), scaling
 
 
 def with_change(
@@ -177,17 +178,14 @@ def with_change(
 ) -> MonthChains:
     """Return the chain and the full-time chain of a month split by a promotion.
 
-    The level before is priced with the seniority before the promotion.
+    The level before is priced with the seniority before the promotion, the
+    earlier one still in force.
 
     Returns:
         Each chain shared between the level before and the level of the run,
         with the chain of each level.
     """
-    seniority = request.seniority
-    before = replace(
-        request,
-        seniority=None if seniority is None else replace(seniority, promotion=None),
-    )
+    before = replace(request, seniority=before_promotion(request.seniority))
     old = replace(contract, level=contract.ccnl.level_by_code(change.from_level))
     old_chain, _ = base_chain(before, old, worker_category)
     old_full, _ = base_chain(before, old, worker_category, part_time=False)

@@ -435,8 +435,8 @@ class TestCalendarOverride:
     """An override replaces the standard calendar only when it is valid."""
 
     def test_payment_month_override_keeps_the_annual_gross(self) -> None:
-        """Commercio quattordicesima paid in July: same gross, later run."""
-        commercio = "commercio-confcommercio"
+        """Alimentari PMI quattordicesima paid in July: same gross, later run."""
+        ccnl_id = "alimentari-pmi-unionalimentari"
         override = CalendarOverride(
             calendar=WorkCalendar.from_additional_months(
                 _YEAR, 14, fourteenth_payment_month=7
@@ -445,12 +445,12 @@ class TestCalendarOverride:
             note="quattordicesima paid with the July salary",
         )
         standard = calculate_competence_year(
-            year_plan(_YEAR, commercio, "4"),
+            year_plan(_YEAR, ccnl_id, "4"),
             repo=bundled_repository(),
             resolver=bundled_policies(),
         )
         moved = calculate_competence_year(
-            year_plan(_YEAR, commercio, "4", calendar_override=override),
+            year_plan(_YEAR, ccnl_id, "4", calendar_override=override),
             repo=bundled_repository(),
             resolver=bundled_policies(),
         )
