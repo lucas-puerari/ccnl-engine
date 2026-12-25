@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-10-08 |
-| **Last review** | 2026-12-24 |
+| **Last review** | 2026-12-25 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -109,6 +109,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-24 | gpt-6-sol (ai) | The jobs that handle money at each level, on the text of the pages alone, without the data nor our reading. | confirmed | MATCH: none at the levels 1 to 5. The jobs of invoicing, of the bar and of the reception do not say that the worker takes money.<br>Level 6 was not among the pages: it has no such mark in the file. |
 | 2026-12-24 | claude-opus-5-6 (ai) | The unpaid absence of a part-timer, arts. 20 and 35 (PDF pp. 35-37 and 45-46), on the page images. | confirmed | The quotes of art. 35 (p. 45) and art. 20 (p. 36) are those of the page images. No amount changes: the deduction of a part-timer, by the hour, is now declared as our reading with those of the other ones. |
 | 2026-12-24 | gpt-6-sol (ai) | The unpaid absence of a full-timer and of a part-timer, arts. 20 and 35 (PDF pp. 35-37 and 45-46), on the page images with open questions, without this file nor its answers. | flagged | Confirmed: art. 35 lett. b) deducts each normal hour not worked at the monthly pay over 173.33 and prints no divisor for a whole day of absence.<br>OPEN: art. 20 proportions the treatment of a part-timer and does not say which monthly pay art. 35 divides for him, his own or an hourly basis consistent with the proportion. The file takes the full-time pay and declares the other.<br>OPEN: the 1/26 the page prints for a holiday on a Sunday could be read for a day of absence too. The file keeps the hours, which the clause on absences names, and declares the amount. |
+| 2026-12-25 | claude-opus-5-6 (ai) | The element a firm that omits the health fund owes, art. 77 VIII (PDF p. 68, page image), and the pays it enters, arts. 24 XII, 35, 37, 82 and 83. | corrected | The 16.00 a month was paid as a sum apart: the overtime, the notice and the sickness did not hold it. It is now pay of the month: ten hours of daytime overtime are 1.29 more. The 13th and the 14th stay 16.00. |
+| 2026-12-25 | gpt-6-sol (ai) | The same clauses, on the text of the pages with open questions, without this file nor its answers. | flagged | Confirmed, art. 77 VIII (p. 68): the 16.00 are pay, in the hour of overtime, in the 13th and the 14th once, in the ferie, the notice and the sickness.<br>OPEN, art. 24 XII (p. 41): the reader finds better grounded that the 40% leaves them out, as the list does not name them, 131.23 for ten hours; the file takes the reading more favourable to the worker, 131.60, and says so.<br>OPEN, art. 43 II (p. 51): the list of the TFR does not name them; the reader would count those of the 13th and the 14th alone. The file counts the fourteen, as before, and says so. |
 
 ## Salary table
 
