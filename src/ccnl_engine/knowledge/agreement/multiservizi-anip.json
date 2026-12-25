@@ -864,14 +864,14 @@
             "section": "Art. 69 - Assistenza sanitaria integrativa, punto 2",
             "quote": "per ogni lavoratore dipendente in forza con rapporto di lavoro a tempo indeterminato, non in prova, ivi compresi i lavoratori con contratto di apprendistato, è stabilito a carico del datore di lavoro la seguente contribuzione: a. dall’1 luglio 2013 si riconosce un contributo a carico dell’impresa pari a € 4,00 mensili per i lavoratori con orario medio settimanale fino a 28 ore; b. dall’1 luglio 2013 si riconosce un contributo a carico dell’impresa pari a € 6,00 mensili peri lavoratori con orario medio settimanale sopra le 28 ore."
           },
-          "transformation": "6 euro a month of the employer, 4 for a worker of at most 28 hours a week, for the permanent workers and the apprentices the employer enrols (contractual_funds). OUR READING: owed in the probation too, since the same point owes it \"con riferimento alla data in cui interviene l’instaurazione del rapporto di lavoro\", against the words \"non in prova\" of its first line; employer cost only. The month of a hiring that leaves 15 days or fewer is charged whole, where the point owes none. The INPS solidarity contribution of 10% (L. 166/1991 art. 9-bis) comes on top: \"al netto del contributo di solidarietà\". The second model reads the first line as it is: nothing in the probation, and nothing for the month of a hiring on the 20th.",
+          "transformation": "6 euro a month of the employer, 4 for a worker of at most 28 hours a week, for the permanent workers and the apprentices the employer enrols (contractual_funds). OUR READING: the first line leaves out who is \"in prova\", the last one owes the share \"con riferimento alla data in cui interviene l’instaurazione del rapporto di lavoro\". The file charges it from the hire, month by month: who passes the probation costs the same as with arrears at its end, who leaves in it 6.00 a month more than with the first line alone, 4.00 up to 28 hours. Employer cost only. The month of a hiring that leaves 15 days or fewer is charged whole, where the point owes none. The INPS solidarity contribution of 10% (L. 166/1991 art. 9-bis) comes on top: \"al netto del contributo di solidarietà\". The second model reads the first line alone: nothing in the probation, and nothing for the month of a hiring on the 20th.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
             "extraction_timestamp": "2026-12-24T23:32:59Z",
             "effective_from": "2013-07-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T23:32:59Z",
+            "verified_at": "2026-12-25T02:16:42Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-multiservizi-anip-leaves"
           }
@@ -7987,7 +7987,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "d3f9f7363d039211730006fb40f7e20007507eb8096147a080abfcc4ae4d6e36",
+    "source_hash": "c1b29fb0f82bc31a0e512e3b1c8ba23bda95041075fb56c6dd3e9a02ebd93084",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -8822,7 +8822,7 @@
               "section": "Art. 34 n. 2 - Interruzioni e sospensioni di lavoro",
               "quote": "per le ore perdute, per le quali gli operai non vengono trattenuti a disposizione, non essendo stati preavvisati in termine utile in relazione alla prevedibilità dell’evento, sarà corrisposto per la prima giornata di sospensione il 70% della retribuzione tabellare;"
             },
-            "transformation": "The hours an operaio loses on the first day of a suspension not warned of in time deduct the whole pay less 70% of the tabellare alone (art. 18: the amount of the table, without contingenza). The hours at the disposal of the firm (n. 1) stay paid: no absence. Those warned of in time (n. 3) and the days after the first are an absence without a reason. An event of an impiegato, or longer than a day, is refused.",
+            "transformation": "The hours an operaio loses on the first day of a suspension not warned of in time deduct the whole pay less 70% of the tabellare alone (art. 18: the amount of the table, without contingenza). The hours at the disposal of the firm (n. 1) stay paid: no absence. Those warned of in time (n. 3) and the days after the first are an absence without a reason. An event of an impiegato, or longer than a day, is refused. OUR READING: a whole day lost is a 22nd both of the pay taken off and of the tabellare given back, 34.46 less at level 2 in March 2026. Counted as eight hours over 173 on both sides, nearer to \"ore perdute\", it would be 35.06, less for the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -9023,12 +9023,12 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T02:07:42Z",
+            "extraction_timestamp": "2026-12-25T02:16:42Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T02:07:42Z",
+            "verified_at": "2026-12-25T02:16:42Z",
             "verification_status": "verified",
-            "review_id": "2026-12-24-ai-multiservizi-anip-leaves"
+            "review_id": "2026-12-25-ai-multiservizi-anip-bank-comporto"
           }
         }
       }
@@ -9106,16 +9106,16 @@
                 "section": "Art. 11",
                 "quote": "la conservazione del posto per i lavoratori assenti con contratto a termine è limitata ad un periodo massimo pari ad un terzo della durata del contratto iniziale, non si estende oltre la scadenza del termine apposto al contratto e comunque non può superare la durata prevista per i lavoratori a tempo indeterminato."
               },
-              "transformation": "The comporto of a fixed-term contract: a third of its planned length in months of 30 days, a fraction as a whole day, at most that of a permanent one. Past it the run posts the INPS indemnity alone, as past every comporto of the file. Art. 11 limits \"la conservazione del posto\". Art. 51 then says for every worker: \"Ove ciò non avvenga e l’impresa non proceda al licenziamento, il rapporto rimane sospeso, salvo la decorrenza dell’anzianità\" (CNEL 105782 p. 67), so past the limit no pay is owed; \"fino al 180° giorno\" (p. 68) is the longest treatment of the operai, within the job kept. The other reading, the pay of the operai to day 180 while the contract goes on, gives 340.65 in March to an operaio of level 2 ill since 1 January on a contract of six months, 0 here; the second model preferred it, without quoting the suspension.",
+              "transformation": "The comporto of a fixed-term contract: a third of its planned length in months of 30 days, a fraction as a whole day, at most that of a permanent one. Past it the run posts the INPS indemnity alone, as past every comporto of the file. Art. 11 limits \"la conservazione del posto\". Art. 51 then says for every worker: \"Ove ciò non avvenga e l’impresa non proceda al licenziamento, il rapporto rimane sospeso, salvo la decorrenza dell’anzianità\" (CNEL 139292 p. 22), so past the limit no pay is owed; \"fino al 180° giorno\" (p. 24) is the longest treatment of the operai, within the job kept. The other reading, the pay of the operai to day 180 while the contract goes on, gives 340.65 in March to an operaio of level 2 ill since 1 January on a contract of six months, 0 here; the second model preferred it, without quoting the suspension.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-24T23:06:26Z",
+                "extraction_timestamp": "2026-12-25T02:16:42Z",
                 "verification_status": "verified",
                 "effective_from": "2021-06-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-24T23:06:26Z",
-                "review_id": "2026-12-24-ai-multiservizi-anip-events"
+                "verified_at": "2026-12-25T02:16:42Z",
+                "review_id": "2026-12-25-ai-multiservizi-anip-bank-comporto"
               }
             }
           }
@@ -9260,16 +9260,16 @@
                   "section": "Art. 11",
                   "quote": "la conservazione del posto per i lavoratori assenti con contratto a termine è limitata ad un periodo massimo pari ad un terzo della durata del contratto iniziale, non si estende oltre la scadenza del termine apposto al contratto e comunque non può superare la durata prevista per i lavoratori a tempo indeterminato."
                 },
-                "transformation": "The comporto of a fixed-term contract: a third of its planned length in months of 30 days, a fraction as a whole day, at most that of a permanent one. Past it the run posts the INPS indemnity alone, as past every comporto of the file. Art. 11 limits \"la conservazione del posto\". Art. 51 then says for every worker: \"Ove ciò non avvenga e l’impresa non proceda al licenziamento, il rapporto rimane sospeso, salvo la decorrenza dell’anzianità\" (CNEL 105782 p. 67), so past the limit no pay is owed; \"fino al 180° giorno\" (p. 68) is the longest treatment of the operai, within the job kept. The other reading, the pay of the operai to day 180 while the contract goes on, gives 340.65 in March to an operaio of level 2 ill since 1 January on a contract of six months, 0 here; the second model preferred it, without quoting the suspension.",
+                "transformation": "The comporto of a fixed-term contract: a third of its planned length in months of 30 days, a fraction as a whole day, at most that of a permanent one. Past it the run posts the INPS indemnity alone, as past every comporto of the file. Art. 11 limits \"la conservazione del posto\". Art. 51 then says for every worker: \"Ove ciò non avvenga e l’impresa non proceda al licenziamento, il rapporto rimane sospeso, salvo la decorrenza dell’anzianità\" (CNEL 139292 p. 22), so past the limit no pay is owed; \"fino al 180° giorno\" (p. 24) is the longest treatment of the operai, within the job kept. The other reading, the pay of the operai to day 180 while the contract goes on, gives 340.65 in March to an operaio of level 2 ill since 1 January on a contract of six months, 0 here; the second model preferred it, without quoting the suspension.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T23:06:26Z",
+                  "extraction_timestamp": "2026-12-25T02:16:42Z",
                   "verification_status": "verified",
                   "effective_from": "2021-06-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T23:06:26Z",
-                  "review_id": "2026-12-24-ai-multiservizi-anip-events"
+                  "verified_at": "2026-12-25T02:16:42Z",
+                  "review_id": "2026-12-25-ai-multiservizi-anip-bank-comporto"
                 }
               }
             }
@@ -9344,16 +9344,16 @@
                   "section": "Art. 11",
                   "quote": "la conservazione del posto per i lavoratori assenti con contratto a termine è limitata ad un periodo massimo pari ad un terzo della durata del contratto iniziale, non si estende oltre la scadenza del termine apposto al contratto e comunque non può superare la durata prevista per i lavoratori a tempo indeterminato."
                 },
-                "transformation": "The comporto of a fixed-term contract: a third of its planned length in months of 30 days, a fraction as a whole day, at most that of a permanent one. Past it the run posts the INPS indemnity alone, as past every comporto of the file. Art. 11 limits \"la conservazione del posto\". Art. 51 then says for every worker: \"Ove ciò non avvenga e l’impresa non proceda al licenziamento, il rapporto rimane sospeso, salvo la decorrenza dell’anzianità\" (CNEL 105782 p. 67), so past the limit no pay is owed; \"fino al 180° giorno\" (p. 68) is the longest treatment of the operai, within the job kept. The other reading, the pay of the operai to day 180 while the contract goes on, gives 340.65 in March to an operaio of level 2 ill since 1 January on a contract of six months, 0 here; the second model preferred it, without quoting the suspension.",
+                "transformation": "The comporto of a fixed-term contract: a third of its planned length in months of 30 days, a fraction as a whole day, at most that of a permanent one. Past it the run posts the INPS indemnity alone, as past every comporto of the file. Art. 11 limits \"la conservazione del posto\". Art. 51 then says for every worker: \"Ove ciò non avvenga e l’impresa non proceda al licenziamento, il rapporto rimane sospeso, salvo la decorrenza dell’anzianità\" (CNEL 139292 p. 22), so past the limit no pay is owed; \"fino al 180° giorno\" (p. 24) is the longest treatment of the operai, within the job kept. The other reading, the pay of the operai to day 180 while the contract goes on, gives 340.65 in March to an operaio of level 2 ill since 1 January on a contract of six months, 0 here; the second model preferred it, without quoting the suspension.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T23:06:26Z",
+                  "extraction_timestamp": "2026-12-25T02:16:42Z",
                   "verification_status": "verified",
                   "effective_from": "2021-06-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T23:06:26Z",
-                  "review_id": "2026-12-24-ai-multiservizi-anip-events"
+                  "verified_at": "2026-12-25T02:16:42Z",
+                  "review_id": "2026-12-25-ai-multiservizi-anip-bank-comporto"
                 }
               }
             }
@@ -11053,8 +11053,7 @@
           "work_rules.study_permits",
           "work_rules.paid_training",
           "parameters.health_funds[asim]",
-          "work_rules.time_supplements.overtime_bank_share",
-          "work_rules.leave_rules.banked_overtime"
+          "work_rules.time_supplements.overtime_bank_share"
         ],
         "outcome": "corrected",
         "sources": [
@@ -11083,22 +11082,68 @@
           "work_rules.probation_exit",
           "work_rules.travel_allowance.relocation_months",
           "work_rules.time_supplements.supplement_bands",
-          "work_rules.absence_rules.reasons",
           "work_rules.absence_rules.hours_at_hourly_quota",
           "work_rules.study_permits",
-          "work_rules.paid_training",
-          "work_rules.leave_rules.banked_overtime",
-          "work_rules.sickness_rules.comporto_windows",
-          "parameters.health_funds[asim]"
+          "work_rules.paid_training"
         ],
         "outcome": "confirmed",
         "findings": [
           "Same amounts: 207.38 for five days of violence leave past the ninetieth, 434.50 and 1,129.70 for a transfer, 4.11 for a rest day moved, 22.60 for three hours of absence, 75.35 for ten hours of a union leader, 150 hours of study whole for a part-timer.",
-          "Probation: the half month, or the whole one, as in the file. It does not say how to count the days before the hiring: half a month would be 651.75, the file pays the working days to the 15th, 592.50 for who was hired on 2 March.",
-          "Day without notice: 24.79 as a 22nd of the tabellare, or 25.22 as eight hours, which it finds closer to the words \"ore perdute\". The file takes the day off as a 22nd and gives back 24.79.",
+          "Probation: the half month, or the whole one, as in the file. It does not say how to count the days before the hiring: half a month would be 651.75, the file pays the working days to the 15th, 592.50 for who was hired on 2 March."
+        ],
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "separate_model",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-multiservizi-anip-bank-comporto",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 31, the month in which the banked hours not rested are paid, and arts. 11 and 51, the pay of a fixed term past a third of its length.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.sickness_rules.comporto_windows"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          }
+        ],
+        "findings": [
+          "The hours of the bank were in no account, so those not rested were never paid. They are paid with June of the next year, a reading declared in the rule.",
+          "Art. 51 suspends the relation past the limit of the job kept, for every worker: the end of the pay of a fixed term at a third of its length rests on that sentence, now quoted."
+        ]
+      },
+      {
+        "id": "2026-12-25-pi-multiservizi-anip-differences",
+        "date": "2026-12-25",
+        "scope": "The bank of the hours, the sick pay of a fixed term past the job kept, the ASIM share in the probation and the 70% of a day lost without notice, asked without the answers of the file. The points where the reader differs or finds the text silent: the file keeps its reading and declares the other.",
+        "checked": [
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.sickness_rules.comporto_windows",
+          "parameters.health_funds[asim]",
+          "work_rules.absence_rules.reasons"
+        ],
+        "outcome": "flagged",
+        "findings": [
           "Bank: the premium at once, the hours rested within six months and paid within twelve at the hour in force; the text names no month of payment.",
           "Fixed term: the job is kept two months of a contract of six. The pay of the operai would go on to day 180 while the contract lasts: no sentence on the operai ties it to the limit. It did not quote the suspension of art. 51. For the impiegati the pay ends with the limit.",
-          "ASIM: 6.00, 4.00 and the 0.50 of a new member. Nothing in the probation and nothing for the month of a hiring on the 20th: the file charges both."
+          "ASIM: 6.00, 4.00 and the 0.50 of a new member. Nothing in the probation and nothing for the month of a hiring on the 20th: the file charges both.",
+          "Day without notice: 24.79 as a 22nd of the tabellare, or 25.22 as eight hours, which it finds closer to the words \"ore perdute\". The file takes the day off as a 22nd and gives back 24.79."
         ],
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",

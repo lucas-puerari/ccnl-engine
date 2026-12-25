@@ -1547,7 +1547,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/multiservizi-anip",
       "ruleset_version": "2026.2",
-      "source_hash": "d3f9f7363d039211730006fb40f7e20007507eb8096147a080abfcc4ae4d6e36",
+      "source_hash": "c1b29fb0f82bc31a0e512e3b1c8ba23bda95041075fb56c6dd3e9a02ebd93084",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/multiservizi-anip.json.gz"
@@ -1564,7 +1564,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/multiservizi-cooperative-confapi",
       "ruleset_version": "2026.1",
-      "source_hash": "41c66a5f4df4e19c8d3d2788a174815c4c87cbffa5315698a2fe977197ce05e7",
+      "source_hash": "338d528d9136b90f4a81c04c01964bd9d17eea468956b98d7e556e82e284ad55",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/multiservizi-cooperative-confapi.json.gz"
