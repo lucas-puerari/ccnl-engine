@@ -1271,6 +1271,27 @@
       "remediation": "Recheck 66% on the first three days of the fourth absence of the calendar year up to five days and 50% from the fifth (p. 160)."
     },
     {
+      "id": "sickness_waiting_days_vertical",
+      "institute": "sickness",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. VI art. 2, p. 160"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[metalmeccanico-federmeccanica-whole-week]"
+      ],
+      "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
+    },
+    {
       "id": "standby_call_travel_time",
       "institute": "standby",
       "variant": "call_travel_time",

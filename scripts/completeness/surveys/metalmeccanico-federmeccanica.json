@@ -639,6 +639,17 @@
     },
     {
       "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Sez. IV Tit. VI art. 2, p. 160",
+      "text": 1,
+      "page": 160,
+      "quote": "il lavoratore non in prova avrà diritto",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "repeated_short_absences",
       "clause": "Sez. IV Tit. VI art. 2, p. 160",
       "text": 1,
