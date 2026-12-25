@@ -10,7 +10,7 @@ from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.comporto.chain import ChainComporto
 from ccnl_engine.sickness.comporto.disability import DisabilityExtension
-from ccnl_engine.sickness.comporto.leave import LeavePastComporto
+from ccnl_engine.sickness.comporto.leave.models import LeavePastComporto
 from ccnl_engine.sickness.comporto.models import HospitalComportoRule
 from ccnl_engine.sickness.comporto.prolonged import ProlongedComporto
 from ccnl_engine.sickness.cumulation.doubling.models import ShortAbsenceDoubling

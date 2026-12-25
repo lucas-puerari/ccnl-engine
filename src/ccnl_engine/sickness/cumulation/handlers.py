@@ -32,7 +32,7 @@ from ccnl_engine.sickness.cumulation.hospital_issues import (
     HOSPITAL_STAY_UNKNOWN,
     hospital_issue,
 )
-from ccnl_engine.sickness.cumulation.past import still_accrued
+from ccnl_engine.sickness.cumulation.past.rules import still_accrued
 from ccnl_engine.sickness.cumulation.year.count import unsummed
 
 if TYPE_CHECKING:

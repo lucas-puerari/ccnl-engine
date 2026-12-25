@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation.past import days_past_comporto
+from ccnl_engine.sickness.cumulation.past.rules import days_past_comporto
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

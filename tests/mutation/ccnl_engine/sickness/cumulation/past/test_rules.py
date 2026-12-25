@@ -11,7 +11,7 @@ from datetime import date, timedelta
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.sickness.cumulation.past import (
+from ccnl_engine.sickness.cumulation.past.rules import (
     DaysPastComporto,
     days_past_comporto,
     still_accrued,

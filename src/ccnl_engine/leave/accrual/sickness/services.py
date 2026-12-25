@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation.past import days_past_comporto
+from ccnl_engine.sickness.cumulation.past.rules import days_past_comporto
 from ccnl_engine.sickness.cumulation.worker import worker_of
 
 if TYPE_CHECKING:
