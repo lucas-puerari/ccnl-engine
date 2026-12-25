@@ -253,12 +253,12 @@ def test_the_hours_pay_the_supplement_alone(
     ("run", "expected"),
     [
         (PayrollRun.thirteenth(2026, 12), "1692.69"),
-        (PayrollRun.fourteenth(2026, 7), "1184.88"),
+        (PayrollRun.fourteenth(2026, 6), "1184.88"),
     ],
     ids=["thirteenth", "fourteenth"],
 )
 def test_the_extra_months_are_on_the_table(run: PayrollRun, expected: str) -> None:
-    """Art. 178: the whole table pay in December, 70% of it in July."""
+    """Art. 178: the whole table pay in December, 70% of it in the 14th."""
     assert _of(_pay(None, run=run), _BASE) == [Decimal(expected)]
 
 
@@ -333,7 +333,7 @@ def test_the_seasonal_supplement_is_measured_on_the_table() -> None:
     ("run", "expected"),
     [
         (PayrollRun.thirteenth(2026, 12), "1758.79"),
-        (PayrollRun.fourteenth(2026, 7), "1231.15"),
+        (PayrollRun.fourteenth(2026, 6), "1231.15"),
     ],
     ids=["thirteenth", "fourteenth"],
 )

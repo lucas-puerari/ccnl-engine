@@ -546,6 +546,17 @@
     },
     {
       "id": "shift_work",
+      "variant": "second_after_22_twentyfour_percent",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 26,
+      "quote": "una maggiorazione pari al 24% dopo le ore",
+      "requirement_ids": [
+        "shift_work_second_after_22_twentyfour_percent"
+      ]
+    },
+    {
+      "id": "shift_work",
       "variant": "third_twentyfour_percent",
       "clause": "Art. 26",
       "text": 0,
@@ -902,5 +913,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "All 150 pages read; the separately signed wage table of 25 November 2024 cited by the bundle could not be obtained."
+  "perimeter_reason": "All 150 pages read. The wage table of 25 November 2024 (CNEL, deposit 198585) is read too."
 }

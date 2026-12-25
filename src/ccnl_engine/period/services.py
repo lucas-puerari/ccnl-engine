@@ -37,8 +37,8 @@ from ccnl_engine.period.step.services import (
     run_amounts,
     run_decisions,
     run_events,
-    run_tfr_settlement,
 )
+from ccnl_engine.period.step.severance.services import run_tfr_settlement
 from ccnl_engine.personal_withholding.fine.services import fine_due
 from ccnl_engine.surtax.jurisdiction.services import with_domicile_region
 from ccnl_engine.termination.notice.debt.services import owed_by_worker

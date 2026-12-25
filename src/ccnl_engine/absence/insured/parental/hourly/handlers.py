@@ -40,6 +40,7 @@ from ccnl_engine.absence.insured.parental.hourly.rules import (
 from ccnl_engine.absence.insured.parental.income import income_check
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -140,6 +141,7 @@ def _handle_hourly_parental(
     if any(i.code == HOURS_UNDERIVED for i in issues):
         incomplete = CalculationStatus.INCOMPLETE
         decision = replace(decision, status=incomplete, reason_code=HOURS_UNDERIVED)
+    effect.cover = day_cover(pay)
     effect.decisions = [decision]
     if missing_counter:
         issues.append(

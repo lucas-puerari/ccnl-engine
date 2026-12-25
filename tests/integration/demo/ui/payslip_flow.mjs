@@ -72,7 +72,7 @@ function scenario() {
         return { totals: [], blockers: [], assumptions };
       }
       if (call === "_payslip.read_payslip_json") {
-        const ccnl = args[0].trim()[0];
+        const ccnl = JSON.parse(args[0])[0].at(-1)[0];
         return { fields: { ccnl }, sources: {}, elements: [], discarded: [], missing: [] };
       }
       if (call === "load_ccnl_levels") {
@@ -153,7 +153,7 @@ const results = {};
   const page = scenario();
   await compare(page, "1");
   await consent(page);
-  vm.runInContext("pdfText = async () => ''; payslipModule = async () => {};", page.context);
+  vm.runInContext("pdfWords = async () => []; payslipModule = async () => {};", page.context);
   await vm.runInContext("readPayslip({ arrayBuffer: async () => new ArrayBuffer(0) })", page.context);
   await send(page);
   results.new_file = {
@@ -166,7 +166,7 @@ const results = {};
 // The example payslip is compared, and there is nothing to consent to.
 {
   const page = scenario();
-  vm.runInContext("payslipModule = async () => {}; pdfText = async () => 'A'.padEnd(200, ' x');", page.context);
+  vm.runInContext("payslipModule = async () => {}; pdfWords = async () => [['A'.padEnd(200, ' x')]];", page.context);
   page.context.fetch = async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(0) });
   await vm.runInContext("readSample()", page.context);
   await compare(page, "1");
@@ -220,23 +220,23 @@ for (const outcome of ["success", "error", "scan"]) {
   const page = scenario();
   const texts = new Map();
   vm.runInContext("payslipModule = async () => {};", page.context);
-  page.context.pdfTextFor = buffer => new Promise((resolve, reject) => {
+  page.context.pdfWordsFor = buffer => new Promise((resolve, reject) => {
     texts.set(buffer.name, { resolve, reject });
   });
-  vm.runInContext("pdfText = buffer => pdfTextFor(buffer);", page.context);
+  vm.runInContext("pdfWords = buffer => pdfWordsFor(buffer);", page.context);
   const file = name => ({ arrayBuffer: async () => ({ name }) });
   const first = vm.runInContext("readPayslip", page.context)(file("A"));
   const second = vm.runInContext("readPayslip", page.context)(file("B"));
   await new Promise(resolve => setImmediate(resolve));
-  texts.get("B").resolve("B".padEnd(200, " x"));
+  texts.get("B").resolve([["B".padEnd(200, " x")]]);
   await second;
   await compare(page, "1");
   await consent(page);
   const shown = page.element("ps-case-json").textContent;
   const fields = page.element("ps-fields").innerHTML;
-  if (outcome === "success") texts.get("A").resolve("A".padEnd(200, " x"));
+  if (outcome === "success") texts.get("A").resolve([["A".padEnd(200, " x")]]);
   else if (outcome === "error") texts.get("A").reject(new Error("broken PDF"));
-  else texts.get("A").resolve("");
+  else texts.get("A").resolve([]);
   await first;
   const links = [];
   page.context.document.createElement = () => {
@@ -261,7 +261,7 @@ for (const outcome of ["success", "error", "scan"]) {
 // of contract then lists the levels of the one chosen.
 {
   const page = scenario();
-  vm.runInContext("payslipModule = async () => {}; pdfText = async buffer => buffer.name.padEnd(200, ' x');", page.context);
+  vm.runInContext("payslipModule = async () => {}; pdfWords = async buffer => [[buffer.name.padEnd(200, ' x')]];", page.context);
   const read = vm.runInContext("readPayslip", page.context);
   await read({ arrayBuffer: async () => ({ name: "A" }) });
   page.element("ps-ccnl").value = "A";

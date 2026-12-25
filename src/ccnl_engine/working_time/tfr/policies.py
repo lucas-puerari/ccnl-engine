@@ -1,7 +1,8 @@
-"""The band of a supplement the caller prices."""
+"""The band of a supplement the caller prices, and the terms the TFR counts."""
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.working_time.hourly.validators import Unstated
@@ -13,7 +14,22 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.supplement.models import SupplementBand
     from ccnl_engine.working_time.supplement.policies import SupplementEvent
 
-__all__ = ["stated_band"]
+__all__ = ["in_tfr_terms", "stated_band"]
+
+
+def in_tfr_terms(terms: HourlyTerms) -> HourlyTerms:
+    """Return ``terms`` without the individual elements the TFR leaves out.
+
+    Returns:
+        The same terms when the worker has none.
+    """
+    if terms.chain is None:
+        return terms
+    pay = terms.chain.allowances
+    kept = tuple((a, v) for a, v in pay if a.tfr_relevant or not a.individual)
+    if len(kept) == len(pay):
+        return terms
+    return replace(terms, chain=replace(terms.chain, allowances=kept))
 
 
 def stated_band(event: SupplementEvent, terms: HourlyTerms) -> SupplementBand | None:

@@ -599,6 +599,7 @@
         "alternative_extra_months": true,
         "alternative_tfr": true,
         "alternative_scaled": false,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -614,17 +615,17 @@
             "section": "Art. 13 - Contribuzione alla bilateralità di settore",
             "quote": "A partire dalla mensilità di marzo 2024 il finanziamento di tutte le attività che vengono esercitate dagli enti bilaterali di settore (CADIPROF EBIPRO), come elencate dal presente Ccnl, viene effettuato mediante un contributo unificato mensile, per dodici mensilità, di 29 euro, di cui 2 euro a carico del lavoratore [...] Per i lavoratori assunti a tempo parziale i versamenti di cui sopra saranno comunque dovuti in misura intera. [...] 20 euro per 12 mensilità a CADIPROF. 9 euro di cui 2 euro a carico del lavoratore e 7 euro a carico del datore di lavoro, per 12 mensilità ad EBIPRO. In caso di mancata adesione al sistema della bilateralità e di omesso versamento del relativo contributo, il datore di lavoro è tenuto a corrispondere al lavoratore un importo pari ad euro 43 (quarantatre) corrisposto per 14 mensilità. [...] incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, incluso il trattamento di fine rapporto. Per i lavoratori assunti con contratto di lavoro a tempo parziale il suddetto importo non è riproporzionabile."
           },
-          "transformation": "CADIPROF 20 EUR a month of the employer, 12 months, in full for a part-time worker; health fund, so the employer owes the INPS solidarity contribution of 10% on it. An employer outside the bilateral system owes instead 43 EUR for 14 months, not reproportioned for part time, in the TFR base. The 43 EUR of an employer outside the system are an element of the pay 'che incide su tutti gli istituti retributivi' (art. 13, PDF p. 31), 'non [...] riproporzionabile': the run pays them whole for 14 months, in the TFR base, but not in the quotas of the hour and of the day (about 0.25 EUR an hour, 1.65 EUR a day).",
+          "transformation": "CADIPROF 20 EUR a month of the employer, 12 months, in full for a part-time worker; health fund, so the employer owes the INPS solidarity contribution of 10% on it. An employer outside the bilateral system owes instead 43 EUR for 14 months, not reproportioned for part time, in the TFR base. The 43 EUR of an employer outside the system are an element of the pay 'che incide su tutti gli istituti retributivi' (art. 13, PDF p. 31), 'non [...] riproporzionabile'. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month. Whole for a part-timer; a month worked in part and the ratei of the 13th and the 14th have their part, as the rest of the pay.",
           "note": "The 43 EUR element replaces the whole unified contribution (CADIPROF and EBIPRO): it is carried by CADIPROF only, so an employer that states neither fund owes it once; stating EBIPRO alone owes it too. The reimbursement of the benefits a non-adhering employer owes on top of the element and the enrolment fee of Art. 16 are not modelled.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-20T10:40:00Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-20T10:40:00Z",
-            "verification_status": "verified",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:55:00Z",
             "effective_from": "2024-03-01",
-            "review_id": "2026-10-20-ai-funds"
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-studi-professionali-confprofessioni-element-in-pay"
           }
         },
         "enrolment_fee": {
@@ -901,6 +902,36 @@
           "verified_at": "2026-12-24T15:10:33Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-studi-pay-by-the-hour"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+            "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+            "kind": "associazione",
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "published_on": "2026-04-10",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          },
+          "page": "128",
+          "section": "Art. 143 - Quattordicesima mensilità",
+          "quote": "non oltre il 30 giugno di ogni anno verrà corrisposto a tutti i lavoratori una quattordicesima mensilità [...] Nel caso di inizio o cessazione del rapporto di lavoro nel corso dell'anno e in tutti gli altri casi valgono le disposizioni del precedente articolo."
+        },
+        "transformation": "The clause names the payment and not the twelve months: ours is that of the twelfths that end with the month of the payment, 1 July to 30 June (declared reading).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2024-02-16",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-studi-professionali-confprofessioni-fourteenth-accrual"
         }
       }
     }
@@ -2713,7 +2744,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "e4610a861eed943408c268444ae1e60ea280432ef03689ece8c54429a21550d1",
+    "source_hash": "1b6ef9023d41a1a6656ba0e53e672a528d5f2fadb0cff9e8cc92b8b1cc8f8d7b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5875,6 +5906,101 @@
           "Confirmed: eleven twelfths for a month without pay and for a leave from the 1st to the 16th; nothing lost with fifteen days or more paid; the parental leave stays in; the 14th follows 'in tutti gli altri casi'; the words decide, not a choice of the parties.",
           "OPEN: the reader sees two other measures, less supported: a twelfth lost from fifteen days absent, or a share of the days of the month.",
           "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-studi-professionali-confprofessioni-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 143 - Quattordicesima mensilità, p. 128 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "The clause names the payment and not the twelve months: July to June is our reading, the one the run of June already computed."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-studi-professionali-confprofessioni-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the text layer of p. 128 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-studi-professionali-confprofessioni-fourteenth-accrual"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "AMBIGUOUS: the words name the payment by 30 June and refer the rest to the article before. Its own reading is July to June, with low confidence; the calendar year is also possible. The file declares July to June.",
+          "On July to June, July 2026 does not count and a payment in the July payslip changes nothing.",
+          "Not settled by the page: whether the 15 days of March count, so 3/12 or 4/12; the file counts them, on the rule of the fractions (p. 68), which it was not shown."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-studi-professionali-confprofessioni-element-in-pay",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 43.00 an employer outside CADIPROF and EBIPRO owes: art. 13 (testo ufficiale of April 2026, PDF p. 31).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "The 43.00 a month was paid as a sum apart: the overtime, the notice and the sickness did not hold it, though art. 13 says that it 'incide su tutti gli istituti retributivi'. It is now pay of the month, whole for a part-timer. The 13th and the 14th of a year worked in part have their ratei of it, no longer 43.00 whole.",
+          "A firm that pays the CADIPROF and not the EBIPRO had the 43.00 each month and nothing in the 13th and the 14th. Art. 13: 'per 14 mensilità'; they are now 43.00 in each."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-studi-professionali-confprofessioni-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-studi-professionali-confprofessioni-element-in-pay"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "Confirmed, arts. 13, 95, 121, 135 and 137: the 43.00 are in the hour and in the 15%, 121.32 for ten hours; in the first three days of sickness, 206.93; in the 13th, the 14th, the notice, the ferie and the TFR; whole for a part-timer.",
+          "OPEN, art. 13 (pp. 30-31): a firm that pays one body and not the other. The reader finds the 43.00 whole better grounded, as the file does: the contribution is 'unificato'.",
+          "OPEN: art. 13 is silent on the apprentices. 43.00 whole for the reader and for the engine, 32.25 at 75% on the other reading."
         ]
       }
     ],

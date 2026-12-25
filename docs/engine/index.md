@@ -167,7 +167,7 @@ against the CCNL calendar and raises `InvalidInputError` when a rule fails:
 
 | Reason | Allowed | Rejected |
 |---|---|---|
-| `PAYMENT_MONTH` | another payment month, e.g. quattordicesima in July | any change of the extra months or their fractions |
+| `PAYMENT_MONTH` | another payment month, e.g. quattordicesima in July, where the CCNL names no accrual period; where it does (July to June), move the day with `payment_dates` | any change of the extra months or their fractions; a month other than the last of the accrual period |
 | `MORE_FAVOURABLE_TREATMENT` (art. 2077 c.c.) | adding an extra month or raising a fraction | an override that grants nothing more |
 
 No reason allows dropping or lowering an extra month the CCNL grants. Every

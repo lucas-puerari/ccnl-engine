@@ -42,11 +42,6 @@
     <p data-i18n="simulator.sub">Scegli contratto e livello: il motore calcola ogni mensilità dell'anno e spiega come ci arriva.</p>
   </div>
 
-  <div class="examples-row">
-    <span class="examples-label" data-i18n="examples.title">Parti da un caso:</span>
-    <fieldset id="example-list" class="tool example-list" disabled></fieldset>
-  </div>
-
   <div id="engine-status" class="engine-status" role="status">
     <span id="engine-msg" data-i18n="loading.init">Preparazione del calcolatore…</span>
     <progress id="engine-progress" class="progress progress-primary" value="0" max="100"></progress>
@@ -59,7 +54,10 @@
   <div class="simulator">
   <fieldset class="tool" disabled>
   <div class="app-card app-card-pad" id="form-card">
-    <h2 class="card-title" data-i18n="form.title">Il tuo scenario</h2>
+    <div class="form-head">
+      <h2 class="card-title" data-i18n="form.title">Il tuo scenario</h2>
+      <button type="button" id="btn-own" class="btn btn-ghost btn-sm" hidden data-i18n="form.own">Svuota e inserisci il tuo caso</button>
+    </div>
 
     <div class="form-grid">
       <div class="full">
@@ -133,7 +131,7 @@
               <label for="inp-apprentice-months" data-i18n="form.apprentice.months">Mesi di apprendistato già svolti</label>
               <span class="tip" tabindex="0" data-i18n-tip="form.apprentice.months_tip">?</span>
             </div>
-            <input type="number" id="inp-apprentice-months" class="input input-bordered input-sm" value="0" min="0" max="60" />
+            <input type="number" id="inp-apprentice-months" class="input input-bordered input-sm" min="0" max="60" data-i18n-placeholder="form.apprentice.months_placeholder" />
           </div>
           <div id="div-apprentice-track" hidden>
             <div class="label-row">
@@ -162,7 +160,7 @@
                 <label for="inp-employees" data-i18n="form.employees.label">Dipendenti del datore</label>
                 <span class="tip" tabindex="0" data-i18n-tip="form.employees.tip">?</span>
               </div>
-              <input type="number" id="inp-employees" class="input input-bordered input-sm" value="50" min="1" max="100000" />
+              <input type="number" id="inp-employees" class="input input-bordered input-sm" min="1" max="100000" data-i18n-placeholder="form.employees.placeholder" />
             </div>
             <div id="div-regione">
               <div class="label-row">
@@ -215,7 +213,10 @@
   </fieldset>
 
   <div class="simulator-result">
-  <div id="results-empty" class="results-empty" data-i18n="results.empty">Il risultato compare qui. Compila lo scenario e premi Calcola, oppure parti da un caso già pronto.</div>
+  <div id="results-empty" class="results-empty">
+    <p data-i18n="results.empty">Il risultato compare qui. Compila lo scenario e premi Calcola.</p>
+    <a href="index.html#cases" data-i18n="results.cases">Oppure guarda un caso già pronto</a>
+  </div>
 
   <section id="results" hidden>
     <div id="stale-banner" class="alert alert-warning" hidden data-i18n="results.stale">Hai modificato i dati: ricalcola la stima.</div>

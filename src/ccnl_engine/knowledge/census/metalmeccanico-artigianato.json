@@ -253,11 +253,18 @@
         "section": "Art. 11"
       },
       "discriminant": "ear_30_non_member",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 2022+ nonmember alternative 30 EUR gross for thirteen months; test against 25 EUR older provision."
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine/fund/health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[metalmeccanico-artigianato-ebna-10-126.60]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[metalmeccanico-artigianato-ebna-30.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[metalmeccanico-artigianato-ebna-7.50-0]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_tfr_of_the_artisans_leaves_it_out[metalmeccanico-artigianato-ebna]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[metalmeccanico-artigianato-ebna-False-37.50-0.19]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[metalmeccanico-artigianato-ebna-True-86.25-0.43]"
+      ],
+      "remediation": "30 a month on 13 months, pay of the month and out of the TFR (art. 11 n. 4 and the amount of 2022). Recheck art. 11 (EBNA print of 2026, PDF pp. 37 and 42) when the text changes."
     },
     {
       "id": "bilateral_funds_employer_139_80",
@@ -452,11 +459,16 @@
         "section": "Art. 12"
       },
       "discriminant": "ear_25_not_enrolled",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 25 EUR SAN.ARTI. alternative and reconcile with Art. 11 EAR 30; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine/fund/health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[metalmeccanico-artigianato-sanarti-10-126.24]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[metalmeccanico-artigianato-sanarti-25.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[metalmeccanico-artigianato-sanarti-6.25-0]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_tfr_of_the_artisans_leaves_it_out[metalmeccanico-artigianato-sanarti]"
+      ],
+      "remediation": "25 a month on 13 months, pay of the month and out of the TFR as the element of art. 11 n. 4, by a declared reading of 'così come previsto dal presente c.c.n.l.'. Recheck art. 12 (EBNA print of 2026, PDF pp. 42-43) when the text changes."
     },
     {
       "id": "health_fund_employer_sanarti_10_42",

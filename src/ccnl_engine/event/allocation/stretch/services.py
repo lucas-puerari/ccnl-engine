@@ -26,7 +26,7 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.event.facade import AbsenceEvent, ArrearsEvent, NoticeIndemnityEvent
-from ccnl_engine.event.total.handlers import EVENT_FEATURES
+from ccnl_engine.event.total.policies import EVENT_FEATURES
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.types import present
 

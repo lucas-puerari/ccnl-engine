@@ -11,7 +11,9 @@ from ccnl_engine.compensation.board.live_in.rules import free_board_value
 from ccnl_engine.compensation.element.indemnity import (
     extra_months_unpaid,
     hourly_month,
+    in_tfr,
     indemnity_allowances,
+    outside_tfr,
 )
 from ccnl_engine.compensation.seasonal.rules import seasonal_business
 from ccnl_engine.employment.apprentice.inputs import Apprentice
@@ -92,6 +94,7 @@ class NoticeTerms:
             with the 14th).
         extra_unpaid: What the extra months of a year leave out of
             ``monthly``: the elements they do not pay.
+        outside_tfr: The elements the TFR leaves out, with their ratei.
         rule: Identifier of the CCNL rule.
         rule_version: Version of the CCNL ruleset.
         source: Location of the clause, if recorded.
@@ -124,6 +127,7 @@ class NoticeTerms:
     weekly_hours: Decimal | None = None
     regime_unknown: bool = False
     extra_unpaid: Decimal = Decimal(0)
+    outside_tfr: Decimal = Decimal(0)
     protected_parent: bool = False
     training_ended_on: date | None = None
     fixed_term: FixedTerm | None = None
@@ -138,6 +142,14 @@ class NoticeTerms:
             ``monthly`` with the ratei of the extra months that pay it.
         """
         return (self.monthly * self.yearly_payments - self.extra_unpaid) / 12
+
+    def in_tfr(self, amount: Decimal) -> Decimal:
+        """Return what an indemnity of ``amount`` adds to the TFR base.
+
+        Returns:
+            The amount without the elements the TFR leaves out.
+        """
+        return in_tfr(amount, self.monthly_with_ratei, self.outside_tfr)
 
 
 def _seasonal(ctx: RunContext, rules: NoticeRules | None) -> NoticeRules | None:
@@ -250,6 +262,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         + board,
         yearly_payments=payments,
         extra_unpaid=extra_months_unpaid(chain, payments) + board * (payments - 12),
+        outside_tfr=outside_tfr(chain, payments),
         rule=f"{name}:work_rules.notice",
         rule_version=str(day.year) if ccnl.ruleset is None else ccnl.ruleset.version,
         source=None if rules is None else rules.provenance.location,

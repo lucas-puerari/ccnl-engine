@@ -343,6 +343,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -357,16 +358,16 @@
             "section": "Art. 2(2,5), Art. 3(2,3,3.1), Art. 4(4); CCNL Art. 77(III, IV, VIII), pp. 67-68",
             "quote": "è obbligatoria l’iscrizione in relazione ai rapporti di lavoro a tempo indeterminato, compresi gli apprendisti. [...] A decorrere dal 1° gennaio 2025 il contributo annuale è pari a centoquarantaquattro euro (€ 144), di cui centoventi euro a carico del datore di lavoro, per ciascun lavoratore assunto sia a tempo pieno sia a tempo parziale, e ventiquattro euro a carico del lavoratore. [...] la quota a carico del lavoratore, che sarà trattenuta mensilmente dalla retribuzione del dipendente. [...] Di norma nei periodi di aspettativa non retribuita [...] l'Azienda non ha l'obbligo della contribuzione al Fondo Fontur, salvo che l'Azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti"
           },
-          "transformation": "Accrue the annual EUR 120/24 as EUR 10/2 per ordinary month; the regulation requires one annual advance payment and prorates first-year enrolments, neither of which is represented by this accrual. CCNL Art. 77(VIII), PDF pp. 67-68, provides a EUR 16 gross non-absorbable element for 14 payments when the employer omits fund payments; it enters remuneration under Arts. 82-83. The EUR 15 of the enrolment are in enrolment_fee. Art. 77 V (p. 67): 'I contributi saranno versati al Fondo con la periodicità e le modalità stabilite nella regolamentazione dello stesso': the CCNL hands the periodicity of the 10 and 2 EUR of comma IV to the fund regulation, whose 120 and 24 EUR a year are these shares a month (maintainer check of 2026-12-19). A health fund: the employer owes the INPS solidarity contribution of 10% on its share (L. 166/1991 art. 9-bis), as for FONTUR in Turismo. At the end of the employment the fund regulation (art. 3.2) lets the employer withhold the shares paid in advance for the months after it, 12.00 a month: 'e' facolta' dell'Azienda', so the run withholds nothing for permanent staff. A month wholly in an unpaid leave owes no share: regulation art. 4 c. 4 (p. 2), 'Di norma nei periodi di aspettativa non retribuita [...] l'Azienda non ha l'obbligo della contribuzione al Fondo Fontur, salvo che l'Azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti'. LIMIT: the year is paid by 31 January (art. 3 c. 3) and no clause gives an instalment back; a firm that paid it before the leave has borne 11.00 EUR for the month, the solidarity contribution included. The worker's 2.00 is withheld 'mensilmente dalla retribuzione' (c. 3.1) and not from a month without pay; in the other reading it stays a debt, withheld when the pay starts again. OUR READING of the leaves, which the regulation does not list: a parental leave with the INPS indemnity and a sickness past the job protection (CCNL art. 44, point 3 VII, p. 53: 'il rapporto rimane sospeso') are such periods; in the other one the employer owes 11.00 a month. The element of 16.00 (art. 77 VIII) is not paid in a month wholly without pay: it 'rientra nella retribuzione' and follows it. In the other reading a firm that never joined the fund owes 16.00 gross for that month too, as the clause has no exception.",
+          "transformation": "Accrue the annual EUR 120/24 as EUR 10/2 per ordinary month; the regulation requires one annual advance payment and prorates first-year enrolments, neither of which is represented by this accrual. CCNL Art. 77(VIII), PDF pp. 67-68, provides a EUR 16 gross non-absorbable element for 14 payments when the employer omits fund payments; it enters remuneration under Arts. 82-83. The EUR 15 of the enrolment are in enrolment_fee. Art. 77 V (p. 67): 'I contributi saranno versati al Fondo con la periodicità e le modalità stabilite nella regolamentazione dello stesso': the CCNL hands the periodicity of the 10 and 2 EUR of comma IV to the fund regulation, whose 120 and 24 EUR a year are these shares a month (maintainer check of 2026-12-19). A health fund: the employer owes the INPS solidarity contribution of 10% on its share (L. 166/1991 art. 9-bis), as for FONTUR in Turismo. At the end of the employment the fund regulation (art. 3.2) lets the employer withhold the shares paid in advance for the months after it, 12.00 a month: 'e' facolta' dell'Azienda', so the run withholds nothing for permanent staff. A month wholly in an unpaid leave owes no share: regulation art. 4 c. 4 (p. 2), 'Di norma nei periodi di aspettativa non retribuita [...] l'Azienda non ha l'obbligo della contribuzione al Fondo Fontur, salvo che l'Azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti'. LIMIT: the year is paid by 31 January (art. 3 c. 3) and no clause gives an instalment back; a firm that paid it before the leave has borne 11.00 EUR for the month, the solidarity contribution included. The worker's 2.00 is withheld 'mensilmente dalla retribuzione' (c. 3.1) and not from a month without pay; in the other reading it stays a debt, withheld when the pay starts again. OUR READING of the leaves, which the regulation does not list: a parental leave with the INPS indemnity and a sickness past the job protection (CCNL art. 44, point 3 VII, p. 53: 'il rapporto rimane sospeso') are such periods; in the other one the employer owes 11.00 a month. The element of 16.00 (art. 77 VIII) is not paid in a month wholly without pay: it 'rientra nella retribuzione' and follows it. In the other reading a firm that never joined the fund owes 16.00 gross for that month too, as the clause has no exception. The clause says that the element 'rientra nella retribuzione, di cui all'artt. 82 e 83' (p. 68), the minimi and the contingenza, which art. 24 XII names in the base of the maggiorazioni and art. 43 II in the one of the TFR. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month. OUR READING, the one more favourable to the worker, in the base of the maggiorazioni and of the TFR: both lists are closed and name the minimo and the contingenza, not this element. On the other reading ten hours of overtime at level 4 are 131.23 in place of 131.60 and only the 13th and the 14th bring the 16.00 to the TFR, 1.10 a month less.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-09T23:05:30Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:19:00Z",
             "effective_from": "2025-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T16:34:13Z",
+            "verified_at": "2026-12-25T04:19:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
+            "review_id": "2026-12-25-ai-aziende-termali-federterme-element-in-pay"
           }
         },
         "fixed_term_opt_in": {
@@ -995,7 +996,36 @@
           }
         ]
       }
-    ]
+    ],
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "termali.pdf",
+            "title": "Art. 37 – 13° e 14° mensilità",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "47",
+          "section": "Art. 37 cc. I-II - 13a e 14a mensilità",
+          "quote": "con la retribuzione del mese di giugno l’Azienda erogherà altresì una 14a mensilità [...] Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell’anno, la lavoratrice e il lavoratore ha diritto a tanti dodicesimi"
+        },
+        "transformation": "The clause names the payment and not the twelve months: ours is that of the twelfths that end with the month of the payment, 1 July to 30 June (declared reading).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-aziende-termali-federterme-fourteenth-accrual"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -4469,7 +4499,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "7d4ff5651e5ed2d839130327c200f6395d05e7a47ff18ccf926df9fe44f7ed36",
+    "source_hash": "766b7877cbe526ccfa46cc7e618386085b99e68f0d5fc86f8575663f6665adf5",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -8343,6 +8373,100 @@
           "Confirmed: art. 35 lett. b) deducts each normal hour not worked at the monthly pay over 173.33 and prints no divisor for a whole day of absence.",
           "OPEN: art. 20 proportions the treatment of a part-timer and does not say which monthly pay art. 35 divides for him, his own or an hourly basis consistent with the proportion. The file takes the full-time pay and declares the other.",
           "OPEN: the 1/26 the page prints for a holiday on a Sunday could be read for a day of absence too. The file keeps the hours, which the clause on absences names, and declares the amount."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-aziende-termali-federterme-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 37 cc. I-II - 13a e 14a mensilità, p. 47 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The clause names the payment and not the twelve months: July to June is our reading, the one the run of June already computed."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-aziende-termali-federterme-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the OCR text of p. 47 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-aziende-termali-federterme-fourteenth-accrual"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "AMBIGUOUS: the words name the payment with the June pay and no twelve months. Its own reading is July to June, with low confidence; the calendar year is also possible. The file declares July to June.",
+          "On July to June, July 2026 does not count and a payment in the July payslip changes nothing.",
+          "Not settled by the page it was shown: the day of the pay the quattordicesima is computed on."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-aziende-termali-federterme-element-in-pay",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The element a firm that omits the health fund owes, art. 77 VIII (PDF p. 68, page image), and the pays it enters, arts. 24 XII, 35, 37, 82 and 83.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The 16.00 a month was paid as a sum apart: the overtime, the notice and the sickness did not hold it. It is now pay of the month: ten hours of daytime overtime are 1.29 more. The 13th and the 14th stay 16.00."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-aziende-termali-federterme-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-aziende-termali-federterme-element-in-pay"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Confirmed, art. 77 VIII (p. 68): the 16.00 are pay, in the hour of overtime, in the 13th and the 14th once, in the ferie, the notice and the sickness.",
+          "OPEN, art. 24 XII (p. 41): the reader finds better grounded that the 40% leaves them out, as the list does not name them, 131.23 for ten hours; the file takes the reading more favourable to the worker, 131.60, and says so.",
+          "OPEN, art. 43 II (p. 51): the list of the TFR does not name them; the reader would count those of the 13th and the 14th alone. The file counts the fourteen, as before, and says so."
         ]
       }
     ],

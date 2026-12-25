@@ -119,11 +119,11 @@ def _arrears(
     """Return ``amount`` as the arrears of the earlier years and of the year.
 
     Returns:
-        One event for the share of the served months of earlier years, with
-        the deductions the worker declared not used in them (art. 21 c. 4
-        TUIR), and one for the rest, each only when above zero; the rest
-        refers to the last served month, or to the payment month when
-        earlier.
+        Events out of the TFR base (:class:`~.models.UnaTantum`): one for the
+        share of the served months of earlier years, with the deductions the
+        worker declared not used in them (art. 21 c. 4 TUIR), and one for the
+        rest, each only when above zero; the rest refers to the last served
+        month, or to the payment month when earlier.
     """
     tax_year = request.payment_date.year
     earlier = [m for m in served if m[0] < tax_year]
@@ -133,13 +133,18 @@ def _arrears(
         year, month = earlier[-1]
         unused = request.prior_year.arrears_unused_deductions
         period = PeriodId(year, month)
-        event = ArrearsEvent(paid, before, reference_period=period)
+        event = ArrearsEvent(paid, before, reference_period=period, in_tfr_base=False)
         events.append(replace(event, unused_deductions=unused))
     if amount - before:
         # An advance paid before its period ends refers to the payment month.
         year, month = min(served[-1], (paid.year, paid.month))
         events.append(
-            ArrearsEvent(paid, amount - before, reference_period=PeriodId(year, month))
+            ArrearsEvent(
+                paid,
+                amount - before,
+                reference_period=PeriodId(year, month),
+                in_tfr_base=False,
+            )
         )
     return tuple(events)
 

@@ -28,11 +28,14 @@ const loader = readFileSync(payslipJs, "utf8").match(/const LOAD_PAYSLIP = (\[[\
 if (!loader) throw new Error("payslip.js has no LOAD_PAYSLIP");
 pyodide.globals.set("_payslip_source", readFileSync(payslipPy, "utf8"));
 pyodide.runPython(JSON.parse(loader[1].replace(/,\s*\]$/, "]")).join("\n"));
+// One word per row, as pdfWords of payslip.js gives them.
+const words = readFileSync(payslipText, "utf8").split("\n").filter(line => line.trim())
+  .map((line, row) => [1, row * 10, 0, line.length * 5, 8, line]);
 const reading = JSON.parse(pyodide.runPython(
-  `_payslip.read_payslip_json(${JSON.stringify(readFileSync(payslipText, "utf8"))}, ${JSON.stringify(JSON.stringify(contracts))})`,
+  `_payslip.read_payslip_json(${JSON.stringify(JSON.stringify(words))}, ${JSON.stringify(JSON.stringify(contracts))})`,
 ));
 if (!reading.fields.net) throw new Error("the payslip reader found no net");
-const blank = JSON.parse(pyodide.runPython(`_payslip.read_payslip_json("", "[]")`));
+const blank = JSON.parse(pyodide.runPython(`_payslip.read_payslip_json("[]", "[]")`));
 if (blank.fields.net) throw new Error("a blank text gave a net");
 const again = JSON.parse(pyodide.runPython(`compute_salary(${JSON.stringify(params)})`));
 if (again.error || again.annual_net !== result.annual_net) {

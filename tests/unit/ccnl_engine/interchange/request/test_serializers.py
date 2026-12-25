@@ -586,6 +586,7 @@ def _public_employee() -> PeriodInput:
         service_lodging=ServiceLodging(
             heating=LodgingHeating.SUBSTITUTE, cadastral_income=Decimal(1)
         ),
+        assigned_tasks={"lifts": Decimal(2), "sums_collected": Decimal("12.50")},
     )
     return dataclasses.replace(request, employment=employment)
 
