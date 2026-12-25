@@ -34,7 +34,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_autoscuole_excess_text.py::test_the_ferie_taken_in_excess_at_the_end[recovered]",
         "tests/knowledge/ccnl_engine/leave/test_autoscuole_excess_text.py::test_the_ferie_taken_in_excess_at_the_end[waived]",
-        "tests/knowledge/ccnl_engine/leave/test_autoscuole_excess_text.py::test_an_unstated_recovery_settles_nothing"
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_excess_text.py::test_an_unstated_recovery_leaves_the_ferie_out"
       ],
       "remediation": "Recheck art. 22 c. 7 (p. 22) on a renewal. The employer states EmploymentPeriod.recover_excess_ferie. The permits of art. 12 taken in excess are not named: they stay unsettled."
     },

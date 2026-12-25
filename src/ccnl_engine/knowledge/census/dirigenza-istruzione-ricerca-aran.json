@@ -245,11 +245,14 @@
         "section": "Art. 4 c. 2"
       },
       "discriminant": "marriage",
-      "rule": "not encoded in this bundle",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement entitlement and selection facts for this variant, then add a contract-specific collected pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[dirigenza-istruzione-ricerca-aran]",
+        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[dirigenza-istruzione-ricerca-aran]"
+      ],
+      "remediation": "Recheck Art. 4 cc. 2 and 4 (assenze retribuite), CCNL Area Istruzione e Ricerca 2022-2024, 6 agosto 2026 (copia di un sindacato) (PDF p. 9)."
     },
     {
       "id": "paid_leave_personal",

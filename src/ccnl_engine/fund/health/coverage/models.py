@@ -31,7 +31,8 @@ class FundScope(EmployerSubsectors):
             section (``EmployerProfile.legacy_section_applicable``) owe none.
         apprentices_excluded: Whether the apprentices are left out.
         probation_arrears: Whether a fund that ``excludes_probation`` is owed
-            from the hire once the probation is over.
+            from the hire once the probation is over: a fund of rates of the
+            ``listed_pay`` alone, the base that holds the months gone by.
         unlisted_allowances: Codes of the fixed allowances of the level a
             ``rate_base`` of ``listed_pay`` leaves out.
         rate_individual: Whether a rate of the ``minimum`` base reads the
@@ -50,7 +51,8 @@ class FundScope(EmployerSubsectors):
 
     Raises:
         ValueError: When ``unlisted_allowances`` is stated for another base
-            or ``probation_arrears`` without ``excludes_probation``.
+            or ``probation_arrears`` without ``excludes_probation``, for
+            another base or for a fund with a fixed amount.
     """
 
     inps_sectors: frozenset[TaxSector] = frozenset()
@@ -72,7 +74,24 @@ class FundScope(EmployerSubsectors):
         if self.probation_arrears and not getattr(self, "excludes_probation", False):
             msg = "probation_arrears needs excludes_probation"
             raise ValueError(msg)
+        if self.probation_arrears and not self._of_listed_pay():
+            msg = "probation_arrears needs rates of a rate_base of listed_pay"
+            raise ValueError(msg)
         return self
+
+    def _of_listed_pay(self) -> bool:
+        """Whether every share of the fund is a rate of the listed pay.
+
+        Returns:
+            ``False`` for another base and for a fixed amount, monthly or yearly.
+        """
+        names = ("employer", "reduced_employer", "employee", "reduced_employee")
+        shares = (getattr(self, name, None) for name in names)
+        return getattr(self, "rate_base", "") == "listed_pay" and all(
+            share.monthly is None and share.annual is None
+            for share in shares
+            if share is not None
+        )
 
     def in_scope(self, employer: EmployerProfile, contract_type: object) -> bool:
         """Return whether the fund is for the employer and the contract.

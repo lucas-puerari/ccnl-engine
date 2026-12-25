@@ -6,6 +6,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.types import FrozenDict
 
@@ -30,6 +31,10 @@ class PromotionRepricing(BaseModel):
             add up to the maximum count at the new amount, the last one in
             part (Autoscuole art. 17 c. 5: "sarà diviso per il valore dello
             scatto corrispondente al nuovo livello").
+        categories: Categories the clause is written for (Multiservizi art.
+            22: the sentence is among the scatti of the impiegati, the operai
+            have the fixed quota of their level); the others take the new
+            amounts from the promotion.  ``None`` for every worker.
         provenance: Source of the clause.
     """
 
@@ -38,6 +43,7 @@ class PromotionRepricing(BaseModel):
     at_next_increment: bool
     kept_fixed: bool = False
     up_to_maximum: bool = False
+    categories: frozenset[WorkerCategory] | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -46,6 +52,18 @@ class PromotionRepricing(BaseModel):
             msg = "up_to_maximum counts the increments kept_fixed keeps"
             raise ValueError(msg)
         return self
+
+    def keeps_matured(self, category: WorkerCategory | None) -> bool:
+        """Return whether a promotion leaves the matured increments as they are.
+
+        Returns:
+            ``True`` when they are repriced only at the next increment or kept
+            for good, for a worker of ``category``; ``False`` for a category
+            the clause is not written for.
+        """
+        if self.categories is not None and category not in self.categories:
+            return False
+        return self.at_next_increment or self.kept_fixed
 
 
 class SeniorityTier(BaseModel):

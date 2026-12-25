@@ -58,6 +58,7 @@ def _days(*, full: bool = False) -> MonthProration:
             full=full,
             units=Decimal(17),
             days=17,
+            absent_hours=None,
             divisor=Decimal(26),
             method=SimpleNamespace(value="by_26"),
         ),

@@ -36,6 +36,12 @@
       "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b",
       "version": "Rinnovo 23 febbraio 2026",
       "signed_on": "2026-02-23"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1746",
+      "sha256": "63c7c1dc238597552bdbe3f2acdf63f63f70e4a4b7b67bdc7b96e919d45a3b3e",
+      "version": "Ipotesi di rinnovo 25 luglio 2013 (deposito CNEL)",
+      "signed_on": "2013-07-25"
     }
   ],
   "institutes": [
@@ -414,6 +420,17 @@
       ]
     },
     {
+      "id": "overtime",
+      "variant": "hours_account",
+      "clause": "Articolo nuovo, Banca ore",
+      "text": 6,
+      "page": 5,
+      "quote": "ARTICOLO NUOVO - BANCA ORE",
+      "requirement_ids": [
+        "overtime_hours_account"
+      ]
+    },
+    {
       "id": "paid_leave",
       "variant": "domestic_violence_five_months",
       "clause": "Art. 7-bis",
@@ -642,6 +659,28 @@
       "quote": "lavoratore non in prova",
       "requirement_ids": [
         "sickness_probation"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "restart_after_four_months",
+      "clause": "Art. 45",
+      "text": 6,
+      "page": 7,
+      "quote": "ricomincia ex novo in caso di malattia",
+      "requirement_ids": [
+        "sickness_restart_after_four_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "life_saving_therapy_out_of_comporto",
+      "clause": "Art. 45",
+      "text": 3,
+      "page": 11,
+      "quote": "assenze per malattia effettuate per sottoporsi a terapie salvavita",
+      "requirement_ids": [
+        "sickness_life_saving_therapy_out_of_comporto"
       ]
     },
     {
@@ -1150,8 +1189,40 @@
       "page": 14,
       "quote": "entro il limite di 10 minuti giornalieri, l'eventuale svolgimento delle anzidette attività\npreparatorie non ha incidenza retributiva",
       "reason": "First ten minutes daily of obligatory changing have no additional payroll incidence beyond the monthly contractual minimum."
+    },
+    {
+      "institute": "y2013_bilateral_element",
+      "clause": "Nuovo articolo, Diritto alle prestazioni della bilateralità",
+      "text": 6,
+      "page": 4,
+      "quote": "euro 25,00 lordi, mensili per tredici mensilità",
+      "reason": "The renewal of 2019 (p. 8) prints the same element of 25 euro, its own row: bilateral_welfare_nonmember_25_per_month_thirteen."
+    },
+    {
+      "institute": "y2013_pension_steps",
+      "clause": "Art. 66",
+      "text": 6,
+      "page": 7,
+      "quote": "0,10% a far data dal 1.1.2014",
+      "reason": "Two steps of 0.10% of the employer rate of Fondapi, 2014 and 2015: past steps, the rates in force are the row pension_contributions_employer_2026."
+    },
+    {
+      "institute": "y2013_salaries",
+      "clause": "Trattamento economico, pp. 8-10",
+      "text": 6,
+      "page": 8,
+      "quote": "Chimica - Concia e settori accorpati",
+      "reason": "Increases of the minimi of 2013-2015, inside the minimi in force, and the tables of the other sectors."
+    },
+    {
+      "institute": "y2013_unpaid_leave",
+      "clause": "Art. 45",
+      "text": 6,
+      "page": 6,
+      "quote": "congedo non",
+      "reason": "Unpaid leave for serious documented reasons of the family: the right alone, no pay; the renewal of 2023 (p. 11) repeats it."
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "All 386 pages of the six identified signed instruments have individual reading decisions in read.log (284 + 22 + 18 + 18 + 22 + 22); every applicable economic clause was classified by institute/variant or specifically excluded, with later signed amendments taking priority. The assessment of implementation remains separate: an absent or unverified engine rule does not imply the clause was omitted from the documentary perimeter."
+  "perimeter_reason": "All 396 pages of the seven identified signed instruments have individual reading decisions: 284 + 22 + 18 + 18 + 22 + 22 in read.log and the 10 pages of the renewal of 25 July 2013, read apart on 25 December 2026; every applicable economic clause was classified by institute/variant or specifically excluded, with later signed amendments taking priority. The assessment of implementation remains separate: an absent or unverified engine rule does not imply the clause was omitted from the documentary perimeter."
 }
