@@ -128,32 +128,47 @@ def test_the_month_charged_when_already_paid(
 
 
 @pytest.mark.parametrize(
-    ("ended", "probation", "update", "months"),
+    ("ended", "update", "months"),
     [
-        (date(2026, 3, 31), None, {}, [3]),
-        (date(2026, 5, 31), None, {}, [5]),
-        (date(2026, 6, 1), None, {}, [6]),
-        (date(2026, 7, 1), None, {}, [6]),
-        (date(2027, 3, 31), None, {}, [6]),
-        (date(2026, 3, 31), None, {"leaver_whole": False}, [6]),
-        (date(2026, 3, 31), date(2026, 3, 30), {}, [3]),
-        (date(2026, 3, 31), date(2026, 3, 31), {}, [6]),
-        (date(2026, 3, 31), date(2026, 3, 31), {"excludes_probation": False}, [3]),
-        (date(2026, 3, 31), None, {"charged_in_month": _charged(0)}, []),
+        (date(2026, 3, 31), {}, [3]),
+        (date(2026, 5, 31), {}, [5]),
+        (date(2026, 6, 1), {}, [6]),
+        (date(2026, 7, 1), {}, [6]),
+        (date(2027, 3, 31), {}, [6]),
+        (date(2026, 3, 31), {"leaver_whole": False}, []),
+        (date(2026, 3, 31), {"charged_in_month": _charged(0)}, []),
     ],
 )
 def test_the_month_of_the_end_before_the_charge(
-    ended: date, probation: date | None, update: dict[str, object], months: list[int]
+    ended: date, update: dict[str, object], months: list[int]
 ) -> None:
-    """Charged in June: who leaves before it, past the probation, has it then.
-
-    The share alone: no run comes after the end of the employment.
-    """
-    period = EmploymentPeriod(date(2025, 6, 1), ended, probation_until=probation)
+    """Charged in June: who leaves before it has it in the month of the end."""
+    period = EmploymentPeriod(date(2025, 6, 1), ended)
     fund = _fund(**{"charged_in_month": _charged(6)} | update)
-    shares = {m: _share(fund, period, date(2026, m, 1)) for m in range(1, 13)}
-    last = ended.month if ended.year == 2026 and months == [ended.month] else 12
-    assert [m for m, share in shares.items() if share and m <= last] == months
+    last = ended.month if ended.year == 2026 else 12
+    shares = {m: _share(fund, period, date(2026, m, 1)) for m in range(1, last + 1)}
+    assert [m for m, share in shares.items() if share] == months
+
+
+@pytest.mark.parametrize(
+    ("ended", "month"),
+    [
+        (date(2028, 1, 14), 1),
+        (date(2028, 5, 31), 5),
+        (date(2028, 6, 1), 6),
+        (date(2028, 9, 30), 6),
+    ],
+)
+def test_the_confapi_month_of_2028(ended: date, month: int) -> None:
+    """By 1 June from 2028 (2026, p. 24): who leaves from January to May has it."""
+    (fund,) = (
+        f
+        for f in load_ccnl("metalmeccanico-confapi").parameters.health_funds
+        if f.code == "flexible_benefits"
+    )
+    period = EmploymentPeriod(date(2020, 1, 1), ended)
+    runs = [date(2028, m, 1) for m in range(1, ended.month + 1)]
+    assert [d.month for d in runs if _share(fund, period, d)] == [month]
 
 
 def test_who_leaves_has_it_once_a_year() -> None:
@@ -177,6 +192,28 @@ def test_nothing_before_the_first_year_of_the_series() -> None:
     assert _share(fund, period, date(2025, 4, 14)) == 0
 
 
+def _covered(period: EmploymentPeriod, *, late: bool) -> list[int]:
+    """Say when the fund covers a permanent worker in 2026.
+
+    Returns:
+        The numbers of the months.
+    """
+    fund = _fund(late_entry_whole=late, leaver_whole=late)
+    request = SimpleNamespace(
+        contract_type=Permanent(),
+        employment_period=period,
+        fund_opt_ins=None,
+        work_province=None,
+        employer=EmployerProfile(headcount=Headcount(20)),
+        weekly_hours=None,
+    )
+    return [
+        m
+        for m in range(1, 13)
+        if not excluded(fund, request, date(2026, m, 1))  # type: ignore[arg-type]
+    ]
+
+
 @pytest.mark.parametrize(
     ("late", "probation", "first"),
     [
@@ -192,23 +229,30 @@ def test_the_month_the_probation_ends_in(
     late: bool, probation: date, first: int
 ) -> None:
     """Covered whole with the rule, from the month after it without."""
-    fund = _fund(late_entry_whole=late, leaver_whole=late)
-    request = SimpleNamespace(
-        contract_type=Permanent(),
-        employment_period=EmploymentPeriod(
-            date(2026, 1, 12), probation_until=probation
-        ),
-        fund_opt_ins=None,
-        work_province=None,
-        employer=EmployerProfile(headcount=Headcount(20)),
-        weekly_hours=None,
+    period = EmploymentPeriod(date(2026, 1, 12), probation_until=probation)
+    assert _covered(period, late=late) == list(range(first, 13))
+
+
+@pytest.mark.parametrize(
+    ("late", "ended", "months"),
+    [
+        (True, date(2026, 5, 4), []),
+        (True, date(2026, 5, 12), []),
+        (True, date(2026, 5, 13), [5]),
+        (True, date(2026, 6, 30), [5, 6]),
+        (False, date(2026, 5, 12), []),
+        (False, date(2026, 5, 13), []),
+        (False, date(2026, 6, 30), [6]),
+    ],
+)
+def test_who_leaves_in_the_probation_is_not_covered(
+    late: bool, ended: date, months: list[int]
+) -> None:
+    """The probation is to 12 May: covered only who is there on the 13th."""
+    period = EmploymentPeriod(
+        date(2026, 1, 12), ended, probation_until=date(2026, 5, 12)
     )
-    covered = [
-        m
-        for m in range(1, 13)
-        if not excluded(fund, request, date(2026, m, 1))  # type: ignore[arg-type]
-    ]
-    assert covered == list(range(first, 13))
+    assert [m for m in _covered(period, late=late) if m <= ended.month] == months
 
 
 def test_the_end_needs_the_late_entry() -> None:

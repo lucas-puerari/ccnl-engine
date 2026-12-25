@@ -339,7 +339,9 @@
         "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[probation-over-in-january]",
         "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-probation]",
         "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-february]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-after]"
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-after]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-probation-in-april]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-probation-in-february]"
       ],
       "remediation": "Recheck 300 in February until 2027, 258 after, whole for a part time, none in the probation; whole in the month of the end for who leaves in January past the probation."
     },

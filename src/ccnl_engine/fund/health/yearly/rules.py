@@ -132,15 +132,13 @@ def _leaves_before(fund: ContractualFund, period: EmploymentPeriod, day: date) -
 
     Returns:
         True when the end comes before the month of the year the fund is
-        charged in and after the prova; never without ``leaver_whole``.
+        charged in; never without ``leaver_whole``.  Who leaves in the prova is
+        not covered (:func:`~ccnl_engine.fund.health.coverage.rules.excluded`).
     """
     end = period.ended_on
     if not fund.leaver_whole or end is None:
         return False
     if (end.year, end.month) != (day.year, day.month):
-        return False
-    probation = period.probation_until if fund.excludes_probation else None
-    if probation is not None and end <= probation:
         return False
     charged = present(fund.charged_in_month).period_at(day)
     return charged is not None and end.month < present(charged.value)

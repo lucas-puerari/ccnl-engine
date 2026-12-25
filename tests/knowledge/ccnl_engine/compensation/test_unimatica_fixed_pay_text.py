@@ -294,6 +294,22 @@ def test_the_flex_benefits_of_the_year(
             id="gone-in-probation",
         ),
         pytest.param(
+            4,
+            EmploymentPeriod(
+                date(2026, 3, 2), date(2026, 4, 20), probation_until=date(2026, 4, 25)
+            ),
+            None,
+            id="gone-in-probation-in-april",
+        ),
+        pytest.param(
+            2,
+            EmploymentPeriod(
+                date(2025, 11, 3), date(2026, 2, 13), probation_until=date(2026, 2, 20)
+            ),
+            None,
+            id="gone-in-probation-in-february",
+        ),
+        pytest.param(
             2,
             EmploymentPeriod(date(2020, 1, 1), date(2026, 2, 13)),
             "300.00",

@@ -4,8 +4,11 @@ Federmeccanica 22 November 2025, art. 17 (pp. 142-143), 250 euro: "i lavoratori,
 superato il periodo di prova, in forza al 1° giugno di ciascun anno o
 successivamente assunti entro il 31 dicembre", with "almeno tre mesi, anche non
 consecutivi" in the year for a fixed term.  For 2026 alone it comes in February,
-to who is in service on 1 February.  Confapi 3 July 2017, art. 52 (p. 126), 200
-euro in February: the same words from 1 January.
+to who is in service on 1 February.  Confapi 3 July 2017, art. 52 (p. 126): "Hanno
+diritto a quanto sopra i lavoratori, superato il periodo di prova, in forza al 1°
+gennaio di ciascun anno o successivamente assunti entro il 31 dicembre"; 200 euro
+"entro la fine del mese di febbraio" (26 May 2021, PDF p. 12).  The right is of 1
+January and the month a term of the firm: who leaves in January has it at the end.
 
 Out is who is "in aspettativa non retribuita né indennizzata" for the whole
 period: a month cannot show it, so the amount stays, with a notice.
@@ -99,6 +102,59 @@ def test_who_is_given_the_welfare_and_when(
     )
     expected = {} if month is None else {month: _AMOUNT[ccnl]}
     assert _months(ccnl, period, fixed=ended is not None) == expected
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "expected"),
+    [
+        pytest.param("metalmeccanico-confapi", {1: Decimal(200)}, id="confapi"),
+        pytest.param("metalmeccanico-federmeccanica", {}, id="federmeccanica"),
+    ],
+)
+@pytest.mark.parametrize(
+    ("hired", "ended", "probation"),
+    [
+        pytest.param((2020, 1, 1), (2026, 1, 20), None, id="gone"),
+        pytest.param((2026, 1, 7), (2026, 1, 30), None, id="hired-and-gone"),
+        pytest.param((2025, 11, 3), (2026, 1, 30), (2026, 1, 12), id="after-prova"),
+    ],
+)
+def test_who_leaves_in_january(
+    hired: tuple[int, int, int],
+    ended: tuple[int, int, int],
+    probation: tuple[int, int, int] | None,
+    ccnl: str,
+    expected: dict[int, Decimal],
+) -> None:
+    """Confapi: "in forza al 1° gennaio"; Federmeccanica of 2026: 1 February."""
+    period = EmploymentPeriod(
+        date(*hired),
+        date(*ended),
+        probation_until=None if probation is None else date(*probation),
+    )
+    assert _months(ccnl, period, fixed=False) == expected
+
+
+@pytest.mark.parametrize("ccnl", sorted(_LEVEL))
+@pytest.mark.parametrize(
+    ("hired", "ended", "probation"),
+    [
+        pytest.param((2026, 3, 2), (2026, 4, 20), (2026, 4, 25), id="april"),
+        pytest.param((2025, 11, 3), (2026, 2, 13), (2026, 2, 20), id="february"),
+        pytest.param((2025, 11, 3), (2026, 1, 12), (2026, 1, 20), id="january"),
+    ],
+)
+def test_who_leaves_during_the_probation_has_none(
+    hired: tuple[int, int, int],
+    ended: tuple[int, int, int],
+    probation: tuple[int, int, int],
+    ccnl: str,
+) -> None:
+    """The right is "superato il periodo di prova": gone before its last day."""
+    period = EmploymentPeriod(
+        date(*hired), date(*ended), probation_until=date(*probation)
+    )
+    assert _months(ccnl, period, fixed=False) == {}
 
 
 def _unpaid_february() -> AbsenceEvent:

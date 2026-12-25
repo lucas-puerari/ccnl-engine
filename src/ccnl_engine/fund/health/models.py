@@ -131,9 +131,8 @@ class ContractualFund(FundScope):
             element also stands for this one (Studi professionali Art. 13: 43
             EUR for CADIPROF and EBIPRO); owed once when either is not paid.
         alternative_extra_months: Whether the extra months pay the element.
-        alternative_extra_payments: Payments a year beyond the monthly ones, a
-            twelfth on each regular run (Vigilanza FEDERDAT arts. 21, 64), or on
-            the 13th for an element in the pay.
+        alternative_extra_payments: Payments beyond the monthly ones, a twelfth on each
+            regular run (Vigilanza FEDERDAT 21, 64), or on the 13th if in the pay.
         alternative_tfr: Whether the element enters the TFR base.
         alternative_scaled: Whether the element follows the minimo of the run
             (part time, partial month); false when the text wants it whole.
