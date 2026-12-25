@@ -68,8 +68,9 @@ def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
     charged = fund.charged_on(day)
     if charged is None:
         return None
-    paid = ctx.request.funds_paid_this_year or frozenset()
-    given = fund.late_entry_whole and fund.code in paid
+    given = fund.late_entry_whole and fund.code in (
+        ctx.request.funds_paid_this_year or ()
+    )
     parts = fund.yearly_parts
     share = Decimal(1) / parts if charged and not given else Decimal(0)
     period = ctx.request.employment_period
