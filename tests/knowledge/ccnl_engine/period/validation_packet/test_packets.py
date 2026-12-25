@@ -50,6 +50,7 @@ _PILOTS = (
     "cooperative-sociali",
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "turismo-federalberghi",
+    "turismo-federalberghi-alberghi-minori",
     "pubblici-esercizi-fipe-angem",
     "logistica-trasporto-confetra",
     "logistica-trasporto-confetra-viaggiante",
@@ -101,6 +102,7 @@ _PROVIDED = {
     "industria-turistica-federturismo_ordinary_month": tuple(READER_OF),
     "industria-turistica-federturismo_ordinary_month_imprese_viaggi": tuple(READER_OF),
     "pulizia-artigianato-confartigianato_ordinary_month": tuple(READER_OF),
+    "turismo-federalberghi-alberghi-minori_ordinary_month": tuple(READER_OF),
     "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
     "autoscuole-unasca_ordinary_month_own_table": (
         "base_salary",

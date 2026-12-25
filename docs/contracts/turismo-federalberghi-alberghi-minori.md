@@ -9,7 +9,7 @@
 | **Last renewal** | 2024-07-05 |
 | **Workers (est.)** | ~220k |
 | **Ruleset version** | `2026.2` |
-| **Readiness** | 🧪 Exploratory |
+| **Readiness** | 🏁 Production |
 
 [← Contracts index](index.md)
 
@@ -43,8 +43,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
 | **Rule provenance** | 75 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
-| **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
+| **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
+| **Readiness** | 🏁 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
 ## Freshness
 
@@ -115,6 +115,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-25 | claude-opus-5-6 (ai) | The file compared field by field with turismo-federalberghi, in production, whose rules it shares; arts. 69, 70, 148, 150 and 151 of the 2010 text (PDF pp. 96, 97, 134 and 135) read on the page images; the pay table compared with the one Confcommercio Vicenza publishes for the small hotels, July 2024. | corrected | No amount of a run changes. The rules differ from those of the hotels in the pay table alone (art. 152 c. 2 of 2024), which starts in July 2024.<br>The day of a horizontal part-timer was priced at 1/26 of the pay at his hours without the declaration the hotels have: it is now in the file, with the other reading. Level 4, 20 hours of 40, April 2026: 31.81, or 38.46 by the hour.<br>Two notes on the overtime of a holiday gave the amounts of the hotels: 127.66 and 147.29 by day, 157.11 and 176.75 at night, those the run pays.<br>The published table has the ten amounts of July 2024 and the allowance of the quadri, 75 and 70, that are in the file. It is a copy of the agreement, no payslip: it proves neither the net pay nor the contributions, the TFR and the cost. |
 | 2026-12-25 | claude-opus-5-6 (ai) | The elements a firm that omits the ente bilaterale and the FAST owes: art. 23 c. 3 (PDF p. 13) and art. 163 c. 10 (p. 48). | corrected | The 0.60% and the 14.00 a month were paid as sums apart: the overtime, the notice and the sickness did not hold them. They are now pay of the month: at level 4 ten hours of daytime overtime are 1.06 more for the 14.00. The 13th and the 14th do not change. |
 | 2026-12-25 | gpt-6-sol (ai) | The same clauses, on the text of the pages with open questions, without this file nor its answers. | confirmed | Confirmed on the clauses alone, arts. 23 c. 3 and 163 c. 10, which are the same for both kinds of hotel: the two sums are in every institute 'incluso il trattamento di fine rapporto'. The questions had the pay table of the other hotels: no amount of this file was read again. |
+| 2026-12-25 | gpt-6-sol (ai) | The two pay tables of the hotels with one and two stars (2014 p. 18, 2024 p. 43), the unpaid day (art. 150), the overtime on a holiday (arts. 127, 128, 219, 220) and the permits in an absence without pay (art. 111 c. 9, art. 225), on the page images with open questions, without this file nor its answers. | flagged | MATCH: the fifty amounts of 2024 and the ten of April 2016. Increase over 2016: 71.09 and 111.09 at level 4, 66.66 and 104.17 at level 5. Signed on 5 July 2024.<br>MATCH: a twenty-sixth of the monthly pay for each day without pay, seventeen days of July 2026 at level 4 are 1,104.33; no other divisor for a month of 27 working days. The day of a part-timer of 20 hours is a twenty-sixth of the pay in proportion: the reader took the column of May 2026, 32.48, and April 2026 is 31.81.<br>MATCH: overtime 30% by day and 60% at night, 20% on the holidays of art. 127, none of the 20% on an ordinary Sunday: 127.66 for ten hours of a weekday. On 15 August 147.29 by day and 176.75 at night with the percentages added, as the file has them. On 4 November 127.66 or 98.20, both declared.<br>OPEN: the pages do not say how the two percentages join. Compounded, 1.30 x 1.20 and 1.60 x 1.20, ten hours of 15 August would be 153.19 and 188.54. The file adds them, as for the other hotels (maintainer decision, 2026-12-23).<br>MATCH: no permits in a month without pay; 8.33 hours with one day absent and 7.00 with a week, counted in twenty-sixths. OPEN: art. 111 c. 8 counts a fraction of fifteen days or more as a whole month, and would leave 8.67 in both cases; the file follows art. 225, which is of the hotels.<br>MATCH: the lower pay is not of the cook, the waiter and the barman of level 5, nor of the staff of hostels, bed and breakfast and room rentals: they take the file of the other hotels. |
 
 ## Salary table
 
