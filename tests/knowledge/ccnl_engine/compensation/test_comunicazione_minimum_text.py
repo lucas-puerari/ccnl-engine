@@ -100,7 +100,8 @@ def test_the_duties_of_a_higher_level(
 
     Operaio, 10 of 22 days: 1,654.35 x 12 / 22 + 1,808.56 x 10 / 22 = 902.37 + 822.07.
     Impiegato, by twenty-sixths, 11 days: 954.43 + 765.16.  The two increments, 23.76
-    and 25.30, follow the level of the day.
+    and 25.30, follow the level of the day, and in April are
+    those of level 5bis again.
     """
     hired = date(2022, 1, 1)
     worker = replace(
@@ -119,10 +120,13 @@ def test_the_duties_of_a_higher_level(
         ),
     )
 
-    result = PayrollEngine.bundled().calculate_competence_year(plan).period_results[2]
+    results = PayrollEngine.bundled().calculate_competence_year(plan).period_results
+    result, april = results[2:4]
 
     assert amounts(result, "base_salary") == [Decimal(base)]
     assert amounts(result, "seniority") == [Decimal(seniority)]
+    assert amounts(april, "base_salary") == [Decimal("1654.35")]
+    assert amounts(april, "seniority") == [Decimal("23.76")]
 
 
 @pytest.mark.parametrize(
