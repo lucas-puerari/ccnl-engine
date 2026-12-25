@@ -3018,7 +3018,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "efd0bb39aa9abc97b2bb034b9ad96b0aede38bb57911f9eef10eb77e396865d0",
+      "source_hash": "9ae08c5f2bc585f58eb95c413fa555d604cbd77cb166ff2bad8be29149facac4",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/comunicazione-artigianato-confartigianato.json.gz",
