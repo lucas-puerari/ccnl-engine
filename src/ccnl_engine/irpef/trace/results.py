@@ -27,7 +27,7 @@ if TYPE_CHECKING:
     from ccnl_engine.irpef.net.rules import NetIrpef
     from ccnl_engine.sector.models import YearRules
 
-__all__ = ["annual_items", "somma_esente_items"]
+__all__ = ["annual_items", "somma_esente_balance", "somma_esente_items"]
 
 _ZERO = Decimal(0)
 
@@ -154,3 +154,17 @@ def somma_esente_items(
             fonte="Art. 1 c. 7 L. 207/2024; AdE circ. 4/E/2025 par. 1.2",
         ),
     )
+
+
+def somma_esente_balance(
+    items: tuple[TaxLineItem, ...], paid: Decimal | None
+) -> Decimal:
+    """Return the annual somma esente of ``items`` less the ``paid``.
+
+    Returns:
+        Zero when the run does not settle the somma (``paid`` is ``None``).
+    """
+    if paid is None:
+        return _ZERO
+    due = next((i.amount for i in items if i.name == "somma_esente"), _ZERO)
+    return money(due) - paid
