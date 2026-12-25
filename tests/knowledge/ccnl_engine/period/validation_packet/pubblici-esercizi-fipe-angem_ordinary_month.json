@@ -169,7 +169,7 @@
       "tfr": "0.01",
       "employer_cost": "0.01"
     },
-    "date": "2026-12-25",
+    "date": "2026-12-24",
     "reason": "Same synthetic inputs computed by an independent payroll program",
     "closure_evidence": "TFR within 0.01; INPS differs by the FIS and CIGS rates later than the 2019 row and by the 0.77% of the public establishments; tax and net by the renewal in the presumed income (AdE circ. 2/E/2026 p. 7) and by the somma esente of the month (AdE circ. 4/E/2025 pp. 14-15), each to the cent",
     "artifact_sha256": "196b313ac95b0400fff6895f28a2de826a54beca46e6f45a8de60149d6f0b315",

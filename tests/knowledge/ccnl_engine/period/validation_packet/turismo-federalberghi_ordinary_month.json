@@ -157,7 +157,7 @@
       "gross": "0.01",
       "tfr": "0.01"
     },
-    "date": "2026-12-25",
+    "date": "2026-12-23",
     "reason": "Same synthetic inputs computed by an independent payroll program",
     "closure_evidence": "TFR within 0.01; INPS differs by the FIS and CIGS rates later than the 2019 row of the provider; tax and net by the renewal increment taxed at 5%, which the provider counts in the presumed income (AdE circ. 2/E/2026 p. 7 excludes it)",
     "artifact_sha256": "2402924e884f6cc5b08fed6c2c4b5a92ff46032a24b376aec04b0ede41972f8e",

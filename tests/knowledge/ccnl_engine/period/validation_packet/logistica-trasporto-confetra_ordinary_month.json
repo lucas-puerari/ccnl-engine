@@ -156,7 +156,7 @@
     "tolerances": {
       "employee_contributions": "0.01"
     },
-    "date": "2026-12-25",
+    "date": "2026-12-17",
     "reason": "Same synthetic inputs computed by an independent payroll program",
     "closure_evidence": "Employee INPS equal on equal pay; employer INPS equal on the pay, the engine adding the Sanilog solidarity; TFR differs by the EAR the CCNL leaves out (art. 37 c. 2); tax and net by the 5% on the renewal increments, which the provider run does not apply (40.69), and by 0.07, the provider presuming fourteen whole months",
     "artifact_sha256": "9512fccf8c1510bcce91094da00200f3002177a3cbefd67ff2c5611d3a876656",

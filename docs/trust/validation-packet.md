@@ -107,7 +107,7 @@ uv run python -m tests.knowledge.ccnl_engine.period.validation_packet.runner \
 A total is `pending` when it is, or adds up, what we typed into the program: a
 pay element, a rate row, or the employer cost over a gross that holds one. What
 the program computes on a typed pay with a rate row, a tax scale and a divisor of
-its own (INPS, tax, net, TFR) is compared, and its explanation says what was typed.
+its own (INPS, tax, net, TFR) is compared, and its `provenance` says what was typed.
 
 A scenario may have a second packet when one run cannot prove every total.
 `autoscuole-unasca_ordinary_month` compares the tax, the net and the TFR on
@@ -119,11 +119,11 @@ explains the base salary, the gross, the INPS totals, the TFR and the employer c
 Its CCNL has no pension fund (art. 76 II), so its `employer_cost` packet has none.
 `pubblici-esercizi-fipe-angem` has them at level 5 and at level 4, both on the
 INPS row of the program: at level 5 only the renewal and the two fund elements
-were typed, so the base salary and the gross stay `pending` there.
+were typed, so the base salary, the gross and the employer cost stay `pending` there.
 `logistica-trasporto-confetra` has them at level 3S and at level 3, its
 travelling staff both at C3: the EDR of 2021 and the EAR were typed in the
-first, so its gross stays `pending`, while the second has the base salary of
-the program equal and the two elements as the difference in gross.
+first, so its gross and its employer cost stay `pending`, while the second has the
+base salary of the program equal and the two elements as the difference in gross.
 `pubblici-esercizi-fipe-angem-ristorazione-collettiva` has two, March and October
 2026 at level 4, computed on the pay table of the sibling CCNL with nothing typed:
 the signed table gives the collective catering the same amounts in those months.
