@@ -335,9 +335,12 @@ Its entitlement is verified at the conguaglio, the last withholding slot
 
 - the balance still due is paid, so the credits of the year add up to the
   annual amount;
-- an amount paid and not due is recovered: in full up to 60 EUR, otherwise
-  in ten equal installments from the conguaglio payslip. The installments
-  after the last run of the year are carried into N+1.
+- an amount paid and not due is recovered, net of the ulteriore detrazione the
+  same run gives (`inputs["compensated"]`, see
+  [Fiscal](tax-credits.md#ulteriore-detrazione-recognized-and-recovered)): a
+  difference up to 60 EUR in full, otherwise in ten equal installments from the
+  conguaglio payslip. The installments after the last run of the year are
+  carried into N+1.
 
 A run before the conguaglio that finds the due below what was paid pays
 nothing and recovers nothing (`overpayment_pending_conguaglio`); the excess
@@ -378,7 +381,9 @@ credits follow one rule (`RecoveryPlan.post`):
 - an excess found by the conguaglio is recovered in full, above 60 EUR too
   (`overpayment_recovered_at_termination`);
 - a plan of the current year or carried from an earlier year posts its
-  whole residual (`settled_at_termination`) and closes.
+  whole residual (`settled_at_termination`) and closes. A plan of the current
+  year whose residual is no longer the excess still paid ends instead, and the
+  run settles the balance: a trattamento integrativo due again is paid.
 
 What the pay cannot cover is not lost: the circolari refer to art. 23 c. 3
 DPR 600/1973, the amount is communicated to the worker. The withholding cap
@@ -403,7 +408,9 @@ installment of every plan the conguaglio opened, with reason
 `installment_posted_adjustment_run`:
 
 - trattamento integrativo and somma esente post the installment on
-  `CREDIT_RECOVERIES`;
+  `CREDIT_RECOVERIES`. The plan runs on only while its residual is the excess
+  still paid: an adjustment that changes the income of the year ends it and
+  settles the balance, e.g. pays the credit due again;
 - the ulteriore detrazione plan lives inside the IRPEF of N. The adjustment
   run settles the cumulative balance again, so it withholds the balance
   less what is still deferred after its installment. When the balance falls
