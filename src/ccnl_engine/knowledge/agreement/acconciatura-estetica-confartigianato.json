@@ -1572,7 +1572,7 @@
     "effective_until": null,
     "source": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf",
     "verification_status": "unverified",
-    "source_hash": "795f3192630e7c270fa7b0960ca24a00b870cb4947e9dc248089eecfc82b412f",
+    "source_hash": "66b5b952c18df3ffd48d692af3cb85239843af9f68aab455597f41b47f9f333e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3092,6 +3092,58 @@
           "The tracks did not say how long the training lasts (2024, p. 4: 5 years, 4 and a half with a diploma, 18 months, 3 years for the impiegati): a clerk kept on at level 2 stayed at 85% of the minimo.",
           "Missing and refused or blocked: the injury at 100% of the net, the 16 and the 32 hours of permits, the accrual and the settlement of the ferie, the 10% of the flexible weeks, the two months at 30% of the violence leave.",
           "A day of absence was a 26th of the month from a web table: art. 14 pays the hour at 1/173, so a day of the week on five days is 8 hours."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-acconciatura-pay-clauses-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, read on the pages alone in four groups (funds, hours, absences, apprentices), with questions that did not give our amounts.",
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-12-25-ai-acconciatura-pay-clauses"
+        ],
+        "checked": [
+          "apprenticeship[].training_months",
+          "parameters.health_funds",
+          "parameters.apprentice_net_cap",
+          "levels[].fixed_allowances",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.absence_rules",
+          "work_rules.leave_rules",
+          "work_rules.insured_absence"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+            "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+            "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2022/02/Accordo-interconfederale-Bilateralita-17-dicembre-2021.pdf",
+            "sha256": "68e8ad7ebba848813d96929ad290445b1933e2c9b4d65d9e07e40ed725912ecc"
+          }
+        ],
+        "findings": [
+          "Confirmed, on 1,495.25 a month: the hour at 1/173, eight unpaid hours 69.14, ten hours of overtime 108.04, four supplementary hours 41.49, the 10% of eight flexible hours 6.91, the 16 and the 32 hours of permits (25.36 on six days), the ferie of 20, 22, 24 and 26 days.",
+          "Confirmed: the cashier 155.27 on the minimo alone; the waiting days whole from the first day only past eight days of sickness; the injury at 100% of the net; the two added months of the violence leave 441.60 each, with no 13th and no ferie; the lengths of the training, 5 years, 4 and a half, 18 months and 3 years; the net cap of the apprentice, 1,419.63.",
+          "OPEN, art. 9 bis (2022, p. 3): the clause of SAN.ARTI. does not say that its 25.00 enter the other institutes, nor that they follow the hours of a part-timer or the percentage of an apprentice. The reader finds better grounded a sum apart, whole. The file gives it the effects of the element of art. 9 point 4, which has the same name, and the proportion of the pay (D.Lgs. 81/2015 art. 7 c. 2): 12.50 at half time.",
+          "OPEN: a day of absence. Art. 14 gives the hour alone; the reader finds eight hours at 1/173 better grounded than 1/26, as the file does. Half a month of the violence leave would be 220.80 for the reader; the file counts its days at the daily quota.",
+          "OPEN: eight hours worked on a weekday holiday, 1.35 beside the monthly pay for the reader; the part of a starter in the 32 hours of compensatory rest, whose twelfths the text does not state.",
+          "Read again after the report: its 12.65 for the bilateral fund is an error of the text layer. The page image of the agreement of 17 December 2021 has 11.65, as the file."
         ]
       }
     ]
