@@ -24,12 +24,16 @@ No clause sets this limit: it is the reading of the engine, the one more favoura
 - The notice does not block. Federmeccanica and Confapi state the hour, 1/173, and not the day: no notice and no
   daily limit. Under a rule by analogy, theirs included, a whole day still needs `hourly_rate`.
 - A CCNL without a verified hourly base has no hour of absence: state `hourly_rate`.
-- The hours of a range are spread evenly over its dates, one rest day (two at 1/22) taken off each seven: state
-  an absence for each date to place them.
+- In a month whose hours do not change, the hours of a range are spread evenly over its dates, one rest day (two at
+  1/22) taken off each seven: state an absence for each date to place them.
 - State the hours alone: `working_days=1` beside one hour is a whole day.
 
 ## When the weekly hours change in the month
 
-Each date of an absence has the hours in force on it, stated in days or in hours. Commercio, 4th level, five days
+Each date of an absence has the level and the hours in force on it, stated in days or in hours: the hours of a range
+are spread over its dates in proportion to those in force on each. Commercio, 4th level, five days
 from 13 to 17 April 2026, 20 to 40 hours on the 16th: three quotas of 34.26 and two of 68.53, 239.84; from 40 to
 20 hours, 274.10.
+
+A CCNL that deducts by the hour does the same. Aziende termali, the same five days, from level 3 at 20 hours to level 5
+at 40: 251.60, twelve hours at 9.70 and sixteen at 8.45. Before a fall from 40 to 20 hours, 300.47.

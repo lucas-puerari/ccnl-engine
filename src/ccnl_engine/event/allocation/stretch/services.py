@@ -14,6 +14,7 @@ from dataclasses import dataclass, replace
 from datetime import timedelta
 from typing import TYPE_CHECKING, cast
 
+from ccnl_engine.absence.hour.rules import share_on
 from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
 from ccnl_engine.absence.month.room.models import StretchQuota
 from ccnl_engine.absence.month.room.quota.rules import day_quota
@@ -34,6 +35,7 @@ from ccnl_engine.types import present
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Mapping
     from datetime import date
+    from decimal import Decimal
 
     from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.absence.month.models import MonthDeduction
@@ -199,13 +201,15 @@ def on_its_days(
         return ctx
     # A trip names only the date its block of days is of.
     days: tuple[date, ...] = (event.event_date,)
+    hours: tuple[Decimal, ...] = ()
     if part is not None:
         days = (part.first,)
     elif isinstance(event, AbsenceEvent):
         days = quota_days(event, ctx.hourly)
+        hours = tuple(share_on(day, ctx.hourly) for day in days)
     elif isinstance(event, PollingDutyEvent):
         days = event.days
-    of_days = ctx.stretched.terms_of(*ctx.stretched.chains.over(days))
+    of_days = ctx.stretched.terms_of(*ctx.stretched.chains.over(days, hours))
     run = ctx.hourly
     ctx = replace(
         ctx,

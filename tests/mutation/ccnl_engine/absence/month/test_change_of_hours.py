@@ -455,3 +455,50 @@ def test_the_days_worked_keep_the_pay_of_their_level(
     amount = _deducted(before, after, (event,), ccnl, levels[0])[0]
 
     assert amount == Decimal(expected)
+
+
+@pytest.mark.parametrize("days", [None, 5], ids=["hours", "days"])
+@pytest.mark.parametrize(
+    ("before", "after", "hours", "expected"),
+    [(_HALF, _FULL, 28, "251.60"), (_FULL, _HALF, 32, "300.47")],
+    ids=["20-to-40", "40-to-20"],
+)
+def test_by_the_hour_each_date_has_its_own_hours_and_level(
+    before: WeeklyHours, after: WeeklyHours, hours: int, expected: str, days: int | None
+) -> None:
+    """From level 3 to 5 on the 16th, away from the 13th to the 17th.
+
+    A day of level 3 is 38.81 at four hours and 77.63 at eight, one of level 5
+    67.58 at eight and 33.79 at four: three and two are 251.59 and 300.47.  An
+    even spread of the hours would take 257.63 and 294.43.
+    """
+    event = replace(_off(13, 17, hours), working_days=days)
+
+    found, _ = _deducted(before, after, (event,), (_CCNL, "5"), opening="3")
+
+    assert found == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "events", "expected"),
+    [
+        (_HALF, _FULL, (_off(1, 15, 44), _off(16, 28, 72)), "1017.40"),
+        (_HALF, _FULL, (_off(2, 15, 40), _off(16, 30, 88)), "1113.74"),
+        (_FULL, _HALF, (_off(1, 15, 88), _off(16, 28, 36)), "1139.42"),
+        (_FULL, _HALF, (_off(2, 15, 80), _off(16, 30, 44)), "1129.37"),
+    ],
+)
+def test_the_hours_worked_keep_the_pay_of_their_level(
+    before: WeeklyHours,
+    after: WeeklyHours,
+    events: tuple[WorkEvent, ...],
+    expected: str,
+) -> None:
+    """From level 3 to 5 on the 16th; the last two days or the first are worked.
+
+    1,152.55 up and 1,207.00 down, less two days of level 5 (67.58 or 33.79
+    each) or one of level 3 (38.81 or 77.63).
+    """
+    found, _ = _deducted(before, after, events, (_CCNL, "5"), opening="3")
+
+    assert found == Decimal(expected)

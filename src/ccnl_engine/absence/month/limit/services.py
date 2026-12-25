@@ -6,12 +6,13 @@ from dataclasses import replace
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.hour.rules import share_on
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted, touched
 from ccnl_engine.absence.month.policies import day_quota, days_out, hours_left
 from ccnl_engine.absence.month.rules import payable
 from ccnl_engine.absence.part_time.hours.rules import days_worked, own_week
-from ccnl_engine.absence.policies import day_base
+from ccnl_engine.absence.policies import day_base, pay_divided
 from ccnl_engine.types import present
 
 if TYPE_CHECKING:
@@ -60,17 +61,54 @@ def _day_of(
 
 
 def _worth(
-    day: date, widest: AbsenceEvent, rules: AbsenceRules, on_its_days: OnItsDays
+    day: date,
+    widest: AbsenceEvent,
+    terms: HourlyTerms,
+    rules: AbsenceRules,
+    on_its_days: OnItsDays,
 ) -> Decimal:
     """Return what ``day`` is paid at the level and the hours in force on it.
 
     Returns:
-        Its daily quota.
+        Its daily quota, or its hours at the rate of the day for a CCNL that
+        deducts by the hour.
     """
     event = replace(
         widest, event_date=day, end_date=None, hours=Decimal(1), working_days=1
     )
-    return day_quota(day_base(event, on_its_days(event), rules), rules, day)
+    own = on_its_days(event)
+    if rules.daily_divisor_method is DailyDivisorMethod.BY_HOURLY:
+        hours = present(rules.daily_hours) * share_on(day, terms)
+        return hours * pay_divided(event, own, rules).rate
+    return day_quota(day_base(event, own, rules), rules, day)
+
+
+def _weighed(
+    absences: Iterable[AbsenceEvent],
+    terms: HourlyTerms,
+    rules: AbsenceRules,
+    on_its_days: OnItsDays,
+    rate: Decimal,
+) -> tuple[AbsenceEvent, ...]:
+    """Return the absences with the hours of the month's rate each is worth.
+
+    Args:
+        absences: The unpaid absences without the caller's rate.
+        terms: The hourly terms of the run.
+        rules: The verified absence rule of a CCNL that deducts by the hour.
+        on_its_days: The terms of the days of an absence.
+        rate: What an hour of the month deducts.
+
+    Returns:
+        The absences as stated; in a month whose hours change each hour
+        weighs what the dates of its absence deduct for it.
+    """
+    if not terms.hours_changes:
+        return tuple(absences)
+    return tuple(
+        replace(e, hours=e.hours * pay_divided(e, on_its_days(e), rules).rate / rate)
+        for e in absences
+    )
 
 
 def month_limit(
@@ -113,9 +151,9 @@ def month_limit(
     hours, quota = _day_of(terms, rules, widest, first, rate)
 
     worth: dict[date, Decimal] = {}
-    if terms.hours_changes and hours is None:
+    if terms.hours_changes:
         days = (d for d in month if payable((d,), method, terms.full_time_week_days))
-        worth = {day: _worth(day, widest, rules, on_its_days) for day in days}
+        worth = {day: _worth(day, widest, terms, rules, on_its_days) for day in days}
 
     def count(days: Iterable[date]) -> Decimal | int:
         if not worth:
@@ -135,7 +173,8 @@ def month_limit(
     of_hours = hours_deducted(absences, amounts)
     if method is DailyDivisorMethod.BY_HOURLY:
         others = absent - {day for event in absences for day in event.days}
-        left = worked = hours_left(count(set(month) - others), absences, present(hours))
+        own = _weighed(absences, terms, rules, on_its_days, rate)
+        left = worked = hours_left(count(set(month) - others), own, present(hours))
         of_hours = Decimal(0)
     return MonthLimit(
         pay=divided,
