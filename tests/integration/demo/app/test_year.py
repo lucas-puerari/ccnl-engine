@@ -153,8 +153,8 @@ def test_trace_adds_up_to_the_monthly_gross(demo_app: types.ModuleType) -> None:
         (
             {
                 **_COMMERCIO,
-                "ccnl": "acconciatura-estetica-confartigianato",
-                "level": "3",
+                "ccnl": "fiori-recisi-ancef",
+                "level": "1",
             },
             "exploratory",
             False,
