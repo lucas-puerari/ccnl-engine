@@ -50,6 +50,7 @@ from ccnl_engine.employer.inputs import (
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.change.inputs import EmploymentChange
+from ccnl_engine.employment.duties.inputs import HigherDuties
 from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
 from ccnl_engine.employment.fact.inputs import (
     PublicEndOfService,
@@ -170,6 +171,7 @@ __all__ = [
     "ForeignTaxPaid",
     "FundRate",
     "FundRateBase",
+    "HigherDuties",
     "ImpatriatiRegime",
     "ImportedRatei",
     "InailCoverage",

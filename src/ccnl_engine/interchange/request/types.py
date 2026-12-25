@@ -30,6 +30,7 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount, InailCoverag
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.change.inputs import EmploymentChange
+from ccnl_engine.employment.duties.inputs import HigherDuties
 from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
 from ccnl_engine.employment.fact.inputs import (
     PublicEndOfService,
@@ -169,6 +170,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             ForeignTaxPaid,
             EarlierYearTax,
             Headcount,
+            HigherDuties,
             ImpatriatiRegime,
             PriorEmployerIncome,
             Form730Settlement,

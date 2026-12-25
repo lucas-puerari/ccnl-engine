@@ -130,7 +130,9 @@ def test_a_category_left_out_has_no_second_period() -> None:
         extra_months_withheld=True,
     )
     treatment = InsuredAbsenceRules(maternity=rules)
-    law, _ = top_up_of_category(treatment, WorkerCategory.OPERAIO)
+    law, _ = top_up_of_category(
+        treatment, WorkerCategory.OPERAIO, date(2026, 2, 1), date(2026, 7, 1)
+    )
     assert law is not None
     assert law.next_integration_months is None
     assert law.next_integration_rate is None
