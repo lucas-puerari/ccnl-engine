@@ -152,6 +152,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "metalmeccanico-federmeccanica": frozenset(),
     "studi-professionali-confprofessioni": frozenset(),
     "pulizia-artigianato-confartigianato": frozenset(),
+    "acconciatura-estetica-confartigianato": frozenset(),
     "informatica-pmi-unimatica": frozenset(),
     "multiservizi-cooperative-confapi": frozenset(),
     "commercio-confcommercio": frozenset(),
@@ -188,6 +189,7 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "studi-professionali-confprofessioni",
     "pulizia-artigianato-confartigianato",
+    "acconciatura-estetica-confartigianato",
     "multiservizi-cooperative-confapi",
 })
 #: Pilots whose middle level drops under Milan's threshold once the renewal
@@ -243,7 +245,10 @@ _INPS_SECTOR: Final = {
     _DRIVERS: TaxSector.INDUSTRIA,
 }
 _ANCE = "edilizia-ance-impiegati"
-_CRAFT = "pulizia-artigianato-confartigianato"
+_CRAFT: Final = frozenset({
+    "pulizia-artigianato-confartigianato",
+    "acconciatura-estetica-confartigianato",
+})
 
 
 def _base_case(
@@ -289,7 +294,7 @@ def _base_case(
                 contractual_funds=_FUNDS_PAID,
                 permit_carryover=False,
                 # A craft firm above fifteen employees: no CIGS of an indotto.
-                cigs_indotto=False if ccnl_id == _CRAFT else None,
+                cigs_indotto=False if ccnl_id in _CRAFT else None,
             ),
             prior_year=PriorYearTaxFacts(employment_income=income),
             current_year=CurrentYearTaxFacts(

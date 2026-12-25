@@ -814,9 +814,11 @@
         "tests/knowledge/ccnl_engine/working_time/test_acconciatura_extra_hours_text.py::test_ten_hours_of_the_elastic_clauses[added]",
         "tests/knowledge/ccnl_engine/working_time/test_acconciatura_extra_hours_text.py::test_ten_hours_of_the_elastic_clauses[added-short-notice]",
         "tests/knowledge/ccnl_engine/working_time/test_acconciatura_extra_hours_text.py::test_the_weekends_and_the_summer[three]",
-        "tests/knowledge/ccnl_engine/working_time/test_acconciatura_extra_hours_text.py::test_the_weekends_and_the_summer[four]"
+        "tests/knowledge/ccnl_engine/working_time/test_acconciatura_extra_hours_text.py::test_the_weekends_and_the_summer[four]",
+        "tests/knowledge/ccnl_engine/working_time/test_acconciatura_extra_hours_text.py::test_the_tfr_of_regular_elastic_hours[moved]",
+        "tests/knowledge/ccnl_engine/working_time/test_acconciatura_extra_hours_text.py::test_the_tfr_of_regular_elastic_hours[added]"
       ],
-      "remediation": "Recheck art. 19 lett. b (2014, pp. 4-5). The 3% and 4% of the hours moved in up to 24 weekends a year, and the 3% of July and August, are stated in OvertimeEvent.multiplier: without it the 10% is paid."
+      "remediation": "Recheck art. 19 lett. b (2014, pp. 4-5). The 3% and 4% of the hours moved in up to 24 weekends a year, and the 3% of July and August, are stated in OvertimeEvent.multiplier: without it the 10% is paid. The hours added take the 20% of lett. c, by a declared reading."
     },
     {
       "id": "part_time_general",

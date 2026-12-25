@@ -2,11 +2,12 @@
 
 Renewal of 8 September 2014, PDF pages.
 
-- Art. 19 lett. b (pp. 4-5), the elastic clauses: 10% on the hours moved or added, 15%
-  with a notice of less than five days, out of the TFR; 3% and 4% on the weekends, 3%
-  in July and August.
+- Art. 19 lett. b (pp. 4-5), the elastic clauses: 10% on the hours moved, 15% with a
+  notice of less than five days, out of the TFR; 3% and 4% on the weekends, 3% in July
+  and August.
 - Art. 19 lett. c (p. 5): "Tale lavoro supplementare, verrà compensato, salvo
-  condizioni di miglior favore, con la maggiorazione forfettaria del 20%".
+  condizioni di miglior favore, con la maggiorazione forfettaria del 20%".  READING:
+  the hours an elastic clause adds, for which lett. b prints no premium, take it too.
 - Art. 17 (p. 16): "Per le ore prestate oltre l'orario contrattuale verrà corrisposta
   la maggiorazione del 10% da liquidare nei periodi di superamento dei medesimi", the
   hours being rested and the month unchanged.
@@ -102,29 +103,46 @@ def _run(*events: WorkEvent, **worker: Any) -> PeriodResult:  # noqa: ANN401
     )
 
 
+_HALF: dict[str, Any] = {
+    "weekly_hours": WeeklyHours(Decimal(20)),
+    "full_time_weekly_hours": WeeklyHours(Decimal(40)),
+}
+
+
 @pytest.mark.parametrize(
     ("kind", "paid"),
     [
         (OvertimeKind.ELASTIC_PLACEMENT, "8.64"),
         (OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE, "12.96"),
-        (OvertimeKind.ELASTIC_INCREASE, "95.07"),
-        (OvertimeKind.ELASTIC_INCREASE_SHORT_NOTICE, "99.40"),
+        (OvertimeKind.ELASTIC_INCREASE, "103.72"),
+        (OvertimeKind.ELASTIC_INCREASE_SHORT_NOTICE, "103.72"),
     ],
     ids=["moved", "moved-short-notice", "added", "added-short-notice"],
 )
 def test_ten_hours_of_the_elastic_clauses(kind: OvertimeKind, paid: str) -> None:
-    """10 x 8.643064, the premium alone or with the hour; the TFR is unchanged."""
-    half: dict[str, Any] = {
-        "weekly_hours": WeeklyHours(Decimal(20)),
-        "full_time_weekly_hours": WeeklyHours(Decimal(40)),
-    }
-    result = _run(OvertimeEvent(_DAY, Decimal(10), kind=kind), **half)
+    """10 x 8.643064: 10% or 15% of it for the hours moved, 120% for those added."""
+    result = _run(OvertimeEvent(_DAY, Decimal(10), kind=kind), **_HALF)
 
     assert amounts(result, "2026-03-regular_evt0") == [Decimal(paid)]
-    base = [d.inputs["base"] for d in result.decisions if d.capability == "tfr"]
-    assert base == [
-        d.inputs["base"] for d in _run(**half).decisions if d.capability == "tfr"
-    ]
+
+
+def _tfr_base(*events: WorkEvent) -> Decimal:
+    run = _run(*events, **_HALF)
+    return next(
+        Decimal(d.inputs["base"]) for d in run.decisions if d.capability == "tfr"
+    )
+
+
+@pytest.mark.parametrize(
+    ("kind", "more"),
+    [(OvertimeKind.ELASTIC_PLACEMENT, "0"), (OvertimeKind.ELASTIC_INCREASE, "103.72")],
+    ids=["moved", "added"],
+)
+def test_the_tfr_of_regular_elastic_hours(kind: OvertimeKind, more: str) -> None:
+    """The premium of lett. b holds every institute; the hours added are pay."""
+    hours = OvertimeEvent(_DAY, Decimal(10), kind=kind, non_occasional=True)
+
+    assert _tfr_base(hours) - _tfr_base() == Decimal(more)
 
 
 @pytest.mark.parametrize(
