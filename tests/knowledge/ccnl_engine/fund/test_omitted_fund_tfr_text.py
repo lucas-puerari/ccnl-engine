@@ -17,6 +17,16 @@ nothing else.  End on 31 March 2026, hired on 1 January 2020:
   half at 32.50, 48.75 more: 90.05, 0.45.
 - Area Meccanica, level 4: 30.00 + 7.50 = 37.50, 0.19; a notice of a month and a half,
   48.75 more: 86.25, 0.43.
+
+Confapi, art. 24 (p. 95), pays the eight hours of the steel shifts with the
+thirteenth, at its value: 8 x 25.00 / 173 = 1.16 beside the 25.00 of the 13th, and
+the base of the TFR does not move.  Nor with a holiday on a Sunday, 1 November 2026,
+and with 4 November where the clause pays it so:
+
+- Confapi, 1/26 of the month: 25.00 / 26 = 0.96 a day, two days 1.92.
+- Logistica, 1/22: 30.00 / 22 = 1.36, one day.
+- Area Meccanica, operai, a sixth of 40 hours at 1/173: 30.00 x 6.6667 / 173 = 1.16
+  a day, two days 2.31.
 """
 
 from __future__ import annotations
@@ -27,7 +37,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
+from ccnl_engine import EmployerProfile, Headcount, PayrollRun
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.events import NoticeIndemnityEvent
@@ -100,3 +110,67 @@ def test_the_indemnities_of_the_end_leave_it_out_of_the_tfr(
 
     assert outside.period_gross - inside.period_gross == Decimal(more)
     assert abs(tfr(inside) - tfr(outside) - Decimal(less)) <= Decimal("0.01")
+
+
+def _tfr_base(result: PeriodResult) -> Decimal:
+    (found,) = (d for d in result.decisions if d.reason_code == "accrued")
+    return Decimal(found.inputs["base"])
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "omitted", "more"),
+    [
+        (_CONFAPI, "ebm", "26.92"),
+        (_LOGISTICA, "ebna", "31.36"),
+        (_MECCANICA, "ebna", "32.31"),
+    ],
+)
+def test_a_holiday_on_a_sunday_leaves_it_out_of_the_tfr(
+    ccnl_id: str, omitted: str, more: str
+) -> None:
+    """The month and the day more, a cent off; none of it in the TFR base."""
+
+    def november(funds: set[str]) -> PeriodResult:
+        return commercio_run(
+            month=11,
+            ccnl_id=ccnl_id,
+            level_code="3" if ccnl_id == _LOGISTICA else "4",
+            category=WorkerCategory.OPERAIO,
+            employer=EmployerProfile(
+                headcount=Headcount(20),
+                contractual_funds=frozenset(funds),
+                patron_saint_day="06-24",
+                subsector="artigianato" if ccnl_id == _LOGISTICA else None,
+            ),
+        )
+
+    outside = november(_FUNDS[ccnl_id] - {omitted})
+    inside = november(_FUNDS[ccnl_id])
+    added = outside.period_gross - inside.period_gross
+
+    assert abs(added - Decimal(more)) <= Decimal("0.01")
+    assert abs(_tfr_base(outside) - _tfr_base(inside)) <= Decimal("0.01")
+
+
+def test_the_hours_of_the_steel_shifts_leave_it_out_of_the_tfr() -> None:
+    """26.16 more with the thirteenth, none of it in the TFR base."""
+
+    def december(*funds: str) -> PeriodResult:
+        return commercio_run(
+            run=PayrollRun.thirteenth(2026, 12),
+            month=12,
+            ccnl_id=_CONFAPI,
+            level_code="4",
+            category=WorkerCategory.IMPIEGATO,
+            qualifying_shifts=True,
+            employer=EmployerProfile(
+                headcount=Headcount(20),
+                contractual_funds=frozenset(funds),
+                subsector="steel",
+            ),
+        )
+
+    outside, inside = december(), december("ebm")
+
+    assert outside.period_gross - inside.period_gross == Decimal("26.16")
+    assert _tfr_base(outside) == _tfr_base(inside)

@@ -215,10 +215,11 @@ Where the clause puts it in the pay ("incide su tutti gli istituti", "rientra
 nella retribuzione di fatto"), `alternative_in_pay` makes it an allowance of the
 month: the hour of overtime, the day of sickness, the ratei, the leave left and
 the notice hold it. An element due on thirteen payments of a CCNL with fourteen
-is then in the 13th. Without those words it is a sum apart.
+is then in the 13th. Without those words it is a sum apart. An element out of
+the TFR ("escluso il TFR") stays out of it in what is measured on the pay too:
+the leave paid, the notice, a holiday on a Sunday.
 
-A yearly amount
-(`annual`, e.g. Qu.A.S. after the first year) is charged a twelfth a month.
+A yearly amount (`annual`, e.g. Qu.A.S. after the first year) is charged a twelfth a month.
 Funds that are alternative ways to meet one obligation share a `group` (the E.B.M. of
 Confapi: 5 EUR for a firm with an internal RLS, 6 EUR without): the employer
 names the one it pays, and naming none owes the element once. Funds paid
