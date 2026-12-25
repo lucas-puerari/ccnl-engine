@@ -102,7 +102,10 @@ def calculate_period(
     events = run_tfr_settlement(ctx, events, amounts)
     events = run_employer_charges(ctx, events, amounts)
     decisions = run_decisions(ctx, events.totals, amounts)
-    recoveries = run_credits(ctx, amounts.tax_computation)
+    ulteriore = amounts.amounts.ulteriore
+    recoveries = run_credits(
+        ctx, amounts.tax_computation, None if ulteriore is None else ulteriore.balance
+    )
     posted = post_run(
         ctx,
         amounts.amounts,

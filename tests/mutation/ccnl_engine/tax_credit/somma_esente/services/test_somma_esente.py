@@ -314,14 +314,15 @@ class TestAtTheConguaglio:
 
 
 class TestRunningRecovery:
-    """A plan of the current year posts its installment on every later run."""
+    """A plan posts its installment while its residual is the excess still paid."""
 
     _PLAN = RecoveryPlan.create(SOMMA_ESENTE_RECOVERY, Decimal(150), 10)
 
     def test_posts_the_next_installment(self) -> None:
         """The plan, not the projection, sets the amount."""
         plan = self._PLAN.advance()
-        outcome = _resolve(Decimal(500), _opening(plan=plan), closed=_SLOTS)
+        opening = _opening(recognized=Decimal(650), recovered=Decimal(15), plan=plan)
+        outcome = _resolve(Decimal(500), opening, closed=_SLOTS)
 
         assert outcome.amount == Decimal("-15.00")
         assert outcome.reason == "installment_posted"
@@ -331,11 +332,43 @@ class TestRunningRecovery:
     def test_last_installment_closes_the_plan(self) -> None:
         """After the last installment no plan is left."""
         plan = replace(self._PLAN, installments_posted=9)
-        outcome = _resolve(Decimal(500), _opening(plan=plan), closed=_SLOTS)
+        opening = _opening(recognized=Decimal(650), recovered=Decimal(135), plan=plan)
+        outcome = _resolve(Decimal(500), opening, closed=_SLOTS)
 
         assert outcome.amount == Decimal("-15.00")
         assert outcome.reason == "last_installment_posted"
         assert outcome.plan is None
+
+    @pytest.mark.parametrize(
+        ("annual", "amount", "left"),
+        [
+            pytest.param("650", "15.00", None, id="due-again"),
+            pytest.param("600", "-35.00", None, id="35-in-excess"),
+            pytest.param("400", "-23.50", "211.50", id="235-in-excess"),
+        ],
+    )
+    def test_a_new_annual_due_settles_the_year_again(
+        self, annual: str, amount: str, left: str | None
+    ) -> None:
+        """650 paid and 15 recovered: 635 against the new annual due."""
+        opening = _opening(
+            recognized=Decimal(650),
+            recovered=Decimal(15),
+            plan=self._PLAN.advance(),
+        )
+        outcome = _resolve(Decimal(annual), opening, closed=_SLOTS)
+
+        assert outcome.amount == Decimal(amount)
+        residual = None if outcome.plan is None else outcome.plan.residual
+        assert residual == (None if left is None else Decimal(left))
+
+    def test_a_run_before_the_conguaglio_keeps_the_plan(self) -> None:
+        """The projection does not close it."""
+        plan = self._PLAN.advance()
+        outcome = _resolve(Decimal(900), _opening(plan=plan), closed=0)
+
+        assert outcome.amount == Decimal("-15.00")
+        assert outcome.plan == plan.advance()
 
 
 class TestNotInForce:
@@ -378,7 +411,7 @@ class TestLastRunOfTheEmployment:
         plan = RecoveryPlan.create(SOMMA_ESENTE_RECOVERY, Decimal(150), 10).advance()
         outcome = _resolve_on(
             InstallmentRun(adjustment=True),
-            _opening(recognized=Decimal(650), plan=plan),
+            _opening(recognized=Decimal(650), recovered=Decimal(15), plan=plan),
             closed=_SLOTS,
         )
 

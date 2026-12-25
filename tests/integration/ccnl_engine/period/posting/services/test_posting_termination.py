@@ -211,8 +211,9 @@ def _march(opening: PeriodState) -> PeriodInput:
 def _with_current_plan(plan: RecoveryPlan) -> PeriodState:
     """Return the state after February with a 2026 plan of ``plan.kind``.
 
-    The credit account records the 300 EUR paid and the installments
-    already recovered, so the recovery stays within what was recognized.
+    The trattamento account records 300 EUR paid and the installments already
+    recovered; the somma esente one what March finds due and the plan, so that
+    the residual is the excess still paid.
 
     Returns:
         The state to open the March run with.
@@ -234,8 +235,11 @@ def _with_current_plan(plan: RecoveryPlan) -> PeriodState:
             ytd,
             somma_esente=replace(
                 ytd.somma_esente,
-                recognized=ytd.somma_esente.recognized + Decimal(300),
-                recovered=ytd.somma_esente.recovered + posted,
+                recognized=_q1_without_plan()
+                .period_results[-1]
+                .closing_state.cash.somma_esente.net
+                + plan.original_amount,
+                recovered=posted,
             ),
         )
     obligations = EmploymentObligations(
