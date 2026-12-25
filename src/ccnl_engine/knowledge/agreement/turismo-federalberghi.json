@@ -5302,7 +5302,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "1c126e5d333f65658da8eabcbe2e410df2456de572e0fa13249515c14426b6e9",
+    "source_hash": "a57bf455c222bd8ad665a43fd6b9ae2dec55314c5fc217f7baa415862670a852",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6398,7 +6398,7 @@
             "quote": "il datore di lavoro corrisponderà al lavoratore assunto a tempo indeterminato, a titolo di anticipazione, l'indennità per inabilità temporanea assoluta e ne chiederà il rimborso all'Istituto assicuratore"
           },
           "transformation": "Injury day in full and 60% for the three days of carenza (Art. 170 c. 3, as D.P.R. 1124/1965 art. 73); the employer advances the INAIL indemnity to permanent workers (Art. 172); no top-up in the general part nor in the part of the aziende alberghiere (Art. 229 concerns uninsured impiegati only).",
-          "note": "Art. 170 c. 3 (OCR, p. 149): 'il datore di lavoro è tenuto a corrispondere ai lavoratori soggetti all'obbligo assicurativo contro gli infortuni sul lavoro l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza)'. Art. 172 c. 5: the advance is subject to INAIL authorisation.",
+          "note": "Art. 170 c. 3 (OCR, p. 149): 'il datore di lavoro è tenuto a corrispondere ai lavoratori soggetti all'obbligo assicurativo contro gli infortuni sul lavoro l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza)'. Art. 172 c. 5: the advance is subject to INAIL authorisation. READING, vertical part time by the week (Employment.work_pattern): of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. Level 4, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 48.79 lost with no day of work missed; the 60% on top of the whole month, 73.18 more. A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",

@@ -2106,6 +2106,25 @@
       "remediation": "Recheck the linked test against arts. 191 and 193 (2018 text, pp. 134-135) when the text changes"
     },
     {
+      "id": "workplace_injury_waiting_days_vertical",
+      "institute": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 191 comma 3"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[ristorazione-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[ristorazione-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[ristorazione-wednesday]"
+      ],
+      "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
+    },
+    {
       "id": "workplace_injury_waiting_period",
       "institute": "workplace_injury",
       "variant": "waiting_period",

@@ -1120,6 +1120,25 @@
       "remediation": "Recheck the linked test against arts. 191 and 193 when the text changes; the full pay of the day of the injury is the row injury_employer_full_wage"
     },
     {
+      "id": "injury_waiting_days_vertical",
+      "institute": "injury",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 191"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[fipe-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[fipe-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[fipe-wednesday]"
+      ],
+      "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
+    },
+    {
       "id": "leave_election_officers",
       "institute": "leave",
       "variant": "election_officers",
