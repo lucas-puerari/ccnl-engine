@@ -76,6 +76,7 @@ def run(
     funds: frozenset[str] | None = None,
     funds_paid: frozenset[str] | None = None,
     just_cause: bool = False,
+    legacy_element: bool | None = None,
     ccnl: str = "metalmeccanico-federmeccanica",
 ) -> PeriodResult:
     """Calculate a run of a firm of 60 employees, of 2026 unless ``year`` says.
@@ -85,7 +86,8 @@ def run(
     the first month of a union delegation and ``dues`` its amount,
     ``elements`` the pay above the minimo, ``funds`` the funds the employer
     names, ``funds_paid`` those already paid this year, ``just_cause`` that
-    of the end and ``ccnl`` the CCNL.
+    of the end, ``legacy_element`` whether an element of the past is kept and
+    ``ccnl`` the CCNL.
 
     Returns:
         The payroll result with the events, after the ``earlier`` sickness
@@ -106,6 +108,7 @@ def run(
                 category=category,
                 roles=roles,
                 qualifying_shifts=qualifying_shifts,
+                legacy_pay_element=legacy_element,
                 employment_period=EmploymentPeriod(
                     hired,
                     ended,

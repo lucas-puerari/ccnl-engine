@@ -26,6 +26,8 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -33,7 +35,11 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import WorkerCategory
 from ccnl_engine.leave.balance.models import LeaveBalance
 from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.variable_pay.day_off.rules import day_off_pay
 from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.requests import PeriodCalculationRequest
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 
@@ -86,3 +92,21 @@ def test_the_ferie_left_are_paid_at_the_end(ended: int, due: str) -> None:
 def test_a_day_of_the_continuous_shifts_is_eight_hours(shift: str) -> None:
     """A fifth of a week of 40 hours."""
     assert _paid_at_the_end(15, frozenset({shift})) == Decimal("1036.34")
+
+
+@pytest.mark.parametrize(
+    ("roles", "due"), [({"turno_3x7"}, "200"), (set(), "187.5")], ids=["3x7", "day"]
+)
+def test_a_day_taken_is_the_day_paid_at_the_end(roles: set[str], due: str) -> None:
+    """Two days of an average of 2,187.50: over 21.875, or 23.3333 by day."""
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            roles=frozenset(roles), weekly_hours=None, full_time_weekly_hours=None
+        ),
+    )
+    ccnl = load_ccnl("chimica-affini-pmi-unionchimica")
+
+    pay = day_off_pay(ccnl, request, _DAY, Decimal("2187.50"), (), Decimal(2))
+
+    assert round(pay, 4) == Decimal(due)

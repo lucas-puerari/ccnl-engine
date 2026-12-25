@@ -334,6 +334,58 @@
             }
           ]
         }
+      },
+      {
+        "kind": "simplification",
+        "capability": "base_salary",
+        "text": "The element of E, F and G of art. 22 (text of 2009, PDF p. 156: 'l'elemento aggiuntivo della retribuzione di cui all'art. 17 del CCNL 07.04.1983 viene trasformato, con decorrenza dal 06.02.1987, in elemento aggiuntivo ad personam') is due to who was in service at those levels before 6 February 1987, counted in the TFR too (arts. 25 and 63, pp. 162 and 266), and its amount is not held: the table of art. 17 of the CCNL of 7 April 1983 is not in any signed text found. The pay shown is without it and lower than what is due, so the run is not payable. The amounts of a commercial web page (5.16, 15.49 and 25.82 euro) were paid before and are not used. A run whose recognised seniority alone reaches back before that day asks Employment.legacy_pay_element.",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "element_1983_ad_personam",
+          "applies_when": {
+            "trigger": "run",
+            "levels": [
+              "E",
+              "F",
+              "G"
+            ],
+            "hired_by": "1987-02-05"
+          },
+          "remediation": "Find the table of art. 17 of the CCNL of 7 April 1983 (elemento aggiuntivo della retribuzione) in a signed text and pay the element to who was in service at E, F or G before 6 February 1987.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+              "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7",
+              "title": "CCNL 17 December 2009, testo completo 2010: arts. 22, 25 and 63 (pp. 156, 162 and 266) name the element; no page prints its amount."
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1746",
+              "sha256": "63c7c1dc238597552bdbe3f2acdf63f63f70e4a4b7b67bdc7b96e919d45a3b3e",
+              "title": "Renewal of 25 July 2013: no line on the element of 1983; the 25 euro of p. 4 are another element."
+            },
+            {
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
+              "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3",
+              "title": "Renewal of 26 July 2016: no line on the element of 1983."
+            },
+            {
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
+              "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13",
+              "title": "Renewal of 8 March 2019: no line on the element of 1983; p. 8 is the element of who does not join ENFEA."
+            },
+            {
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf",
+              "sha256": "f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c",
+              "title": "Renewal of 5 December 2023: no line on the element of 1983."
+            },
+            {
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+              "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b",
+              "title": "Renewal of 23 February 2026: no line on the element of 1983; the table of p. 18 prints the minimi alone."
+            }
+          ]
+        }
       }
     ]
   },
@@ -2963,39 +3015,6 @@
       },
       "fixed_allowances": [
         {
-          "code": "AGG_PERSONALE",
-          "description": "Elemento aggiuntivo ad personam (art. 22, Chimica-Concia): only workers already in levels E, F, G when it became ad personam on 6 February 1987",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2026-01-01",
-                "valid_until": null,
-                "value": "5.16"
-              }
-            ]
-          },
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "retribuzione-stipendio-ccnl-aspx-codicecateg-181",
-                "title": "retribuzione-stipendio-ccnl-aspx-codicecateg-181",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=181"
-              },
-              "section": "Tabella retributiva"
-            },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
-            },
-            "transformation": "Condition from the signed consolidated CCNL Unionchimica-Confapi approved 3 February 2011 (FILCTEM-CGIL copy, sha256 7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7), art. 22, PDF p. 156: 'Per i lavoratori inquadrati nei parametri E, F, e G l'elemento aggiuntivo della retribuzione di cui all'art. 17 del CCNL 07.04.1983 viene trasformato, con decorrenza dal 06.02.1987, in elemento aggiuntivo ad personam'. Modelled as in_service_on 1987-02-06; the level held on that day is not checked. The amounts (10,000 / 30,000 / 50,000 lire) remain unverified on a signed text."
-          },
-          "in_service_on": "1987-02-06"
-        },
-        {
           "code": "ELEMENTO_PEREQUATIVO",
           "description": "Importo perequativo delle aziende senza premio aziendale (art. 32), un dodicesimo al mese",
           "monthly": {
@@ -3269,39 +3288,6 @@
       },
       "fixed_allowances": [
         {
-          "code": "AGG_PERSONALE",
-          "description": "Elemento aggiuntivo ad personam (art. 22, Chimica-Concia): only workers already in levels E, F, G when it became ad personam on 6 February 1987",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2026-01-01",
-                "valid_until": null,
-                "value": "15.49"
-              }
-            ]
-          },
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "retribuzione-stipendio-ccnl-aspx-codicecateg-181",
-                "title": "retribuzione-stipendio-ccnl-aspx-codicecateg-181",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=181"
-              },
-              "section": "Tabella retributiva"
-            },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
-            },
-            "transformation": "Condition from the signed consolidated CCNL Unionchimica-Confapi approved 3 February 2011 (FILCTEM-CGIL copy, sha256 7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7), art. 22, PDF p. 156: 'Per i lavoratori inquadrati nei parametri E, F, e G l'elemento aggiuntivo della retribuzione di cui all'art. 17 del CCNL 07.04.1983 viene trasformato, con decorrenza dal 06.02.1987, in elemento aggiuntivo ad personam'. Modelled as in_service_on 1987-02-06; the level held on that day is not checked. The amounts (10,000 / 30,000 / 50,000 lire) remain unverified on a signed text."
-          },
-          "in_service_on": "1987-02-06"
-        },
-        {
           "code": "ELEMENTO_PEREQUATIVO",
           "description": "Importo perequativo delle aziende senza premio aziendale (art. 32), un dodicesimo al mese",
           "monthly": {
@@ -3574,39 +3560,6 @@
         ]
       },
       "fixed_allowances": [
-        {
-          "code": "AGG_PERSONALE",
-          "description": "Elemento aggiuntivo ad personam (art. 22, Chimica-Concia): only workers already in levels E, F, G when it became ad personam on 6 February 1987",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2026-01-01",
-                "valid_until": null,
-                "value": "25.82"
-              }
-            ]
-          },
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "retribuzione-stipendio-ccnl-aspx-codicecateg-181",
-                "title": "retribuzione-stipendio-ccnl-aspx-codicecateg-181",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=181"
-              },
-              "section": "Tabella retributiva"
-            },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
-            },
-            "transformation": "Condition from the signed consolidated CCNL Unionchimica-Confapi approved 3 February 2011 (FILCTEM-CGIL copy, sha256 7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7), art. 22, PDF p. 156: 'Per i lavoratori inquadrati nei parametri E, F, e G l'elemento aggiuntivo della retribuzione di cui all'art. 17 del CCNL 07.04.1983 viene trasformato, con decorrenza dal 06.02.1987, in elemento aggiuntivo ad personam'. Modelled as in_service_on 1987-02-06; the level held on that day is not checked. The amounts (10,000 / 30,000 / 50,000 lire) remain unverified on a signed text."
-          },
-          "in_service_on": "1987-02-06"
-        },
         {
           "code": "ELEMENTO_PEREQUATIVO",
           "description": "Importo perequativo delle aziende senza premio aziendale (art. 32), un dodicesimo al mese",
@@ -4151,7 +4104,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "74fe85943708c5255f5356dfce9a292b281dc28cea7fd4e065ea88af8b1e6141",
+    "source_hash": "b4bff7478eefc370706ef80cbefe3bcca206955b7ecfd87540db592dc2a9e2e2",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

@@ -63,6 +63,9 @@ class LimitationFacts:
         traversed: Ids of the engine limitations whose path the run took.
         headcount: Employer headcount, ``None`` when unknown.
         subsector: Stated employer sub-sector, ``None`` for the ordinary sector.
+        hired_on: Stated first day of the employment, ``None`` when unknown.
+        legacy_pay_element: Whether the worker keeps an element of a past time,
+            ``None`` when not stated.
     """
 
     ccnl_id: str
@@ -76,6 +79,8 @@ class LimitationFacts:
     traversed: frozenset[str] = frozenset()
     headcount: int | None = None
     subsector: str | None = None
+    hired_on: date | None = None
+    legacy_pay_element: bool | None = None
 
 
 class LimitationScope(BaseModel):
@@ -97,6 +102,10 @@ class LimitationScope(BaseModel):
             changes above a size threshold).
         subsectors: Employer sub-sectors concerned (an unstated sector does
             not match).
+        hired_by: Last hire date concerned, for an element kept by who was in
+            service then. ``Employment.legacy_pay_element`` decides when stated;
+            else an unstated hire date does not match, and a recognised seniority
+            that reaches back is asked by its own issue.
         effective_from: First date concerned.
         effective_until: First date no longer concerned.
     """
@@ -111,6 +120,7 @@ class LimitationScope(BaseModel):
     seniority_months_from: int | None = Field(None, ge=1)
     headcount_from: int | None = Field(None, ge=2)
     subsectors: frozenset[str] | None = Field(None, min_length=1)
+    hired_by: date | None = None
     effective_from: date | None = None
     effective_until: date | None = None
 
@@ -139,9 +149,23 @@ class LimitationScope(BaseModel):
             and _at_least(self.seniority_months_from, facts.seniority_months)
             and _at_least(self.headcount_from, facts.headcount)
             and (self.subsectors is None or facts.subsector in self.subsectors)
+            and self._keeps_element(facts)
             and (self.effective_from is None or facts.as_of >= self.effective_from)
             and (self.effective_until is None or facts.as_of < self.effective_until)
         )
+
+    def _keeps_element(self, facts: LimitationFacts) -> bool:
+        """Return whether the worker is one of those hired by ``hired_by``.
+
+        Returns:
+            ``True`` without the restriction; else what the caller states, or the
+            stated hire date.
+        """
+        if self.hired_by is None:
+            return True
+        if facts.legacy_pay_element is not None:
+            return facts.legacy_pay_element
+        return facts.hired_on is not None and facts.hired_on <= self.hired_by
 
 
 def _within(allowed: frozenset[str] | None, value: str) -> bool:

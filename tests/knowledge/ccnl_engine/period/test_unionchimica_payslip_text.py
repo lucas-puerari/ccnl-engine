@@ -128,6 +128,7 @@ def _run(
         if k not in {"scenario", "leave_carried"}
     })
     employment = request.employment
+    assert employment.employment_period is not None
     if employment.employment_period.ended_on is not None:
         employment = replace(
             employment,

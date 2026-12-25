@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | piecework, termination_residual_leave, tfr, worker_category |
+| **Limits of this contract** | base_salary, piecework, termination_residual_leave, tfr, worker_category |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 87 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 87 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -136,14 +136,14 @@ Destination levels: `A`
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
 !!! warning "chimica-affini-pmi-unionchimica/concia_tfr_base · tfr · impact unknown · unsourced"
-    CONCIA, TFR: 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl' (note 1 of art. 63, PDF p. 266). No text held prints the annex: an employer that states the sub-sector concia has the TFR base of the Chimica, and the run says it may be wrong; one that states none is taken as Chimica. The minimi are printed for 'Chimica, Concia e Settori accorpati' together, and the notice (art. 62, p. 261), the sickness (art. 45), the 13th (art. 33) and the overtime (art. 17) have no such note. Art. 11 (p. 50) sends the concia to an annex for the classification too: the caller states the level.
+    CONCIA NOT COVERED. The rules of the tanneries are in 'allegato n. 10 del CCNL 5 ottobre 2006' for the TFR (note 1 of art. 63, PDF p. 266), the ferie (note 1 of art. 21, p. 149) and the discontinuous workers (note 1 of art. 16, p. 136), and in an annex for the classification (art. 11, p. 50). No text held prints them. A run of an employer that states the sub-sector concia shows the amounts of the Chimica and is never payable, net pay included: it names this limitation. An employer that states no sub-sector is paid as Chimica with a notice: a tannery has to state it. Not annexed: the minimi, printed for 'Chimica, Concia e Settori accorpati' together, the notice (art. 62, p. 261), the sickness (art. 45), the 13th (art. 33) and the overtime (art. 17).
 
     **Applies when:** `tfr` applies.
 
     **Remediation:** Find annex 10 of the CCNL of 5 October 2006 and encode the TFR base of the concia.
 
 !!! warning "chimica-affini-pmi-unionchimica/concia_ferie · termination_residual_leave · impact unknown · unsourced"
-    CONCIA, FERIE: 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl' (note 1 of art. 21, PDF p. 149). No text held prints the annex: an employer that states the sub-sector concia has the days of ferie of the Chimica, and the run says it may be wrong; one that states none is taken as Chimica. 
+    CONCIA NOT COVERED, FERIE: 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl' (note 1 of art. 21, PDF p. 149). No text held prints the annex: the days of ferie shown to a tannery are those of the Chimica and are not payable.
 
     **Applies when:** `termination_residual_leave` applies.
 
@@ -162,6 +162,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Find annex 10 of the CCNL of 5 October 2006 and encode the week, the hours and the rates of the discontinuous workers of the concia.
+
+!!! warning "chimica-affini-pmi-unionchimica/element_1983_ad_personam · base_salary · impact yes · unsourced"
+    The element of E, F and G of art. 22 (text of 2009, PDF p. 156: 'l'elemento aggiuntivo della retribuzione di cui all'art. 17 del CCNL 07.04.1983 viene trasformato, con decorrenza dal 06.02.1987, in elemento aggiuntivo ad personam') is due to who was in service at those levels before 6 February 1987, counted in the TFR too (arts. 25 and 63, pp. 162 and 266), and its amount is not held: the table of art. 17 of the CCNL of 7 April 1983 is not in any signed text found. The pay shown is without it and lower than what is due, so the run is not payable. The amounts of a commercial web page (5.16, 15.49 and 25.82 euro) were paid before and are not used. A run whose recognised seniority alone reaches back before that day asks Employment.legacy_pay_element.
+
+    **Applies when:** `base_salary` applies; level in E, F, G.
+
+    **Remediation:** Find the table of art. 17 of the CCNL of 7 April 1983 (elemento aggiuntivo della retribuzione) in a signed text and pay the element to who was in service at E, F or G before 6 February 1987.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
