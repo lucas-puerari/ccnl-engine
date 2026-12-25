@@ -186,6 +186,7 @@ class PeriodInput:
             commission=facts.commission,
             agreed_diaria_average=facts.agreed_diaria_average,
             agreed_diaria_days=facts.agreed_diaria_days,
+            shift_premium_average=facts.shift_premium_average,
             service_percentage_pay=facts.service_percentage_pay,
             full_time_weekly_hours=employment.full_time_weekly_hours,
             full_time_week_days=employment.full_time_week_days,

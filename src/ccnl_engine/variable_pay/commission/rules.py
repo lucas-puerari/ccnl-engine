@@ -35,6 +35,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "COMMISSION_AVERAGE",
+    "absent_share",
     "extra_month_commission",
     "leave_commission",
     "monthly_commission",
@@ -51,8 +52,13 @@ _SUNDAY = 6
 _WINDOWS = {"thirteenth": Window.THIRTEENTH, "fourteenth": Window.FOURTEENTH}
 
 
-def with_commission(chain: MonthlyPayChain, amount: Decimal) -> MonthlyPayChain:
-    """Return ``chain`` paying ``amount`` of commissions as an allowance.
+def with_commission(
+    chain: MonthlyPayChain,
+    amount: Decimal,
+    code: str = COMMISSION_AVERAGE,
+    description: str = "average commissions (istituti riflessi)",
+) -> MonthlyPayChain:
+    """Return ``chain`` paying the average ``amount`` as an allowance.
 
     Returns:
         ``chain`` itself for a zero amount.
@@ -60,8 +66,8 @@ def with_commission(chain: MonthlyPayChain, amount: Decimal) -> MonthlyPayChain:
     if not amount:
         return chain
     added = Allowance(
-        code=COMMISSION_AVERAGE,
-        description="average commissions (istituti riflessi)",
+        code=code,
+        description=description,
         monthly=TimeSeries(
             periods=(
                 ValidityPeriod(valid_from=date.min, valid_until=None, value=amount),
@@ -152,6 +158,15 @@ def _span(first: date, last: date) -> Iterator[date]:
         yield first + timedelta(days=offset)
 
 
+def absent_share(request: PeriodCalculationRequest, competence: date) -> Decimal:
+    """Return the share of the month spent in sickness, injury or leave.
+
+    Returns:
+        The days of :func:`_paid_days` over 26, at most the month.
+    """
+    return min(Decimal(len(_paid_days(request, competence))) / _MONTH_DAYS, _ONE)
+
+
 def paid_absence_commission(
     ccnl: CCNL, request: PeriodCalculationRequest, competence: date
 ) -> Decimal:
@@ -167,6 +182,6 @@ def paid_absence_commission(
     """
     if not commission_worker(ccnl, request):
         return _ZERO
-    share = min(Decimal(len(_paid_days(request, competence))) / _MONTH_DAYS, _ONE)
+    share = absent_share(request, competence)
     average = monthly_commission(ccnl, request, Window.OTHER)
     return leave_commission(ccnl, request, competence) + average * share

@@ -19,6 +19,7 @@ from ccnl_engine.leave.accrual.absence.services import month_absences
 from ccnl_engine.leave.accrual.models import AccrualFacts
 from ccnl_engine.leave.accrual.patron import patron_permit_day
 from ccnl_engine.leave.accrual.rules import month_service
+from ccnl_engine.leave.accrual.sickness.services import leave_cut
 from ccnl_engine.leave.hours.services import month_ratio
 from ccnl_engine.seniority.services import seniority_months_at
 
@@ -78,6 +79,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
     # Commercio art. 193: past day 180 of an injury the permits stop too.
     late = late_injury_days(request.events, ctx.contract.ccnl, request.seniority)
     off = unpaid.whole | suspended | late
+    cut = leave_cut(ctx)
     ratio = part_time_ratio(request)
     if rules.period_hours is not None:
         ratio = month_ratio(request)
@@ -93,6 +95,21 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         paid_no_parental=month_service(
             month.year, month.month, period, off | parental, known=True
         ),
+        ferie_service=month_service(
+            month.year,
+            month.month,
+            period,
+            suspended | cut.ferie,
+            known=known and cut.known,
+        )
+        if cut.ferie or not cut.known
+        else None,
+        permit_service=month_service(
+            month.year, month.month, period, suspended | cut.permits, known=known
+        )
+        if cut.permits
+        else None,
+        week_days=request.full_time_week_days or 5,
         festivities=festivities_served(competence, period, unpaid.whole | suspended),
         headcount=request.employer.headcount.value,
         hired_on=None if period is None else period.started_on,
