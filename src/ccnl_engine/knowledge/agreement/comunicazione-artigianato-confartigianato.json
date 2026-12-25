@@ -388,7 +388,7 @@
             "section": "Art. 3 Aliquote contributive",
             "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
           },
-          "transformation": "Art. 3 c. 1 (from 1 January 2023): 0.60% of the INPS taxable pay up to 15 employees, 1.00% above, three quarters employer and one quarter worker; art. 1: employers of the artigianato (CSC 4, code 7B) are bound to FSBA, so every employee of the CCNL is charged, fixed terms included. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the employer headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
+          "transformation": "Art. 3 c. 1 (from 1 January 2023): 0.60% of the INPS taxable pay up to 15 employees, 1.00% above, three quarters employer and one quarter worker; art. 1: employers of the artigianato (CSC 4, code 7B) are bound to FSBA, so every employee of an artisan firm is charged, fixed terms included; art. 17 of the CCNL gives the fund to the firms outside title I of D.Lgs. 148/2015 alone (sectors). Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the employer headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -3610,7 +3610,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "1a7280fe47f53d896fba7b191b9b52ec5ee871044bb257d263ccdc1d530651a9",
+    "source_hash": "11a457a66dfa86835c455b722a3f158a2c34c18478d2a67e5b847eb51bb3251d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4057,10 +4057,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:01:16Z",
+              "extraction_timestamp": "2026-12-25T04:03:32Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:01:16Z",
+              "verified_at": "2026-12-25T04:03:32Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
             },
@@ -4102,10 +4102,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:01:16Z",
+              "extraction_timestamp": "2026-12-25T04:03:32Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:01:16Z",
+              "verified_at": "2026-12-25T04:03:32Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
             },
@@ -4146,10 +4146,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T04:01:16Z",
+              "extraction_timestamp": "2026-12-25T04:03:32Z",
               "effective_from": "2018-02-27",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T04:01:16Z",
+              "verified_at": "2026-12-25T04:03:32Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
             },
@@ -4618,10 +4618,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:01:16Z",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
             "effective_from": "2022-05-16",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:01:16Z",
+            "verified_at": "2026-12-25T04:03:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },
@@ -4650,10 +4650,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T04:01:16Z",
+          "extraction_timestamp": "2026-12-25T04:03:32Z",
           "effective_from": "2018-02-27",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T04:01:16Z",
+          "verified_at": "2026-12-25T04:03:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
         },
@@ -4845,10 +4845,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-25T04:01:16Z",
+                  "extraction_timestamp": "2026-12-25T04:03:32Z",
                   "effective_from": "2018-02-27",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-25T04:01:16Z",
+                  "verified_at": "2026-12-25T04:03:32Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
                 },
@@ -5013,10 +5013,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:01:16Z",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
             "effective_from": "2024-11-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:01:16Z",
+            "verified_at": "2026-12-25T04:03:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },
@@ -5041,10 +5041,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T04:01:16Z",
+          "extraction_timestamp": "2026-12-25T04:03:32Z",
           "effective_from": "2024-11-18",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T04:01:16Z",
+          "verified_at": "2026-12-25T04:03:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
         },
@@ -5860,10 +5860,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:01:16Z",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:01:16Z",
+            "verified_at": "2026-12-25T04:03:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },
@@ -5898,10 +5898,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:01:16Z",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:01:16Z",
+            "verified_at": "2026-12-25T04:03:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },
@@ -5930,10 +5930,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:01:16Z",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:01:16Z",
+            "verified_at": "2026-12-25T04:03:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },
@@ -5995,10 +5995,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:01:16Z",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
             "effective_from": "2024-11-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:01:16Z",
+            "verified_at": "2026-12-25T04:03:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },
@@ -6058,10 +6058,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:01:16Z",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
             "effective_from": "2024-11-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:01:16Z",
+            "verified_at": "2026-12-25T04:03:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
           },
