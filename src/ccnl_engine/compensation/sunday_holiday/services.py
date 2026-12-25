@@ -23,6 +23,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.element.indemnity import in_tfr, outside_tfr
 from ccnl_engine.compensation.hourly.base import holidays_by_the_hour
 from ccnl_engine.compensation.sunday_holiday.ccnl_days import clause_days
 from ccnl_engine.compensation.sunday_holiday.permit.rules import permit_days
@@ -129,7 +130,7 @@ def _paid(
         inputs |= {"yearly_payments": payments, "annual_share": share}
     amount = money(paid / by)
     source = _section(clause, "L. 260/1949 art. 5")
-    return posted(
+    found = posted(
         ctx,
         (
             "sunday_holiday",
@@ -140,6 +141,19 @@ def _paid(
         "ccnl_clause" if clause is not None else "statutory",
         inputs,
     )
+    return _less_outside(ctx, found, monthly)
+
+
+def _less_outside(
+    ctx: RunContext, found: SundayHoliday, monthly: Decimal
+) -> SundayHoliday:
+    """Return the quota with its part on the elements the TFR leaves out.
+
+    Returns:
+        ``found``, measured on ``monthly``, with ``outside_tfr`` set.
+    """
+    left = in_tfr(found.amount, monthly, outside_tfr(ctx.regular_chain))
+    return replace(found, outside_tfr=found.amount - left)
 
 
 def _ex_november_fourth(
@@ -170,6 +184,7 @@ def _ex_november_fourth(
         "ex_november_fourth",
         {"monthly": monthly, "hours": ex.hours, "hourly_divisor": ex.hourly_divisor},
     )
+    found = _less_outside(ctx, found, monthly)
     if _whole_year(ctx):
         return found
     return replace(found, limitations=frozenset({CLAUSE_LIMITATION}))

@@ -2031,6 +2031,17 @@
     },
     {
       "id": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 124",
+      "text": 1,
+      "page": 129,
+      "quote": "pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi",
+      "requirement_ids": [
+        "workplace_injury_waiting_days_vertical"
+      ]
+    },
+    {
+      "id": "workplace_injury",
       "variant": "public_100",
       "clause": "Articolo 289",
       "text": 1,

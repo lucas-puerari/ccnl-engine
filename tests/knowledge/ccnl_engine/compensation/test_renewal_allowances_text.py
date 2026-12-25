@@ -19,6 +19,9 @@ mensilità".
   in the month, 140.00 in the thirteenth.
 - Terme art. 49, 7% of the minimo and the contingenza, which does not rise:
   level 4 in June 2026, 60 + 35 + 35 + 35 = 165.00, and 11.55.
+- Informatica Unimatica, 7% of the minimo and the contingenza (CCNL 2006, art.
+  72), twelve payments: level 3 in 2026, 1,761.59 less 1,623.13 = 138.46, and 9.69
+  in the month.
 - Metalmeccanica art. 11, 6% of the minimo: C3 from June 2026, 2,211.43 less
   2,158.26 = 53.17, and 3.19.  An apprentice at a percentage has the 6% of the
   whole minimo: the 3.19 stays whole.
@@ -65,6 +68,7 @@ _DRIVERS = "logistica-trasporto-confetra-viaggiante"
 _COMMERCIO = "commercio-confcommercio"
 _AUTOSCUOLE = "autoscuole-unasca"
 _TERME = "aziende-termali-federterme"
+_UNIMATICA = "informatica-pmi-unimatica"
 _MECC = "metalmeccanico-federmeccanica"
 _ANCE = "edilizia-ance-impiegati"
 _THIRTEENTH = PayrollRun.thirteenth(2026, 12)
@@ -179,6 +183,22 @@ def test_the_cash_indemnity_of_logistica_rises_with_both() -> None:
             PayrollRun.regular(2026, 6),
             ("165.00", "8.25"),
             ("176.55", "8.83"),
+        ),
+        (
+            _UNIMATICA,
+            "3",
+            "maneggio_denaro",
+            PayrollRun.regular(2026, 6),
+            ("138.46", "6.92"),
+            ("148.15", "7.41"),
+        ),
+        (
+            _UNIMATICA,
+            "3",
+            "maneggio_denaro",
+            _THIRTEENTH,
+            ("138.46", "6.92"),
+            ("138.46", "6.92"),
         ),
         (
             _MECC,

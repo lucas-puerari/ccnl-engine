@@ -1,7 +1,8 @@
 """CED, Fiori and Ortofrutticoli funds, paid or replaced by their element.
 
-CED art. 221 (EBCE 8 + 3 EUR, else 26 EUR) and art. 268 (EASI 15 + 2 EUR,
-else 36 EUR); Fiori art. 54 (Fondo EST 10 + 2 EUR, else 16 EUR);
+CED, renewal of 2025, art. 221 (EBCE 11 + 4 EUR, else 30 EUR) and art. 268 (EASI
+17 + 2.50 EUR, else 40 EUR, both in the pay); Fiori art. 54 (Fondo EST 10 + 2 EUR,
+else 16 EUR);
 Ortofrutticoli art. 23 (Fondo EST 10 EUR by the employer). Health funds
 carry the 10% INPS solidarity contribution on the employer share.
 """
@@ -42,7 +43,11 @@ def _funds(slug: str, level: str, funds: frozenset[str]) -> dict[str, Decimal]:
     return {
         i.item_id.replace("_2026-03-regular", ""): i.amount
         for i in result.pay_items
-        if i.item_id.startswith(("ebce", "easi", "fondo_est"))
+        if i.item_id.removeprefix("allowance_").startswith((
+            "ebce",
+            "easi",
+            "fondo_est",
+        ))
     }
 
 
@@ -54,18 +59,21 @@ def _funds(slug: str, level: str, funds: frozenset[str]) -> dict[str, Decimal]:
             "3",
             frozenset({"ebce", "easi"}),
             {
-                "ebce_er": "8.00",
-                "ebce_emp": "3.00",
-                "easi_er": "15.00",
-                "easi_emp": "2.00",
-                "easi_solidarity": "1.50",
+                "ebce_er": "11.00",
+                "ebce_emp": "4.00",
+                "easi_er": "17.00",
+                "easi_emp": "2.50",
+                "easi_solidarity": "1.70",
             },
         ),
         (
             "ced-assoced",
             "3",
             frozenset(),
-            {"ebce_element": "26.00", "easi_element": "36.00"},
+            {
+                "allowance_ebce_element": "30.00",
+                "allowance_easi_element": "40.00",
+            },
         ),
         (
             "fiori-recisi-ancef",

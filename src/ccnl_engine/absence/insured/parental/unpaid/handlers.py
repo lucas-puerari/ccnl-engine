@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.insured.handlers import _decision
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -58,6 +59,7 @@ def post_unpaid_leave(
     effect = post_lines((("abs", -deduction, "absence_deduction", units),), ctx)
     effect.tfr_delta -= _in_kind(pay, span, deduction)
     paid = InsuredPay(units, deduction, Decimal(0), days)
+    effect.cover = day_cover(paid)
     effect.decisions = [
         _decision(capability, terms, span, paid, modelled=True, advanced=False)
     ]

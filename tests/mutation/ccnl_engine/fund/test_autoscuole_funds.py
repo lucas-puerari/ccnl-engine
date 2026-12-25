@@ -89,11 +89,11 @@ def test_both_funds_paid_post_their_shares() -> None:
 
 @pytest.mark.census("autoscuole-unasca")
 def test_unpaid_funds_owe_their_elements() -> None:
-    """16 EUR for Fondo EST and 3 EUR for the ente bilaterale."""
+    """16 EUR for Fondo EST, pay of the month, and 3 EUR for the ente apart."""
     result = _run(frozenset())
 
     assert _elements(result) == {
-        "fondo_est": Decimal("16.00"),
+        "allowance_fondo_est": Decimal("16.00"),
         "ente_bilaterale": Decimal("3.00"),
     }
     assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYER) == 0
@@ -101,10 +101,12 @@ def test_unpaid_funds_owe_their_elements() -> None:
 
 @pytest.mark.census("autoscuole-unasca")
 def test_only_the_fondo_est_element_is_due_on_the_fourteenth() -> None:
-    """16 EUR 'per 14 mensilità'; the 3 EUR are 'per 12 mensilità'."""
+    """16 EUR 'per 14 mensilità', in the 14th; the 3 EUR are 'per 12 mensilità'."""
     result = _run(frozenset(), fourteenth=True)
+    paid = _run(_BOTH, fourteenth=True)
 
-    assert _elements(result) == {"fondo_est": Decimal("16.00")}
+    assert _elements(result) == {"allowance_fondo_est": Decimal("16.00")}
+    assert result.period_gross - paid.period_gross == Decimal("16.00")
 
 
 @pytest.mark.parametrize(

@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 182 verified / 29 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 183 verified / 29 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🏁 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-12-24 |
+| **Last review** | 2026-12-25 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -159,6 +159,8 @@ minimo contrattuale. |
 | 2026-12-24 | gpt-6-sol (ai) | Travelling staff, arts. 9, 11 and 14 (PDF pp. 28, 32, 40), on the text of the pages with open questions, without this file nor its answers. | flagged | Confirmed: the 4.5 days follow the absences without pay in proportion, with no threshold; on the working days April 2026 gives 0.196 days for the second half, 0.286 without five days, 0.357 without a strike day, nothing in a month without pay.<br>OPEN: the clause names no divisor; on the calendar days the same cases give 0.188, 0.313 and 0.363 days. The text has no measure for an hour; the file takes its share.<br>OPEN: the reader would give the drivers the 40 hours of art. 9 c. 14 too, with moderate confidence. Art. 9 is the working time 'per il personale non viaggiante' by its heading, which was not among the pages given; the file does not give them. |
 | 2026-12-24 | claude-opus-5-6 (ai) | The months the quattordicesima accrues over, Art. 19 c. 2 - Quattordicesima mensilità, p. 42 (page image). | corrected | Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused. |
 | 2026-12-24 | gpt-6-sol (ai) | Blind reading of the clause by a separate model on the text layer of p. 42 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading. | confirmed | MATCH: the clause names the twelve months, 1 July to 30 June.<br>MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months. |
+| 2026-12-25 | claude-opus-5-6 (ai) | The elements an artisan firm outside the bilateralità and SAN.ARTI. owes: artisan section, art. 1 point 4 (pp. 103-104) and art. 2 (p. 107), with the interconfederal agreement of 17 December 2021 (p. 106). | corrected | The 30.00 and the 25.00 were paid as sums apart: the overtime, the notice and the sickness did not hold them. They are now pay of the month, out of the TFR; for SAN.ARTI. by a declared reading.<br>The 30.00 on thirteen payments were 32.50 with each monthly pay. The clause says '30 lordi mensili per 13 mensilità': they are now 30.00 a month and 30.00 in the 13th. |
+| 2026-12-25 | gpt-6-sol (ai) | The same clauses, on the text of the pages with open questions, without this file nor its answers. | flagged | Confirmed, arts. 1 and 61: 30.00 a month and once in the 13th; in the hour of overtime, read on the level 3 of the other staff, by the same arts. 13 and 61; 15.00 at half time and 22.50 for an apprentice at 75%.<br>OPEN, art. 2 (p. 107): the clause of SAN.ARTI. does not repeat 'incide su tutti gli istituti' nor 'escluso il TFR'. The reader finds the element better grounded in the pay, by art. 61 ('eventuali altri aumenti comunque denominati'), and in the TFR too, up to 350.00 a year in its base; the engine keeps it out of the TFR, as the E.A.R. of art. 1 point 4. It is silent on the part time and on the apprentices: 25.00 whole for the reader, in proportion for the engine by D.Lgs. 81/2015 art. 7 c. 2.<br>OPEN: the agreement of 17 December 2021 (p. 106) gives the 30.00 'con le modalità previste dagli accordi interconfederali in essere' and does not repeat the effects of point 4; and a 14th measured on the retribuzione globale could hold the 30.00 (22.50 for nine twelfths). The reader keeps the 13 payments, as the file does. |
 
 ## Salary table
 

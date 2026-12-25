@@ -359,6 +359,27 @@ def test_the_quota_adds_to_the_bases_it_is_taxed_in(
     assert added.limitations == {"other", CLAUSE_LIMITATION}
 
 
+@pytest.mark.parametrize(("in_base", "tfr"), [(True, "26.75"), (False, "20")])
+def test_the_part_out_of_the_tfr_of_two_quotas(*, in_base: bool, tfr: str) -> None:
+    """3 + 4 less 0.10 and 0.15, in the TFR base alone, when the item is in it."""
+    totals = _EventTotals(
+        inps_base=Decimal(10),
+        tfr_base=Decimal(20),
+        irpef_base=Decimal(30),
+        fringe_value=Decimal(0),
+        fringe_inps=Decimal(0),
+        fringe_irpef=Decimal(0),
+        substitute_base=Decimal(0),
+    )
+    taxed = (True, in_base, True)
+    one = SundayHoliday(amount=Decimal(3), taxed=taxed, outside_tfr=Decimal("0.10"))
+    two = SundayHoliday(amount=Decimal(4), taxed=taxed, outside_tfr=Decimal("0.15"))
+    added = one.plus(two).added_to(totals)
+
+    assert (added.inps_base, added.irpef_base) == (Decimal(17), Decimal(37))
+    assert added.tfr_base == Decimal(tfr)
+
+
 def test_a_month_without_a_sunday_holiday_adds_nothing() -> None:
     """September 2026 has no holiday."""
     result = _run(_CHIMICA, 2026, 9)

@@ -10,6 +10,7 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.payer.models import DayCover
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO
 from ccnl_engine.sickness.base.normal.rules import episode_share, insurer_ratei
@@ -67,6 +68,7 @@ class EpisodePay:
             daily quota.
         insurer_ratei: Part of the INPS indemnity for the ratei of the extra
             months, which the CCNL withholds when it pays them.
+        unpaid: Units of the days nobody pays.
     """
 
     segments: tuple[SickDaySegment, ...]
@@ -78,6 +80,14 @@ class EpisodePay:
     report: CumulationReport | None = None
     inps_base: Decimal | None = None
     insurer_ratei: Decimal = _ZERO
+    unpaid: Decimal = _ZERO
+
+    @property
+    def cover(self) -> DayCover:
+        """Who pays the days, INPS also when it pays the worker directly."""
+        if any(s.inps_rate > 0 for s in self.segments):
+            return DayCover.INSURER
+        return DayCover.NOBODY if self.unpaid else DayCover.EMPLOYER
 
     @property
     def paid(self) -> Decimal:
@@ -227,7 +237,7 @@ def episode_pay(
         terms.counted,
         quota.divisor,
     )
-    absence = inps = integration = carenza = ratei = _ZERO
+    absence = inps = integration = carenza = ratei = unpaid = _ZERO
     inps_base = episode_daily_base(episode, terms)
     counted_part = episode_share(
         episode, terms, chain, inps_base, rules.ccnl.counted_indemnity
@@ -267,6 +277,7 @@ def episode_pay(
             excluded=excluded,
         )
         paid = with_daily_share(paid, segment, episode, terms, excluded=excluded)
+        unpaid += unit if paid == (_ZERO, _ZERO, _ZERO) else _ZERO
         ratei += ratei_of(segment, inps_base, terms, paid[1], ratei_part)
         inps, integration, carenza = (
             inps + paid[0],
@@ -285,4 +296,5 @@ def episode_pay(
         report,
         inps_base,
         money(ratei),
+        unpaid,
     )

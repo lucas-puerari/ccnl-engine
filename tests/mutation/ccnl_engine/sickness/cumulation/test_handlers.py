@@ -141,6 +141,7 @@ def _ccnl_terms(
         hospital_comporto=None
         if comporto is None
         else SimpleNamespace(pay_as_other_days=comporto),
+        extra_months_within_comporto=False,
     )
     rules = SimpleNamespace(
         ccnl=SimpleNamespace(

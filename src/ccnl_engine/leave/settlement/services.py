@@ -28,6 +28,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.element.indemnity import in_tfr
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.leave.settlement.decision import settlement_decision as _decision
 from ccnl_engine.leave.settlement.models import LeaveSettlement, SettlementTerms
@@ -234,7 +235,7 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
         items.append(item)
         entries.append(entry)
         if rules.settlement_in_tfr(bucket, policy=treatment.tfr):
-            tfr_base += item.amount
+            tfr_base += in_tfr(item.amount, terms.monthly_pay, terms.outside_tfr)
     total = sum((i.amount for i in items), _ZERO)
     inputs["monthly_pay"] = terms.monthly_pay
     if terms.deadline is not None and terms.deadline.hourly_elements:

@@ -448,9 +448,15 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_a_firm_outside_the_bilateral_system_owes_thirteen_payments",
         "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_of_a_part_timer_follow_the_hours",
-        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_stay_out_of_the_tfr"
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_stay_out_of_the_tfr",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[logistica-trasporto-confetra-ebna-158.60]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[logistica-trasporto-confetra-ebna-30.00-15.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[logistica-trasporto-confetra-ebna-30.00-0]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[logistica-trasporto-confetra-ebna-7.50-0]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[logistica-trasporto-confetra-ebna-False-41.30-0.21]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[logistica-trasporto-confetra-ebna-True-90.05-0.45]"
       ],
-      "remediation": "Recheck art. 1 point 4 of the artisan section at the next renewal"
+      "remediation": "Recheck art. 1 point 4 of the artisan section at the next renewal: 30.00 a month, pay of the month, and in the 13th."
     },
     {
       "id": "fixed_allowance_artisan_sanarti_failure",
@@ -466,9 +472,13 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_a_fixed_term_of_the_whole_year_is_in_sanarti",
-        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_of_a_part_timer_follow_the_hours"
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_of_a_part_timer_follow_the_hours",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[logistica-trasporto-confetra-sanarti-158.22]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[logistica-trasporto-confetra-sanarti-25.00-12.50]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[logistica-trasporto-confetra-sanarti-25.00-25.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[logistica-trasporto-confetra-sanarti-6.25-18.75]"
       ],
-      "remediation": "Recheck the interconfederal agreement on SAN.ARTI. at the next renewal of the section"
+      "remediation": "Recheck the interconfederal agreement on SAN.ARTI. at the next renewal of the section. DECLARED READING: pay of the month as the E.A.R. of art. 1 point 4, 'così come previsto dal presente CCNL'."
     },
     {
       "id": "fixed_allowance_changed_schedule_week",
@@ -503,7 +513,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_ebilog_and_its_ear[logistica-trasporto-confetra]"
       ],
-      "remediation": "Recheck arts. 51 and 52 at the next renewal"
+      "remediation": "Recheck arts. 51 and 52 at the next renewal. OPEN: art. 52 calls the 8.00 'elemento aggiuntivo della retribuzione' and does not say on which institutes it weighs: it is a sum apart, for twelve months."
     },
     {
       "id": "fixed_allowance_edr_2011_cohort",
