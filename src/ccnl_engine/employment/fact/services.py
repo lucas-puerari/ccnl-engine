@@ -9,9 +9,8 @@
   by the hour, has its 40 hours as full time when the caller states none
   (:mod:`ccnl_engine.employment.full_time.rules`); the convivente one, whose
   monthly table the CCNL gives no rule to proportion, keeps the fact.
-- A national element a provincial element replaces is paid only when the
-  employer states that none is in force (:mod:`._provincial`); unknown,
-  the run leaves it out and names the missing fact.
+- A national element a provincial one replaces is paid only when the employer
+  states that none is in force; unknown, the run leaves it out and says so.
 - An allowance the CCNL restricts to a role is paid only to a worker who
   holds it.  ``Employment.roles`` left ``None`` does not state that the
   worker holds none: when the level has a role-restricted allowance in
@@ -40,6 +39,7 @@ from ccnl_engine.compensation.seasonal.validators import (
     seasonal_rate_excluded_issue,
 )
 from ccnl_engine.compensation.sunday_holiday.issues import sunday_holiday_issues
+from ccnl_engine.compensation.task.validators import task_issues
 from ccnl_engine.compensation.una_tantum.validators import una_tantum_issues
 from ccnl_engine.compensation.welfare.rules import welfare_issue
 from ccnl_engine.decision.models import (
@@ -52,7 +52,7 @@ from ccnl_engine.employment.fact.entry_clause.rules import entry_clause_issue
 from ccnl_engine.employment.fact.passage.rules import passage_issues
 from ccnl_engine.employment.fact.pay_table.rules import pay_table_issue
 from ccnl_engine.employment.fact.premium import premium_issue
-from ccnl_engine.employment.fact.province import province_issues
+from ccnl_engine.employment.fact.province import province_issues, provincial_issue
 from ccnl_engine.employment.fact.reflection.services import reflected_issues
 from ccnl_engine.employment.fact.roles import (
     ROLES_FACT,
@@ -85,7 +85,6 @@ __all__ = [
     "level_start_issue",
     "no_pay_issue",
     "premium_issue",
-    "provincial_issue",
     "roles_issue",
     "sector_issue",
     "subsector_issues",
@@ -93,7 +92,6 @@ __all__ = [
 
 FULL_TIME_FACT = "full_time_weekly_hours"
 NO_PAY_FACT = "no_pay_due"
-PROVINCIAL_FACT = "provincial_pay_element"
 LEVEL_START_FACT = "level_started_on"
 
 
@@ -229,31 +227,6 @@ def full_time_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
-def provincial_issue(ctx: RunContext) -> CalculationIssue | None:
-    """Return the missing-fact issue of a national element left out.
-
-    Returns:
-        An incomplete issue naming ``provincial_pay_element`` when the level
-        has an element a provincial one replaces and the employer does not
-        say whether one is in force, else ``None``.
-    """
-    unknown = ctx.contract.provincial_unknown
-    if not unknown:
-        return None
-    return CalculationIssue(
-        code="provincial_pay_element_unknown",
-        capability="base_salary",
-        message=(
-            f"the level pays {', '.join(unknown)} only where no provincial "
-            "element replaces it, and the employer does not say whether one "
-            "is in force: the amounts shown leave it out; state "
-            "EmployerProfile.provincial_pay_element"
-        ),
-        status=CalculationStatus.INCOMPLETE,
-        fact=PROVINCIAL_FACT,
-    )
-
-
 def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """Return the issues of the employment facts, in a fixed order.
 
@@ -291,6 +264,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         *sunday_holiday_issues(ctx),
         seasonal_business_issue(ctx),
         *lodging_issues(ctx),
+        *task_issues(ctx),
         cohort_issue(ctx),
         *section_issues(ctx),
         *una_tantum_issues(ctx),

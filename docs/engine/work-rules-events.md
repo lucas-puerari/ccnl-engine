@@ -184,6 +184,13 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   indemnity only on the days it is above the treatment (`whole_indemnity_kept`,
   Logistica art. 63 B cc. 8-9), the run pays them on those days alone.
 
+With a part time agreed on some days of the week (`Employment.work_pattern`) a
+waiting day without work due, paid less than whole, is neither taken off nor paid:
+D.P.R. 1124/1965 art. 73 owes the 60% on such days too, and the monthly pay already
+holds them at more than that. It is a declared reading. A holiday in those days keeps
+its own rule. A limit: from the fourth day a day off is still taken off and paid by
+INAIL.
+
 A top-up on the net pay grosses the insurer share up by the worker's INPS
 rate. A month whose employed days are all indemnified (after the injury
 day) has no INPS minimum base: the days are credited with figurative

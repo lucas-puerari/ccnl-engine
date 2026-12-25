@@ -18,12 +18,15 @@ from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ccnl_engine.contribution.minimum_base.day.models import NO_ABSENCE, AbsentTime
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.types import PositiveCeiling
 
 if TYPE_CHECKING:
     from datetime import date
+
+    from ccnl_engine.contribution.minimum_base.results import MinimumBaseReason
 
 __all__ = [
     "HourlyMinimum",
@@ -166,13 +169,18 @@ class MonthPosition:
             compared on.
         adds_to_month: The run does not post the monthly pay of its month
             (an extra-month run, an adjustment, a termination run after the
-            regular run), or adds to it the ratei of the extra months
-            liquidated when the employment ends.
+            regular run).
         extra_month: The run that adds to the month pays a thirteenth or a
             fourteenth on its own.
         span: First and last employed day of a partly employed month whose
             pay the run posts; ``None`` for a fully employed month.
-        absence: An unpaid absence or a sick leave falls in the run.
+        absent: Time of the month the unpaid absences leave without pay.
+        suspended: A sickness or an insured leave falls in the run.
+        benefit: INPS or INAIL pays a benefit for some of its days.
+        unread: Why its days cannot be counted, ``None`` when they can.
+        end_pay: Part of the INPS base of the run paid beside the month: the
+            ratei of the extra months and, at the end of the employment, the
+            leave left and the pay taxed apart (the notice).
         hourly: The worker is paid the hours worked, so the hours not
             worked may be absences of any kind.
         presence_days: Days the worker was present at work in the month,
@@ -192,7 +200,11 @@ class MonthPosition:
     adds_to_month: bool = False
     extra_month: bool = False
     span: tuple[date, date] | None = None
-    absence: bool = False
+    absent: AbsentTime = NO_ABSENCE
+    suspended: bool = False
+    benefit: bool = False
+    unread: MinimumBaseReason | None = None
+    end_pay: Decimal = Decimal(0)
     hourly: bool = False
     presence_days: int | None = None
     apprentice: bool = False

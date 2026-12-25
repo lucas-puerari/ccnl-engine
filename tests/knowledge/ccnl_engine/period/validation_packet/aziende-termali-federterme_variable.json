@@ -62,7 +62,7 @@
     },
     {
       "output": "gross",
-      "value": "1779.31",
+      "value": "1780.08",
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -70,7 +70,7 @@
     },
     {
       "output": "employee_contributions",
-      "value": "173.57",
+      "value": "173.67",
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -78,7 +78,7 @@
     },
     {
       "output": "employer_contributions",
-      "value": "535.72",
+      "value": "536.02",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -86,7 +86,7 @@
     },
     {
       "output": "tax",
-      "value": "115.63",
+      "value": "115.79",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -94,7 +94,7 @@
     },
     {
       "output": "net",
-      "value": "1558.69",
+      "value": "1559.23",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -110,7 +110,7 @@
     },
     {
       "output": "employer_cost",
-      "value": "2432.81",
+      "value": "2433.88",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -119,9 +119,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-6",
-    "date": "2026-12-23",
+    "date": "2026-12-25",
     "owner": "maintainer",
-    "review_by": "2027-06-23"
+    "review_by": "2027-06-25",
+    "rewritten_because": "the element of an omitted fund is pay of the month, by the words of its clause"
   },
   "versions": {
     "engine": "0.6.0",

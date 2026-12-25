@@ -35,7 +35,15 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.allowance.models import Allowance
     from ccnl_engine.compensation.element.types import MonthlyPayChain
 
-__all__ = ["extra_months_unpaid", "hourly_month", "indemnity_allowances"]
+__all__ = [
+    "extra_months_unpaid",
+    "hourly_month",
+    "in_tfr",
+    "indemnity_allowances",
+    "outside_tfr",
+]
+
+_MONTHS = Decimal(12)
 
 
 def indemnity_allowances(chain: MonthlyPayChain) -> Decimal:
@@ -67,6 +75,37 @@ def hourly_month(chain: MonthlyPayChain, day: date, hours: Decimal) -> Decimal:
         if a.hourly is not None and a.tfr_relevant and _read(a)
     )
     return money(sum(rates, Decimal(0)) * hours)
+
+
+def outside_tfr(chain: MonthlyPayChain, payments: Decimal = _MONTHS) -> Decimal:
+    """Return the individual elements of ``chain`` the TFR leaves out.
+
+    Args:
+        chain: The pay chain of the worker's month.
+        payments: Monthly payments of a year the indemnity holds the ratei of.
+
+    Returns:
+        A month of the elements with ``tfr_relevant`` false, as the one of an
+        omitted fund ("escluso il TFR"), with their part of the extra months.
+    """
+    return sum(
+        (
+            v * min(Decimal(a.months_per_year or payments), payments) / _MONTHS
+            for a, v in chain.allowances
+            if a.individual and not a.tfr_relevant and _read(a)
+        ),
+        Decimal(0),
+    )
+
+
+def in_tfr(amount: Decimal, monthly: Decimal, outside: Decimal) -> Decimal:
+    """Return the part of an indemnity that enters the TFR base.
+
+    Returns:
+        ``amount`` less the share of the elements ``outside`` the TFR in the
+        ``monthly`` pay it is measured on.
+    """
+    return amount - money(amount * outside / monthly) if outside else amount
 
 
 def extra_months_unpaid(chain: MonthlyPayChain, payments: Decimal) -> Decimal:

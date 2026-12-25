@@ -40,6 +40,8 @@ class SundayHoliday:
     taxed: tuple[bool, bool, bool] = (False, False, False)
     decisions: tuple[CalculationDecision, ...] = ()
     limitations: frozenset[str] = frozenset()
+    #: Part of ``amount`` measured on the elements the TFR leaves out.
+    outside_tfr: Decimal = _ZERO
 
     def plus(self, other: SundayHoliday) -> SundayHoliday:
         """Return the two quotas of the run together.
@@ -55,6 +57,7 @@ class SundayHoliday:
             taxed=self.taxed if self.items else other.taxed,
             decisions=self.decisions + other.decisions,
             limitations=self.limitations | other.limitations,
+            outside_tfr=self.outside_tfr + other.outside_tfr,
         )
 
     def added_to(self, totals: _EventTotals) -> _EventTotals:
@@ -67,7 +70,7 @@ class SundayHoliday:
         return replace(
             totals,
             inps_base=totals.inps_base + inps,
-            tfr_base=totals.tfr_base + tfr,
+            tfr_base=totals.tfr_base + (tfr - self.outside_tfr if tfr else tfr),
             irpef_base=totals.irpef_base + irpef,
             decisions=totals.decisions + self.decisions,
             limitations=totals.limitations | self.limitations,

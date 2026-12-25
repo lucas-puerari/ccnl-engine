@@ -51,7 +51,7 @@ from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
 from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from ccnl_engine import EmployerProfile, PeriodResult
     from ccnl_engine.balance.models import PeriodState
 
 _STAFF = "logistica-trasporto-confetra"
@@ -82,13 +82,14 @@ def _run(
     employment: Employment,
     opening: PeriodState,
     *events: LeaveTakenEvent,
+    employer: EmployerProfile = EMPLOYER,
 ) -> PeriodResult:
     return ENGINE.calculate_period(
         PeriodInput(
             run=run,
             payment_date=date(run.year, run.month, 28),
             employment=employment,
-            employer=EMPLOYER,
+            employer=employer,
             facts=PeriodFacts(events=events),
             opening_state=opening,
         )
@@ -139,10 +140,13 @@ def test_the_ferie_paid_at_the_end() -> None:
     assert _paid(_end(_STAFF, 20, 20), "leave_ferie") == [Decimal("973.42")]
 
 
-def _november(first: int, then: int) -> PeriodResult:
+def _november(
+    first: int, then: int, employer: EmployerProfile = EMPLOYER
+) -> PeriodResult:
     taken = LeaveTakenEvent(date(2026, 11, 10), _FERIE, Decimal(5))
     state = _state(_STAFF, 10, first, then)
-    return _run(PayrollRun.regular(2026, 11), _worker(_STAFF, then), state, taken)
+    run = PayrollRun.regular(2026, 11)
+    return _run(run, _worker(_STAFF, then), state, taken, employer=employer)
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
@@ -174,6 +178,32 @@ def test_the_difference_is_pay() -> None:
     assert Decimal(with_it.inputs["base"]) - Decimal(without.inputs["base"]) == Decimal(
         "120.67"
     )
+
+
+def test_the_element_of_an_omitted_fund_stays_out_of_the_tfr() -> None:
+    """Artisan firm, 30.00 for the EBNA "escluso il TFR" (art. 1, p. 104).
+
+    At half time 15.00 in the month, 0.68 for 1 November on a Sunday and 1.363636
+    x 30.00 / 22 = 1.86 in the difference of the days taken: 17.54, and none of
+    it in the TFR base.
+    """
+
+    def november(*funds: str) -> PeriodResult:
+        firm = replace(
+            EMPLOYER, subsector="artigianato", contractual_funds=frozenset(funds)
+        )
+        return _november(40, 20, firm)
+
+    outside, inside = november("sanarti"), november("sanarti", "ebna")
+    bases = {
+        Decimal(d.inputs["base"])
+        for result in (outside, inside)
+        for d in result.decisions
+        if d.reason_code == "accrued"
+    }
+
+    assert outside.period_gross - inside.period_gross == Decimal("17.54")
+    assert max(bases) - min(bases) <= Decimal("0.01")
 
 
 def test_the_ferie_of_an_earlier_year() -> None:

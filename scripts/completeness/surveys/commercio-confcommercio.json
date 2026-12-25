@@ -681,6 +681,17 @@
       ]
     },
     {
+      "id": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 193",
+      "text": 0,
+      "page": 211,
+      "quote": "60% (sessanta per cento) per i primi tre giorni",
+      "requirement_ids": [
+        "workplace_injury_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "sickness",
       "variant": "patologie_gravi",
       "clause": "Art. 197",

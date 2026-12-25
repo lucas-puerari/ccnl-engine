@@ -149,9 +149,9 @@ def test_a_part_timer_owes_the_shares_in_full() -> None:
 def test_an_employer_outside_the_system_owes_one_element(
     funds: frozenset[str],
 ) -> None:
-    """43 EUR once, on the 14th too and whole for a part-timer."""
+    """43 EUR once, whole for a part-timer; six twelfths of it in the first 14th."""
     assert _elements(_run(funds)) == [Decimal("43.00")]
-    assert _elements(_run(funds, fourteenth=True)) == [Decimal("43.00")]
+    assert _elements(_run(funds, fourteenth=True)) == [Decimal("21.50")]
     assert _elements(_run(funds, hours=20)) == [Decimal("43.00")]
 
 

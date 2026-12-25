@@ -35,6 +35,7 @@ from ccnl_engine.absence.insured.parental.top_up import (
 from ccnl_engine.absence.insured.parental.unpaid.handlers import post_unpaid_leave
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 
 if TYPE_CHECKING:
@@ -227,6 +228,7 @@ def _handle_parental_leave(
         _fact_issues(missing_counter, missing_sixth_end, days.cohort_unknown)
     )
     limitations, income = _parental_limitations(base.limitations, days, in_span, event)
+    effect.cover = day_cover(pay)
     effect.limitations = limitations
     effect.issues.extend(income)
     return effect

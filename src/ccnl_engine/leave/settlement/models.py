@@ -64,6 +64,7 @@ class SettlementTerms:
             in force, by the hours it matured at; one for the buckets not in it.
         recover_excess: Whether the employer withholds the ferie taken beyond
             the accrual, where the CCNL allows it; ``None`` when not stated.
+        outside_tfr: The elements of ``monthly_pay`` the TFR leaves out.
     """
 
     leave: LeaveTerms
@@ -81,6 +82,7 @@ class SettlementTerms:
     ferie_day_extra: Decimal = Decimal(0)
     recover_excess: bool | None = None
     hours_shares: Mapping[LeaveBucket, Decimal] = field(default_factory=dict)
+    outside_tfr: Decimal = Decimal(0)
 
 
 @dataclass(frozen=True)

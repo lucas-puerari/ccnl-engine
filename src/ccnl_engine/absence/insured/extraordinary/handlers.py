@@ -28,6 +28,7 @@ from ccnl_engine.absence.insured.handlers import _decision, _span
 from ccnl_engine.absence.insured.issue.rules import no_quota
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -172,6 +173,7 @@ def _handle_extraordinary_leave(
     if issues:
         provisional = CalculationStatus.PROVISIONAL
         decision = replace(decision, status=provisional, reason_code=issues[0].code)
+    effect.cover = day_cover(pay)
     effect.decisions = [decision]
     effect.issues = issues
     return effect
