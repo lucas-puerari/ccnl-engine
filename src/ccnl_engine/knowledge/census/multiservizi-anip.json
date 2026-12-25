@@ -391,10 +391,12 @@
       },
       "discriminant": "abolished_holidays_worked",
       "rule": "ccnl/multiservizi-anip:leave",
-      "calculation": "No amount of the run: the caller states the days not rested",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 41 (p. 58): a day of rest for a day worked, by the month whole, so the run needs no event. One not taken in the year is owed 'tante quote giornaliere di retribuzione globale mensile' as the days worked: only the firm knows them, and the caller states their amount, a 22nd or a 26th of the globale each, as a BonusEvent."
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_the_abolished_holidays_worked_and_not_rested[anip]"
+      ],
+      "remediation": "Recheck the linked test against articolo 41 at the next renewal. A day of rest leaves the month whole; the caller states the days not rested in the year, a 22nd or a 26th of the globale each, as a BonusEvent."
     },
     {
       "id": "leave_bereavement",
@@ -1202,11 +1204,13 @@
         "section": "Articolo 48"
       },
       "discriminant": "ten_days_of_absence",
-      "rule": "ccnl/multiservizi-anip:termination_notice",
-      "calculation": "No amount of the run: the caller states the penalty",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 48 C (p. 62): the firm keeps the indemnity it would owe for a dismissal, fifteen days for an operaio, and a finding of the firm starts it. The caller states the sum as a PersonalWithholding: a resignation would withhold the seven days of art. 57."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_penalty_of_ten_days_of_absence[anip]"
+      ],
+      "remediation": "Recheck the linked test against articolo 48 at the next renewal. The caller states the penalty, the indemnity of a dismissal, as a PersonalWithholding."
     },
     {
       "id": "termination_tfr_included_elements",

@@ -31,6 +31,7 @@ import pytest
 
 from ccnl_engine.events import (
     AbsenceEvent,
+    BonusEvent,
     HolidayWorkEvent,
     HolidayWorkKind,
     OvertimeEvent,
@@ -196,6 +197,23 @@ def test_an_abolished_holiday_on_the_weekly_rest(
         away = month(ccnl, number, weekly_rest_day=rest).period_gross
         plain = {ANIP: "1303.50", COOP: "1343.50" if number == 3 else "1378.50"}
         assert away - Decimal(plain[ccnl]) == Decimal(extra)
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "quotas"),
+    [(ANIP, "118.50"), (COOP, "128.50")],
+    ids=["anip", "cooperative"],
+)
+def test_the_abolished_holidays_worked_and_not_rested(ccnl: str, quotas: str) -> None:
+    """Two of them worked and not rested in the year, paid in December 2026.
+
+    "Tante quote giornaliere": 1,303.50 / 22 = 59.25 and 1,413.50 / 22 = 64.25.
+    The caller counts the days.
+    """
+    owed = BonusEvent(date(2026, 12, 15), Decimal(quotas))
+    paid, plain = month(ccnl, 12, "2", OPERAIO, owed), month(ccnl, 12)
+
+    assert paid.period_gross - plain.period_gross == Decimal(quotas)
 
 
 @pytest.mark.parametrize(

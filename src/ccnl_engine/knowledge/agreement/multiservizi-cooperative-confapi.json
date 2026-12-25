@@ -116,7 +116,7 @@
       },
       {
         "kind": "info",
-        "text": "LEAVE (arts. 19, 41, 42 of the text of 2011): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 40 hours a year of reduced time (art. 42). At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The ex festività are compensatory permits for the abolished holidays worked (art. 41): not a bank, not accrued. The day of rest for one of them worked leaves the month whole; when it is not taken in the year the clause owes a daily quota, a 22nd of the globale (a 26th on six days), which the caller states as a BonusEvent. One that falls on the weekly rest day pays the quota by itself (work_rules.sunday_holidays.ccnl_days). The renewal of 2025 does not touch arts. 41 and 42: the 72 hours of permits of the union summary are in no signed page.",
+        "text": "LEAVE (arts. 19, 41, 42 of the text of 2011): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 40 hours a year of reduced time (art. 42). At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The ex festività are compensatory permits for the abolished holidays worked (art. 41): not a bank, not accrued. The day of rest for one of them worked leaves the month whole; when it is not taken in the year the clause owes a daily quota, a 22nd of the globale (a 26th on six days), which the caller states as a BonusEvent. One that falls on the weekly rest day, the Sunday included (19 March 2028), pays the quota by itself (work_rules.sunday_holidays.ccnl_days): the clause sends it to comma 3, which names the holidays of letters b) and c) alone, and the run follows the sending, the reading that favours the worker; on the other nothing is owed, 61.07 less at level 2 in March 2026. The renewal of 2025 does not touch arts. 41 and 42: the 72 hours of permits of the union summary are in no signed page.",
         "capability": "leave"
       },
       {
@@ -146,7 +146,7 @@
       },
       {
         "kind": "info",
-        "text": "SICKNESS (CNEL 234754 art. 51, pp. 7-10): operai 100% of the net global pay from the first day to day 180 and 50% of the gross global pay to day 270 (gross_basis); impiegati non in prova (after_probation) 100% for five months and 50% for seven; the quadri as the impiegati (art. 10, Quadri, point 7), so from day 151 to day 180 INPS alone, where the operai have the whole pay; rolling comporto of 12 months in 36, read as 365 days, the five months whole as 150. The impiegati base 'dell'intera retribuzione (stipendio e contingenza)' is read as the whole pay, the parenthesis naming its main items: General criterion (2026-12-06), worker-favourable reading. The operai 'primo giorno lavorativo di assenza' is the first sick day the engine pays. The impiegati integration is not due for an illness from 'eventi gravemente colposi imputabili all'impiegato': a rare finding of the employer, which the run does not presume (worker-favourable); the INPS indemnity stays due in any case. A check of INPS that does not find the worker (CNEL 234754, p. 9: 'decade dal diritto all’integrazione da parte dell’azienda per lo stesso periodo per il quale l’INPS non erogherà l’indennità') takes the employer's part away for the first ten days of the illness, those INPS pays nothing for (D.L. 463/1983 art. 5 c. 14), and not after: INPS pays half on the later days (SicknessEpisode.missed_check_on).",
+        "text": "SICKNESS (CNEL 234754 art. 51, pp. 7-10): operai 100% of the net global pay from the first day to day 180 and 50% of the gross global pay to day 270 (gross_basis); impiegati non in prova (after_probation) 100% for five months and 50% for seven; the quadri as the impiegati (art. 10, Quadri, point 7), so from day 151 to day 180 INPS alone, where the operai have the whole pay; rolling comporto of 12 months in 36, read as 365 days, the five months whole as 150. The impiegati base 'dell'intera retribuzione (stipendio e contingenza)' is read as the whole pay, the parenthesis naming its main items: General criterion (2026-12-06), worker-favourable reading. The operai 'primo giorno lavorativo di assenza' is the first sick day the engine pays. The impiegati integration is not due for an illness from 'eventi gravemente colposi imputabili all'impiegato': a rare finding of the employer, which the run does not presume (worker-favourable); the INPS indemnity stays due in any case. A check of INPS that does not find the worker (CNEL 234754, p. 9: 'decade dal diritto all’integrazione da parte dell’azienda per lo stesso periodo per il quale l’INPS non erogherà l’indennità') takes the employer's part away for the first ten days of the illness, those INPS pays nothing for (D.L. 463/1983 art. 5 c. 14), and not after: INPS pays half on the later days (SicknessEpisode.missed_check_on). 'Per lo stesso periodo' is read as those days alone, the reading that favours the worker; on the other the worker loses the whole of the employer's part, 190.63 more in an illness from 9 to 27 March 2026 of an operaio of level 2.",
         "capability": "sickness"
       },
       {
@@ -171,7 +171,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE (art. 57 of the CCNL of 31 May 2011, CNEL 105782, not touched by the renewals of 2021 and 2025): operai 15 days on dismissal, 7 on resignation; impiegati and quadri by level and service (up to 5, up to 10, over 10 years), resignation half of the dismissal term, a half day rounded down (general criterion of 2026-12-06); from the middle or the end of the month. The recipient's right to end the notice early, its counting in the seniority and the job-search leave are not modelled."
+        "text": "TERMINATION NOTICE (art. 57 of the CCNL of 31 May 2011, CNEL 105782, not touched by the renewals of 2021 and 2025): operai 15 days on dismissal, 7 on resignation; impiegati and quadri by level and service (up to 5, up to 10, over 10 years), resignation half of the dismissal term, a half day rounded down (general criterion of 2026-12-06); from the middle or the end of the month. The recipient's right to end the notice early, its counting in the seniority and the job-search leave are not modelled. The indemnity is the globale with a twelfth of the 13th and of the 14th: art. 57 names the 'retribuzione globale' alone, and art. 2121 c.c. counts 'ogni altro compenso di carattere continuativo'. Fifteen days at level 2 without seniority are 783.71; on the words of art. 57 alone 671.75."
       },
       {
         "kind": "info",
@@ -208,7 +208,7 @@
       },
       {
         "kind": "info",
-        "text": "OTHER CLAUSES THE CALLER STATES (pages of the text of 2021): higher duties for some days, at the pay of the level (art. 17, p. 41), are the terms of those days, MonthSegment. A leave without pay is an AbsenceEvent: short permits (art. 35, p. 53), the four months after the job is no longer kept (art. 51, p. 64), the licence withdrawn (art. 44, p. 60), the therapy for an addiction (art. 50, p. 63), a public or union office (art. 61, p. 73). The notice is owed as to a dismissed worker on a death (art. 56, p. 68), a closure or a bankruptcy (art. 58, p. 70) and to who resigns for a pay late over fifteen days (art. 18, p. 41), a transfer refused (art. 29, p. 46) or a stop of over eight days (art. 34, p. 53): a resignation with just_cause. Ten days of absence without reason end the employment and the firm keeps the indemnity of a dismissal (art. 48 C, p. 62), fifteen days for an operaio: a PersonalWithholding, the resignation withholding seven. Refunds of costs (arts. 24, 27, 29 and 30), the interest on a late pay (art. 18) and the price of a uniform not given back (art. 26) pass through no payslip rule. The sums left to a local agreement (own vehicle, high mountains, distance, airports: art. 24, pp. 43-45) are an IndividualElement.",
+        "text": "OTHER CLAUSES THE CALLER STATES (pages of the text of 2021): higher duties for some days, at the pay of the level (art. 17, p. 41), are the terms of those days, MonthSegment. A leave without pay is an AbsenceEvent: short permits (art. 35, p. 53), the four months after the job is no longer kept (art. 51, p. 64), the licence withdrawn (art. 44, p. 60), the therapy for an addiction (art. 50, p. 63), a public or union office (art. 61, p. 73). The notice is owed as to a dismissed worker on a death (art. 56, p. 68), a closure or a bankruptcy (art. 58, p. 70) and to who resigns for a pay late over fifteen days (art. 18, p. 41), a transfer refused (art. 29, p. 46) or a stop of over eight days (art. 34, p. 53): a resignation with just_cause. Ten days of absence without reason end the employment and the firm keeps the indemnity of a dismissal (art. 48 C, p. 62), fifteen days for an operaio: a PersonalWithholding of that sum, the resignation withholding seven. Refunds of costs (arts. 24, 27, 29 and 30), the interest on a late pay (art. 18) and the price of a uniform not given back (art. 26) pass through no payslip rule. The sums left to a local agreement (own vehicle, high mountains, distance, airports: art. 24, pp. 43-45) are an IndividualElement.",
         "capability": "base_salary"
       }
     ]
@@ -9105,7 +9105,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
     "verification_status": "unverified",
-    "source_hash": "20487b82dedc2a051e8ab7bca82d96941192666009d6f5eaa79badbd0a55c70a",
+    "source_hash": "191588559185e40b623572a78c9ac2dde1bdc05c38fb4208654bc8d873b8d6b2",
     "published_at": "2026-12-23",
     "source_type": "official_primary"
   },
@@ -10364,10 +10364,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T05:00:00Z",
+            "extraction_timestamp": "2026-12-25T03:32:24Z",
             "effective_from": "2025-06-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T05:00:00Z",
+            "verified_at": "2026-12-25T03:32:24Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-whole-perimeter"
           }
@@ -10634,13 +10634,16 @@
           "section": "Art. 41 - Ricorrenze festive",
           "quote": "Soltanto nel caso in cui le ricorrenze festive di cui alle lett. b) e c) cadano in giornata di riposo settimanale (art. 40) spetta, in aggiunta al normale trattamento economico, un importo pari alle quote giornaliere degli elementi della retribuzione globale mensile. [...] Per quanto riguarda la festività civile (4 novembre) la cui celebrazione ha luogo nella prima domenica di novembre, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica [...] Nel caso di coincidenza delle 4 festività religiose con il riposo settimanale di cui all’art. 40 al lavoratore non spetterà alcun permesso compensativo, ma beneficerà del trattamento previsto al comma 3 del presente articolo."
         },
-        "transformation": "Letter b): 25 April, 1 May, 2 June 'salvo le eventuali sostituzioni o aggiunte che intervenissero per disposizioni di carattere generale', so 4 October as restored by law; letter c): 1 and 6 January, Easter, Easter Monday, 15 August, 1 November, 8 December, 25 and 26 December and the patron. Paid when they fall on the weekly rest day of art. 40 (the Sunday or the compensatory day), with 4 November on the first Sunday of November. The same text is in art. 41 of the CCNL of 31 May 2011 (CNEL 105782, PDF p. 60, sha256 e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7). The four religious holidays are those L. 54/1977 art. 1 took away and no later law gave back (the Epiphany, D.P.R. 792/1985): 19 March, the Ascension, Corpus Domini and 29 June, on their day of the calendar. 29 June, the patron saint of Rome, is paid once.",
+        "transformation": "Letter b): 25 April, 1 May, 2 June 'salvo le eventuali sostituzioni o aggiunte che intervenissero per disposizioni di carattere generale', so 4 October as restored by law; letter c): 1 and 6 January, Easter, Easter Monday, 15 August, 1 November, 8 December, 25 and 26 December and the patron. Paid when they fall on the weekly rest day of art. 40 (the Sunday or the compensatory day), with 4 November on the first Sunday of November. The same text is in art. 41 of the CCNL of 31 May 2011 (CNEL 105782, PDF p. 60, sha256 e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7). The four religious holidays are those L. 54/1977 art. 1 took away and no later law gave back (the Epiphany, D.P.R. 792/1985): 19 March, the Ascension, Corpus Domini and 29 June, on their day of the calendar. 29 June, the patron saint of Rome, is paid once. 1 November 2026 is All Saints and the Sunday of 4 November: the clause names both and the run pays a quota for each, 128.50 at level 2, the reading that favours the worker.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-16T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T03:32:24Z",
           "effective_from": "2021-06-08",
-          "verification_status": "unverified"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T03:32:24Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-whole-perimeter"
         }
       },
       "ccnl_days": [
@@ -11655,7 +11658,7 @@
         "scope": "Every article and annex of the text of 2021 read whole for a pay clause with no rule, and compared with the signed texts of 2011 and 2021.",
         "independence": "same_process",
         "checked": [
-          "work_rules.sunday_holidays.ccnl_days",
+          "work_rules.sunday_holidays",
           "work_rules.sickness_rules.owed",
           "work_rules.sickness_rules_by_category",
           "work_rules.insured_absence.military_recall"
@@ -11684,7 +11687,7 @@
           }
         ],
         "findings": [
-          "Art. 41 (2021 text, p. 58): one of the four religious holidays that falls on the weekly rest day is paid like the others, a 22nd of the globale; the run paid nothing. In 2026 it reaches who rests on a Thursday (19 March, 14 May, 4 June) or on a Monday (29 June).",
+          "Art. 41 (2021 text, p. 58): one of the four religious holidays that falls on the weekly rest day is paid like the others, a 22nd of the globale; the run paid nothing. It reaches who rests on a Thursday (19 March, 14 May and 4 June 2026) or on a Monday (29 June 2026), and who rests on a Sunday when 19 March or 29 June is one: none in 2026 and 2027, then 19 March 2028.",
           "Art. 51: a check that does not find the worker takes the employer's part of the first ten days away; the run refused the case.",
           "Art. 43: a recall to arms has the indemnity of the law; the run had no rule for it.",
           "The clauses with no value of their own are listed in a note: higher duties, leaves without pay, resignations that owe the notice, penalties, refunds, sums of local agreements.",
@@ -11696,7 +11699,7 @@
         "date": "2026-12-25",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "The pay clauses of the text of 2021, of the renewal of 13 June 2025 and of the tables of 6 August 2025 in six groups (pay, hours and holidays, absences, ends and funds, apprentices, rare clauses), on the plain text of the pages without the signature pages, without the data nor our reading. claude-opus-5-6 compared its answers with the data and settled each difference on the text.",
+        "scope": "The pay clauses of the text of 2021, of the renewal of 13 June 2025 and of the tables of 6 August 2025 in seven groups (pay, hours, absences, ends and funds, apprentices, rare clauses, holidays with the laws on them), on the plain text of the pages without the signature pages, without the data nor our reading. claude-opus-5-6 compared its answers with the data and settled each difference on the text.",
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
@@ -11730,7 +11733,7 @@
           "work_rules.sickness_rules.owed",
           "work_rules.sickness_rules_by_category",
           "work_rules.study_permits",
-          "work_rules.sunday_holidays.ccnl_days",
+          "work_rules.sunday_holidays",
           "work_rules.supplement_tfr",
           "work_rules.time_supplements.overtime_bank_share",
           "work_rules.time_supplements.supplement_bands",
@@ -11759,14 +11762,35 @@
           {
             "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234752",
             "sha256": "8f40d0cf7097274493e8baba4949ccc3aa6e4aff1756caf6eb84fa5a3d1c4e61"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1977-03-05;54~art1!vig=2026-12-25",
+            "sha256": "e567aea3640885a492ac5506911c31f89cb8d8b1d0b1f54e604c5ac6dfee5a54"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1985-12-28;792~art1!vig=2026-12-25",
+            "sha256": "fbee78661272badfcdad4f0bab84a9037f750a0b1021e8a6b1633800b2f118cd"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1949-05-27;260~art2!vig=2026-12-25",
+            "sha256": "8c47bd44531479b83a6069b8b6bd2e7ff1add3c69cd5f97ed26c0a42d514a598"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2121!vig=2026-12-25",
+            "sha256": "25d25a34e37f7a6c54ec932b8e5dafb7eaa257897a5cad5b23abf86b804c0a9c"
           }
         ],
         "findings": [
-          "No value of the data was found wrong. The amounts of a worker of level 2 and of one of level 5 agree: 1,343.50 and 1,581.04 since July 2025, their hours, days, scatti, sick pay, notice, funds and TFR.",
+          "No value of the data was found wrong. The pay of a worker of level 2 and of one of level 5, 1,343.50 and 1,581.04 since July 2025, agrees, with their hours, days, scatti, sick pay, funds and TFR.",
+          "Notice: on the words of art. 57 alone the reader has 671.75 for the fifteen days of an operaio of level 2, a half month of the globale. The data have 783.71, with a twelfth of the 13th and of the 14th. Given art. 2121 c.c. ('ogni altro compenso di carattere continuativo') it answers that they enter, 783.71. The same sum is the penalty of art. 48 C.",
+          "Abolished holidays: from L. 54/1977 art. 1 and D.P.R. 792/1985 art. 1 it names the same four days, San Giuseppe, the Ascension, Corpus Domini and SS. Pietro e Paolo, and the same dates of 2026. For one on the weekly rest day it favours a quota, 61.07, and leaves open nothing at all, as comma 3 names letters b) and c) alone. In Rome it counts 29 June once.",
+          "Art. 41: letters b) and c) as in the data. It leaves open whether 4 October, added to L. 260/1949, counts for the pay too, and whether 1 November 2026, All Saints and the Sunday of 4 November, owes one quota or two: the data pay both.",
+          "A check of INPS that does not find the worker: nothing from the firm for the first ten days. For the later ones, half paid by INPS, the words leave three readings, from the whole top-up kept to all of it lost; the data keep it whole.",
+          "Recall to arms: confirmed only that art. 43 gives no pay and leaves the rest to the special laws. The amount of the indemnity comes from the law, which the reader was not given.",
           "Levels Q, 6 and 4: the printed increases added up give a cent less than the printed table at each date from July 2025 (1,653.43, 1,307.71 and 961.99). The data hold the table.",
           "Parameters 115 and 125: no table of 2025 prints them. The data add the printed increases; the union's text of 2021 has a cent more on 115 and a cent less on 125 for July 2025.",
           "Length of the apprenticeship: the reader preferred the table of art. 12 (p. 38: 24, 24, 36, 36, 48, 48 months). Art. 12 opens (p. 37) with 'Per i lavoratori assunti con contratto di apprendistato a partire dal 19 luglio 2012, troverà applicazione l’accordo allegato', and Allegato 8 has 24, 30, 30, 36, 36, 36: the data hold these.",
-          "Open to two readings, and declared in the data with the one that favours the worker: the pay of the impiegati in an illness ('stipendio e contingenza', without the EDR to the letter), the top-up of the apprentices, ASIM from the hire, the EDR in the TFR, the month of the 45 hours, the abolished holidays on the weekly rest."
+          "Other clauses open to two readings, declared in the data with the one that favours the worker: the pay of the impiegati in an illness ('stipendio e contingenza', without the EDR to the letter), the top-up of the apprentices, ASIM from the hire, the EDR in the TFR, the month of the 45 hours."
         ]
       }
     ]

@@ -32,8 +32,20 @@ from ccnl_engine.events import (
     OvertimeEvent,
     WorkEvent,
 )
-from ccnl_engine.inputs import DismissalGround, TerminationCause, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import dismissed, notice_paid
+from ccnl_engine.inputs import (
+    DismissalGround,
+    EmploymentPeriod,
+    PersonalWithholding,
+    PersonalWithholdingKind,
+    TerminationCause,
+    WorkerCategory,
+)
+from tests.knowledge.ccnl_engine.employment.builders import (
+    amounts,
+    commercio_run,
+    dismissed,
+    notice_paid,
+)
 from tests.knowledge.ccnl_engine.multiservizi_cases import (
     ANIP,
     COOP,
@@ -131,6 +143,42 @@ def test_the_ends_that_owe_the_notice(
     worker = Leaver(ccnl, "2", date(2020, 1, 1), OPERAIO)
 
     assert notice_paid(terminate(worker, date(2026, 3, 31), **end)) == [Decimal(amount)]
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "penalty"),
+    [(ANIP, "792.10"), (COOP, "815.44")],
+    ids=["anip", "cooperative"],
+)
+def test_the_penalty_of_ten_days_of_absence(ccnl: str, penalty: str) -> None:
+    """Art. 48 C (p. 62): dismissed without notice, the firm keeps the indemnity.
+
+    "Una somma pari all'indennità sostitutiva del preavviso dovuta per il
+    licenziamento": the fifteen days, not the seven of a resignation.
+    """
+    hired, last = date(2020, 1, 1), date(2026, 3, 31)
+    kept = PersonalWithholding(
+        "art-48-c",
+        PersonalWithholdingKind.EMPLOYER_ADVANCE,
+        date(2026, 3, 1),
+        date(2026, 3, 1),
+        Decimal(penalty),
+        Decimal(penalty),
+        whole_at_end=True,
+    )
+    result = commercio_run(
+        ccnl_id=ccnl,
+        level_code="2",
+        category=OPERAIO,
+        full_time_week_days=5,
+        employment_period=EmploymentPeriod(hired, last, _FIRED, just_cause=True),
+        personal_withholdings=(kept,),
+    )
+
+    assert not notice_paid(result)
+    assert amounts(result, "personal_withholding") == notice_paid(
+        terminate(Leaver(ccnl, "2", hired, OPERAIO), last)
+    )
 
 
 @_BOTH

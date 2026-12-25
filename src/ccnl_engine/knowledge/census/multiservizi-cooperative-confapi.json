@@ -110,8 +110,9 @@
         "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_pay_of_level_two[2026-10]",
         "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_pay_of_level_two[2026-5]",
         "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_pay_of_level_two[2026-9]",
-        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_two_derived_levels[2par115]",
-        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_two_derived_levels[4par125]"
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_printed_tranches[2]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_printed_tranches[2par115]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_printed_tranches[4par125]"
       ],
       "remediation": "Every printed tranche is in the tables. The rise of July 2029 (art. 73-bis) and the check of 2025-2028 (art. 73, renewal p. 13) are set by the parties in June 2029, on an index not published yet: the open note ipca_after_2028 awaits them."
     },
@@ -147,7 +148,7 @@
       "calculation": "src/ccnl_engine/compensation/base/services.py",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_two_derived_levels[4par125]"
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_printed_tranches[4par125]"
       ],
       "remediation": "No table prints the tabellare: recheck it when a definitive text does."
     },
@@ -164,7 +165,7 @@
       "calculation": "src/ccnl_engine/compensation/base/services.py",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_two_derived_levels[2par115]"
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_printed_tranches[2par115]"
       ],
       "remediation": "No table prints the tabellare: recheck it when a definitive text does."
     },
@@ -352,10 +353,12 @@
       },
       "discriminant": "abolished_holidays_worked",
       "rule": "ccnl/multiservizi-cooperative-confapi:leave",
-      "calculation": "No amount of the run: the caller states the days not rested",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 41 (p. 58): a day of rest for a day worked, by the month whole, so the run needs no event. One not taken in the year is owed 'tante quote giornaliere di retribuzione globale mensile' as the days worked: only the firm knows them, and the caller states their amount, a 22nd or a 26th of the globale each, as a BonusEvent."
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_the_abolished_holidays_worked_and_not_rested[cooperative]"
+      ],
+      "remediation": "Recheck the linked test against articolo 41 at the next renewal. A day of rest leaves the month whole; the caller states the days not rested in the year, a 22nd or a 26th of the globale each, as a BonusEvent."
     },
     {
       "id": "leave_bereavement",
@@ -1178,11 +1181,13 @@
         "section": "Articolo 48"
       },
       "discriminant": "ten_days_of_absence",
-      "rule": "ccnl/multiservizi-cooperative-confapi:termination_notice",
-      "calculation": "No amount of the run: the caller states the penalty",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 48 C (p. 62): the firm keeps the indemnity it would owe for a dismissal, fifteen days for an operaio, and a finding of the firm starts it. The caller states the sum as a PersonalWithholding: a resignation would withhold the seven days of art. 57."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_penalty_of_ten_days_of_absence[cooperative]"
+      ],
+      "remediation": "Recheck the linked test against articolo 48 at the next renewal. The caller states the penalty, the indemnity of a dismissal, as a PersonalWithholding."
     },
     {
       "id": "termination_tfr_included_elements",

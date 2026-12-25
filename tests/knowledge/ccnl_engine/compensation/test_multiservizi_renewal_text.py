@@ -109,13 +109,23 @@ def test_the_pay_of_level_two(month: int, gross: str) -> None:
 @pytest.mark.parametrize(
     ("level", "amounts"),
     [
-        ("2par115", "811.56 864.31 901.24 938.17 969.82 990.92 1017.30 1038.40"),
-        ("4par125", "882.13 939.47 979.61 1019.75 1054.15 1077.09 1105.76 1128.70"),
+        ("2", "769.21 819.21 854.21 889.21 919.21 939.21 964.21 984.21 994.21"),
+        (
+            "2par115",
+            "811.56 864.31 901.24 938.17 969.82 990.92 1017.30 1038.40 1048.95",
+        ),
+        (
+            "4par125",
+            "882.13 939.47 979.61 1019.75 1054.15 1077.09 1105.76 1128.70 1140.17",
+        ),
     ],
-    ids=["2par115", "4par125"],
+    ids=["2", "2par115", "4par125"],
 )
-def test_the_two_derived_levels(level: str, amounts: str) -> None:
-    """The July 2025 amount of 2021 plus each printed increase."""
+def test_the_printed_tranches(level: str, amounts: str) -> None:
+    """The July 2025 amount of 2021 plus each printed increase, to March 2029.
+
+    Level 2 rises by 50, 35, 35, 30, 20, 25, 20 and 10 (art. 73, p. 12).
+    """
     found = next(lv for lv in load_ccnl(_CCNL).levels if lv.code == level)
     days = [
         date(2025, 6, 30),
@@ -126,6 +136,7 @@ def test_the_two_derived_levels(level: str, amounts: str) -> None:
         date(2027, 12, 1),
         date(2028, 7, 1),
         date(2028, 10, 1),
+        date(2029, 3, 1),
     ]
 
     assert [found.base_salary.value_at(day) for day in days] == [
