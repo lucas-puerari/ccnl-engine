@@ -111,8 +111,7 @@ class ContractualFund(FundScope):
         reduced_employer: Share of the workers of ``reduced.rules``.
         reduced_up_to_weekly_hours: Weekly hours of the reduced shares.
         employee: Worker share a month, withheld from the pay.
-        reduced_employee: Worker share at most at those hours (Multiservizi
-            art. 66: ONBSI 0.25 EUR each below 20 hours).
+        reduced_employee: Worker share at those hours (Multiservizi art. 66).
         extra_months: Whether the extra months owe the shares too.
         employee_deductible: Whether the worker share leaves the IRPEF base.
         inps_base_share: Share of the shares that enters the INPS base of
@@ -124,8 +123,7 @@ class ContractualFund(FundScope):
         default_paid: Whether the fund is paid when the employer states no
             funds, with a notice, and only when named once it states them
             (Sanedil: unless the employer's Cassa Edile collects it).
-        on_statement: Whether the fund is posted only when the employer names
-            it (Commercio art. 259).
+        on_statement: Whether only naming it posts the fund (Commercio art. 259).
         minimum_hours: Hours a month a rate is read on at least, for a
             worker paid by the hour, on the full-time hourly base of the named
             elements (Sanedil: "un minimo di 120 ore"); ``None`` for no floor.
@@ -135,10 +133,9 @@ class ContractualFund(FundScope):
             element also stands for this one (Studi professionali Art. 13: 43
             EUR for CADIPROF and EBIPRO); owed once when either is not paid.
         alternative_extra_months: Whether the extra months pay the element.
-        alternative_extra_payments: Payments a year the element is owed on
-            beyond the monthly payments of the CCNL, each regular run paying
-            a twelfth of them (Vigilanza FEDERDAT servizi fiduciari arts. 21
-            and 64: "per 14 mensilità" in a section with a tredicesima only).
+        alternative_extra_payments: Payments a year of the element beyond the
+            monthly ones, a twelfth on each regular run (Vigilanza FEDERDAT
+            servizi fiduciari arts. 21 and 64: "per 14 mensilità").
         alternative_tfr: Whether the element enters the TFR base.
         alternative_scaled: Whether the element follows the minimo of the run
             (part time, partial month); false when owed in full.
@@ -147,6 +144,8 @@ class ContractualFund(FundScope):
         charged_in_month: Month (1-12, by year; 0: none) the yearly amounts
             are charged whole; ``None`` for a twelfth a month.
         charged_in_months: Months of their equal instalments (FIA: January, June).
+        late_entry_whole: Whether who is hired, or passes the prova, after
+            ``charged_in_month`` has the year whole in that month.
         prior_year_staff: Whether a worker hired in the year is left out.
         enrolment_twelfths: For a fund with ``charged_in_months``: a worker
             hired after 10 January owes, in the month of hiring, as many
@@ -206,6 +205,7 @@ class ContractualFund(FundScope):
     alternative_in_pay: bool = False
     charged_in_month: TimeSeries | None = None
     charged_in_months: frozenset[int] = frozenset()
+    late_entry_whole: bool = False
     prior_year_staff: bool = False
     enrolment_twelfths: bool = False
     enrolment_fee: EnrolmentFee | None = None
@@ -231,6 +231,8 @@ class ContractualFund(FundScope):
             and not yearly,
             "first_year_whole_from is of a fund charged monthly": whole_first
             and yearly,
+            "late_entry_whole needs charged_in_month": self.late_entry_whole
+            and self.charged_in_month is None,
             "enrolment_twelfths needs charged_in_months": self.enrolment_twelfths
             and not months,
             "charged_in_months are months 1-12": not months <= frozenset(range(1, 13)),

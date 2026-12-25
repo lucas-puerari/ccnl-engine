@@ -43,6 +43,9 @@ class CountExclusions(BaseModel):
         serious_after_days: Days an episode of a serious illness must last
             for its days to be left out ("superiori ad un mese": 30);
             ``None`` leaves none out.
+        any_illness: Whether the long episodes need not be of a serious
+            illness (Unimatica-Confapi art. 70: "i periodi di assenza
+            continuativa superiori ad un mese" alone).
         serious_max_days: Days of such episodes left out at most over the
             window ("entro il limite complessivo di 90 giorni").
         provenance: The clause.
@@ -52,6 +55,7 @@ class CountExclusions(BaseModel):
 
     therapy_days: bool = False
     serious_after_days: int | None = Field(default=None, ge=1)
+    any_illness: bool = False
     serious_max_days: int = Field(default=0, ge=0)
     provenance: RuleProvenance
 
@@ -114,7 +118,7 @@ def _serious_days(
     return [
         d
         for episode in episodes
-        if episode.serious_illness
+        if (other.any_illness or episode.serious_illness)
         and (episode.ended_on - episode.started_on).days + 1 > after
         for d in _days(max(episode.started_on, first), min(episode.ended_on, last))
     ]
