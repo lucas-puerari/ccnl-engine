@@ -34,6 +34,7 @@ from ccnl_engine.event.facade import (
     PaternityLeaveEvent,
     SickLeaveEvent,
     SicknessEpisode,
+    WeatherStopEvent,
     WorkInjuryEvent,
 )
 from ccnl_engine.run.models import RunKind
@@ -62,6 +63,7 @@ _SUSPENSIONS = (
     PaternityLeaveEvent,
     GenderViolenceLeaveEvent,
     MilitaryRecallEvent,
+    WeatherStopEvent,
     WorkInjuryEvent,
 )
 

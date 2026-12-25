@@ -43,6 +43,7 @@ from ccnl_engine.event.facade import (
     TfrAdvanceEvent,
     TrainingHoursEvent,
     TravelAllowanceEvent,
+    WeatherStopEvent,
     WelfareEvent,
     WorkInjuryEvent,
 )
@@ -67,6 +68,7 @@ EVENT_FEATURES: dict[type, str] = {
     PaternityLeaveEvent: "paternity_leave",
     GenderViolenceLeaveEvent: "gender_violence_leave",
     MilitaryRecallEvent: "military_recall",
+    WeatherStopEvent: "weather_stop",
     ParentalLeaveEvent: "parental_leave",
     DisabilityPermitEvent: "disability_permits",
     NursingRestEvent: "nursing_rests",
