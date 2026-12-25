@@ -2,7 +2,7 @@
 
 The ferie days of a year (:class:`LeaveRules`) are read by every CCNL file.
 A CCNL whose text was read for the accrual also states how the days accrue
-month by month (:class:`FerieAccrual`), the hours of each permit bucket
+month by month (:class:`.FerieAccrual`), the hours of each permit bucket
 (:class:`PermitRules`) and the basis of the indemnity for the leave left
 at the end (:class:`LeaveTermination`); without them nothing accrues nor is paid.
 """
@@ -16,16 +16,16 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.employment.rota.inputs import Rota  # noqa: TC001
+from ccnl_engine.leave.accrual.ferie.models import FerieAccrual  # noqa: TC001
 from ccnl_engine.leave.bank.models import OvertimeBank  # noqa: TC001
 from ccnl_engine.leave.deadline.models import PermitDeadline  # noqa: TC001
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits  # noqa: TC001
 from ccnl_engine.leave.hours.models import PeriodHours  # noqa: TC001
 from ccnl_engine.leave.permit.models import PermitRules  # noqa: TC001
-from ccnl_engine.leave.types import LeaveBucket, MonthCredit
+from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
 __all__ = [
-    "FerieAccrual",
     "LeaveEntitlementTier",
     "LeaveRules",
     "LeaveTermination",
@@ -67,28 +67,6 @@ class LeaveEntitlementTier(BaseModel):
         """
         after = self.valid_from is None or self.valid_from <= day
         return after and (self.valid_until is None or day < self.valid_until)
-
-
-class FerieAccrual(BaseModel):
-    """How the ferie days of the year accrue month by month.
-
-    Attributes:
-        month_credit: Which months accrue a twelfth of the days; ``None``
-            when the text does not say how a month fraction counts: a month
-            served in part accrues nothing and the accrual is not exact.
-        settlement_step: Days the ferie accrued round up to when the
-            employment ends: half a day in Logistica (art. 24 c. 3), a
-            hundredth in Autoscuole (art. 22 c. 5: "al secondo decimale
-            superiore nel caso di pagamento per cessazione di rapporto");
-            ``None`` does not round them.
-        provenance: Source of the twelfths and of the month rule.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    month_credit: MonthCredit | None = None
-    settlement_step: Decimal | None = Field(default=None, gt=_ZERO)
-    provenance: RuleProvenance | None = None
 
 
 class LeaveTermination(BaseModel):
@@ -233,6 +211,10 @@ class LeaveRules(BaseModel):
         bank = self.banked_overtime
         if bank is not None and bank.year_end is None and bank.bucket not in buckets:
             msg = f"banked_overtime has no permits: {bank.bucket}"
+            raise ValueError(msg)
+        accrual = self.ferie_accrual
+        if self.period_hours and accrual is not None and accrual.first_month != 1:
+            msg = "period_hours reads the calendar year, not another leave year"
             raise ValueError(msg)
         if self.rota_annual_days and self.entitlement_tiers:
             msg = "rota_annual_days exclude seniority entitlement_tiers"

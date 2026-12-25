@@ -26,6 +26,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.extra_month.days import week_days
 from ccnl_engine.leave.accrual.abolished.rules import festivity_twelfths
 from ccnl_engine.leave.accrual.credit.rules import month_credit, paid_month_credit
+from ccnl_engine.leave.accrual.ferie.rules import leave_year
 from ccnl_engine.leave.accrual.models import MonthService
 from ccnl_engine.leave.accrual.ramp import ramp_factor
 from ccnl_engine.leave.permit.seniority.rules import seniority_hours
@@ -220,9 +221,10 @@ def accrue_month(
         a bucket left at zero when the month does not accrue; the bucket
         accrued on the patron day only for an employer that replaced it.
     """
+    year = leave_year(rules, facts.last_day)
 
     def before(bucket: LeaveBucket) -> int:
-        return account.balance(bucket, facts.year).fraction_days
+        return account.balance(bucket, year).fraction_days
 
     credited: list[tuple[LeaveBucket, tuple[Decimal, bool, int]]] = []
     ferie = _ferie(rules, facts, before(LeaveBucket.FERIE))
@@ -236,7 +238,7 @@ def accrue_month(
     for bucket, (twelfths, exact, summed) in credited:
         account = account.credited(
             bucket,
-            facts.year,
+            year,
             twelfths,
             exact=exact,
             fraction_days=summed,

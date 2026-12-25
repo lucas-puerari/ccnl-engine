@@ -21,6 +21,7 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.band.rules import applies, covers, fits, in_force
 from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
+from ccnl_engine.termination.notice.intermittent.models import IntermittentNotice
 from ccnl_engine.termination.notice.protection.models import ProbationNotice
 from ccnl_engine.termination.notice.training.models import TrainingExtension
 from ccnl_engine.termination.notice.types import NoticeAbsence, NoticeStart
@@ -136,7 +137,9 @@ class NoticeRules(BaseModel):
         early_end_indemnity: Whether an employer that ends the notice of a
             resignation early, by its own choice, owes the days left
             (Commercio art. 256, Turismo art. 189 c. 2); ``False`` when the
-            text was not read or does not say.
+            text frees it (FISM art. 88: "senza obbligo di corresponsione");
+            ``None`` when the text was not read or does not say.
+        intermittent: The notice of a dismissed intermittent worker.
         service_from_hire: Whether the bands count the service of this
             employment alone (:func:`.own_service`).
         hourly_elements: Whether the pay of the indemnity counts the elements
@@ -171,7 +174,8 @@ class NoticeRules(BaseModel):
     probation_notice: ProbationNotice | None = None
     worker_debt_without_ratei: bool = False
     conventional_seniority_max_months: int | None = Field(default=None, ge=1)
-    early_end_indemnity: bool = False
+    early_end_indemnity: bool | None = None
+    intermittent: IntermittentNotice | None = None
     service_from_hire: bool = False
     hourly_elements: bool = False
     provenance: RuleProvenance

@@ -94,6 +94,8 @@ class NoticeTerms:
             ``monthly``: the elements they do not pay.
         rule: Identifier of the CCNL rule.
         rule_version: Version of the CCNL ruleset.
+        month_hours: Hours of a month of the worker, his hourly divisor in
+            proportion to a part-time, for a notice in hours.
         source: Location of the clause, if recorded.
     """
 
@@ -108,6 +110,7 @@ class NoticeTerms:
     yearly_payments: Decimal
     rule: str
     rule_version: str
+    month_hours: Decimal | None = None
     source: SourceLocation | None = None
     category: WorkerCategory | None = None
     probation_until: date | None = None
@@ -224,10 +227,11 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     board = free_board_value(request.events, HourlyTerms(ccnl=ccnl, pay_chain=chain))
     day = ctx.contract.tctx.competence
     payments = ccnl.parameters.additional_months.value_at(day)
+    month = ccnl.parameters.hourly_divisor.value_at(day)
+    month *= part_time_ratio(request) or 1
     by_hour = Decimal(0)
     if rules is not None and rules.hourly_elements:
-        month = ccnl.parameters.hourly_divisor.value_at(day)
-        by_hour = hourly_month(chain, day, month * (part_time_ratio(request) or 1))
+        by_hour = hourly_month(chain, day, month)
     period = request.employment_period
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     hours = request.weekly_hours
@@ -248,6 +252,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         + by_hour
         + run_pay_share(ctx, Window.NOTICE)
         + board,
+        month_hours=month,
         yearly_payments=payments,
         extra_unpaid=extra_months_unpaid(chain, payments) + board * (payments - 12),
         rule=f"{name}:work_rules.notice",

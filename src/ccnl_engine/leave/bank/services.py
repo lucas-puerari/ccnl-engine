@@ -20,6 +20,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.leave.accrual.ferie.rules import leave_year
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.settlement.models import PERMIT_DEADLINE
 from ccnl_engine.leave.settlement.services import settle_leave
@@ -70,7 +71,7 @@ def accrue_banked(
         if isinstance(event, OvertimeEvent) and event.banked:
             account = account.credited(
                 bank.bucket,
-                event.event_date.year,
+                leave_year(rules, event.event_date),
                 event.hours * _TWELVE * bank.hours_credited.get(event.kind, _ONE),
                 exact=True,
             )

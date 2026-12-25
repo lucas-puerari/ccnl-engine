@@ -42,6 +42,7 @@ __all__ = [
     "_week_issues",
 ]
 
+_DISMISSAL = TerminationCause.DISMISSAL
 #: Capability of the notice indemnity.
 NOTICE = "termination_notice"
 
@@ -189,9 +190,15 @@ def _by_category(
 
 
 def _band(
-    event: NoticeIndemnityEvent, terms: NoticeTerms
+    event: NoticeIndemnityEvent,
+    terms: NoticeTerms,
+    cause: TerminationCause = TerminationCause.DISMISSAL,
 ) -> tuple[NoticeBand, int] | EventEffect:
     """Return the CCNL band of the worker and the months of service, or why not.
+
+    A death takes the band the CCNL sets for it (FISM art. 90: "una indennità
+    pari a due mensilità", for the levels whose notice is shorter), else that
+    of the dismissal (art. 2122 c.c.).
 
     Returns:
         The band and the months of service on the day of the act, or the
@@ -201,9 +208,10 @@ def _band(
     if missing is not None:
         return missing
     assert terms.rules is not None
+    own = any(cause in b.causes and terms.level in b.levels for b in terms.rules.bands)
     band, months = service_band(
         terms,
-        TerminationCause.DISMISSAL,
+        cause if own else TerminationCause.DISMISSAL,
         event.received_on,
         terms.ground,
         event.conventional_seniority_months,
@@ -280,7 +288,9 @@ def _employer_period(
     special = apprentice_end_period(event, terms, cause, ended)
     if special is not None:
         return special, "apprentice_end"
-    found = _band(event, terms)
+    found = _band(
+        event, terms, cause if cause is TerminationCause.DEATH else _DISMISSAL
+    )
     if isinstance(found, EventEffect):
         return found
     band, months = found

@@ -40,6 +40,14 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
     "NoticeIndemnityEvent.ended_by_employer": absence_is_fact(
         "the worker did not work the days left of the notice of a resignation"
     ),
+    "NoticeIndemnityEvent.hours_worked_last_year": requires_fact(
+        "termination_notice",
+        "event.hours_worked_last_year",
+        _REPORTED,
+        "a dismissed intermittent worker under a CCNL that measures his notice "
+        "on the hours of the last year (FISM): the notice indemnity has a "
+        "missing_fact hours_worked_last_year blocker",
+    ),
     "NoticeIndemnityEvent.maternity_leave_ended_on": absence_is_fact(
         "no maternity leave ended shortly before the dismissal"
     ),

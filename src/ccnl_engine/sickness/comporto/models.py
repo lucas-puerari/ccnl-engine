@@ -202,6 +202,10 @@ class ComportoWindow(ComportoBand):
             when an illness runs over it, its earlier days left in the arc
             before (maintainer decision of 2026-12-06, general criterion:
             worker-favourable reading; the texts are silent).
+        calendar_years: Whether the window is of whole calendar years, that of
+            the day the last (FISM art. 69 b: "nel periodo di 3 anni solari",
+            which its lett. a says an illness can straddle: "a cavallo di due
+            anni solari"), in place of the months ending on the day.
         cases_left_out: Whole cases left out of the sum, if any.
         exclusions: Days left out of the sum up to a maximum each
             (Igiene ambientale art. 43 B cc. 3-4), if any.
@@ -216,6 +220,7 @@ class ComportoWindow(ComportoBand):
     window_days: int | None = Field(default=None, ge=1)
     serious_window_months: int | None = Field(default=None, ge=1)
     anchored: bool = False
+    calendar_years: bool = False
     cases_left_out: ComportoCases | None = None
     exclusions: ComportoExclusions | None = None
     apprentice: ApprenticeWindow | None = None
@@ -231,8 +236,8 @@ class ComportoWindow(ComportoBand):
         Returns:
             For an anchored window with ``spans``, the first sick day of the
             arc that holds ``day``; else ``window_days - 1`` days before
-            ``day`` when the window counts days, else the start of the
-            ``window_months`` ending on it.
+            ``day`` when the window counts days, or 1 January of its first
+            calendar year, else the start of the ``window_months`` ending on it.
         """
         known = sorted(span for span in spans if span[0] <= day)
         if self.anchored and known:
@@ -241,6 +246,8 @@ class ComportoWindow(ComportoBand):
                 later = (max(start, end) for start, last in known if last >= end)
                 first = min(later, default=day)
             return first
+        if self.calendar_years:
+            return date(day.year + 1 - self.window_months // 12, 1, 1)
         if self.window_days is not None:
             return day - timedelta(days=self.window_days - 1)
         return window_start(day, 0, self.window_months)
