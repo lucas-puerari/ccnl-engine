@@ -19,14 +19,13 @@ from ccnl_engine.absence.month.room.services import (
     insured_in_room,
 )
 from ccnl_engine.absence.month.room.validators import check_days_held_once
-from ccnl_engine.absence.month.services import month_deductions
 from ccnl_engine.balance.cash.account.models import RegimeCapAccount
 from ccnl_engine.employment.context.models import EffectiveDateContext
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.allocation.rules import processing_order
 from ccnl_engine.event.allocation.stretch.services import (
     by_stretch,
-    changed_rest,
+    changed_absences,
     changed_room,
     on_its_days,
     stretch_issues,
@@ -168,11 +167,11 @@ def _run_handlers(
     hourly = base_ctx.hourly
     mixed = any(isinstance(e, (*PAID_SUSPENSIONS, SicknessEpisode)) for e in events)
     room = changed_room(events, base_ctx) if mixed else None
-    deductions = {} if mixed else month_deductions(events, hourly)
+    deductions = {} if mixed else changed_absences(events, base_ctx, None)
     for i, event, part in by_stretch(order, base_ctx, room):
         absence = isinstance(event, AbsenceEvent)
         if absence and room is not None:
-            deductions = changed_rest(events, base_ctx, room)
+            deductions = changed_absences(events, base_ctx, room)
         ctx = replace(
             base_ctx,
             evt_id=f"{tag}_evt{i}",

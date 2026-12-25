@@ -84,6 +84,8 @@ _FUNDS_PAID: Final = frozenset({
     "sanarti",
     "enfea_salute",
     "bilateralita_confapi",
+    "asim",
+    "onbsi",
 })
 
 #: Blockers of a worker eligible to the renewal regime: the increment paid
@@ -141,6 +143,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
         "chimica-farmaceutica-federchimica"
     ),
     "turismo-federalberghi": frozenset(),
+    "turismo-federalberghi-alberghi-minori": frozenset(),
     "industria-turistica-federturismo": frozenset(),
     "pubblici-esercizi-fipe-angem": frozenset(),
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva": frozenset(),
@@ -150,6 +153,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "studi-professionali-confprofessioni": frozenset(),
     "pulizia-artigianato-confartigianato": frozenset(),
     "informatica-pmi-unimatica": frozenset(),
+    "multiservizi-cooperative-confapi": frozenset(),
     "commercio-confcommercio": frozenset(),
     "cooperative-sociali": frozenset(),
     "logistica-trasporto-confetra": frozenset(),
@@ -178,11 +182,13 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "aziende-termali-federterme",
     "cooperative-sociali",
     "turismo-federalberghi",
+    "turismo-federalberghi-alberghi-minori",
     "industria-turistica-federturismo",
     "pubblici-esercizi-fipe-angem",
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "studi-professionali-confprofessioni",
     "pulizia-artigianato-confartigianato",
+    "multiservizi-cooperative-confapi",
 })
 #: Pilots whose middle level drops under Milan's threshold once the renewal
 #: increment is taxed at 5% and leaves the IRPEF base.

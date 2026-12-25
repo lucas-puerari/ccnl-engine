@@ -283,7 +283,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_a_strike_of_two_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_a_strike_of_some_hours[two]",
         "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[day]"
       ],
       "remediation": "Recheck art. 59 c. 4 (PDF p. 87)."
@@ -1776,7 +1776,7 @@
       "calculation": "strike_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_a_strike_of_two_hours"
+        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_a_strike_of_some_hours[two]"
       ],
       "remediation": "Recheck art. 57 c. 1 (PDF p. 84)."
     },

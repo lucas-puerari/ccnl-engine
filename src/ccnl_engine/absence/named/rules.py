@@ -1,4 +1,4 @@
-"""The unpaid leaves a CCNL keeps out of the seniority.
+"""The absences a CCNL names: paid in part, or out of the seniority.
 
 Autoscuole art. 23 F c. 3: "Durante tale periodo non decorrerà retribuzione,
 né si avrà decorrenza di anzianità di servizio per alcun istituto di legge e/o
@@ -12,9 +12,17 @@ from __future__ import annotations
 
 import calendar
 from dataclasses import replace
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.absence.paid import paid_share
+from ccnl_engine.absence.policies import (
+    FEATURE,
+    FIELD,
+    pay_divided,
+    stated_rules,
+)
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.errors import InvalidInputError
 
@@ -25,12 +33,15 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.event.types import WorkEvent
     from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "LEAVE_IN_SENIORITY",
     "leave_seniority_issue",
+    "paid_share_of",
     "suspending_leave",
     "tfr_goes_on",
+    "unpaid_part",
     "with_named_leaves",
 ]
 
@@ -125,3 +136,32 @@ def leave_seniority_issue(ctx: RunContext) -> CalculationIssue | None:
             blocks=False,
         )
     return None
+
+
+def paid_share_of(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
+    """Return the share of the pay of ``event`` the CCNL makes the employer pay.
+
+    Returns:
+        The share of its reason (``AbsenceRules.reasons``), zero for an
+        absence the CCNL does not pay; a share of some elements alone, as
+        the part of the whole pay the absence deducts.
+    """
+    rules, day = stated_rules(terms), event.event_date
+    paid = None if rules is None else paid_share(rules.reasons, event.reason, day)
+    if rules is None or paid is None:
+        return Decimal(0)
+    if paid.base is None:
+        return paid.share
+    part = terms.base(day, FIELD, FEATURE, paid.base)
+    return paid.share * part.monthly / pay_divided(event, terms, rules).monthly
+
+
+def unpaid_part(event: AbsenceEvent, terms: HourlyTerms, rate: Decimal) -> AbsenceEvent:
+    """Return ``event`` deducting ``rate`` less the share the CCNL pays.
+
+    Returns:
+        The event with its hourly deduction at ``rate`` times one less the
+        share of its reason (``AbsenceRules.reasons``), ``rate`` itself
+        for an absence the CCNL does not pay.
+    """
+    return replace(event, hourly_rate=rate * (1 - paid_share_of(event, terms)))

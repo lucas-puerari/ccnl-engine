@@ -75,6 +75,12 @@ _CASES = {
         "40.66 24.40",
         "0 0",
     ),
+    "turismo-federalberghi-alberghi-minori": (
+        _Work("turismo-federalberghi-alberghi-minori", "4"),
+        "81.00 48.60",
+        "40.51 24.31",
+        "0 0",
+    ),
     "industria-turistica-federturismo": (
         _Work(_FEDERTURISMO, "C1"),
         "86.68 52.01",
@@ -120,6 +126,17 @@ _CASES = {
         ),
         "156.52 93.91",
         "78.26 46.96",
+        "0 0",
+    ),
+    "multiservizi-cooperative-confapi-probation": (
+        _Work(
+            "multiservizi-cooperative-confapi",
+            "4",
+            period=_PROBATION,
+            category=WorkerCategory.IMPIEGATO,
+        ),
+        "95.44 57.26",
+        "47.72 28.63",
         "0 0",
     ),
 }

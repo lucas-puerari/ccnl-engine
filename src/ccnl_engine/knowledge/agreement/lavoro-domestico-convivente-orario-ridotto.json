@@ -1198,7 +1198,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "9531a651af72193b9fb9299077dab18849f7deb47cb60b2378a7e6a180e47552",
+    "source_hash": "849070745c45a50e14cc288ced847ea92795e914390f7dc8a7bc4f3cf9ab4835",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
@@ -1650,6 +1650,35 @@
           "review_id": "2026-12-23-ai-domestic-recheck"
         },
         "transformation": "The day off is 1/26 of the cash monthly pay. Board and lodging in kind are not cash the household paid, so the deduction leaves them out; art. 19 c. 6 (PDF p. 32), 'In caso di permesso non retribuito, non è dovuta l'indennità sostitutiva del vitto e dell'alloggio', takes 1/26 of their value off the TFR base of art. 41 c. 1 for each whole working day (AbsenceEvent.working_days). An absence of hours leaves them."
+      },
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-lavoro-domestico-2025-10-28",
+              "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+              "kind": "associazione",
+              "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+              "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+            },
+            "page": "56, 24, 31",
+            "section": "Chiarimento a verbale 1; art. 14 c. 2; art. 19 c. 5",
+            "quote": "Il calcolo della retribuzione giornaliera si ottiene determinan- do 1/26 della retribuzione mensile. Esempio: paga oraria per numero di ore lavorate nella settimana per 52:12:26=1/26 della retribuzione mensile."
+          },
+          "transformation": "The chiarimento works the day out of the hour: the hour is the monthly pay over the weekly hours x 52 / 12, 130 for 30 hours. An absence of hours, such as the unpaid leave of short duration of art. 19 c. 5 (PDF p. 31), deducts it for each hour: our reading, no clause prices it. Art. 14 c. 2 (PDF p. 24) pays table B 'qualunque sia l'orario di lavoro osservato nel limite massimo delle 30 ore settimanali': the 130 holds for fewer hours too, our reading, the one more favourable to the worker. The other one divides by the hours agreed: 9.53 an hour for 20 of them, over 86.67. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker. Level BS, 825.89 a month, April 2026: 6.35 for one hour, 19.06 for three; eight hours of one date stop at the 1/26, 31.77, not 50.82, the other reading.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:55:00Z",
+            "effective_from": "2025-11-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-lavoro-domestico-convivente-orario-ridotto-absence-hour"
+          }
+        }
       }
     },
     "leave_rules": {
@@ -3036,6 +3065,55 @@
           "The estimate of the INPS share is the same as here (one thirteenth, 26 days a month): 446.40 at 54 weekly hours, 330.67 at 40, 248.00 at 30. The reader calls it a hypothesis and not a rule.",
           "An injury: the same words, up to the end of the job protection; the part of INAIL is not quantified.",
           "One difference, settled on the text: the reader took board and lodging for 26 days a month (173.16). Its pages did not include art. 36 c. 3 (PDF p. 44), which sets 30: 'I valori mensili si ottengono moltiplicando per 30 quelli giornalieri', 199.80. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-lavoro-domestico-convivente-orario-ridotto-absence-hour",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What an unpaid absence of some hours deducts, read on the page of the signed text: the price of the hour, and whether a clause stops the hours of a date at the day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "One hour of absence, until now refused without AbsenceEvent.hourly_rate, deducts 1/130: 6.35 at level BS in April 2026.",
+          "Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-lavoro-domestico-convivente-orario-ridotto-absence-hour-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the price of an hour and of a day of unpaid absence by a separate model, on the page images alone, with open questions. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-lavoro-domestico-convivente-orario-ridotto-absence-hour"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "MATCH: from the chiarimento a verbale 1 (p. 56) the hour is the monthly pay over the weekly hours x 52 / 12: on 1,720.00 and 40 hours it finds 9.92 for one hour, 29.77 for three and 79.38 for eight, and 66.15 for the day.",
+          "MATCH: 30 weekly hours are 130 a month. For who agrees 20 of them the text does not settle the divisor: on 825.89 it finds 6.35 at the 130 and 9.53 at the 86.67, and says that the 130 takes less. Both are declared in the file.",
+          "DIFFERS, declared: it lists as possible the hour as an eighth of the 26th, 8.27 on 1,720.00, and says that no page prints it.",
+          "MATCH: no clause it read prices an unpaid absence of some hours, and none stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading."
         ]
       }
     ],

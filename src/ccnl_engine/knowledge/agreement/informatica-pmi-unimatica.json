@@ -20,6 +20,18 @@
     ],
     "sources": [
       {
+        "document_id": "unimatica-rinnovo-2025-cnel-216350",
+        "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+        "kind": "associazione",
+        "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+        "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d",
+        "published_on": "2025-04-14",
+        "pages": [
+          "11",
+          "12"
+        ]
+      },
+      {
         "document_id": "cdltorino-it-ccnl-informatica-piccola-industria-rettifica-tabelle-retributive",
         "title": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
         "kind": "tabella_retributiva",
@@ -3779,11 +3791,11 @@
     "version": "2026.2",
     "effective_from": "2025-01-01",
     "effective_until": null,
-    "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
+    "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
     "verification_status": "unverified",
-    "source_hash": "801ba31dbceae6d5df1984993ec6a83dfd23c4937a2dbe845e4b1a5febe00929",
+    "source_hash": "e1773deb4c44e59ebdc85a655dbad6075c15ec1f06948d6b4afd5aac8d55735e",
     "published_at": "2026-09-07",
-    "source_type": "commercial_secondary"
+    "source_type": "official_primary"
   },
   "work_rules": {
     "time_supplements": {
@@ -6652,7 +6664,7 @@
         "section": "CCNL 12 aprile 2006, art. 103 - Incidenza maggiorazioni turni sugli istituti contrattuali",
         "quote": "Le maggiorazioni per lavori a turno, salvo i casi in cui le stesse siano state corrisposte per prestazioni occasionali, verranno computate sui vari istituti contrattuali come segue: - 13ma mensilità o gratifica natalizia: in base alla media maturata nell'anno"
       },
-      "transformation": "The normal pay holds the average of the premiums the worker was paid for the shifts that are not occasional: PeriodFacts.shift_premium_average, a month. Eight night shifts of eight hours a month at level 5 with three increments are 191.36. The thirteenth holds 'la media maturata nell'anno', of which the run pays the twelfths. In the ferie taken the premiums are those of the shifts the worker would have done: the caller states their hours as ShiftWorkEvent, and so in a permit or a holiday of the week. The premium of the Sunday worked with a rest on another day is out ('non viene considerata agli effetti della retribuzione indiretta', art. 104). READING on the other institutes, the one more favourable to the worker: art. 104 names 'maggiorazioni per prestazioni non occasionali in turni di 8 ore consecutive' in the normale retribuzione 'ai fini del presente CCNL', and art. 103 has the premiums count 'sui vari istituti contrattuali' and says how in two of them, not that they are the only ones. So the average is in the sickness ('normale retribuzione giornaliera di fatto', overtime alone left out, art. 70 of the print, p. 114), the injury ('retribuzione giornaliera normale di fatto', art. 71, p. 115), the maternity ('retribuzione intera', art. 53), the notice (arts. 74 and 82), a holiday on a Sunday (arts. 67 and 76) and the leave left at the end; and in the TFR of the days away (art. 2120 c. 3 c.c.). On the other reading, the list closed, those eight shifts are 191.36 less in a whole month of sickness or injury and in a month of notice, and 7.36 less in a holiday on a Sunday.",
+      "transformation": "The normal pay holds the average of the premiums the worker was paid for the shifts that are not occasional: PeriodFacts.shift_premium_average, a month. Eight night shifts of eight hours a month at level 5 with three increments are 191.36. The thirteenth holds 'la media maturata nell'anno', of which the run pays the twelfths. In the ferie taken the premiums are those of the shifts the worker would have done: the caller states their hours as ShiftWorkEvent, and so in a permit or a holiday of the week. The premium of the Sunday worked with a rest on another day is out ('non viene considerata agli effetti della retribuzione indiretta', art. 104). READING on the other institutes, the one more favourable to the worker: art. 104 names 'maggiorazioni per prestazioni non occasionali in turni di 8 ore consecutive' in the normale retribuzione 'ai fini del presente CCNL', and art. 103 has the premiums count 'sui vari istituti contrattuali' and says how in two of them, not that they are the only ones. So the average is in the sickness ('normale retribuzione giornaliera di fatto', overtime alone left out, art. 70 of the print, p. 114), the injury ('retribuzione giornaliera normale di fatto', art. 71, p. 115), the maternity ('retribuzione intera', art. 53), the notice (arts. 74 and 82), a holiday on a Sunday (arts. 67 and 76) and the leave left at the end; and in the TFR of the days away (art. 2120 c. 3 c.c.). On the other reading, the list closed, those eight shifts are 191.36 less in a whole month of sickness, 185.48 less in the injury of 2 to 31 March 2026, 310.96 less in the notice of 45 days of an impiegato, its thirteenth included, 95.68 less in the half month of an operaio, and 7.36 less in a holiday on a Sunday.",
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-6",
