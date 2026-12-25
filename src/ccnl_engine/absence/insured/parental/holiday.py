@@ -99,7 +99,8 @@ def parental_holiday_extra(
         {}
         if top_up is None
         else {
-            day: top_up.due(rates[day] or Decimal(0), daily, pay) for day in topped_up
+            day: top_up.due(day, rates[day] or Decimal(0), daily, pay)
+            for day in topped_up
         }
     )
     extra = Decimal(0)

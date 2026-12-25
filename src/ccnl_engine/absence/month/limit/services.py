@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted, touched
-from ccnl_engine.absence.month.policies import day_quota, hours_left
+from ccnl_engine.absence.month.policies import day_quota, days_out, hours_left
 from ccnl_engine.absence.part_time.hours.rules import days_worked, own_week
 from ccnl_engine.absence.policies import day_base
 from ccnl_engine.types import present
@@ -119,4 +119,5 @@ def month_limit(
         per_day=rules.quota_per_absent_day,
         cap=cap,
         one=one,
+        out=days_out(terms, method),
     )

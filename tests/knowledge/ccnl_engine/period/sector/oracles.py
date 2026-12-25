@@ -189,6 +189,9 @@ class HealthFund:
 #: the flexible benefits of 250 EUR, made available by February in 2026
 #: (ipotesi 22 November 2025, p. 3).
 METASALUTE = HealthFund(Decimal(13), Decimal(250), 2)
+#: Hired in March 2026: the 250 comes in the month of the hiring, for who is
+#: "successivamente assunt[o] entro il 31 dicembre" (signed text, p. 143).
+_METASALUTE_FROM_MARCH = replace(METASALUTE, welfare_month=3)
 #: EBM Salute, 8 EUR a month from 2022 (accordo 4 June 2026, p. 22), and
 #: the welfare of art. 52, 200 EUR a year, made available by the end of
 #: February (ipotesi 26 May 2021; 250 by 1 June from 2028).
@@ -734,7 +737,11 @@ def _mid_month() -> tuple[Pay, ...]:
 
 
 MID_MONTH_YEAR = sector_year(
-    _mid_month(), _INDUSTRIA, _MID_MONTH_DAYS, terminated=True, health=METASALUTE
+    _mid_month(),
+    _INDUSTRIA,
+    _MID_MONTH_DAYS,
+    terminated=True,
+    health=_METASALUTE_FROM_MARCH,
 )
 
 
@@ -1768,8 +1775,9 @@ _AUTOSCUOLE_LEAVE = _cents(Decimal(11) * _autoscuole_pay(6) / 22) + _cents(
 
 def _autoscuole_june() -> tuple[Pay, ...]:
     pays = [_autoscuole_month(m) for m in range(1, 6)]
-    june = _autoscuole_month(6, _autoscuole_half() + _AUTOSCUOLE_LEAVE)
-    return (*pays, june, _autoscuole_fourteenth())
+    #: The 14th, due by 10 July (art. 19 c. 2), is settled with the last pay.
+    ratei = _autoscuole_half() + _autoscuole_half()
+    return (*pays, _autoscuole_month(6, ratei + _AUTOSCUOLE_LEAVE))
 
 
 AUTOSCUOLE_YEAR = sector_year(

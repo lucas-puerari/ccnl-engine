@@ -98,8 +98,8 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "employment.employment_period.recover_excess_ferie",
         _REPORTED,
         "ferie taken beyond the accrual under a CCNL that lets the employer "
-        "withhold them at the end (Autoscuole art. 22 c. 7): the run settles "
-        "no leave and has a missing_fact recover_excess_ferie blocker",
+        "withhold them at the end (Autoscuole art. 22 c. 7): the run leaves "
+        "the ferie out and has a missing_fact recover_excess_ferie blocker",
     ),
     "EmploymentPeriod.naspi_case": requires_fact(
         "naspi_dismissal",

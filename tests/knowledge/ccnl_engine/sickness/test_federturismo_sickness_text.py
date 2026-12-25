@@ -255,13 +255,13 @@ def test_the_180_days_are_of_the_calendar_year(
 
 
 def _extra_months(subsector: str, *events: SicknessEpisode) -> list[Decimal]:
-    """Return the 14th of July and the 13th of December, hired on 1 March 2026.
+    """Return the 14th of June and the 13th of December, hired on 1 March 2026.
 
     Returns:
         The gross of the two runs.
     """
     state, gross = PeriodState.zero(), []
-    steps = [("regular", m) for m in range(3, 7)] + [("fourteenth", 7)]
+    steps = [("regular", m) for m in range(3, 7)] + [("fourteenth", 6)]
     steps += [("regular", m) for m in range(7, 12)] + [("thirteenth", 12)]
     for kind, month in steps:
         result = run(

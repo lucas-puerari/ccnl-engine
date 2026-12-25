@@ -32,6 +32,7 @@ from ccnl_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
 )
+from ccnl_engine.extra_month.schedule.rules import check_accrual_month
 
 if TYPE_CHECKING:
     from datetime import date
@@ -63,8 +64,9 @@ def run_accrual(
     Raises:
         InvalidInputError: For an extra-month run, without its stated
             ``extra_month_accrual``, of an extra month the CCNL does not grant
-            in the year (a quattordicesima of Federmeccanica): nothing is
-            paid or recorded.
+            in the year (a quattordicesima of Federmeccanica), or of a month
+            that does not end the accrual of the clause: nothing is paid or
+            recorded.
     """
     run = request.run
     if run is None or run.run_kind not in {k.value for k in ExtraMonthKind}:
@@ -85,6 +87,7 @@ def run_accrual(
             "the extra_month_accrual of the request"
         )
         raise InvalidInputError(msg, field="run", feature="extra_month")
+    check_accrual_month(ccnl, kind, run.year, run.month, field="run")
     schedule = run_schedule(kind, run.month, max_fraction)
     windows = request.opening_state.accrual.extra_month_windows
     stated, unstated = window_days(windows)

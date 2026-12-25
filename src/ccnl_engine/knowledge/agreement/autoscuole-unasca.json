@@ -1614,6 +1614,56 @@
           "OPEN: art. 12 gives the hours 'in ragione d'anno' and says nothing of a month worked in part; the reader calls 2.67 hours for the hire of 10 June an assumption. The file applies the more than 15 days of the other yearly institutes, declared as our reading; in proportion to the days a hire on 10 June 2026 would have 21/30 of the month.",
           "OPEN: arts. 18, 19 and 22 speak of who starts or leaves, not of an absence: on that reading an absence that suspends the accrual would leave the hours whole."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-autoscuole-unasca-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 19 c. 2 - Quattordicesima mensilità, p. 20 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual",
+          "parameters.fourteenth_payment_day"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused.",
+          "Added the day of payment of the same clause, by 10 July: a year plan paid it in June."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-autoscuole-unasca-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the OCR text of p. 20 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual",
+          "parameters.fourteenth_payment_day"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-autoscuole-unasca-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "MATCH: the clause names the twelve months, 1 July to 30 June.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "MATCH: paid within the first ten days of July, on the pay in force on 30 June."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -1816,6 +1866,67 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         },
         "note": "Quote read by OCR of a scanned PDF."
+      }
+    },
+    "fourteenth_payment_day": {
+      "month": 7,
+      "day": 10,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "20",
+          "section": "Art. 19 c. 2 - Quattordicesima mensilità",
+          "quote": "La corresponsione della suddetta quattordicesima mensilità avverrà entro la prima decade di luglio nella misura della retribuzione globale risultante in vigore al 30 giugno."
+        },
+        "transformation": "Paid by 10 July, the last day of the first ten; the run keeps June as its competence.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2021-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-autoscuole-unasca-fourteenth-accrual"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "20",
+          "section": "Art. 19 c. 2 - Quattordicesima mensilità",
+          "quote": "La quattordicesima mensilità è riferita all'anno che precede la data di pagamento e quindi, precisamente, al periodo dal 1° luglio dell'anno precedente al 30 giugno dell'anno in corso."
+        },
+        "transformation": "The period the clause names.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2021-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-autoscuole-unasca-fourteenth-accrual"
+        }
       }
     },
     "health_funds": [
@@ -4583,7 +4694,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "2fd15bb8f178c0f0d690b448da2239d3e6cd1129fad53d052a5b5572ea1d6f73",
+    "source_hash": "ced7480652e9b8cd4e1bc6fdf6d5bbbdf163a614a8422453ebb56f875851b2d6",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -4699,7 +4810,8 @@
           "verified_at": "2026-12-23T02:00:02Z",
           "review_id": "2026-12-23-ai-autoscuole-sickness",
           "effective_from": "2023-02-28"
-        }
+        },
+        "note": "READING, vertical part time by the week (Employment.work_pattern): of the waiting days the CCNL does not pay whole only those agreed as days of work are taken off, at the quota of the CCNL, since a day without work due has no pay to lose. Three days a week, Monday to Wednesday, 24 hours of 40, level 1, ill from Thursday to Sunday after the days of whole pay: nothing off, against a loss of 34.74 on the days of the calendar. From the fourth day the indemnity stands on every day INPS counts, worked or not (circular INPS 182 of 4 August 1997, par. 1: a week with 'giornate di totale inattivita'' is 'equiparabile [...] al part time orizzontale'). OPEN: circular INPS 41 of 13 March 2006, par. 6-2, on the part time 'verticale e misto', pays 'in misura ridotta' an illness that starts in a pause; it does not name the week, nor the circular of 1997. Taken, the first: an illness that starts on a day off of the week has the whole rate; other reading, the lower rate of who is out of work."
       },
       "after_probation": true,
       "net_basis": true,

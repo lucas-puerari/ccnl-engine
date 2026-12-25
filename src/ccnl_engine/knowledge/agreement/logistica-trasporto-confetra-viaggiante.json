@@ -274,6 +274,36 @@
         }
       }
     },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "42",
+          "section": "Art. 19 c. 2 - Quattordicesima mensilità",
+          "quote": "La quattordicesima mensilità è riferita all'anno che precede la data di pagamento e quindi, precisamente, al periodo dall'1 luglio dell'anno precedente al 30 giugno dell'anno in corso."
+        },
+        "transformation": "The period the clause names.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-fourteenth-accrual"
+        }
+      }
+    },
     "seniority_increments": {
       "cadence_months": 24,
       "maximum_count": 5,
@@ -10850,7 +10880,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "03dd046a9372193594e6e7e7b42a588df7a5454c62e4d137ef7607cef655ab8f",
+    "source_hash": "be51015a88adaaed2af50f550cf15e200d11ca01574723938ef408fb6f77b420",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12834,7 +12864,7 @@
           "verified_by": "claude-opus-5-6"
         },
         "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. One unbroken sickness, its relapses included, counts months of the calendar from its first day (full_pay_months, treatment_months), and so do the 18 months of a serious illness: c. 12 prints months. Separate absences add up as c. 8 says, and their months are of 30 days, which the text does not say. The other reading, 30 days always, pays less: level C3, ill from 1 July 2026, a top-up of September of 523.69 instead of 576.07. C. 7 keeps the job in days; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13). Art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base and the shares of the elements of points 5 and 7 to 10 (second level, mensa, function allowance, EDR of 2011, EPA) stay with the worker: letter A has no clause that withholds them, and only letter B c. 8 withholds the ratei of an injury. C. 13 compares the treatment with the INPS indemnity 'nell'ambito dei singoli periodi di retribuzione mensile'. Two readings, which part only in the month in which the full pay becomes half pay. (1) The days in full and the days at half are each compared with their own indemnity: applied, the more favourable to the worker, as for the injury. (2) The whole month is one comparison, and the indemnity above the half takes off the top-up of the days in full. Level C3, up to five years of service, ill from 18 March 2026, in June (15 days in full, 15 at half): a top-up of 284.77 EUR on the first, 3.63 on the second. Art. 54 bis c. 4 (p. 66): from the fourth sickness of a calendar year that starts on the day before or after a non-working day, the first three days are paid at 75%, then 50%, 25% and nothing from the seventh (cumulation.short_absences). The measure needs a check with the unions in the company (c. 3), and covers the drivers, the staff who move the goods and the workshops (c. 1). It leaves out the hospital stays, the diseases of INPS circular 95/2016 and the first prognosis of at least 7 days. The caller states whether an event is out, for any of these reasons, with SicknessEpisode.short_absence_exempt: true where the company has made no check. Not stated, the event is paid whole with a missing-fact notice, only when three others of the year are not known to be out. No length sets an event apart (max_days is the whole year): the text looks at the first prognosis, not at the days in the end.",
-        "note": "Malattie particolarmente gravi (INPS circ. 95/2016): left out of the comporto count (c. 8: 'ad esclusione di quelli per malattie particolarmente gravi') and paid 'con la corresponsione dell'intera retribuzione globale mensile per 18 mesi' (c. 12): 540 days of 30-day months from the first day of the episode, stated by SicknessEpisode.serious_illness."
+        "note": "Malattie particolarmente gravi (INPS circ. 95/2016): left out of the comporto count (c. 8: 'ad esclusione di quelli per malattie particolarmente gravi') and paid 'con la corresponsione dell'intera retribuzione globale mensile per 18 mesi' (c. 12): 540 days of 30-day months from the first day of the episode, stated by SicknessEpisode.serious_illness. READING, vertical part time by the week (Employment.work_pattern): of the waiting days the CCNL does not pay whole only those agreed as days of work are taken off, at the quota of the CCNL, since a day without work due has no pay to lose. Three days a week, Monday to Wednesday, 23.40 hours of 39, level H1, fourth illness of the year, from Thursday to Sunday: nothing off, against a loss of 26.66 on the days of the calendar. From the fourth day the indemnity stands on every day INPS counts, worked or not (circular INPS 182 of 4 August 1997, par. 1: a week with 'giornate di totale inattivita'' is 'equiparabile [...] al part time orizzontale'). OPEN: circular INPS 41 of 13 March 2006, par. 6-2, on the part time 'verticale e misto', pays 'in misura ridotta' an illness that starts in a pause; it does not name the week, nor the circular of 1997. Taken, the first: an illness that starts on a day off of the week has the whole rate; other reading, the lower rate of who is out of work."
       },
       "net_basis": true,
       "counted_indemnity": "normal_pay"
@@ -16435,6 +16465,52 @@
           "Confirmed: the 4.5 days follow the absences without pay in proportion, with no threshold; on the working days April 2026 gives 0.196 days for the second half, 0.286 without five days, 0.357 without a strike day, nothing in a month without pay.",
           "OPEN: the clause names no divisor; on the calendar days the same cases give 0.188, 0.313 and 0.363 days. The text has no measure for an hour; the file takes its share.",
           "OPEN: the reader would give the drivers the 40 hours of art. 9 c. 14 too, with moderate confidence. Art. 9 is the working time 'per il personale non viaggiante' by its heading, which was not among the pages given; the file does not give them."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 19 c. 2 - Quattordicesima mensilità, p. 42 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-viaggiante-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the text layer of p. 42 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "MATCH: the clause names the twelve months, 1 July to 30 June.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
         ]
       }
     ],
