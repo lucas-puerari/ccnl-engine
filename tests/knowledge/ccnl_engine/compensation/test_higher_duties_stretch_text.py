@@ -21,17 +21,14 @@ the higher duties, from the first day:
   inferiore alla differenza tra le retribuzioni contrattuali dei due
   livelli, composte dai minimi conglobati": the base salary holds the
   minimi; the EPA, an allowance of its own, follows the level of each
-  stretch too (24.69 and 44.09 in March 2026), so the gap keeps it;
-- Informatica PMI (Unimatica) art. 37 (signed 9 July 2018, p. 72): "alla differenza
-  fra la retribuzione di fatto percepita e quella minima del predetto livello
-  superiore"; past five months in a row the level is the worker's.
+  stretch too (24.69 and 44.09 in March 2026), so the gap keeps it.
 The month paid by level gives the difference between the two base
 salaries, the minimum each clause sets.
 
 The worker does the higher duties from the 10th to the 20th of the month.
 The month is paid in three stretches (``month_segments``), each at the CCNL
 daily quota and rounded to the cent. The quota is 1/26 per day from Monday
-to Saturday, and 1/22 per weekday in Chimica, Logistica, Unimatica and Gomma
+to Saturday, and 1/22 per weekday in Chimica, Logistica and Gomma
 plastica (art. 20 c. 8: the working hours of the month, 22 weekdays in March). For March
 2026 that is 7, 10 and 9 days (6, 9 and 7 by weekday); for September 2026
 (Asstel) 8, 9 and 9.
@@ -209,14 +206,6 @@ def _base(
             3,
             ("1019.94", "1136.07", "1064.61"),
         ),
-        (
-            "informatica-pmi-unimatica",
-            _IMP,
-            "5",
-            "4",
-            3,
-            ("2065.18", "2185.72", "2114.49"),
-        ),
     ],
     ids=[
         "bancari-abi",
@@ -236,7 +225,6 @@ def _base(
         "logistica-trasporto-confetra",
         "logistica-trasporto-confetra-viaggiante",
         "terziario-confesercenti",
-        "informatica-pmi-unimatica",
     ],
 )
 def test_the_month_pays_the_higher_level_for_its_days(

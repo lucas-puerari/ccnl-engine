@@ -73,7 +73,7 @@ def test_leave_rules_without_ferie() -> None:
 @pytest.mark.parametrize(
     "flags",
     [
-        {"absences_by_day": True, "parental_by_day": True},
+        {"absences_by_day": True, "parental_leave_unserved": True},
         {"unpaid_days_unserved": True},
     ],
     ids=["by-day", "unserved"],
@@ -93,5 +93,5 @@ def test_a_justified_absence_matures_the_permits(flags: dict[str, bool]) -> None
             assert new == old
             continue
         assert new.absences_by_day is False
-        assert new.parental_by_day is False
+        assert new.parental_leave_unserved is False
         assert new.unpaid_days_unserved is False

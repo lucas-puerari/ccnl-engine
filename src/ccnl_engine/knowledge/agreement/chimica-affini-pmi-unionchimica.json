@@ -45,7 +45,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: split. base_salary = minimum contractual (minimo tabellare). Levels H, G, F, E carry fixed_allowances: H has indennità di funzione (IND_FUN, EUR 160.00); G, F, E have aggiunta personale (AGG_PERSONALE, EUR 25.82 / 15.49 / 5.16). All allowances are TFR-relevant and contribution-relevant (default)."
+        "text": "SALARY MODEL: base_salary is the minimo contrattuale. Level H has the indennità di funzione (IND_FUN, EUR 160.00), out of the TFR base (art. 63, closed list). Levels G, F and E have the elemento aggiuntivo ad personam (AGG_PERSONALE, EUR 25.82, 15.49 and 5.16) of the workers in service on 6 February 1987 alone, in the TFR base. Both bear contributions."
       },
       {
         "kind": "info",
@@ -113,6 +113,11 @@
         "kind": "info",
         "capability": "workplace_injury",
         "text": "WORK INJURY OF THE OTHER SECTORS: art. 44 writes the injury by sector and the file holds Chimica - Concia (p. 200). Plastica e Gomma sends to art. 45 too, but the hours and the daily pay of the file are those of Chimica - Concia; Ceramica (p. 202) pays the net pay for 3, 4 or 6 months by seniority, Vetro has its own months (pp. 203-204) and Abrasivi has art. 44 bis. The request accepts none of these sectors (EmployerProfile.subsector): a run that names one is refused, and a run without a sector is of Chimica - Concia."
+      },
+      {
+        "kind": "info",
+        "capability": "termination_tfr",
+        "text": "CONCIA: arts. 21 (ferie), 62 and 63 (TFR) send to allegato 10 of the CCNL of 5 October 2006, 'da riportare in sede di stampa del presente ccnl'. No text read prints it: the file gives the concia the rules of the Chimica."
       }
     ]
   },
@@ -533,6 +538,55 @@
           "The file had no injury rule: the run paid the waiting days at the 60% of the law and no top-up.",
           "Art. 44 writes the injury by sector. Chimica - Concia and Plastica e Gomma send to art. 45; Ceramica (p. 202) pays the net pay for 3, 4 or 6 months by seniority, Vetro has its own months (pp. 203-204) and Abrasivi art. 44 bis.",
           "The apprentices have their own clause (p. 23): the net pay of a worker of the same qualification who is no apprentice. It stays open in the census."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Pay clauses read on the page images: text of 2009, arts. 12, 21, 22, 24, 45 B, 46 and 63 (PDF pp. 149, 150, 156, 209, 218, 266); renewal of 26 July 2016, arts. 1, 4 and 21 (pp. 4, 7, 8); renewal of 5 December 2023, art. 46 (p. 12); renewal of 23 February 2026, arts. 45 and 46 (pp. 11, 12). Arts. 12, 24 and 33 (pp. 116, 160, 186) on the text of the scan.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.paternity",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_category",
+          "work_rules.supplement_tfr",
+          "levels.H.fixed_allowances",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplementary_excess",
+          "coverage.notes[0]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
+            "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf",
+            "sha256": "f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
+            "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13"
+          }
+        ],
+        "findings": [
+          "Art. 45 B: the sickness treatment is for the 'lavoratore non in prova'. The file paid it in the probation too: 634.76 too much on 7-18 September at level D, operaio.",
+          "Art. 46 B: the whole pay for the first five months of maternity was missing, 302.27 a month at level D.",
+          "Art. 46 B, renewal of 2023: one day of paternity leave after the ten of the law, paid by the employer from 1 January 2024, was refused.",
+          "Art. 21: the renewal of 2016 moves each band of the ferie by 12 months from 1 January 2017. The file kept 120 and 216 months.",
+          "Art. 21, nota a verbale: a day is a fifth of the average week, so 7.5 hours over 175. The ferie did not mature and those left at the end were not paid.",
+          "Art. 63: the closed list of the TFR base has neither the indennità di funzione nor overtime nor premiums. The file put the 160.00 of level H in it.",
+          "Art. 4, renewal of 2016: part-time supplementary hours at 16%, 50% past 30% of the year; elastic clauses at 10%, 20% on short notice. The engine refused them.",
+          "Reading declared, ferie of a month served in part: art. 21 is silent for the Chimica - Concia; a month of more than 15 days counts whole, as for the other sectors and for the tredicesima."
         ]
       }
     ]
@@ -2593,22 +2647,31 @@
               }
             ]
           },
+          "tfr_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "retribuzione-stipendio-ccnl-aspx-codicecateg-181",
-                "title": "retribuzione-stipendio-ccnl-aspx-codicecateg-181",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=181"
+                "document_id": "unionchimica-ccnl-testo-completo-2010",
+                "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
               },
-              "section": "Tabella retributiva"
+              "page": "156, 266",
+              "section": "Art. 22 - Trattamento economico, Chimica - Concia e Settori accorpati; art. 63",
+              "quote": "Con decorrenza dal 01.01.2007, ai lavoratori di cui al Gruppo 1 dell'art. 11 l'indennità di funzione è elevata ad € 160,00."
             },
+            "transformation": "Out of the TFR base: art. 63 (p. 266) lists the pay 'esclusivamente', with the minimo, the scatti, the 'elemento aggiuntivo ad personam di cui all'art. 22' and the aumenti di merito. Art. 22 sets the indennità di funzione apart from that element, and the list does not name it.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:00:00Z",
+              "effective_from": "2007-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
             }
           }
         }
@@ -2730,7 +2793,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "954fd96cfbcac27fa9fc301fde109f35cca525e16c962e82c5776faa6363bcba",
+    "source_hash": "9e49e81c03aea11d9ef6957e2c8c9fc11571d0d0db8314aea9ac37599a15e03e",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3090,6 +3153,226 @@
               "review_id": "2026-12-07-ai-unionchimica-completeness"
             },
             "transformation": "The hours of overtime are paid apart at the hourly quota of art. 24 plus the maggiorazione ('competono, per le ore di lavoro prestate e in aggiunta alla retribuzione mensile, le corrispondenti quote della retribuzione oraria debitamente maggiorate', p. 140); 'la maggiore assorbe la minore': one rate an hour, the tier read on the hours already worked in the week (OvertimeEvent.weekly_hours_before)."
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Part time: lavoro supplementare entro il 30% dell'orario annuo, 16%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-07-26",
+                "valid_until": null,
+                "value": "0.16"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-rinnovo-2016",
+                "title": "Rinnovo CCNL Unionchimica Confapi, 26 luglio 2016 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
+                "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3"
+              },
+              "page": "7",
+              "section": "Art. 4 - Lavoro a tempo parziale (normativa comune a tutti i settori), renewal of 26 July 2016",
+              "quote": "Le prestazioni supplementari, comprese nel limite quantitativo di cui al comma 9, saranno retribuite con la maggiorazione del 16% sulla retribuzione di cui all’art. 25 del presente CCNL, comprensiva dell’incidenza degli istituti retributivi contrattuali e di legge."
+            },
+            "transformation": "The hour plus 16% up to 30% of the part-time hours of the year; past them 50% (supplementary_excess). On the pay of art. 25 A, points 1-3 (minimo, scatti, aumenti di merito), over 175. The premium holds 'l'incidenza' on every institute of the law and of the contract, so no part of it enters the extra months, the ferie or the TFR. The renewals of 2019, 2023 and 2026 leave art. 4 unchanged.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:00:00Z",
+              "effective_from": "2016-07-26",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part time: ore spostate per clausola elastica, 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-07-26",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-rinnovo-2016",
+                "title": "Rinnovo CCNL Unionchimica Confapi, 26 luglio 2016 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
+                "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3"
+              },
+              "page": "7",
+              "section": "Art. 4 - Lavoro a tempo parziale (normativa comune a tutti i settori), renewal of 26 July 2016",
+              "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10% sulla retribuzione di cui all’art. 25 del presente CCNL, comprensiva dell’incidenza su tutti gli istituti contrattuali e di legge. La variazione in aumento della durata della prestazione, è possibile entro un tetto massimo del 30% della durata dell’orario di lavoro a tempo parziale riferita all’anno ed è retribuita con la maggiorazione del 10%"
+            },
+            "transformation": "The hours moved are already in the pay: the band pays the 10% alone. No premium on hours the worker asks for ('richieste dal lavoratore interessato per sua necessità'): state no event for them. On the pay of art. 25 A, points 1-3 (minimo, scatti, aumenti di merito), over 175. The premium holds 'l'incidenza' on every institute of the law and of the contract, so no part of it enters the extra months, the ferie or the TFR. The renewals of 2019, 2023 and 2026 leave art. 4 unchanged.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:00:00Z",
+              "effective_from": "2016-07-26",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE_BREVE",
+          "description": "Part time: ore spostate con meno di 5 giorni lavorativi di preavviso, 20%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-07-26",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione_breve_preavviso"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-rinnovo-2016",
+                "title": "Rinnovo CCNL Unionchimica Confapi, 26 luglio 2016 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
+                "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3"
+              },
+              "page": "7",
+              "section": "Art. 4 - Lavoro a tempo parziale (normativa comune a tutti i settori), renewal of 26 July 2016",
+              "quote": "In caso di preavviso inferiore le maggiorazioni di cui al comma precedente da corrispondere al lavoratore sono pari al 20% per le ore prestate nei giorni compresi tra il preavviso effettivamente dato e quello normale di 5 giorni lavorativi."
+            },
+            "transformation": "The hours moved, within the five working days of notice not given: the 20% alone, in place of the 10%. No premium on hours the worker asks for ('richieste dal lavoratore interessato per sua necessità'): state no event for them. On the pay of art. 25 A, points 1-3 (minimo, scatti, aumenti di merito), over 175. The premium holds 'l'incidenza' on every institute of the law and of the contract, so no part of it enters the extra months, the ferie or the TFR. The renewals of 2019, 2023 and 2026 leave art. 4 unchanged.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:00:00Z",
+              "effective_from": "2016-07-26",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Part time: ore in aumento per clausola elastica, 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-07-26",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-rinnovo-2016",
+                "title": "Rinnovo CCNL Unionchimica Confapi, 26 luglio 2016 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
+                "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3"
+              },
+              "page": "7",
+              "section": "Art. 4 - Lavoro a tempo parziale (normativa comune a tutti i settori), renewal of 26 July 2016",
+              "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10% sulla retribuzione di cui all’art. 25 del presente CCNL, comprensiva dell’incidenza su tutti gli istituti contrattuali e di legge. La variazione in aumento della durata della prestazione, è possibile entro un tetto massimo del 30% della durata dell’orario di lavoro a tempo parziale riferita all’anno ed è retribuita con la maggiorazione del 10%"
+            },
+            "transformation": "The hours added under the clause: the hour plus 10%. Their limit of 30% of the hours of the year is not checked. No premium on hours the worker asks for ('richieste dal lavoratore interessato per sua necessità'): state no event for them. On the pay of art. 25 A, points 1-3 (minimo, scatti, aumenti di merito), over 175. The premium holds 'l'incidenza' on every institute of the law and of the contract, so no part of it enters the extra months, the ferie or the TFR. The renewals of 2019, 2023 and 2026 leave art. 4 unchanged.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:00:00Z",
+              "effective_from": "2016-07-26",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO_BREVE",
+          "description": "Part time: ore in aumento con meno di 5 giorni lavorativi di preavviso, 20%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-07-26",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento_breve_preavviso"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-rinnovo-2016",
+                "title": "Rinnovo CCNL Unionchimica Confapi, 26 luglio 2016 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
+                "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3"
+              },
+              "page": "7",
+              "section": "Art. 4 - Lavoro a tempo parziale (normativa comune a tutti i settori), renewal of 26 July 2016",
+              "quote": "In caso di preavviso inferiore le maggiorazioni di cui al comma precedente da corrispondere al lavoratore sono pari al 20% per le ore prestate nei giorni compresi tra il preavviso effettivamente dato e quello normale di 5 giorni lavorativi."
+            },
+            "transformation": "The hours added within the five working days of notice not given: the hour plus 20%. No premium on hours the worker asks for ('richieste dal lavoratore interessato per sua necessità'): state no event for them. On the pay of art. 25 A, points 1-3 (minimo, scatti, aumenti di merito), over 175. The premium holds 'l'incidenza' on every institute of the law and of the contract, so no part of it enters the extra months, the ferie or the TFR. The renewals of 2019, 2023 and 2026 leave art. 4 unchanged.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:00:00Z",
+              "effective_from": "2016-07-26",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+            }
           }
         }
       ],
@@ -3482,6 +3765,44 @@
           },
           "transformation": "The aumenti di merito are an element of the retribuzione mensile of art. 24, so they enter the hour and its maggiorazioni (art. 17)."
         }
+      },
+      "supplementary_excess": {
+        "share": "0.30",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2016-07-26",
+              "valid_until": null,
+              "value": "0.50"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-rinnovo-2016",
+              "title": "Rinnovo CCNL Unionchimica Confapi, 26 luglio 2016 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
+              "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3"
+            },
+            "page": "7",
+            "section": "Art. 4 - Lavoro a tempo parziale (normativa comune a tutti i settori), renewal of 26 July 2016",
+            "quote": "Le prestazioni eccedenti il limite quantitativo di cui al precedente comma 9, saranno retribuite con una maggiorazione del 50% sulla retribuzione di cui all’art. 25 del presente CCNL, comprensiva dell’incidenza degli istituti retributivi contrattuali e di legge."
+          },
+          "transformation": "50% in place of 16% on the supplementary hours of the year past 30% of the part-time hours of the year (OvertimeEvent.supplementary_hours_before and agreed_annual_hours). On the pay of art. 25 A, points 1-3 (minimo, scatti, aumenti di merito), over 175. The premium holds 'l'incidenza' on every institute of the law and of the contract, so no part of it enters the extra months, the ferie or the TFR. The renewals of 2019, 2023 and 2026 leave art. 4 unchanged.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T12:00:00Z",
+            "effective_from": "2016-07-26",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T12:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+          }
+        }
       }
     },
     "absence_rules": {
@@ -3522,10 +3843,71 @@
           "annual_days": "20"
         },
         {
-          "service_months_min": 120,
+          "service_months_min": 132,
           "annual_days": "25"
         }
       ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-ccnl-testo-completo-2010",
+              "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+              "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+            },
+            "page": "149-151, 186",
+            "section": "Art. 21 - Ferie, Chimica - Concia e Settori accorpati; art. 33",
+            "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di riposo (ferie), con decorrenza degli elementi retributivi mensilmente percepiti in servizio, secondo i termini sotto indicati"
+          },
+          "transformation": "A twelfth of the days for each month. The part of art. 21 on the Chimica - Concia prints no rule for a year or a month served in part. Reading declared: a month of more than 15 days counts whole, as the other sectors of the same art. 21 say (p. 151, Plastica e Gomma: 'Le frazioni di mese superiori a 15 giorni saranno in ogni caso computate come mesi interi'; the same on pp. 152-155) and as art. 33 says of the tredicesima of the Chimica - Concia (p. 186).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T12:00:00Z",
+            "effective_from": "2009-12-17",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T12:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+          }
+        }
+      },
+      "termination": {
+        "ferie_divisor": "23.33333333",
+        "permits_hourly": true,
+        "ferie_in_tfr": false,
+        "permits_in_tfr": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-ccnl-testo-completo-2010",
+              "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+              "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+            },
+            "page": "150, 116, 160, 266",
+            "section": "Art. 21 - Ferie, Chimica - Concia e Settori accorpati, nota a verbale; arts. 12, 24 and 63",
+            "quote": "NOTA A VERBALE La settimana è pari all'orario medio settimanale. La giornata è pari ad un quinto dell'orario medio settimanale. Le giornate di ferie godute dai lavoratori, vengono detratte dal monte-ore ferie complessivamente spettante, in relazione al numero di ore che si sarebbero dovute prestare in tali giornate."
+          },
+          "transformation": "The ferie are an account of hours: a day is a fifth of the average week of 37 hours and 30 minutes (art. 12 A1 and A2, p. 116), 7.5 hours, and an hour is the monthly pay over 175 (art. 24, p. 160): 175 / 7.5 = 23.3333. Art. 24 also prints a daily pay of 1/25: it is the day of a week of six days, and five weekdays of it would pay four weeks 20/25 of a month, less than the hours owed. The nota a verbale of art. 21 is the special rule. The shift workers of art. 12 A3 (3x7 and 2x7) have a week of 40 hours, so a day of 8 hours, 21.875: the engine has one divisor and pays them 6.25% less, a known gap. 'Il pagamento della relativa indennità sostitutiva potrà avvenire solo in caso di risoluzione del rapporto di lavoro' (p. 150). Out of the TFR base: art. 63 (p. 266) lists the pay 'esclusivamente' and does not name it. No permit is encoded yet: an hour left would be paid over 175.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T12:00:00Z",
+            "effective_from": "2009-12-17",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T12:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+          }
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -3540,16 +3922,16 @@
           "section": "Art. 21 - Ferie, Chimica - Concia e settori accorpati",
           "quote": "A. fino a 10 anni: 4 settimane. B. da oltre 10 a 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 4 settimane + 3 giorni dal 1.1.1997. - lavoratori di cui gruppi 1), 2) e 3) dell'art. 11; 5 settimane; C. oltre i 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 5 settimane dal 1.1.1996. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti fino al 31.7.1990: 5 settimane + 2 giorni. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti dal 01.8.1990: 5 settimane."
         },
-        "transformation": "Groups 1), 2) and 3) of art. 11 (impiegati, quadri and intermedi; the TFR table of the 1982 law sets group 4 apart as the operai): 4 weeks up to ten years, 5 beyond; a week is five working days (p. 150: 'cinque giorni lavorativi fruiti come ferie equivalgono ad una settimana'), so 20 and 25 days, from 120 months of service. The 5 weeks + 2 days (27 days) of the workers hired up to 31 July 1990 are a hire cohort (work_rules.hire_cohorts). The bundle has no category for group 3 (qualifica speciale, levels C and D): the worker states impiegato and takes these rules, not those of the operai. The Concia note of the same article sends to allegato 10 of the CCNL of 5 October 2006, which was not read: its effect on these days is not known.",
+        "transformation": "Groups 1), 2) and 3) of art. 11 (impiegati, quadri and intermedi; the TFR table of the 1982 law sets group 4 apart as the operai): 4 weeks up to ten years, 5 beyond; a week is five working days (p. 150: 'cinque giorni lavorativi fruiti come ferie equivalgono ad una settimana'), so 20 and 25 days, from 132 months of service. The 5 weeks + 2 days (27 days) of the workers hired up to 31 July 1990 are a hire cohort (work_rules.hire_cohorts). The bundle has no category for group 3 (qualifica speciale, levels C and D): the worker states impiegato and takes these rules, not those of the operai. The Concia note of the same article sends to allegato 10 of the CCNL of 5 October 2006, which was not read: its effect on these days is not known. Renewal of 26 July 2016, art. 21 (PDF p. 8, page image, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf, sha256 7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3): 'Ferme restando le ferie aggiuntive maturate al 31/12/2016 in relazione all’anzianità di servizio, a far data dal 01/01/2017 ciascuna fascia di anzianità agli effetti della suddetta maturazione viene incrementata di mesi 12'. Eleven years, 132 months, in place of ten. Who had passed ten years on 31 December 2016 keeps the five weeks: with at least 19 years of service in 2026, that worker is past the new band too. The text on the days in force since 1997; the concia has an annex of its own (allegato 10 of the CCNL of 5 October 2006) that no text read prints.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-22T23:03:29Z",
-          "effective_from": "1997-01-01",
+          "extraction_timestamp": "2026-12-25T12:00:00Z",
+          "effective_from": "2017-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T23:03:29Z",
+          "verified_at": "2026-12-25T12:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-22-ai-chimica-pmi-categories"
+          "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
         }
       }
     },
@@ -3562,14 +3944,75 @@
             "annual_days": "20"
           },
           {
-            "service_months_min": 120,
+            "service_months_min": 132,
             "annual_days": "23"
           },
           {
-            "service_months_min": 216,
+            "service_months_min": 228,
             "annual_days": "25"
           }
         ],
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-ccnl-testo-completo-2010",
+                "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+              },
+              "page": "149-151, 186",
+              "section": "Art. 21 - Ferie, Chimica - Concia e Settori accorpati; art. 33",
+              "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di riposo (ferie), con decorrenza degli elementi retributivi mensilmente percepiti in servizio, secondo i termini sotto indicati"
+            },
+            "transformation": "A twelfth of the days for each month. The part of art. 21 on the Chimica - Concia prints no rule for a year or a month served in part. Reading declared: a month of more than 15 days counts whole, as the other sectors of the same art. 21 say (p. 151, Plastica e Gomma: 'Le frazioni di mese superiori a 15 giorni saranno in ogni caso computate come mesi interi'; the same on pp. 152-155) and as art. 33 says of the tredicesima of the Chimica - Concia (p. 186).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:00:00Z",
+              "effective_from": "2009-12-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+            }
+          }
+        },
+        "termination": {
+          "ferie_divisor": "23.33333333",
+          "permits_hourly": true,
+          "ferie_in_tfr": false,
+          "permits_in_tfr": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-ccnl-testo-completo-2010",
+                "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+              },
+              "page": "150, 116, 160, 266",
+              "section": "Art. 21 - Ferie, Chimica - Concia e Settori accorpati, nota a verbale; arts. 12, 24 and 63",
+              "quote": "NOTA A VERBALE La settimana è pari all'orario medio settimanale. La giornata è pari ad un quinto dell'orario medio settimanale. Le giornate di ferie godute dai lavoratori, vengono detratte dal monte-ore ferie complessivamente spettante, in relazione al numero di ore che si sarebbero dovute prestare in tali giornate."
+            },
+            "transformation": "The ferie are an account of hours: a day is a fifth of the average week of 37 hours and 30 minutes (art. 12 A1 and A2, p. 116), 7.5 hours, and an hour is the monthly pay over 175 (art. 24, p. 160): 175 / 7.5 = 23.3333. Art. 24 also prints a daily pay of 1/25: it is the day of a week of six days, and five weekdays of it would pay four weeks 20/25 of a month, less than the hours owed. The nota a verbale of art. 21 is the special rule. The shift workers of art. 12 A3 (3x7 and 2x7) have a week of 40 hours, so a day of 8 hours, 21.875: the engine has one divisor and pays them 6.25% less, a known gap. 'Il pagamento della relativa indennità sostitutiva potrà avvenire solo in caso di risoluzione del rapporto di lavoro' (p. 150). Out of the TFR base: art. 63 (p. 266) lists the pay 'esclusivamente' and does not name it. No permit is encoded yet: an hour left would be paid over 175.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T12:00:00Z",
+              "effective_from": "2009-12-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+            }
+          }
+        },
         "provenance": {
           "status": "verified",
           "location": {
@@ -3584,16 +4027,16 @@
             "section": "Art. 21 - Ferie, Chimica - Concia e settori accorpati",
             "quote": "A. fino a 10 anni: 4 settimane. B. da oltre 10 a 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 4 settimane + 3 giorni dal 1.1.1997. - lavoratori di cui gruppi 1), 2) e 3) dell'art. 11; 5 settimane; C. oltre i 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 5 settimane dal 1.1.1996. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti fino al 31.7.1990: 5 settimane + 2 giorni. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti dal 01.8.1990: 5 settimane."
           },
-          "transformation": "Group 4) of art. 11, the operai (the TFR table of the 1982 law sets them apart, group 3 being the intermedi): 4 weeks up to ten years, 4 weeks + 3 days beyond ten and up to 18, 5 weeks beyond 18; a week is five working days, so 20, 23 and 25 days, from 120 and 216 months of service.",
+          "transformation": "Group 4) of art. 11, the operai (the TFR table of the 1982 law sets them apart, group 3 being the intermedi): 4 weeks up to ten years, 4 weeks + 3 days beyond ten and up to 18, 5 weeks beyond 18; a week is five working days, so 20, 23 and 25 days, from 132 and 228 months of service. Renewal of 26 July 2016, art. 21 (PDF p. 8, page image, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf, sha256 7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3): 'Ferme restando le ferie aggiuntive maturate al 31/12/2016 in relazione all’anzianità di servizio, a far data dal 01/01/2017 ciascuna fascia di anzianità agli effetti della suddetta maturazione viene incrementata di mesi 12'. Each limit moves by 12 months: 132 months in place of 120 and 228 in place of 216. The other reading adds the 12 months to the length of each band, so the last limit moves by 24, to 240: the engine takes the first, the more favourable to the worker. The days matured by 31 December 2016 are kept: who had passed a limit then is past the new one in 2026. The text on the days in force since 1997; the concia has an annex of its own (allegato 10 of the CCNL of 5 October 2006) that no text read prints.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T15:00:00Z",
-            "effective_from": "1997-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-19T15:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T12:00:00Z",
+            "effective_from": "2017-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T12:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-19-ai-chimica-pmi-ferie"
+            "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
           }
         }
       }
@@ -3603,6 +4046,7 @@
       "full_pay_integration_rate": "1",
       "daily_divisor_method": "by_25",
       "excluded_treatment_days": true,
+      "after_probation": true,
       "cumulation": {
         "window_years": 3,
         "reduced_integration_rate": "0.5",
@@ -3667,14 +4111,14 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-22T21:40:00Z",
+          "extraction_timestamp": "2026-12-25T12:00:00Z",
           "effective_from": "2009-12-17",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T21:40:00Z",
+          "verified_at": "2026-12-25T12:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-22-ai-chimica-pmi-recheck"
+          "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
         },
-        "transformation": "Art. 45 A (PDF p. 208): the job is kept up to 215 working days up to 6 years of seniority, 260 above, summed over the last 1,095 days (bands of window_days 1095, counts in working days). B (p. 209): 'all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 85 giorni lavorativi per anzianità fino a 6 anni; [...] per i primi 85 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 110 giorni lavorativi per anzianità oltre 6 anni', counted over the same window (2/3 as 0.6667, the precision of the other CCNL files, rounded up). 'Non daranno corso al raggiungimento del periodo di comporto [...] le degenze ospedaliere debitamente certificate, per un periodo massimo complessivo di giorni 65 lavorativi', and past the comporto by those stays 'il trattamento economico per il periodo eccedente fino ad un massimo di giorni 65 lavorativi è pari al 50%': the stays leave the comporto count up to 65 working days, the pay count keeps them at the reduced 50%. A working day is a day of the worker's full-time week (Employment.full_time_week_days) that is no national holiday; an unstated week counts Mondays to Fridays (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). 'Oltre 6 anni' from 72 completed months (worker-favourable reading of the same date). Renewal of 5 December 2023 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf, sha256 f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c): 'vengono escluse dal computo del periodo di comporto le assenze per malattia effettuate per sottoporsi a terapie salvavita' (SicknessEpisode.excluded_comporto_days). The renewals of 2016, 2019 and 2023 keep these limits; the ipotesi of 23 February 2026 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf, sha256 eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b), in force from 1 January 2026 (art. 77, p. 17), lengthens them: 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto' (cumulation.disability, rate 0, Employment.roles certified_disability). The clause says 'giorni' beside limits in 'giorni lavorativi': the 90 are read as working days, the worker-favourable reading. Art. 45 states no daily quota. Art. 24 defines the daily pay for the whole contract, with no limit to its use: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25' (PDF p. 160): the sick or injured day is 1/25 of the monthly pay, Mondays to Saturdays (daily_divisor_method). The hours of the month of the same article are for the hours not worked; by them level C, injured 4-13 March 2026, would have 1,506.78 instead of 1,538.79. In a month partly employed the day is one of its working days, as its pay is."
+        "transformation": "Art. 45 A (PDF p. 208): the job is kept up to 215 working days up to 6 years of seniority, 260 above, summed over the last 1,095 days (bands of window_days 1095, counts in working days). B (p. 209): 'all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 85 giorni lavorativi per anzianità fino a 6 anni; [...] per i primi 85 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 110 giorni lavorativi per anzianità oltre 6 anni', counted over the same window (2/3 as 0.6667, the precision of the other CCNL files, rounded up). 'Non daranno corso al raggiungimento del periodo di comporto [...] le degenze ospedaliere debitamente certificate, per un periodo massimo complessivo di giorni 65 lavorativi', and past the comporto by those stays 'il trattamento economico per il periodo eccedente fino ad un massimo di giorni 65 lavorativi è pari al 50%': the stays leave the comporto count up to 65 working days, the pay count keeps them at the reduced 50%. A working day is a day of the worker's full-time week (Employment.full_time_week_days) that is no national holiday; an unstated week counts Mondays to Fridays (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). 'Oltre 6 anni' from 72 completed months (worker-favourable reading of the same date). Renewal of 5 December 2023 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf, sha256 f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c): 'vengono escluse dal computo del periodo di comporto le assenze per malattia effettuate per sottoporsi a terapie salvavita' (SicknessEpisode.excluded_comporto_days). The renewals of 2016, 2019 and 2023 keep these limits; the ipotesi of 23 February 2026 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf, sha256 eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b), in force from 1 January 2026 (art. 77, p. 17), lengthens them: 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto' (cumulation.disability, rate 0, Employment.roles certified_disability). The clause says 'giorni' beside limits in 'giorni lavorativi': the 90 are read as working days, the worker-favourable reading. Art. 45 states no daily quota. Art. 24 defines the daily pay for the whole contract, with no limit to its use: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25' (PDF p. 160): the sick or injured day is 1/25 of the monthly pay, Mondays to Saturdays (daily_divisor_method). The hours of the month of the same article are for the hours not worked; by them level C, injured 4-13 March 2026, would have 1,506.78 instead of 1,538.79. In a month partly employed the day is one of its working days, as its pay is. The treatment is for the 'lavoratore non in prova' (art. 45 B, p. 209): in the probation the worker has what INPS pays alone, an impiegato nothing (after_probation). An apprentice has it 'alle stesse condizioni' (renewal of 26 July 2016, p. 4)."
       }
     },
     "sunday_holidays": {
@@ -4263,6 +4707,97 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-chimica-affini-pmi-unionchimica-injury-top-up"
           }
+        }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "integration_months": 5,
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-accordo-rinnovo-2023",
+              "title": "Accordo di rinnovo CCNL Unionchimica Confapi, 5 dicembre 2023 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf",
+              "sha256": "f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c"
+            },
+            "page": "12",
+            "section": "Art. 46 B - Trattamento in caso di gravidanza e puerperio (normativa comune a tutti i settori)",
+            "quote": "L’azienda erogherà a tutte le lavoratrici interessate un’integrazione salariale, in aggiunta al trattamento previsto dalla legge, fino a raggiungere il 100% della normale retribuzione di fatto per i primi 5 mesi di assenza. La stessa integrazione sarà riconosciuta anche al padre lavoratore in caso di fruizione del congedo obbligatorio post partum ai sensi del art. 28 comma 1 D.lgs. n.151/2001."
+          },
+          "transformation": "Top-up of the INPS indemnity to the whole pay for five months of the calendar from the first day of the leave (integration_months 5). net_basis false: the clause measures the 'normale retribuzione di fatto' and does not say net. The text of 2009 (p. 218) and the renewal of 8 March 2019 (p. 14) have the same clause; the renewal of 23 February 2026 (p. 12) changes the parental leave alone. The average premium of a shift worker (art. 34, p. 187) is not in the pay yet.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T12:00:00Z",
+            "effective_from": "2009-12-17",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T12:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+          }
+        }
+      },
+      "paternity": {
+        "employer_days": 1,
+        "effective_from": "2024-01-01",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-accordo-rinnovo-2023",
+              "title": "Accordo di rinnovo CCNL Unionchimica Confapi, 5 dicembre 2023 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf",
+              "sha256": "f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c"
+            },
+            "page": "12",
+            "section": "Art. 46 B - Trattamento in caso di gravidanza e puerperio (normativa comune a tutti i settori)",
+            "quote": "Il congedo di paternità obbligatorio di cui all’art. 27 bis del D.lgs. n.151/2001, della durata dieci giorni lavorativi, è incrementato, a far data dal 1°gennaio 2024 di una giornata retribuita a carico azienda."
+          },
+          "transformation": "INPS pays the statutory days of the leave (ten, twenty for a multiple birth); the day after them is paid by the employer, for the days of leave from 1 January 2024. The same renewal strikes out the '2 giorni di permesso retribuito aggiuntivo' of the texts before.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T12:00:00Z",
+            "effective_from": "2024-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T12:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
+          }
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "excluded",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "unionchimica-ccnl-testo-completo-2010",
+            "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          },
+          "page": "266",
+          "section": "Art. 63 - Trattamento di fine rapporto, Chimica - Concia e settori accorpati",
+          "quote": "La retribuzione annua da prendere a base a partire dal 1° maggio 1994 è quella composta esclusivamente dai seguenti elementi: - minimo contrattuale - scatti di anzianità - \"elemento aggiuntivo ad personam\" di cui all'art. 22 - altri elementi retributivi aziendalmente definiti a livello collettivo - elementi suindicati corrisposti a titolo di tredicesima mensilità e di eventuali ulteriori mensilità corrisposte aziendalmente - aumenti di merito"
+        },
+        "transformation": "The list is closed ('esclusivamente') and names no overtime and no premium for night, holiday, Sunday or shift work: out, even when regular. The concia has an annex of its own (allegato 10 of the CCNL of 5 October 2006) that no text read prints.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T12:00:00Z",
+          "effective_from": "1994-05-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-chimica-pmi-signed-pay-clauses"
         }
       }
     }

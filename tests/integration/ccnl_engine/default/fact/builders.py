@@ -40,6 +40,8 @@ from ccnl_engine.events import (
     StandbyEvent,
     StandbyKind,
     TerminationTFREvent,
+    WeatherStopDay,
+    WeatherStopEvent,
 )
 from ccnl_engine.inputs import (
     CommissionFacts,
@@ -852,6 +854,27 @@ def _recall(military_pay: Decimal | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=(recall,)))
 
 
+def _weather_stop(on_site: Decimal | None) -> PeriodInput:
+    """Return a day of rain in March of an operaio of a building site.
+
+    Returns:
+        The March run; the rest of the pay the employer owes for the day
+        needs the hours on the site.
+    """
+    stop = WeatherStopEvent((WeatherStopDay(date(2026, 3, 3), Decimal(8), on_site),))
+    run = _march(PeriodState.zero())
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="edilizia-ance",
+        level_code="3",
+        category=WorkerCategory.OPERAIO,
+    )
+    facts = PeriodFacts(
+        events=(stop,), ordinary_hours_worked=ContributableHours(Decimal(168))
+    )
+    return replace(run, employment=employment, facts=facts)
+
+
 _FEBRUARY_PAY = InpsSicknessBase(Decimal("2158.26"), Decimal(0))
 _MATERNITY_END = date(2023, 1, 1)
 
@@ -1432,6 +1455,9 @@ def sickness_cases[C](
         ),
         "MilitaryRecallEvent.military_pay": (
             case(_recall(Decimal(1000)), _recall(None), "military_pay"),
+        ),
+        "WeatherStopDay.on_site": (
+            case(_weather_stop(Decimal(0)), _weather_stop(None), "on_site"),
         ),
         "ParentalLeaveEvent.parental_base_pay": (
             case(
