@@ -58,6 +58,7 @@ _PILOTS = (
     "metalmeccanico-confapi",
     "studi-professionali-confprofessioni",
     "industria-turistica-federturismo",
+    "pulizia-artigianato-confartigianato",
     "terziario-confesercenti",
     "lavoro-domestico-convivente",
     "lavoro-domestico-convivente-orario-ridotto",
@@ -97,6 +98,7 @@ _PROVIDED = {
     **{name: tuple(READER_OF) for name in _EXTRA if _CATERING in name},
     "industria-turistica-federturismo_ordinary_month": tuple(READER_OF),
     "industria-turistica-federturismo_ordinary_month_imprese_viaggi": tuple(READER_OF),
+    "pulizia-artigianato-confartigianato_ordinary_month": tuple(READER_OF),
     "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
     "autoscuole-unasca_ordinary_month_own_table": (
         "base_salary",

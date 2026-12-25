@@ -435,10 +435,39 @@ def summary(rows: dict[str, Row]) -> str:
         else "Employer cost has an independent comparison for every `production` CCNL.",
         "",
         *production_coverage(rows),
+        *_limits(),
         "",
         _END,
     ]
     return "\n".join(lines)
+
+
+def _limits() -> list[str]:
+    """Render what the outputs of the providers do not prove.
+
+    Returns:
+        One row per limit a valid packet declares, with the text that stands
+        for it; nothing when none does.
+    """
+    packets = (
+        json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted(PACKETS_DIR.glob("*.json"))
+    )
+    rows = [
+        f"| `{packet['inputs']['ccnl_id']}` | {limit['limit']} "
+        f"| {limit['text_evidence']} |"
+        for packet in packets
+        if not packet_errors(packet)
+        for limit in packet.get("limits", [])
+    ]
+    head = [
+        "",
+        "What the output of the provider does not prove, and the text that does:",
+        "",
+        "| CCNL | Not proved | Text evidence |",
+        "|---|---|---|",
+    ]
+    return [*head, *rows] if rows else []
 
 
 def _evidence(row: Row, output: str) -> str:

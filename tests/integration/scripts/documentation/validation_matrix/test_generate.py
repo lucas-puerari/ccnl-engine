@@ -24,6 +24,9 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
+_CRAFT = "pulizia-artigianato-confartigianato"
+
+
 def test_the_page_is_up_to_date() -> None:
     """The committed page is the one the data render."""
     assert main(["--check"]) == 0
@@ -256,6 +259,23 @@ def test_each_production_total_shows_its_strongest_proof() -> None:
     assert lines[-1] == (
         "Totals with an independent match: 2 of 8; net 1 of 1; employer cost 0 of 1."
     )
+
+
+def test_the_limits_of_a_provider_output_stand_beside_their_text(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Pulizia artigianato declares four; without any there is no table."""
+    head = "| CCNL | Not proved | Text evidence |"
+    lines = summary(matrix()).splitlines()
+
+    found = lines[lines.index(head) + 2 :]
+    listed = [x for x in found if x.startswith(f"| `{_CRAFT}` | seniority increments")]
+    assert len(listed) == 1
+    assert "one every 24 months" in listed[0]
+
+    rows = matrix()
+    monkeypatch.setattr(generate, "PACKETS_DIR", tmp_path)
+    assert head not in summary(rows)
 
 
 def test_an_explained_difference_is_no_independent_match() -> None:

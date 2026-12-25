@@ -1,0 +1,131 @@
+"""The choice of the payer and the pay a day of leave loses in each base."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from ccnl_engine.absence.insured.public.handlers import by_payer
+from ccnl_engine.absence.insured.public.rules import PublicPayer
+from ccnl_engine.event.handlers import EventEffect
+from ccnl_engine.events import (
+    AbsenceEvent,
+    DisabilityPermitEvent,
+    ExtraordinaryLeaveEvent,
+    GenderViolenceLeaveEvent,
+    HourlyParentalLeaveEvent,
+    LeaveHours,
+    MaternityLeaveEvent,
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
+    PaternityLeaveEvent,
+)
+from ccnl_engine.inputs import WorkerCategory
+from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+
+if TYPE_CHECKING:
+    from ccnl_engine.event.handlers import _EventHandlerCtx
+    from ccnl_engine.events import WorkEvent
+
+_WEEK = tuple(date(2026, 3, day) for day in range(2, 7))
+_BORN = date(2025, 6, 1)
+_TAKEN = ParentalLeaveTaken(0, 0, 0)
+
+_LEAVES: dict[str, WorkEvent] = {
+    "maternity": MaternityLeaveEvent(_WEEK[0], _WEEK[-1]),
+    "paternity": PaternityLeaveEvent(_WEEK),
+    "parental": ParentalLeaveEvent(_WEEK[0], _WEEK[-1], _BORN, _TAKEN),
+    "parental-by-the-hour": HourlyParentalLeaveEvent(
+        (LeaveHours(_WEEK[0], Decimal("3.6")),), _BORN, _TAKEN, Decimal("7.2")
+    ),
+    "violence": GenderViolenceLeaveEvent(days=_WEEK),
+    "permits": DisabilityPermitEvent(_WEEK[:3]),
+    "child-sickness": AbsenceEvent(
+        _WEEK[0],
+        Decimal(36),
+        end_date=_WEEK[-1],
+        working_days=5,
+        reason="child_sickness",
+    ),
+}
+
+
+@pytest.mark.parametrize(
+    ("terms", "handled_by"),
+    [
+        (None, "private"),
+        (SimpleNamespace(public=None), "private"),
+        (SimpleNamespace(public=PublicPayer()), "public"),
+    ],
+    ids=["no-terms", "private-employer", "administration"],
+)
+def test_the_employer_chooses_the_handler(
+    terms: SimpleNamespace | None, handled_by: str
+) -> None:
+    """INPS is the payer unless the run is of a public administration."""
+    effects = {"private": EventEffect(), "public": EventEffect()}
+    handle = by_payer(
+        lambda _event, _ctx: effects["private"],
+        lambda _event, _ctx, _terms, _payer: effects["public"],
+    )
+
+    found = handle(object(), cast("_EventHandlerCtx", SimpleNamespace(insured=terms)))
+
+    assert found is effects[handled_by]
+
+
+@pytest.mark.parametrize("event", _LEAVES.values(), ids=_LEAVES)
+def test_without_a_clause_nothing_is_posted(
+    event: WorkEvent, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The run is that of a month of work, and says the clause is not read."""
+
+    def unread(_payer: PublicPayer, _leave: str) -> None:
+        return None
+
+    monkeypatch.setattr(PublicPayer, "clause", unread)
+    result, worked = (
+        commercio_run(
+            *events,
+            ccnl_id="sanita-aran",
+            level_code="PROFESSIONISTI",
+            category=WorkerCategory.IMPIEGATO,
+            roles=frozenset({"infermiere"}),
+            month=3,
+        )
+        for events in ((event,), ())
+    )
+
+    (issue,) = (i for i in result.issues if i.code == "public_leave_clause_unread")
+    assert (issue.status.value, str(issue.cause)) == ("incomplete", "rule")
+    assert result.period_net == worked.period_net
+    assert len(result.pay_items) == len(worked.pay_items)
+
+
+def test_the_extraordinary_leave_asks_no_clause(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The law sets it: 478.78 for five days of a last pay of 2,298.21."""
+    monkeypatch.setattr(PublicPayer, "clause", lambda _payer, _leave: None)
+    leave = ExtraordinaryLeaveEvent(
+        _WEEK[0], _WEEK[-1], last_fixed_pay=Decimal("2298.21")
+    )
+
+    result = commercio_run(
+        leave,
+        ccnl_id="sanita-aran",
+        level_code="PROFESSIONISTI",
+        category=WorkerCategory.IMPIEGATO,
+        roles=frozenset({"infermiere"}),
+        month=3,
+    )
+
+    (own,) = (i for i in result.pay_items if i.kind == "absence_integration_item")
+    assert own.amount == Decimal("478.78")
+    (decision,) = (d for d in result.decisions if d.capability == "extraordinary_leave")
+    assert decision.reason_code == "public_employer_pays"
+    assert decision.inputs["figurative_pay"] == 0

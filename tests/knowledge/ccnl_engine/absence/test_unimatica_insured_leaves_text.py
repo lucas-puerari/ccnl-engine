@@ -20,13 +20,13 @@ Level 5, hired in 2020, 2,065.18 + 40.29 = 2,105.47 a month.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import MaternityLeaveEvent, WorkInjuryEvent
+from ccnl_engine.events import AbsenceEvent, MaternityLeaveEvent, WorkInjuryEvent
 from ccnl_engine.inputs import WeeklyHours, WorkerCategory
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 
@@ -76,3 +76,31 @@ def test_the_injury_has_the_whole_pay_from_the_day_after(
         "crnz": "291.53",
         "intg": "161.96",
     }
+
+
+@pytest.mark.parametrize(
+    ("absent", "expected"),
+    [
+        pytest.param(23, "2105.47", id="whole-month"),
+        pytest.param(22, "2008.29", id="one-day-worked"),
+        pytest.param(1, "97.18", id="one-day-absent"),
+    ],
+)
+def test_the_absences_take_no_more_than_the_month(absent: int, expected: str) -> None:
+    """July 2026 has 23 working days: 23 x 97.18 is over the monthly pay.
+
+    A day worked is paid 97.18, a day.
+    """
+    days = [date(2026, 7, 1) + timedelta(days=n) for n in range(31)]
+    working = [day for day in days if day.isoweekday() < 6]
+    result = commercio_run(
+        *(AbsenceEvent(d, hours=Decimal("7.8")) for d in working[:absent]),
+        month=7,
+        ccnl_id="informatica-pmi-unimatica",
+        level_code="5",
+        category=WorkerCategory.IMPIEGATO,
+        full_time_weekly_hours=WeeklyHours(Decimal(39)),
+    )
+    off = [i.amount for i in result.pay_items if "_evt" in i.item_id]
+
+    assert sum(off) == Decimal(expected)
