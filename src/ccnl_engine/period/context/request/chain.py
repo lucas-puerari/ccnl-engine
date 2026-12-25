@@ -18,7 +18,7 @@ from ccnl_engine.pension_fund.conversion.services import (
     kept_seniority_months,
     seniority_conversion,
 )
-from ccnl_engine.seniority.age.rules import months_from_age
+from ccnl_engine.seniority.age.rules import age_rule, months_from_age
 from ccnl_engine.seniority.credit import credited_increment_months
 from ccnl_engine.seniority.freeze.rules import (
     months_in_cohort,
@@ -109,7 +109,7 @@ def _category_chain(
         months = months_without_freeze(
             months_from_age(
                 months,
-                increments.counted_from_age,
+                age_rule(increments.counted_from_age, worker_category),
                 request.seniority.birth_date,
                 None if period is None else period.started_on,
                 contract.tctx.competence,

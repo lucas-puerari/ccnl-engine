@@ -507,7 +507,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/comunicazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "11a457a66dfa86835c455b722a3f158a2c34c18478d2a67e5b847eb51bb3251d",
+      "source_hash": "66a9653d3cf39bc0a132512d1c311c98114aef247c31788bc8960f7d700ead53",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/comunicazione-artigianato-confartigianato.json.gz"
