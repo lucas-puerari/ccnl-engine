@@ -386,13 +386,20 @@
             }
           ]
         }
+      },
+      {
+        "kind": "info",
+        "text": "REVIEWED READINGS: the clauses the independent reader finds silent or open are listed, with the amounts, in the findings marked OPEN of the review 2026-12-25-gpt-unionchimica-whole-recheck."
       }
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "confidence": "verified",
+    "readiness": "production",
     "verified_cases": 0,
+    "owner": "maintainer",
+    "review_due": "2027-05-01",
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-10-18-ai-tables",
@@ -1222,6 +1229,134 @@
           "Art. 22 of the text of 2009 (PDF p. 156): the element of 1983 of E, F and G. A search in the texts held and on the web found no signed text with its amount: the 5.16, 15.49 and 25.82 euro of a commercial web page are taken out of the pay and the run of who was in service before 6 February 1987 is not payable.",
           "Art. 12 A3 (p. 116) and the note to art. 21 (p. 150): a day of ferie of the shifts 3x7 and 2x7 is 8 hours, 21.875 days a month, not 7.5. Ten days left at level D: 1,036.34 euro in place of 971.57.",
           "The levels and their parametro are cited from the table of the renewal of 23 February 2026 (p. 18), no longer from a commercial web page; the notes on the divisor, the increments and the sectors are written again on the signed pages."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-unionchimica-whole-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading in four packets of 51 questions, on the absences, the hours, the pay with the end of the employment, and the groups, funds and dues, by a separate model that had neither the values nor the readings of the file. Three packets are images of the signed pages, with names and signatures cut away, the clauses beside them given as text; the fourth is the text of the scan. It was not given the pages of 2013 on the conto ore (pp. 5-6).",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "coverage.notes[0]",
+          "coverage.notes[13]",
+          "levels",
+          "levels.*.base_salary",
+          "levels.4.fixed_allowances.0",
+          "levels.5.fixed_allowances.0",
+          "levels.6.fixed_allowances.0",
+          "levels.A.fixed_allowances",
+          "levels.B.category",
+          "levels.B.fixed_allowances",
+          "levels.C.category",
+          "levels.C.fixed_allowances",
+          "levels.D.category",
+          "levels.D.fixed_allowances",
+          "levels.E.fixed_allowances",
+          "levels.F.fixed_allowances",
+          "levels.G.fixed_allowances",
+          "levels.H.fixed_allowances",
+          "levels.H.premium_hourly_divisor",
+          "levels[].provenance",
+          "meta.main_subsector",
+          "parameters.additional_months",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.hourly_divisor",
+          "parameters.seniority_increments",
+          "parameters.seniority_increments.apprentice_amount",
+          "work_rules.absence_rules",
+          "work_rules.hire_cohorts",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.parental",
+          "work_rules.insured_absence.paternity",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_category",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
+          "work_rules.regular_shift_premiums",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.cumulation",
+          "work_rules.sickness_rules.cumulation.fixed_term_comporto_share",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.sunday_holidays.divisor",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplementary_excess",
+          "work_rules.travel_allowance",
+          "work_rules.union_dues"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-07-ai-unionchimica-completeness",
+          "2026-12-11-ai-unionchimica-ad-personam",
+          "2026-12-16-ai-chimica-pmi-notice",
+          "2026-12-19-ai-unionchimica-daily-divisor",
+          "2026-12-19-ai-chimica-pmi-ferie",
+          "2026-12-19-ai-chimica-pmi-enfea",
+          "2026-12-19-ai-chimica-pmi-minimi-2026",
+          "2026-12-22-ai-chimica-pmi-recheck",
+          "2026-12-22-ai-chimica-pmi-categories",
+          "2026-12-23-ai-chimica-pmi-daily-quota",
+          "2026-12-23-ai-chimica-affini-pmi-unionchimica-injury-top-up",
+          "2026-12-25-ai-chimica-pmi-signed-pay-clauses",
+          "2026-12-25-ai-chimica-pmi-restart-parental",
+          "2026-12-25-ai-chimica-pmi-perequativo-cassa",
+          "2026-12-25-ai-chimica-pmi-scatti-fixed-term",
+          "2026-12-25-ai-chimica-pmi-hospital-stay",
+          "2026-12-25-ai-chimica-pmi-apprentice-injury",
+          "2026-12-25-ai-chimica-pmi-discontinuous",
+          "2026-12-25-ai-chimica-pmi-night-holiday-duties",
+          "2026-12-25-ai-chimica-pmi-levels-dues",
+          "2026-12-25-ai-chimica-pmi-apprentice-sickness",
+          "2026-12-25-ai-chimica-pmi-hours-leaves-end",
+          "2026-12-25-ai-chimica-pmi-comporto-and-shift-average",
+          "2026-12-25-ai-chimica-pmi-refused-cases"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1746",
+            "sha256": "63c7c1dc238597552bdbe3f2acdf63f63f70e4a4b7b67bdc7b96e919d45a3b3e"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
+            "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
+            "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf",
+            "sha256": "f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+            "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
+          },
+          {
+            "url": "https://www.fondapi.it/documenti/i-destinatari-e-i-contributi",
+            "sha256": "9ebe01690c2934a5d60a456bd9f82d8577046fff9225804d37697029c6e5cf27"
+          }
+        ],
+        "findings": [
+          "No pay error found. The same as the file: the minimi of the eight levels at the five dates, the increments, the percentages of the hours, nights, holidays and shifts, the part time, the ferie, the comporto of 215 and 260 working days, the bands of the sick pay, the notice by group, the travel table, the cash allowance, the perequativo, ENFEA, Fondapi and the TFR base. The line that cut the 25 euro of ENFEA for the apprentices is struck through in the renewal of 2019: the file pays them whole.",
+          "It confirms that no page prints annex 10 of the CCNL of 5 October 2006 (concia), the contingenza behind the 5% of the piecework and the amount of the element of 1983 of the levels E, F and G. The file pays none of the three as right.",
+          "OPEN, pay, level D of 2026 at 2,267.00: the perequativo of D, 149.00 a year from the table of 2017, as the signed table of 2019 has lost the row of D; the cash allowance and the indennità di funzione outside the TFR, 70.24 a year at D and 154.07 at H if they were inside; the notice indemnity inside the TFR, by art. 62 against the closed list of art. 63; the apprentice started at the lowest level the clause allows, two below; a promotion keeps the euro of the increments matured, some cents apart on the fraction.",
+          "OPEN, ferie and shifts: ten days left are 971.57 by the hours of the note to art. 21 and 906.80 by the 25th, and 1,036.34 for the shifts 3x7 and 2x7 on the 40 hours of art. 12 A3, where 'orario medio' may mean the hours net of the reductions; the average of the shift premiums (14%, 317.38 a month, on two day shifts and a night) in the notice and in the ferie and permits left at the end, which art. 34 does not name: the file takes the readings more favourable to the worker.",
+          "OPEN, hours: the 16% and the 10% of a part time hold their effect on the other institutes, and whether the ordinary pay of those hours enters them is not said; the 20% of a short notice in place of the 10%; the hour of a discontinuous worker over 175; a rest day of a shift worker that is a Sunday and a holiday; the higher duties paid in every assignment.",
+          "OPEN, absences: the pay of the sick, gross or net; what matures past the comporto; the day of the injury; months four and five of the violence leave, paid whole by the firm in the file (the reader prefers the firm too, and finds the amount unclear); the TFR past the comporto; the ten hours of 2026, not said to be paid; the study hours of a part-timer, not reduced."
         ]
       }
     ]
@@ -4175,7 +4310,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "f15145636b9bea3bc0b9d028247cdf9af2b7645cc12f370d72f5625f9660a689",
+    "source_hash": "302b2ab28ddbb1df8fb131078f8bd811b0bcb6a04cb025642e1be5382219b737",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
