@@ -1,4 +1,4 @@
-"""Pay items of the TFR: accrued, paid at the end or in advance."""
+"""Pay items of the end of the employment: the TFR and what is beside it."""
 
 from __future__ import annotations
 
@@ -6,7 +6,18 @@ from typing import Literal
 
 from ccnl_engine.pay_item.base.models import PayItemBase
 
-__all__ = ["TfrAccrualItem", "TfrAdvanceItem", "TfrSettlementItem"]
+__all__ = [
+    "OwnershipChangeItem",
+    "TfrAccrualItem",
+    "TfrAdvanceItem",
+    "TfrSettlementItem",
+]
+
+
+class OwnershipChangeItem(PayItemBase):
+    """What who leaves without notice after a change of ownership is paid."""
+
+    kind: Literal["ownership_change_indemnity_item"] = "ownership_change_indemnity_item"
 
 
 class TfrAccrualItem(PayItemBase):

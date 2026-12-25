@@ -162,7 +162,7 @@ does not report its gap as well.
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->9865<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->9867<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -291,7 +291,7 @@ blocks the runs after it and the conguaglio of its year
 ## Model limitations
 
 A known simplification of the model is data, not a comment. The registry has
-<!-- trust:limitations-total -->215<!-- /trust:limitations-total --> `ModelLimitation`
+<!-- trust:limitations-total -->216<!-- /trust:limitations-total --> `ModelLimitation`
 entries: one per `simplification` note of a CCNL file that can move an
 amount, and <!-- trust:limitations-engine -->36<!-- /trust:limitations-engine -->
 engine limitations of code paths several CCNLs share
@@ -308,12 +308,12 @@ limits, the `rulesets` and dates it affects, a `monetary_impact` (`yes`,
 `no`, `unknown`), a `status` (`open`, `resolved`), its `source` and a
 `remediation`.
 
-The <!-- trust:simplification-notes -->228<!-- /trust:simplification-notes -->
+The <!-- trust:simplification-notes -->230<!-- /trust:simplification-notes -->
 simplification notes of the bundle each state their impact on what the engine
 computes from the bundle:
-<!-- trust:simplification-yes -->120<!-- /trust:simplification-yes --> `yes`,
-<!-- trust:simplification-unknown -->59<!-- /trust:simplification-unknown --> `unknown`
-and <!-- trust:simplification-no -->49<!-- /trust:simplification-no --> `no` (the
+<!-- trust:simplification-yes -->119<!-- /trust:simplification-yes --> `yes`,
+<!-- trust:simplification-unknown -->61<!-- /trust:simplification-unknown --> `unknown`
+and <!-- trust:simplification-no -->50<!-- /trust:simplification-no --> `no` (the
 engine refuses the case, or takes the value from the caller). A file whose
 note can move an amount without declaring a limitation does not load, so the
 bundle build fails on an unmapped note.

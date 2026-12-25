@@ -139,10 +139,16 @@ class SicknessEpisode:
         during_notice: Whether the illness started while the worker worked the
             notice of the end of the employment; ``None`` when not stated.
             Read only by a CCNL that pays it apart (Unimatica-Confapi).
+        in_wage_guarantee: Whether a cassa integrazione reduces the hours of the
+            department on the sick days, read by a CCNL that then owes a share
+            of its sick pay (Unionchimica art. 45 B: 80%), an error for
+            another.  ``None`` pays the ordinary sick pay, with a notice where
+            the CCNL has the clause.  Not for a suspension at zero hours, as
+            above.
 
     Raises:
         InvalidInputError: When the identifier is blank, a day is not a
-            date, ``short_absence_exempt`` is not a bool,
+            date, ``short_absence_exempt`` or ``in_wage_guarantee`` is not a bool,
             ``prior_worked_days`` is not an int in [0, 366], ``inps_base``
             is not an :class:`InpsSicknessBase` or a
             :class:`SpettacoloSicknessBase`, ``agricultural_days`` is not an
@@ -179,6 +185,7 @@ class SicknessEpisode:
     checked_until: date | None = None
     wage_guarantee_net: Decimal | None = None
     during_notice: bool | None = None
+    in_wage_guarantee: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         validate_episode(self)

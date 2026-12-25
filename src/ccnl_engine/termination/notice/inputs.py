@@ -61,12 +61,15 @@ class NoticeIndemnityEvent:
             the worker's request: the days left are then the employer's debt
             (Commercio art. 256, Turismo art. 189 c. 2); ``None`` reads the
             days left as not worked by the worker.
+        ownership_changed_on: Legal day the firm changed owner, for a CCNL
+            that pays who resigns without notice soon after it (Unionchimica
+            art. 49: the quadri, within 90 days); ``None`` for no change.
 
     Raises:
         InvalidInputError: When a day is not a date,
             ``withheld_from_worker`` or ``ended_by_employer`` is neither a
-            bool nor ``None``, both are ``True`` or the months are not a
-            whole number from 0.
+            bool nor ``None``, both are ``True``, the months are not a
+            whole number from 0 or the change of owner follows the act.
     """
 
     received_on: date
@@ -74,6 +77,7 @@ class NoticeIndemnityEvent:
     maternity_leave_ended_on: date | None = None
     conventional_seniority_months: int | None = None
     ended_by_employer: bool | None = None
+    ownership_changed_on: date | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(
@@ -113,6 +117,13 @@ class NoticeIndemnityEvent:
                 feature=_NOTICE,
                 minimum=0,
             )
+        changed = self.ownership_changed_on
+        if changed is not None:
+            field = "NoticeIndemnityEvent.ownership_changed_on"
+            require_date(changed, field, feature=_NOTICE)
+            if changed > self.received_on:
+                msg = f"{field} must not follow received_on"
+                raise InvalidInputError(msg, field=field, feature=_NOTICE)
 
     @property
     def event_date(self) -> date:

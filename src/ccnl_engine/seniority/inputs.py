@@ -84,14 +84,18 @@ class SeniorityFact:
             followed by continued employment, separate from ``months``.
             Zero confirms no preceding apprenticeship; ``None`` leaves the
             duration unknown when a CCNL requires a fractional credit.
+        operaio_months: Completed months of ``months`` served as an operaio
+            before the passage to impiegato, read by a CCNL whose ferie count
+            them in part (Chimica PMI art. 9); 0 for none, for a passage
+            straight to quadro too.
 
     Raises:
         InvalidInputError: When ``months`` is not a non-negative int,
             ``as_of`` is not a date, ``source`` names no source,
             ``earned`` is not :class:`EarnedIncrements`, ``promotion``
             is not :class:`SeniorityPromotion`, ``birth_date`` is not a
-            date, ``career_months`` or ``apprenticeship_months`` is not a
-            non-negative int.
+            date, ``career_months``, ``apprenticeship_months`` or
+            ``operaio_months`` is not a non-negative int.
     """
 
     months: int
@@ -102,6 +106,7 @@ class SeniorityFact:
     birth_date: date | None = None
     career_months: int | None = None
     apprenticeship_months: int | None = None
+    operaio_months: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_int(self.months, "SeniorityFact.months", feature=FEATURE, minimum=0)
@@ -120,20 +125,14 @@ class SeniorityFact:
         require_date(
             self.birth_date, "SeniorityFact.birth_date", feature=FEATURE, optional=True
         )
-        require_int(
-            self.career_months,
-            "SeniorityFact.career_months",
-            feature=FEATURE,
-            minimum=0,
-            optional=True,
-        )
-        require_int(
-            self.apprenticeship_months,
-            "SeniorityFact.apprenticeship_months",
-            feature=FEATURE,
-            minimum=0,
-            optional=True,
-        )
+        for name in ("career_months", "apprenticeship_months", "operaio_months"):
+            require_int(
+                getattr(self, name),
+                f"SeniorityFact.{name}",
+                feature=FEATURE,
+                minimum=0,
+                optional=True,
+            )
         require_instance(
             self.promotion,
             SeniorityPromotion,

@@ -336,7 +336,12 @@ reported (`notice_worker_debt_residual`); when the employer ended the notice of
 the resignation early by its own choice
 (`NoticeIndemnityEvent.ended_by_employer`), the worker owes nothing and the
 employer owes the days left where the CCNL says so (`early_end_indemnity`;
-Commercio art. 256), else the run raises `notice_early_end_rule_missing`; a
+Commercio art. 256), else the run raises `notice_early_end_rule_missing`; who
+resigns without notice soon after the firm changed owner
+(`NoticeIndemnityEvent.ownership_changed_on`) owes nothing and is paid a part of
+the indemnity of a dismissal where the CCNL says so (`ownership_change`;
+Unionchimica art. 49: a third to the quadri, within 90 days), taxed apart and
+out of the INPS and TFR bases; a
 resignation's resignation band needs the
 same facts as a dismissal (a CCNL notice, the service, the role when a band
 of the level is for roles), else the issue of the missing fact and no debt

@@ -29,6 +29,7 @@ from ccnl_engine.leave.accrual.credit.rules import month_credit, paid_month_cred
 from ccnl_engine.leave.accrual.models import MonthService
 from ccnl_engine.leave.accrual.ramp import ramp_factor
 from ccnl_engine.leave.permit.seniority.rules import seniority_hours
+from ccnl_engine.leave.qualification.rules import ferie_months
 from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
@@ -111,7 +112,7 @@ def _ferie(
         accrual.month_credit, facts.employment or facts.service, facts.service, before
     )
     day = facts.last_day
-    days = rules.annual_days(facts.seniority_months, day, facts.roles)
+    days = rules.annual_days(ferie_months(rules, facts), day, facts.roles)
     known = facts.seniority_months is not None or not rules.days_depend_on_seniority(
         day
     )

@@ -32,7 +32,9 @@ def _ctx(
     work = (
         None
         if sections is None
-        else SimpleNamespace(subsector_rules=sections, travel_allowance=None)
+        else SimpleNamespace(
+            subsector_rules=sections, travel_allowance=None, time_supplements=None
+        )
     )
     ccnl = SimpleNamespace(work_rules=work, parameters=SimpleNamespace(health_funds=()))
     return cast(

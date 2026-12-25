@@ -22,6 +22,7 @@ from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.employment.period.causes import TerminationCause
 from ccnl_engine.termination.notice.absences import notice_absences, open_absences
+from ccnl_engine.termination.notice.apprentice.rules import apprentice_notice
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
 from ccnl_engine.termination.notice.fixed_term.rules import closure_covered
 from ccnl_engine.termination.notice.period.rules import period_terms
@@ -231,6 +232,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     work = ccnl.work_rules
     rules = _seasonal(ctx, None if work is None else work.notice)
     rules = housed_notice(rules, request.service_lodging)
+    rules = apprentice_notice(rules, request.contract_type)
     resigned = _fixed_term_resigned(ctx, rules)
     chain = ctx.month_chains.closing
     board = free_board_value(request.events, HourlyTerms(ccnl=ccnl, pay_chain=chain))

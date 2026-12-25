@@ -8,6 +8,7 @@ from ccnl_engine.default.models import FactEnforcement, absence_is_fact, require
 from ccnl_engine.default.request.apprentice_policies import APPRENTICE_DEFAULTS
 from ccnl_engine.default.request.period_facts import PERIOD_FACT_DEFAULTS
 from ccnl_engine.default.request.role_policies import ROLE_DEFAULTS
+from ccnl_engine.default.request.seniority.policies import SENIORITY_DEFAULTS
 from ccnl_engine.default.request.week.policies import WEEK_DEFAULTS
 
 if TYPE_CHECKING:
@@ -182,22 +183,7 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "asked within the six months of D.Lgs. 104/2022 art. 7), and so is "
         "a work injury (injury_probation_unknown)",
     ),
-    "SeniorityFact.career_months": requires_fact(
-        "base_salary",
-        "seniority.career_months",
-        _PENDING,
-        "the service months stand for the career of a career-gated allowance "
-        "or loyalty award",
-    ),
-    "SeniorityFact.apprenticeship_months": requires_fact(
-        "seniority",
-        "seniority.apprenticeship_months",
-        _REPORTED,
-        "unknown past apprenticeship duration: a CCNL that credits a share "
-        "towards increments shows the service alone, a lower bound, with a "
-        "notice naming apprenticeship_months that does not block; zero "
-        "confirms no preceding apprenticeship",
-    ),
+    **SENIORITY_DEFAULTS,
     "Employment.level_started_on": requires_fact(
         "base_salary",
         "employment.level_started_on",

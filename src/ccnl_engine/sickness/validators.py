@@ -86,7 +86,7 @@ def validate_episode(episode: SicknessEpisode) -> None:
         minimum=Decimal(0),
         optional=True,
     )
-    for name in ("short_absence_exempt", "during_notice"):
+    for name in ("short_absence_exempt", "during_notice", "in_wage_guarantee"):
         if getattr(episode, name) is not None:
             require_bool(getattr(episode, name), f"{_OWNER}.{name}", feature=_FEATURE)
     require_int(

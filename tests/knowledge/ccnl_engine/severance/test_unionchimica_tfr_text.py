@@ -16,6 +16,10 @@ the tredicesima, without the 19.08, 3,329, 16.65; 2,421.92 is 2,422, 12.11.
   16.65 = 218.05.
 - Level D, 2,267.00, ten hours of overtime at 10%, 142.50: 2,267.00 / 13.5 =
   167.93, less 12.11 = 155.82.
+- The same month with 40 hours of night turn, five nights: 40 x 12.9543 x 0.34 + 5 x 6
+  = 206.18, of which the 30.00 "non ha riflesso alcuno su altri istituti [...] ivi
+  compreso [...] la sua esclusione dal trattamento di fine rapporto" (art. 17, p.
+  140).  2,485.60 is 2,486, 12.43: 167.93 less 12.43 = 155.50.
 """
 
 from __future__ import annotations
@@ -26,7 +30,7 @@ from functools import partial
 
 import pytest
 
-from ccnl_engine.events import OvertimeEvent
+from ccnl_engine.events import OvertimeEvent, ShiftKind, ShiftWorkEvent
 from ccnl_engine.inputs import WorkerCategory
 from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
 from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
@@ -57,3 +61,14 @@ def test_overtime_is_out() -> None:
 
     assert paid(month, "_evt0") == Decimal("142.50")
     assert paid(month, "tfr_2026-09-regular") == Decimal("155.82")
+
+
+def test_the_night_turn_is_out() -> None:
+    """The 34% and the 6.00 a night are paid, the TFR is that of the month."""
+    nights = ShiftWorkEvent(
+        date(2026, 9, 8), hours=Decimal(40), kind=ShiftKind.NIGHT, shifts=5
+    )
+    month = run(9, nights, level="D", roles=frozenset())
+
+    assert paid(month, "_evt0") == Decimal("206.18")
+    assert paid(month, "tfr_2026-09-regular") == Decimal("155.50")

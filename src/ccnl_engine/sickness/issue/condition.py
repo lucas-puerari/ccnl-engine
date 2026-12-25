@@ -19,6 +19,7 @@ __all__ = [
     "PROBATION_EXTENSION",
     "PROBATION_UNKNOWN",
     "SERVICE_UNKNOWN",
+    "WAGE_GUARANTEE",
     "condition_issues",
 ]
 
@@ -29,6 +30,8 @@ PROBATION_UNKNOWN = "sickness_probation_unknown"
 PROBATION_EXTENSION = "sickness_probation_extension_unknown"
 #: The CCNL pays after some months of service and the hire is not stated.
 SERVICE_UNKNOWN = "sickness_service_unknown"
+#: The CCNL owes less in a cassa integrazione and the episode does not say.
+WAGE_GUARANTEE = "sickness_wage_guarantee_not_stated"
 #: Days on which the CCNL pays nothing, whatever the facts.
 _NO_CCNL_PAY = frozenset({SickDayKind.BEYOND_COMPORTO, SickDayKind.FIXED_TERM_LIMIT})
 
@@ -44,7 +47,8 @@ def condition_issues(
         pays them apart, unless the probation covers the episode; the end of
         the probation of a CCNL that pays after it, when the CCNL pays the
         episode something and the probation can still last; the hire, for one
-        that pays after some months of service.
+        that pays after some months of service.  A notice where the CCNL owes a
+        share of its pay in a cassa integrazione not stated.
     """
     rules = terms.rules
     open_days = [s for s in segments if s.kind not in _NO_CCNL_PAY]
@@ -90,7 +94,35 @@ def condition_issues(
         and (paid or stays_unknown)
     ):
         issues.extend(_probation(episode, terms, rules.worker, name))
+    issues.extend(_wage_guarantee(episode, terms, name))
     return tuple(issues)
+
+
+def _wage_guarantee(
+    episode: SicknessEpisode, terms: SicknessTerms, name: str
+) -> tuple[CalculationIssue, ...]:
+    """Return the notice of a cassa integrazione the episode does not state.
+
+    Returns:
+        A notice under a CCNL that then owes a share of its sick pay;
+        nothing when the episode says whether there was one.
+    """
+    owed = None if terms.rules is None else terms.rules.ccnl.owed
+    share = None if owed is None else owed.wage_guarantee_share
+    if share is None or episode.in_wage_guarantee is not None:
+        return ()
+    return (
+        CalculationIssue(
+            WAGE_GUARANTEE,
+            f"{name}: the CCNL owes {share:.0%} of its sick pay to a worker whose "
+            "hours a cassa integrazione reduces; the whole sick pay is paid; "
+            "state SicknessEpisode.in_wage_guarantee",
+            CalculationStatus.FINAL,
+            capability=CAPABILITY,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        ),
+    )
 
 
 def _probation(

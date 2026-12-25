@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Core payroll path** | ⚠️ |
+| **Limits of this contract** | termination_residual_leave, tfr |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 85 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 87 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -81,6 +81,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-25 | claude-opus-5-6 (ai) | Apprenticeship of the Chimica - Concia, work injury (renewal of 26 July 2016, p. 4; text of 2009, PDF p. 23). | corrected | An injured apprentice was topped up on his own pay; the clause measures the top-up on the net treatment of a qualified worker. |
 | 2026-12-25 | claude-opus-5-6 (ai) | Text of 2009, art. 16, discontinuous workers and night guardians of the Chimica (PDF pp. 136-137, on the page images); the words on the apprentice's sickness and injury (26 July 2016, p. 4). | corrected | A discontinuous worker on 48 hours was paid the month of 37.5 hours, and his overtime at the rates of the other workers.<br>A night guardian had the 50% of the night work of art. 17 in place of the 10% of art. 16.<br>The Concia follows annex 10 of the CCNL of 5 October 2006 that is not held: left open. |
 | 2026-12-25 | claude-opus-5-6 (ai) | Text of 2009, arts. 8, 16 and 17 (PDF pp. 44, 137 and 140): higher duties and the note on the percentages, on the page images. | corrected | The night of a holiday or of a Sunday had no rate: two events paid a worker outside the shifts 100% and 80%, where art. 17 gives 50% once. |
+| 2026-12-25 | claude-opus-5-6 (ai) | Text of 2009, art. 11 (I area, PDF p. 50) and art. 72 (PDF p. 276), on the page images. | corrected | No notice told that a worker on the tasks of the parameter B leaves the parameter A after twelve months.<br>The union dues of a delegation were refused; the amount is a fact of the caller. |
+| 2026-12-25 | claude-opus-5-6 (ai) | Text of 2009, art. 1 (PDF p. 23, page image) on the sickness and injury of an apprentice, against the renewal of 26 July 2016 (p. 4); the dated sheets of Fondapi. | confirmed | The other reading of the apprentice's sickness gives him more than he earns at work: 927.63 against 805.39 for eleven days. |
+| 2026-12-25 | claude-opus-5-6 (ai) | Text of 2009, arts. 9, 12, 16, 21, 45 B, 49, 51, 57, 62, 63 and 68, the renewals of 25 July 2013 (pp. 5-6), 26 July 2016 (pp. 6 and 8), 5 December 2023 (p. 5) and 23 February 2026 (pp. 13-14), on the page images: hours and shifts, permits, sick pay in a cassa integrazione, notice, change of ownership, passage to impiegato and what the concia has elsewhere. | corrected | The 16 hours of the semicontinuous shifts, the 10% of the 32 hours the Direzione sets and the hours of the conto ore were missing.<br>The permits paid at 30%, the 60% of a reinsertion of the INAIL, the leave for gender violence of five months and the study permits were missing.<br>The sick pay in a cassa integrazione was the whole percentage in place of its 80%.<br>An apprentice and a fixed-term worker who left had the notice of the level; the notice in the probation was not said.<br>Half of the service as an operaio counts for the ferie of an impiegato: the file counted all of it.<br>A quadro who leaves within 90 days of a change of ownership has a third of the notice and owes none: he owed four months.<br>The concia sends arts. 11, 16, 21 and 63 to annex 10 of the CCNL of 5 October 2006, which is not held; art. 62 has no such note, as the file said.<br>The 5% of the piecework needs a contingenza by level that no text held prints: left open. |
 
 ## Salary table
 
@@ -130,12 +133,19 @@ Destination levels: `A`
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "chimica-affini-pmi-unionchimica/apprentice_notice_during_training · termination_notice · impact yes · open"
-    TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati, C and D the qualifica speciale too (art. 11): Employment.category selects the terms, impiegato for a qualifica speciale; without it the notice is not computed. From 1 January 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). A withdrawal at the end of the apprenticeship gives one month (apprentice_end_days); a withdrawal during it, one month too in the text, still takes the band of the level. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.
+!!! warning "chimica-affini-pmi-unionchimica/concia_tfr_base · tfr · impact unknown · unsourced"
+    CONCIA, TFR: 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl' (note 1 of art. 63, PDF p. 266). No text held prints the annex: an employer that states the sub-sector concia has the TFR base of the Chimica, and the run says it may be wrong; one that states none is taken as Chimica. The minimi are printed for 'Chimica, Concia e Settori accorpati' together, and the notice (art. 62, p. 261), the sickness (art. 45), the 13th (art. 33) and the overtime (art. 17) have no such note. Art. 11 (p. 50) sends the concia to an annex for the classification too: the caller states the level.
 
-    **Applies when:** `termination_notice` applies; contract type in apprentice.
+    **Applies when:** `tfr` applies.
 
-    **Remediation:** Give the notice rules a term for an apprentice who leaves before the end of the training (one month, art. 62); meanwhile state the notice given in the event.
+    **Remediation:** Find annex 10 of the CCNL of 5 October 2006 and encode the TFR base of the concia.
+
+!!! warning "chimica-affini-pmi-unionchimica/concia_ferie · termination_residual_leave · impact unknown · unsourced"
+    CONCIA, FERIE: 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl' (note 1 of art. 21, PDF p. 149). No text held prints the annex: an employer that states the sub-sector concia has the days of ferie of the Chimica, and the run says it may be wrong; one that states none is taken as Chimica. 
+
+    **Applies when:** `termination_residual_leave` applies.
+
+    **Remediation:** Find annex 10 of the CCNL of 5 October 2006 and encode the days of ferie of the concia.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -298,6 +308,11 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
 
+### Without monetary impact
+
+!!! note ""
+    PIECEWORK (art. 28, PDF p. 169): the rates must leave 'un utile di cottimo non inferiore al 5% dei minimi di paga base, detratta la contingenza di cui all'art. 19 del CCNL 14.5.1994, successivamente conglobata di minimi tabellari'. The contingenza by level is not in the texts held: art. 23 of 2009 folds it into the minimi, the table art. 22 names (pp. 185-186) is not attached, the tables of 2016 and 2021 are 'comprensivi di minimo, contingenza, E.d.r.', the others print the minimo alone; a search of the published copies found none. The hours of piecework are refused (PieceworkEvent): nobody is paid a wrong minimum. Missing: the contingenza by level of art. 19 of the CCNL of 14 May 1994.
+
 ## Sources
 
 | Document | Kind | Date | URL |
@@ -329,9 +344,9 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto'. The 90 days are working days as the comporto they lengthen, at rate 0, for a worker with the role certified_disability (cumulation.disability). The engine does not stop the seniority of those days: ratei, TFR and increments go on as on the other sick days, and the run says so (issue sickness_disability_accrual_not_stopped). The aspettativa for grave cases (6, from 2026 10 months) is unpaid.
     
-    WORK INJURY OF THE OTHER SECTORS: art. 44 writes the injury by sector and the file holds Chimica - Concia (p. 200). Plastica e Gomma sends to art. 45 too, but the hours and the daily pay of the file are those of Chimica - Concia; Ceramica (p. 202) pays the net pay for 3, 4 or 6 months by seniority, Vetro has its own months (pp. 203-204) and Abrasivi has art. 44 bis. The request accepts none of these sectors (EmployerProfile.subsector): a run that names one is refused, and a run without a sector is of Chimica - Concia.
+    TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati, C and D the qualifica speciale too (art. 11): Employment.category selects the terms, impiegato for a qualifica speciale; without it the notice is not computed. From 1 January 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). An apprentice has one month, during the training and at its end, whoever withdraws. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.
     
-    CONCIA: arts. 21 (ferie), 62 and 63 (TFR) send to allegato 10 of the CCNL of 5 October 2006, 'da riportare in sede di stampa del presente ccnl'. No text read prints it: the file gives the concia the rules of the Chimica.
+    WORK INJURY OF THE OTHER SECTORS: art. 44 writes the injury by sector and the file holds Chimica - Concia (p. 200). Plastica e Gomma sends to art. 45 too, but the hours and the daily pay of the file are those of Chimica - Concia; Ceramica (p. 202) pays the net pay for 3, 4 or 6 months by seniority, Vetro has its own months (pp. 203-204) and Abrasivi has art. 44 bis. The request accepts none of these sectors (EmployerProfile.subsector): a run that names one is refused, and a run without a sector is of Chimica - Concia.
     
     NIGHT ON A HOLIDAY OR A SUNDAY (arts. 16 and 17, PDF pp. 137 and 140): the percentages of art. 17 do not add up, so who is not on shifts has 50% once: HolidayWorkEvent of kind NIGHT_HOLIDAY (the rest day too) or NIGHT_SUNDAY, in one event for the hours. Two events for the same hours, a holiday and a night, are paid both, 100%: the run does not know they are the same hours. The shift workers add the 50% of the holiday or the 30% of the Sunday to that of the shift: two events. A night guardian (role guardiano) has 60% and 40%, a declared reading: the other is 50% and 30%.
     

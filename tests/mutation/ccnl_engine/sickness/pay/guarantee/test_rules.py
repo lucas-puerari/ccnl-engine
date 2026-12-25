@@ -226,3 +226,52 @@ def test_a_ccnl_without_the_clause_refuses_it(owed: OwedSickPay | None) -> None:
     )
     assert raised.value.feature == "sickness"
     assert raised.value.as_of == date(2026, 9, 1)
+
+
+_SHARE = OwedSickPay(wage_guarantee_share=_D("0.8"))
+_CIG = SicknessEpisode(
+    "ill", date(2026, 9, 1), date(2026, 9, 14), in_wage_guarantee=True
+)
+
+
+@pytest.mark.parametrize(
+    ("inps_rate", "rate", "integration", "expected"),
+    [
+        # 1,000.00 of pay, 500.00 of INPS: 800.00 less it.
+        pytest.param("0.5", "1", "500", "300", id="half-of-inps"),
+        # Nothing of INPS: 800.00.
+        pytest.param("0", "1", "1000", "800", id="no-inps"),
+        # INPS gives 900.00 of the 800.00.
+        pytest.param("0.9", "1", "100", "0", id="inps-gives-more"),
+        # 80% of a half, 400.00, all of it above the INPS of 300.00.
+        pytest.param("0.3", "0.5", "200", "100", id="half-pay"),
+    ],
+)
+def test_the_share_of_the_sick_pay(
+    inps_rate: str, rate: str, integration: str, expected: str
+) -> None:
+    """Ten days of 100.00, and 300.00 of waiting days at 240.00."""
+    segment = replace(
+        _segment(4, 14, direct=False),
+        inps_rate=_D(inps_rate),
+        worker_rate=_D(rate),
+    )
+    waiting = replace(_segment(1, 3, direct=False), kind=SickDayKind.CARENZA)
+    pay = EpisodePay(
+        segments=(waiting, segment),
+        units=(_D(3), _D(10)),
+        inps=_D(1000) * _D(inps_rate),
+        integration=_D(integration),
+        carenza=_D(300),
+    )
+    found = within_wage_guarantee(pay, _CIG, _terms(_SHARE))
+
+    assert found is not None
+    assert (found.integration, found.carenza) == (_D(expected), _D(240))
+
+
+@pytest.mark.parametrize("owed", [None, _CLAUSE], ids=["no-clause", "net-pay"])
+def test_a_ccnl_without_the_share_refuses_the_cassa(owed: OwedSickPay | None) -> None:
+    """The net pay of Confapi is another clause."""
+    with pytest.raises(MissingRuleError, match="no share of its sick pay"):
+        within_wage_guarantee(_pay(), _CIG, _terms(owed))

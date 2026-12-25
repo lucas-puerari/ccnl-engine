@@ -29,6 +29,10 @@ class OwedSickPay(BaseModel):
         wage_guarantee: Whether an illness in a cassa integrazione that reduces
             the hours is topped up to the net pay of that cassa integrazione
             (``SicknessEpisode.wage_guarantee_net``; Confapi art. 25).
+        wage_guarantee_share: Share of the percentages of the sick pay owed in a
+            cassa integrazione (``SicknessEpisode.in_wage_guarantee``;
+            Unionchimica art. 45 B: "l'80% delle percentuali di retribuzione");
+            ``None`` when the CCNL has no such clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -38,3 +42,4 @@ class OwedSickPay(BaseModel):
     missed_check_days: int | None = Field(default=None, ge=1)
     missed_check_share: Decimal = Field(default=Decimal("0.5"), ge=0, le=1)
     wage_guarantee: bool = False
+    wage_guarantee_share: Decimal | None = Field(default=None, gt=0, lt=1)

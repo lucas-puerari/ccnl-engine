@@ -44,10 +44,8 @@ def subsectors_of(ccnl: CCNL) -> frozenset[str]:
     """Return the sub-sectors the rules of ``ccnl`` name.
 
     Returns:
-        Every sub-sector code of the overtime and supplement bands, of the
-        week absorptions, yearly and extra hours of the permits, of the travel
-        allowance, of the contractual funds, of the una tantum and of the
-        pay tables and sub-sector levels, empty when none names one.
+        Every sub-sector code of the bands, role week, permits, travel
+        allowance, contractual funds, una tantum, pay tables and levels.
     """
     rules = ccnl.work_rules
     named = set() if rules is None else _work_subsectors(rules)
@@ -72,8 +70,8 @@ def _work_subsectors(rules: CCNLWorkRules) -> set[str]:
     """Return the sub-sectors the work rules name.
 
     Returns:
-        The codes of the time bands, the permits, the sub-sector rules and
-        the travel allowance, its own and those it is replaced for.
+        The codes of the time bands, role week, permits, sub-sector rules and
+        travel allowance, its own and those it is replaced for.
     """
     supplements = rules.time_supplements
     bands: tuple[OvertimeBand | SupplementBand, ...] = (
@@ -83,6 +81,8 @@ def _work_subsectors(rules: CCNLWorkRules) -> set[str]:
     )
     leave = rules.leave_rules
     named = {code for band in bands for code in band.subsectors}
+    week = None if supplements is None else supplements.role_week
+    named.update(() if week is None else week.elsewhere)
     for permit in () if leave is None else leave.permits:
         named.update(c for hours in permit.week_absorption for c in hours.subsectors)
         named.update(c for hours in permit.annual_hours for c in hours.subsectors)

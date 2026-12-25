@@ -25,6 +25,10 @@ class RoleWeek(BaseModel):
         role: ``Employment.roles`` code of the workers.
         weekly_hours: Week of the other workers, which the monthly pay is of.
         up_to: Longest week paid this way.
+        elsewhere: The text that holds the clause of a sub-sector and is not
+            held, by its code (art. 16, note 1, p. 136: "Per il settore concia
+            vedi allegato n. 10 del CCNL 5 ottobre 2006"): the role is refused
+            there, and a run that states no sub-sector says so.
         provenance: Source of the clause.
     """
 
@@ -33,6 +37,7 @@ class RoleWeek(BaseModel):
     role: str = Field(min_length=1)
     weekly_hours: Decimal = Field(gt=Decimal(0))
     up_to: Decimal
+    elsewhere: dict[str, str] = Field(default_factory=dict)
     provenance: RuleProvenance
 
     @model_validator(mode="after")
