@@ -29,7 +29,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
@@ -39,11 +39,12 @@ from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import OvertimeEvent, SicknessEpisode
+from ccnl_engine.events import OvertimeEvent, OvertimeKind, SicknessEpisode
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     HigherDuties,
     SeniorityFact,
+    SenioritySource,
     WeeklyHours,
 )
 from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -60,8 +61,8 @@ if TYPE_CHECKING:
 
 pytestmark = pytest.mark.census("informatica-pmi-unimatica")
 
-_NONE = SeniorityFact(0, date(2026, 3, 1), "payslip")
-_THREE = SeniorityFact(75, date(2026, 3, 1), "payslip")
+_NONE = SeniorityFact(0, date(2026, 3, 1), SenioritySource.PAYSLIP)
+_THREE = SeniorityFact(75, date(2026, 3, 1), SenioritySource.PAYSLIP)
 _MARCH = (HigherDuties("5", date(2026, 3, 10), date(2026, 3, 20)),)
 
 
@@ -94,7 +95,7 @@ def _duties(result: PeriodResult) -> Decimal:
     return _paid(result, "HIGHER_DUTIES")
 
 
-_PART_TIME = {
+_PART_TIME: dict[str, Any] = {
     "weekly_hours": WeeklyHours(Decimal(20)),
     "full_time_weekly_hours": WeeklyHours(Decimal(40)),
 }
@@ -118,7 +119,7 @@ _EXTRA = IndividualElement("superminimo", Decimal(200))
     ],
 )
 def test_the_difference_from_the_pay_of_the_worker(
-    facts: dict[str, object], owed: str
+    facts: dict[str, Any], owed: str
 ) -> None:
     """The higher minimum less the pay in fact, on the days of the duties."""
     own, result = _run(**facts), _run(higher_duties=_MARCH, **facts)
@@ -154,7 +155,7 @@ def test_the_overtime_of_the_period() -> None:
     """The hour holds the sum on a day of the duties, not on another one."""
 
     def paid(day: int) -> Decimal:
-        event = OvertimeEvent(date(2026, 3, day), Decimal(4), kind="weekday")
+        event = OvertimeEvent(date(2026, 3, day), Decimal(4), kind=OvertimeKind.WEEKDAY)
         return _paid(_run(events=(event,), higher_duties=_MARCH), "evt0")
 
     assert (paid(12), paid(25)) == (Decimal("64.03"), Decimal("61.41"))
@@ -179,7 +180,7 @@ def test_the_thirteenth(ended: date | None, owed: str) -> None:
     result = _run(
         12,
         run=PayrollRun(RunKind.THIRTEENTH, 12, 2026),
-        seniority=SeniorityFact(75, date(2026, 12, 1), "payslip"),
+        seniority=SeniorityFact(75, date(2026, 12, 1), SenioritySource.PAYSLIP),
         higher_duties=(HigherDuties("5", date(2026, 11, 2), ended),),
     )
 

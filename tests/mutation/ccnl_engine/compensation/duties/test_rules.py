@@ -24,6 +24,7 @@ from ccnl_engine.inputs import (
     HigherDuties,
     SeniorityFact,
     SeniorityPromotion,
+    SenioritySource,
 )
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
@@ -53,7 +54,7 @@ def _request(*duties: HigherDuties, **facts: object) -> PeriodCalculationRequest
         "opening_state": PeriodState.zero(),
         "employment_period": EmploymentPeriod(_HIRED),
         "roles": frozenset(),
-        "seniority": SeniorityFact(0, date(2026, 3, 1), "payslip"),
+        "seniority": SeniorityFact(0, date(2026, 3, 1), SenioritySource.PAYSLIP),
         "higher_duties": duties,
         **facts,
     }
@@ -121,7 +122,7 @@ def test_a_promotion_the_seniority_states() -> None:
     promoted = SeniorityFact(
         0,
         date(2026, 3, 1),
-        "payslip",
+        SenioritySource.PAYSLIP,
         promotion=SeniorityPromotion(date(2026, 3, 18), "6"),
     )
     request = _request(
