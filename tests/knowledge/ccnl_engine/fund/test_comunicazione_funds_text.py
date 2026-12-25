@@ -38,14 +38,14 @@ if TYPE_CHECKING:
 
 pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 
-_HALF = {
+_HALF: dict[str, Any] = {
     "weekly_hours": WeeklyHours(Decimal(20)),
     "full_time_weekly_hours": WeeklyHours(Decimal(40)),
 }
-_APPRENTICE = {
+_APPRENTICE: dict[str, Any] = {
     "contract_type": Apprentice(months_elapsed=2, track="artigiane_gruppo_2")
 }
-_TERM = {"contract_type": FixedTerm(renewals=0)}
+_TERM: dict[str, Any] = {"contract_type": FixedTerm(renewals=0)}
 
 
 def _posted(result: PeriodResult, fund: str) -> list[Decimal]:

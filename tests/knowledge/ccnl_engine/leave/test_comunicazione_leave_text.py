@@ -193,7 +193,7 @@ def test_the_permits_of_the_year_before_are_paid_in_january() -> None:
 )
 def test_eight_hours_in_the_bank(kind: OvertimeKind, hours: str, week: int) -> None:
     """8 x 1.35, 1.45, 1.50, 1.65 and 1.10, then 4% more; nothing is paid at once."""
-    hours_of = {
+    hours_of: dict[str, Any] = {
         "weekly_hours": WeeklyHours(Decimal(week)),
         "full_time_weekly_hours": WeeklyHours(Decimal(40)),
     }
