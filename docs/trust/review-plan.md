@@ -12,7 +12,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | terziario | 45 | 5 131 055 | 0 | 677 | 2855 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | industria | 47 | 5 087 600 | 0 | 1267 | 4358 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
-| artigianato | 8 | 1 244 505 | 0 | 138 | 529 | 2 | `metalmeccanico-artigianato` |
+| artigianato | 8 | 1 244 505 | 0 | 137 | 540 | 2 | `metalmeccanico-artigianato` |
 | agricoltura | 8 | 748 860 | 0 | 70 | 308 | 5 | `operai-agricoli-florovivaisti` |
 | edilizia | 4 | 710 000 | 0 | 65 | 276 | 0 | `edilizia-ance` |
 | credito | 3 | 348 000 | 0 | 25 | 159 | 0 | `bancari-abi` |
@@ -159,7 +159,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`legno-lapidei-artigianato-confartigianato`](../contracts/legno-lapidei-artigianato-confartigianato.md) | 95 000 | exploratory | 0 | 3 | 75 | aggregator | none | none |
 | [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 90 000 | exploratory | 0 | 51 | 11 | party or official | maintainer | 2027-01-31 |
 | [`pulizia-artigianato-confartigianato`](../contracts/pulizia-artigianato-confartigianato.md) | 84 505 | production | 0 | 0 | 141 | party or official | maintainer | 2027-02-01 |
-| [`comunicazione-artigianato-confartigianato`](../contracts/comunicazione-artigianato-confartigianato.md) | 60 000 | exploratory | 0 | 8 | 55 | party or official | none | none |
+| [`comunicazione-artigianato-confartigianato`](../contracts/comunicazione-artigianato-confartigianato.md) | 60 000 | exploratory | 0 | 7 | 66 | party or official | none | none |
 
 ## agricoltura
 
