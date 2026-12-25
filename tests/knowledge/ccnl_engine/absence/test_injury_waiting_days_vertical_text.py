@@ -75,6 +75,12 @@ _CASES = {
         "40.66 24.40",
         "0 0",
     ),
+    "turismo-federalberghi-alberghi-minori": (
+        _Work("turismo-federalberghi-alberghi-minori", "4"),
+        "81.00 48.60",
+        "40.51 24.31",
+        "0 0",
+    ),
     "industria-turistica-federturismo": (
         _Work(_FEDERTURISMO, "C1"),
         "86.68 52.01",
