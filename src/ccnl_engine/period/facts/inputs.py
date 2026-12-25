@@ -84,12 +84,13 @@ class PeriodFacts:
             serious illness in the family or for a marriage; not the days
             inside another absence.  ``None`` is unknown: a regular run with
             an average pays none, with a notice; zero states none.
-        thirteenth_shift_average: Average monthly premium of the shifts that are
-            not occasional, over the months of the year that mature the
-            tredicesima: their sum over those months (Unimatica art. 114).  Leave
-            out the premium of a Sunday worked with a rest on another day (art.
-            115).  The run of the tredicesima, or the one that closes the
-            employment, pays its twelfths of it; zero is none.  ``None`` is
+        shift_premium_average: Average monthly premium of the shifts that are
+            not occasional (Unimatica arts. 114 and 115): for the tredicesima
+            over the months of the year that mature it, for an absence over the
+            months worked before it.  Leave out the premium of a Sunday worked
+            with a rest on another day (art. 115).  The tredicesima and its
+            ratei, the sickness, injury and maternity, the notice, a holiday on a
+            Sunday and the residual leave hold it; zero is none.  ``None`` is
             unknown: a ``missing_fact`` blocker there for a worker on shifts
             (``Employment.weekly_shifts``, ``qualifying_shifts``, a shift of the
             run), else none is paid.
@@ -164,7 +165,7 @@ class PeriodFacts:
     commission: CommissionFacts | None = None
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
-    thirteenth_shift_average: Decimal | None = None
+    shift_premium_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
@@ -214,7 +215,7 @@ class PeriodFacts:
         for name in (
             "agreed_diaria_average",
             "agreed_diaria_days",
-            "thirteenth_shift_average",
+            "shift_premium_average",
             "service_percentage_pay",
         ):
             require_decimal(

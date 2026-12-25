@@ -1,10 +1,19 @@
-"""Informatica PMI (Unimatica): the premiums of the shifts in the thirteenth.
+"""Informatica PMI (Unimatica): the premiums of the shifts in the normal pay.
 
 CCNL of 12 April 2006, art. 103 (p. 175), art. 114 of the printed edition of 2021 (p.
 174): "Le maggiorazioni per lavori a turno, salvo i casi in cui le stesse siano state
 corrisposte per prestazioni occasionali, verranno computate sui vari istituti
 contrattuali come segue: - 13ma mensilità o gratifica natalizia: in base alla media
 maturata nell'anno".
+
+Art. 104 (art. 115 of the print): "Ai fini del presente CCNL, si intende: [...] per
+normale retribuzione, la somma di quanto compete al lavoratore quale corrispettivo in
+via ordinaria (compresi [...] maggiorazioni per prestazioni non occasionali in turni
+di 8 ore consecutive etc.".  Art. 70 (p. 114): the sickness to "il 100% della normale
+retribuzione giornaliera di fatto netta (escluso l'eventuale compenso per lavoro
+straordinario)"; art. 71 (p. 115) the injury to that of the "retribuzione giornaliera
+normale di fatto"; art. 53 the maternity to "retribuzione intera"; art. 76 a holiday
+on a Sunday to 1/26 of the "normale retribuzione mensile".
 
 Level 5 in 2026: 2,065.18, and 40.29 of three scatti: 2,105.47, over 169 an hour of
 12.4584.  Eight night shifts of eight hours a month at 24% are 23.92 each, 191.36 a
@@ -31,7 +40,14 @@ from ccnl_engine import (
 )
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import NightShiftEvent, ShiftWorkEvent
+from ccnl_engine.events import (
+    MaternityLeaveEvent,
+    NightShiftEvent,
+    NoticeIndemnityEvent,
+    ShiftWorkEvent,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -55,7 +71,7 @@ _HIRED = date(2020, 1, 1)
 _AVERAGE = Decimal("191.36")
 _ITEM = "allowance_shift_premium_average"
 _RATEI = "extra_month_thirteenth"
-_UNKNOWN = "thirteenth_shift_average_unknown"
+_UNKNOWN = "shift_premium_average_unknown"
 _NIGHTS = ShiftWorkEvent(date(2026, 6, 15), hours=Decimal(64), kind=ShiftKind.NIGHT)
 
 
@@ -65,6 +81,7 @@ def _run(
     *events: WorkEvent,
     category: WorkerCategory = IMPIEGATO,
     ended: date | None = None,
+    cause: TerminationCause = TerminationCause.RESIGNATION,
     weekly_shifts: int | None = None,
     qualifying_shifts: bool | None = None,
     ccnl: str = "informatica-pmi-unimatica",
@@ -81,7 +98,10 @@ def _run(
                 category=category,
                 roles=frozenset(),
                 employment_period=EmploymentPeriod(
-                    _HIRED, ended, TerminationCause.RESIGNATION if ended else None
+                    _HIRED,
+                    ended,
+                    cause if ended else None,
+                    just_cause=False if ended else None,
                 ),
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
                 weekly_shifts=weekly_shifts,
@@ -90,7 +110,7 @@ def _run(
                 tfr_treasury_fund=False,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
-            facts=PeriodFacts(events=events, thirteenth_shift_average=average),
+            facts=PeriodFacts(events=events, shift_premium_average=average),
             opening_state=PeriodState.zero(),
         )
     )
@@ -126,11 +146,101 @@ def test_the_end_of_the_employment_pays_the_twelfths() -> None:
     assert _paid(found, _RATEI) - _paid(without, _RATEI) == Decimal("95.68")
 
 
-def test_a_month_of_work_pays_the_shifts_as_such() -> None:
-    """The average is of the thirteenth alone."""
-    found = _run(PayrollRun.regular(2026, 5), _AVERAGE)
+_MARCH = PayrollRun.regular(2026, 3)
+_FIRST, _LAST = date(2026, 3, 2), date(2026, 3, 31)
+#: The absences of a month, paid on the average.
+AWAY = (
+    SicknessEpisode(
+        "ill",
+        _FIRST,
+        _LAST,
+        hospital_stays=(),
+        serious_illness=False,
+        excluded_comporto_days=(),
+    ),
+    WorkInjuryEvent(_FIRST, _LAST),
+    MaternityLeaveEvent(date(2026, 2, 1), date(2026, 6, 30)),
+)
 
-    assert _paid(found, _ITEM) == 0
+
+@pytest.mark.parametrize("category", [IMPIEGATO, OPERAIO])
+@pytest.mark.parametrize(
+    ("away", "more"),
+    [
+        pytest.param(AWAY[0], "191.36", id="sickness"),
+        pytest.param(AWAY[1], "185.48", id="injury"),
+        pytest.param(AWAY[2], "191.36", id="maternity"),
+    ],
+)
+def test_an_absence_is_paid_on_the_average(
+    away: WorkEvent, more: str, category: WorkerCategory
+) -> None:
+    """A month away, 191.36 more to the worker and in the TFR of the month.
+
+    INAIL pays the injury from the fifth day: the CCNL tops its indemnity up on 24
+    days and pays the first 3.2 of 26, so 5.88 less.  The TFR holds the whole month
+    in the three (art. 2120 c. 3 c.c.).
+    """
+    found = _run(_MARCH, _AVERAGE, away, category=category)
+    without = _run(_MARCH, Decimal(0), away, category=category)
+
+    assert found.period_gross - without.period_gross == Decimal(more)
+    inps = _paid(found, "inps_employee") - _paid(without, "inps_employee")
+    ivs = _AVERAGE / Decimal("13.5")
+    tfr = _paid(found, "tfr") - _paid(without, "tfr")
+    assert inps > 0
+    assert ivs - Decimal(more) / 200 - Decimal("0.02") <= tfr <= ivs
+
+
+@pytest.mark.parametrize(
+    ("category", "paid", "more"),
+    [(IMPIEGATO, "3732.35", "310.96"), (OPERAIO, "1148.42", "95.68")],
+)
+def test_the_notice_holds_the_average(
+    category: WorkerCategory, paid: str, more: str
+) -> None:
+    """45 days with the thirteenth of an impiegato, half a month of an operaio."""
+    end = date(2026, 6, 30)
+
+    def indemnity(average: Decimal) -> Decimal:
+        found = _run(
+            _JUNE,
+            average,
+            NoticeIndemnityEvent(end),
+            category=category,
+            ended=end,
+            cause=TerminationCause.DISMISSAL,
+        )
+        return _paid(found, "2026-06-regular_evt0")
+
+    assert indemnity(_AVERAGE) == Decimal(paid)
+    assert indemnity(_AVERAGE) - indemnity(Decimal(0)) == Decimal(more)
+
+
+def test_the_residual_leave_holds_the_average() -> None:
+    """Out on 30 June: 7.36 more for each of the days of ferie left."""
+    end = date(2026, 6, 30)
+    found = _run(_JUNE, _AVERAGE, ended=end)
+
+    assert _paid(found, "leave_ferie") == Decimal("198.76")
+    assert _paid(_run(_JUNE, Decimal(0), ended=end), "leave_ferie") == Decimal("182.20")
+
+
+def test_a_holiday_on_a_sunday_holds_the_average() -> None:
+    """Two on 1 November 2026, that of the 4th too: 191.36 / 26 = 7.36 each."""
+    november = PayrollRun.regular(2026, 11)
+    found = _run(november, _AVERAGE)
+    without = _run(november, Decimal(0))
+
+    more = _paid(found, "sunday_holiday") - _paid(without, "sunday_holiday")
+    assert more == Decimal("14.72")
+
+
+def test_a_month_of_work_pays_the_shifts_as_such() -> None:
+    """A month with nothing paid on the average is the same with it."""
+    may = PayrollRun.regular(2026, 5)
+
+    assert _run(may, _AVERAGE).pay_items == _run(may, Decimal(0)).pay_items
 
 
 @pytest.mark.parametrize(
@@ -152,6 +262,19 @@ def test_a_worker_on_shifts_states_the_average(
 
     assert _UNKNOWN in codes(None)
     assert _UNKNOWN not in codes(Decimal(0))
+
+
+@pytest.mark.parametrize("away", AWAY, ids=["sickness", "injury", "maternity"])
+def test_a_worker_on_shifts_who_is_away_states_the_average(away: WorkEvent) -> None:
+    """Never a lower pay in silence: a blocker names the missing average."""
+
+    def missing(average: Decimal | None, *events: WorkEvent) -> set[str | None]:
+        found = _run(_MARCH, average, *events, weekly_shifts=10)
+        return {blocker.detail for blocker in found.blockers}
+
+    assert "shift_premium_average" in missing(None, away)
+    assert "shift_premium_average" not in missing(Decimal(0), away)
+    assert "shift_premium_average" not in missing(None)
 
 
 @pytest.mark.parametrize(

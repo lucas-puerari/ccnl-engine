@@ -1090,15 +1090,25 @@
         "section": "Art. 114, p. 174"
       },
       "discriminant": "average_in_thirteenth",
-      "rule": "work_rules.thirteenth_shift_premiums",
+      "rule": "work_rules.regular_shift_premiums",
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_thirteenth_holds_the_average_of_the_year[impiegato]",
         "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_thirteenth_holds_the_average_of_the_year[operaio]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_end_of_the_employment_pays_the_twelfths"
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_end_of_the_employment_pays_the_twelfths",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[sickness-impiegato]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[sickness-operaio]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[injury-impiegato]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[injury-operaio]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[maternity-impiegato]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_an_absence_is_paid_on_the_average[maternity-operaio]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_notice_holds_the_average[impiegato-3732.35-310.96]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_notice_holds_the_average[operaio-1148.42-95.68]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_residual_leave_holds_the_average",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_a_holiday_on_a_sunday_holds_the_average"
       ],
-      "remediation": "Recheck the average stated in PeriodFacts.thirteenth_shift_average: the premiums of the shifts not occasional over the months of the year that mature the thirteenth. Eight night shifts a month are 191.36 at level 5, whole in a thirteenth of twelve months, 95.68 in six twelfths at the end. In the ferie the premiums are paid as if at work: the caller states the shift hours of those days. READING: art. 114 names the thirteenth and the ferie alone, so sickness, injury, notice and holidays hold no average, though art. 115 counts the shift premiums in the 'normale retribuzione'."
+      "remediation": "Recheck the average stated in PeriodFacts.shift_premium_average: the premiums a month of the shifts not occasional. Eight night shifts a month are 191.36 at level 5, whole in a thirteenth of twelve months, 95.68 in six twelfths at the end, whole in a month of sickness or notice, 7.36 in a holiday on a Sunday. In the ferie taken the premiums are paid as if at work: the caller states the shift hours of those days. READING, the more favourable one: art. 115 has the premiums in the 'normale retribuzione' on which those institutes are paid, and art. 114 says how to count them in two of the institutes, not that there are no others."
     },
     {
       "id": "shift_work_day_night",

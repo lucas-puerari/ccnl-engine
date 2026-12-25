@@ -10,16 +10,30 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.sunday_holiday.posting import SundayHoliday
 from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.employment.fact.shift import rules
 from ccnl_engine.employment.fact.shift.rules import (
     SHIFT_AVERAGE_FACT,
     shift_average_issue,
 )
-from ccnl_engine.events import NightShiftEvent, ShiftWorkEvent
+from ccnl_engine.events import (
+    GenderViolenceLeaveEvent,
+    LeaveTakenEvent,
+    MaternityLeaveEvent,
+    NightShiftEvent,
+    NoticeIndemnityEvent,
+    PollingDutyEvent,
+    ShiftWorkEvent,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
+    from ccnl_engine.pay_item.facade import FixedAllowanceEarning
     from ccnl_engine.period.context.services import RunContext
 
 _DAY = date(2026, 6, 15)
@@ -42,12 +56,14 @@ def _ctx(
     average: Decimal | None = None,
     events: tuple[object, ...] = (),
     ratei: tuple[tuple[ExtraMonthKind, int], ...] = (),
+    closes: bool = False,
     ccnl: str = "informatica-pmi-unimatica",
 ) -> RunContext:
     return cast(
         "RunContext",
         SimpleNamespace(
             run_kind=kind,
+            closes_employment=closes,
             contract=SimpleNamespace(ccnl=load_ccnl(ccnl)),
             settlements=tuple(
                 SimpleNamespace(kind=which, accrued=Decimal(months))
@@ -56,7 +72,7 @@ def _ctx(
             request=SimpleNamespace(
                 weekly_shifts=weekly,
                 qualifying_shifts=qualifying,
-                thirteenth_shift_average=average,
+                shift_premium_average=average,
                 events=events,
             ),
         ),
@@ -64,6 +80,21 @@ def _ctx(
 
 
 _JUNE = RunKind.REGULAR
+_HOLDING = (
+    GenderViolenceLeaveEvent((_DAY,)),
+    MaternityLeaveEvent(_DAY, _DAY),
+    NoticeIndemnityEvent(_DAY),
+    PollingDutyEvent((_DAY,)),
+    SicknessEpisode("ill", _DAY, _DAY),
+    WorkInjuryEvent(_DAY, _DAY),
+)
+
+
+@pytest.fixture(autouse=True)
+def _nothing_of_the_month(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Neither a holiday on a Sunday nor lapsed permits, unless a test says so."""
+    monkeypatch.setattr(rules, "pays_lapsed_permits", lambda _: False)
+    monkeypatch.setattr(rules, "sunday_holiday", lambda _: SundayHoliday())
 
 
 @pytest.mark.parametrize(
@@ -76,23 +107,36 @@ _JUNE = RunKind.REGULAR
         _ctx(weekly=None, events=(_night(regular=True),)),
         _ctx(_JUNE, ratei=((_THIRTEENTH, 6),)),
         _ctx(_JUNE, ratei=((_FOURTEENTH, 6), (_THIRTEENTH, 1))),
+        _ctx(_JUNE, closes=True),
+        *(_ctx(_JUNE, events=(object(), event)) for event in _HOLDING),
     ],
-    ids=["weekly", "rotation", "a-shift", "regular", "night", "ratei", "both-ratei"],
+    ids=[
+        "weekly",
+        "rotation",
+        "a-shift",
+        "regular",
+        "night",
+        "ratei",
+        "both-ratei",
+        "the-end",
+        *(type(event).__name__ for event in _HOLDING),
+    ],
 )
 def test_a_worker_on_shifts_is_asked(ctx: RunContext) -> None:
-    """A missing fact that stops the payment, on the runs of the tredicesima."""
+    """A missing fact that stops the payment, on each run that pays the average."""
     issue = shift_average_issue(ctx)
 
     assert issue is not None
-    assert issue.code == "thirteenth_shift_average_unknown"
+    assert issue.code == "shift_premium_average_unknown"
     assert issue.capability == "base_salary"
-    assert issue.fact == SHIFT_AVERAGE_FACT == "thirteenth_shift_average"
+    assert issue.fact == SHIFT_AVERAGE_FACT == "shift_premium_average"
     assert issue.status is CalculationStatus.INCOMPLETE
     assert issue.blocks is True
     assert issue.message == (
-        "the worker is on shifts and the tredicesima holds the average of the shift "
-        "premiums of the year, which is not stated: the run pays none; state "
-        "PeriodFacts.thirteenth_shift_average, zero for none"
+        "the worker is on shifts and the tredicesima, the paid absences, the holidays "
+        "on a Sunday and the end of the employment hold the average of the shift "
+        "premiums, which is not stated: the run pays none; state "
+        "PeriodFacts.shift_premium_average, zero for none"
     )
 
 
@@ -128,3 +172,21 @@ def test_a_worker_on_shifts_is_asked(ctx: RunContext) -> None:
 def test_nothing_is_asked(ctx: RunContext) -> None:
     """Stated, not owed, or no sign of shifts."""
     assert shift_average_issue(ctx) is None
+
+
+def test_the_ferie_taken_ask_nothing() -> None:
+    """The caller states the shifts of those days."""
+    ferie = LeaveTakenEvent(_DAY, LeaveBucket.FERIE, Decimal(1))
+
+    assert shift_average_issue(_ctx(_JUNE, events=(ferie,))) is None
+
+
+def test_the_month_of_a_payment_asks_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The permits past their deadline, and a holiday on a Sunday."""
+    monkeypatch.setattr(rules, "pays_lapsed_permits", lambda _: True)
+    assert shift_average_issue(_ctx(_JUNE)) is not None
+
+    monkeypatch.setattr(rules, "pays_lapsed_permits", lambda _: False)
+    paid = SundayHoliday(items=(cast("FixedAllowanceEarning", object()),))
+    monkeypatch.setattr(rules, "sunday_holiday", lambda _: paid)
+    assert shift_average_issue(_ctx(_JUNE)) is not None

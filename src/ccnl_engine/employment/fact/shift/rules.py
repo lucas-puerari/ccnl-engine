@@ -1,12 +1,23 @@
-"""Missing average of the shift premiums the tredicesima of a CCNL holds."""
+"""Missing average of the shift premiums the normal pay of a CCNL holds."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.event.facade import NightShiftEvent, ShiftWorkEvent
+from ccnl_engine.employment.fact.diaria.rules import pays_lapsed_permits
+from ccnl_engine.event.facade import (
+    GenderViolenceLeaveEvent,
+    MaternityLeaveEvent,
+    NightShiftEvent,
+    PollingDutyEvent,
+    ShiftWorkEvent,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
 from ccnl_engine.run.models import RunKind
+from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.shift_premium.rules import holds_shift_premiums
 
 if TYPE_CHECKING:
@@ -15,7 +26,17 @@ if TYPE_CHECKING:
 
 __all__ = ["SHIFT_AVERAGE_FACT", "shift_average_issue"]
 
-SHIFT_AVERAGE_FACT = "thirteenth_shift_average"
+SHIFT_AVERAGE_FACT = "shift_premium_average"
+#: Absences paid on the normal pay.  Not the ferie and the permits: the caller states
+#: the shifts those days had.
+_HOLDING = (
+    GenderViolenceLeaveEvent,
+    MaternityLeaveEvent,
+    NoticeIndemnityEvent,
+    PollingDutyEvent,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
 
 
 def _regular_shifts(request: PeriodCalculationRequest) -> bool:
@@ -35,16 +56,24 @@ def _regular_shifts(request: PeriodCalculationRequest) -> bool:
     )
 
 
-def _pays_thirteenth(ctx: RunContext) -> bool:
-    """Return whether the run pays some of the tredicesima.
+def _holds_average(ctx: RunContext) -> bool:
+    """Return whether the run pays something on the average.
 
     Returns:
-        ``True`` on its own run and on one that closes the employment with
-        ratei of it.
+        ``True`` on the tredicesima or its ratei, on a run that closes the
+        employment or pays the permits past their deadline, and with an absence or
+        a holiday on a Sunday paid on the normal pay.
     """
-    return ctx.run_kind is RunKind.THIRTEENTH or any(
-        rateo.kind.value == RunKind.THIRTEENTH.value and rateo.accrued > 0
-        for rateo in ctx.settlements
+    return (
+        ctx.run_kind is RunKind.THIRTEENTH
+        or ctx.closes_employment
+        or any(
+            rateo.kind.value == RunKind.THIRTEENTH.value and rateo.accrued > 0
+            for rateo in ctx.settlements
+        )
+        or any(isinstance(event, _HOLDING) for event in ctx.request.events)
+        or pays_lapsed_permits(ctx)
+        or bool(sunday_holiday(ctx).items)
     )
 
 
@@ -52,24 +81,25 @@ def shift_average_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the missing average of the shift premiums of a worker on shifts.
 
     Returns:
-        A missing-fact issue on a run that pays the tredicesima, or ratei of it,
-        to a worker whose shifts are known not to be occasional; else ``None``.
+        A missing-fact issue on a run that pays an institute on the normal pay to
+        a worker whose shifts are known not to be occasional; else ``None``.
     """
     request = ctx.request
     if (
-        request.thirteenth_shift_average is not None
+        request.shift_premium_average is not None
         or not holds_shift_premiums(ctx.contract.ccnl)
-        or not _pays_thirteenth(ctx)
         or not _regular_shifts(request)
+        or not _holds_average(ctx)
     ):
         return None
     return CalculationIssue(
         code=f"{SHIFT_AVERAGE_FACT}_unknown",
         capability="base_salary",
         message=(
-            "the worker is on shifts and the tredicesima holds the average of the "
-            "shift premiums of the year, which is not stated: the run pays none; "
-            f"state PeriodFacts.{SHIFT_AVERAGE_FACT}, zero for none"
+            "the worker is on shifts and the tredicesima, the paid absences, the "
+            "holidays on a Sunday and the end of the employment hold the average of "
+            "the shift premiums, which is not stated: the run pays none; state "
+            f"PeriodFacts.{SHIFT_AVERAGE_FACT}, zero for none"
         ),
         status=CalculationStatus.INCOMPLETE,
         fact=SHIFT_AVERAGE_FACT,

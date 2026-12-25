@@ -45,7 +45,7 @@ from ccnl_engine.compensation.sunday_holiday.rules import (
 from ccnl_engine.compensation.sunday_holiday.suspension.rules import owed_days
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.reflection.services import run_commission
+from ccnl_engine.variable_pay.reflection.services import run_holiday_pay
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
@@ -107,8 +107,8 @@ def _paid(
         share of a twelfth of the annual pay when it sets one.
     """
     excluded = frozenset() if clause is None else clause.excluded
-    commission = run_commission(ctx)
-    monthly = monthly_pay(ctx.regular_chain, excluded) + commission
+    variable = run_holiday_pay(ctx)
+    monthly = monthly_pay(ctx.regular_chain, excluded) + variable
     inputs: dict[str, Decimal | str] = {
         "days": ",".join(d.isoformat() for d in days),
         **({"half_days": ",".join(d.isoformat() for d in half)} if half else {}),
@@ -117,7 +117,7 @@ def _paid(
     }
     chains = ctx.month_chains
     dated = [*days, *half] if chains.stretches else ()
-    pays = {d: monthly_pay(chains.on(d), excluded) + commission for d in dated}
+    pays = {d: monthly_pay(chains.on(d), excluded) + variable for d in dated}
     inputs |= {f"monthly_{d.isoformat()}": pays[d] for d in sorted(pays)}
     halves = sum((pays.get(d, monthly) for d in half), Decimal(0))
     paid = sum((pays.get(d, monthly) for d in days), halves / 2)

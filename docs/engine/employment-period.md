@@ -170,12 +170,13 @@ employment dates and never from the runs already closed:
   ferie of the categories it names go on at the four weeks of the law alone, 20
   days a year on a five-day week, and in the days a certified disability adds the
   permits stop as well;
-- where the premiums of the shifts count in the tredicesima by their average of
-  the year (`WorkRules.thirteenth_shift_premiums`; Informatica Unimatica, art.
-  114), the caller states it in `PeriodFacts.thirteenth_shift_average`: it is paid
-  with the tredicesima and in the ratei at the end. Unstated for a worker on
-  shifts it is left out with a `missing_fact` blocker
-  `thirteenth_shift_average_unknown`;
+- where the normal pay holds the premiums of the regular shifts
+  (`WorkRules.regular_shift_premiums`; Informatica Unimatica, arts. 114 and 115),
+  the caller states their monthly average in `PeriodFacts.shift_premium_average`:
+  it is in the tredicesima and its ratei, in the sickness, injury and maternity and
+  the TFR of those days, in the notice, in a holiday on a Sunday and in the leave
+  left at the end. Unstated for a worker on shifts, a run that pays one of these
+  reports a `missing_fact` blocker `shift_premium_average_unknown`;
 - when the employment ends before an extra month's payment month, the ratei
   accrued up to the termination are paid on the last regular run as
   `extra_month_earning` items (ordinary IRPEF, INPS and TFR base). A
