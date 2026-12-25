@@ -122,6 +122,17 @@ _CASES = {
         "78.26 46.96",
         "0 0",
     ),
+    "multiservizi-cooperative-confapi-probation": (
+        _Work(
+            "multiservizi-cooperative-confapi",
+            "4",
+            period=_PROBATION,
+            category=WorkerCategory.IMPIEGATO,
+        ),
+        "95.44 57.26",
+        "47.72 28.63",
+        "0 0",
+    ),
 }
 _DAYS = {"monday": 8, "tuesday": 9, "wednesday": 10}
 

@@ -82,6 +82,8 @@ _FUNDS_PAID: Final = frozenset({
     "fontur",
     "ebna",
     "sanarti",
+    "asim",
+    "onbsi",
 })
 
 #: Blockers of a worker eligible to the renewal regime: the increment paid
@@ -147,6 +149,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "metalmeccanico-federmeccanica": frozenset(),
     "studi-professionali-confprofessioni": frozenset(),
     "pulizia-artigianato-confartigianato": frozenset(),
+    "multiservizi-cooperative-confapi": frozenset(),
     "commercio-confcommercio": frozenset(),
     "cooperative-sociali": frozenset(),
     "logistica-trasporto-confetra": frozenset(),
@@ -180,6 +183,7 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "studi-professionali-confprofessioni",
     "pulizia-artigianato-confartigianato",
+    "multiservizi-cooperative-confapi",
 })
 #: Pilots whose middle level drops under Milan's threshold once the renewal
 #: increment is taxed at 5% and leaves the IRPEF base.

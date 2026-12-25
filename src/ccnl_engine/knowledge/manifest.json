@@ -1564,9 +1564,9 @@
       "valid_to": null,
       "ruleset_id": "ccnl/multiservizi-cooperative-confapi",
       "ruleset_version": "2026.1",
-      "source_hash": "20fdfb3bc5685943a88f7cae4cef4668f384760596e1a2cab9a3d8216413bd58",
+      "source_hash": "8ea476611beaaccd3619b4da8875f2f36e806e7f795ef1239c96a8d7c409f595",
       "source_type": "official_primary",
-      "owner": "ccnl-engine maintainers",
+      "owner": "maintainer",
       "wheel_resource": "agreement/multiservizi-cooperative-confapi.json.gz"
     },
     {

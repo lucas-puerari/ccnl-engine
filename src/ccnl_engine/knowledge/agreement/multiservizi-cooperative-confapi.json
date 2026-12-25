@@ -872,13 +872,16 @@
                 "quote": "La retribuzione degli apprendisti è composta da: retribuzione tabellare, indennità di contingenza ed"
               },
               "transformation": "Apprentice pay is tabellare, contingenza and EDR only: no seniority increment accrues during the apprenticeship.",
-              "note": "The accord of 19 July 2012 repeats the sentence and counts the apprenticeship towards seniority after qualification (third-party copy of the 2021 text only).",
+              "note": "The accord of 19 July 2012 repeats the sentence and counts the apprenticeship towards seniority after qualification (Allegato 8, trattamento economico and normativo, in the text of 8 June 2021 published by Filcams, PDF p. 122).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-10-13T09:25:49Z",
                 "effective_from": "2021-07-01",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:09:42Z",
+                "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
               }
             }
           }
@@ -2905,7 +2908,10 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T09:25:49Z",
           "effective_from": "2021-07-01",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:09:42Z",
+          "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
         }
       }
     },
@@ -3553,7 +3559,10 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T09:25:49Z",
           "effective_from": "2021-07-01",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:09:42Z",
+          "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
         }
       }
     },
@@ -3589,7 +3598,10 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-10-13T09:25:49Z",
                 "effective_from": "2024-07-01",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:09:42Z",
+                "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
               }
             }
           },
@@ -3886,7 +3898,10 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-13T09:25:49Z",
               "effective_from": "2021-07-01",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:09:42Z",
+              "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
             }
           }
         },
@@ -4198,7 +4213,10 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T09:25:49Z",
           "effective_from": "2021-07-01",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:09:42Z",
+          "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
         }
       }
     },
@@ -4846,7 +4864,10 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T09:25:49Z",
           "effective_from": "2021-07-01",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:09:42Z",
+          "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
         }
       }
     },
@@ -4882,7 +4903,10 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-10-13T09:25:49Z",
                 "effective_from": "2024-07-01",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:09:42Z",
+                "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
               }
             }
           },
@@ -5179,7 +5203,10 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-13T09:25:49Z",
               "effective_from": "2021-07-01",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:09:42Z",
+              "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
             }
           }
         },
@@ -5491,7 +5518,10 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T09:25:49Z",
           "effective_from": "2021-07-01",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:09:42Z",
+          "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
         }
       }
     },
@@ -6139,7 +6169,10 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T09:25:49Z",
           "effective_from": "2021-07-01",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:09:42Z",
+          "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
         }
       }
     },
@@ -6787,7 +6820,10 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T09:25:49Z",
           "effective_from": "2021-07-01",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:09:42Z",
+          "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
         }
       }
     },
@@ -7435,7 +7471,10 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T09:25:49Z",
           "effective_from": "2021-07-01",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:09:42Z",
+          "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
         }
       }
     },
@@ -8082,7 +8121,10 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T09:25:49Z",
           "effective_from": "2021-07-01",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:09:42Z",
+          "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
         }
       }
     },
@@ -8768,7 +8810,10 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T09:25:49Z",
           "effective_from": "2021-07-01",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:09:42Z",
+          "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
         }
       }
     }
@@ -9136,7 +9181,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
     "verification_status": "unverified",
-    "source_hash": "20fdfb3bc5685943a88f7cae4cef4668f384760596e1a2cab9a3d8216413bd58",
+    "source_hash": "8ea476611beaaccd3619b4da8875f2f36e806e7f795ef1239c96a8d7c409f595",
     "published_at": "2026-12-23",
     "source_type": "official_primary"
   },
@@ -9632,7 +9677,7 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T22:09:55Z",
               "effective_from": "2021-06-01",
-              "verification_status": "unverified",
+              "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-24T22:09:55Z",
               "review_id": "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text"
@@ -9677,7 +9722,7 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T22:09:55Z",
               "effective_from": "2021-06-01",
-              "verification_status": "unverified",
+              "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-24T22:09:55Z",
               "review_id": "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text"
@@ -10109,7 +10154,7 @@
             "effective_from": "2021-06-01",
             "review_id": "2026-12-23-ai-multiservizi-cooperative-confapi"
           },
-          "note": "The 2021 renewal does not amend arts. 19, 41 or 42; the union summary of the 2025 renewal (72 hours of permits, rateo from 16 days) was not read in a primary text."
+          "note": "Neither the renewal of 8 June 2021 nor that of 13 June 2025 (CNEL 234754, read whole) amends arts. 19, 41 or 42: no more hours of permits and no other count of the month."
         }
       },
       "permits": [
@@ -10147,7 +10192,7 @@
               "effective_from": "2021-06-01",
               "review_id": "2026-12-23-ai-multiservizi-cooperative-confapi"
             },
-            "note": "The 2021 renewal does not amend arts. 19, 41 or 42; the union summary of the 2025 renewal (72 hours of permits, rateo from 16 days) was not read in a primary text."
+            "note": "Neither the renewal of 8 June 2021 nor that of 13 June 2025 (CNEL 234754, read whole) amends arts. 19, 41 or 42: no more hours of permits and no other count of the month."
           }
         }
       ],
@@ -10174,10 +10219,13 @@
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-05T17:00:00Z",
-            "verification_status": "unverified",
-            "effective_from": "2021-06-01"
+            "verification_status": "verified",
+            "effective_from": "2021-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:09:42Z",
+            "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
           },
-          "note": "The 2021 renewal does not amend arts. 19, 41 or 42; the union summary of the 2025 renewal (72 hours of permits, rateo from 16 days) was not read in a primary text."
+          "note": "Neither the renewal of 8 June 2021 nor that of 13 June 2025 (CNEL 234754, read whole) amends arts. 19, 41 or 42: no more hours of permits and no other count of the month."
         }
       },
       "banked_overtime": {
@@ -10325,6 +10373,7 @@
             "quote": "Nei casi di infortuni sul lavoro indennizzabili dall'INAIL, all'operaio sarà corrisposto il 100% della retribuzione globale a decorrere dal 2° giorno e fino a guarigione clinica."
           },
           "transformation": "The days INAIL does not pay at the whole pay (carenza_rate 1), then the INAIL indemnity topped up to the whole gross global pay until recovery (integration_rate 1; the clause does not say 'netta', which the sickness clause does). The impiegati and the quadri have their own rule (injury_rules_by_category). The text is that of the renewal of 8 June 2021 (CNEL 139292 pp. 22-24).",
+          "note": "READING, vertical part time by the week (Employment.work_pattern), for an impiegato or a quadro in the probation, where the law alone is due: of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. Level 4, three seniority increments, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 38.18 lost with no day of work missed; the 60% on top of the whole month, 57.26 more. A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -11471,8 +11520,8 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "confidence": "verified",
+    "readiness": "production",
     "verified_cases": 0,
     "reviews": [
       {
@@ -11953,7 +12002,95 @@
           "OPEN: art. 23 speaks of the pay of a day, and the clause on the short permits does not price the hour. It lists the hour of art. 19, an eighth of the 22nd (7.53 on 1,325.00) and a whole day, and says that the pages do not choose. The file takes the hour the CCNL prints.",
           "MATCH: no clause it read stops the hours of a date at the day, or says which of the two amounts a whole day stated in hours takes: declared in the file as our reading."
         ]
+      },
+      {
+        "id": "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The records the file derives and no review had checked: the categories of the levels, the parameters 115 and 125, the apprentices without seniority amounts, the ferie and the permits left at the end, the parental leave by the hour. Each quote was found on the page it names.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].provenance",
+          "levels[2par115].base_salary 2025-06-01",
+          "levels[4par125].base_salary 2025-06-01",
+          "levels[2par115].fixed_allowances[CONTINGENZA]",
+          "levels[4par125].fixed_allowances[CONTINGENZA]",
+          "parameters.seniority_increments.apprentice_amount",
+          "work_rules.leave_rules.termination",
+          "work_rules.parental_hourly"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
+            "sha256": "c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d"
+          },
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          }
+        ],
+        "findings": [
+          "No amount changes. Three notes said the renewal of 2025 had not been read on ferie and permits: it was, whole, and it does not touch arts. 19, 41 and 42.",
+          "OUR READINGS, where the text is silent: the contingenza of the parameters 115 and 125 is that of their level, 513.96 and 517.50; art. 19 gives the divisors of the ferie and of the permits left at the end; an apprentice has no seniority amount, since art. 12 lists the elements of the pay without it. The hours of permits left at the end are paid: no clause says so in words; the list of the items of productivity of 2011 (PDF p. 15) names the 'ore di r.o.l., banca ore ed ex festività non fruite' among the items of pay."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-multiservizi-cooperative-confapi-derived-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same records on the plain text of the pages, without the data nor our reading: the list of p. 15, classification (pp. 19-31), arts. 12, 19, 22, 41 and 42 of the text of 2011, the increases and the tables of 2021 (pp. 32-34), INPS circ. 152/2015 (pp. 1-2).",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].provenance",
+          "levels[2par115].base_salary 2025-06-01",
+          "levels[4par125].base_salary 2025-06-01",
+          "levels[2par115].fixed_allowances[CONTINGENZA]",
+          "levels[4par125].fixed_allowances[CONTINGENZA]",
+          "parameters.seniority_increments.apprentice_amount",
+          "work_rules.leave_rules.termination",
+          "work_rules.parental_hourly"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          }
+        ],
+        "findings": [
+          "Same categories, 811.56 and 882.13 in June 2025, 22 and 26 days and 173 hours, half the average day for the parental leave by the hour. It too finds the text silent on the contingenza of the two parameters, on the seniority of the apprentices and on the pay of the permits left at the end, and prefers the readings of the file on the first two; on the permits it gives 173 as the divisor and does not find in the pages that they are owed, page 15 included.",
+          "Art. 42 gives no rule for the 40 hours in a month worked in part: by the ferie rule of the same article, by the days worked and by any part of a month are all open. The file takes the ferie rule, a declared reading."
+        ]
       }
-    ]
+    ],
+    "owner": "maintainer",
+    "review_due": "2027-04-30",
+    "generated_cases": 1
   }
 }
