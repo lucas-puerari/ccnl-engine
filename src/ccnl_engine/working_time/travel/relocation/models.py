@@ -93,7 +93,11 @@ class RelocationMonths(BaseModel):
             are in the month of pay.
         member_hours: Hours of pay added for each dependant or child moving
             along; ``None`` when the CCNL pays none.
-        divisor: Hours of a month of pay, with ``member_hours``.
+        divisor: Hours of a month of pay, with ``member_hours``; Multiservizi
+            art. 29 states the part of the month itself, "1/15 della stessa
+            per ogni familiare a carico": one over 15.
+        tfr_base: What of it enters the TFR base, when not the rule of the
+            trasferta; an event that states its own wins.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -105,3 +109,4 @@ class RelocationMonths(BaseModel):
     superminimi: bool = False
     member_hours: Decimal | None = Field(default=None, gt=0)
     divisor: Decimal = Field(default=Decimal(173), gt=0)
+    tfr_base: Literal["none", "whole"] | None = None

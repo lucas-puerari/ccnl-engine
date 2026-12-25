@@ -5,15 +5,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
+from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import DataIntegrityError
 
 if TYPE_CHECKING:
     from ccnl_engine.capability.rule.services import Rule
+    from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.sickness.base.models import RegimeDailyBase
     from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
 
-__all__ = ["daily_base", "fixed_term_rule", "inps_rates", "inps_rule"]
+__all__ = ["daily_base", "fixed_term_rule", "inps_cover", "inps_rates", "inps_rule"]
 
 
 def daily_base(ctx: RunContext, regime: str | None) -> RegimeDailyBase | None:
@@ -45,6 +47,36 @@ def inps_rates(ctx: RunContext, regime: str | None) -> InpsSickPayRates:
             "regime of the INPS sick-pay rates"
         )
         raise DataIntegrityError(msg) from None
+
+
+def inps_cover(
+    ctx: RunContext, rates: InpsSickPayRates, category: WorkerCategory | None
+) -> bool | None:
+    """Return whether INPS pays the sickness indemnity to the worker.
+
+    Returns:
+        ``False`` for a group of workers that owes no sickness contribution
+        (:mod:`~ccnl_engine.contribution.insured_group.models`), whatever the
+        category; else, and for an apprentice, who pays the contribution of
+        the law (L. 296/2006 art. 1 c. 773), what the coverage of the table
+        says.
+    """
+    inps = ctx.contract.year_rules.inps
+    group = None if inps is None else inps.insured_group
+    contract = ctx.request.contract_type
+    if (
+        group is not None
+        and not group.sickness_insured
+        and not isinstance(contract, Apprentice)
+    ):
+        return False
+    meta = ctx.contract.ccnl.meta
+    return rates.covers(
+        str(meta.tax_sector),
+        None if category is None else str(category),
+        contract.type,
+        meta.ccnl_id,
+    )
 
 
 def fixed_term_rule(ctx: RunContext) -> tuple[Rule, ...]:

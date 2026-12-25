@@ -15,6 +15,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.period.context.request.chain import base_chain
+from ccnl_engine.seniority.promotion.rules import before_promotion
 from ccnl_engine.variable_pay.commission.rules import (
     extra_month_commission,
     with_commission,
@@ -65,7 +66,7 @@ def _level_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
     before = replace(
         ctx.request,
         level_code=promotion.from_level,
-        seniority=replace(seniority, promotion=None),
+        seniority=before_promotion(seniority),
     )
     level = ctx.contract.ccnl.level_by_code(promotion.from_level)
     old, _ = base_chain(before, replace(ctx.contract, level=level), ctx.worker_category)

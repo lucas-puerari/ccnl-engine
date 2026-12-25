@@ -20,8 +20,8 @@ from ccnl_engine.sickness.day.rules import (
     SickDayKind,
     SickDaySegment,
     classify_days,
-    segment_units,
 )
+from ccnl_engine.sickness.day.unit.rules import segment_units
 from ccnl_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,

@@ -17,7 +17,8 @@ index decides, for that day:
 
 The worker receives the higher of the CCNL target and the INPS indemnity, the
 employer what INPS does not; days of the same treatment form a
-:class:`SickDaySegment`, payable by the CCNL divisor (:func:`segment_units`).
+:class:`SickDaySegment`, payable by the CCNL divisor
+(:mod:`~ccnl_engine.sickness.day.unit.rules`).
 """
 
 from __future__ import annotations
@@ -28,7 +29,6 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.proration.rules import payable_days
 from ccnl_engine.sickness.agricultural import rules as agricultural
 from ccnl_engine.sickness.day.annual import InpsDays, JobState, daily_share
 from ccnl_engine.sickness.day.condition import day_conditions
@@ -51,13 +51,11 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.rules import CcnlDay
     from ccnl_engine.sickness.day.models import SickPayRules
     from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
-    from ccnl_engine.sickness.term.rules import DailyQuota
 
 __all__ = [
     "SickDayKind",
     "SickDaySegment",
     "classify_days",
-    "segment_units",
 ]
 
 _ZERO = Decimal(0)
@@ -151,8 +149,8 @@ def _classify(
 ) -> _Day:
     """Return the kind, INPS rate and worker rate of sick day ``index``.
 
-    A day of the probation of a CCNL that pays after it has the INPS share
-    alone; a day of a hospital stay adds the hospital share of the CCNL.
+    A day of the probation, or before the service, a CCNL pays after has the
+    INPS share alone; a day of a hospital stay adds the hospital share of the CCNL.
     ``share`` is the fraction of the band INPS pays on it (:mod:`..hospital`),
     ``within`` whether the day is within the INPS days of its year.
 
@@ -162,9 +160,9 @@ def _classify(
     ccnl, limit = days
     if limit is not None and not limit.allows(index, day, inps):
         return _Day(SickDayKind.FIXED_TERM_LIMIT, _ZERO, _ZERO)
-    on_probation, stay = day_conditions(rules, ccnl, day, hospital=hospital)
+    not_yet, stay = day_conditions(rules, ccnl, day, hospital=hospital)
     if index <= rules.inps.carenza_days:
-        unpaid = on_probation or ccnl.beyond_comporto
+        unpaid = not_yet or ccnl.beyond_comporto
         carenza = _ZERO if unpaid else max(ccnl.carenza_rate, stay)
         return _Day(SickDayKind.CARENZA, _ZERO, carenza, daily_share=daily_share)
     band = rules.inps.band_rate(index) if rules.inps_cover else _ZERO
@@ -174,7 +172,7 @@ def _classify(
     if ccnl.beyond_comporto:
         return _Day(SickDayKind.BEYOND_COMPORTO, rate, rate, direct)
     kind = SickDayKind.INDEMNIFIED
-    if on_probation:
+    if not_yet:
         return _Day(kind, rate, rate, direct, daily_share, ccnl_rate=_ZERO)
     follows = rules.ccnl.integration_follows_indemnity and day not in rules.holidays
     lost = band - rate if paid and follows else _ZERO
@@ -301,32 +299,3 @@ def classify_days(
             continue
         segments.append(SickDaySegment(day, day, index, **vars(treatment)))
     return tuple(segments)
-
-
-def segment_units(
-    segments: tuple[SickDaySegment, ...], quota: DailyQuota
-) -> tuple[Decimal, ...]:
-    """Return the payable units of each segment under the CCNL divisor.
-
-    Days are counted as the CCNL counts a partial month
-    (:func:`~ccnl_engine.compensation.proration.rules.payable_days`), from the
-    first sick day; hours for ``by_hourly``.  The running total never
-    exceeds the divisor: a month of sickness is worth one monthly pay.
-
-    Returns:
-        One unit count per segment, in segment order.
-    """
-    if not segments:
-        return ()
-    start = segments[0].first
-    per_day = quota.daily_hours or Decimal(1)
-
-    def cumulative(last: date) -> Decimal:
-        if last < start:
-            return _ZERO
-        days = payable_days(quota.method, start, last, quota.rest_day)
-        return min(Decimal(days) * per_day, quota.divisor)
-
-    return tuple(
-        cumulative(s.last) - cumulative(s.first - timedelta(days=1)) for s in segments
-    )

@@ -1084,6 +1084,17 @@
       ]
     },
     {
+      "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 190 comma 3 lettera b",
+      "text": 0,
+      "page": 134,
+      "quote": "(periodo di carenza) qualora la durata della malattia superi i cinque giorni",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "injury",
       "variant": "employer_full_wage",
       "clause": "Articolo 191",

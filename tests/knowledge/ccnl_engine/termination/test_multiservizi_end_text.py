@@ -8,6 +8,10 @@ CCNL of 8 June 2021, PDF pages:
   it, 7 days for the operai;
 - art. 8 (p. 21): in the probation the employment ends "senza preavviso né
   indennità per la risoluzione stessa";
+- arts. 56 and 58 (pp. 68 and 70): a death, a closure and a bankruptcy owe the
+  notice "come per il caso di licenziamento", and so do a pay over fifteen days
+  late, a transfer refused and a stop of more than eight days (arts. 18, 29 and
+  34, pp. 41, 46 and 53) to the worker who resigns for them;
 - art. 55 (p. 68): the elements "tassativamente sotto indicati" of the TFR;
   the overtime is not among them, "indennità che abbiano carattere non
   occasionale" are, and art. 38 (p. 56) adds the premium of the night work
@@ -18,6 +22,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -27,8 +32,20 @@ from ccnl_engine.events import (
     OvertimeEvent,
     WorkEvent,
 )
-from ccnl_engine.inputs import TerminationCause, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import dismissed, notice_paid
+from ccnl_engine.inputs import (
+    DismissalGround,
+    EmploymentPeriod,
+    PersonalWithholding,
+    PersonalWithholdingKind,
+    TerminationCause,
+    WorkerCategory,
+)
+from tests.knowledge.ccnl_engine.employment.builders import (
+    amounts,
+    commercio_run,
+    dismissed,
+    notice_paid,
+)
 from tests.knowledge.ccnl_engine.multiservizi_cases import (
     ANIP,
     COOP,
@@ -103,6 +120,65 @@ def test_the_indemnity_of_the_cooperatives(
     2,208.71 x 14 / 12 x 2.
     """
     assert notice_paid(dismissed(COOP, level, category)) == [Decimal(amount)]
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "amount"),
+    [(ANIP, "792.10"), (COOP, "815.44")],
+    ids=["anip", "cooperative"],
+)
+@pytest.mark.parametrize(
+    "end",
+    [
+        {"cause": TerminationCause.DEATH},
+        {"ground": DismissalGround.CLOSURE},
+        {"cause": _LEFT, "just_cause": True},
+    ],
+    ids=["death", "closure", "resignation-for-cause"],
+)
+def test_the_ends_that_owe_the_notice(
+    ccnl: str, amount: str, end: dict[str, Any]
+) -> None:
+    """Fifteen days: 1,357.89 x 14 / 12 / 2 = 792.10, with the seniority of 54.39."""
+    worker = Leaver(ccnl, "2", date(2020, 1, 1), OPERAIO)
+
+    assert notice_paid(terminate(worker, date(2026, 3, 31), **end)) == [Decimal(amount)]
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "penalty"),
+    [(ANIP, "792.10"), (COOP, "815.44")],
+    ids=["anip", "cooperative"],
+)
+def test_the_penalty_of_ten_days_of_absence(ccnl: str, penalty: str) -> None:
+    """Art. 48 C (p. 62): dismissed without notice, the firm keeps the indemnity.
+
+    "Una somma pari all'indennità sostitutiva del preavviso dovuta per il
+    licenziamento": the fifteen days, not the seven of a resignation.
+    """
+    hired, last = date(2020, 1, 1), date(2026, 3, 31)
+    kept = PersonalWithholding(
+        "art-48-c",
+        PersonalWithholdingKind.EMPLOYER_ADVANCE,
+        date(2026, 3, 1),
+        date(2026, 3, 1),
+        Decimal(penalty),
+        Decimal(penalty),
+        whole_at_end=True,
+    )
+    result = commercio_run(
+        ccnl_id=ccnl,
+        level_code="2",
+        category=OPERAIO,
+        full_time_week_days=5,
+        employment_period=EmploymentPeriod(hired, last, _FIRED, just_cause=True),
+        personal_withholdings=(kept,),
+    )
+
+    assert not notice_paid(result)
+    assert amounts(result, "personal_withholding") == notice_paid(
+        terminate(Leaver(ccnl, "2", hired, OPERAIO), last)
+    )
 
 
 @_BOTH
