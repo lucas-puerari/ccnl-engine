@@ -39,6 +39,13 @@ _HOLDING = (
     SicknessEpisode,
     WorkInjuryEvent,
 )
+#: Roles of who works on a rota of shifts, as the CCNL files name them.
+_ON_SHIFTS = frozenset({
+    "ciclo_continuo",
+    "turno_2x7",
+    "turno_3x7",
+    "turno_semicontinuo",
+})
 
 
 def _regular_shifts(request: PeriodCalculationRequest) -> bool:
@@ -46,10 +53,11 @@ def _regular_shifts(request: PeriodCalculationRequest) -> bool:
 
     Returns:
         ``True`` with the shifts of the rotation (``Employment.weekly_shifts``,
-        ``qualifying_shifts``), or with a shift of the run that is not said to be
-        occasional.
+        ``qualifying_shifts`` or a role of the rota), or with a shift of the run
+        that is not said to be occasional.
     """
-    if request.weekly_shifts or request.qualifying_shifts:
+    roles = request.held_roles & _ON_SHIFTS
+    if request.weekly_shifts or request.qualifying_shifts or roles:
         return True
     return any(
         (isinstance(event, ShiftWorkEvent) and event.regular is not False)

@@ -169,9 +169,12 @@ employment dates and never from the runs already closed:
   (`SicknessCumulation.leave_past_comporto`; Informatica Unimatica, art. 58): the
   ferie of the categories it names go on at the four weeks of the law alone, 20
   days a year on a five-day week, and in the days a certified disability adds the
-  permits stop as well;
+  permits stop as well. Chimica affini PMI, art. 45: for every category, the permits
+  on every day past the comporto, and 20 days on a six-day week too, because a day
+  of ferie there is a fifth of the week (`ferie_in_fifths`);
 - where the normal pay holds the premiums of the regular shifts
-  (`WorkRules.regular_shift_premiums`; Informatica Unimatica, arts. 114 and 115),
+  (`WorkRules.regular_shift_premiums`; Informatica Unimatica, arts. 114 and 115;
+  Chimica affini PMI, art. 34, where they stay out of the TFR as every premium does),
   the caller states their monthly average in `PeriodFacts.shift_premium_average`:
   it is in the tredicesima and its ratei, in the sickness, injury and maternity and
   the TFR of those days and of a paternity leave, in the notice, in a holiday on a Sunday and in the leave

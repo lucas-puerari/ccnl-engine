@@ -29,11 +29,13 @@ class LeaveCut:
         ferie: Days that mature the four weeks of the law alone.
         permits: Days that mature no permit.
         known: Whether the category that decides the ferie is stated.
+        fifths: Whether a day of ferie is a fifth of the week.
     """
 
     ferie: frozenset[date] = frozenset()
     permits: frozenset[date] = frozenset()
     known: bool = True
+    fifths: bool = False
 
 
 def leave_cut(ctx: RunContext) -> LeaveCut:
@@ -56,8 +58,11 @@ def leave_cut(ctx: RunContext) -> LeaveCut:
     month = (ctx.request.period_id.year, ctx.request.period_id.month)
     late = frozenset(day for day in past.every if (day.year, day.month) == month)
     added = late & past.disability if clause.disability_days else frozenset()
+    permits = late if clause.permits else added
     category = ctx.worker_category
     if category in clause.ferie_categories:
-        return LeaveCut(ferie=late, permits=added)
+        return LeaveCut(ferie=late, permits=permits, fifths=clause.ferie_in_fifths)
     known = category is not None or not clause.ferie_categories or late == added
-    return LeaveCut(ferie=added, permits=added, known=known)
+    return LeaveCut(
+        ferie=added, permits=permits, known=known, fifths=clause.ferie_in_fifths
+    )

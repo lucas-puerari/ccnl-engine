@@ -51,7 +51,10 @@ def window_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
     if not any(paid) and not any(shifts):
         return chains
     chains = chains or (ctx.ratei_chain,) * len(paid)
-    held = map(with_shift_average, chains, shifts)
+    held = (
+        with_shift_average(chain, average, ccnl)
+        for chain, average in zip(chains, shifts, strict=True)
+    )
     return tuple(map(with_commission, held, paid))
 
 

@@ -260,15 +260,14 @@ class ShiftWorkEvent:
     Attributes:
         event_date: Calendar date the shift was worked.
         supplement_amount: Shift allowance in EUR, >= 0; reported as
-            caller-supplied.  ``None`` (the default) derives it from the
-            CCNL band of ``kind`` and hourly base, ``hours`` and ``kind``
-            required.
+            caller-supplied.  ``None`` derives it from the CCNL band of
+            ``kind`` and hourly base: ``hours`` and ``kind`` required.
         hours: Hours of the shift, above 0 and at most 744.
         kind: The shift of the rotation; ``None`` when not stated.
-        shifts: Days of shift worked, for a CCNL that pays the day of shift
-            (Sanità art. 67 c. 2: "per ogni giornata di effettivo lavoro").
-        service: The kind of rotation, by the code of the CCNL band, for a
-            CCNL that pays it by the rotation (Mobilità AF art. 30).
+        shifts: Days of shift worked, where the CCNL pays the day of shift (Sanità
+            art. 67 c. 2: "per ogni giornata di effettivo lavoro"); 0 for a
+            paid day off, without the sum of a night (Chimica PMI art. 34).
+        service: The kind of rotation, by the code of the CCNL band that pays it.
         regular: Whether the work is not occasional, which puts its pay in the
             TFR of a CCNL silent on it; ``None`` counts as regular.
     """
@@ -292,6 +291,7 @@ class ShiftWorkEvent:
             self.shifts,
             self.service,
             self.regular,
+            fewest_shifts=0,
         )
         if self.kind is not None:
             kind = parse_enum(

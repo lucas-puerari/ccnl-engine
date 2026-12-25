@@ -58,6 +58,7 @@ from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.reflection.services import run_pay_share
+from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
@@ -141,7 +142,8 @@ def _settlement_terms(
             ctx.request.held_roles,
         ),
         recover_excess=None if period is None else period.recover_excess_ferie,
-        outside_tfr=outside_tfr(chains.closing),
+        outside_tfr=outside_tfr(chains.closing)
+        + shift_average_outside_tfr(ccnl, ctx.request),
     )
 
 

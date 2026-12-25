@@ -46,6 +46,7 @@ from ccnl_engine.compensation.sunday_holiday.suspension.rules import owed_days
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.reflection.services import run_holiday_pay
+from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
@@ -152,7 +153,8 @@ def _less_outside(
     Returns:
         ``found``, measured on ``monthly``, with ``outside_tfr`` set.
     """
-    left = in_tfr(found.amount, monthly, outside_tfr(ctx.regular_chain))
+    shifts = shift_average_outside_tfr(ctx.contract.ccnl, ctx.request)
+    left = in_tfr(found.amount, monthly, outside_tfr(ctx.regular_chain) + shifts)
     return replace(found, outside_tfr=found.amount - left)
 
 

@@ -95,7 +95,8 @@ class AccrualFacts:
         permit_service: The days served that mature the permits, in a month with
             sick days that do not, by its month rule; ``None`` for
             :attr:`service`.
-        week_days: Working days of the full-time week.
+        week_days: Days of ferie in a week: the working days of the full-time
+            week, or five where the CCNL counts them in fifths.
         hours_ratio: Part-time ratio of the month the days accrued keep,
             ``None`` under a CCNL that does not pay them at it.
     """

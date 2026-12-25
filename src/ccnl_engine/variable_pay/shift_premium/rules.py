@@ -7,7 +7,9 @@ tredicesima "in base alla media maturata nell'anno".  The average is of what the
 worker was paid, not of a cycle: only who holds the payslips knows it, so the caller
 states it once, as ``PeriodFacts.shift_premium_average``.  The tredicesima, its ratei,
 the sickness, the injury, the maternity, the notice, the holidays on a Sunday and the
-residual leave hold it; the days of ferie taken are paid the shifts they had.
+residual leave hold it; the days of ferie taken are paid the shifts they had.  It is
+in the TFR as the premiums are: out of it where the CCNL leaves them out (Unionchimica
+art. 63).
 """
 
 from __future__ import annotations
@@ -27,6 +29,7 @@ __all__ = [
     "SHIFT_PREMIUMS",
     "holds_shift_premiums",
     "monthly_shift_average",
+    "shift_average_outside_tfr",
     "thirteenth_shift_average",
     "with_shift_average",
 ]
@@ -90,10 +93,36 @@ def thirteenth_shift_average(
     return average if kind == _THIRTEENTH else _ZERO
 
 
-def with_shift_average(chain: MonthlyPayChain, amount: Decimal) -> MonthlyPayChain:
+def _in_tfr(ccnl: CCNL) -> bool:
+    """Return whether the TFR of the CCNL holds the premiums of the shifts.
+
+    Returns:
+        ``False`` when its rule on the supplements leaves the premiums out.
+    """
+    work = ccnl.work_rules
+    rule = None if work is None else work.supplement_tfr
+    return rule is None or rule.premiums != "excluded"
+
+
+def shift_average_outside_tfr(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal:
+    """Return the monthly shift premiums an institute holds and the TFR does not.
+
+    Returns:
+        :func:`monthly_shift_average` where the CCNL leaves the premiums out of the
+        TFR, else zero.
+    """
+    average = monthly_shift_average(ccnl, request)
+    return _ZERO if _in_tfr(ccnl) else average
+
+
+def with_shift_average(
+    chain: MonthlyPayChain, amount: Decimal, ccnl: CCNL
+) -> MonthlyPayChain:
     """Return ``chain`` paying the average shift premiums as an allowance.
 
     Returns:
-        ``chain`` itself for a zero amount.
+        ``chain`` itself for a zero amount; out of the TFR with the premiums.
     """
-    return with_commission(chain, amount, SHIFT_PREMIUMS, _DESCRIPTION)
+    return with_commission(
+        chain, amount, SHIFT_PREMIUMS, _DESCRIPTION, tfr=_in_tfr(ccnl)
+    )

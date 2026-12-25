@@ -12,20 +12,24 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.types import present
 from ccnl_engine.variable_pay.commission.rules import with_commission
 from ccnl_engine.variable_pay.shift_premium.rules import (
     SHIFT_PREMIUMS,
     holds_shift_premiums,
     monthly_shift_average,
+    shift_average_outside_tfr,
     thirteenth_shift_average,
     with_shift_average,
 )
+from ccnl_engine.working_time.tfr.models import SupplementTfr
 from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO
 from tests.knowledge.ccnl_engine.variable_pay import (
     test_unimatica_shift_premiums_text as text,
 )
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.events import WorkEvent
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
@@ -82,7 +86,7 @@ def test_the_month_holds_it() -> None:
 
 def test_the_allowance_of_the_average() -> None:
     """Its own code, whole for a part time and an apprentice; nothing for zero."""
-    ((allowance, amount),) = with_shift_average(_CHAIN, Decimal(80)).allowances
+    ((allowance, amount),) = with_shift_average(_CHAIN, Decimal(80), _CCNL).allowances
 
     assert amount == Decimal(80)
     assert (allowance.code, allowance.description) == (
@@ -93,7 +97,51 @@ def test_the_allowance_of_the_average() -> None:
     assert allowance.monthly.value_at(date(2026, 12, 1)) == Decimal(80)
     assert allowance.part_time_proportionable is False
     assert allowance.apprenticeship_pct_relevant is False
-    assert with_shift_average(_CHAIN, Decimal(0)) is _CHAIN
+    assert allowance.tfr_relevant is True
+    assert with_shift_average(_CHAIN, Decimal(0), _CCNL) is _CHAIN
+
+
+def _with_premiums(tfr: SupplementTfr | None) -> CCNL:
+    """Return the CCNL with its rule on the premiums in the TFR, or without one.
+
+    Returns:
+        A copy of the bundled agreement.
+    """
+    work = present(_CCNL.work_rules)
+    rule = present(work.supplement_tfr)
+    stated = None if tfr is None else rule.model_copy(update={"premiums": tfr})
+    return _CCNL.model_copy(
+        update={"work_rules": work.model_copy(update={"supplement_tfr": stated})}
+    )
+
+
+@pytest.mark.parametrize(
+    ("tfr", "outside"),
+    [
+        (SupplementTfr.EXCLUDED, "80.5"),
+        (SupplementTfr.IF_REGULAR, "0"),
+        (SupplementTfr.INCLUDED, "0"),
+        (None, "0"),
+    ],
+)
+def test_the_average_is_out_of_the_tfr_with_the_premiums(
+    tfr: SupplementTfr | None, outside: str
+) -> None:
+    """As the supplements of the CCNL; in without a rule."""
+    ccnl = _with_premiums(tfr)
+    ((allowance, _),) = with_shift_average(_CHAIN, Decimal(80), ccnl).allowances
+
+    assert shift_average_outside_tfr(ccnl, _request("80.5")) == Decimal(outside)
+    assert allowance.tfr_relevant is (outside == "0")
+
+
+def test_a_ccnl_without_work_rules_leaves_nothing_out() -> None:
+    """There is no premium to leave out."""
+    ccnl = _CCNL.model_copy(update={"work_rules": None})
+
+    assert shift_average_outside_tfr(ccnl, _request(None)) == 0
+    ((allowance, _),) = with_shift_average(_CHAIN, Decimal(80), ccnl).allowances
+    assert allowance.tfr_relevant is True
 
 
 def test_the_commissions_keep_their_own_code() -> None:

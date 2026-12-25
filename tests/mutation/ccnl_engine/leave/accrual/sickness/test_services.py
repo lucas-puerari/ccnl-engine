@@ -139,6 +139,28 @@ def test_each_part_of_the_clause_stands_alone(monkeypatch: pytest.MonkeyPatch) -
     )
 
 
+@pytest.mark.parametrize("category", [_OPERAIO, _IMPIEGATO])
+def test_the_permits_stop_on_every_day_past_the_comporto(
+    monkeypatch: pytest.MonkeyPatch, category: WorkerCategory
+) -> None:
+    """Where the clause says so, disability or not; the ferie by the category."""
+    clause = _with(permits=True)
+    ferie = _OCTOBER if category is _OPERAIO else frozenset[date]()
+
+    assert _cut(monkeypatch, category, ccnl=clause) == LeaveCut(
+        ferie=ferie, permits=_OCTOBER
+    )
+
+
+@pytest.mark.parametrize("category", [_OPERAIO, _IMPIEGATO])
+def test_a_day_of_ferie_is_a_fifth_of_the_week(
+    monkeypatch: pytest.MonkeyPatch, category: WorkerCategory
+) -> None:
+    """Where the clause says so, whatever the category."""
+    assert _cut(monkeypatch, category).fifths is False
+    assert _cut(monkeypatch, category, ccnl=_with(ferie_in_fifths=True)).fifths is True
+
+
 def test_a_ccnl_without_the_clause_stops_nothing() -> None:
     """No work rules, sickness rules, count or clause; no fact is read."""
     count = _COUNT.model_copy(update={"leave_past_comporto": None})

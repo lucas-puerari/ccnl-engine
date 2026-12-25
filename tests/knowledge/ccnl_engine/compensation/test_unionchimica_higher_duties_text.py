@@ -137,7 +137,8 @@ def test_the_ferie_of_the_stretch() -> None:
     """Five days from 11 March: no line of their own, and 5 of the year accrued."""
     ferie = LeaveTakenEvent(date(2026, 3, 11), LeaveBucket.FERIE, Decimal(5))
     march = _year(*_MARCH, ferie)[3, False]
-    (balance,) = march.closing_state.accrual.leave.balances
+    balances = march.closing_state.accrual.leave.balances
+    (balance,) = (b for b in balances if b.bucket is LeaveBucket.FERIE)
 
     assert paid(march, "base_salary_2026-03-regular") == Decimal("1747.86")
     assert balance.accrued_twelfths == balance.taken_twelfths == Decimal(60)

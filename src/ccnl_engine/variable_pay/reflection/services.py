@@ -27,6 +27,7 @@ from ccnl_engine.variable_pay.commission.window.rules import (
 )
 from ccnl_engine.variable_pay.shift_premium.rules import (
     monthly_shift_average,
+    shift_average_outside_tfr,
     thirteenth_shift_average,
     with_shift_average,
 )
@@ -59,7 +60,8 @@ def run_month_pay(
         ``chain`` itself on a regular month, which pays the elements as such.
     """
     paid = diaria.run_month_pay(chain, ccnl, request, kind)
-    paid = with_shift_average(paid, thirteenth_shift_average(ccnl, request, kind.value))
+    average = thirteenth_shift_average(ccnl, request, kind.value)
+    paid = with_shift_average(paid, average, ccnl)
     return with_commission(paid, extra_month_commission(ccnl, request, kind.value))
 
 
@@ -122,7 +124,9 @@ def suspension_share(ctx: RunContext) -> Decimal:
     Returns:
         The diaria share, the average shift premiums and the average commissions,
         also of a worker whose absences are paid without them (Alimentaristi
-        cooperative art. 57).
+        cooperative art. 57); no premiums where the TFR leaves them out.
     """
-    average = suspension_average(ctx.contract.ccnl, ctx.request) or Decimal(0)
-    return diaria.run_pay_share(ctx) + average + _shift_average(ctx)
+    ccnl, request = ctx.contract.ccnl, ctx.request
+    average = suspension_average(ccnl, request) or Decimal(0)
+    shifts = _shift_average(ctx) - shift_average_outside_tfr(ccnl, request)
+    return diaria.run_pay_share(ctx) + average + shifts

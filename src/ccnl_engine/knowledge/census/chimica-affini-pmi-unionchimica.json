@@ -204,9 +204,11 @@
       "discriminant": "january_february_2026_arrears",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "January 2026 rates are present, but no retroactive January–February arrears calculation is established; add arrears handling and a dated test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_arrears_text.py::test_the_two_months_paid_in_march"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_merit_in_hourly_base",
@@ -445,11 +447,15 @@
         "section": "Art. 34"
       },
       "discriminant": "retained_55_or_32_years",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.regular_shift_premiums",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 34 (retained_55_or_32_years; cited: tanti centottantesimi dell'indennità di). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_the_sum_kept_by_who_leaves_the_shifts[contributions]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_the_sum_kept_by_who_leaves_the_shifts[fifteen-years]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_the_sum_kept_by_who_leaves_the_shifts[ten-years]"
+      ],
+      "remediation": ""
     },
     {
       "id": "night_work_shift_average_in_indirect_pay",
@@ -460,11 +466,19 @@
         "section": "Art. 34"
       },
       "discriminant": "shift_average_in_indirect_pay",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.regular_shift_premiums",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 34 (shift_average_in_indirect_pay; cited: maggiorazione media relativa al ciclo completo dei turni). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_a_month_away_is_paid_on_the_average[injury]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_a_month_away_is_paid_on_the_average[maternity]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_a_month_away_is_paid_on_the_average[sickness]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_the_end_of_the_employment",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_the_shift_of_a_day_off_has_no_sum_of_the_night[0-35.89]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_the_shift_of_a_day_off_has_no_sum_of_the_night[1-41.89]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_the_thirteenth_holds_the_average"
+      ],
+      "remediation": ""
     },
     {
       "id": "overtime_beyond_48_30_percent",
@@ -980,13 +994,24 @@
       "discriminant": "disability_extra_90_days_unpaid",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_ferie[twenty-five-on-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_ferie[twenty-five]",
+        "tests/knowledge/ccnl_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_ferie[twenty-on-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_ferie[twenty-three]",
+        "tests/knowledge/ccnl_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_ferie[twenty]",
+        "tests/knowledge/ccnl_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_permits",
+        "tests/knowledge/ccnl_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_thirteenth[215-days]",
+        "tests/knowledge/ccnl_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_thirteenth[260-days-of-six]",
+        "tests/knowledge/ccnl_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_thirteenth[260-days]",
+        "tests/knowledge/ccnl_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_thirteenth[disabled]",
         "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[first-day]",
         "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[ninetieth]",
-        "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[ninety-first]"
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[ninety-first]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[no-disability]"
       ],
-      "remediation": "The 90 unpaid working days are encoded (cumulation.disability) and tested in tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py. Still open: the clause stops 'l'anzianità in riferimento ad ogni istituto' on those days, and the engine goes on accruing ratei, TFR and seniority."
+      "remediation": ""
     },
     {
       "id": "sickness_fixed_term_quarter_max_six_months",
