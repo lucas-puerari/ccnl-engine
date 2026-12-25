@@ -7,6 +7,10 @@ Signed text of 2018, PDF pages.
   15 giorni" as a whole month.
 - Art. 25 (p. 25): "permessi retribuiti pari a 16 ore per anno solare", the part
   not taken "direttamente retribuita al lavoratore entro il 31 gennaio".
+- Art. 28 (pp. 27-28): the overtime banked with its premium in hours and 4% more,
+  the hours left paid "al valore della retribuzione oraria vigente".
+- Art. 30 (p. 28): "8 ore di permessi retribuiti aggiuntivi" in a year of flexible
+  weeks over 40 hours; art. 39 (p. 41): the part time in proportion.
 - Art. 59 (p. 51): "4 giorni di riposo compensativo retribuito (8 ore per regime
   di prestazione su 5 giorni e 6 ore e 40 minuti per prestazione su 6 giorni".
 - Art. 60 (p. 52): the hour is the monthly pay over 173.
@@ -31,7 +35,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import LeaveBucket
+from ccnl_engine.events import LeaveBucket, OvertimeEvent, OvertimeKind
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     LeaveBalance,
@@ -39,9 +43,11 @@ from ccnl_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,
+    WeeklyHours,
     WorkerCategory,
 )
 from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from tests.knowledge.ccnl_engine.comunicazione_cases import artisan
 
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
@@ -71,8 +77,7 @@ def _run(
                 employment_period=EmploymentPeriod(hired, end),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
-                roles=frozenset(),
-                **fields,
+                **{"roles": frozenset(), **fields},
             ),
             employer=EmployerProfile(headcount=Headcount(10)),
             facts=PeriodFacts(),
@@ -100,10 +105,27 @@ def _paid(result: PeriodResult) -> dict[str, Decimal]:
         ({"category": WorkerCategory.IMPIEGATO}, ("22.5", "16", "32")),
         ({"hired": date(2010, 1, 1)}, ("22.5", "16", "32")),
         ({"full_time_week_days": 6}, ("27", "16", "26.67")),
+        ({"roles": frozenset({"flessibilita_oltre_40"})}, ("22.5", "24", "32")),
+        (
+            {
+                "weekly_hours": WeeklyHours(Decimal(20)),
+                "full_time_weekly_hours": WeeklyHours(Decimal(40)),
+            },
+            ("22.5", "8", "16"),
+        ),
         ({"hired": date(2026, 3, 16)}, ("22.5", "16", "32")),
         ({"hired": date(2026, 3, 17)}, ("0", "0", "0")),
     ],
-    ids=["operaio", "impiegato", "ten-years", "six-days", "16-days", "15-days"],
+    ids=[
+        "operaio",
+        "impiegato",
+        "ten-years",
+        "six-days",
+        "flexible",
+        "half-time",
+        "16-days",
+        "15-days",
+    ],
 )
 def test_the_year_of_leave(worker: dict[str, Any], year: tuple[str, str, str]) -> None:
     """180 hours are 22.5 days of eight or 27 of 6 h 40; a month is a twelfth."""
@@ -157,3 +179,34 @@ def test_the_permits_of_the_year_before_are_paid_in_january() -> None:
         Decimal("163.10")
     ]
     assert result.period_gross == Decimal("1763.56") + Decimal("163.10")
+
+
+@pytest.mark.parametrize(
+    ("kind", "hours", "week"),
+    [
+        pytest.param(OvertimeKind.WEEKDAY, "11.232", 40, id="weekday"),
+        pytest.param(OvertimeKind.NIGHT, "12.064", 40, id="night"),
+        pytest.param(OvertimeKind.HOLIDAY, "12.48", 40, id="holiday"),
+        pytest.param(OvertimeKind.NIGHT_HOLIDAY, "13.728", 40, id="holiday-night"),
+        pytest.param(OvertimeKind.SUPPLEMENTARY, "9.152", 20, id="part-time"),
+    ],
+)
+def test_eight_hours_in_the_bank(kind: OvertimeKind, hours: str, week: int) -> None:
+    """8 x 1.35, 1.45, 1.50, 1.65 and 1.10, then 4% more; nothing is paid at once."""
+    hours_of: dict[str, Any] = {
+        "weekly_hours": WeeklyHours(Decimal(week)),
+        "full_time_weekly_hours": WeeklyHours(Decimal(40)),
+    }
+    extra = OvertimeEvent(date(2026, 3, 10), Decimal(8), kind=kind, banked=True)
+    result = artisan(extra, **hours_of)
+    (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
+
+    assert bank.accrued == Decimal(hours)
+    assert result.period_gross == artisan(**hours_of).period_gross
+
+
+def test_the_bank_left_is_paid_in_december() -> None:
+    """11.232 hours at 1,848.56 / 173 = 10.6853, the hour of December."""
+    left = LeaveBalance(LeaveBucket.BANCA_ORE, 2026, Decimal("11.232") * 12, Decimal(0))
+
+    assert _paid(_run(12, left))["banca_ore"] == Decimal("120.02")

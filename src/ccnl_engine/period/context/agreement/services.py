@@ -11,6 +11,7 @@ from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.compensation.category_months.rules import with_category_months
 from ccnl_engine.compensation.entry.absences import known_absences
 from ccnl_engine.compensation.entry.step.rules import category_step
+from ccnl_engine.compensation.entry.term.comporto.rules import with_term_comporto
 from ccnl_engine.compensation.entry.transition import require_effective_salary
 from ccnl_engine.compensation.fixed_term.rules import with_fixed_term_tfr
 from ccnl_engine.compensation.payment_day.rules import with_pay_day
@@ -142,7 +143,9 @@ def load_contract(
         ccnl, _category(ccnl, request), request.contract_type, request.level_code
     )
     ccnl = with_category_months(ccnl, _category(ccnl, request))
-    ccnl = with_cohorts(ccnl, request, period_id)
+    ccnl = with_term_comporto(
+        with_cohorts(ccnl, request, period_id), request.contract_type
+    )
     ccnl = with_worker_pay(ccnl, request, _category(ccnl, request))
     try:
         selected_level = ccnl.level_by_code(request.level_code)

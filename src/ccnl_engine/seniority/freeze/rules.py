@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.seniority.freeze.models import SeniorityFreeze
@@ -25,15 +26,18 @@ def frozen_training(
         training_end: Its last day, ``None`` while it lasts.
 
     Returns:
-        ``rules`` with a freeze from the hire to ``apprentice_counted_from``;
-        ``rules`` itself without the clause, for a later hire or for a
-        training over before that day.
+        ``rules`` with a freeze from the hire to ``apprentice_counted_from``,
+        or to the end of a training over before that day when the CCNL leaves
+        it out too (``former_training_excluded``); ``rules`` itself without the
+        clause, for a later hire or for a former training that counts.
     """
     start = rules.apprentice_counted_from
     if start is None or hired_on is None or hired_on >= start:
         return rules
     if training_end is not None and training_end < start:
-        return rules
+        if not rules.former_training_excluded:
+            return rules
+        start = training_end + timedelta(days=1)
     freeze = SeniorityFreeze(valid_from=hired_on, valid_until=start)
     return rules.model_copy(update={"freezes": (*rules.freezes, freeze)})
 

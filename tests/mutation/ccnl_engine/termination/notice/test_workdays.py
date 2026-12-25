@@ -121,3 +121,15 @@ def test_the_weekday_of_the_act_does_not_change_the_indemnity(received: date) ->
     )
     (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
     assert due.amount == Decimal("1226.67")
+
+
+@pytest.mark.parametrize(
+    ("week_days", "pays"), [(5, "1.3873"), (6, "1.1561"), (None, "1.1561")]
+)
+def test_the_days_of_a_month_the_band_states(week_days: int | None, pays: str) -> None:
+    """Thirty days of eight hours, or of six hours and forty minutes, over 173."""
+    band = _TWENTY.model_copy(
+        update={"days": 30, "month_working_days": Decimal("21.625")}
+    )
+
+    assert round(band_months(band, week_days), 4) == Decimal(pays)

@@ -87,7 +87,7 @@ def band_months(band: NoticeBand, week_days: int | None) -> Decimal:
         ``indemnity_months`` when the band states it; for a band in working
         days, its days over the working days of a month of the week (22 on
         a five-day week, else 26; 26 on any week for a band in days of a
-        six-day week or that counts the Saturday); the
+        six-day week or that counts the Saturday; those the band states); the
         months and days of the band, a day a thirtieth, otherwise.
     """
     if band.indemnity_months is not None:
@@ -95,6 +95,8 @@ def band_months(band: NoticeBand, week_days: int | None) -> Decimal:
     if band.working_days:
         six = band.six_day_week or band.saturday_counts or week_days != 5
         month = _MONTH_WORKING_DAYS[6 if six else 5]
+        if band.month_working_days is not None:
+            month = band.month_working_days * (_SIX_DAY_RATIO if six else 1)
         return Decimal(band.days) / month
     return Decimal(band.months) + Decimal(band.days) / _MONTH_DAYS
 
