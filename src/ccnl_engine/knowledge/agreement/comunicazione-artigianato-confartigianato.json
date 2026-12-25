@@ -5451,7 +5451,7 @@
     "effective_until": null,
     "source": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
     "verification_status": "unverified",
-    "source_hash": "e63b55961f992467454e17cf15567d5c2970a02d0611e35b695e2fc6d68664da",
+    "source_hash": "8cc9c42f4bdfaf91dace14e90cf7c23647443fa7b731cedf30213e0eec73be15",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6528,7 +6528,7 @@
           "section": "Articolo 28 Banca ore",
           "quote": "possibile recuperare tutte le ore di lavoro supplementare e straordinario svolto compresa la traduzione in termini di quantità orarie delle relative maggiorazioni spettanti secondo le modalità di cui al suddetto art. 27, purché tale volontà risulti da un atto sottoscritto tra l'impresa ed il lavoratore."
         },
-        "transformation": "The premium becomes hours of rest: nothing of it is paid with the month.",
+        "transformation": "The premium becomes hours of rest: nothing of it is paid with the month. DECLARED READING: an hour banked in the 36-hour week of the third shift is one hour of the account; not recovered in twelve months, it is paid at the ordinary hour, 1/173. The 14.04 hours that ten become, at 1,846.51 a month, are 149.86; on 1/156 they would be 166.19.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

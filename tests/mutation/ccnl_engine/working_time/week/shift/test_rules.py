@@ -126,6 +126,7 @@ def test_the_week_not_stated_is_asked(event: TimeWorkEvent, feature: str) -> Non
     [
         OvertimeEvent(_DAY, _TEN, third_shift_week=False),
         OvertimeEvent(_DAY, _TEN, in_periodic_shift=False),
+        OvertimeEvent(_DAY, _TEN, banked=True),
         OvertimeEvent(_DAY, _TEN, hourly_rate=Decimal(12)),
         HolidayWorkEvent(_DAY, supplement_amount=Decimal(20)),
         ShiftWorkEvent(_DAY, hours=_TEN, kind=ShiftKind.NIGHT),
@@ -135,6 +136,7 @@ def test_the_week_not_stated_is_asked(event: TimeWorkEvent, feature: str) -> Non
     ids=[
         "another-week",
         "no-turnista",
+        "banked",
         "own-rate",
         "own-amount",
         "the-shift-itself",

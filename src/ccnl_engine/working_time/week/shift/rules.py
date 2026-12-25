@@ -86,13 +86,11 @@ def _asks_the_week(event: TimeWorkEvent) -> bool:
     """Return whether the week changes the pay of ``event`` and is not stated.
 
     Returns:
-        ``False`` for a worker stated off shifts, a value of the caller, or an
-        event of another work.
+        ``False`` for a worker stated off shifts, hours banked for a rest, a value
+        of the caller, or an event of another work.
     """
-    if (
-        type(event) not in _FEATURES
-        or getattr(event, "in_periodic_shift", None) is False
-    ):
+    off_shifts = getattr(event, "in_periodic_shift", None) is False
+    if type(event) not in _FEATURES or off_shifts or getattr(event, "banked", False):
         return False
     priced = (
         getattr(event, "hourly_rate", None),
