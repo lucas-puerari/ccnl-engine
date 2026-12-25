@@ -56,11 +56,19 @@ def test_the_hours_are_taken_off_and_paid_whole() -> None:
 
 
 def test_hours_of_unknown_value_leave_the_month_whole() -> None:
-    """No line, no issue: what is taken off is paid back."""
+    """No line and no amount, and a notice: what is taken off is paid back."""
     found = posted(run_handler(handle_public_rest, _RESTS, ctx=no_hourly_base()))
 
-    assert (found.lines, found.inputs["paid"]) == ([], "0")
-    assert found.issues == []
+    assert found.lines == []
+    assert found.issues == [("public_leave_hours_paid_whole", "nursing_rests")]
+    assert found.decision is not None
+    assert found.decision[1] == "public_leave_hours_paid_whole"
+    assert found.decision[3] == "None"
+    assert found.inputs == {
+        "first_day": "2026-03-02",
+        "last_day": "2026-03-06",
+        "hours_not_priced": "10",
+    }
 
 
 def test_without_a_quota_or_a_month() -> None:

@@ -869,11 +869,14 @@
         "section": "Art. 19 cc. 2-4"
       },
       "discriminant": "marriage",
-      "rule": "ccnl/dirigenza-funzioni-locali-aran:paid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15 continuous days at full pay including position remuneration."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[dirigenza-funzioni-locali-aran]",
+        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[dirigenza-funzioni-locali-aran]"
+      ],
+      "remediation": "Recheck Art. 14 cc. 2 and 4 (assenze retribuite), CCNL Area Funzioni Locali 2019-2021, 16 luglio 2024 (PDF p. 23)."
     },
     {
       "id": "paid_assembly_union",
