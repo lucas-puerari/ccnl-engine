@@ -6,7 +6,8 @@ the retribuzione in atto on 30 June (art. 221) even when a deferred payment
 leaves it to the July termination, after a promotion of 1 July.  The
 windows open at the promotion take the pay of the run.  Each extra month of a
 worker paid by commission holds the average of its own window (arts. 224 and
-225: the current year, the twelve months before).
+225: the current year, the twelve months before), and the tredicesima of a CCNL that
+says so the average shift premiums of its year.
 """
 
 from __future__ import annotations
@@ -19,6 +20,10 @@ from ccnl_engine.seniority.promotion.rules import before_promotion
 from ccnl_engine.variable_pay.commission.rules import (
     extra_month_commission,
     with_commission,
+)
+from ccnl_engine.variable_pay.shift_premium.rules import (
+    thirteenth_shift_average,
+    with_shift_average,
 )
 
 if TYPE_CHECKING:
@@ -36,17 +41,18 @@ def window_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
         chain of the level before the promotion for a window that ended
         before it, :attr:`RunContext.ratei_chain` otherwise; empty when no
         window ended before a promotion and no extra month holds average
-        commissions, so every one takes the ratei chain.
+        commissions or shift premiums, so every one takes the ratei chain.
     """
     chains = _level_chains(ctx)
-    paid = [
-        extra_month_commission(ctx.contract.ccnl, ctx.request, s.kind.value)
-        for s in ctx.settlements
-    ]
-    if not any(paid):
+    ccnl, request = ctx.contract.ccnl, ctx.request
+    kinds = [s.kind.value for s in ctx.settlements]
+    paid = [extra_month_commission(ccnl, request, kind) for kind in kinds]
+    shifts = [thirteenth_shift_average(ccnl, request, kind) for kind in kinds]
+    if not any(paid) and not any(shifts):
         return chains
     chains = chains or (ctx.ratei_chain,) * len(paid)
-    return tuple(map(with_commission, chains, paid))
+    held = map(with_shift_average, chains, shifts)
+    return tuple(map(with_commission, held, paid))
 
 
 def _level_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:

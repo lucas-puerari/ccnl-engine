@@ -142,6 +142,7 @@ def _ccnl_terms(
         if comporto is None
         else SimpleNamespace(pay_as_other_days=comporto),
         extra_months_within_comporto=False,
+        leave_past_comporto=None,
     )
     rules = SimpleNamespace(
         ccnl=SimpleNamespace(
