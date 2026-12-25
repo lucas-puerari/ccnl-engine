@@ -776,11 +776,19 @@
         "section": "CCNL 2006, art. 58, p. 101"
       },
       "discriminant": "ferie_past_comporto",
-      "rule": "work_rules.leave_rules.ferie_accrual",
+      "rule": "work_rules.sickness_rules.cumulation.leave_past_comporto",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The sick days of an operaio count for the ferie 'nei limiti della conservazione del posto'. The run accrues them past it too: the four weeks of the law mature in any sickness (art. 7 Directive 2003/88/EC), so what is in excess is the two days and a half a year above them, 19.5 hours (175.5 less 156) in twelve months past the comporto. The article of the impiegati and that of the permits (art. 40) have no such limit. In the 90 days more of a certified disability the seniority stops for every institute (renewal of 8 April 2025, p. 7), so there the ferie above the four weeks and the permits stop for every category: the run accrues them too, and says so (sickness_disability_accrual_not_stopped)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[operaio]",
+        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[operaio-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[disabled]",
+        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_what_a_year_matures[disabled-operaio]",
+        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_the_ferie_left_at_the_end[impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_unimatica_sickness_past_comporto_text.py::test_the_ferie_left_at_the_end[operaio]"
+      ],
+      "remediation": "Recheck the ferie of an operaio past the comporto: the four weeks of the law alone (art. 7 Directive 2003/88/EC), 20 days a year of 22.5, 24 of 27 on six days; three months less are 59.57 at level 5. READING: the articles of the impiegati and of the permits have no such limit, so theirs go on. In the 90 days more of a certified disability (renewal of 8 April 2025, p. 7) the ferie above the four weeks and the permits stop for every category. A category not stated goes on accruing and leaves the balance an estimate."
     },
     {
       "id": "paid_leave_marriage",
@@ -1082,11 +1090,15 @@
         "section": "Art. 114, p. 174"
       },
       "discriminant": "average_in_thirteenth",
-      "rule": "parameters.additional_months",
+      "rule": "work_rules.thirteenth_shift_premiums",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The premiums of the shifts not occasional count in the thirteenth by their average of the year: eight night shifts a month are 191.36 at level 5. The engine has no input for the average. In the ferie they are paid as if at work: the caller states the shift hours of those days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_thirteenth_holds_the_average_of_the_year[impiegato]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_thirteenth_holds_the_average_of_the_year[operaio]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unimatica_shift_premiums_text.py::test_the_end_of_the_employment_pays_the_twelfths"
+      ],
+      "remediation": "Recheck the average stated in PeriodFacts.thirteenth_shift_average: the premiums of the shifts not occasional over the months of the year that mature the thirteenth. Eight night shifts a month are 191.36 at level 5, whole in a thirteenth of twelve months, 95.68 in six twelfths at the end. In the ferie the premiums are paid as if at work: the caller states the shift hours of those days. READING: art. 114 names the thirteenth and the ferie alone, so sickness, injury, notice and holidays hold no average, though art. 115 counts the shift premiums in the 'normale retribuzione'."
     },
     {
       "id": "shift_work_day_night",

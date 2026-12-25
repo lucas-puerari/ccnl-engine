@@ -32,6 +32,7 @@ from ccnl_engine.sickness.cumulation.hospital_issues import (
     HOSPITAL_STAY_UNKNOWN,
     hospital_issue,
 )
+from ccnl_engine.sickness.cumulation.past import still_accrued
 from ccnl_engine.sickness.cumulation.year.count import unsummed
 
 if TYPE_CHECKING:
@@ -76,19 +77,6 @@ UNSUMMED = "sickness_illnesses_not_summed"
 _PROVISIONAL, _RULE = CalculationStatus.PROVISIONAL, IssueCause.RULE
 
 
-def _still_accrued(terms: SicknessTerms) -> str:
-    """Return what the run accrues on the days a disability adds.
-
-    Returns:
-        The words of the issue, without the ratei where the CCNL ends them
-        with the comporto.
-    """
-    cumulation = None if terms.rules is None else terms.rules.ccnl.cumulation
-    if cumulation is not None and cumulation.extra_months_within_comporto:
-        return "stops the ratei and goes on accruing ferie, permits, TFR"
-    return "goes on accruing ratei, ferie, permits, TFR"
-
-
 def _messages(
     episode: SicknessEpisode, report: CumulationReport, terms: SicknessTerms
 ) -> tuple[tuple[bool, str, str, str | None], ...]:
@@ -98,6 +86,7 @@ def _messages(
         ``(holds, code, message, fact)`` per condition.
     """
     name = f"sickness episode '{episode.episode_id}'"
+    still = still_accrued(None if terms.rules is None else terms.rules.ccnl.cumulation)
     return (
         (
             report.history_reach,
@@ -147,7 +136,7 @@ def _messages(
             (
                 f"{name}: a certified disability keeps days past the comporto "
                 "without pay, and the CCNL stops the seniority of those days "
-                f"for every institute; the run {_still_accrued(terms)} and "
+                f"for every institute; the run {still} and "
                 "seniority on them"
             ),
             None,

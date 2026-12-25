@@ -677,6 +677,41 @@
           "The overtime of a firm outside the bilateral funds was refused, as the file did not say whether its 25.00 euro are in the hour: they are.",
           "The biennial increments rested on a private site; they are now cited from the CCNL of 2006, with the same amounts."
         ]
+      },
+      {
+        "id": "2026-12-25-ai-unimatica-comporto-leave-and-shifts",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The ferie and the permits of the sick days past the comporto (arts. 68, 77 and 40, renewal of 2025 p. 7), the shift premiums in the thirteenth (arts. 114 and 115) and the readings the blind rechecks of the whole file left open.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.thirteenth_shift_premiums",
+          "parameters.accrual_rule"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+            "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          }
+        ],
+        "findings": [
+          "The ferie of an operaio matured whole past the comporto; art. 68 counts the sickness 'nei limiti della conservazione del posto'. What is above the four weeks of the law now stops, 19.5 hours in twelve months.",
+          "In the 90 days a certified disability adds, the permits and the ferie above the four weeks matured for every category; the renewal of 2025 stops the seniority of every institute. They now stop.",
+          "The premiums of the shifts not occasional were in no thirteenth. The caller now states their average of the year; without it the run of a worker known to be on shifts says what is missing.",
+          "Three readings are now written with their amounts: an impiegato who leaves in the probation has the twelfths of the thirteenth, the 90 days of the long absences are out of the quarter of a fixed term too, and the shift premiums count in the thirteenth and the ferie alone."
+        ]
       }
     ]
   },
@@ -912,7 +947,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-unimatica-open-rows"
         },
-        "note": "Held by the text signed on 9 July 2018; art. 64 (p. 78) has the same count for the operai; printed edition of 2021, art. 80, p. 123."
+        "note": "Held by the text signed on 9 July 2018; art. 64 (p. 78) has the same count for the operai; printed edition of 2021, art. 80, p. 123. READING: 'l'impiegato non in prova' is read as the one who passes the probation, whose twelfths count from the hire, and an exit inside the probation is paid them too, as the engine does for every CCNL; the other reading pays none to an impiegato: 172.10 less at level 5 in 2026 for each month over 15 days. The article of the operai (art. 64) has no such words."
       }
     },
     "health_funds": [
@@ -3662,7 +3697,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "ea1afc094f6daf4205484352ff533f73c4ef7e304bfefe6e2a46dfc019dc759d",
+    "source_hash": "3d94d02734187160415122b8daf3c90996ba631c5462d85fbc8f970d7e2d21aa",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5074,7 +5109,7 @@
               "section": "Art. 26 - Contratto a tempo determinato, Disciplina del rapporto",
               "quote": "In caso di malattia e infortunio non sul lavoro, la conservazione del posto per i lavoratori assunti con contratto a tempo determinato è limitata ad un periodo massimo pari ad un quarto della durata del contratto e comunque non si estende oltre la scadenza del termine apposto al contratto. L'integrazione economica a carico dell'Azienda cessa con l'esaurimento del periodo di conservazione del posto ai sensi del comma precedente ovvero con il cessare dell'indennità economica da parte dell'INPS."
             },
-            "transformation": "A quarter of the planned months of 30 days, without a minimum: the engine needs at least one day. The pay of the firm stops with it. The other end, the day INPS stops paying, is not read: it matters only when the contract gives fewer days of INPS than its quarter.",
+            "transformation": "A quarter of the planned months of 30 days, without a minimum: the engine needs at least one day. The pay of the firm stops with it. The other end, 'il cessare dell'indennità economica da parte dell'INPS', is not read: it matters when the contract gives fewer days of INPS than its quarter, and an impiegato, whom INPS does not pay in this sector, has the pay of art. 70 to the end of the quarter; on the words alone it could be read as no pay at all. READING on the days left out: the 90 days of the long absences are out of this limit too, as the clause has them out of 'i limiti della conservazione del posto'; on the other reading the quarter is a maximum of its own. A contract of twelve months at level 5 in 2026, ill from 10 February to 30 November, has the whole pay for 180 days or for 90, and 8 twelfths of the thirteenth, 1,376.79, or 5, 860.49.",
             "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
             "extraction": {
               "method": "ai",
@@ -5141,7 +5176,40 @@
             }
           }
         },
-        "extra_months_within_comporto": true
+        "extra_months_within_comporto": true,
+        "leave_past_comporto": {
+          "ferie_categories": [
+            "operaio"
+          ],
+          "disability_days": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
+              },
+              "page": "142",
+              "section": "CCNL 12 aprile 2006, art. 58 - Ferie (operai)",
+              "quote": "Si computano come servizio, agli effetti della maturazione del diritto alle ferie, i periodi di assenza: per malattia ed infortunio nei limiti della conservazione del posto"
+            },
+            "transformation": "The sick days past the comporto are no service for the ferie of an operaio: the two days and a half above the four weeks stop, 2.5/12 of a day a month (3/12 on six days). The four weeks mature in any sickness by law (D.Lgs. 66/2003 art. 10; art. 7 Directive 2003/88/EC, Court of Justice C-350/06), so they go on. The article of the impiegati (art. 77 of the print) and that of the permits have no such limit. In the 90 days a certified disability adds, 'non decorrerà la retribuzione e l'anzianità in riferimento ad ogni [istituto]' (renewal of 8 April 2025, p. 7): the ferie above the four weeks and the permits stop for every category. READING of a month in part past the comporto: it matures nothing above the four weeks, as the article counts 'i mesi interi di servizio prestato', and the accrual is told as not exact.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T11:11:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T11:11:15Z",
+              "review_id": "2026-12-25-ai-unimatica-comporto-leave-and-shifts"
+            },
+            "note": "Held by the CCNL signed on 12 April 2006, art. 58, p. 101 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 68, p. 112; no later signed text found changes it. Read in the OCR of the page."
+          }
+        }
       },
       "provenance": {
         "status": "verified",
@@ -5800,7 +5868,40 @@
             }
           }
         },
-        "extra_months_within_comporto": true
+        "extra_months_within_comporto": true,
+        "leave_past_comporto": {
+          "ferie_categories": [
+            "operaio"
+          ],
+          "disability_days": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
+              },
+              "page": "142",
+              "section": "CCNL 12 aprile 2006, art. 58 - Ferie (operai)",
+              "quote": "Si computano come servizio, agli effetti della maturazione del diritto alle ferie, i periodi di assenza: per malattia ed infortunio nei limiti della conservazione del posto"
+            },
+            "transformation": "The sick days past the comporto are no service for the ferie of an operaio: the two days and a half above the four weeks stop, 2.5/12 of a day a month (3/12 on six days). The four weeks mature in any sickness by law (D.Lgs. 66/2003 art. 10; art. 7 Directive 2003/88/EC, Court of Justice C-350/06), so they go on. The article of the impiegati (art. 77 of the print) and that of the permits have no such limit. In the 90 days a certified disability adds, 'non decorrerà la retribuzione e l'anzianità in riferimento ad ogni [istituto]' (renewal of 8 April 2025, p. 7): the ferie above the four weeks and the permits stop for every category. READING of a month in part past the comporto: it matures nothing above the four weeks, as the article counts 'i mesi interi di servizio prestato', and the accrual is told as not exact.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T11:11:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T11:11:15Z",
+              "review_id": "2026-12-25-ai-unimatica-comporto-leave-and-shifts"
+            },
+            "note": "Held by the CCNL signed on 12 April 2006, art. 58, p. 101 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 68, p. 112; no later signed text found changes it. Read in the OCR of the page."
+          }
+        }
       },
       "provenance": {
         "status": "verified",
@@ -6384,7 +6485,7 @@
           "verified_at": "2026-12-25T02:29:53Z",
           "review_id": "2026-12-25-ai-unimatica-open-rows"
         },
-        "note": "Held by the CCNL signed on 12 April 2006, art. 46, pp. 89-90 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 56, p. 102; no later signed text found changes it. | The premiums of the shifts not occasional also count in the thirteenth 'in base alla media maturata nell'anno' and in the ferie as if at work (art. 114, p. 174): the run of the thirteenth has no input for that average, and the shift hours a worker on ferie would have done are stated as ShiftWorkEvent."
+        "note": "Held by the CCNL signed on 12 April 2006, art. 46, pp. 89-90 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 56, p. 102; no later signed text found changes it. | The premiums of the shifts not occasional count in the thirteenth and in the ferie too (art. 114, p. 174): thirteenth_shift_premiums."
       }
     },
     "higher_duties": {
@@ -6452,6 +6553,33 @@
           "review_id": "2026-12-25-ai-unimatica-open-rows"
         }
       }
+    },
+    "thirteenth_shift_premiums": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "unimatica-testi-2006-2013-fistel",
+          "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
+          "kind": "associazione",
+          "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+          "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
+        },
+        "page": "216",
+        "section": "CCNL 12 aprile 2006, art. 103 - Incidenza maggiorazioni turni sugli istituti contrattuali",
+        "quote": "Le maggiorazioni per lavori a turno, salvo i casi in cui le stesse siano state corrisposte per prestazioni occasionali, verranno computate sui vari istituti contrattuali come segue: - 13ma mensilità o gratifica natalizia: in base alla media maturata nell'anno"
+      },
+      "transformation": "The thirteenth holds the average of the shift premiums the worker was paid in the year: PeriodFacts.thirteenth_shift_average, of which the run pays the twelfths. Eight night shifts of eight hours a month at level 5 with three increments are 191.36. In the ferie the premiums are those of the shifts the worker would have done: the caller states their hours as ShiftWorkEvent. The premium of the Sunday worked with a rest on another day is out ('non viene considerata agli effetti della retribuzione indiretta', art. 104). READING on the other institutes: the article lists where the premiums count, 'come segue', and the list has the thirteenth and the ferie alone; art. 104 names 'maggiorazioni per prestazioni non occasionali in turni di 8 ore consecutive' in the normale retribuzione, on which sickness, injury, maternity, the notice and a holiday on a Sunday are paid. The file follows the list; on the other reading those eight shifts are up to 191.36 more in a month of sickness, injury or notice, and 7.36 in a holiday on a Sunday.",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-25T11:11:15Z",
+        "effective_from": "2021-03-09",
+        "verification_status": "verified",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-25T11:11:15Z",
+        "review_id": "2026-12-25-ai-unimatica-comporto-leave-and-shifts"
+      },
+      "note": "Held by the CCNL signed on 12 April 2006, artt. 103 and 104, p. 175 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, artt. 114 and 115, p. 174; no later signed text found changes it. Read in the OCR of the page."
     }
   }
 }

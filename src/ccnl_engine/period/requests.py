@@ -185,6 +185,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     commission: CommissionFacts | None = None
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
+    thirteenth_shift_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None

@@ -1163,6 +1163,28 @@ def _diaria_days(days: Decimal | None) -> PeriodInput:
     return _operatore(facts)
 
 
+def _shift_average(average: Decimal | None) -> PeriodInput:
+    """Return the tredicesima of an Unimatica level 5 on ten shifts a week.
+
+    Returns:
+        The December run, the average of the shift premiums given.
+    """
+    return replace(
+        _march(PeriodState.zero()),
+        run=PayrollRun.thirteenth(2026, 12),
+        payment_date=date(2026, 12, 18),
+        employment=replace(
+            _EMPLOYMENT,
+            ccnl_id="informatica-pmi-unimatica",
+            level_code="5",
+            category=WorkerCategory.OPERAIO,
+            roles=frozenset(),
+            weekly_shifts=10,
+        ),
+        facts=PeriodFacts(thirteenth_shift_average=average),
+    )
+
+
 def _polling_duty(rest: bool | None) -> PeriodInput:
     """Return the March run of a Commercio level 4 at a polling station.
 
@@ -1574,6 +1596,13 @@ def sickness_cases[C](
         ),
         "PeriodFacts.agreed_diaria_days": (
             case(_diaria_days(Decimal(2)), _diaria_days(None)),
+        ),
+        "PeriodFacts.thirteenth_shift_average": (
+            case(
+                _shift_average(Decimal("191.36")),
+                _shift_average(None),
+                "thirteenth_shift_average",
+            ),
         ),
         "BoardTakenEvent.live_in_charged": tuple(
             case(_live_in(charged), _live_in(None), "live_in_charged")

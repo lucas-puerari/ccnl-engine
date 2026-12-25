@@ -4,7 +4,9 @@ Half of the diaria fissa of an operatore di vendita
 (:mod:`~ccnl_engine.variable_pay.travel.agreed.services`) and the average
 commissions of a worker paid by them
 (:mod:`~ccnl_engine.variable_pay.commission.rules`) are not in the pay chain of
-a month: each institute adds them on its own window.
+a month: each institute adds them on its own window.  The tredicesima of a CCNL may
+hold the average shift premiums of its year too
+(:mod:`~ccnl_engine.variable_pay.shift_premium.rules`).
 """
 
 from __future__ import annotations
@@ -18,6 +20,10 @@ from ccnl_engine.variable_pay.commission.rules import (
     with_commission,
 )
 from ccnl_engine.variable_pay.commission.window.rules import Window
+from ccnl_engine.variable_pay.shift_premium.rules import (
+    thirteenth_shift_average,
+    with_shift_average,
+)
 from ccnl_engine.variable_pay.travel.agreed import services as diaria
 
 if TYPE_CHECKING:
@@ -42,6 +48,7 @@ def run_month_pay(
         ``chain`` itself on a regular month, which pays the elements as such.
     """
     paid = diaria.run_month_pay(chain, ccnl, request, kind)
+    paid = with_shift_average(paid, thirteenth_shift_average(ccnl, request, kind.value))
     return with_commission(paid, extra_month_commission(ccnl, request, kind.value))
 
 
