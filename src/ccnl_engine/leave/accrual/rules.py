@@ -114,6 +114,27 @@ def _ferie(
     return days * credited, exact and known, summed
 
 
+def _month(
+    permit: PermitRules, facts: AccrualFacts, service: MonthService, before: int
+) -> tuple[Decimal, bool, int]:
+    """Return the part of the month a permit bucket credits, by its measure.
+
+    Returns:
+        The credit, whether it is exact and the days summed: the month rule on
+        the days of ``service``; on the days with a pay under ``unpaid_days_unserved``;
+        less the share of the days without pay under ``absences_by_day``.
+    """
+    parental = permit.parental_leave_unserved
+    if permit.absences_by_day:
+        credited, exact, summed = month_credit(permit.month_credit, service, before)
+        share = facts.parental_share if parental else facts.unpaid_share
+        return credited * (1 - share), exact, summed
+    paid = facts.paid_no_parental if parental else facts.paid
+    if permit.unpaid_days_unserved and facts.employment and paid:
+        return paid_month_credit(permit.month_credit, facts.employment, paid, before)
+    return month_credit(permit.month_credit, service, before)
+
+
 def _permit(
     permit: PermitRules, facts: AccrualFacts, before: int
 ) -> tuple[Decimal, bool, int]:
@@ -134,15 +155,7 @@ def _permit(
     service = facts.service
     if permit.absences_by_day:
         service = facts.employment or service
-    credited, exact, summed = month_credit(permit.month_credit, service, before)
-    if permit.unpaid_days_unserved and facts.employment and facts.paid:
-        credited, exact, summed = paid_month_credit(
-            permit.month_credit, facts.employment, facts.paid, before
-        )
-    if permit.absences_by_day:
-        credited *= 1 - (
-            facts.parental_share if permit.parental_by_day else facts.unpaid_share
-        )
+    credited, exact, summed = _month(permit, facts, service, before)
     if permit.abolished_festivities:
         credited, exact = festivity_twelfths(facts.festivities), service.known
     ratio = Decimal(1)

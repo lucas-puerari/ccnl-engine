@@ -853,6 +853,23 @@
       "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
     },
     {
+      "id": "paid_leave_permits_parental_leave",
+      "institute": "paid_leave",
+      "variant": "permits_parental_leave",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 105"
+      },
+      "discriminant": "permits_parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_parental_leave_matures_no_permit_where_the_text_names_it[agenti-immobiliari-fiaip]"
+      ],
+      "remediation": "The other reading, art. 34 c. 5 D.Lgs. 151/2001 without the agreement, is in the note of the rule with its amounts. Recheck the linked tests against the clause (PDF p. 71) when the text changes."
+    },
+    {
       "id": "paid_leave_rol_cashout",
       "institute": "paid_leave",
       "variant": "rol_cashout",
@@ -883,6 +900,23 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "paid_leave_unpaid_absence",
+      "institute": "paid_leave",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 105"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[agenti-immobiliari-fiaip]"
+      ],
+      "remediation": "The days without any pay are not served. Recheck the linked tests against the clause (PDF p. 71) when the text changes."
     },
     {
       "id": "parental_leave_statutory_30_80",
@@ -1331,6 +1365,23 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "thirteenth_month_unpaid_periods",
+      "institute": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Artt. 168-169"
+      },
+      "discriminant": "unpaid_periods",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[agenti-immobiliari-fiaip]"
+      ],
+      "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 100) when the text changes."
     },
     {
       "id": "transfer_allowance_family",

@@ -85,6 +85,8 @@ class AccrualFacts:
             the absences.
         paid: Days of the employment less every day without any pay; ``None``
             for :attr:`service`.
+        paid_no_parental: The same days, those of a parental leave taken off
+            too; ``None`` for :attr:`service`.
         hours_ratio: Part-time ratio of the month the days accrued keep,
             ``None`` under a CCNL that does not pay them at it.
     """
@@ -112,6 +114,7 @@ class AccrualFacts:
     unpaid_share: Decimal = Decimal(0)
     parental_share: Decimal = Decimal(0)
     paid: MonthService | None = None
+    paid_no_parental: MonthService | None = None
     hours_ratio: Decimal | None = None
 
     @property

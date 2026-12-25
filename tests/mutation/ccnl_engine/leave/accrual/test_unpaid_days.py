@@ -33,6 +33,7 @@ _FACTS = AccrualFacts(
     parental_share=Decimal("0.75"),
     employment=MonthService(served=30, days=30, working=26),
     paid=MonthService(served=24, days=30, working=13),
+    paid_no_parental=MonthService(served=11, days=30, working=6),
 )
 
 
@@ -44,7 +45,7 @@ def _permit(
         annual_hours=(PermitHours(hours=Decimal(120)),),
         month_credit=MonthCredit.TWENTY_SIXTHS,
         absences_by_day=by_day,
-        parental_by_day=parental,
+        parental_leave_unserved=parental,
         unpaid_days_unserved=unserved,
     )
 
@@ -61,13 +62,14 @@ def _hours(facts: AccrualFacts, permit: PermitRules) -> Decimal:
     [
         (_permit(), "9.6154"),
         (_permit(unserved=True), "5.0000"),
+        (_permit(unserved=True, parental=True), "2.3077"),
         (_permit(by_day=True), "7.5000"),
         (_permit(by_day=True, parental=True), "2.5000"),
     ],
-    ids=["month-rule", "unserved", "by-day", "parental-too"],
+    ids=["month-rule", "unserved", "unserved-parental", "by-day", "by-day-parental"],
 )
 def test_each_measure_reads_its_own_days(permit: PermitRules, hours: str) -> None:
-    """10 hours x 25/26, x 13/26, x 3/4 and x 1/4."""
+    """10 hours x 25/26, x 13/26, x 6/26, x 3/4 and x 1/4."""
     assert _hours(_FACTS, permit) == Decimal(hours)
 
 
@@ -136,9 +138,10 @@ def test_the_two_measures_do_not_mix() -> None:
         _permit(by_day=True, unserved=True)
 
 
-def test_the_parental_leave_needs_the_measure_by_day() -> None:
+def test_the_parental_leave_needs_a_measure() -> None:
     """The flag alone would do nothing."""
-    with pytest.raises(ValidationError, match="parental_by_day needs absences_by_day"):
+    message = "parental_leave_unserved needs a measure of the absences"
+    with pytest.raises(ValidationError, match=message):
         _permit(parental=True)
 
 
