@@ -1,0 +1,52 @@
+"""Unionchimica art. 63 (PDF p. 266): the closed list of the TFR pay.
+
+"La retribuzione annua [...] è quella composta esclusivamente dai seguenti
+elementi: minimo contrattuale; scatti di anzianità; 'elemento aggiuntivo ad
+personam' di cui all'art. 22; altri elementi retributivi aziendalmente definiti a
+livello collettivo; elementi suindicati corrisposti a titolo di tredicesima
+[...]; aumenti di merito".
+
+Not in the list: the indennità di funzione of the quadri (160.00, level H),
+overtime, and the ferie paid at the end.  The worker's 0.5% is on the whole pay,
+in euro: 3,328.51 is 3,329, 16.65; 2,409.50 is 2,410, 12.05.
+
+- Level H, 3,168.51 + 160.00: 3,168.51 / 13.5 = 234.70, less 16.65 = 218.05.
+- Level D, 2,267.00, ten hours of overtime at 10%, 142.50: 2,267.00 / 13.5 =
+  167.93, less 12.05 = 155.88.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from functools import partial
+
+import pytest
+
+from ccnl_engine.events import OvertimeEvent
+from ccnl_engine.inputs import WorkerCategory
+from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
+
+pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
+
+run = partial(_run, ccnl="chimica-affini-pmi-unionchimica", hired=date(2025, 1, 1))
+
+
+@pytest.mark.parametrize("thirteenth", [False, True], ids=["month", "tredicesima"])
+def test_the_function_allowance_is_out(*, thirteenth: bool) -> None:
+    """The quadro is paid the 160.00, the TFR does not count it."""
+    month = run(12, level="H", category=WorkerCategory.QUADRO, thirteenth=thirteenth)
+    suffix = "thirteenth" if thirteenth else "regular"
+
+    assert paid(month, f"allowance_IND_FUN_2026-12-{suffix}") == Decimal("160.00")
+    assert paid(month, f"tfr_2026-12-{suffix}") == Decimal("218.05")
+
+
+def test_overtime_is_out() -> None:
+    """The hours of overtime are paid and leave the TFR base as it was."""
+    overtime = OvertimeEvent(date(2026, 9, 8), Decimal(10), non_occasional=True)
+    month = run(9, overtime, level="D")
+
+    assert paid(month, "_evt0") == Decimal("142.50")
+    assert paid(month, "tfr_2026-09-regular") == Decimal("155.88")

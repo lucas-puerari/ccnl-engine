@@ -1231,7 +1231,7 @@
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "521caedf754a72d2c287ac079454b74c345b6155622aaea8217364f53f080710",
+    "source_hash": "0333b984ae1a35443df38e538c495935382a1d0fac34239e4061c9a3ef7b3081",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -2063,6 +2063,200 @@
           "transformation": "Since 1 January 2006 the public employees of the comparto have no daily travel allowance for the missions in Italy: the law suppressed it and the analogous clauses of the CCNLs. What is left is the refund of the documented expenses of the mission, a fact of the employer, which the caller states (maintainer decision of 2026-11-15)."
         }
       }
+    },
+    "insured_absence": {
+      "employer_paid": [
+        {
+          "leave": "maternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-universita-2006-2009-rev",
+                "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "published_on": "2008-10-16",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+              },
+              "page": "25",
+              "section": "Art. 31 c. 2 (congedi parentali)",
+              "quote": "Nel periodo di congedo per maternità, previsto dagli articoli 16 e 17 del d.lgs. 151/2001, alla lavoratrice o al lavoratore, anche nell’ipotesi di cui all’art. 28 dello stesso decreto, spetta l’intera retribuzione fissa mensile, nonché le quote di salario accessorio pensionabile che competono per il disposto di cui all’art. 35, comma 8, lett. a), del presente CCNL (assenze per malattia)."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+            },
+            "transformation": "The pay of the days stays as it is, with every contribution: the administration pays it, not INPS (D.Lgs. 151/2001 art. 2 c. 2). The pay tied to the presence is not in it, and the performance premium follows the local agreement. The clause names artt. 16, 17 and 28 D.Lgs. 151/2001; the ten days of art. 27-bis have the pay of the maternity leave by the law (art. 29)."
+          }
+        },
+        {
+          "leave": "paternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-universita-2006-2009-rev",
+                "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "published_on": "2008-10-16",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+              },
+              "page": "25",
+              "section": "Art. 31 c. 2 (congedi parentali)",
+              "quote": "Nel periodo di congedo per maternità, previsto dagli articoli 16 e 17 del d.lgs. 151/2001, alla lavoratrice o al lavoratore, anche nell’ipotesi di cui all’art. 28 dello stesso decreto, spetta l’intera retribuzione fissa mensile, nonché le quote di salario accessorio pensionabile che competono per il disposto di cui all’art. 35, comma 8, lett. a), del presente CCNL (assenze per malattia)."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+            },
+            "transformation": "The days of the leave of the father are paid as they are; the leave of art. 28 D.Lgs. 151/2001 is a maternity leave of the father. The clause names artt. 16, 17 and 28 D.Lgs. 151/2001; the ten days of art. 27-bis have the pay of the maternity leave by the law (art. 29)."
+          }
+        },
+        {
+          "leave": "parental_leave",
+          "share": "1",
+          "max_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "121",
+              "section": "Art. 102 c. 1 (congedi dei genitori), new c. 4 of art. 31 CCNL 16.10.2008",
+              "quote": "Nell’ambito del periodo di congedo parentale dal lavoro previsto per ciascun figlio dall’art. 32, comma 1, lett. a) e 34, comma 1, del d.lgs. n.151 del 2001, per le lavoratrici madri, o in alternativa per i lavoratori padri, i primi trenta giorni, computati complessivamente per entrambi i genitori e fruibili anche frazionatamente, non riducono le ferie, sono valutati ai fini dell’anzianità di servizio e sono retribuiti per intero"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+            },
+            "transformation": "Thirty calendar days for each child, of the two parents together (ParentalLeaveEvent.topped_up_days_before holds those already paid). They are days of the leave of art. 32, so they take the place of the first month the law pays at 80% and do not add to it. The later days have the share of art. 34 D.Lgs. 151/2001 of the pay they lose, which the administration pays (INPS circ. 40/2016 par. 1). The holidays between two periods count (art. 31 c. 9 CCNL 2008)."
+          }
+        },
+        {
+          "leave": "child_sickness",
+          "share": "1",
+          "max_days": 30,
+          "child_age_years": 3,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-universita-2006-2009-rev",
+                "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "published_on": "2008-10-16",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+              },
+              "page": "25",
+              "section": "Art. 31 c. 5 (congedi parentali)",
+              "quote": "Successivamente al periodo di astensione di cui al comma 2 e sino al compimento del terzo anno di vita del bambino, nei casi previsti dall’art. 47, comma 1, del d.lgs. n. 151/2001, alle lavoratrici madri e ai lavoratori padri sono riconosciuti trenta giorni per ciascun anno, computati alternativamente per entrambi i genitori, di assenza retribuita secondo le modalità indicate nello stesso art. 47, comma 3, del d.l.gs. n. 151/2001."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+            },
+            "transformation": "An AbsenceEvent of reason child_sickness before the third birthday of the child, within the thirty calendar days of the year of the two parents together, takes nothing off the month. The days past them, and those of an older child, have no pay (D.Lgs. 151/2001 artt. 47 and 48). The comma art. 47 c. 3 names does not set a pay; the days are \"di assenza retribuita\" and only those past the thirty are \"congedi non retribuiti\", so the thirty are whole. Our reading."
+          }
+        },
+        {
+          "leave": "gender_violence_leave",
+          "share": "1",
+          "max_days": 120,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "28",
+              "section": "Art. 17 c. 3 (congedi per le donne vittime di violenza)",
+              "quote": "Il trattamento economico spettante alla lavoratrice è quello previsto per il congedo di maternità, secondo la disciplina di riferimento."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+            },
+            "transformation": "The days, or their halves by the hour, are paid as the maternity leave: the whole pay with every contribution. The leave lasts 120 working days (\"per un periodo massimo di congedo di 120 giorni lavorativi\", c. 1), thirty more than the law."
+          }
+        },
+        {
+          "leave": "disability_permits",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "118",
+              "section": "Art. 99 c. 1 (permessi previsti da particolari disposizioni di legge)",
+              "quote": "I dipendenti hanno diritto, ove ne ricorrano le condizioni, a fruire dei tre giorni di permesso di cui all'art. 33, comma 3, della legge 5 febbraio 1992, n. 104. Tali permessi sono utili ai fini delle ferie e della tredicesima mensilità e possono essere utilizzati anche ad ore, nel limite massimo di 18 ore mensili."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+            },
+            "transformation": "The three days, or their hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution."
+          }
+        }
+      ]
     }
   },
   "verification": {
@@ -2226,6 +2420,31 @@
         "findings": [
           "Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.",
           "Silent on the indemnity in the TFR base: out of it, as the file has it by default."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-universita-aran-employer-paid-leaves",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Leaves the administration pays itself: CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato), Art. 31 c. 2 (congedi parentali); CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato), Art. 31 c. 2 (congedi parentali); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 102 c. 1 (congedi dei genitori), new c. 4 of art. 31 CCNL 16.10.2008; CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato), Art. 31 c. 5 (congedi parentali); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 17 c. 3 (congedi per le donne vittime di violenza); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 99 c. 1 (permessi previsti da particolari disposizioni di legge).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          }
+        ],
+        "findings": [
+          "The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted."
         ]
       }
     ]

@@ -518,6 +518,23 @@
       "remediation": "Test 32 abolished-holiday hours and payout deadline."
     },
     {
+      "id": "paid_permits_parental_leave",
+      "institute": "paid_permits",
+      "variant": "parental_leave",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 24"
+      },
+      "discriminant": "parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.leave_rules.permits",
+      "calculation": "paid_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_parental_leave_matures_no_permit_where_the_text_names_it[farmacie-private-h121]"
+      ],
+      "remediation": "The other reading, art. 34 c. 5 D.Lgs. 151/2001 without the agreement, is in the note of the rule with its amounts. Recheck the linked tests against the clause (PDF p. 16) when the text changes."
+    },
+    {
       "id": "paid_permits_rol_legacy",
       "institute": "paid_permits",
       "variant": "rol_legacy",
@@ -546,6 +563,23 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 0/50/100% ramp and prior documented service and conversion cohorts."
+    },
+    {
+      "id": "paid_permits_unpaid_absence",
+      "institute": "paid_permits",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 24"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.leave_rules.permits",
+      "calculation": "paid_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[farmacie-private-h121]"
+      ],
+      "remediation": "The days without any pay are not served. Recheck the linked tests against the clause (PDF p. 16) when the text changes."
     },
     {
       "id": "part_time_elastic",
@@ -1169,6 +1203,23 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 13th amount, twelfths and unpaid absence deductions."
+    },
+    {
+      "id": "thirteenth_month_unpaid_periods",
+      "institute": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Artt. 62-63"
+      },
+      "discriminant": "unpaid_periods",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[farmacie-private-h121]"
+      ],
+      "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 25) when the text changes."
     },
     {
       "id": "union_dues_authorized",

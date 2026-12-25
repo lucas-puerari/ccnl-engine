@@ -33,6 +33,7 @@ from ccnl_engine.absence.insured.permit.inputs import (
 from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
+from ccnl_engine.absence.insured.weather.inputs import WeatherStopDay, WeatherStopEvent
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.balance.serializers import STATE_TYPES
@@ -61,8 +62,8 @@ from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, Du
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.change.inputs import EmploymentChange
 from ccnl_engine.employment.duties.inputs import HigherDuties
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     PublicEndOfService,
     WeeklyHours,
     WorkPattern,
@@ -226,6 +227,9 @@ _EVENTS: dict[type, WorkEvent] = {
         DisabilityPermitEvent((_DAY,), kind=InsuredPermitKind.MARRIAGE),
         ExtraordinaryLeaveEvent(_DAY, _DAY, Decimal("2000.00")),
         MilitaryRecallEvent(_DAY, _DAY, Decimal("1000.00"), 1),
+        WeatherStopEvent(
+            (WeatherStopDay(_DAY, Decimal(8), Decimal("2.5")),), Decimal(40)
+        ),
         NursingRestEvent((LeaveHours(_DAY, Decimal(2)),), date(2026, 1, 15)),
         BoardLodgingEvent(_DAY, 5),
         MealIndennityEvent(_DAY, 5),
@@ -460,7 +464,9 @@ def _family() -> FamilyComposition:
 def _facts(events: tuple[WorkEvent, ...]) -> PeriodFacts:
     return PeriodFacts(
         contributable_hours=ContributableHours(Decimal(120)),
-        ordinary_hours_worked=None,
+        ordinary_hours_worked=ContributableHours(
+            Decimal(120), at_levels=(LevelHours("4", Decimal(40)),)
+        ),
         paid_holiday_days=PaidHolidayDays(1),
         events=events,
         regione="IT-45",

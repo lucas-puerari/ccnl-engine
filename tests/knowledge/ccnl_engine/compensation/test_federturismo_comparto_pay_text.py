@@ -87,6 +87,15 @@ def test_the_entertainment_table_takes_the_increases_of_the_renewal(
     assert _base(month, "aziende_intrattenimento", "C2", year) == Decimal(expected)
 
 
+def test_a_run_without_a_comparto_never_has_the_entertainment_table() -> None:
+    """The night table is paid only to the firm that states it."""
+    result = run(9, None, employment={"level_code": "C2"})
+    (item,) = (i for i in result.pay_items if i.kind == "base_salary_earning")
+    assert item.amount == Decimal("1706.59")
+    (notice,) = (i for i in result.issues if i.code == "pay_table_subsector_default")
+    assert "aziende_intrattenimento" in notice.message
+
+
 @pytest.mark.parametrize(
     ("level", "individual", "expected"),
     [

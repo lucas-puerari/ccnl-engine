@@ -6,7 +6,9 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.public.rules import public_payer
 from ccnl_engine.absence.insured.rules import MonthPay
+from ccnl_engine.absence.insured.weather.services import weather_terms
 from ccnl_engine.compensation.hourly.absence.rules import absence_terms, contract_week
 from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
 from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
@@ -24,6 +26,8 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.parental.hourly.models import (
         ParentalHourlyClause,
     )
+    from ccnl_engine.absence.insured.public.rules import PublicPayer
+    from ccnl_engine.absence.insured.weather.services import WeatherTerms
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.types import TaxSector
     from ccnl_engine.agreement.validity.rules import TimeSeries
@@ -86,8 +90,10 @@ class InsuredTerms:
             top-up of the CCNL staying with the employer; ``None`` unknown.
         sunday_holidays: Holidays on a Sunday the injury clause pays to a
             worker who rests on another day (:func:`worked_sundays`).
+        weather: What a weather stop is paid with, ``None`` without the clause.
         injury_by_category: Whether the CCNL pays an injury by category.
         sector: INPS sector the run reads for the employer.
+        public: A public administration, which pays the leaves itself.
     """
 
     employed: tuple[date, date] | None
@@ -117,8 +123,10 @@ class InsuredTerms:
     week_days: int | None = None
     seasonal_direct: bool | None = False
     sunday_holidays: frozenset[date] = frozenset()
+    weather: WeatherTerms | None = None
     injury_by_category: bool = False
     sector: TaxSector | None = None
+    public: PublicPayer | None = None
 
     @property
     def inps_advanced(self) -> bool:
@@ -275,6 +283,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         category=sick.category,
         injury_by_category=_injury_by_category(work),
         sector=ccnl.meta.tax_sector,
+        public=public_payer(ctx),
         monthly_payments=sick.monthly_payments,
         vertical=is_vertical(ctx.request.work_pattern, ctx.request.full_time_week_days),
         employer=ctx.request.employer,
@@ -285,4 +294,5 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         week_days=ctx.request.full_time_week_days,
         contract_hours=contract_week(ctx),
         sunday_holidays=_injury_sundays(ctx, rules),
+        weather=weather_terms(ctx),
     )
