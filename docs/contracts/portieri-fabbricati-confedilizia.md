@@ -348,7 +348,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     ADDITIONAL MONTHS: 13 (tredicesima only — Art. 130 'Gratifica natalizia'). Art. 130 provides tredicesima in December equal to one monthly salary; no quattordicesima provision exists in this CCNL. Confirmed via ilccnl.it full CCNL text and targeted search.
     
-    INPS: the rates of the terziario (CSC 7.06.01), less what the porters and the office staff do not pay: the levels are meta.insured_groups, the shares inps.insured_groups of the contribution file. An apprentice pays the rates of the law, whatever the group.
+    INPS: the rates of the terziario (CSC 7.06.01), less what the porters and the office staff do not pay: the levels are meta.insured_groups, the shares inps.insured_groups of the contribution file. An apprentice pays the rates of the law, whatever the group. CARRIED OVER FROM 2014: the IVS of the porters (A1 to A9 and D1), 32.30% and 8.84% of it the worker's, is that of INPS circ. 194/2014, allegato 1, Tabella 7.20; no later INPS table of the CSC was found. To be confirmed on an independent payroll or on a real F24 of a condominium with a porter. A first comparison takes a profile B, whose rates are those of the sector table of the year.
     
     APPRENTICE SENIORITY (Artt. 126, 127, 128 c. 3 - Scatti di anzianità (profili B, C, D), p. 76-78): no increment during the apprenticeship: 'L'eventuale periodo di apprendistato non sarà considerato utile agli effetti degli scatti di anzianità.' seniority_increments.apprentice_amount 0. OCR of the scan; art. 36 c. 5 admits apprentices only to profiles B, C and D, whose three articles carry the same comma.
     

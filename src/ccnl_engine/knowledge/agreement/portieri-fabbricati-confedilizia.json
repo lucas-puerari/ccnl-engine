@@ -149,7 +149,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS: the rates of the terziario (CSC 7.06.01), less what the porters and the office staff do not pay: the levels are meta.insured_groups, the shares inps.insured_groups of the contribution file. An apprentice pays the rates of the law, whatever the group."
+        "text": "INPS: the rates of the terziario (CSC 7.06.01), less what the porters and the office staff do not pay: the levels are meta.insured_groups, the shares inps.insured_groups of the contribution file. An apprentice pays the rates of the law, whatever the group. CARRIED OVER FROM 2014: the IVS of the porters (A1 to A9 and D1), 32.30% and 8.84% of it the worker's, is that of INPS circ. 194/2014, allegato 1, Tabella 7.20; no later INPS table of the CSC was found. To be confirmed on an independent payroll or on a real F24 of a condominium with a porter. A first comparison takes a profile B, whose rates are those of the sector table of the year."
       },
       {
         "kind": "info",
@@ -5395,7 +5395,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "efaf8dbd3498cfe985e01ade24af428c44107f898ea65674542484e725446993",
+    "source_hash": "701953cf7a83278bb77176aafe62e07d3e80b2fa317520e978945ed196ded46d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

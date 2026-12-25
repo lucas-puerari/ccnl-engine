@@ -439,7 +439,7 @@
       "valid_to": "2028-12-31",
       "ruleset_id": "ccnl/chimica-affini-pmi-unionchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "954fd96cfbcac27fa9fc301fde109f35cca525e16c962e82c5776faa6363bcba",
+      "source_hash": "9e49e81c03aea11d9ef6957e2c8c9fc11571d0d0db8314aea9ac37599a15e03e",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/chimica-affini-pmi-unionchimica.json.gz"
@@ -1751,7 +1751,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/portieri-fabbricati-confedilizia",
       "ruleset_version": "2026.2",
-      "source_hash": "efaf8dbd3498cfe985e01ade24af428c44107f898ea65674542484e725446993",
+      "source_hash": "701953cf7a83278bb77176aafe62e07d3e80b2fa317520e978945ed196ded46d",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/portieri-fabbricati-confedilizia.json.gz"
@@ -2918,7 +2918,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "8b7d46934f1a2e9ccaf1a026af04b0f1598fa7e8cc4bb648b7a2e02f42c784bb",
+      "source_hash": "4f7648499aa9b7463eae9f01cefa3e8a6beaa6d39ff9c34a3fc0967e01242aca",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/chimica-affini-pmi-unionchimica.json.gz",
