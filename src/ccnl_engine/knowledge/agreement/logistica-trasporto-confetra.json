@@ -348,6 +348,36 @@
         }
       }
     },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "42",
+          "section": "Art. 19 c. 2 - Quattordicesima mensilità",
+          "quote": "La quattordicesima mensilità è riferita all'anno che precede la data di pagamento e quindi, precisamente, al periodo dall'1 luglio dell'anno precedente al 30 giugno dell'anno in corso."
+        },
+        "transformation": "The period the clause names.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-fourteenth-accrual"
+        }
+      }
+    },
     "seniority_increments": {
       "cadence_months": 24,
       "maximum_count": 5,
@@ -9713,7 +9743,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "580828125701804d922ba51c15b23ccd185bba7be4bb9bbde01d0430c4b483e7",
+    "source_hash": "70d40a97d23bcc9aa36c2edcdff3126a5f19140e48b35934efd399a08ca3129c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17351,6 +17381,52 @@
           "OPEN: whether every parental leave is one of the 'assenze facoltative post-partum' the text does not say in so many words.",
           "OPEN: art. 9 c. 14 (40 hours) and art. 14 (abolished holidays) gives the hours 'in ragione di anno di servizio' and 'd'anno' and says nothing of a month worked in part; arts. 18, 19 and 24 write the more than 15 days for the 13th, the 14th and the ferie of who starts or leaves. The file applies the more than 15 days of the other yearly institutes, declared as our reading; in proportion to the days a hire on 10 June 2026 would have 21/30 of the month.",
           "OPEN: 'gruppi di quattro o otto ore' could be read as sixteen hours a year; the reader too finds eight the better fit for a full-time worker, 32 hours."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 19 c. 2 - Quattordicesima mensilità, p. 42 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the text layer of p. 42 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "MATCH: the clause names the twelve months, 1 July to 30 June.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
         ]
       }
     ],

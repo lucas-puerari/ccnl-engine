@@ -63,7 +63,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 2195.87, engine 2206.20. The 10.33 is the EDR, 'Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità' (Protocol of 31 July 1992), which the table of the program does not have for this contract."
+      "explanation": "PagheOpen 2195.87, engine 2206.20. The 10.33 is the EDR, 'Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità' (Protocol of 31 July 1992), which the program does not pay: its table has a row of 10.33 of 1 March 2011, and it pays the rows of the latest date alone, 1 September 2025, with the minimo."
     },
     {
       "output": "employee_contributions",

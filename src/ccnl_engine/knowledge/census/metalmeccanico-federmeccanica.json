@@ -1836,9 +1836,19 @@
         "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[february-2026]",
         "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[june-2027]",
         "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[not-again-in-june-2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[part-time-is-not-cut]"
+        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_fixed_pay_text.py::test_the_welfare_of_the_year[part-time-is-not-cut]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_a_month_of_unpaid_leave_is_charged_with_a_notice[metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_the_welfare_named_as_paid_is_left_out[metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-april-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-february-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-past-the-year-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-to-march-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-from-january-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-six-months-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-two-months-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[two-months-of-an-older-term-metalmeccanico-federmeccanica]"
       ],
-      "remediation": "Recheck 250 a year, in February for 2026 and in June after, whole for a part time and out of the TFR. The hires of the rest of the year and the three months of the fixed term have no test."
+      "remediation": "Recheck 250 a year, in February for 2026 (in service on 1 February, norma transitoria p. 143) and in June after, whole for a part time and out of the TFR. The three months of a fixed term are read on the contract; other reading, once worked. Two terms that reach three months together, or a term extended to them later, need a WelfareEvent. In an unpaid leave of a whole month it is charged with a notice: 0 if the leave lasts to 31 December."
     },
     {
       "id": "working_time_multiweek",

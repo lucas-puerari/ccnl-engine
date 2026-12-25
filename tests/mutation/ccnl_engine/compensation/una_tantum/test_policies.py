@@ -18,6 +18,7 @@ from ccnl_engine.compensation.una_tantum.models import (
 )
 from ccnl_engine.compensation.una_tantum.policies import (
     due_installments,
+    exit_cause_missing,
     level_amount,
     worker_share,
 )
@@ -31,6 +32,7 @@ from ccnl_engine.inputs import (
     FixedTerm,
     Permanent,
     PriorYearTaxFacts,
+    TerminationCause,
     WeeklyHours,
 )
 from ccnl_engine.run.models import PayrollRun, RunKind
@@ -72,6 +74,7 @@ def _request(
     closed: frozenset[object] = frozenset(),
     lost: Decimal | None = _ZERO,
     hired: date = date(2020, 1, 1),
+    cause: TerminationCause | None = None,
 ) -> PeriodCalculationRequest:
     return cast(
         "PeriodCalculationRequest",
@@ -80,7 +83,7 @@ def _request(
             employer=SimpleNamespace(subsector=None),
             payment_date=date(2025, month, 27),
             level_code="A",
-            employment_period=EmploymentPeriod(hired, ended),
+            employment_period=EmploymentPeriod(hired, ended, ended_by=cause),
             weekly_hours=WeeklyHours(Decimal(hours)),
             full_time_weekly_hours=WeeklyHours(Decimal(40)),
             contract_type=contract or Permanent(),
@@ -263,3 +266,55 @@ def test_a_table_of_the_sub_sector_pays_its_level() -> None:
     assert amount("y", "A") is None
     assert amount("z", "A") is None
     assert (amount(None, "A"), amount(None, "C")) == (_ZERO, None)
+
+
+_DISMISSAL, _RESIGNATION = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
+
+
+@pytest.mark.parametrize(
+    ("cause", "ended", "month", "due"),
+    [
+        (_DISMISSAL, date(2025, 2, 28), 2, [3, 6]),
+        (_DISMISSAL, date(2025, 3, 31), 3, [3, 6]),
+        (_RESIGNATION, date(2025, 2, 28), 2, []),
+        (None, date(2025, 2, 28), 2, []),
+        # The installment of the last month is owed whatever the exit.
+        (_RESIGNATION, date(2025, 3, 31), 3, [3]),
+        (_RESIGNATION, date(2025, 2, 28), 3, []),
+    ],
+)
+def test_only_some_ends_pay_what_is_left(
+    cause: TerminationCause | None, ended: date, month: int, due: list[int]
+) -> None:
+    """``exit_causes``: a dismissal pays the balance, a resignation does not."""
+    una = _una(paid_on_exit=True, exit_causes=(_DISMISSAL,))
+    assert _months(una, month=month, ended=ended, cause=cause) == due
+
+
+def test_the_cause_is_asked_when_it_decides() -> None:
+    """The last month, installments to come, a clause on the cause: all three."""
+    una = _una(paid_on_exit=True, exit_causes=(_DISMISSAL,))
+    left = date(2025, 4, 30)
+
+    def missing(clause: UnaTantum = una, **run: Any) -> bool:  # noqa: ANN401
+        return exit_cause_missing(_request(**run), clause, RunKind.REGULAR)
+
+    assert missing(month=4, ended=left)
+    assert missing(month=3, ended=date(2025, 3, 31))
+    assert not missing(month=4, ended=left, cause=_RESIGNATION)
+    assert not missing(month=3, ended=left)
+    assert not missing(month=4)
+    assert not missing(month=4, ended=left, contract=FixedTerm())
+    assert not missing(month=6, ended=date(2025, 6, 30))
+    assert not missing(_una(paid_on_exit=True), month=4, ended=left)
+    unstated = _request(month=4)
+    unstated.employment_period = None  # type: ignore[misc]
+    assert not exit_cause_missing(unstated, una, RunKind.REGULAR)
+    extra = _request(month=4, ended=left)
+    assert not exit_cause_missing(extra, una, RunKind.THIRTEENTH)
+
+
+def test_the_ends_need_a_payment_on_exit() -> None:
+    """The causes say which ends ``paid_on_exit`` is for."""
+    with pytest.raises(ValidationError, match="which ends paid_on_exit is for"):
+        _una(exit_causes=(_DISMISSAL,))

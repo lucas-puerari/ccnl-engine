@@ -17,6 +17,7 @@ from ccnl_engine.absence.insured.public.parental.handlers import (
     handle_public_parental,
     handle_public_parental_hours,
 )
+from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import (
     HourlyParentalLeaveEvent,
@@ -269,20 +270,45 @@ def test_the_hours_whole_and_those_after(before: str, paid: str, lost: str) -> N
 
 
 @pytest.mark.parametrize(
-    ("before", "codes"),
-    [("0", []), ("30", ["parental_hours_underived"])],
+    ("before", "code", "reason", "status"),
+    [
+        (
+            "0",
+            "public_leave_hours_paid_whole",
+            "public_leave_hours_paid_whole",
+            CalculationStatus.FINAL,
+        ),
+        (
+            "30",
+            "parental_hours_underived",
+            "public_leave_hours_unpriced",
+            CalculationStatus.INCOMPLETE,
+        ),
+    ],
     ids=["whole", "in-part"],
 )
-def test_hours_whose_pay_is_not_known(before: str, codes: list[str]) -> None:
-    """Paid whole they need no value; paid in part they block the run."""
-    found = posted(
-        run_handler(
-            handle_public_parental_hours, _hours(before), _RULE, ctx=no_hourly_base()
-        )
+def test_hours_whose_pay_is_not_known(
+    before: str, code: str, reason: str, status: CalculationStatus
+) -> None:
+    """Paid whole they have a notice; paid in part they block the run.
+
+    Of the 14.4 hours the 7.2 of February are of their own run.
+    """
+    event = _hours(before)
+    effect = run_handler(
+        handle_public_parental_hours, event, _RULE, ctx=no_hourly_base()
     )
+    found = posted(effect)
 
     assert found.lines == []
-    assert found.issues == [(code, "parental_leave") for code in codes]
+    assert found.issues == [(code, "parental_leave")]
+    assert found.decision == ("parental_leave", reason, PAID_BY_CLAUSE, "None")
+    assert effect.decisions[0].status is status
+    assert found.inputs == {
+        "first_day": "2026-03-02",
+        "last_day": event.hours[-1].day.isoformat(),
+        "hours_not_priced": "7.2",
+    }
 
 
 def test_the_facts_of_the_hours() -> None:

@@ -11,17 +11,24 @@ employer that goes on paying bears both shares: 15.00 in Commercio (13.00 and
 from __future__ import annotations
 
 from datetime import date
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.fund.health.default import CAPABILITY
-from ccnl_engine.fund.health.suspension.rules import SUSPENDED, suspension_notice
+from ccnl_engine.fund.health.suspension.rules import (
+    SUSPENDED,
+    WELFARE_IN_LEAVE,
+    suspend,
+    suspension_notice,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine.fund.health.models import ContractualFund
+    from ccnl_engine.period.context.services import RunContext
 
 _DAY = date(2026, 7, 1)
 
@@ -97,3 +104,46 @@ def test_aster_is_suspended() -> None:
 def test_the_other_funds_are_owed() -> None:
     """A fund whose rules do not free the firm is not flagged."""
     assert not _funds("commercio-confcommercio")["ebt"].suspended_in_unpaid_leave
+
+
+_NO_CONTEXT = cast(
+    "RunContext",
+    SimpleNamespace(contract=SimpleNamespace(tctx=SimpleNamespace(competence=_DAY))),
+)
+
+
+def test_a_welfare_amount_stays_with_its_notice() -> None:
+    """Federmeccanica art. 17: out only who is on leave for the whole period."""
+    funds = _funds("metalmeccanico-federmeccanica")
+    welfare, health = funds["flexible_benefits"], funds["metasalute"]
+    owed, (notice,) = suspend(_NO_CONTEXT, (health, welfare), unpaid_leave=True)
+    assert owed == (health, welfare)
+    assert notice.message == (
+        "flexible_benefits is charged and the whole month is in an unpaid leave: "
+        "it is not due if the leave, neither paid nor indemnified, lasts the "
+        "whole period of the clause, which ends on 31 December. In that case name "
+        "it in Employment.funds_paid_this_year, and the run leaves it out. A "
+        "leave with an indemnity, as a parental leave paid by INPS, keeps the "
+        "right"
+    )
+    assert (notice.code, notice.capability) == (WELFARE_IN_LEAVE, CAPABILITY)
+    assert (notice.status, notice.cause, notice.blocks) == (
+        CalculationStatus.PROVISIONAL,
+        IssueCause.CONDITION,
+        False,
+    )
+
+
+def test_two_welfare_amounts_are_both_named() -> None:
+    """A comma between them."""
+    fund = _funds("metalmeccanico-confapi")["flexible_benefits"]
+    _, (notice,) = suspend(_NO_CONTEXT, (fund, fund), unpaid_leave=True)
+    assert notice.message.startswith("flexible_benefits, flexible_benefits is charged")
+
+
+def test_no_welfare_notice_without_the_leave_or_the_amount() -> None:
+    """A month worked, or a month that charges no welfare, says nothing."""
+    funds = _funds("metalmeccanico-federmeccanica")
+    welfare, health = funds["flexible_benefits"], funds["metasalute"]
+    assert suspend(_NO_CONTEXT, (welfare,), unpaid_leave=False) == ((welfare,), ())
+    assert suspend(_NO_CONTEXT, (health,), unpaid_leave=True) == ((health,), ())

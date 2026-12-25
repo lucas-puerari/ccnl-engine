@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import TYPE_CHECKING
 
 import pytest
@@ -19,6 +20,8 @@ from ccnl_engine.employment.category.models import WorkerCategory
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.models import InsuredAbsenceRules
 
+_LEAVE = date(2026, 2, 1)
+
 
 def _treatment(**changes: object) -> InsuredAbsenceRules:
     work = load_ccnl("multiservizi-anip").work_rules
@@ -35,7 +38,10 @@ def _treatment(**changes: object) -> InsuredAbsenceRules:
 def test_a_category_of_the_clause_has_its_rules(category: WorkerCategory) -> None:
     """The rules themselves, with nothing to ask."""
     treatment = _treatment()
-    assert top_up_of_category(treatment, category) == (treatment.maternity, ())
+    assert top_up_of_category(treatment, category, _LEAVE, _LEAVE) == (
+        treatment.maternity,
+        (),
+    )
 
 
 @pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, None])
@@ -50,7 +56,7 @@ def test_the_others_have_no_top_up_of_the_leave(
     )
     for length in lengths:
         treatment = _treatment(net_basis=True, **length)
-        rules, asked = top_up_of_category(treatment, category)
+        rules, asked = top_up_of_category(treatment, category, _LEAVE, _LEAVE)
         assert rules is not None
         assert rules.net_basis
         assert MaternityRules.model_validate(
@@ -61,7 +67,7 @@ def test_the_others_have_no_top_up_of_the_leave(
 
 def test_the_unknown_category_is_named() -> None:
     """A missing fact that leaves the run incomplete."""
-    issue = top_up_of_category(_treatment(), None)[1][0]
+    issue = top_up_of_category(_treatment(), None, _LEAVE, _LEAVE)[1][0]
     assert issue.code == MATERNITY_CATEGORY_UNKNOWN
     assert issue.capability == "maternity_leave"
     assert issue.status is CalculationStatus.INCOMPLETE
@@ -73,13 +79,37 @@ def test_the_unknown_category_is_named() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("paid_from", "changes", "asked"),
+    [
+        (date(2026, 5, 31), {}, 1),
+        (date(2026, 6, 1), {}, 0),
+        (date(2026, 6, 1), {"extra_months_withheld": True}, 1),
+        (
+            date(2026, 6, 1),
+            {"next_integration_rate": "0.5", "next_integration_months": 1},
+            1,
+        ),
+    ],
+)
+def test_past_the_top_up_the_category_is_not_asked(
+    paid_from: date, changes: dict[str, object], asked: int
+) -> None:
+    """Four months from 1 February end on 31 May 2026, without a second period."""
+    _, issues = top_up_of_category(_treatment(**changes), None, _LEAVE, paid_from)
+    assert len(issues) == asked
+
+
 def test_a_clause_for_everybody_asks_nothing() -> None:
     """No categories, no clause and no treatment."""
     treatment = _treatment(integration_categories=())
-    assert top_up_of_category(treatment, None) == (treatment.maternity, ())
+    assert top_up_of_category(treatment, None, _LEAVE, _LEAVE) == (
+        treatment.maternity,
+        (),
+    )
     bare = treatment.model_copy(update={"maternity": None})
-    assert top_up_of_category(bare, None) == (None, ())
-    assert top_up_of_category(None, None) == (None, ())
+    assert top_up_of_category(bare, None, _LEAVE, _LEAVE) == (None, ())
+    assert top_up_of_category(None, None, _LEAVE, _LEAVE) == (None, ())
 
 
 def test_categories_need_a_top_up() -> None:
