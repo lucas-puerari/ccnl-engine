@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -86,3 +87,16 @@ def test_the_days_without_commissions(event: object, minimum: str, base: str) ->
 def test_the_injury() -> None:
     """INAIL alone from the 180th day."""
     text.test_the_injury_past_its_top_up_does_not_count(_COMMERCIO)
+
+
+def test_a_leave_counts_from_its_stated_first_day() -> None:
+    """The five months are over on 16 March 2026, whichever event the run has."""
+    later = replace(
+        text._MATERNITY,
+        started_on=date(2026, 3, 1),
+        first_day_of_leave=date(2025, 10, 16),
+    )
+
+    text.test_the_days_paid_without_commissions_do_not_count(
+        _COMMERCIO, later, "89.56", "1892.46"
+    )

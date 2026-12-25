@@ -91,12 +91,13 @@ def test_the_hours_away_of_a_month(
 
 
 def test_the_profit_of_a_span() -> None:
-    """Both ends are in, the days outside are not."""
+    """Both ends are in; the days outside and those off are not."""
     profit = {_MON: Decimal(1), _TUE: Decimal(10), _WED: Decimal(100)}
 
     assert profit_between(profit, _MON, _TUE) == Decimal(11)
     assert profit_between(profit, _TUE, _WED) == Decimal(110)
     assert profit_between({}, _MON, _WED) == 0
+    assert profit_between(profit, _MON, _WED, frozenset({_TUE})) == Decimal(101)
 
 
 def _ccnl(*, piecework: bool = True, apprentices: bool = False) -> CCNL:

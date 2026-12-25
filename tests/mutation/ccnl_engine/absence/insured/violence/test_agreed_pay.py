@@ -9,7 +9,11 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.insured.violence.rules import DayShare, agreed_pay
+from ccnl_engine.absence.insured.violence.rules import (
+    DayShare,
+    accrued_profit,
+    agreed_pay,
+)
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.events import LeaveHours
@@ -85,3 +89,33 @@ def test_the_days_never_pass_the_month() -> None:
 
     assert len(shares) == 27
     assert _pay(shares) == Decimal(504)
+
+
+@pytest.mark.parametrize(
+    ("inps", "employer", "accrues", "profit"),
+    [
+        (_ONE, _NONE, True, "12"),
+        (_ONE, _NONE, False, "12"),
+        (_NONE, _ONE, True, "12"),
+        (_NONE, _ONE, False, "0"),
+        (_HALF, _HALF, True, "12"),
+        (_HALF, _HALF, False, "6"),
+        (_HALF, _NONE, False, "12"),
+    ],
+    ids=["inps", "inps-only", "ccnl", "no-accrual", "split", "split-half", "hourly"],
+)
+def test_the_piecework_of_a_day_in_the_tfr(
+    inps: Decimal, employer: Decimal, accrues: bool, profit: str
+) -> None:
+    """Eight hours at 1.50, 12.00: half of a day split with a CCNL that accrues none.
+
+    A day without piecework adds nothing, two days add up.
+    """
+    share = DayShare(_MONDAY, False, inps, employer)
+    other = DayShare(_MONDAY + timedelta(days=1), False, inps, employer)
+    one = {_MONDAY: Decimal(12)}
+    both = {**one, other.day: Decimal(12)}
+
+    assert accrued_profit((share, other), one, accrues=accrues) == Decimal(profit)
+    assert accrued_profit((share, other), both, accrues=accrues) == 2 * Decimal(profit)
+    assert accrued_profit((), both, accrues=accrues) == 0

@@ -40,6 +40,7 @@ from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.absence.insured.violence.inputs import FEATURE
 from ccnl_engine.absence.insured.violence.rules import (
+    accrued_profit,
     agreed_pay,
     clause_pay,
     split_leave,
@@ -217,14 +218,7 @@ def _handle_gender_violence_leave(
     normal = replace(terms.pay, agreed_share=terms.pay.tfr_share)
     effect.tfr_delta += money(
         agreed_pay(shares, hours, normal, monthly_hours, Decimal(accrues))
-        + sum(
-            (
-                terms.pay.piecework.get(s.day, _ZERO)
-                for s in shares
-                if accrues or not s.employer
-            ),
-            _ZERO,
-        )
+        + accrued_profit(shares, terms.pay.piecework, accrues=accrues)
     )
     if not accrues:
         fixed = replace(terms.pay, piecework={})
