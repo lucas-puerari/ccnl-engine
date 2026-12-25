@@ -196,6 +196,7 @@ class PeriodInput:
             weekly_rest_day=employment.weekly_rest_day,
             employment_period=employment.employment_period,
             level_started_on=employment.level_started_on,
+            higher_duties=employment.higher_duties,
             seniority=employment.seniority,
             roles=employment.roles,
             fund_opt_ins=employment.fund_opt_ins,
