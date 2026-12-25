@@ -8,6 +8,8 @@ Ill from 1 January 2026; a working day is a 22nd of the globale.
   days of level 4, 1,442.86 / 22 x 19 / 2 = 623.05.
 - Impiegati: whole for five months, half for the seven after them; the quadri
   have the rules of the impiegati.
+- Apprentices: "lo stesso trattamento normativo" of the qualified workers
+  (Allegato 8, p. 122), so the same top-up, on the pay of an apprentice.
 - The job is kept twelve months in thirty-six: 365 days, to 31 December.
 """
 
@@ -20,6 +22,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.events import SicknessEpisode
+from ccnl_engine.inputs import Apprentice
 from tests.knowledge.ccnl_engine.multiservizi_cases import (
     ANIP,
     COOP,
@@ -100,3 +103,17 @@ def test_the_operaio_after_the_270th_day() -> None:
 
         assert "abs" in paid
         assert not paid.get("intg")
+
+
+def test_an_apprentice_has_the_sick_pay_of_the_operai() -> None:
+    """Ill from 2 to 31 March 2026 at level 1: 1,274.61, a day 57.94.
+
+    INPS 12 days at a half and 7 at 66.66%, 617.97.  The 19 days, 1,100.80, less
+    617.97 / 0.9359, the net share of an apprentice, leave 440.51 to the firm.
+    """
+    apprentice = Apprentice(months_elapsed=6, hired_on_unemployment_benefit=False)
+    ill = SicknessEpisode("ill", date(2026, 3, 2), date(2026, 3, 31))
+    result = month(COOP, 3, "2", OPERAIO, ill, contract_type=apprentice)
+    found = {i.item_id.rpartition("_evt0_")[2]: i.amount for i in result.pay_items}
+
+    assert found["intg"] == Decimal("440.51")

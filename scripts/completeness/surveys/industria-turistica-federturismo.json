@@ -1514,6 +1514,17 @@
     },
     {
       "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 183",
+      "text": 1,
+      "page": 161,
+      "quote": "Nel caso però che la malattia sia riconosciuta per il periodo eccedente i detti tre giorni",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "entertainment_first_three",
       "clause": "Articolo 248",
       "text": 1,

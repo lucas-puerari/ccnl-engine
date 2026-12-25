@@ -50,14 +50,36 @@ def test_the_month_settles_every_other_absence(
     assert other_absence(event, ccnl) is settled_by_the_month
 
 
-@pytest.mark.parametrize(("share", "kept"), [("1", 0), ("0.8", 1)])
-def test_hours_paid_whole_need_no_hourly_pay(share: str, kept: int) -> None:
-    """What they are worth is taken off and paid back."""
-    issue = CalculationIssue(
-        "code", "why", CalculationStatus.INCOMPLETE, cause=IssueCause.RULE
-    )
+_NO_BASE = CalculationIssue(
+    "code",
+    "why",
+    CalculationStatus.INCOMPLETE,
+    capability="nursing_rests",
+    cause=IssueCause.RULE,
+)
 
-    assert unpriced(issue, Decimal(share)) == [issue] * kept
+
+def test_hours_paid_in_part_need_their_hourly_pay() -> None:
+    """The issue that blocks the run stays."""
+    assert unpriced(_NO_BASE, Decimal("0.8"), Decimal(3)) == [_NO_BASE]
+
+
+def test_hours_paid_whole_have_a_notice() -> None:
+    """What they are worth is taken off and paid back: nothing is blocked."""
+    assert unpriced(_NO_BASE, Decimal(1), Decimal(3)) == [
+        CalculationIssue(
+            code="public_leave_hours_paid_whole",
+            message=(
+                "3 hours of leave are paid whole: the pay of the month does not "
+                "change, but the hours have no amount, because the hourly base of "
+                "the agreement is not verified or cannot be derived"
+            ),
+            status=CalculationStatus.FINAL,
+            capability="nursing_rests",
+            cause=IssueCause.RULE,
+            blocks=False,
+        )
+    ]
 
 
 def test_the_paid_days_stay_beside_an_unpaid_absence() -> None:

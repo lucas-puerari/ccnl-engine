@@ -160,7 +160,8 @@ class WorkPattern:
             at least one positive.  Their sum must equal the contracted
             ``weekly_hours`` of the employment.  ``None`` when not stated.
         months: Calendar months (1-12) the worker works, at least one.
-            ``None`` for every month.
+            ``None`` for every month.  The contracted ``weekly_hours`` are
+            then those of a week worked, not the average of the year.
 
     Raises:
         InvalidInputError: When neither field is stated, ``weekday_hours``
