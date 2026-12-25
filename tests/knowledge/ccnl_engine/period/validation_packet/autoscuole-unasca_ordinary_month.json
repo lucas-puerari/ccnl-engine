@@ -115,7 +115,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "The provider stores no employer cost, and its INPS is not independent."
+      "explanation": "The provider stores no employer cost, and its INPS is not independent. The pension fund share is 1% of 1514.81, the pay with the 16.00 in place of the Fondo EST: 0.16 and its 10% more than without."
     }
   ],
   "review": {

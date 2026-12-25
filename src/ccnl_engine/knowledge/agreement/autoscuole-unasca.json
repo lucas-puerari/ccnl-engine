@@ -1653,7 +1653,7 @@
         "rechecks": [
           "2026-12-25-ai-autoscuole-unasca-element-in-pay"
         ],
-        "outcome": "confirmed",
+        "outcome": "flagged",
         "sources": [
           {
             "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
@@ -1661,10 +1661,10 @@
           }
         ],
         "findings": [
-          "Confirmed, art. 46 (p. 58): the 16.00 are in the retribuzione globale di fatto, 20.27 for the first two hours of overtime and 68.10 a day of sickness; in the 13th, the 14th, the notice and the TFR. The 1% of Priamo holds them on the better grounded reading.",
+          "Confirmed as the better grounded reading, art. 46 (p. 58): the 16.00 are in the retribuzione globale di fatto, 20.27 for the first two hours of overtime and 68.10 a day of sickness; in the 13th, the 14th, the notice and the TFR. The 1% of Priamo holds them on the better grounded reading.",
           "Confirmed: the clause of the 3.00 of the ente bilaterale (p. 7) has not those words; 0.00 in the 13th and the 14th, in the TFR base as a fixed sum. OPEN in the hour, 0.04 on two hours.",
           "Confirmed, arts. 13 and 16: a superminimo of 100 is in the hour and in the 15%, 21.41 for two hours. Art. 16 names art. 12 for the pay, a wrong number of article.",
-          "OPEN: art. 13 does not list the EDR of 10.33; without it two hours are 0.14 less."
+          "OPEN: art. 13 (p. 16) lists the retribuzione globale mensile and does not name the 16.00: on that list alone they are out of the sickness and of the notice. Nor does it name the EDR of 10.33; without it two hours are 0.14 less."
         ]
       }
     ],
@@ -4636,7 +4636,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "0073d249e6d58fffeb0c63f0b82d19c78e2fded5d0158120e5737c6f8574fbfd",
+    "source_hash": "a9971ccbc8bdd7c3d20c5b72ef587dd5f75fcc4054910eec1b3fcf41f5dfa061",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

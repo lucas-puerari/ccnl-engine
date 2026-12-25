@@ -843,6 +843,7 @@
         ],
         "findings": [
           "Confirmed, art. 111 (p. 26): 'I predetti importi' are both, the 16.00 of the Fontur and the 0.60% of the EBIT: 132.55 and 132.10 for ten hours of overtime, the 13th and the 14th, the ferie, the notice, the sickness and the TFR; 4.00 and 12.00 of ratei at the end of March.",
+          "The 13th and the 14th hold the two sums by the words on every institute: the sums themselves are due 'per ciascun mese di calendario' and 'per ogni mese di mancata contribuzione', twelve a year. For the EBIT the reader leaves open fourteen, as the contribution is.",
           "OPEN: the clause does not proportion the 16.00 to the hours of a part-timer, and the reader finds better grounded that they are whole. The run pays 8.00 at half time, as before this review."
         ]
       }
@@ -14113,7 +14114,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "3f9c3cd500ece576da16b1dbcfe2280346209b7e96c08d852fa0c3a70b4e0f7b",
+    "source_hash": "67a21e6d8a2adf2909cef5e89b50a176e817930b249023044c11558cdc54eb31",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

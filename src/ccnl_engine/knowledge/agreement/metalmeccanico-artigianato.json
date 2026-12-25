@@ -3133,7 +3133,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "f70de5aa7d5dba12fd08890bfa717267f7ba97e4e2083b1fe24158095d7cb546",
+    "source_hash": "27f27a239da638fbf35827718924383d6ddef1398edb30db7d26e9d428d3636a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5756,7 +5756,7 @@
         "rechecks": [
           "2026-12-25-ai-metalmeccanico-artigianato-element-in-pay"
         ],
-        "outcome": "confirmed",
+        "outcome": "flagged",
         "sources": [
           {
             "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
@@ -5764,7 +5764,9 @@
           }
         ],
         "findings": [
-          "Confirmed, arts. 11, 22 and 28: the 30.00 are in the pay of the overtime, 126.60 for ten hours, in the ferie and in the 13th once, and out of the TFR; the words written for the 25.00 of 2010 hold for the amount of 2022, which changes the sum alone.",
+          "Confirmed as the better grounded reading, arts. 11, 22 and 28: the 30.00 are in the pay of the overtime, 126.60 for ten hours, in the ferie and in the 13th once, and out of the TFR.",
+          "OPEN, art. 11 (p. 42): the amount of 2022 comes 'con le modalità previste dagli accordi interconfederali in essere' and does not repeat the words written for the 25.00 (p. 37). The reader keeps them, as the new text changes the sum and the date.",
+          "OPEN, art. 28 (p. 147): the list of the retribuzione di fatto does not name the element; on that list alone ten hours are 124.43.",
           "Confirmed, art. 12: the 25.00 for SAN.ARTI. have not those words and stay out of the retribuzione di fatto of the overtime. As one of the 'altri elementi retributivi' of art. 28 they would be in the retribuzione globale di fatto of the ferie.",
           "Confirmed, arts. 22 and 28: a superminimo of 100 is in the hour and in the 25%, 26.33 for two hours."
         ]

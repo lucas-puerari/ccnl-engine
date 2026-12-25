@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.13",
-      "source_hash": "0073d249e6d58fffeb0c63f0b82d19c78e2fded5d0158120e5737c6f8574fbfd",
+      "source_hash": "a9971ccbc8bdd7c3d20c5b72ef587dd5f75fcc4054910eec1b3fcf41f5dfa061",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -1190,7 +1190,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/industria-turistica-federturismo",
       "ruleset_version": "2026.2",
-      "source_hash": "3f9c3cd500ece576da16b1dbcfe2280346209b7e96c08d852fa0c3a70b4e0f7b",
+      "source_hash": "67a21e6d8a2adf2909cef5e89b50a176e817930b249023044c11558cdc54eb31",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/industria-turistica-federturismo.json.gz"
@@ -1479,7 +1479,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-artigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "f70de5aa7d5dba12fd08890bfa717267f7ba97e4e2083b1fe24158095d7cb546",
+      "source_hash": "27f27a239da638fbf35827718924383d6ddef1398edb30db7d26e9d428d3636a",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-artigianato.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi-alberghi-minori",
       "ruleset_version": "2026.2",
-      "source_hash": "098f0ba79a3a9f0f4a607af6d9dfef9e57e06918345164edf6e6ac85784fb1ca",
+      "source_hash": "ead1f67787da0718008eb42ab5c6f35ef95ddafeaf824cdf60211577f44fa6b8",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-federalberghi-alberghi-minori.json.gz"
