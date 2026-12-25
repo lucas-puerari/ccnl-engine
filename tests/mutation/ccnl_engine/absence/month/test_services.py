@@ -45,6 +45,9 @@ from ccnl_engine.types import present
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+    from ccnl_engine.absence.month.models import MonthDeduction
     from ccnl_engine.compensation.allowance.models import Allowance
     from ccnl_engine.decision.models import CalculationIssue
 
@@ -65,6 +68,17 @@ _LEVELS = {
     "turismo-federalberghi": "4",
     "turismo-federalberghi-alberghi-minori": "4",
 }
+
+
+def _month_deductions(
+    events: tuple[object, ...], terms: HourlyTerms
+) -> Mapping[int, MonthDeduction]:
+    """Return the deductions of a month whose terms hold on every day.
+
+    Returns:
+        The deductions, by position in ``events``.
+    """
+    return month_deductions(events, terms, lambda _: terms)
 
 
 def _run(
@@ -240,9 +254,9 @@ def test_a_share_the_employer_pays_is_not_a_month_without_pay() -> None:
     event = AbsenceEvent(
         span[0], _D(8), end_date=span[1], no_pay_due=True, working_days=23
     )
-    assert month_deductions((event,), terms)[0].amount == _D("2600.00")
+    assert _month_deductions((event,), terms)[0].amount == _D("2600.00")
     with pytest.raises(MissingRuleError, match="not verified"):
-        month_deductions((replace(event, reason="child_sickness"),), terms)
+        _month_deductions((replace(event, reason="child_sickness"),), terms)
 
 
 @pytest.mark.parametrize(
@@ -412,13 +426,36 @@ def test_a_week_of_five_twenty_sixths_has_one_notice() -> None:
     assert notice.message == (
         "the CCNL deducts a day of absence at 1/26 of the month, which counts "
         "the days from Monday to Saturday, and the absences from 2026-07-06 "
-        "state 10 working days: they deduct 709.10, 12 days with the Saturdays "
+        "hold 10 working days: they deduct 709.10, 12 days with the Saturdays "
         "would deduct 850.92, 141.82 more; the days stated are right when the "
         "Saturday was worked or paid, otherwise end the absence on the Saturday "
         "(AbsenceEvent.end_date) and count it in AbsenceEvent.working_days; a "
         "payroll that withholds the hours states their rate in "
         "AbsenceEvent.hourly_rate"
     )
+
+
+def test_a_week_filled_by_its_hours_has_the_same_notice() -> None:
+    """Forty hours from Monday to Friday are its five days, 354.55."""
+    week = AbsenceEvent(date(2026, 7, 6), _D(40), end_date=date(2026, 7, 10))
+
+    result = _run(_COMMERCIO, week)
+
+    assert _deducted(result) == _D("354.55")
+    (notice,) = _notices(result)
+    assert "from 2026-07-06 hold 5 working days: they deduct 354.55, 6 days " in (
+        notice.message
+    )
+
+
+def test_a_week_short_of_its_hours_has_no_notice() -> None:
+    """Thirty hours are 1,843.66 x 30 / 168 = 329.23 and no whole day."""
+    week = AbsenceEvent(date(2026, 7, 6), _D(30), end_date=date(2026, 7, 10))
+
+    result = _run(_COMMERCIO, week)
+
+    assert _deducted(result) == _D("329.23")
+    assert not _notices(result)
 
 
 def test_the_week_of_a_real_payslip() -> None:
@@ -456,15 +493,15 @@ def test_a_run_without_what_the_month_needs_settles_nothing() -> None:
     span = (date(2026, 7, 1), date(2026, 7, 31))
     terms = HourlyTerms(ccnl=ccnl, chain=chain, pay_chain=chain, employed=span)
     event = _off(1, 31, 27, unpaid=True)
-    found = month_deductions(("other", event), terms)
+    found = _month_deductions(("other", event), terms)
 
     assert {i: d.amount for i, d in found.items()} == {1: _D("2600.00")}
-    assert month_deductions(("other",), terms) == {}
-    assert month_deductions((replace(event, hourly_rate=_D(1)),), terms) == {}
-    assert month_deductions((event,), replace(terms, employed=None)) == {}
-    assert month_deductions((event,), replace(terms, pay_chain=None)) == {}
+    assert _month_deductions(("other",), terms) == {}
+    assert _month_deductions((replace(event, hourly_rate=_D(1)),), terms) == {}
+    assert _month_deductions((event,), replace(terms, employed=None)) == {}
+    assert _month_deductions((event,), replace(terms, pay_chain=None)) == {}
     zero = replace(chain, base=_D(0))
-    assert month_deductions((event,), replace(terms, pay_chain=zero)) == {}
+    assert _month_deductions((event,), replace(terms, pay_chain=zero)) == {}
 
 
 @pytest.mark.parametrize(
@@ -481,14 +518,14 @@ def test_the_hours_worked_keep_their_quota(
     """
     terms = _terms(DailyDivisorMethod.BY_HOURLY)
     event = AbsenceEvent(date(2026, 7, 1), _D(hours), end_date=date(2026, 7, last))
-    assert month_deductions((event,), terms)[0].amount == _D(deducted)
+    assert _month_deductions((event,), terms)[0].amount == _D(deducted)
 
 
 def test_the_decision_of_the_hours_states_the_part_of_a_day_left() -> None:
     """172 hours of 184: 12 worked are a day and a half."""
     terms = _terms(DailyDivisorMethod.BY_HOURLY)
     event = AbsenceEvent(date(2026, 7, 1), _D(172), end_date=date(2026, 7, 30))
-    assert month_deductions((event,), terms)[0].days_left == _D("1.5")
+    assert _month_deductions((event,), terms)[0].days_left == _D("1.5")
 
 
 def test_up_to_half_of_the_month_the_hours_are_all_deducted() -> None:
@@ -499,9 +536,9 @@ def test_up_to_half_of_the_month_the_hours_are_all_deducted() -> None:
     """
     terms = _terms(DailyDivisorMethod.BY_HOURLY)
     half = AbsenceEvent(date(2026, 7, 1), _D(88), end_date=date(2026, 7, 15))
-    assert month_deductions((half,), terms) == {}
+    assert _month_deductions((half,), terms) == {}
     more = AbsenceEvent(date(2026, 7, 1), _D(96), end_date=date(2026, 7, 16))
-    assert month_deductions((more,), terms)[0].amount == _D("880.00")
+    assert _month_deductions((more,), terms)[0].amount == _D("880.00")
 
 
 def test_an_absence_at_the_rate_of_the_caller_holds_its_days_too() -> None:
@@ -509,7 +546,7 @@ def test_an_absence_at_the_rate_of_the_caller_holds_its_days_too() -> None:
     terms = _terms(DailyDivisorMethod.BY_HOURLY)
     event = AbsenceEvent(date(2026, 7, 1), _D(168), end_date=date(2026, 7, 29))
     rated = AbsenceEvent(date(2026, 7, 30), _D(8), hourly_rate=_D(10))
-    assert month_deductions((event, rated), terms)[0].amount == _D("1600.00")
+    assert _month_deductions((event, rated), terms)[0].amount == _D("1600.00")
 
 
 def _part_time(
@@ -554,7 +591,7 @@ def test_a_part_timer_keeps_the_hours_worked(
     terms = _part_time(DailyDivisorMethod.BY_HOURLY, hours)
     event = AbsenceEvent(date(2026, 7, 1), _D(88), end_date=date(2026, 7, 30))
 
-    (found,) = month_deductions((event,), terms).values()
+    (found,) = _month_deductions((event,), terms).values()
 
     assert (found.amount, found.days_left) == (_D(expected), left)
     assert (found.notice is not None) is (hours is None)
@@ -584,7 +621,7 @@ def test_the_day_a_part_timer_worked_beside_hours_of_absence(
     first = AbsenceEvent(date(2026, 7, 1), _D(4), working_days=days)
     event = AbsenceEvent(date(2026, 7, 2), _D(84), end_date=date(2026, 7, 30))
 
-    found = month_deductions((first, event), terms)
+    found = _month_deductions((first, event), terms)
 
     assert sum(present(d.amount) for d in found.values()) == _D(expected)
     noticed = [i for i, d in found.items() if d.notice is not None]
@@ -596,7 +633,7 @@ def test_the_notice_on_the_hours_comes_without_a_limit() -> None:
     terms = _part_time(DailyDivisorMethod.BY_HOURLY, None)
     event = AbsenceEvent(date(2026, 7, 1), _D(44), end_date=date(2026, 7, 15))
 
-    (found,) = month_deductions((event,), terms).values()
+    (found,) = _month_deductions((event,), terms).values()
 
     assert (found.amount, found.days_left) == (None, 12)
     assert present(found.notice).code == "part_time_day_hours_taken_as_even"
@@ -617,10 +654,10 @@ def test_an_allowance_outside_the_quota_pays_no_worked_day() -> None:
     """
     terms = _with_allowance("OUT", excluded=("OUT",))
     event = _off(1, 30, 26)
-    found = month_deductions((event,), terms)[0]
+    found = _month_deductions((event,), terms)[0]
     assert (found.amount, found.month_pay) == (_D("2500.00"), _D("2600.00"))
     whole = _off(1, 31, 27, unpaid=True)
-    assert month_deductions((whole,), terms)[0].amount == _D("2860.00")
+    assert _month_deductions((whole,), terms)[0].amount == _D("2860.00")
 
 
 def test_a_benefit_in_kind_in_the_quota_cuts_no_ordinary_absence() -> None:
@@ -630,15 +667,15 @@ def test_a_benefit_in_kind_in_the_quota_cuts_no_ordinary_absence() -> None:
     110, would be 1,170.
     """
     terms = _with_allowance("BOARD", in_kind=True)
-    assert month_deductions((_off(1, 15, 13),), terms) == {}
+    assert _month_deductions((_off(1, 15, 13),), terms) == {}
 
 
 def test_a_month_by_its_own_weekdays_never_exceeds_them() -> None:
     """by_month_hours in July: 22 of 23 weekdays leave the twenty-third."""
     terms = _terms(DailyDivisorMethod.BY_MONTH_HOURS)
     event = _off(1, 30, 22)
-    assert month_deductions((event,), terms) == {}
-    over = month_deductions((event, _off(30, 30, 1)), terms)
+    assert _month_deductions((event,), terms) == {}
+    over = _month_deductions((event, _off(30, 30, 1)), terms)
     assert sum((d.amount or _D(0) for d in over.values()), _D(0)) == _D("1606.96")
     assert {d.days_left for d in over.values()} == {1}
 

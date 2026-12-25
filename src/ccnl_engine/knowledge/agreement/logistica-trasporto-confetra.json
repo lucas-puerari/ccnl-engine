@@ -9745,7 +9745,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "ea86fec073f683beb23649a387fa2bafe2c8ed442c3565d46f235cb4b1060983",
+    "source_hash": "8939a4450c8891d7ef417c911d4dcf1b1e511586047e4059d2abf46e4a3f8bcf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11752,7 +11752,37 @@
           "review_id": "2026-12-24-ai-logistica-trasporto-confetra-part-time-day",
           "model": "claude-opus-5-6"
         },
-        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota. The hours come off up to the pay of the month, less one quota for each working day no absence touches, so that a day worked is always paid. The other reading deducts each hour: 176 hours from 1 to 30 July 2026 would leave nothing for the work of the 31st. Hours that the dates stated cannot hold, more than 12 for each, have only the pay as a limit. A part-timer: no clause names his day. Art. 56 cc. 19-20 (p. 71) proportions his pay and applies the clauses in proportion to the work and to the pay, as D.Lgs. 81/2015 art. 7 c. 2 proportions the pay to the reduced work, so the day of a horizontal one is the same 1/22 or 1/26 of the pay at his hours: our reading, the one more favourable to the worker. At level 3S, 20 hours of 39, 4 hours in April 2026: 46.63. The other reading, his 4 hours at the 168 of art. 61 c. 3, deducts 47.63, as AbsenceEvent.hours alone does. A day of a vertical one is not derived."
+        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota. The hours come off up to the pay of the month, less one quota for each working day no absence touches, so that a day worked is always paid. The other reading deducts each hour: 176 hours from 1 to 30 July 2026 would leave nothing for the work of the 31st. Hours that the dates stated cannot hold, more than 12 for each, have only the pay as a limit. A part-timer: no clause names his day. Art. 56 cc. 19-20 (p. 71) proportions his pay and applies the clauses in proportion to the work and to the pay, as D.Lgs. 81/2015 art. 7 c. 2 proportions the pay to the reduced work, so the day of a horizontal one is the same 1/22 or 1/26 of the pay at his hours: our reading, the one more favourable to the worker. At level 3S, 20 hours of 39, 4 hours in April 2026: 46.63. The other reading, his 4 hours at the 168 of art. 61 c. 3, deducts 47.63. A day of a vertical one is not derived."
+      },
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "86",
+            "section": "Art. 61 c. 3 (Sezione prima)",
+            "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 168."
+          },
+          "transformation": "No clause speaks of an absence of some hours: that it deducts the hour of the CCNL is our reading. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker. More than 12 hours for each date do not tell the days, and no day limits them. Level 3, 2,019.65 a month, April 2026: 12.02 for one hour, 36.07 for three, 91.80 for 8, the 1/22; 96.17 with each hour whatever the day costs, the other reading.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:55:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-absence-hour"
+          }
+        }
       },
       "week_days_methods": [
         {
@@ -11786,7 +11816,6 @@
           }
         }
       ],
-      "hours_at_hourly_quota": true,
       "reasons": [
         {
           "reason": "leave_after_comporto",
@@ -11945,7 +11974,36 @@
         },
         "transformation": "An employer of Sezione seconda divides the month by 26 wherever the CCNL pays or deducts a day: absences, sick and insured days, polling days, a month partly employed or with a change of level. Art. 61 c. 3 (1/22, and 1/26 for the six-day week) is of Sezione prima. A day of ferie left at the termination is 1/22: art. 24 c. 1 counts the 22 days without the Saturday, which the 26 count. An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 1/168 (art. 73 c. 5). An absence of whole days states working_days and keeps the daily quota."
       },
-      "hours_at_hourly_quota": true,
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "94",
+            "section": "Art. 73 c. 5 (Sezione seconda)",
+            "quote": "La quota oraria di retribuzione è fissata nella misura di 1/168 mentre quella giornaliera è fissata nella misura di 1/26."
+          },
+          "transformation": "No clause speaks of an absence of some hours: that it deducts the hour of the CCNL is our reading. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:55:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-absence-hour"
+          }
+        }
+      },
       "reasons": [
         {
           "reason": "leave_after_comporto",
@@ -17429,6 +17487,57 @@
         "findings": [
           "MATCH: the clause names the twelve months, 1 July to 30 June.",
           "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-absence-hour",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What an unpaid absence of some hours deducts, read on the page of the signed text: the price of the hour, and whether a clause stops the hours of a date at the day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours",
+          "work_rules.legacy_section_absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "An absence of eight hours of one date without AbsenceEvent.working_days stops at the 1/22: 91.80 at level 3 in April 2026, not 96.17. In Sezione seconda it stops at the 1/26.",
+          "Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-absence-hour-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the price of an hour and of a day of unpaid absence by a separate model, on the page images alone, with open questions. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.hours",
+          "work_rules.legacy_section_absence_rules.hours"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-absence-hour"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "MATCH: the hour is the monthly pay over 168 (art. 61 c. 3, p. 86): on 1,720.00 it finds 10.24 for one hour, 30.71 for three and 81.90 for eight at the hourly quota.",
+          "MATCH: the day is the 1/22, 78.18, or the 1/26 on six days for who does not travel.",
+          "MATCH: art. 73 c. 5 of Sezione seconda (p. 94) prints 1/168 for the hour and 1/26 for the day, and says nothing of the absences.",
+          "MATCH: no clause it read prices an unpaid absence of some hours, and none stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading."
         ]
       },
       {

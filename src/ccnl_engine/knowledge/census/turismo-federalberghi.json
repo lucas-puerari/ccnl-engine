@@ -2841,6 +2841,25 @@
       "remediation": "Recheck the linked test against Art. 170 comma 3 when the text changes"
     },
     {
+      "id": "work_injury_waiting_days_vertical",
+      "institute": "work_injury",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 170 comma 3"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "work_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-wednesday]"
+      ],
+      "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
+    },
+    {
       "id": "working_time_average_flexibility",
       "institute": "working_time",
       "variant": "average_flexibility",

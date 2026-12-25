@@ -376,6 +376,7 @@ derived.
 | [Domestic work](domestic-work.md) | Flat per-hour contributions, non-withholding employer |
 | [Work rules](work-rules.md) | Overtime, absence, leave and sickness |
 | [Other events](work-rules-events.md) | Maternity, injury, termination, INAIL, unpaid absences |
+| [Hours of absence](work-rules-absence-hours.md) | The price of an hour, its limit at the day, and a change of the weekly hours in the month |
 | [Leaves of a public employee](work-rules-public-leaves.md) | Maternity, parental leave, marriage, permits and violence leave paid by the administration |
 | [Events with their own tax](work-rules-taxed-events.md) | Fringe benefits, substitute taxes, renewal arrears |
 | [Next-year state](payroll-state-next-year.md) | Carryovers, garnishments and ledger |

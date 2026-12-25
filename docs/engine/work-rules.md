@@ -171,7 +171,7 @@ the value from the CCNL, only from a rule whose source is verified:
 | Hourly base | monthly pay elements of `hourly_base_method` / `parameters.hourly_divisor` in force on the event date | `work_rules.time_supplements.hourly_base_method`, read only when `hourly_base_provenance` is `verified` |
 | Overtime hourly rate | the hourly base | decision `ccnl_hourly_rate_derived` |
 | Night, holiday, Sunday, rest-day, shift supplement | `rate × hours × hourly base` (the band's own `base` when it names one) | the `supplement_bands` band of the event's work, level and role; decision `ccnl_supplement_applied` |
-| Absence | `hours × hourly base` (`by_hourly`), `working_days × monthly / 26` (`by_26`; also 22 and 30), over the Mondays to Fridays of the month (`by_month_hours`; without `working_days`, `hours × monthly / hours of the full-time schedule in the month`), and `hours × hourly base` for an absence of hours where the CCNL says so (`hours_at_hourly_quota`: Commercio, Logistica); the `monthly` is that of the hourly base, or every monthly element but those `base_excluded` lists where the clause names another pay than the overtime (Alimentari, ANAV); a day of a horizontal part-timer divides the pay at the hours worked (D.Lgs. 81/2015 art. 7 c. 2), one of a vertical part time is refused; within the [pay of the month](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month) | `work_rules.absence_rules`, only when `verified`; decision `ccnl_absence_quota_applied` |
+| Absence | `hours × hourly base` (`by_hourly`), `working_days × monthly / 26` (`by_26`; also 22 and 30), over the Mondays to Fridays of the month (`by_month_hours`; without `working_days`, `hours × monthly / hours of the full-time schedule in the month`), and `hours × hourly base` for an absence of hours, the hours of one date up to its daily quota (`hours`: `up_to_day`; `each_hour` where the clause prices the hours lost, Cooperative sociali art. 41, and for the `each_hour_reasons`, the strike of Funzioni centrali, Funzioni locali and Sanità); the `monthly` is that of the hourly base, or every monthly element but those `base_excluded` lists where the clause names another pay than the overtime (Alimentari, ANAV); a day of a horizontal part-timer divides the pay at the hours worked (D.Lgs. 81/2015 art. 7 c. 2), one of a vertical part time is refused; within the [pay of the month](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month) | `work_rules.absence_rules`, a day only when `verified`, an hour also under a rule taken by analogy; decision `ccnl_absence_quota_applied` |
 | Absence of a whole month without pay | the pay of the month | `AbsenceEvent.no_pay_due`; decision `whole_month_without_pay` |
 
 `hourly_base_method` names the elements of the worker's full-time monthly
@@ -200,6 +200,10 @@ Where the staff of one level has several normal weeks (`usual_levels` of
 `week_divisors`: FISM, 32 hours for the teachers and 35 for the educators),
 an hour priced without `full_time_weekly_hours` takes the CCNL divisor and
 raises the notice `full_time_week_default`, which does not block.
+A clause that leaves the longer week to the firm, up to a limit, is a `role_week`
+(Chimica affini PMI art. 16, role `discontinuo`, up to 48 hours): with the role and
+`full_time_weekly_hours` stated, the minimo, the scatti and the divisor follow the
+hours, and the overtime has the `long_week_overtime_bands`.
 
 A supplement band (`SupplementBand`) pays one work (`night`, `holiday`,
 `holiday_compensatory_rest`, `sunday`, `rest_day`, `day_shift`,
@@ -225,6 +229,12 @@ the CCNL counts the Sundays among the festive days and prints a row of their
 own for those hours (`sunday_apart` on the band), the run adds the
 provisional issue `sunday_night_paid_as_ordinary_night`, which names the
 kinds of `HolidayWorkEvent` to send instead.
+
+Where the night takes in the holiday, or the holiday the night, the CCNL has one
+rate for the hours, of kind `NIGHT_HOLIDAY` or `NIGHT_SUNDAY` (Federmeccanica art.
+7, "onnicomprensiva"; Chimica affini PMI art. 17, "la maggiore assorbe la
+minore"). State them in that event alone: a holiday event and a night event for
+the same hours are both paid, as the run does not know that they are the same.
 
 The 8 pilot CCNLs carry the data; each lists in its coverage note "HOURLY
 RATE AND SUPPLEMENTS" what is derived and what stays the caller's:

@@ -23,9 +23,10 @@ illness of Monday 8 June 2026 to Tuesday 30 has 23 days, 17 of work:
 
 Renewal of 8 April 2025, p. 7: for a certified disability the comporto "è aumentato
 di 90 giorni.  Durante tale ulteriore periodo [...] non decorrerà la retribuzione e
-l'anzianità".  After 364 days in thirteen illnesses of 28 the first of the 23 is the
-last of the twelve months, at half pay: 48.59.  The others are unpaid either way,
-beyond the comporto for the one and within the added days for the other.
+l'anzianità in riferimento ad ogni [istituto]" (the page prints "istituito").  After
+364 days in thirteen illnesses of 28 the first of the 23 is the last of the twelve
+months, at half pay: 48.59.  The others are unpaid either way, beyond the comporto
+for the one and within the added days for the other.
 """
 
 from __future__ import annotations

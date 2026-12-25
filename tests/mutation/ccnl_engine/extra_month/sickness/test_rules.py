@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date, timedelta
+from decimal import Decimal
 
 import pytest
 
@@ -16,7 +17,8 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import SicknessEpisode, WorkInjuryEvent
 from ccnl_engine.extra_month.qualification.services import non_accruing_days
 from ccnl_engine.extra_month.sickness.rules import late_sickness_days
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
+from ccnl_engine.inputs import SeniorityFact, SenioritySource, WorkPattern
+from ccnl_engine.sickness.cumulation.worker import SicknessWorker
 from ccnl_engine.types import present
 
 _DOMESTIC = load_ccnl("lavoro-domestico-convivente")
@@ -31,6 +33,9 @@ def _ill(start: date, days: int, name: str = "A") -> SicknessEpisode:
 
 def _months(months: int) -> SeniorityFact:
     return SeniorityFact(months, _DAY, SenioritySource.PAYSLIP)
+
+
+_NEW = SicknessWorker(seniority=_months(0))
 
 
 @pytest.mark.parametrize(
@@ -52,15 +57,15 @@ def test_the_days_past_the_comporto_accrue_nothing(
     months: int | None, days: int, serious: bool
 ) -> None:
     """The last day of the comporto still accrues, the next one does not."""
-    seniority = None if months is None else _months(months)
+    worker = SicknessWorker(seniority=None if months is None else _months(months))
     inside = replace(_ill(_DAY, days), serious_illness=serious)
     past = replace(_ill(_DAY, days + 2), serious_illness=serious)
 
-    assert late_sickness_days([inside], (), _DOMESTIC, seniority) == frozenset()
+    assert late_sickness_days([inside], (), _DOMESTIC, worker) == frozenset()
     late = {_DAY + timedelta(days=days), _DAY + timedelta(days=days + 1)}
-    assert late_sickness_days([past], (), _DOMESTIC, seniority) == late
-    assert non_accruing_days([past], _DOMESTIC, seniority) == late
-    assert non_accruing_days([], _DOMESTIC, seniority, [past]) == late
+    assert late_sickness_days([past], (), _DOMESTIC, worker) == late
+    assert non_accruing_days([past], _DOMESTIC, worker) == late
+    assert non_accruing_days([], _DOMESTIC, worker, [past]) == late
 
 
 def test_the_sickness_of_a_year_counts_together() -> None:
@@ -72,20 +77,21 @@ def test_the_sickness_of_a_year_counts_together() -> None:
     first, second = _ill(_DAY, 6), _ill(date(2026, 3, 1), 6, "B")
     late = {date(2026, 3, 5), date(2026, 3, 6)}
 
-    assert late_sickness_days([second, first], (), _DOMESTIC, _months(0)) == late
-    assert late_sickness_days([second], [first], _DOMESTIC, _months(0)) == late
+    assert late_sickness_days([second, first], (), _DOMESTIC, _NEW) == late
+    assert late_sickness_days([second], [first], _DOMESTIC, _NEW) == late
 
 
 def test_a_sickness_out_of_the_year_no_longer_counts() -> None:
     """The 365 days that end on the day: 1 January 2025 is out on 1 January 2026."""
     seniority = SeniorityFact(6, date(2025, 1, 1), SenioritySource.PAYSLIP)
+    worker = SicknessWorker(seniority=seniority)
     first = _ill(date(2025, 1, 1), 45)
     inside, out = _ill(date(2025, 12, 31), 1, "B"), _ill(_DAY, 1, "B")
 
-    assert late_sickness_days([first, inside], (), _DOMESTIC, seniority) == {
+    assert late_sickness_days([first, inside], (), _DOMESTIC, worker) == {
         date(2025, 12, 31)
     }
-    assert late_sickness_days([first, out], (), _DOMESTIC, seniority) == frozenset()
+    assert late_sickness_days([first, out], (), _DOMESTIC, worker) == frozenset()
 
 
 @pytest.mark.parametrize("known", [True, False])
@@ -94,9 +100,7 @@ def test_an_episode_of_two_months_counts_once(known: bool) -> None:
     cut, whole = _ill(date(2026, 1, 25), 7), _ill(date(2026, 1, 25), 11)
     events, recorded = ([whole], [cut]) if known else ([whole, cut], [])
 
-    assert late_sickness_days(events, recorded, _DOMESTIC, _months(0)) == {
-        date(2026, 2, 4)
-    }
+    assert late_sickness_days(events, recorded, _DOMESTIC, _NEW) == {date(2026, 2, 4)}
 
 
 def test_an_injury_is_not_a_sickness() -> None:
@@ -104,7 +108,7 @@ def test_an_injury_is_not_a_sickness() -> None:
     injury = WorkInjuryEvent(_DAY, _DAY + timedelta(days=9))
     ill = _ill(date(2026, 2, 1), 10)
 
-    assert late_sickness_days([injury, ill], (), _DOMESTIC, _months(0)) == frozenset()
+    assert late_sickness_days([injury, ill], (), _DOMESTIC, _NEW) == frozenset()
 
 
 def test_a_contract_without_the_clause_accrues_throughout() -> None:
@@ -124,3 +128,41 @@ def test_a_contract_without_the_clause_accrues_throughout() -> None:
     for work in (None, *works):
         ccnl = _DOMESTIC.model_copy(update={"work_rules": work})
         assert late_sickness_days([ill], (), ccnl) == frozenset()
+
+
+_UNIMATICA = load_ccnl("informatica-pmi-unimatica")
+_THREE_DAYS = SicknessWorker(
+    work_pattern=WorkPattern((Decimal(8),) * 3 + (Decimal(0),) * 4),
+    week_days=5,
+    hours_share=Decimal("0.6"),
+)
+
+
+@pytest.mark.parametrize(
+    ("worker", "first"),
+    [
+        pytest.param(SicknessWorker(), date(2027, 4, 1), id="permanent"),
+        pytest.param(SicknessWorker(disabled=True), date(2027, 4, 1), id="disabled"),
+        pytest.param(
+            SicknessWorker(fixed_term=True, contract_months=24),
+            date(2026, 9, 28),
+            id="fixed-term-of-24-months",
+        ),
+        pytest.param(
+            SicknessWorker(fixed_term=True), date(2027, 4, 1), id="length-not-stated"
+        ),
+        pytest.param(_THREE_DAYS, date(2027, 6, 30), id="three-days-a-week"),
+    ],
+)
+def test_the_first_late_day_by_the_facts_of_the_worker(
+    worker: SicknessWorker, first: date
+) -> None:
+    """Informatica Unimatica: 90 days left out, then 365, 180, or 195 agreed days."""
+    ill = replace(
+        _ill(_DAY, 730),
+        hospital_stays=(),
+        serious_illness=False,
+        excluded_comporto_days=(),
+    )
+
+    assert min(late_sickness_days([ill], (), _UNIMATICA, worker)) == first

@@ -116,8 +116,13 @@ def test_the_two_unpaid_days_of_a_far_bereavement() -> None:
 
 
 def test_the_hours_of_the_union_leaders_keep_the_month_whole() -> None:
-    """Ten hours are worth 1,303.50 / 173 x 10 = 75.35, cooperative 77.66."""
-    hours = AbsenceEvent(date(2026, 3, 10), Decimal(10), no_pay_due=False)
+    """Five hours on two dates: 1,303.50 / 173 x 10 = 75.35, cooperative 77.66."""
+    hours = AbsenceEvent(
+        date(2026, 3, 10),
+        Decimal(10),
+        end_date=date(2026, 3, 11),
+        no_pay_due=False,
+    )
     for ccnl, value in ((ANIP, "75.35"), (COOP, "77.66")):
         assert month(ccnl).period_gross == _MONTH[ccnl]
         assert event_pay(month(ccnl, 3, "2", OPERAIO, hours)) == [Decimal(value)]

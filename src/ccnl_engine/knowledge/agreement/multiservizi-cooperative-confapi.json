@@ -9181,7 +9181,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
     "verification_status": "unverified",
-    "source_hash": "c26e8935f4ee7f13f3a69ae519e5b10dd39e1a218d8a9240a2e831a4fb9cefd3",
+    "source_hash": "8ea476611beaaccd3619b4da8875f2f36e806e7f795ef1239c96a8d7c409f595",
     "published_at": "2026-12-23",
     "source_type": "official_primary"
   },
@@ -10033,7 +10033,36 @@
           }
         }
       ],
-      "hours_at_hourly_quota": true
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-k511-105782",
+              "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+              "published_on": "2011-05-31",
+              "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+            },
+            "page": "40, 42, 54",
+            "section": "Art. 19 (retribuzione oraria e giornaliera); art. 23; Permessi",
+            "quote": "Ai fini della determinazione della retribuzione oraria, il divisore mensile è 173."
+          },
+          "transformation": "Art. 23 (p. 42) does not pay \"il relativo trattamento economico giornaliero\" for unpaid absences, and the short permits of p. 54 are granted \"con facoltà di non corrispondere la relativa retribuzione\": the pay of the hours missed, at the hour of art. 19. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker. Level 2, 1,343.50 a month, five-day week, April 2026: 7.77 for one hour, 23.30 for three, 61.07 for 8, the 1/22; 62.13 with each hour whatever the day costs, the other reading. A third one takes the hour as an eighth of the 22nd, 7.63: no clause prints a fraction of the day, and art. 19 prints the hour.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T09:31:00Z",
+            "effective_from": "2021-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T09:31:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-multiservizi-cooperative-confapi-absence-hour"
+          }
+        }
+      }
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -10344,6 +10373,7 @@
             "quote": "Nei casi di infortuni sul lavoro indennizzabili dall'INAIL, all'operaio sarà corrisposto il 100% della retribuzione globale a decorrere dal 2° giorno e fino a guarigione clinica."
           },
           "transformation": "The days INAIL does not pay at the whole pay (carenza_rate 1), then the INAIL indemnity topped up to the whole gross global pay until recovery (integration_rate 1; the clause does not say 'netta', which the sickness clause does). The impiegati and the quadri have their own rule (injury_rules_by_category). The text is that of the renewal of 8 June 2021 (CNEL 139292 pp. 22-24).",
+          "note": "READING, vertical part time by the week (Employment.work_pattern), for an impiegato or a quadro in the probation, where the law alone is due: of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. Level 4, three seniority increments, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 38.18 lost with no day of work missed; the 60% on top of the whole month, 57.26 more. A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -11922,6 +11952,55 @@
           "Length of the apprenticeship: the reader preferred the table of art. 12 (p. 38: 24, 24, 36, 36, 48, 48 months). Art. 12 opens (p. 37) with 'Per i lavoratori assunti con contratto di apprendistato a partire dal 19 luglio 2012, troverà applicazione l’accordo allegato', and Allegato 8 has 24, 30, 30, 36, 36, 36: the data hold these.",
           "Other clauses open to two readings, declared in the data with the one that favours the worker: the pay of the impiegati in an illness ('stipendio e contingenza', without the EDR to the letter), the top-up of the apprentices, ASIM from the hire, the EDR in the TFR, the month of the 45 hours.",
           "Art. 42, the 40 hours in a month worked in part: silent. By the ferie rule of the same article, by the days worked and by any part of a month are all open to it, and it finds the words nearest to a yearly reduction with no monthly count. The file takes the ferie rule, a declared reading."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-multiservizi-cooperative-confapi-absence-hour",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What an unpaid absence of some hours deducts, read on the pages of the signed text (arts. 19 and 23, the short permits of p. 54): the price of the hour, and whether a clause stops the hours of a date at the day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          }
+        ],
+        "findings": [
+          "A few hours stay at 1/173: 23.30 for three at level 2 in April 2026. The hours of one date had no limit: eight took off 62.13 where the day is 61.07. They stop at the day, our reading. A part-timer's day stated in hours takes his 1/22, 30.53 at 20 hours, and not 31.06.",
+          "The hours an operaio loses on the first day of a suspension announced too late (art. 34 n. 2) follow the same price; the 70% of the tabellare given back does not change.",
+          "Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-multiservizi-cooperative-confapi-absence-hour-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the price of an hour and of a day of unpaid absence by a separate model, on the page images alone, with open questions. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-multiservizi-cooperative-confapi-absence-hour"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          }
+        ],
+        "findings": [
+          "MATCH: the hour is the monthly pay over 173 and the day over 22 on five days (art. 19, p. 40): on 1,325.00 it finds 7.66 for one hour, 22.98 for three, 61.27 for eight at the hourly quota and 60.23 for the day.",
+          "OPEN: art. 23 speaks of the pay of a day, and the clause on the short permits does not price the hour. It lists the hour of art. 19, an eighth of the 22nd (7.53 on 1,325.00) and a whole day, and says that the pages do not choose. The file takes the hour the CCNL prints.",
+          "MATCH: no clause it read stops the hours of a date at the day, or says which of the two amounts a whole day stated in hours takes: declared in the file as our reading."
         ]
       },
       {
