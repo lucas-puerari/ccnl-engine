@@ -29,7 +29,7 @@ from ccnl_engine.leave.accrual.rules import accrue_month
 from ccnl_engine.leave.accrual.services import accrual_facts
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.bank.services import accrue_banked, bank_payout
-from ccnl_engine.leave.deadline.rules import carries_permits, lapsing_year
+from ccnl_engine.leave.deadline.rules import carries_permits, deadline_of, lapsing_year
 from ccnl_engine.leave.flexibility.services import (
     accrue_weeks,
     flexibility_payout,
@@ -234,11 +234,10 @@ def _deadline_payout(
         deadline, a provisional decision paying nothing when the employer's
         choice is unknown, ``None`` on any other run.
     """
-    rules = terms.rules
-    deadline = None if rules is None else rules.permit_deadline
+    period = ctx.request.period_id
+    deadline = deadline_of(terms.rules, period.month)
     if deadline is None or ctx.run_kind is not RunKind.REGULAR:
         return None
-    period = ctx.request.period_id
     carry = carries_permits(deadline, ctx.request.employer)
     if carry is None:
         if period.month not in {12, deadline.carry_until_month}:
