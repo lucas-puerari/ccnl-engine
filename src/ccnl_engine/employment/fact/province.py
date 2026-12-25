@@ -15,13 +15,16 @@ __all__ = [
     "CALLER_STATED",
     "CAPABILITY",
     "CONDITION_UNSTATED",
+    "PROVINCIAL_FACT",
     "WORK_PROVINCE_FACT",
     "caller_stated_issue",
     "condition_issue",
     "province_issues",
+    "provincial_issue",
     "territorial_issue",
 ]
 
+PROVINCIAL_FACT = "provincial_pay_element"
 WORK_PROVINCE_FACT = "work_province"
 #: Notice of the provincial elements the employer states and did not.
 CALLER_STATED = "territorial_value_caller_stated"
@@ -216,4 +219,29 @@ def province_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         caller_stated_issue(ctx),
         condition_issue(ctx),
         site_meal_issue(ctx),
+    )
+
+
+def provincial_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the missing-fact issue of a national element left out.
+
+    Returns:
+        An incomplete issue naming ``provincial_pay_element`` when the level
+        has an element a provincial one replaces and the employer does not
+        say whether one is in force, else ``None``.
+    """
+    unknown = ctx.contract.provincial_unknown
+    if not unknown:
+        return None
+    return CalculationIssue(
+        code="provincial_pay_element_unknown",
+        capability="base_salary",
+        message=(
+            f"the level pays {', '.join(unknown)} only where no provincial "
+            "element replaces it, and the employer does not say whether one "
+            "is in force: the amounts shown leave it out; state "
+            "EmployerProfile.provincial_pay_element"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact=PROVINCIAL_FACT,
     )

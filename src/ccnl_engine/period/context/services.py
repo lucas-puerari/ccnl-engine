@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.recall.rules import unpaid_days
@@ -16,8 +17,6 @@ from ccnl_engine.tax_credit.recovery.models import InstallmentRun
 from ccnl_engine.withholding.cap.services import ends_in_year
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from ccnl_engine.balance.models import PeriodState
     from ccnl_engine.calendar.payment.models import PaymentId
     from ccnl_engine.compensation.change.stretch.models import MonthChains
@@ -44,7 +43,6 @@ if TYPE_CHECKING:
         WithholdingPosition,
         WithholdingSchedule,
     )
-
 
 __all__ = ["chain_gross", "installment_run", "settles_tax_year"]
 
@@ -83,6 +81,7 @@ class RunContext:
             ``contribution_apprentice`` the one whose rates the run charges.
         funds: Contractual funds, then ``renewal`` regime on the minimo, of the run.
         substitute_room: Bound of the pay taxed apart, ``None`` when none binds.
+        inps_pay: Pay in the INPS base; zero when no fund reads it.
     """
 
     request: PeriodCalculationRequest
@@ -111,6 +110,7 @@ class RunContext:
     funds: FundOutcome | None = None
     renewal: RenewalMinimumAssessment | None = None
     substitute_room: SubstituteRoom | None = None
+    inps_pay: Decimal = Decimal(0)
 
     @property
     def fiscal_year(self) -> int:
