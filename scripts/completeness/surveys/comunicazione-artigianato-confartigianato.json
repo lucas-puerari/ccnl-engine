@@ -221,6 +221,17 @@
       ]
     },
     {
+      "id": "base_salary",
+      "variant": "pmi_2026",
+      "clause": "Parte II Art. 4",
+      "text": 1,
+      "page": 28,
+      "quote": "per le imprese non artigiane",
+      "requirement_ids": [
+        "base_salary_pmi_2026"
+      ]
+    },
+    {
       "id": "bilateral_funds",
       "variant": "ebna_monthly",
       "clause": "Art. 17",
@@ -661,6 +672,17 @@
       ]
     },
     {
+      "id": "shift_work",
+      "variant": "average_in_thirteenth",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 31,
+      "quote": "in base alla media maturata nell'anno ai titoli di cui",
+      "requirement_ids": [
+        "shift_work_average_in_thirteenth"
+      ]
+    },
+    {
       "id": "sickness",
       "variant": "disability_extra_ninety_days",
       "clause": "Art. 62",
@@ -1029,14 +1051,6 @@
       "reason": "Neither installment due in 2026-27."
     },
     {
-      "institute": "pmi_table",
-      "clause": "Parte II Art. 4",
-      "text": 1,
-      "page": 28,
-      "quote": "per le imprese non artigiane",
-      "reason": "Noncraft PMI belongs to distinct scope, not this ccnl_id."
-    },
-    {
       "institute": "historic_2014",
       "clause": "pp. 7-59",
       "text": 3,
@@ -1051,6 +1065,14 @@
       "page": 2,
       "quote": "nulla è\ndovuto a titolo di arretrati o conguagli",
       "reason": "No retroactive arrears or adjustments for separate display before 1 August 2026; this does not extinguish the underlying earlier allowance."
+    },
+    {
+      "institute": "digital_section",
+      "clause": "Sezione speciale per l'impresa digitale",
+      "text": 1,
+      "page": 20,
+      "quote": "opzionale e sperimentale da parte delle Imprese Digitali",
+      "reason": "An optional section a firm may choose, not the pay of who applies the general part."
     }
   ],
   "perimeter_verified": false,

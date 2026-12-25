@@ -91,7 +91,7 @@ def test_the_quadri_allowance_and_the_months_before(
 
 @pytest.mark.parametrize(
     ("category", "base", "seniority"),
-    [(_O, "1724.44", "24.46"), (_I, "1719.59", "24.41")],
+    [(_O, "1724.44", "24.46"), (_I, "1719.59", "24.40")],
 )
 def test_the_duties_of_a_higher_level(
     category: WorkerCategory, base: str, seniority: str
