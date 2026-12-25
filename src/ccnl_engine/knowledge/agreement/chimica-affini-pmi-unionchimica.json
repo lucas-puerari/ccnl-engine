@@ -1184,11 +1184,10 @@
         "findings": [
           "No pay error found. The same as the file: the minimi of the eight levels at the five dates, the increments, the percentages of the hours, nights, holidays and shifts, the part time, the ferie, the comporto of 215 and 260 working days, the bands of the sick pay, the notice by group, the travel table, the cash allowance, the perequativo, ENFEA, Fondapi and the TFR base. The line that cut the 25 euro of ENFEA for the apprentices is struck through in the renewal of 2019: the file pays them whole.",
           "No page it was given prints the annexes of the CCNL of 5 October 2006 (concia), the contingenza behind the 5% of the piecework and the amount of the element of 1983 of the levels E, F and G. The first two were found after, in the texts of 2006 and 1994 deposited at the CNEL, and read by a packet of their own (2026-12-26-gpt-chimica-pmi-concia-piecework). The third is still not held: the file does not pay it and says so.",
-          "OPEN, pay, level D of 2026 at 2,267.00: the perequativo of D, 149.00 a year from the table of 2017, as the signed table of 2019 has lost the row of D: an amount expired and probably too low, as a page that is not signed gives 155.00, 0.50 a month more; the cash allowance and the indennità di funzione outside the TFR, 70.24 a year at D and 154.07 at H if they were inside; the notice indemnity inside the TFR, by art. 62 against the closed list of art. 63; the apprentice started at the lowest level the clause allows, two below; a promotion keeps the euro of the increments matured, some cents apart on the fraction.",
+          "OPEN, pay, level D of 2026 at 2,267.00: the perequativo of D, 149.00 a year from the table of 2017 in the file, as the signed table of 2019 has lost the row of D: the reader does not take it as a figure of 2026; the cash allowance and the indennità di funzione outside the TFR, 70.24 a year at D and 154.07 at H if they were inside; the notice indemnity inside the TFR, by art. 62 against the closed list of art. 63; the apprentice started at the lowest level the clause allows, two below; a promotion keeps the euro of the increments matured, some cents apart on the fraction.",
           "OPEN, ferie and shifts: ten days left are 971.57 by the hours of the note to art. 21 and 906.80 by the 25th, and 1,036.34 for the shifts 3x7 and 2x7 on the 40 hours of art. 12 A3, where 'orario medio' may mean the hours net of the reductions; the average of the shift premiums (14%, 317.38 a month, on two day shifts and a night) in the notice and in the ferie and permits left at the end, which art. 34 does not name: the file takes the readings more favourable to the worker.",
-          "OPEN, hours: the 16% and the 10% of a part time hold their effect on the other institutes, and whether the ordinary pay of those hours enters them is not said; the 20% of a short notice in place of the 10%; the hour of a discontinuous worker over 175; a rest day of a shift worker that is a Sunday and a holiday; the higher duties paid in every assignment; the travel time beside the indemnity of a transfer, which the clause says it absorbs ('assorbe anche l'eventuale trattamento per il tempo di viaggio'), 6.48 for an hour of level D past the normal ones; when the 10% of the 32 flexible hours is paid.",
-          "OPEN, absences: the pay of the sick, gross or net; what matures past the comporto; the day of the injury; months four and five of the violence leave, paid whole by the firm in the file (the reader prefers the firm too, and finds the amount unclear); the TFR past the comporto; the ten hours of 2026, not said to be paid; the study hours of a part-timer, not reduced.",
-          "OPEN, not asked: whether the notice of a fixed-term worker who resigns is paid in lieu, and the 'o' in the condition of the perequativo (art. 32: no premium in the firm 'o' none negotiated)."
+          "OPEN, hours: the 16% and the 10% of a part time hold their effect on the other institutes, and whether the ordinary pay of those hours enters them is not said; the 20% of a short notice in place of the 10%; the hour of a discontinuous worker over 175; a rest day of a shift worker that is a Sunday and a holiday; the higher duties paid in every assignment; the travel time beside the indemnity of a transfer, which the clause says it absorbs ('assorbe anche l'eventuale trattamento per il tempo di viaggio'), 6.48 for an hour of level D past the normal ones; when the 10% of the 32 flexible hours is paid; the 'o' in the condition of the perequativo (art. 32: no premium in the firm 'o' none negotiated).",
+          "OPEN, absences: the pay of the sick, gross or net; what matures past the comporto; the day of the injury; months four and five of the violence leave, paid whole by the firm in the file (the reader prefers the firm too, and finds the amount unclear); the TFR past the comporto; the ten hours of 2026, not said to be paid; the study hours of a part-timer, not reduced."
         ]
       },
       {
@@ -1220,6 +1219,14 @@
             "sha256": "a97903fd39821eb2c82f6a725d5eef0a3787b82e3b586656454bd66e0a0fa139"
           },
           {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/5842",
+            "sha256": "5c2f56aaaa70147159f82d676b6349987f46d5162920d9f90a2d4e5dfb0bcff9"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/5948",
+            "sha256": "9cc9f1e15ef2ca6f1c1fa84160562bfdba251180e6d1a397230d17344338c11f"
+          },
+          {
             "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
             "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
           },
@@ -1238,13 +1245,18 @@
           {
             "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
             "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
+            "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13"
           }
         ],
         "scope": "The CCNL of 14 May 1994 (art. 19) and of 5 October 2006 (arts. 14, 15, 18, 30, 31, 58, 59 and annexes 7 to 12), texts deposited at the CNEL (4513 and 3730), against the text of 2009 and the renewals of 2008 (5842, 5948), 2013, 2016, 2019, 2023 and 2026.",
         "findings": [
           "The two texts the review of 2026-12-25 on the refused cases did not find are in the archive of the CNEL. The piecework and the discontinuous workers of the concia are computed; what that review says of them no longer holds.",
           "The note on the concia of 2009 prints annex 10 under arts. 16, 21 and 63; in 2006 the annexes are 10, 8 and 12. The renewals after 2006 change none of them. The 12 months the renewal of 2016 adds to the bands of art. 21 are not read on annex 8.",
-          "The minimum of a month of piecework is 59.06, 65.90, 75.87 and 87.37 euro at A, B, C and D in 2026. The five increments at most are in words in art. 18 of 2006."
+          "The minimum of a month of piecework is 59.06, 65.90, 75.87 and 87.37 euro at A, B, C and D in 2026. The five increments at most are in words in art. 18 of 2006.",
+          "OPEN, points no reader was asked: whether the notice of a fixed-term worker who resigns is paid in lieu. The perequativo of level D, 149.00 a year, is an amount expired and probably too low: a page that is not signed gives 155.00, 0.50 a month more."
         ]
       },
       {
@@ -4250,7 +4262,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "9a4700187a321ba37399a463dc028cfc548059a19d1e4dd58deb21ce5f0d3d96",
+    "source_hash": "15cb217c45c4f8088c86d9671d9033ffa0e5f7bc2d231022848e0f8014f5e336",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
