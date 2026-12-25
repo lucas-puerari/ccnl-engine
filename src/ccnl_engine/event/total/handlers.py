@@ -38,6 +38,7 @@ from ccnl_engine.event.facade import (
     PieceworkEvent,
     PollingDutyEvent,
     PresenceWorkEvent,
+    SeparateWorkEvent,
     ShiftWorkEvent,
     SickLeaveEvent,
     SicknessEpisode,
@@ -58,10 +59,7 @@ if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.decision.models import (
-        CalculationDecision,
-        CalculationIssue,
-    )
+    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
     from ccnl_engine.event.facade import WorkEvent
     from ccnl_engine.event.handlers import EventEffect
     from ccnl_engine.leave.balance.models import LeaveAccount
@@ -75,6 +73,7 @@ if TYPE_CHECKING:
 EVENT_FEATURES: dict[type, str] = {
     OvertimeEvent: "overtime",
     CallBackEvent: "overtime",
+    SeparateWorkEvent: "overtime",
     NightShiftEvent: "night_work",
     HolidayWorkEvent: "holiday_work",
     ShiftWorkEvent: "shift_work",

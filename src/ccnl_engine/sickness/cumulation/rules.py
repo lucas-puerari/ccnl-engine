@@ -203,7 +203,7 @@ class CumulativeTreatment:
         )
         days = lim.counter(self.cumulation, self.worker)
         episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
-        sick = sum(days(*s) for e in episodes if (s := e.within(first, day)))
+        sick = ext.sick_days(self.cumulation, episodes, first, day, days)
         other = self.cumulation.excluded_from_counts
         if other is not None:
             hospital = self.cumulation.hospital_excluded_from_counts
