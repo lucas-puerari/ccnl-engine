@@ -32,6 +32,19 @@ NOTICE_UNSTATED = "sickness_during_notice_unstated"
 _WHOLE = Decimal(1)
 #: No day of the episode is past the comporto: the job ends with the notice.
 _NO_LIMIT = 100_000
+#: The rules that leave a day unpaid by its number or by the length of the
+#: illness (Comunicazione artigianato art. 62 a: no waiting days up to six days).
+_NO_LIMITS: dict[str, object] = {
+    "cumulation": None,
+    "tiers": (),
+    "day_bands": (),
+    "comporto_windows": (),
+    "comporto_bands": (),
+    "integration_year_days": None,
+    "carenza_by_event": None,
+    "carenza_min_days": None,
+    "carenza_first_day_min_days": None,
+}
 
 
 def episode_terms(terms: SicknessTerms, episode: SicknessEpisode) -> SicknessTerms:
@@ -51,9 +64,9 @@ def episode_terms(terms: SicknessTerms, episode: SicknessEpisode) -> SicknessTer
             "carenza_integration_rate": _WHOLE,
             "full_pay_integration_rate": _WHOLE,
             "max_duration_days": _NO_LIMIT,
-            "cumulation": None,
             "net_basis": False,
             "provenance": clause.provenance,
+            **_NO_LIMITS,
         }
     )
     return replace(

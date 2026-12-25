@@ -71,6 +71,27 @@ def test_an_illness_of_the_notice_has_the_normal_pay() -> None:
     assert found.source is not None
 
 
+def test_no_day_of_the_notice_is_unpaid_by_its_number() -> None:
+    """Comunicazione art. 62: no waiting days up to six days, 180 days, bands."""
+    terms = _terms("comunicazione-artigianato-confartigianato")
+    assert terms.rules is not None
+    assert terms.rules.ccnl is not None
+    limited = terms.rules.ccnl.model_copy(
+        update={"integration_year_days": 180, "carenza_first_day_min_days": 7}
+    )
+    found = episode_terms(
+        replace(terms, rules=replace(terms.rules, ccnl=limited)), _NOTICE
+    )
+    assert found.rules is not None
+    kept = found.rules.ccnl
+    assert kept is not None
+    assert (kept.tiers, kept.day_bands) == ((), ())
+    assert (kept.comporto_windows, kept.comporto_bands) == ((), ())
+    assert (kept.carenza_min_days, kept.carenza_by_event) == (None, None)
+    assert kept.carenza_first_day_min_days is None
+    assert kept.integration_year_days is None
+
+
 def test_any_other_illness_keeps_its_terms() -> None:
     """Not of the notice, unstated, or without the clause or the rules."""
     terms = _terms()
