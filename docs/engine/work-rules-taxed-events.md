@@ -96,4 +96,12 @@ minimum are shared with the other pay. The decision records it as
 `employee_inps`, with the `taxable`. An employer that is not a withholding
 agent withholds none (`not_withholding_agent`) and is not asked for the rate.
 
+They enter the TFR base of the run too: art. 2120 c. 2 c.c. counts every sum
+paid for the employment "a titolo non occasionale", unless the CCNL says
+otherwise, and the arrears of a minimo are the pay of the months they refer to.
+The quota is of the year the arrears are paid in. For the arrears of an item the
+CCNL leaves out of the TFR (overtime, a travel allowance, an una tantum) state
+`in_tfr_base=False`; a sum of both is two events. The una tantum the engine pays
+itself stays out.
+
 ---

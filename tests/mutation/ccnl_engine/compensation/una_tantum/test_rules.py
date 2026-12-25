@@ -48,6 +48,15 @@ def test_a_hire_of_the_year_of_payment_is_taxed_with_the_run() -> None:
     ]
 
 
+def test_an_una_tantum_is_out_of_the_tfr_base() -> None:
+    """Hired in 2023: 12 of 16 months of 2024, 4 of 2025; art. 178 leaves both out."""
+    events, _ = una_tantum_events(_request(date(2023, 1, 1)), _FIAIP, RunKind.REGULAR)
+    assert [(e.reference_period, e.amount, e.in_tfr_base) for e in events] == [
+        (PeriodId(2024, 12), Decimal("75.00"), False),
+        (PeriodId(2025, 4), Decimal("25.00"), False),
+    ]
+
+
 def test_less_than_half_a_covered_month_is_no_month() -> None:
     """Hired 20 April 2025: 11 days of April, no month served, nothing paid."""
     events, met = una_tantum_events(
