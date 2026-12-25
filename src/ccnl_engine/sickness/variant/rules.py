@@ -122,7 +122,8 @@ def with_sickness_variant(
     The leave rules of the worker's level in ``leave_rules_by_level``, else
     of the category in ``leave_rules_by_category``, replace ``leave_rules``;
     the injury rules of the level in ``injury_rules_by_level``, else of the
-    category in ``injury_rules_by_category``, those of ``insured_absence``.
+    category in ``injury_rules_by_category``, those of ``insured_absence``;
+    ``absence_rules_by_category`` those of the absences.
 
     A level of ``sickness_rules_by_level`` has its rules, its apprentices
     included (Commercio, annex 3 on the apprenticeship of the operatori di
@@ -138,7 +139,11 @@ def with_sickness_variant(
         of the worker's kind.
     """
     ccnl = _with_leave_of_kind(
-        _with_injury_of_kind(ccnl, category, level_code), category, level_code
+        _with_injury_of_kind(
+            _with_absence_of_kind(ccnl, category), category, level_code
+        ),
+        category,
+        level_code,
     )
     work = ccnl.work_rules
     if work is None:
@@ -173,6 +178,22 @@ def _apprentice_rules(
     if qualified and work.sickness_rules is not None:
         return work.sickness_rules.model_copy(update={"apprentices_excluded": False})
     return work.apprentice_sickness_rules
+
+
+def _with_absence_of_kind(ccnl: CCNL, category: WorkerCategory | None) -> CCNL:
+    """Return ``ccnl`` with the absence rules of the category.
+
+    Returns:
+        ``ccnl`` unchanged, or a copy whose ``absence_rules`` are the entry of
+        ``absence_rules_by_category``.
+    """
+    work = ccnl.work_rules
+    own = work and category and work.absence_rules_by_category.get(category)
+    if not work or not own:
+        return ccnl
+    return ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"absence_rules": own})}
+    )
 
 
 def _with_injury_of_kind(

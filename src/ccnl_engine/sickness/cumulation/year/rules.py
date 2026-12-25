@@ -123,8 +123,7 @@ class YearTreatment:
     @cached_property
     def _months(self) -> int:
         """Seniority months on the first day of the episode, ``0`` if unknown."""
-        seniority = self.worker.seniority
-        return 0 if seniority is None else seniority.months_at(self.episode.started_on)
+        return self.worker.months_on(self.episode.started_on)
 
     @cached_property
     def window(self) -> ComportoWindow | None:
@@ -176,17 +175,16 @@ class YearTreatment:
 
     @property
     def seniority_reach(self) -> bool:
-        """Whether an unknown seniority could keep the job past the first band.
+        """Whether an unknown seniority could keep the job, or its pay, longer.
 
         The days of the episode and of those it continues pass the comporto
-        of the first band, and a later band would give more.
+        of the first band, and a later band would give more, or reach a tier
+        of the pay for a longer service.
         """
-        bands = self.rules.comporto_bands
-        return (
-            self.worker.seniority is None
-            and len(bands) > 1
-            and self.offset + self.episode.days
-            > bands[0].days_from(self.chain[-1].started_on)
+        bands, days = self.rules.comporto_bands, self.offset + self.episode.days
+        return self.worker.seniority is None and (
+            (len(bands) > 1 and days > bands[0].days_from(self.chain[-1].started_on))
+            or any(tier.needs_service(days) for tier in self.rules.tiers)
         )
 
     @cached_property

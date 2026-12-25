@@ -56,6 +56,14 @@ class SicknessWorker:
     work_pattern: WorkPattern | None = None
     weekly_hours: Decimal | None = None
 
+    def months_on(self, day: date) -> int:
+        """Return the months of service on ``day``.
+
+        Returns:
+            The completed months, ``0`` when the seniority is not known.
+        """
+        return 0 if self.seniority is None else self.seniority.months_at(day)
+
 
 @dataclass(frozen=True)
 class ShortAbsence:

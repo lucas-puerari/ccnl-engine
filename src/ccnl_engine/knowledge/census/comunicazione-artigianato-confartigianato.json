@@ -199,6 +199,30 @@
       "remediation": "Recheck at the next renewal."
     },
     {
+      "id": "base_salary_unpaid_absence",
+      "institute": "base_salary",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 60"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.absence_rules_by_category.operaio",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_a_month_begun_on_the_sixteenth[impiegato-973.84]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_a_month_begun_on_the_sixteenth[operaio-1003.59]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_unpaid_absence[impiegato-day]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_unpaid_absence[impiegato-hours]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_unpaid_absence[impiegato-two-weeks]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_unpaid_absence[operaio-day]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_unpaid_absence[operaio-hours]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_unpaid_absence[operaio-two-weeks]"
+      ],
+      "remediation": "Recheck at the next renewal."
+    },
+    {
       "id": "bilateral_funds_ebna_monthly",
       "institute": "bilateral_funds",
       "variant": "ebna_monthly",
@@ -448,6 +472,23 @@
       "remediation": "Add the leave_exams clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
     },
     {
+      "id": "leave_flexibility_eight_hours",
+      "institute": "leave",
+      "variant": "flexibility_eight_hours",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 30"
+      },
+      "discriminant": "flexibility_eight_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.leave_rules.permits[0].extra_hours",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[flexible]"
+      ],
+      "remediation": "Recheck at the next renewal."
+    },
+    {
       "id": "leave_gender_violence",
       "institute": "leave",
       "variant": "gender_violence",
@@ -551,11 +592,14 @@
         "section": "Art. 44"
       },
       "discriminant": "compulsory_topup",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.insured_absence.maternity",
       "calculation": "src/ccnl_engine: maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the maternity_compulsory_topup clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_the_maternity_reaches_the_net_pay[impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_the_maternity_reaches_the_net_pay[operaio]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "night_work_ordinary_forty_percent",
@@ -634,11 +678,13 @@
         "section": "Art. 39"
       },
       "discriminant": "elastic_eight_percent",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands[9]",
       "calculation": "src/ccnl_engine: part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the part_time_elastic_eight_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_hours_of_a_part_timer[elastica_collocazione-8.36]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "part_time_proportional",
@@ -649,11 +695,13 @@
         "section": "Art. 39"
       },
       "discriminant": "proportional",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.leave_rules",
       "calculation": "src/ccnl_engine: part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the part_time_proportional clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[half-time]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "part_time_supplementary_ten_percent",
@@ -664,11 +712,13 @@
         "section": "Art. 39"
       },
       "discriminant": "supplementary_ten_percent",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands[8]",
       "calculation": "src/ccnl_engine: part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the part_time_supplementary_ten_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_hours_of_a_part_timer[supplementare-115.00]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "pension_fund_employee_and_employer_one_percent",
@@ -793,11 +843,16 @@
         "section": "Art. 62"
       },
       "discriminant": "disability_extra_ninety_days",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.sickness_rules_by_category.operaio.disabled_comporto_days",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the sickness_disability_extra_ninety_days clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_place_kept_in_the_thirteenth_month[ninety-days-more-impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_place_kept_in_the_thirteenth_month[ninety-days-more-operaio]",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_place_kept_in_the_thirteenth_month[twelve-months-impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_place_kept_in_the_thirteenth_month[twelve-months-operaio]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sickness_impiegati_over_six_years",
@@ -810,9 +865,13 @@
       "discriminant": "impiegati_over_six_years",
       "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add impiegati tenure-based 6 months full + 4 months half (the common 180-day full-pay rule is insufficient); add a CCNL-specific test. The existing tests do not establish the corrected signed rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_sickness_of_an_impiegato[eighth-month-over-six-years]",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_sickness_of_an_impiegato[end-of-the-tenth-month]",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_sickness_of_an_impiegato[sixth-month-over-six-years]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sickness_impiegati_upto_six_years",
@@ -825,9 +884,14 @@
       "discriminant": "impiegati_upto_six_years",
       "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add impiegati up-to-six-years 6 months full and category-specific computation; add a CCNL-specific test. The existing tests do not establish the corrected signed rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_an_impiegato_in_probation_has_no_sick_pay",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_sickness_of_an_impiegato[eighth-month]",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_sickness_of_an_impiegato[sixth-month]",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_sickness_of_an_impiegato[third-month]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sickness_operai",
@@ -1099,11 +1163,50 @@
         "section": "Art. 30"
       },
       "discriminant": "flexibility_supplement",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands[10]",
       "calculation": "src/ccnl_engine: working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the working_time_flexibility_supplement clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_hours_past_the_week_paid_back_with_rest[0-10.45]"
+      ],
+      "remediation": "Recheck at the next renewal."
+    },
+    {
+      "id": "working_time_flexibility_twenty_percent",
+      "institute": "working_time",
+      "variant": "flexibility_twenty_percent",
+      "source": {
+        "document_id": "rinnovo-area-comunicazione-2022-05-16",
+        "section": "Art. 30"
+      },
+      "discriminant": "flexibility_twenty_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.multiweek_excess",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_hours_past_the_week_paid_back_with_rest[140-16.73]",
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_hours_past_the_week_paid_back_with_rest[144-20.91]"
+      ],
+      "remediation": "Recheck at the next renewal."
+    },
+    {
+      "id": "workplace_injury_impiegati_topup",
+      "institute": "workplace_injury",
+      "variant": "impiegati_topup",
+      "source": {
+        "document_id": "comunicazione-rinnovo-2024-fistel",
+        "section": "Art. 69"
+      },
+      "discriminant": "impiegati_topup",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.injury_rules_by_category.impiegato",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_injury_is_topped_up_to_the_whole_pay[impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_the_eighth_month_of_an_injury[impiegato-ten-years]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_the_eighth_month_of_an_injury[impiegato]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "workplace_injury_operai_topup",
@@ -1114,11 +1217,14 @@
         "section": "Art. 62"
       },
       "discriminant": "operai_topup",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the workplace_injury_operai_topup clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_an_injury_is_topped_up_to_the_whole_pay[operaio]",
+        "tests/knowledge/ccnl_engine/absence/test_comunicazione_absence_text.py::test_the_eighth_month_of_an_injury[operaio]"
+      ],
+      "remediation": "Recheck at the next renewal."
     }
   ]
 }

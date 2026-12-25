@@ -3610,7 +3610,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "977c0f6951fa2227c684db46d8abd7798b45a530e23d78799f6c6d44164f7453",
+    "source_hash": "b294db167d61f11ca46e5ed746965e756354586119c5abf55306378411981548",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4022,6 +4022,139 @@
             "1A"
           ],
           "exception": "a quadro with a company treatment for overtime, to which art. 71 refers"
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del part-time: 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "41",
+              "section": "Art. 39 Lavoro a tempo parziale",
+              "quote": "è consentita, con il consenso del lavoratore, la prestazione di lavoro supplementare fino al raggiungimento del 50% del normale orario di lavoro annuo. Tale lavoro supplementare, verrà compensato, salvo condizioni di miglior favore, con la maggiorazione del 10%."
+            },
+            "transformation": "10% on the hour of the monthly pay over 173. In a part time of type B, on the days of full time, the hours past the day are of art. 27: they are stated as overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:36:41Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:36:41Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part time: ore spostate per clausola elastica, 8%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.08"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "41",
+              "section": "Art. 39 Lavoro a tempo parziale",
+              "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva dell'8%."
+            },
+            "transformation": "8% of the hour for each hour worked at another time. The hours the clause adds ('variare in aumento la durata') have no premium in the text: none is computed.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:36:41Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:36:41Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        },
+        {
+          "code": "OT_FLESSIBILITA",
+          "description": "Ore oltre l'orario contrattuale in regime di flessibilità, compensate con riposi: 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "28",
+              "section": "Articolo 30 Flessibilità dell'orario di lavoro",
+              "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10% da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi. Tale maggiorazione non è cumulabile con quanto previsto dall'art. 27."
+            },
+            "transformation": "The hours are paid back with rest: the premium alone, 10% of the hour, in the month they are worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:36:41Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:36:41Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -4455,29 +4588,78 @@
             "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
           }
         }
-      ]
+      ],
+      "multiweek_excess": {
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2022-05-16",
+              "valid_until": null,
+              "value": "0.10"
+            }
+          ]
+        },
+        "threshold_hours": 144,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "rinnovo-area-comunicazione-2022-05-16",
+              "title": "Ipotesi di accordo per il rinnovo del CCNL Area Comunicazione, 16 maggio 2022 (CNEL, deposito 151664)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+              "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2"
+            },
+            "page": "8",
+            "section": "Art. 30 Flessibilità dell'orario di lavoro",
+            "quote": "Per le ore eccedenti le 144 ore annue e fino alle 160 ore annue verrà corrisposta la maggiorazione del 20% da calcolarsi sulla retribuzione di fatto"
+          },
+          "transformation": "From the 145th hour of the year the 10% becomes 20%: ten points more.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:36:41Z",
+            "effective_from": "2022-05-16",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:36:41Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "comunicazione-artigianato-confartigianato",
-            "title": "CCNL Comunicazione Artigianato (Confartigianato/CNA)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/comunicazione-artigianato"
+            "document_id": "ccnl-area-comunicazione-2018",
+            "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
           },
-          "section": "Divisore giornaliero 26 (artigianato)"
+          "page": "54",
+          "section": "Articolo 64 (impiegati), penultimate paragraphs; Articolo 65 (impiegati)",
+          "quote": "Nel caso in cui le festività sopra elencate cadano di domenica, sarà dovuto, oltre alla normale retribuzione mensile, un ventiseiesimo della retribuzione stessa."
         },
+        "transformation": "Impiegati and quadri: the text prices one day, a holiday on a Sunday, at a twenty-sixth of the month, and the hour at 1/173 (art. 65). DECLARED READING: a day not worked and not paid takes a twenty-sixth too, 69.56 for a level 4 in March 2026, and an hour 10.45; eight hours of 1/173 would be 83.63 a day.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
-      }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T03:36:41Z",
+          "effective_from": "2018-02-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T03:36:41Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+      },
+      "hours_at_hourly_quota": true
     },
     "leave_rules": {
       "default_annual_days": "22.5",
@@ -4640,7 +4822,40 @@
               "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
             },
             "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
-          }
+          },
+          "extra_hours": [
+            {
+              "role": "flessibilita_oltre_40",
+              "hours": "8",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-comunicazione-2018",
+                    "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                    "kind": "associazione",
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                    "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+                  },
+                  "page": "28",
+                  "section": "Articolo 30 Flessibilità dell'orario di lavoro",
+                  "quote": "Qualora venga attuato dal singolo lavoratore un regime di flessibilità superiore alle 40 ore, allo stesso lavoratore, per l'anno in cui viene effettuata la flessibilità, vengono riconosciute 8 ore di permessi retribuiti aggiuntivi."
+                },
+                "transformation": "8 hours a year more for the worker of a flexible week over 40 hours: the role flessibilita_oltre_40 states it.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T03:36:41Z",
+                  "effective_from": "2018-02-27",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T03:36:41Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+                },
+                "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+              }
+            }
+          ]
         },
         {
           "bucket": "ex_festivita",
@@ -4748,32 +4963,58 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
-      "provenance": {
-        "status": "derived",
-        "location": {
-          "source_document": {
-            "document_id": "comunicazione-artigianato-confartigianato",
-            "title": "CCNL Comunicazione Artigianato (Confartigianato/CNA)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/comunicazione-artigianato"
-          },
-          "section": "Malattia — integrazione al 100% per 180 giorni (standard artigianato)"
+      "after_probation": true,
+      "tiers": [
+        {
+          "month_from": 7,
+          "month_until": null,
+          "integration_rate": "0",
+          "calendar_months": true
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+        {
+          "month_from": 7,
+          "month_until": 11,
+          "integration_rate": "0.5",
+          "calendar_months": true,
+          "seniority_months_from": 72
         }
-      },
+      ],
       "comporto_windows": [
         {
           "seniority_months_from": 0,
           "window_months": 21,
           "comporto_days": 365
         }
-      ]
+      ],
+      "max_duration_days": 365,
+      "disabled_comporto_days": 455,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "rinnovo-area-comunicazione-2024-11-18",
+            "title": "Accordo di rinnovo CCNL Area Comunicazione, 18 novembre 2024, firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+            "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+          },
+          "page": "18",
+          "section": "Articolo 69 Malattia ed infortunio",
+          "quote": "1) per anzianità di servizio fino a 6 anni: conservazione del posto per mesi 12 e l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione per 6 mesi. 2) per anzianità di servizio oltre i 6 anni: conservazione del posto per 12 mesi e l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione per 6 mesi e della metà di essa per altri 4 mesi. [...] Resta fermo quanto previsto dall'art. 43. Comma 2."
+        },
+        "transformation": "Impiegati and quadri past the probation: the whole pay from the first day for six calendar months, whatever INPS pays, then nothing up to six years of service and half of the pay for four months more over six. The service is the one of the first day of the sickness. DECLARED READING: the months are of each illness, since the clause speaks of the single 'interruzione del servizio'; counted over the 21 months of art. 43, a second illness would find them partly used. The place is kept 12 months, of one illness or of several in 21 months. The 90 days more of a worker with a certified disability (renewal of 2024, art. 62, p. 17) are written in the article of the operai on the comporto 'di cui al presente articolo', which is the one of art. 43 for everybody: they are given to the impiegati too.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T03:36:41Z",
+          "effective_from": "2024-11-18",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T03:36:41Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+      }
     },
     "parental_hourly": {
       "regulated": true,
@@ -5497,6 +5738,8 @@
           }
         ],
         "max_duration_days": 365,
+        "disabled_comporto_days": 455,
+        "daily_divisor_method": "by_26",
         "holiday": {
           "rate": "1",
           "excluded_days": [
@@ -5545,7 +5788,7 @@
             "section": "Articolo 62 Trattamento economico per malattie ed infortuni, lett. a); Articolo 43 (pp. 42-43)",
             "quote": "Al lavoratore assente per malattia verrà corrisposta una integrazione a quanto il lavoratore percepisce, in forza delle disposizioni legislative, fino al raggiungimento della paga globale di fatto. Questo dal 4º al 180º giorno. Se la malattia - o l'infortunio - hanno una durata certificata superiore ai 6 giorni, il trattamento economico di cui al 1° comma decorre dal 1º giorno. [Art. 43] nell'arco di 21 mesi si raggiungerà il limite predetto anche con più malattie"
           },
-          "transformation": "Operai (and the apprentices for an operaio qualification, art. 36 point 12): topped up to the whole pay from the 4th to the 180th day; the first three days are paid only when the sickness lasts more than 6 days (carenza_min_days 6), so a sickness of 3 days pays nothing and one of 7 pays from the first. Nothing after day 180. The top-up is on the gross pay ('paga globale di fatto'): the share of INPS is taken off as it is. The job is kept for 12 months (365 days) of one illness, or of several in 21 months. The file paid the waiting days of every sickness.",
+          "transformation": "Operai (and the apprentices for an operaio qualification, art. 36 point 12): topped up to the whole pay from the 4th to the 180th day; the first three days are paid only when the sickness lasts more than 6 days (carenza_min_days 6), so a sickness of 3 days pays nothing and one of 7 pays from the first. Nothing after day 180. The top-up is on the gross pay ('paga globale di fatto'): the share of INPS is taken off as it is. The job is kept for 12 months (365 days) of one illness, or of several in 21 months. The file paid the waiting days of every sickness. The day of the sickness is a twenty-sixth of the month, that of the INPS indemnity. The place of a worker with a certified disability is kept 90 days more (renewal of 18 November 2024, art. 62, p. 17).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -5557,6 +5800,237 @@
             "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
           },
           "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
+        }
+      }
+    },
+    "absence_rules_by_category": {
+      "operaio": {
+        "daily_divisor_method": "by_hourly",
+        "daily_hours": "8",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "52",
+            "section": "Articolo 60 Determinazione della retribuzione oraria (operai); Articolo 25 (p. 25)",
+            "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173."
+          },
+          "transformation": "Operai: the pay is by the hour, so the hours not worked and not paid are taken off at 1/173 each, eight a day on five days: 83.63 for a day of a level 4 in March 2026. DECLARED READING: the text has no clause on the unpaid absence; at a twenty-sixth, the day of the impiegati, it would be 69.56.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:36:41Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:36:41Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "52",
+            "section": "Articolo 62, lett. b) Infortuni sul lavoro e malattie professionali",
+            "quote": "2) Gli spetta altresì l'integrazione - a partire dal 1° giorno - fino a raggiungere la paga globale di fatto. 3) Su richiesta del dipendente, il datore di lavoro potrà anticipare ai singoli periodi di paga anche il trattamento economico dovuto dagli Istituti mutualistici."
+          },
+          "transformation": "Operai (and the apprentices for an operaio qualification): the whole gross pay from the first day until the INAIL indemnity ends. The employer 'potrà anticipare' the indemnity: it is not bound to, so INAIL pays it and the payslip has the top-up alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:36:41Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:36:41Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "integration_whole_leave": true,
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "43",
+            "section": "Art. 44 Tutela della maternità",
+            "quote": "Durante il periodo di assenza obbligatoria dal lavoro di cui al comma precedente alle lavoratrici sarà corrisposta una integrazione del trattamento corrisposto dall'Istituto assicuratore fino a garantire il 100% della retribuzione di fatto netta."
+          },
+          "transformation": "The top-up to the whole net pay for the compulsory leave, whatever its length: the INPS indemnity, free of contributions, is grossed up by the worker's rate before it is set against the pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:36:41Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:36:41Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      }
+    },
+    "injury_rules_by_category": {
+      "impiegato": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 10,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "rinnovo-area-comunicazione-2024-11-18",
+              "title": "Accordo di rinnovo CCNL Area Comunicazione, 18 novembre 2024, firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+              "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+            },
+            "page": "18",
+            "section": "Articolo 69 Malattia ed infortunio",
+            "quote": "Nel caso di interruzione del servizio dovuta a malattia od infortunio non determinato da eventi gravemente colposi imputabili all'impiegato, verrà accordato all'impiegato non in prova il seguente trattamento: 2) per anzianità di servizio oltre i 6 anni: conservazione del posto per 12 mesi e l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione per 6 mesi e della metà di essa per altri 4 mesi."
+          },
+          "transformation": "Impiegati and quadri past the probation: the whole pay for six months, then nothing up to six years of service and half of it for four months more over six. DECLARED READING: 'infortunio' is the work injury too, since a later paragraph equates to the sickness 'anche' the injuries outside the work; read of these alone, the injured impiegato would have INAIL and the days of the law only.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:36:41Z",
+            "effective_from": "2024-11-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:36:41Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      },
+      "quadro": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 10,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "rinnovo-area-comunicazione-2024-11-18",
+              "title": "Accordo di rinnovo CCNL Area Comunicazione, 18 novembre 2024, firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+              "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+            },
+            "page": "18",
+            "section": "Articolo 69 Malattia ed infortunio",
+            "quote": "Nel caso di interruzione del servizio dovuta a malattia od infortunio non determinato da eventi gravemente colposi imputabili all'impiegato, verrà accordato all'impiegato non in prova il seguente trattamento: 2) per anzianità di servizio oltre i 6 anni: conservazione del posto per 12 mesi e l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione per 6 mesi e della metà di essa per altri 4 mesi."
+          },
+          "transformation": "Impiegati and quadri past the probation: the whole pay for six months, then nothing up to six years of service and half of it for four months more over six. DECLARED READING: 'infortunio' is the work injury too, since a later paragraph equates to the sickness 'anche' the injuries outside the work; read of these alone, the injured impiegato would have INAIL and the days of the law only.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:36:41Z",
+            "effective_from": "2024-11-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:36:41Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
         }
       }
     }
@@ -6013,6 +6487,45 @@
           "Operaio sick for up to six days: the first three days were paid, the text does not pay them.",
           "The hour of the third shift is over 156, not 173.",
           "The renewal increments in the minimo are measured on the table of 30 November 2024."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 30, 39, 44, 60, 62 b), 64 and 65 of the signed text of 2018, art. 30 of the renewal of 2022, arts. 62 and 69 of the renewal of 2024, read on the OCR and on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules_by_category",
+          "work_rules.injury_rules_by_category",
+          "work_rules.insured_absence",
+          "work_rules.time_supplements",
+          "work_rules.leave_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+            "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2"
+          },
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+            "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+          }
+        ],
+        "findings": [
+          "Impiegati: the half pay from the seventh to the tenth month for over six years of service was missing.",
+          "The top-ups of the work injury and of the compulsory maternity leave were missing.",
+          "Operai lose the hours of an unpaid absence, not a twenty-sixth a day.",
+          "The supplementary, elastic and flexible hours were refused."
         ]
       }
     ]

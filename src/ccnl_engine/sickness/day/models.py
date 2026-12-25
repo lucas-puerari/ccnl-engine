@@ -82,12 +82,16 @@ class SickPayRules:
         statute = self.inps.fixed_term
         return self.fixed_term and statute is not None and statute.paid_directly
 
-    def target_rate(self, index: int, started_on: date | None = None) -> Decimal:
+    def target_rate(
+        self, index: int, started_on: date | None = None, service: int = 0
+    ) -> Decimal:
         """Return the CCNL integration target of episode day ``index``.
 
         Args:
             index: Day of the episode and of those it continues.
             started_on: First day of an episode that continues no other.
+            service: Months of service on the first day of the episode, zero
+                when not known.
 
         Returns:
             The rate of the day band ``index`` falls in, else of the tier of
@@ -96,7 +100,11 @@ class SickPayRules:
         band = next((b for b in self.ccnl.day_bands if b.holds(index)), None)
         if band is not None:
             return band.integration_rate
-        tiers = sorted(self.ccnl.tiers, key=lambda t: t.month_from, reverse=True)
+        tiers = sorted(
+            (t for t in self.ccnl.tiers if t.seniority_months_from <= service),
+            key=lambda t: (t.month_from, t.seniority_months_from),
+            reverse=True,
+        )
         tier = next((t for t in tiers if t.holds(index, started_on)), None)
         return (
             self.ccnl.full_pay_integration_rate
@@ -105,7 +113,7 @@ class SickPayRules:
         )
 
     def _per_episode(
-        self, index: int, day: date, *, started_on: date | None
+        self, index: int, day: date, *, started_on: date | None, service: int
     ) -> CcnlDay:
         """Return the treatment of episode day ``index`` of the per-episode model.
 
@@ -116,7 +124,7 @@ class SickPayRules:
         del day
         return CcnlDay(
             beyond_comporto=index > self.ccnl.max_duration_days,
-            rate=self.target_rate(index, started_on),
+            rate=self.target_rate(index, started_on, service),
             carenza_rate=self.ccnl.carenza_integration_rate,
         )
 
@@ -157,7 +165,11 @@ class SickPayRules:
             episode,
             history.earlier(episode),
             self.worker,
-            partial(self.target_rate, started_on=_unbroken_from(episode)),
+            partial(
+                self.target_rate,
+                started_on=_unbroken_from(episode),
+                service=self.worker.months_on(episode.started_on),
+            ),
             history.offset(episode),
         )
 
@@ -235,7 +247,11 @@ class SickPayRules:
         year = self.year(episode, history)
         if year is not None:
             return year.day
-        return partial(self._per_episode, started_on=_unbroken_from(episode))
+        return partial(
+            self._per_episode,
+            started_on=_unbroken_from(episode),
+            service=self.worker.months_on(episode.started_on),
+        )
 
 
 def _unbroken_from(episode: SicknessEpisode) -> date | None:

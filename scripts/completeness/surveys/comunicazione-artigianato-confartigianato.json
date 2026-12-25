@@ -24,6 +24,12 @@
       "sha256": "7a639e8af0f9daa994bba2378bce7270710781af3be3f331e37c0d3b744927ce",
       "version": "CCNL 13 maggio 2014 (historical comparison)",
       "signed_on": "2014-05-13"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+      "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2",
+      "version": "Ipotesi di rinnovo 16 maggio 2022 (CNEL 151664)",
+      "signed_on": "2022-05-16"
     }
   ],
   "institutes": [
@@ -157,6 +163,17 @@
       "quote": "In caso di orario settimanale\ndi 36 ore la retribuzione oraria si ottiene dividendo la retribuzione mensile per 156.",
       "requirement_ids": [
         "base_salary_third_shift_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "unpaid_absence",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 52,
+      "quote": "dividendo la retribuzione mensile per 173.",
+      "requirement_ids": [
+        "base_salary_unpaid_absence"
       ]
     },
     {
@@ -366,6 +383,17 @@
       "quote": "ogni lavoratore avrà diritto a permessi retribuiti pari a\n16 ore per anno solare.",
       "requirement_ids": [
         "leave_rol"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "flexibility_eight_hours",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 28,
+      "quote": "vengono riconosciute 8 ore di permessi retribuiti",
+      "requirement_ids": [
+        "leave_flexibility_eight_hours"
       ]
     },
     {
@@ -787,6 +815,17 @@
       ]
     },
     {
+      "id": "working_time",
+      "variant": "flexibility_twenty_percent",
+      "clause": "Art. 30",
+      "text": 4,
+      "page": 8,
+      "quote": "maggiorazione del 20%",
+      "requirement_ids": [
+        "working_time_flexibility_twenty_percent"
+      ]
+    },
+    {
       "id": "workplace_injury",
       "variant": "operai_topup",
       "clause": "Art. 62",
@@ -795,6 +834,17 @@
       "quote": "fino a raggiungere la paga globale di fatto.",
       "requirement_ids": [
         "workplace_injury_operai_topup"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "impiegati_topup",
+      "clause": "Art. 69",
+      "text": 1,
+      "page": 18,
+      "quote": "interruzione del servizio dovuta a malattia od infortunio",
+      "requirement_ids": [
+        "workplace_injury_impiegati_topup"
       ]
     }
   ],
