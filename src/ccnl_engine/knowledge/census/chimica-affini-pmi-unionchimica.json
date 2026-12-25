@@ -18,6 +18,27 @@
       "remediation": "20 days represents four five-day weeks, but apprentice entitlement is not explicitly scoped; test apprentice leave accrual."
     },
     {
+      "id": "annual_leave_bands_twelve_months_later",
+      "institute": "annual_leave",
+      "variant": "bands_twelve_months_later",
+      "source": {
+        "document_id": "unionchimica-rinnovo-2016-07-26",
+        "section": "Art. 21"
+      },
+      "discriminant": "bands_twelve_months_later",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[0-20-20]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[131-20-20]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[132-23-25]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[227-23-25]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[228-25-25]"
+      ],
+      "remediation": "Each limit moves by 12 months from 1 January 2017: 132 and 228 months. The other reading of the last limit is in the note of the rule. Recheck the linked tests against the clause (PDF p. 8) when the text changes."
+    },
+    {
       "id": "annual_leave_hours_in_week",
       "institute": "annual_leave",
       "variant": "hours_in_week",
@@ -26,11 +47,14 @@
         "section": "Art. 21"
       },
       "discriminant": "hours_in_week",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 21 (hours_in_week; cited: La settimana è pari all'orario medio settimanale.). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_left_are_paid_at_the_end[15-days]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_left_are_paid_at_the_end[16-days]"
+      ],
+      "remediation": "A day is 7.5 hours over 175. The shift workers on 3x7 and 2x7 have 8 hours: one divisor in the engine, a known gap. The month served in part is our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 150) when the text changes."
     },
     {
       "id": "annual_leave_non_operai_over_18_pre_1990",
@@ -68,12 +92,12 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[0-20-20]",
-        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[119-20-20]",
-        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[120-23-25]",
-        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[215-23-25]",
-        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[216-25-25]"
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[131-20-20]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[132-23-25]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[227-23-25]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_by_group_and_seniority[228-25-25]"
       ],
-      "remediation": "Recheck art. 21 at the next renewal."
+      "remediation": "The limits are those of the renewal of 2016. Recheck the linked tests against the clause (PDF p. 149) when the text changes."
     },
     {
       "id": "annual_leave_qualification_change",
@@ -311,11 +335,14 @@
         "section": "Art. 46 B"
       },
       "discriminant": "five_months_full_pay",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:maternity_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.insured_absence.maternity",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 46 B (five_months_full_pay; cited: fino a raggiungere il 100% della normale retribuzione di fatto per i primi 5 mesi di). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_leaves_text.py::test_the_pay_is_whole_for_five_months_of_maternity",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_leaves_text.py::test_the_top_up_ends_with_the_fifth_month"
+      ],
+      "remediation": "The average premium of a shift worker (art. 34) is a row of its own. Recheck the linked tests against the clause (PDF p. 14) when the text changes."
     },
     {
       "id": "night_work_hours_22_to_6",
@@ -493,60 +520,72 @@
       "institute": "overtime",
       "variant": "part_time_elastic",
       "source": {
-        "document_id": "unionchimica-ccnl-2009-12-17",
+        "document_id": "unionchimica-rinnovo-2016-07-26",
         "section": "Art. 4"
       },
       "discriminant": "part_time_elastic",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 4 (part_time_elastic; cited: La variazione in aumento della durata della prestazione (clausola elastica), è possibile entro un tetto massim). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_part_time_text.py::test_the_hours_of_an_elastic_clause[added-short-notice]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_part_time_text.py::test_the_hours_of_an_elastic_clause[added]"
+      ],
+      "remediation": "10% on the hours added, 20% within the notice not given. The limit of 30% is not checked. Recheck the linked tests against the clause (PDF p. 7) when the text changes."
     },
     {
       "id": "overtime_part_time_flexible",
       "institute": "overtime",
       "variant": "part_time_flexible",
       "source": {
-        "document_id": "unionchimica-ccnl-2009-12-17",
+        "document_id": "unionchimica-rinnovo-2016-07-26",
         "section": "Art. 4"
       },
       "discriminant": "part_time_flexible",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 4 (part_time_flexible; cited: Per le ore prestate in orari diversi da quello iniziale (clausola flessibile), il lavoratore avrà diritto). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_part_time_text.py::test_the_hours_of_an_elastic_clause[moved-short-notice]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_part_time_text.py::test_the_hours_of_an_elastic_clause[moved]"
+      ],
+      "remediation": "10% on the hours moved, 20% within the notice not given. Recheck the linked tests against the clause (PDF p. 7) when the text changes."
     },
     {
       "id": "overtime_part_time_supplement_16",
       "institute": "overtime",
       "variant": "part_time_supplement_16",
       "source": {
-        "document_id": "unionchimica-ccnl-2009-12-17",
+        "document_id": "unionchimica-rinnovo-2016-07-26",
         "section": "Art. 4"
       },
       "discriminant": "part_time_supplement_16",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 4 (part_time_supplement_16; cited: saranno retribuite con la maggiorazione del 16%). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_part_time_text.py::test_the_supplementary_hours_take_16_then_50_percent[0-150.27]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_part_time_text.py::test_the_supplementary_hours_take_16_then_50_percent[308-176.70]"
+      ],
+      "remediation": "Up to 30% of the part-time hours of the year. Recheck the linked tests against the clause (PDF p. 7) when the text changes."
     },
     {
       "id": "overtime_part_time_supplement_excess_50",
       "institute": "overtime",
       "variant": "part_time_supplement_excess_50",
       "source": {
-        "document_id": "unionchimica-ccnl-2009-12-17",
+        "document_id": "unionchimica-rinnovo-2016-07-26",
         "section": "Art. 4"
       },
       "discriminant": "part_time_supplement_excess_50",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.supplementary_excess",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 4 (part_time_supplement_excess_50; cited: saranno retribuite con una maggiorazione del 50%). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_part_time_text.py::test_the_supplementary_hours_take_16_then_50_percent[308-176.70]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_part_time_text.py::test_the_supplementary_hours_take_16_then_50_percent[312-194.31]"
+      ],
+      "remediation": "Past 30% of the part-time hours of the year. Recheck the linked tests against the clause (PDF p. 7) when the text changes."
     },
     {
       "id": "paid_leave_domestic_violence_five_months",
@@ -682,6 +721,24 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Bundle contains only hourly parental provenance, not the 60% three-month pay rate; add the clause-specific value and calculation, and collect a dated this-CCNL test."
+    },
+    {
+      "id": "paternity_leave_extra_day",
+      "institute": "paternity_leave",
+      "variant": "extra_day",
+      "source": {
+        "document_id": "unionchimica-accordo-rinnovo-2023",
+        "section": "Art. 46 B"
+      },
+      "discriminant": "extra_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.insured_absence.paternity",
+      "calculation": "paternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_leaves_text.py::test_a_twelfth_day_of_paternity_is_refused",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_leaves_text.py::test_the_employer_pays_the_eleventh_day_of_paternity"
+      ],
+      "remediation": "The day after those of the law, from 1 January 2024. Recheck the linked tests against the clause (PDF p. 12) when the text changes."
     },
     {
       "id": "pension_contributions_employer_2026",
@@ -838,6 +895,26 @@
         "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_hospital_stay_past_215_keeps_the_job_at_half_pay"
       ],
       "remediation": "Bundle max_days 65 and reduced_integration_rate 0.5 match Art. 45 B; collected scenario checks 50% beyond comporto."
+    },
+    {
+      "id": "sickness_probation",
+      "institute": "sickness",
+      "variant": "probation",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 45 B"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.after_probation",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_probation_text.py::test_the_firm_pays_after_the_probation_alone[impiegato-after]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_probation_text.py::test_the_firm_pays_after_the_probation_alone[impiegato-in]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_probation_text.py::test_the_firm_pays_after_the_probation_alone[operaio-after]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_probation_text.py::test_the_firm_pays_after_the_probation_alone[operaio-in]"
+      ],
+      "remediation": "In the probation INPS alone pays. Recheck the linked tests against the clause (PDF p. 209) when the text changes."
     },
     {
       "id": "sickness_working_day_bands",
@@ -1011,11 +1088,15 @@
         "section": "Art. 63"
       },
       "discriminant": "base_and_thirteen_point_five",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 63 (base_and_thirteen_point_five; cited: La quota annua ottenuta dividendo per 13,5 i surriportati elementi retributivi corrisposti nell'anno). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_unionchimica_tfr_text.py::test_overtime_is_out",
+        "tests/knowledge/ccnl_engine/severance/test_unionchimica_tfr_text.py::test_the_function_allowance_is_out[month]",
+        "tests/knowledge/ccnl_engine/severance/test_unionchimica_tfr_text.py::test_the_function_allowance_is_out[tredicesima]"
+      ],
+      "remediation": "The indennità di funzione (levels.H) is out of the closed list too. The concia sends to an annex no text read prints. Recheck the linked tests against the clause (PDF p. 266) when the text changes."
     },
     {
       "id": "termination_tfr_second_advance",
