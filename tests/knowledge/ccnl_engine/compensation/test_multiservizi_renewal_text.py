@@ -7,9 +7,13 @@ Level 2, contingenza 513.96 and EDR 10.33 on top of the tabellare: 854.21
 since May 2026 is 1,378.50; 889.21 since October 2026 is 1,413.50.  4 October
 2026 is a Sunday: art. 41 adds a day, 1,413.50 / 22 = 64.25, so 1,477.75.
 
-- 5% tax, October 2026: 889.21 less 779.21, the minimo with the last tranche
-  of 2021 ("comprende sia l'incremento dell'attuale rinnovo 2025-2028 che la
-  5a tranche", p. 1), is 110.00, so 5.50; at 14 hours of 40, 38.50 and 1.93.
+- 5% tax (L. 199/2025 art. 1 c. 7) on the increases of 2026 "in attuazione di
+  rinnovi contrattuali sottoscritti dal 1° gennaio 2024 al 31 dicembre 2026", also
+  of a tranche begun before (Agenzia delle Entrate, circ. 2/E of 24 February 2026,
+  par. 1).  July 2025 rises by 50.00: 40.00 of the renewal of 13 June 2025 and
+  10.00, "previsti dal precedente CCNL" (p. 13), of the one signed on 8 June
+  2021, out of the law.  So March 2026 taxes 819.21 less 779.21, 40.00: 2.00, and
+  October 889.21 less 779.21, 110.00: 5.50; at 14 hours of 40, 38.50 and 1.93.
 - Parameters 115 and 125, October 2026: 822.11 + 42.20 + 36.93 + 36.93 =
   938.17; 893.60 + 45.87 + 40.14 + 40.14 = 1,019.75.
 - An impiegato of level 3 hired in January 2018, March 2026: 886.85 + 515.42
@@ -137,17 +141,21 @@ def test_the_scatti_keep_the_amount_of_their_month() -> None:
 
 
 @pytest.mark.parametrize(
-    ("hours", "increment", "tax"),
-    [(None, "110.00", "5.50"), (14, "38.50", "1.93")],
-    ids=["full_time", "fourteen_hours"],
+    ("month", "hours", "increment", "tax"),
+    [
+        (3, None, "40.00", "2.00"),
+        (10, None, "110.00", "5.50"),
+        (10, 14, "38.50", "1.93"),
+    ],
+    ids=["march", "full_time", "fourteen_hours"],
 )
 def test_the_increase_is_taxed_at_five_per_cent(
-    hours: int | None, increment: str, tax: str
+    month: int, hours: int | None, increment: str, tax: str
 ) -> None:
     """The last tranche of 2021 stays out of the increase."""
     (decision,) = (
         d
-        for d in _run(10, hours=hours).decisions
+        for d in _run(month, hours=hours).decisions
         if d.capability == "rinnovo_substitute_tax"
         and d.inputs.get("paid_in") == "minimum"
     )

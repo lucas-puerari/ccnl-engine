@@ -12,7 +12,8 @@ cooperatives; the premiums take the retribuzione base (art. 38, p. 55:
   are paid "per il lavoro straordinario festivo".
 - Art. 41 (p. 58): the monthly pay holds "il trattamento di tutte le festività
   non lavorate": a holiday worked pays its hours too (L. 260/1949 art. 5),
-  once also at night.  A holiday on the weekly rest adds "le quote giornaliere".
+  once also at night.  A holiday on the weekly rest adds "le quote giornaliere",
+  and so does one of "le 4 festività religiose" of L. 54/1977 art. 1.
 - Art. 33 (pp. 50-51): supplementary hours 28%, moved hours 10% of the globale.
 - Art. 38 (p. 56): the premium of the continuous night work counts in ferie,
   festività, extra months, TFR, notice and sickness.
@@ -174,6 +175,27 @@ def test_a_holiday_on_the_weekly_rest(
     )
 
     assert paid == Decimal(extra)
+
+
+@pytest.mark.parametrize(
+    ("number", "rest", "anip", "cooperative"),
+    [
+        (3, Weekday.THURSDAY, "59.25", "61.07"),
+        (5, Weekday.THURSDAY, "59.25", "62.66"),
+        (6, Weekday.THURSDAY, "59.25", "62.66"),
+        (6, Weekday.MONDAY, "59.25", "62.66"),
+        (3, Weekday.SUNDAY, "0", "0"),
+    ],
+    ids=["19-march", "ascension", "corpus-domini", "29-june", "sunday-rest"],
+)
+def test_an_abolished_holiday_on_the_weekly_rest(
+    number: int, rest: Weekday, anip: str, cooperative: str
+) -> None:
+    """14 May and 4 June 2026 are the Thursdays 39 and 60 days after Easter."""
+    for ccnl, extra in ((ANIP, anip), (COOP, cooperative)):
+        away = month(ccnl, number, weekly_rest_day=rest).period_gross
+        plain = {ANIP: "1303.50", COOP: "1343.50" if number == 3 else "1378.50"}
+        assert away - Decimal(plain[ccnl]) == Decimal(extra)
 
 
 @pytest.mark.parametrize(

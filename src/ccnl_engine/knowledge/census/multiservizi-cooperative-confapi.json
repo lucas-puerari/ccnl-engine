@@ -59,6 +59,23 @@
       "remediation": "Recheck the linked tests against articolo 12 at the next renewal."
     },
     {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 17"
+      },
+      "discriminant": "higher_duties",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_unpaid_text.py::test_nine_working_days_of_higher_duties[cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 17 at the next renewal. The caller states the days as terms of the month (MonthSegment)."
+    },
+    {
       "id": "base_salary_hourly_daily_divisors",
       "institute": "base_salary",
       "variant": "hourly_daily_divisors",
@@ -88,9 +105,15 @@
       "discriminant": "ipca_after_2028",
       "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No amount exists before June 2029: read the agreement on the IPCA of that month."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_pay_of_level_two[2026-10]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_pay_of_level_two[2026-5]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_pay_of_level_two[2026-9]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_two_derived_levels[2par115]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_two_derived_levels[4par125]"
+      ],
+      "remediation": "Every printed tranche is in the tables. The rise of July 2029 (art. 73-bis) and the check of 2025-2028 (art. 73, renewal p. 13) are set by the parties in June 2029, on an index not published yet: the open note ipca_after_2028 awaits them."
     },
     {
       "id": "base_salary_levels_2025_2028",
@@ -320,6 +343,21 @@
       "remediation": "Recheck art. 69 at the next renewal. Owed in the probation too, a reading; the month of a hiring that leaves 15 days or fewer is charged whole."
     },
     {
+      "id": "leave_abolished_holidays_worked",
+      "institute": "leave",
+      "variant": "abolished_holidays_worked",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 41"
+      },
+      "discriminant": "abolished_holidays_worked",
+      "rule": "ccnl/multiservizi-cooperative-confapi:leave",
+      "calculation": "No amount of the run: the caller states the days not rested",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 41 (p. 58): a day of rest for a day worked, by the month whole, so the run needs no event. One not taken in the year is owed 'tante quote giornaliere di retribuzione globale mensile' as the days worked: only the firm knows them, and the caller states their amount, a 22nd or a 26th of the globale each, as a BonusEvent."
+    },
+    {
       "id": "leave_bereavement",
       "institute": "leave",
       "variant": "bereavement",
@@ -444,6 +482,23 @@
       "remediation": "Recheck art. 61 at the next renewal. The days of the members of the outside bodies are granted \"compatibilmente con le esigenze di servizio\"."
     },
     {
+      "id": "leave_unpaid_permits",
+      "institute": "leave",
+      "variant": "unpaid_permits",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 35"
+      },
+      "discriminant": "unpaid_permits",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_leaves_text.py::test_the_two_unpaid_days_of_a_far_bereavement"
+      ],
+      "remediation": "Recheck the linked tests against articolo 35 at the next renewal."
+    },
+    {
       "id": "leave_violence_90_plus_90",
       "institute": "leave",
       "variant": "violence_90_plus_90",
@@ -476,6 +531,23 @@
         "tests/knowledge/ccnl_engine/absence/test_multiservizi_maternity_text.py::test_the_impiegate_of_the_cooperatives_have_the_same_months"
       ],
       "remediation": "Recheck art. 52 at the renewal (31 December 2028)."
+    },
+    {
+      "id": "military_service_recall",
+      "institute": "military_service",
+      "variant": "recall",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 43"
+      },
+      "discriminant": "recall",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.insured_absence.military_recall",
+      "calculation": "src/ccnl_engine: military_service",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_unpaid_text.py::test_a_month_of_recall_to_arms[cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 43 at the next renewal. The pay is that of the law."
     },
     {
       "id": "night_work_continuous_in_deferred_pay",
@@ -816,6 +888,24 @@
       "remediation": "Recheck the linked tests against articolo 51 at the next renewal."
     },
     {
+      "id": "sickness_missed_visits",
+      "institute": "sickness",
+      "variant": "missed_visits",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 51"
+      },
+      "discriminant": "missed_visits",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.sickness_rules.owed",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_unpaid_text.py::test_a_check_that_does_not_find_the_worker[cooperative-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_unpaid_text.py::test_a_check_that_does_not_find_the_worker[cooperative-operaio]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 51 at the next renewal."
+    },
+    {
       "id": "sickness_operai_180_270_days",
       "institute": "sickness",
       "variant": "operai_180_270_days",
@@ -851,6 +941,23 @@
       "remediation": "Recheck the linked tests against articolo 51 at the next renewal. Twelve months are read as 365 days."
     },
     {
+      "id": "sickness_unpaid_leave_four_months",
+      "institute": "sickness",
+      "variant": "unpaid_leave_four_months",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 51"
+      },
+      "discriminant": "unpaid_leave_four_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_unpaid_text.py::test_a_month_of_the_leave_after_the_illness[cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 51 at the next renewal."
+    },
+    {
       "id": "sixth_day_work_premium",
       "institute": "sixth_day_work",
       "variant": "premium",
@@ -866,6 +973,26 @@
         "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_eight_hours_of_overtime[sixth-day]"
       ],
       "remediation": "Recheck the linked tests against articolo 30 at the next renewal. The caller posts the hours of the sixth day as OvertimeKind.SATURDAY; a company agreement may leave the 25% out."
+    },
+    {
+      "id": "sunday_holiday_abolished_holidays_on_rest_day",
+      "institute": "sunday_holiday",
+      "variant": "abolished_holidays_on_rest_day",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 41"
+      },
+      "discriminant": "abolished_holidays_on_rest_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_an_abolished_holiday_on_the_weekly_rest[19-march]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_an_abolished_holiday_on_the_weekly_rest[29-june]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_an_abolished_holiday_on_the_weekly_rest[ascension]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_an_abolished_holiday_on_the_weekly_rest[corpus-domini]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 41 at the next renewal."
     },
     {
       "id": "sunday_holiday_coincident_rest",
@@ -918,6 +1045,24 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 4 (p. 19): the outgoing firm is exempt from the indemnity in lieu of notice for the staff who pass to the new one. The caller posts no notice event for them."
+    },
+    {
+      "id": "termination_notice_death_and_closure",
+      "institute": "termination_notice",
+      "variant": "death_and_closure",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 56"
+      },
+      "discriminant": "death_and_closure",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_ends_that_owe_the_notice[closure-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_ends_that_owe_the_notice[death-cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 56 and 58 at the next renewal."
     },
     {
       "id": "termination_notice_impiegati_levels_tenure",
@@ -1006,6 +1151,38 @@
         "tests/knowledge/ccnl_engine/compensation/test_multiservizi_events_text.py::test_the_first_months_of_the_upper_levels[6-second-month]"
       ],
       "remediation": "Recheck art. 8 at the next renewal."
+    },
+    {
+      "id": "termination_notice_resignation_for_cause",
+      "institute": "termination_notice",
+      "variant": "resignation_for_cause",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 18"
+      },
+      "discriminant": "resignation_for_cause",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_ends_that_owe_the_notice[resignation-for-cause-cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 18, 29 and 34 at the next renewal. The caller states the cause (EmploymentPeriod.just_cause)."
+    },
+    {
+      "id": "termination_notice_ten_days_of_absence",
+      "institute": "termination_notice",
+      "variant": "ten_days_of_absence",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 48"
+      },
+      "discriminant": "ten_days_of_absence",
+      "rule": "ccnl/multiservizi-cooperative-confapi:termination_notice",
+      "calculation": "No amount of the run: the caller states the penalty",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 48 C (p. 62): the firm keeps the indemnity it would owe for a dismissal, fifteen days for an operaio, and a finding of the firm starts it. The caller states the sum as a PersonalWithholding: a resignation would withhold the seven days of art. 57."
     },
     {
       "id": "termination_tfr_included_elements",
