@@ -797,6 +797,14 @@ function wireForm() {
   document.getElementById("sel-contract").addEventListener("change", () => updateApprentice(""));
   document.getElementById("calc-btn").addEventListener("click", () => compute(null));
   document.getElementById("btn-own").addEventListener("click", startOwnCase);
+  // The links open the page again: with the engine ready there is no need to.
+  for (const card of document.querySelectorAll("a[data-example]")) {
+    card.addEventListener("click", e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      runExample(EXAMPLES.find(ex => ex.key === card.dataset.example));
+    });
+  }
   document.getElementById("btn-download").addEventListener("click", downloadResult);
   document.getElementById("btn-copy").addEventListener("click", copySnippet);
   // A change after a calculation makes the shown result stale.

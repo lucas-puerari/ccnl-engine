@@ -181,6 +181,23 @@
       "remediation": "Recheck two levels below, one below, then the pay of the destination level."
     },
     {
+      "id": "base_salary_harmonised_superminimo",
+      "institute": "base_salary",
+      "variant": "harmonised_superminimo",
+      "source": {
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, annex 16 (agreement of 11 December 2001), p. 220"
+      },
+      "discriminant": "harmonised_superminimo",
+      "rule": "levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_the_superminimo_kept_in_2001"
+      ],
+      "remediation": "Closed by the text: only the staff that came from another CCNL. The caller states it as Employment.individual_elements."
+    },
+    {
       "id": "base_salary_it_levels_2026_2027",
       "institute": "base_salary",
       "variant": "it_levels_2026_2027",
@@ -261,7 +278,8 @@
         "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_firm_out_of_the_bilateral_funds[month]",
         "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_firm_out_of_the_bilateral_funds[part-time]",
         "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_firm_out_of_the_bilateral_funds[thirteenth]",
-        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_element_stays_out_of_the_tfr"
+        "tests/knowledge/ccnl_engine/fund/test_unimatica_funds_text.py::test_the_element_stays_out_of_the_tfr",
+        "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_element_of_the_firm_out_of_the_funds_is_in_the_hour[firm-out]"
       ],
       "remediation": "Recheck 25.00 a month for thirteen months from a firm out of the funds, pay in every item but the TFR."
     },
@@ -315,9 +333,17 @@
         "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[february]",
         "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[in-probation]",
         "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[not-again-in-march]",
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[part-time]"
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_the_year[part-time]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[hired-and-gone]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[probation-over-in-january]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-probation]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-february]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-after]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-probation-in-april]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_flex_benefits_of_who_leaves[gone-in-probation-in-february]"
       ],
-      "remediation": "Recheck 300 in February until 2027, 258 after, whole for a part time, none in the probation."
+      "remediation": "Recheck 300 in February until 2027, 258 after, whole for a part time, none in the probation; whole in the month of the end for who leaves in January past the probation."
     },
     {
       "id": "flex_benefits_hired_in_year",
@@ -742,6 +768,21 @@
       "remediation": "Recheck 31% by day, two hours paid at least when they are apart from the normal ones."
     },
     {
+      "id": "paid_leave_ferie_past_comporto",
+      "institute": "paid_leave",
+      "variant": "ferie_past_comporto",
+      "source": {
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 58, p. 101"
+      },
+      "discriminant": "ferie_past_comporto",
+      "rule": "work_rules.leave_rules.ferie_accrual",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The sick days of an operaio count for the ferie 'nei limiti della conservazione del posto'. The run accrues them past it too: the four weeks of the law mature in any sickness (art. 7 Directive 2003/88/EC), so what is in excess is the two days and a half a year above them, 19.5 hours (175.5 less 156) in twelve months past the comporto. The article of the impiegati and that of the permits (art. 40) have no such limit. In the 90 days more of a certified disability the seniority stops for every institute (renewal of 8 April 2025, p. 7), so there the ferie above the four weeks and the permits stop for every category: the run accrues them too, and says so (sickness_disability_accrual_not_stopped)."
+    },
+    {
       "id": "paid_leave_marriage",
       "institute": "paid_leave",
       "variant": "marriage",
@@ -806,6 +847,24 @@
         "tests/knowledge/ccnl_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_study_permits_keep_the_month_whole[part-time-student]"
       ],
       "remediation": "Recheck a paid week a year, 39 hours. The second week, without pay, is an absence the caller states."
+    },
+    {
+      "id": "paid_leave_union",
+      "institute": "paid_leave",
+      "variant": "union_and_assembly",
+      "source": {
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, artt. 13 and 17, pp. 17 and 20"
+      },
+      "discriminant": "union_and_assembly",
+      "rule": "levels[].base_salary",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_the_union_permits_keep_the_month_whole[union-officer-fifteen-days]",
+        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_the_union_permits_keep_the_month_whole[assembly-five-hours]"
+      ],
+      "remediation": "Recheck fifteen paid days a year for each union and five paid hours of assembly in firms under 16 employees: the month is paid whole. The permits of the provincial officers are without pay: AbsenceEvent."
     },
     {
       "id": "part_time_elastic_extra",
@@ -946,6 +1005,24 @@
       "remediation": "Recheck the two years counted from the permanent hire."
     },
     {
+      "id": "seniority_biennial_increments",
+      "institute": "seniority",
+      "variant": "biennial_increments",
+      "source": {
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 36, pp. 81-82"
+      },
+      "discriminant": "biennial_increments",
+      "rule": "parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_an_increment_for_each_biennium_and_five_at_most[5-13.43]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_scatti[the-month-after]"
+      ],
+      "remediation": "Recheck five biennial increments, 13.43 each at level 5, from the first of the month after the biennium."
+    },
+    {
       "id": "seniority_fixed_term",
       "institute": "seniority",
       "variant": "fixed_term",
@@ -959,6 +1036,42 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "The fixed terms with the same firm count when no more than twelve months pass between them: the caller states the date the service counts from (SeniorityFact.since)."
+    },
+    {
+      "id": "seniority_level_change",
+      "institute": "seniority",
+      "variant": "automatic_level_change",
+      "source": {
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 36, p. 82"
+      },
+      "discriminant": "automatic_level_change",
+      "rule": "parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_a_change_from_level_10_to_9[promoted]",
+        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_a_change_from_level_10_to_9[automatic]"
+      ],
+      "remediation": "Recheck that a promotion reprices the matured increments and an automatic passage does not: the caller states these as SeniorityFact.earned."
+    },
+    {
+      "id": "seniority_transition_2001",
+      "institute": "seniority",
+      "variant": "transition_2001",
+      "source": {
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, annex 16 (agreement of 11 December 2001), pp. 220-221"
+      },
+      "discriminant": "transition_2001",
+      "rule": "parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_the_increments_kept_in_2001[five]",
+        "tests/knowledge/ccnl_engine/seniority/test_unimatica_increments_text.py::test_the_increments_kept_in_2001[six]"
+      ],
+      "remediation": "Closed by the text: only the staff that came from another CCNL, whose increments all matured by 2012. The caller states them as SeniorityFact.earned."
     },
     {
       "id": "shift_work_average_in_thirteenth",
@@ -1458,11 +1571,18 @@
         "section": "Artt. 64 and 72, pp. 78 and 81"
       },
       "discriminant": "sickness_past_comporto",
-      "rule": "parameters.accrual_rule",
+      "rule": "work_rules.sickness_rules.cumulation.extra_months_within_comporto",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The sick days count for the 13th and the gratifica natalizia 'nei limiti della conservazione del posto' (signed text pp. 78 and 81): those past the comporto accrue nothing. The engine counts them all."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_the_months_past_the_comporto_do_not_count[impiegato]",
+        "tests/knowledge/ccnl_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_the_months_past_the_comporto_do_not_count[operaio]",
+        "tests/knowledge/ccnl_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_a_fixed_term_counts_to_a_quarter_of_the_contract",
+        "tests/knowledge/ccnl_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_an_apprentice_counts_fifteen_months",
+        "tests/knowledge/ccnl_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_the_year_pays_the_months_within_the_comporto[permanent]",
+        "tests/knowledge/ccnl_engine/extra_month/test_unimatica_sickness_past_comporto_text.py::test_the_year_pays_the_months_within_the_comporto[twelve-months]"
+      ],
+      "remediation": "Recheck that the sick days past the comporto mature no thirteenth: twelve months, fifteen for an apprentice, a quarter of the contract for a fixed term."
     },
     {
       "id": "travel_allowance_day_trip",

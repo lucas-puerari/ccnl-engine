@@ -672,6 +672,17 @@
     },
     {
       "id": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 23 D c. 1",
+      "text": 0,
+      "page": 25,
+      "quote": "Ai lavoratori non in prova, nell'ambito dell'arco temporale individuato",
+      "requirement_ids": [
+        "workplace_injury_waiting_days_vertical"
+      ]
+    },
+    {
+      "id": "workplace_injury",
       "variant": "outside_office_uninsured",
       "clause": "Art. 23 B c. 7",
       "text": 0,

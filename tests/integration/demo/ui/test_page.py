@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
+from ccnl_engine import PayrollEngine
 from ccnl_engine.catalog import RulesetReadiness
 from ccnl_engine.provenance.source.models import SourceKind
 from scripts.provenance.reference_case.check import AXES
@@ -104,14 +105,27 @@ def test_every_element_the_scripts_read_exists(page: str) -> None:
 
 
 def test_the_home_opens_every_demo_without_the_engine() -> None:
-    """The home links the pages and the examples, and loads no Pyodide."""
+    """The home links the pages, with no ready-made case, and loads no Pyodide."""
     home = _PAGES["index"]
-    links = set(re.findall(r'href="(\w+)\.html(?:\?example=(\w+))?"', home))
 
     assert "pyodide" not in home
     assert "engine.js" not in home
-    assert {page for page, _ in links} == set(_PAGES) - {"index"}
-    assert {key for _, key in links if key} == {ex["key"] for ex in _examples()}
+    assert set(re.findall(r'href="(\w+)\.html"', home)) == set(_PAGES) - {"index"}
+    assert "example" not in home
+
+
+def test_the_simulator_offers_every_ready_made_case() -> None:
+    """Each case is a link that works before the engine, and a button after."""
+    cards = re.findall(
+        r'href="simulator\.html\?example=(\w+)" data-example="(\w+)"', _HTML
+    )
+
+    assert cards == [(ex["key"], ex["key"]) for ex in _examples()]
+    contracts = {c.ccnl_id: c.name for c in PayrollEngine.bundled().list_contracts()}
+    params = [ex["params"] for ex in _examples()]
+    shown = [html.unescape(name) for name in re.findall(r'case-ccnl">([^<]+)', _HTML)]
+    assert shown == [contracts[p["ccnl"]].removeprefix("CCNL ") for p in params]
+    assert re.findall(r'case-level">([^<]+)', _HTML) == [p["level"] for p in params]
     assert "linkedExample()" in _JS
 
 
@@ -152,7 +166,7 @@ def _dynamic_keys() -> set[str]:
         *(
             f"example.{ex['key']}.{part}"
             for ex in _examples()
-            for part in ("title", "sub", "why")
+            for part in ("title", "work", "shows", "why")
         ),
         *(f"contract.{c}" for c in ("permanent", "fixed_term", "apprentice")),
         *(
@@ -335,13 +349,12 @@ def test_the_year_is_shown_month_by_month() -> None:
 
 
 def test_the_simulator_starts_with_no_fact_of_a_worker() -> None:
-    """The ready-made cases stay on the home; the form assumes no fact."""
+    """The ready-made cases stay out of the form, which assumes no fact."""
     page = (_DEMO / "simulator.html").read_text(encoding="utf-8")
 
     for field in ("inp-employees", "inp-apprentice-months", "inp-seniority"):
         (tag,) = re.findall(rf'<input[^>]*id="{field}"[^>]*>', page)
         assert " value=" not in tag, field
         assert "data-i18n-placeholder=" in tag, field
-    assert "example-list" not in page
-    assert 'href="index.html#cases"' in page
-    assert 'id="cases"' in (_DEMO / "index.html").read_text(encoding="utf-8")
+    form = page[page.index('id="form-card"') : page.index('id="results-empty"')]
+    assert "example" not in form

@@ -4,6 +4,15 @@ Logistica, cooperative section art. 63 B c. 5 (p. 101): from the day after the
 injury the employer reaches "per il primo giorno [...] il 100% della
 retribuzione giornaliera di cui all'art. 61 del CCNL comma 1 punti 1, 2, 3, 4
 e 6", "dal 2 al 4 giorno [...] il 90%", "dal 5° giorno [...] il 100%".
+
+READING, a part time agreed on some days of the week: a waiting day without
+work due, paid less than whole, is neither taken off nor paid, as in the
+sickness (:mod:`~ccnl_engine.sickness.term.pattern.rules`).  D.P.R. 1124/1965
+art. 73 owes the 60% "altresì, per le giornate Festive": the monthly pay, not
+touched, already holds that day at more than the 60%, as it does the Sunday.
+Other readings, FIPE level 3, Monday to Wednesday, hurt on a Wednesday: the day
+taken off and paid 60%, 50.83 lost with no day of work missed; the 60% on top of
+the whole month, 76.25 more.
 """
 
 from __future__ import annotations
@@ -25,7 +34,7 @@ if TYPE_CHECKING:
     )
     from ccnl_engine.absence.insured.rules import MonthPay
 
-__all__ = ["on_injury_base", "waiting_pay"]
+__all__ = ["on_injury_base", "waiting_days_off", "waiting_pay"]
 
 _ZERO = Decimal(0)
 
@@ -84,12 +93,63 @@ def on_injury_base(rules: InjuryRules, pay: MonthPay | None) -> InjuryRules:
     )
 
 
+def _share_on(
+    rules: InjuryRules | None, statutory: Decimal, injury_on: date, day: date
+) -> Decimal:
+    """Return the share of its pay the waiting ``day`` is paid.
+
+    Returns:
+        That of the CCNL for the day, never below the ``statutory`` one.
+    """
+    if rules is None:
+        return statutory
+    shares = rules.waiting_shares
+    if not shares:
+        return max(rules.carenza_rate or statutory, statutory)
+    return max(shares[min((day - injury_on).days, len(shares)) - 1], statutory)
+
+
+def _days(span: tuple[date, date]) -> list[date]:
+    return [span[0] + timedelta(days=n) for n in range((span[1] - span[0]).days + 1)]
+
+
+def waiting_days_off(
+    rules: InjuryRules | None,
+    statutory: Decimal,
+    pay: MonthPay,
+    injury_on: date,
+    span: tuple[date, date],
+    holidays: frozenset[date],
+) -> frozenset[date]:
+    """Return the waiting days neither taken off nor paid.
+
+    Args:
+        rules: The CCNL treatment, ``None`` for the law alone.
+        statutory: The share of the law, the least of every day.
+        pay: The pay of the month, whose quota has the days off of the week.
+        injury_on: Day of the injury.
+        span: First and last waiting day in the month; empty when reversed.
+        holidays: Holidays the CCNL brings to its own target.
+
+    Returns:
+        The days off paid less than whole that are none of ``holidays``.
+    """
+    return frozenset(
+        day
+        for day in _days(span)
+        if day.weekday() in pay.quota.days_off
+        and day not in holidays
+        and _share_on(rules, statutory, injury_on, day) < 1
+    )
+
+
 def waiting_pay(
     rules: InjuryRules | None,
     statutory: Decimal,
     pay: MonthPay,
     injury_on: date,
     span: tuple[date, date],
+    off: frozenset[date] = frozenset(),
 ) -> Decimal:
     """Return what the employer pays for the waiting days of ``span``.
 
@@ -99,23 +159,15 @@ def waiting_pay(
         pay: The pay of the month.
         injury_on: Day of the injury.
         span: First and last waiting day in the month; empty when reversed.
+        off: Days of ``span`` that are not paid.
 
     Returns:
         The share of each day on its pay, not rounded.
     """
-    shares = () if rules is None else rules.waiting_shares
-    if not shares:
-        agreed = None if rules is None else rules.carenza_rate
-        return max(agreed or statutory, statutory) * pay.owed(*span)
-    days = [
-        span[0] + timedelta(days=step) for step in range((span[1] - span[0]).days + 1)
-    ]
-
-    def share_of(day: date) -> Decimal:
-        return shares[min((day - injury_on).days, len(shares)) - 1]
-
     total = _ZERO
-    for share, same in groupby(days, key=share_of):
+    for share, same in groupby(
+        _days(span), key=lambda day: _share_on(rules, statutory, injury_on, day)
+    ):
         held = list(same)
-        total += max(share, statutory) * pay.owed(held[0], held[-1])
+        total += share * pay.owed(held[0], held[-1], off.intersection(held))
     return total
