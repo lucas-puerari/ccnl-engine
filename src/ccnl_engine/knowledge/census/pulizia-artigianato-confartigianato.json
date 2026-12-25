@@ -641,7 +641,7 @@
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[pulizia-artigianato-confartigianato-ebna-30.00]",
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[pulizia-artigianato-confartigianato-ebna-7.50-0]",
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_three_waiting_days_of_illness_hold_it[pulizia-artigianato-confartigianato-ebna-170.10]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_tfr_of_the_artisans_leaves_it_out[pulizia-artigianato-confartigianato]"
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_tfr_of_the_artisans_leaves_it_out[pulizia-artigianato-confartigianato-ebna]"
       ],
       "remediation": "Recheck Art. 7 punto 4 (2014, PDF p. 5) when the text changes. 30.00 from the renewal of 2022 and the agreement of 17 December 2021."
     },
@@ -1038,7 +1038,10 @@
         "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[no-sanarti]",
         "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[neither]",
         "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_tredicesima_of_a_firm_outside",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_an_element_without_those_words_stays_apart[pulizia-artigianato-confartigianato-sanarti-25.00]"
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[pulizia-artigianato-confartigianato-sanarti-10-103.79]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[pulizia-artigianato-confartigianato-sanarti-25.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[pulizia-artigianato-confartigianato-sanarti-6.25-0]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_tfr_of_the_artisans_leaves_it_out[pulizia-artigianato-confartigianato-sanarti]"
       ],
       "remediation": "Recheck Art. 18 (2014, PDF p. 11) when the text changes. DECLARED READING: 25.00, art. 18 being untouched by the renewals; the 30.00 of the agreement of 17 December 2021 is for EBNA."
     },

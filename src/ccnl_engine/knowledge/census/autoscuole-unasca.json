@@ -332,7 +332,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/test_autoscuole_funds.py::test_unpaid_funds_owe_their_elements",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_an_element_without_those_words_stays_apart[autoscuole-unasca-ente_bilaterale-3.00]"
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_element_of_the_ente_stays_apart"
       ],
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
     },

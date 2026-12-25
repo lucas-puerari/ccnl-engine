@@ -3,7 +3,9 @@
 - Pulizia artigianato, art. 7 punto 4 (CCNL of 18 September 2014, p. 5), and Area
   Meccanica artigianato, art. 11 n. 4 (EBNA print of 2026, PDF p. 37): the element of
   the EBNA "incide su tutti gli istituti retributivi di legge e contrattuali,
-  compresi quelli indiretti o differiti, escluso il TFR"; 30.00 for 13 months.
+  compresi quelli indiretti o differiti, escluso il TFR"; 30.00 for 13 months. The
+  25.00 for San.Arti. (art. 18, p. 11; art. 12, pp. 42-43) is an "elemento aggiuntivo
+  della retribuzione" too, "così come previsto dal presente CCNL": read the same way.
 - Autoscuole, art. 46 (p. 58): the 16.00 of the Fondo EST "rientra nella
   retribuzione globale di fatto".
 - Terme, art. 77 VIII (p. 68): the 16.00 "rientra nella retribuzione, di cui
@@ -20,7 +22,9 @@ By hand, March 2026, hired on 1 January 2020 (two or three scatti):
 
 - Pulizia, level 5: 1,304.97 + 51.12 + 88.17 + 30.00 = 1,474.26. Ten hours:
   1,474.26 / 173 x 10 = 85.22 and 25% of the minimo alone, 1,304.97 / 173 x 2.5 = 18.86.
+  With the 25.00, 1,469.26: 84.93 + 18.86 = 103.79.
 - Area Meccanica, level 4: 1,656.98 + 65.16 + 30.00 = 1,752.14; / 173 x 12.5 = 126.60.
+  With the 25.00, 1,747.14: 126.24.
 - Autoscuole, level 3: 987.04 + 44.94 + 439.83 + 10.33 + 16.00 = 1,498.14; two hours
   at 15%, / 170 x 2.3 = 20.27.
 - Terme, level 4: 1,056.20 + 34.86 + 514.86 + 10.32 + 16.00 = 1,632.24; / 173.33 x 10 =
@@ -115,7 +119,9 @@ def _sum(result: PeriodResult, text: str) -> Decimal:
     ("ccnl_id", "omitted", "hours", "amount"),
     [
         (_PULIZIA, "ebna", 10, "104.08"),
+        (_PULIZIA, "sanarti", 10, "103.79"),
         (_MECCANICA, "ebna", 10, "126.60"),
+        (_MECCANICA, "sanarti", 10, "126.24"),
         (_AUTOSCUOLE, "fondo_est", 2, "20.27"),
         (_TERME, "fontur_terme", 10, "131.60"),
         (_TURISMO, "fast", 10, "131.57"),
@@ -136,7 +142,9 @@ def test_the_overtime_holds_the_element(
     ("ccnl_id", "omitted", "element"),
     [
         (_PULIZIA, "ebna", "30.00"),
+        (_PULIZIA, "sanarti", "25.00"),
         (_MECCANICA, "ebna", "30.00"),
+        (_MECCANICA, "sanarti", "25.00"),
         (_AUTOSCUOLE, "fondo_est", "16.00"),
         (_TERME, "fontur_terme", "16.00"),
         (_TURISMO, "fast", "14.00"),
@@ -165,7 +173,9 @@ def test_the_month_and_the_thirteenth_pay_it_once(
     ("ccnl_id", "omitted", "thirteenth", "fourteenth"),
     [
         (_PULIZIA, "ebna", "7.50", "0"),
+        (_PULIZIA, "sanarti", "6.25", "0"),
         (_MECCANICA, "ebna", "7.50", "0"),
+        (_MECCANICA, "sanarti", "6.25", "0"),
         (_AUTOSCUOLE, "fondo_est", "4.00", "12.00"),
         (_TERME, "fontur_terme", "4.00", "12.00"),
         (_TURISMO, "fast", "3.50", "10.50"),
@@ -200,32 +210,27 @@ def test_three_waiting_days_of_illness_hold_it(
     assert _sum(result, "_evt0_crnz") == Decimal(amount)
 
 
+@pytest.mark.parametrize("omitted", ["ebna", "sanarti"])
 @pytest.mark.parametrize("ccnl_id", [_PULIZIA, _MECCANICA])
-def test_the_tfr_of_the_artisans_leaves_it_out(ccnl_id: str) -> None:
-    """Art. 7 and art. 11: "escluso il TFR"; INPS takes 0.50% of the 30 back."""
-    end = _sum(_run(ccnl_id, "ebna", OvertimeEvent(_DAY, Decimal(10))), "tfr_")
-    whole = _sum(_run(ccnl_id, "", OvertimeEvent(_DAY, Decimal(10))), "tfr_")
-
-    assert whole - end in {Decimal("0.15"), Decimal("0.16")}
-
-
-@pytest.mark.parametrize(
-    ("ccnl_id", "omitted", "element"),
-    [
-        (_PULIZIA, "sanarti", "25.00"),
-        (_MECCANICA, "sanarti", "25.00"),
-        (_AUTOSCUOLE, "ente_bilaterale", "3.00"),
-    ],
-)
-def test_an_element_without_those_words_stays_apart(
-    ccnl_id: str, omitted: str, element: str
-) -> None:
-    """San.Arti. and the ente of the Autoscuole: the hour does not hold them."""
+def test_the_tfr_of_the_artisans_leaves_it_out(ccnl_id: str, omitted: str) -> None:
+    """Out of the TFR by the clause: the INPS 0.50% of the 30.00 or 25.00 alone."""
     overtime = OvertimeEvent(_DAY, Decimal(10))
-    result, whole = _run(ccnl_id, omitted, overtime), _run(ccnl_id, "", overtime)
+    end = _sum(_run(ccnl_id, omitted, overtime), "tfr_")
+    whole = _sum(_run(ccnl_id, "", overtime), "tfr_")
+
+    taken = {"ebna": ("0.15", "0.16"), "sanarti": ("0.12", "0.13")}[omitted]
+    assert str(whole - end) in taken
+
+
+@pytest.mark.census("autoscuole-unasca")
+def test_the_element_of_the_ente_stays_apart() -> None:
+    """Autoscuole p. 7: 3.00 "direttamente in busta paga", not in the hour."""
+    overtime = OvertimeEvent(_DAY, Decimal(10))
+    result = _run(_AUTOSCUOLE, "ente_bilaterale", overtime)
+    whole = _run(_AUTOSCUOLE, "", overtime)
 
     assert _sum(result, "_evt0") == _sum(whole, "_evt0")
-    assert result.period_gross - whole.period_gross == Decimal(element)
+    assert result.period_gross - whole.period_gross == Decimal("3.00")
 
 
 @pytest.mark.parametrize(
