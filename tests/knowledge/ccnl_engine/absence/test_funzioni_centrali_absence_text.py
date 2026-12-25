@@ -29,13 +29,26 @@ _DAY = date(2026, 3, 2)
         ("36", 5, None, "305.76"),
         ("2", None, None, "23.52"),
         ("2", None, "strike", "23.52"),
+        ("7.2", None, None, "61.15"),
+        ("7", None, "strike", "82.32"),
     ],
-    ids=["a-day", "a-week", "two-hours", "strike-of-two-hours"],
+    ids=[
+        "a-day",
+        "a-week",
+        "two-hours",
+        "strike-of-two-hours",
+        "a-day-in-hours",
+        "strike-of-seven-hours",
+    ],
 )
 def test_an_unpaid_absence_and_a_strike(
     hours: str, days: int | None, reason: str | None, off: str
 ) -> None:
-    """1,834.56 / 30 is 61.15 a day, / 156 is 11.76 an hour."""
+    """1,834.56 / 30 is 61.15 a day, / 156 is 11.76 an hour.
+
+    The hours of a date stop at the day, our reading; art. 81 prices each hour
+    of a strike shorter than the day.
+    """
     absence = AbsenceEvent(
         _DAY,
         Decimal(hours),

@@ -66,6 +66,7 @@ from ccnl_engine.working_time.supplement.models import (
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.absence.inputs import AbsenceEvent
     from ccnl_engine.absence.month.models import MonthDeduction
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.element.types import MonthlyPayChain
@@ -113,6 +114,7 @@ class HourlyTerms:
         deduction: What the absence being paid deducts, when the month of
             the run settles it (:mod:`~ccnl_engine.absence.month.services`).
         holiday_paid: Whether the month pays a holiday quota of its own.
+        absences: The unpaid absences of the run without the caller's rate.
     """
 
     ccnl: CCNL | None = None
@@ -138,6 +140,7 @@ class HourlyTerms:
     employed: tuple[date, date] | None = None
     deduction: MonthDeduction | None = None
     holiday_paid: bool = False
+    absences: tuple[AbsenceEvent, ...] = ()
 
     @property
     def supplements(self) -> TimeSupplements | None:

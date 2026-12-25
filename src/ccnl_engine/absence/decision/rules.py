@@ -1,0 +1,81 @@
+"""The decision of an absence deducted at the CCNL quota, and what it cites."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ccnl_engine.absence.policies import RULE_PATH, stated_rules
+from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from ccnl_engine.working_time.hourly.policies import BASE_PATH
+
+if TYPE_CHECKING:
+    from decimal import Decimal
+
+    from ccnl_engine.absence.policies import AbsenceQuota
+    from ccnl_engine.provenance.source.models import SourceLocation
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+
+__all__ = ["ABSENCE_QUOTA_APPLIED", "absence_decision"]
+
+#: Reason of the decision of an absence deducted at the CCNL quota.
+ABSENCE_QUOTA_APPLIED = "ccnl_absence_quota_applied"
+#: Path of the pay an absence divides, when its clause names it.
+_OWN_BASE = f"{RULE_PATH}.base_excluded"
+_FEATURE = "absence"
+
+
+def _rule_cited(
+    quota: AbsenceQuota, terms: HourlyTerms
+) -> tuple[str, SourceLocation | None]:
+    """Return the path of the rule a deduction cites and its source.
+
+    Returns:
+        The clause read on the hours, when the file has one and the hours
+        deduct; the rule of the hourly base for hours under a daily rule taken
+        by analogy; else the absence rule.
+    """
+    rules = stated_rules(terms)
+    if rules is None:
+        return RULE_PATH, None
+    by_hour = quota.divisor == quota.base.divisor
+    if by_hour and rules.hours is not None:
+        return f"{RULE_PATH}.hours", rules.hours.provenance.location
+    if quota.method is not rules.daily_divisor_method:
+        return BASE_PATH, terms.base_source
+    record = rules.provenance
+    return RULE_PATH, None if record is None else record.location
+
+
+def absence_decision(
+    quota: AbsenceQuota, terms: HourlyTerms, gross: Decimal
+) -> CalculationDecision:
+    """Return the decision of an absence deducted at the CCNL quota.
+
+    Args:
+        quota: The deduction.
+        terms: The hourly terms of the run.
+        gross: Amount the event posts, negative.
+
+    Returns:
+        An ``absence`` decision citing the CCNL absence rule.
+    """
+    rules = stated_rules(terms)
+    path, source = _rule_cited(quota, terms)
+    own_base = rules is not None and rules.base_excluded is not None
+    return CalculationDecision(
+        capability=_FEATURE,
+        status=CalculationStatus.FINAL,
+        reason_code=ABSENCE_QUOTA_APPLIED,
+        rule=terms.rule_of(path),
+        rule_version=terms.version,
+        inputs={
+            "daily_divisor_method": quota.method.value,
+            "quota_divisor": quota.divisor,
+            "units": quota.units,
+            **({} if quota.held_to is None else {"held_to_days": quota.held_to}),
+            **quota.base.inputs(),
+            "hourly_base_rule": terms.rule_of(_OWN_BASE if own_base else BASE_PATH),
+        },
+        source=source,
+        amount=gross,
+    )
