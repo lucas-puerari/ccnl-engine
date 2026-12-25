@@ -39,7 +39,8 @@ class InsuredPermitKind(StrEnum):
             an oncological, disabling or chronic illness, or for a minor child
             with one: one event for each person.
         MARRIAGE: The marriage leave: INPS owes seven days of it to an operaio
-            of industry or craft, the employer pays the rest.
+            of industry or craft, the employer pays the rest; a public
+            administration pays all of it.
     """
 
     DISABILITY = "disability"
@@ -71,7 +72,8 @@ class DisabilityPermitEvent:
         hours: The days of permit taken in hours, in order, each once and
             none of them a whole day of permit.
         kind: What the permit is for, the L. 104/1992 by default.  A medical
-            permit is in whole hours, ten at most (INPS circ. 152/2025 par. 4);
+            permit is of ten hours at most, one at least on each day, and of
+            whole hours where INPS pays them (circ. 152/2025 par. 4);
             a marriage leave in days, all of them, passed to every run it
             touches.
         permit_base_pay: The pay of the month before a medical permit, which
@@ -82,7 +84,7 @@ class DisabilityPermitEvent:
         InvalidInputError: When neither ``days`` nor ``hours`` holds a day,
             either is not a tuple, holds a value of the wrong type, or a
             day twice or out of order, or a day is both whole and in hours;
-            when a medical permit holds days, part of an hour, more than ten
+            when a medical permit holds days, less than an hour, more than ten
             hours or a date before 2026, or a marriage leave holds hours.
     """
 
@@ -129,14 +131,16 @@ class DisabilityPermitEvent:
                 feature=FEATURE,
             )
         total = sum((item.hours for item in self.hours), Decimal(0))
-        whole = all(item.hours == int(item.hours) for item in self.hours)
         if self.kind is InsuredPermitKind.MEDICAL and (
             self.days
-            or not whole
+            or any(item.hours < 1 for item in self.hours)
             or total > _MEDICAL_HOURS
             or self.event_date < _MEDICAL_FROM
         ):
-            msg = f"{name}: a medical permit is ten whole hours at most, from 2026"
+            msg = (
+                f"{name}: a medical permit is ten hours at most, one or more a "
+                "day, from 2026"
+            )
             raise InvalidInputError(msg, field=name, feature=FEATURE)
         if self.kind is InsuredPermitKind.MARRIAGE and self.hours:
             msg = f"{name}: a marriage leave is taken in days, not in hours"

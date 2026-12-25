@@ -32,9 +32,12 @@ from ccnl_engine.sickness.cumulation import events, term
 from ccnl_engine.sickness.cumulation import extended as ext
 from ccnl_engine.sickness.cumulation import limits as lim
 from ccnl_engine.sickness.cumulation.exclusions import excluded_days
-from ccnl_engine.sickness.cumulation.restart import restart_day
+from ccnl_engine.sickness.cumulation.restart import (
+    chain_after_restart,
+    restart_day,
+)
 from ccnl_engine.sickness.cumulation.worker import ShortAbsence, SicknessWorker
-from ccnl_engine.sickness.window.rules import months_after, window_start
+from ccnl_engine.sickness.window.rules import window_start
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
@@ -67,17 +70,6 @@ class CcnlDay:
     rate: Decimal
     carenza_rate: Decimal
     uncovered_only: bool = False
-
-
-def _restarts(episode: SicknessEpisode, ended: date | None, months: int | None) -> bool:
-    """Return whether ``episode`` starts the treatment anew.
-
-    Returns:
-        Whether it starts ``months`` or more after the full pay ``ended``.
-    """
-    if months is None or ended is None:
-        return False
-    return episode.started_on >= months_after(ended, months)
 
 
 @dataclass(frozen=True)
@@ -131,47 +123,42 @@ class CumulativeTreatment:
                 break
             linked.insert(0, previous)
             start = previous.started_on
-        return self._restarted(linked, start)
-
-    def _restarted(
-        self, linked: list[SicknessEpisode], start: date
-    ) -> tuple[int, date]:
-        """Return the chain of ``linked`` after a restart past the full pay.
-
-        ``restart_after_full_pay_months`` after the full pay ended, anew.
-
-        Returns:
-            The days of the earlier episodes of the chain and its first day.
-        """
-        months = self.cumulation.restart_after_full_pay_months
-        full = self.band.full_pay_days
-        days, ended = 0, None
-        for episode in linked:
-            if _restarts(episode, ended, months):
-                days, start, ended = 0, episode.started_on, None
-            if ended is None and days + episode.days > full:
-                ended = episode.started_on + timedelta(days=full - days)
-            days += episode.days
-        if _restarts(self.episode, ended, months):
-            return 0, self.episode.started_on
-        return days, start
+        return chain_after_restart(self, linked, start)
 
     def chain_days(self, day: date) -> int:
         """Return the days of the treatment chain up to ``day``.
 
         Returns:
-            The chain's earlier days plus the episode's; a window's sick days.
+            The chain's earlier days plus the episode's, measured as every
+            count of the cumulation (:func:`~ccnl_engine.sickness.cumulation.
+            limits.counter`) and at most the sick days of the band's own
+            ``window_days``; a window's sick days without a chain.
         """
         if self.cumulation.reset_after_days is None:
             window = self.window_days(day, self.band.pay_window_months)
             return ext.pay_count(self, day, window)
         if lim.pays_over_comporto(self.cumulation):
             return self.comporto_count(day)
+        count = lim.counter(self.cumulation, self.worker)
         restart = restart_day(self, day)
         if restart is not None:
-            return (day - restart).days + 1
+            return count(restart, day)
         earlier = lim.paid_before(self.cumulation, self.chain[0])
-        return earlier + (day - self.episode.started_on).days + 1
+        return self._within_window(earlier + count(self.episode.started_on, day), day)
+
+    def _within_window(self, chained: int, day: date) -> int:
+        """Return the ``chained`` days, at most those of the pay window.
+
+        Unionchimica art. 45 counts the pay and the comporto over "gli ultimi
+        1.095 giorni": the restart of 2013 cannot make older days count.
+
+        Returns:
+            ``chained``; the sick days of the band's ``window_days`` when
+            fewer and the comporto is over the window, not over the chain.
+        """
+        if self.band.window_days is None or self.cumulation.comporto_over_chain:
+            return chained
+        return min(chained, self.window_days(day))
 
     def window_first(self, day: date) -> date:
         """Return the first day of the window of the band that ends on ``day``.
@@ -208,7 +195,7 @@ class CumulativeTreatment:
         if other is not None:
             hospital = self.cumulation.hospital_excluded_from_counts
             return sick - excluded_days(
-                episodes, first, day, hospital=hospital, other=other
+                episodes, first, day, hospital=hospital, other=other, days=days
             )
         return sick - lim.counted_out(self.cumulation, episodes, first, day, days)
 
@@ -422,13 +409,13 @@ class CumulativeTreatment:
 
         Returns:
             The day; it precedes the episode when the chain had already
-            used the full-pay days.  For a window count, the first day of
-            the episode whose window holds more than the full-pay days, or
-            the day after the episode when none does.
+            used the full-pay days.  For a window count, or one in working
+            days, the first day of the episode whose count passes the
+            full-pay days, or the day after the episode when none does.
         """
-        if self.cumulation.reset_after_days is None or lim.pays_over_comporto(
-            self.cumulation
-        ):
+        cumulation = self.cumulation
+        by_day = cumulation.working_days or lim.pays_over_comporto(cumulation)
+        if by_day or cumulation.reset_after_days is None:
             first, last = self.episode.started_on, self.episode.ended_on
             days = (first + timedelta(days=n) for n in range((last - first).days + 1))
             return next(

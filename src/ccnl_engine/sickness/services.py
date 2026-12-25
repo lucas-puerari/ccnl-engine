@@ -40,6 +40,7 @@ from ccnl_engine.sickness.indemnity.services import (
     inps_rule,
 )
 from ccnl_engine.sickness.models import SicknessHistory
+from ccnl_engine.sickness.notice.rules import notice_due
 from ccnl_engine.sickness.owed.rules import pay_share
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps
 from ccnl_engine.sickness.short.rules import applied_rules
@@ -235,6 +236,10 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         agreed_share=run_pay_share(ctx),
         piecework=piecework_by_day(ctx),
         thermal_cure=None if ccnl.work_rules is None else ccnl.work_rules.thermal_cure,
+        notice_sickness=None
+        if ccnl.work_rules is None
+        else ccnl.work_rules.notice_sickness,
+        notice_due=notice_due(ctx.request.employment_period),
     )
 
 

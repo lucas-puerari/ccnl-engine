@@ -172,7 +172,8 @@ def _handle_maternity_leave(
     span = _span(event, terms, MATERNITY)
     if terms is None or terms.pay is None:
         return no_quota(MATERNITY)
-    rules, unknown = top_up_of_category(terms.rules, terms.category)
+    since = counted_from(event)
+    rules, unknown = top_up_of_category(terms.rules, terms.category, since, span[0])
     base = leave_base(
         event.maternity_base_pay,
         terms,
@@ -185,7 +186,7 @@ def _handle_maternity_leave(
     holidays, asked = leave_holidays(rules, span, terms.employer, terms.category)
     pay = maternity_pay(
         *span,
-        counted_from(event),
+        since,
         terms.pay,
         terms.rates.maternity,
         rules,
