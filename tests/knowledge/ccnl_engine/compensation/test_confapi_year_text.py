@@ -8,7 +8,7 @@ twelfths, 'la frazione di mese superiore ai 15 giorni' a month.  Hired on 16
 March 10/12 of 2,256.20 (no scatto) = 1,880.17; on 17 March, 15 days, 9/12.
 The average of the piecework of the quarter is in it: 0.10 x 173 = 17.30.
 
-Art. 52 (2021, p. 16; 2026, p. 24): 200 of welfare in February, whole for a
+Art. 52 (2021, PDF p. 12; 2026, p. 24): 200 of welfare in February, whole for a
 part time, not in probation.  Annex on the union quota (2026): 30 in December
 of 2026, 2027 and 2028 from who is not a member and has not refused.  Art. 51
 (2026, p. 22): EBM Salute 8 a month, 10 from 2027, by the firm.  Art. 50 (2017,

@@ -50,9 +50,10 @@ def excluded(
     term whose stated end comes before ``minimum_fixed_term_months``, a
     part-timer below ``minimum_weekly_hours`` and, for a fund that
     ``excludes_probation``, a month starting within the probation are left out
-    too (one ending within it, for a fund with ``late_entry_whole``, is
-    covered), the months counted within the year of the run with
-    ``fixed_term_months_in_year``.  A fixed term without an end is covered.
+    too (the month it ends in, for a fund with ``late_entry_whole``, is
+    covered, but not for who leaves before it ends), the months counted within
+    the year of the run with ``fixed_term_months_in_year``.  A fixed term without
+    an end is covered.
 
     Returns:
         True when the worker is not covered.
@@ -74,7 +75,7 @@ def excluded(
         fund.excludes_probation
         and period is not None
         and period.probation_until is not None
-        and day < _covered_from(fund, period.probation_until)
+        and day < _covered_from(fund, period.probation_until, period.ended_on)
     ):
         return True
     if (
@@ -90,12 +91,17 @@ def excluded(
     return falls_short(start, end, months, over=fund.fixed_term_over_months)
 
 
-def _covered_from(fund: ContractualFund, probation_until: date) -> date:
+def _covered_from(
+    fund: ContractualFund, probation_until: date, ended_on: date | None
+) -> date:
     """Return the day from which a run covers a worker after the prova.
 
     Returns:
         The day after ``probation_until``, or the first of its month for a
-        fund with ``late_entry_whole``.
+        fund with ``late_entry_whole`` when the employment does not end before
+        that day.
     """
     entered = probation_until + timedelta(days=1)
+    if ended_on is not None and ended_on < entered:
+        return entered
     return entered.replace(day=1) if fund.late_entry_whole else entered
