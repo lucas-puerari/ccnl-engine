@@ -211,7 +211,10 @@ def test_an_aran_ccnl_makes_the_days_with_its_six_hours() -> None:
 
     result = _run(_leave(2, 3, 4), ccnl_id=ccnl, level_code=level)
 
-    assert any(d.reason_code == "public_employer_pays" for d in result.decisions)
+    (decision,) = (d for d in result.decisions if d.capability == "parental_leave")
+    # The first days paid whole are not stated: 80%, of an hour without a base.
+    assert decision.reason_code == "public_leave_hours_unpriced"
+    assert decision.inputs["hours_not_priced"] == Decimal(12)
     with pytest.raises(InvalidInputError, match="whole days of leave of 6 hours"):
         _run(_leave(2, 3), ccnl_id=ccnl, level_code=level)
 

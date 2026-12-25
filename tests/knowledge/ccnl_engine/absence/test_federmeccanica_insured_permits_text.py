@@ -155,16 +155,30 @@ def test_the_medical_permit_asks_for_the_pay_of_the_month_before() -> None:
     ("days", "hours", "kind"),
     [
         ((date(2026, 9, 7),), (), InsuredPermitKind.MEDICAL),
-        ((), (Decimal("1.5"),), InsuredPermitKind.MEDICAL),
+        ((), (Decimal("0.5"),), InsuredPermitKind.MEDICAL),
         ((), (Decimal(8), Decimal(3)), InsuredPermitKind.MEDICAL),
         ((), (Decimal(8),), InsuredPermitKind.MARRIAGE),
     ],
-    ids=["whole_day", "part_of_an_hour", "eleven_hours", "marriage_in_hours"],
+    ids=["whole_day", "half_an_hour", "eleven_hours", "marriage_in_hours"],
 )
 def test_a_permit_outside_its_law_is_refused(
     days: tuple[date, ...], hours: tuple[Decimal, ...], kind: InsuredPermitKind
 ) -> None:
-    """The medical hours are whole and ten at most; the marriage is in days."""
+    """The medical hours are ten at most, one a day at least; a marriage is in days."""
     spread = tuple(LeaveHours(date(2026, 9, 7 + n), h) for n, h in enumerate(hours))
     with pytest.raises(InvalidInputError, match="kind"):
         DisabilityPermitEvent(days, spread, kind=kind)
+
+
+def test_inps_pays_whole_medical_hours() -> None:
+    """INPS circ. 152/2025 par. 4: "ore intere e non di frazione di ora"."""
+    part = DisabilityPermitEvent(
+        (),
+        (LeaveHours(date(2026, 9, 7), Decimal("1.5")),),
+        kind=InsuredPermitKind.MEDICAL,
+    )
+
+    with pytest.raises(InvalidInputError, match="in whole hours") as error:
+        run(9, part, category=OPERAIO, roles=_NONE)
+
+    assert error.value.field == "DisabilityPermitEvent.hours"

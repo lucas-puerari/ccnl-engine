@@ -39,7 +39,6 @@ from ccnl_engine import (
 )
 from ccnl_engine.events import LeaveBucket, LeaveTakenEvent
 from ccnl_engine.inputs import (
-    EarnedIncrements,
     EmploymentChange,
     EmploymentPeriod,
     IndividualElement,
@@ -55,12 +54,7 @@ from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 
 _HIRED = date(2021, 3, 1)
-_SENIORITY = SeniorityFact(
-    58,
-    date(2026, 1, 1),
-    SenioritySource.EMPLOYER_RECORDS,
-    earned=EarnedIncrements(2, Decimal("20.66")),
-)
+_SENIORITY = SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS)
 
 
 def _year(
@@ -116,11 +110,14 @@ def test_the_days_are_paid_at_the_higher_level() -> None:
 
 
 def test_what_the_worker_has_of_his_own_stays() -> None:
-    """The amount of art. 32 follows the level, the rest is his."""
-    march = _year(*_MARCH)[3, False]
+    """The amount of art. 32 follows the level, the rest is his, before and after."""
+    months = _year(*_MARCH)
+    march = months[3, False]
 
     assert paid(march, "ELEMENTO_PEREQUATIVO_2026-03-regular") == Decimal("9.38")
-    assert paid(march, "seniority_2026-03-regular") == Decimal("20.66")
+    for month in (2, 3, 4):
+        line = f"seniority_2026-{month:02d}-regular"
+        assert paid(months[month, False], line) == Decimal("20.66")
     assert paid(march, "superminimo_2026-03-regular") == Decimal(100)
 
 

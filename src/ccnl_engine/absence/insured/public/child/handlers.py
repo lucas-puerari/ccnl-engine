@@ -106,7 +106,7 @@ def _unpaid(
     )
     source = clause.provenance.location
     effect = post_public_leave(_FEATURE, pay, span, source, terms, ctx)
-    effect.issues = [
+    effect.issues += [
         _facts_issue(name)
         for name in ("child_born_on", "child_paid_days_before")
         if getattr(event, name) is None
