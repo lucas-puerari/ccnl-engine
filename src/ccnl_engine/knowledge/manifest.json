@@ -5650,7 +5650,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "4800ad3eb2e421806b2ecbcec34ca8545819b7746ac3a82ce1e67fe787bce0f4",
+      "source_hash": "637773b65ab6288acc7491ec86826e4d0a9e89ff9e171aba5e87735a2ccd140a",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "pay_item/italy.json.gz",
