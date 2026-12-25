@@ -184,10 +184,11 @@ def test_what_the_end_pays_is_contributed_on_top_of_the_floor() -> None:
     """Autoscuole UNASCA level 3, employed 1 January to 30 June 2026.
 
     The June run pays 1,437.20, raised to 26 x 58.13 = 1,511.38, and with it
-    718.61 of tredicesima, 718.60 of ferie and 135.27 of ex festivita: the
-    base is 3,083.86, to the euro 3,084.  No source says for every employee
-    that they do not count toward the floor (INPS circ. 196/1995 counts an
-    extra month there for the Fondo Volo only): a notice says so.
+    718.61 of tredicesima, 718.61 of quattordicesima, 718.60 of ferie and
+    135.27 of ex festivita: the base is 3,802.47, to the euro 3,802.  No
+    source says for every employee that they do not count toward the floor
+    (INPS circ. 196/1995 counts an extra month there for the Fondo Volo
+    only): a notice says so.
     """
     employment = replace(
         _AUTOSCUOLE_3,
@@ -202,9 +203,9 @@ def test_what_the_end_pays_is_contributed_on_top_of_the_floor() -> None:
         issue for issue in june.issues if issue.code == "inps_minimum_base_extra_month"
     )
 
-    assert june.period_gross == Decimal("3009.68")
-    assert inps.inputs["base"] == Decimal(3084)
-    assert "3009.68 instead of 3083.86" in notice.message
+    assert june.period_gross == Decimal("3728.29")
+    assert inps.inputs["base"] == Decimal(3802)
+    assert "3728.29 instead of 3802.47" in notice.message
     assert not notice.blocks
 
 
