@@ -180,8 +180,7 @@ def test_a_reason_whose_clause_prices_each_hour_has_no_day() -> None:
     assert amounts == [Decimal("80.00"), Decimal("64.62"), Decimal("64.62")]
 
 
-@pytest.mark.parametrize("method", [HoursMethod.EACH_HOUR, HoursMethod.REFUSED])
-def test_the_reasons_by_the_hour_need_a_day_to_leave(method: HoursMethod) -> None:
+def test_the_reasons_by_the_hour_need_a_day_to_leave() -> None:
     """They are exceptions to a rule that stops at the day."""
     ccnl = _file()
     assert ccnl.work_rules is not None
@@ -190,16 +189,11 @@ def test_the_reasons_by_the_hour_need_a_day_to_leave(method: HoursMethod) -> Non
     assert record is not None
 
     with pytest.raises(ValidationError, match="need the up_to_day method"):
-        AbsentHours(method=method, each_hour_reasons=("strike",), provenance=record)
-
-
-def test_an_hour_the_file_does_not_settle_is_refused() -> None:
-    """The caller states the rate; the day keeps its quota."""
-    terms = _terms(_file(hours=HoursMethod.REFUSED))
-
-    with pytest.raises(MissingRuleError, match="hour of absence is not settled"):
-        resolve_absence(_off(), terms)
-    assert resolve_absence(_off(days=1), terms).amount == Decimal("64.62")
+        AbsentHours(
+            method=HoursMethod.EACH_HOUR,
+            each_hour_reasons=("strike",),
+            provenance=record,
+        )
 
 
 @pytest.mark.parametrize("hours", [None, HoursMethod.UP_TO_DAY])

@@ -62,12 +62,10 @@ class HoursMethod(StrEnum):
       more than the daily quota: the rule of a CCNL that states none.
     * ``each_hour``: each hour at the hourly quota, whatever the day costs, for
       a clause that prices the hours lost (Cooperative sociali art. 41).
-    * ``refused``: the hour is not settled yet, the caller states the rate.
     """
 
     UP_TO_DAY = "up_to_day"
     EACH_HOUR = "each_hour"
-    REFUSED = "refused"
 
 
 class AbsentHours(BaseModel):

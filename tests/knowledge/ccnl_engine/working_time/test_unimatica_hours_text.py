@@ -20,6 +20,10 @@ Standby, art. 98 (p. 165): "un compenso specifico pari al 7% se feriale e al 10
 Impiegato of level 5 hired in 2020, September 2026: 2,065.18 + 40.29 = 2,105.47,
 an hour of 169 12.4584; the hour of the minimo 2,065.18 / 169 = 12.22.  The table
 names no base for the shifts of the sector: the hour of the month too.
+
+The firm outside the bilateral funds pays 25.00 more a month, "che incide su tutti
+gli istituti retributivi di legge e contrattuali [...] escluso il TFR" (art. 7,
+p. 21): an hour of (2,105.47 + 25.00) / 169 = 12.6063, four of overtime 66.06.
 """
 
 from __future__ import annotations
@@ -60,7 +64,12 @@ _TIMES = SeparateWorkTime
 _FUNDS = frozenset({"enfea_salute", "bilateralita_confapi"})
 
 
-def _run(*events: WorkEvent, hours: int = 39, month: int = 9) -> PeriodResult:
+def _run(
+    *events: WorkEvent,
+    hours: int = 39,
+    month: int = 9,
+    funds: frozenset[str] = _FUNDS,
+) -> PeriodResult:
     return run(
         month,
         *events,
@@ -70,12 +79,28 @@ def _run(*events: WorkEvent, hours: int = 39, month: int = 9) -> PeriodResult:
         week=(hours, 39),
         category=IMPIEGATO,
         roles=frozenset(),
-        funds=_FUNDS,
+        funds=funds,
     )
 
 
 def _paid(result: PeriodResult) -> Decimal:
     return sum((i.amount for i in result.pay_items if "evt" in i.item_id), Decimal(0))
+
+
+@pytest.mark.parametrize(
+    ("funds", "amount"),
+    [
+        pytest.param(_FUNDS, "65.28", id="in-the-funds"),
+        pytest.param(frozenset({"enfea_salute"}), "66.06", id="firm-out"),
+    ],
+)
+def test_the_element_of_the_firm_out_of_the_funds_is_in_the_hour(
+    funds: frozenset[str], amount: str
+) -> None:
+    """Four hours at 31%."""
+    event = OvertimeEvent(_DAY, Decimal(4), kind=OvertimeKind.WEEKDAY)
+
+    assert _paid(_run(event, funds=funds)) == Decimal(amount)
 
 
 def _tfr(result: PeriodResult) -> Decimal:

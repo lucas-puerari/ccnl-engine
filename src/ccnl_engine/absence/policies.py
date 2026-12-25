@@ -48,7 +48,7 @@ from ccnl_engine.absence.hour.rules import (
     mean_share,
     over_an_even_day,
 )
-from ccnl_engine.absence.models import DailyDivisorMethod, HoursMethod
+from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.unit.rules import DAILY_DIVISORS, absent_units
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
@@ -152,16 +152,11 @@ def applied_rules(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceRules | str
     Returns:
         The verified rule.  For an absence of hours under a rule that is not,
         the same rule by the hour: its hours need the hourly quota alone, and
-        its day stays out.  The reason when the rule cannot be applied, or the
-        file refuses the hours.
+        its day stays out.  The reason when the rule cannot be applied.
     """
     rules = stated_rules(terms)
     verified = verified_rules(terms, event.event_date)
-    if rules is None or event.working_days is not None:
-        return verified
-    if rules.hours is not None and rules.hours.method is HoursMethod.REFUSED:
-        return f"the CCNL ({terms.ruleset}) hour of absence is not settled"
-    if not isinstance(verified, str):
+    if rules is None or event.working_days is not None or not isinstance(verified, str):
         return verified
     week = terms.full_time_weekly_hours
     if week is None:

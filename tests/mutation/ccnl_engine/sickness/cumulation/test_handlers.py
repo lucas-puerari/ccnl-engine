@@ -137,6 +137,7 @@ def _ccnl_terms(
         hospital_excluded_from_counts=exclude,
         convalescence_max_days=convalescence,
         pay_count=object() if pay_count else None,
+        extra_months_within_comporto=False,
     )
     rules = SimpleNamespace(
         ccnl=SimpleNamespace(
