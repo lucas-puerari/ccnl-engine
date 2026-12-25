@@ -20,11 +20,12 @@ from ccnl_engine.employment.category.models import (
 )
 from ccnl_engine.employment.fact.inputs import WeeklyHours
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.inputs import SeniorityPromotion
+from ccnl_engine.seniority.promotion.rules import moved, trail_of, with_promotion
 from ccnl_engine.validators import reject, require_instances, require_str
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.inputs import Employment
+    from ccnl_engine.seniority.promotion.rules import LevelTrail
 
 __all__ = ["EmploymentChange", "timeline"]
 
@@ -93,24 +94,28 @@ class EmploymentChange:
 
         A change of level records it on the seniority as its last
         promotion (:class:`~ccnl_engine.seniority.inputs.SeniorityPromotion`),
-        for a CCNL that reprices the earlier increments at the next one.
+        for a CCNL that reprices the earlier increments at the next one; the
+        return to the level that promotion left takes it away.
 
         Returns:
             A copy of ``employment``, validated again: weekly hours above
             the full-time hours raise ``InvalidInputError``.
         """
-        seniority = employment.seniority
         level = self.level_code or employment.level_code
-        if seniority is not None and level != employment.level_code:
-            promotion = SeniorityPromotion(self.effective_on, employment.level_code)
-            seniority = replace(seniority, promotion=promotion)
+        trail = moved(_trail(employment), level, self.effective_on)
         return replace(
             employment,
             level_code=level,
             weekly_hours=self.weekly_hours or employment.weekly_hours,
             category=self.category or employment.category,
-            seniority=seniority,
+            seniority=with_promotion(employment.seniority, trail),
         )
+
+
+def _trail(employment: Employment) -> LevelTrail:
+    seniority = employment.seniority
+    promotion = None if seniority is None else seniority.promotion
+    return trail_of(employment.level_code, promotion)
 
 
 def timeline(
@@ -143,10 +148,13 @@ def timeline(
     in_force: list[tuple[date, Employment]] = []
     current = employment
     previous: date | None = None
+    trail = _trail(employment)
     for i, change in enumerate(validated):
         _check_date(change, previous, current, year, f"{path}[{i}]")
         previous = change.effective_on
+        trail = moved(trail, change.level_code or current.level_code, previous)
         current = change.applied_to(current)
+        current = replace(current, seniority=with_promotion(current.seniority, trail))
         in_force.append((change.effective_on, current))
     return tuple(in_force)
 

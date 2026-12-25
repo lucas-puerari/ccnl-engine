@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
@@ -136,22 +136,65 @@ def test_a_leave_out_of_the_run(leave: PublicLeave) -> None:
     assert error.value.feature == leave.value
 
 
-@pytest.mark.parametrize(
-    "kind", [InsuredPermitKind.MEDICAL, InsuredPermitKind.MARRIAGE]
+def _fifteen_days(extra: int = 0) -> DisabilityPermitEvent:
+    """Return a marriage leave from 25 February 2026.
+
+    Returns:
+        The leave: 1-11 March, nine payable days, are of the run.
+    """
+    first = date(2026, 2, 25)
+    days = tuple(first + timedelta(days=n) for n in range(15 + extra))
+    return DisabilityPermitEvent(days, kind=InsuredPermitKind.MARRIAGE)
+
+
+_MEDICAL = DisabilityPermitEvent(
+    (), hours=(LeaveHours(_MONDAY, Decimal("1.5")),), kind=InsuredPermitKind.MEDICAL
 )
-def test_the_permits_of_another_law(kind: InsuredPermitKind) -> None:
-    """The clause on L. 104/1992 does not pay the others."""
-    hours = (LeaveHours(_MONDAY, Decimal(3)),)
-    medical = kind is InsuredPermitKind.MEDICAL
-    event = DisabilityPermitEvent(
-        () if medical else WEEK, hours=hours if medical else (), kind=kind
-    )
+_OTHER_LAWS = {
+    PublicLeave.MARRIAGE: (_fifteen_days(), {"max_days": 15}),
+    PublicLeave.MEDICAL: (_MEDICAL, {}),
+}
 
-    found = posted(
-        run_handler(handle_public_permit, event, clause(PublicLeave.DISABILITY_PERMITS))
-    )
 
-    assert found.issues == [("public_leave_clause_unread", "disability_permits")]
+@pytest.mark.parametrize(
+    ("leave", "lines"),
+    [
+        # Nine days of each element: 718.82 + 30.39 + 7.19 + 26.63 + 12.51, at 80%.
+        (PublicLeave.MARRIAGE, (("795.54", "9"), ("636.43", "11"))),
+        # 14.7321 x 1.5 = 22.10.
+        (PublicLeave.MEDICAL, (("22.10", "1.5"), ("17.68", "0"))),
+    ],
+    ids=["marriage", "medical"],
+)
+def test_the_permits_of_another_law_have_their_own_clause(
+    leave: PublicLeave, lines: tuple[tuple[str, str], ...]
+) -> None:
+    """That on L. 104/1992 does not pay them, theirs does."""
+    event, limit = _OTHER_LAWS[leave]
+    rule = clause(leave, share=_PARTIAL, **limit)
+    whole = clause(PublicLeave.DISABILITY_PERMITS)
+
+    paid = posted(run_handler(handle_public_permit, event, whole, rule))
+    unread = posted(run_handler(handle_public_permit, event, whole))
+
+    assert paid.lines == [("abs", *lines[0]), ("own", *lines[1])]
+    assert paid.issues == []
+    assert unread.lines == []
+    assert unread.issues == [("public_leave_clause_unread", "disability_permits")]
+
+
+def test_a_marriage_leave_longer_than_its_clause() -> None:
+    """The sixteenth calendar day is refused, in the name of the field."""
+    rule = clause(PublicLeave.MARRIAGE, max_days=15)
+
+    with pytest.raises(InvalidInputError) as error:
+        run_handler(handle_public_permit, _fifteen_days(1), rule)
+
+    assert str(error.value) == (
+        "DisabilityPermitEvent.days: a marriage leave is of 15 consecutive days"
+    )
+    assert error.value.field == "DisabilityPermitEvent.days"
+    assert error.value.feature == "disability_permits"
 
 
 @pytest.mark.parametrize(
@@ -163,7 +206,11 @@ def test_the_permits_of_another_law(kind: InsuredPermitKind) -> None:
     ids=["permits", "violence"],
 )
 def test_hours_whose_pay_is_not_known(leave: PublicLeave, code: str) -> None:
-    """Paid whole they need no value; paid in part they block the run."""
+    """Paid whole they have a notice; paid in part they block the run.
+
+    The decision states the two days, 176.79, and the three hours without an
+    amount; the hour of February is of its run.
+    """
     handler, event = _LEAVES[leave]
     ctx = no_hourly_base()
 
@@ -171,9 +218,30 @@ def test_hours_whose_pay_is_not_known(leave: PublicLeave, code: str) -> None:
     part = posted(run_handler(handler, event, clause(leave, share=_PARTIAL), ctx=ctx))
 
     assert whole.lines == [("abs", "176.79", "5"), ("own", "176.79", "2")]
-    assert whole.issues == []
+    assert whole.issues == [("public_leave_hours_paid_whole", leave.value)]
+    assert whole.decision == (
+        leave.value,
+        "public_leave_hours_paid_whole",
+        PAID_BY_CLAUSE,
+        "None",
+    )
+    assert whole.inputs == {
+        "first_day": "2026-03-02",
+        "last_day": "2026-03-09",
+        "deduction": "176.79",
+        "paid": "176.79",
+        "figurative_pay": "0",
+        "hours_not_priced": "3",
+    }
     assert part.lines == [("abs", "176.79", "2"), ("own", "141.43", "2")]
     assert part.issues == [(code, leave.value)]
+    assert part.decision == (
+        leave.value,
+        "public_leave_hours_unpriced",
+        PAID_BY_CLAUSE,
+        "None",
+    )
+    assert part.inputs == {**whole.inputs, "paid": "141.43"}
 
 
 @pytest.mark.parametrize(
