@@ -2,7 +2,7 @@
 
 The four weeks of ferie of the law mature in any sickness; a CCNL may stop what it
 adds to them, and its permits, past the comporto
-(:class:`~ccnl_engine.sickness.comporto.leave.LeavePastComporto`).
+(:class:`~ccnl_engine.sickness.comporto.leave.models.LeavePastComporto`).
 """
 
 from __future__ import annotations

@@ -2,7 +2,7 @@
 
 A CCNL may accrue them "nei limiti del periodo di conservazione del posto"
 (lavoro domestico art. 39 c. 3, ``SicknessCumulation.extra_months_within_comporto``):
-the days past the comporto (:mod:`~ccnl_engine.sickness.cumulation.past`) accrue
+the days past the comporto (:mod:`~ccnl_engine.sickness.cumulation.past.rules`) accrue
 nothing, nor do the days a certified disability adds to it.
 """
 
