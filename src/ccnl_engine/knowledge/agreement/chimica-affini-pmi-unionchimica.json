@@ -1673,6 +1673,46 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2026-02-23",
+        "tables_from": "2026-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "chimica-affini-pmi-unionchimica-src-25943682",
+            "title": "chimica-affini-pmi-unionchimica: accordo-2026-02-23.pdf",
+            "kind": "associazione",
+            "url": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
+            "sha256": "25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1"
+          },
+          "page": "18",
+          "section": "Tabelle retributive — Chimica - Concia e Settori accorpati, Minimi al 31/12/2025 + incrementi per data (somma cumulata, non totale stampato)",
+          "quote": "01/01/2026 | 61,00 € (livello D)"
+        },
+        "minimum_before": {
+          "A": "1648.62",
+          "B": "1781.99",
+          "C": "1977.77",
+          "D": "2206.00",
+          "E": "2380.54",
+          "F": "2636.01",
+          "G": "2900.66",
+          "H": "3093.29"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "chimica-affini-pmi-unionchimica-src-25943682",
+            "title": "chimica-affini-pmi-unionchimica: accordo-2026-02-23.pdf",
+            "kind": "associazione",
+            "url": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
+            "sha256": "25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1"
+          },
+          "page": "18",
+          "section": "Tabelle retributive — Chimica - Concia e Settori accorpati, Minimi al 31/12/2025 + incrementi per data (somma cumulata, non totale stampato)",
+          "quote": "Minimi al 31/12/2025, 01/01/2026; A 1.648,62 €, 42,07 €; B 1.781,99 €, 48,44 €; C 1.977,77 €, 55,58 €; D 2.206,00 €, 61,00 €; E 2.380,54 €, 63,49 €; F 2.636,01 €, 67,05 €; G 2.900,66 €, 72,92 €; H 3.093,29 €, 75,22 €"
+        }
+      }
     ]
   },
   "levels": [
@@ -4111,7 +4151,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "b2b8616711d01b92f939d63a5c14c8ea72e2726760fea2128b891d83db38c0fb",
+    "source_hash": "18554ee3eccfd29ce340cf64771ee948080d8d29f6f3282defb3bf27fd8d5fa3",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
