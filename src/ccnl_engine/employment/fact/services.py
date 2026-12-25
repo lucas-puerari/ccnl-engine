@@ -55,7 +55,7 @@ from ccnl_engine.employment.fact.province import province_issues
 from ccnl_engine.employment.fact.reflection.services import reflected_issues
 from ccnl_engine.employment.fact.roles import (
     ROLES_FACT,
-    pieceworker_issue,
+    piecework_issues,
     roles_issue,
     uncommon_role_issue,
 )
@@ -273,7 +273,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         roles_issue(ctx),
         uncommon_role_issue(ctx),
         *passage_issues(ctx),
-        pieceworker_issue(ctx),
+        *piecework_issues(ctx),
         *presence_issues(ctx),
         provincial_issue(ctx),
         premium_issue(ctx),

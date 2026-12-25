@@ -738,6 +738,74 @@
           "Art. 70 (p. 58, page image) divides by 26 a pay of two items, the paga base conglobata and the increments. The quota of an absence took the base of the overtime premiums, the paga base alone: the increments are now in.",
           "Level 3 with increments, one day in March 2026: 73.39 before, 77.59 now."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-ortofrutticoli-agrumari-quas-first-year",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What QuAS charges in the year a quadro is enrolled: the regulations of 2026 and 2025 on the page images (art. 3 and the tables), the guide for the firms of November 2026 (pp. 13, 17, 19, 22), the FAQ of the fund and the article of the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds[quas]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2025/10/0_Nomenclatore2025_autocopertinato_v3.pdf",
+            "sha256": "f5d38d4833092541f78451f39b48b040428103de47b5e374abff2106d9339182"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/11/Miniguida_Aziende_V3.pdf",
+            "sha256": "94bd94469183e0e87fc37bf245bb1178008160949b548e5b924fd525eca85841"
+          }
+        ],
+        "findings": [
+          "The worker's yearly 56.00 is due whole in the year of the enrolment, not a twelfth a month: a quadro hired on 10 March 2026 bore 46.70 and bears 56.00, all in the payslip of March.",
+          "The employer's share follows the table of the regulation, by months left with the 15th as the last day: hired on 10 March 2026, 10 months, 325.00, charged in March; hired on 20 March, 9 months, 292.50, where the file charged 10.",
+          "A quadro enrolled in an earlier year is charged as before, a twelfth a month."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-ortofrutticoli-agrumari-quas-first-year-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the first year in QuAS by a separate model, on the pages alone: regulations of 2026 and 2025 with the images of the tables, guide for the firms, FAQ and the article of the agreement. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds[quas]"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-ortofrutticoli-agrumari-quas-first-year"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2025/10/0_Nomenclatore2025_autocopertinato_v3.pdf",
+            "sha256": "f5d38d4833092541f78451f39b48b040428103de47b5e374abff2106d9339182"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/11/Miniguida_Aziende_V3.pdf",
+            "sha256": "94bd94469183e0e87fc37bf245bb1178008160949b548e5b924fd525eca85841"
+          }
+        ],
+        "findings": [
+          "MATCH: the worker's share of the first year is whole, 56.00, and the firm's is divided by the table: 10 months, 325.00, for 10 March, 9 for 20 March, 11 for 16 January, none from 16 December. It read the same rule in the regulation of 2025.",
+          "MATCH: nothing more and nothing back for who leaves in the year; part-timers, fixed terms and the trial period owe the same; a passage to quadro counts from its own day; the first employer of the year pays the year and a second one owes and withholds nothing.",
+          "MATCH: art. 30 (printed p. 43): no amount, silent on the first year; it joins QuAS 'come previsto dall'art. 2 del Regolamento della Cassa'.",
+          "NOT SETTLED for it: the payslip of the withholding. No text names it; it is sure only that the whole 56.00 is of the worker and that the firm pays it at once. The payslip of the enrolment stays a declared reading.",
+          "DIFFERENT, only on the cost of the firm: for a quadro enrolled in an earlier year whom a new firm hires on 15 June 2026 it prefers the whole 390.00 to the 228.00 of the table, on the words 'primo anno di iscrizione a QuAS', and calls the texts ambiguous. Kept on the table, as the guide counts every enrolment begun during the year (p. 19).",
+          "OPEN: a quadro of an earlier year who leaves in March still owes the fund the whole 56.00; no text says who bears the part not yet withheld. The run withholds a twelfth a month, as before."
+        ]
       }
     ]
   },
@@ -1160,6 +1228,7 @@
         },
         "employee_deductible": true,
         "solidarity_rate": "0.1",
+        "first_year_whole_from": "2025-01-01",
         "provenance": {
           "status": "derived",
           "location": {
@@ -1174,7 +1243,7 @@
             "section": "Art. 3 Contributi (H341 Ortofrutticoli)",
             "quote": "Dal 1° gennaio 2026, gli importi sono i seguenti: • H011 - Ccnl Terziario, Distribuzione e Servizi • H008 - Ccnl DMO • HV17 - Vigilanza Privata • T09M SALUTE • H077 SPORT • H341 ORTOFRUTTICOLI • H201 IMPORT/EXPORT FIORI € 446,00 (di cui € 56,00 a carico del Quadro e € 390,00 a carico dell’Azienda)."
           },
-          "transformation": "Quadri: 390 a year from the employer and 56 from the worker from 2026; 370 and 56 in 2025 (Regolamento 2025 art. 3, PDF p. 2, https://www.quas.it/wp-content/uploads/2026/01/Regolamento2025.pdf, sha256 941941de6d04a0b36c3e082ba61de05067b932bc634874b64b980f6285d95463: H341 pays the H011 contribution); 2024 takes the H011 amount of 350, which no QuAS text read states for H341. Charged a twelfth a month; the one-off fee of 340 at a first enrolment is not modelled. The CCNL (art. 30, PDF p. 23, https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf, sha256 0264d1857a1f61cf0ff2e4028e78cb6e7d5c74ca133b765acef993dd2edfa38e) joins QuAS from 1 January 2004.",
+          "transformation": "Quadri: 390 a year from the employer and 56 from the worker from 2026; 370 and 56 in 2025 (Regolamento 2025 art. 3, PDF p. 2, https://www.quas.it/wp-content/uploads/2026/01/Regolamento2025.pdf, sha256 941941de6d04a0b36c3e082ba61de05067b932bc634874b64b980f6285d95463: H341 pays the H011 contribution); 2024 takes the H011 amount of 350, which no QuAS text read states for H341. Charged a twelfth a month after the year of the enrolment; the one-off fee of 340 at a first enrolment is not modelled. The CCNL (art. 30, PDF p. 23, https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf, sha256 0264d1857a1f61cf0ff2e4028e78cb6e7d5c74ca133b765acef993dd2edfa38e) joins QuAS from 1 January 2004. Year of the enrolment (first_year_whole_from). QuAS regulation 2026, art. 3 (printed p. 8, PDF p. 2, https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf, sha256 8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d): 'Limitatamente al primo anno di iscrizione a QuAS, il contributo annuale deve essere versato interamente per la parte di competenza del Quadro (€ 56,00), mentre è frazionabile quella a carico dell'Azienda (€ 390,00) come descritto nella tabella in calce'. The table (printed p. 13) counts the months from the one of the appointment up to its 15th day and from the next one after it: 12 months 390.00, 11 months 357.00, 10 months 325.00, 4 months 130.00, none from 16 December, the quadro always 56.00. The regulation of 2025 has the same rule (p. 8, table p. 12); those before it were not read, so the rule starts on 1 January 2025. The agreement joins the fund 'come previsto dall'art. 2 del Regolamento della Cassa' (art. 30) and sets no amount of its own; the regulation names H341. Charged in the month of the hiring, or of the passage to quadro stated in SeniorityFact.promotion: the worker's 56.00 whole and the months left of the employer's share, by exact twelfths (the table rounds them to the euro, by 0.67 at most); nothing in the other months of that year, a twelfth a month from the 1 January after it. DECLARED READING: no text names the payslip of the withholding; the firm pays the year in one sum within 30 days of the communication of the enrolment, itself due within 30 days of the hiring, or by the 16th of the month after it (artt. 2.4 and 3.1), so the share is withheld in the payslip of the enrolment. In the other reading the same 56.00 is spread over the payslips left in the year. The year is not given back when the employment ends (art. 3.1; operating guide of November 2026, p. 17: 'non frazionabile né rimborsabile'), and the first employer of the year pays it (guide, p. 22: 'a carico del primo datore di lavoro presso cui i Quadri hanno prestato attività lavorativa nell'anno'): a later one owes nothing (Employment.funds_paid_this_year). DECLARED READING: for a quadro enrolled in an earlier year whom a new firm hires during the year the months are counted too, as the guide has it for every 'iscrizioni che decorrono in corso d'anno' (p. 19). In the other reading the table is only for the first year in QuAS ever and the new firm owes the whole 390.00; the 56.00 of the worker do not change. LIMIT: a quadro enrolled in an earlier year who leaves during the year is charged a twelfth for each month worked, while the fund is owed the whole year.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-11-15T00:00:00",
@@ -3120,7 +3189,7 @@
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "d4bcf36fc9f4971a6d452eff2fd9151c7b4f637ebf9572c31c7c1da9433b7b09",
+    "source_hash": "db3d438c08e637c14f4ec460013ed14994057d5b82bb3661f20ba0ec3558abcc",
     "source_type": "contracting_party"
   },
   "work_rules": {

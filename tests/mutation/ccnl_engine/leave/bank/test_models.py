@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.leave.bank.models import OvertimeBank
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from ccnl_engine.working_time.event_kinds import OvertimeKind
 
 _CLAUSE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
 
@@ -56,3 +59,19 @@ def test_the_pay_of_december_is_of_hours_carried() -> None:
     """Hours paid within their year have no 31 December behind them."""
     with pytest.raises(ValidationError, match="hours carried into the next year"):
         OvertimeBank(bucket=LeaveBucket.BANCA_ORE, year_end=_CLAUSE, year_end_pay=True)
+
+
+def test_a_banked_hour_is_never_less_than_an_hour() -> None:
+    """One hour or more; a smaller share is refused."""
+    whole = OvertimeBank.model_validate({
+        "bucket": LeaveBucket.ROL,
+        "hours_credited": {OvertimeKind.WEEKDAY: 1},
+    })
+
+    assert whole.hours_credited == {OvertimeKind.WEEKDAY: Decimal(1)}
+    assert OvertimeBank(bucket=LeaveBucket.ROL).hours_credited == {}
+    with pytest.raises(ValidationError, match="hours_credited"):
+        OvertimeBank.model_validate({
+            "bucket": LeaveBucket.ROL,
+            "hours_credited": {OvertimeKind.WEEKDAY: "0.99"},
+        })

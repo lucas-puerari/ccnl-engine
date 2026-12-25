@@ -9,9 +9,14 @@ from typing import TYPE_CHECKING, cast
 
 from ccnl_engine.absence.insured.hours.inputs import LeaveHours
 from ccnl_engine.absence.insured.hours.rules import hours_pay
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
+
+_REASON = "no hourly divisor"
 
 
 def _cash(codes: dict[str, Decimal]) -> SimpleNamespace:
@@ -21,7 +26,7 @@ def _cash(codes: dict[str, Decimal]) -> SimpleNamespace:
 
 
 def test_each_hour_asks_the_base_of_its_day_for_its_capability() -> None:
-    """3 + 2.5 hours at 12.00 within the span; the hour after it is left out.
+    """3 + 2.5 hours at 12.00 within the span; those around it are left out.
 
     The hour of the global pay, 15.00, holds 3.00 of benefits in kind.
     """
@@ -33,6 +38,7 @@ def test_each_hour_asks_the_base_of_its_day_for_its_capability() -> None:
 
     hourly = cast("HourlyTerms", SimpleNamespace(base=base, chain=None))
     items = (
+        LeaveHours(date(2026, 2, 27), Decimal(1)),
         LeaveHours(date(2026, 3, 2), Decimal(3)),
         LeaveHours(date(2026, 3, 3), Decimal("2.5")),
         LeaveHours(date(2026, 4, 1), Decimal(1)),
@@ -44,3 +50,50 @@ def test_each_hour_asks_the_base_of_its_day_for_its_capability() -> None:
         (date(2026, 3, 2), "the hourly base of LeaveHours.hours", "nursing_rest"),
         (date(2026, 3, 3), "the hourly base of LeaveHours.hours", "nursing_rest"),
     ]
+
+
+def test_a_whole_hour_asks_the_base_of_every_monthly_element() -> None:
+    """The leave of a public employer: no element left out, 3 hours at 12.00."""
+    asked: list[tuple[object, ...]] = []
+
+    def base(*args: object, **named: object) -> SimpleNamespace:
+        asked.append((*args, named))
+        return SimpleNamespace(rate=Decimal(15), without=_cash)
+
+    hourly = cast("HourlyTerms", SimpleNamespace(base=base, chain=None))
+    day = date(2026, 3, 2)
+    items = (LeaveHours(day, Decimal(3)),)
+
+    paid = hours_pay(items, (day, day), hourly, "nursing_rest", "code", whole=True)
+
+    assert paid == Decimal(36)
+    assert asked == [
+        (
+            day,
+            "the hourly base of LeaveHours.hours",
+            "nursing_rest",
+            HourlyBaseMethod.GROSS_INCL_ALLOWANCES,
+            {"excluded": ()},
+        )
+    ]
+
+
+def test_a_base_that_cannot_be_derived_is_an_incomplete_issue() -> None:
+    """The issue has the code and the capability of the leave, and the reason."""
+
+    def base(*_: object) -> SimpleNamespace:
+        raise MissingRuleError(_REASON, as_of=date(2026, 3, 2))
+
+    hourly = cast("HourlyTerms", SimpleNamespace(base=base, chain=None))
+    day = date(2026, 3, 2)
+    items = (LeaveHours(day, Decimal(3)),)
+
+    found = hours_pay(items, (day, day), hourly, "nursing_rest", "code")
+
+    assert found == CalculationIssue(
+        code="code",
+        message=f"the hours post nothing: {_REASON}",
+        status=CalculationStatus.INCOMPLETE,
+        capability="nursing_rest",
+        cause=IssueCause.RULE,
+    )

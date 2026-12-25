@@ -28,6 +28,7 @@ from ccnl_engine.territorial.element.rules import (
     in_force,
     shared,
 )
+from ccnl_engine.territorial.percentage.rules import with_counted_allowances
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
@@ -156,7 +157,7 @@ def with_territorial_elements(
         for lv in ccnl.levels
     }
     return TerritorialOutcome(
-        _with(ccnl, allowances, daily, funds),
+        _with(with_counted_allowances(ccnl, table), allowances, daily, funds),
         table=table.description,
         unpriced=unpriced,
     )

@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 import calendar
-from datetime import date
+from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
+from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.apprenticeship.progress.rules import request_half
 from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
+from ccnl_engine.extra_month.injury.rules import late_injury_days
 from ccnl_engine.leave.accrual.abolished.rules import festivities_served
 from ccnl_engine.leave.accrual.absence.services import month_absences
 from ccnl_engine.leave.accrual.models import AccrualFacts
@@ -62,6 +64,12 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
     suspended = frozenset(
         day for event in absences if event.suspends_accrual for day in event.days
     ).union(unaccrued_days(request.events, ctx.contract.ccnl), idle)
+    parental = frozenset(
+        event.started_on + timedelta(days=n)
+        for event in request.events
+        if isinstance(event, ParentalLeaveEvent)
+        for n in range((event.ended_on - event.started_on).days + 1)
+    )
     month, period = request.period_id, request.employment_period
     week = request.full_time_weekly_hours
     known = all(e.suspends_accrual is not None for e in absences)
@@ -76,6 +84,18 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         service=month_service(month.year, month.month, period, suspended, known=known),
         employment=month_service(month.year, month.month, period, idle, known=True),
         unpaid_share=unpaid.share,
+        parental_share=month_absences(ctx, suspended | parental).share,
+        # Commercio art. 193: past day 180 of an injury the permits stop too.
+        # Only the buckets with ``unpaid_days_unserved`` read the paid days.
+        paid=month_service(
+            month.year,
+            month.month,
+            period,
+            unpaid.whole
+            | suspended
+            | late_injury_days(request.events, ctx.contract.ccnl, request.seniority),
+            known=True,
+        ),
         festivities=festivities_served(competence, period, unpaid.whole | suspended),
         headcount=request.employer.headcount.value,
         hired_on=None if period is None else period.started_on,

@@ -25,6 +25,9 @@ class TrainingExtension(BaseModel):
         levels: The levels it applies to.
         categories: The categories it applies to (Tessile PMI art. 12: at
             the second level the impiegati alone); empty for any.
+        roles: The roles of the worker (``Employment.roles``) it applies to,
+            one of them (Informatica PMI art. 74: a training "certificato");
+            empty for any.  It comes before the extension of every worker.
         more_than_hours: The hours of training it needs more than (0 for
             any training; CED: up to 16 hours, then beyond 16).
         up_to_months: The longest service in months it covers, inclusive;
@@ -40,19 +43,27 @@ class TrainingExtension(BaseModel):
 
     levels: tuple[str, ...] = Field(min_length=1)
     categories: tuple[WorkerCategory, ...] = ()
+    roles: tuple[str, ...] = ()
     more_than_hours: Decimal = Field(default=Decimal(0), ge=0)
     up_to_months: int | None = Field(default=None, ge=0)
     months: int = Field(default=0, ge=0)
     days: int = Field(default=0, ge=0)
     acts_from: date | None = None
 
-    def concerns(self, level: str, category: WorkerCategory | None) -> bool:
-        """Return whether it is for ``level`` and ``category``.
+    def concerns(
+        self,
+        level: str,
+        category: WorkerCategory | None,
+        roles: frozenset[str] = frozenset(),
+    ) -> bool:
+        """Return whether it is for ``level``, ``category`` and ``roles``.
 
         Returns:
-            ``True`` for one of its levels and, where it names categories,
-            one of them (an unknown category is none of them).
+            ``True`` for one of its levels and, where it names categories or
+            roles, one of them (an unknown one is none of them).
         """
-        return level in self.levels and (
-            not self.categories or category in self.categories
+        return (
+            level in self.levels
+            and (not self.categories or category in self.categories)
+            and (not self.roles or not roles.isdisjoint(self.roles))
         )

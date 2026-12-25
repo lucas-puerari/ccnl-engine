@@ -164,6 +164,7 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "EmployerProfile.second_level_rates": absence_is_fact(
         "none agreed: the CCNL bands price the work, or the event states it"
     ),
+    "EmployerProfile.platform_presented_on": absence_is_fact("no platform presented"),
     "EmployerProfile.sickness_window_counting": absence_is_fact("each illness"),
     "SecondLevelElement.valid_until": absence_is_fact("in force, no end"),
     "SecondLevelElement.levels": absence_is_fact("every level"),
@@ -211,9 +212,7 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "without a net headcount growth, which the employer states"
     ),
     "ContributionExemption.territorial": absence_is_fact("the national cap and code"),
-    "Employment.mothers_exemption": absence_is_fact(
-        "the worker states no exemption of her IVS share"
-    ),
+    "Employment.mothers_exemption": absence_is_fact("no exemption of the IVS share"),
     "Employment.type_b_disadvantaged": absence_is_fact(
         "not a disadvantaged worker of a type-B social cooperative"
     ),

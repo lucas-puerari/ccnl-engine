@@ -70,6 +70,9 @@ class SeniorityIncrements(BaseModel):
     (BCC artt. 101, 113: 12 instead of 8).
     ``frozen_cohort`` names the staff whose old increments keep an amount only
     the payslip shows (Terme art. 36, in service on 31 December 1979).
+    ``apprentice_counted_from`` starts the service of the apprentices on a day:
+    the months of training before it mature none (Pulizia artigianato art. 58
+    point 7-bis: "decorre da pari data"; art. 39: "esclusi gli apprendisti").
     ``apprentice_level_amount`` pays an apprentice the amounts of the level
     he is classified at (Autoscuole: "nelle misure previste dal livello di
     appartenenza") instead of ``apprentice_amount``;
@@ -107,6 +110,7 @@ class SeniorityIncrements(BaseModel):
     maximum_count_by_level: Mapping[str, int] = Field(default_factory=dict)
     apprentice_amount: TimeSeries | None = None
     apprentice_cohort: ApprenticeCohort | None = None
+    apprentice_counted_from: date | None = None
     excluded_categories: tuple[WorkerCategory, ...] = Field(default=())
     excluded_from_extra_months: tuple[ExtraMonthKind, ...] = Field(default=())
     amount_by_level_by_category: Mapping[WorkerCategory, Mapping[str, TimeSeries]] = (

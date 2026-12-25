@@ -20,6 +20,7 @@ from ccnl_engine.termination.notice.protection.rules import (
     probation_role_unknown,
 )
 from ccnl_engine.termination.notice.service.rules import service_band
+from ccnl_engine.termination.notice.training.rules import by_role
 from ccnl_engine.termination.notice.workdays import period_of
 from ccnl_engine.types import present
 
@@ -65,7 +66,7 @@ def _unstated(
 ) -> EventEffect | None:
     """Return the issue of a notice the run cannot select a band of, or ``None``.
 
-    The role is asked when a band of the level for ``cause`` is for roles;
+    The role is asked when the notice of the level for ``cause`` is by role;
     the weekly hours when some band is for some hours; the category when
     every band open to the worker is for some; the training hours on a
     resignation the training of the level lengthens; the term of a
@@ -110,12 +111,7 @@ def _unstated(
             "weekly_hours",
         ),
         (
-            terms.roles is None
-            and any(
-                terms.level in b.levels and cause in b.causes
-                for b in rules.bands
-                if b.roles
-            ),
+            terms.roles is None and by_role(rules, terms, cause),
             "notice_roles_unknown",
             (
                 "the CCNL sets the notice of the level by the role of the worker "

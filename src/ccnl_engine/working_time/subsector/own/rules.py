@@ -82,6 +82,8 @@ def own_work_rules(
         "standby_rules": rules.standby_rules,
         "crew_cover": rules.crew_cover,
         "monthly_extra_months": rules.monthly_extra_months,
+        "commission_pay": rules.commission_pay,
+        "commission_guarantee": rules.commission_guarantee,
         "absence_rules": absence,
         "leave_rules": leave,
     }

@@ -133,6 +133,7 @@ def test_a_ccnl_without_time_supplements_has_no_bank(missing: str) -> None:
             work_pattern=None,
             weekly_hours=None,
             full_time_weekly_hours=None,
+            full_time_week_days=None,
             contract_type=_SEASONAL,
         ),
     )

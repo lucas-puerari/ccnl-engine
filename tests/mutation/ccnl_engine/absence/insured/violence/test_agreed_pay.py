@@ -49,13 +49,18 @@ def _pay(
         (_NONE, _ONE, "0.8", "15.5077"),
         (_HALF, _HALF, "0.8", "17.4462"),
         (_NONE, _ONE, "1", "19.3846"),
+        (_NONE, _ONE, "0", "0"),
+        (_HALF, _HALF, "0", "9.6923"),
     ],
-    ids=["inps", "ccnl", "split", "ccnl-whole"],
+    ids=["inps", "ccnl", "split", "ccnl-whole", "no-accrual", "split-no-accrual"],
 )
 def test_a_whole_day_is_a_26th(
     inps: Decimal, employer: Decimal, rate: str, paid: str
 ) -> None:
-    """504 / 26 = 19.3846, whole when INPS pays the day, at the CCNL rate else."""
+    """504 / 26 = 19.3846, whole when INPS pays the day, at the CCNL rate else.
+
+    In the TFR the days that accrue nothing count at a rate of zero.
+    """
     share = DayShare(_MONDAY, False, inps, employer)
 
     assert _pay((share,), rate=Decimal(rate)) == Decimal(paid)

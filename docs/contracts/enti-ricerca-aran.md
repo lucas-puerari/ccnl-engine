@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-07-01 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-10 | claude-opus-5-5 (ai) | Perseo Sirio public employee notional allocations versus run amounts | corrected | The pre-2001 optant's 28.94% TFR share and applicable 1.5% TFS-base increment are notional accounting outside payroll, not cash fund contributions or extra run costs; the ordinary TFR base remains posted. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 25 of the CCNL of 21 February 2002, cc. 4 and 6 (PDF p. 87): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the 13th: the rateo rests on the civil code. The amount does not change. |
 | 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.<br>Silent on the indemnity in the TFR base: out of it, as the file has it by default. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Leaves the administration pays itself: CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 132 c. 2 (congedi dei genitori); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 132 c. 2 (congedi dei genitori); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 132 c. 3 (congedi dei genitori); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 132 c. 4 (congedi dei genitori); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 17 c. 3 (congedi per le donne vittime di violenza); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 129 c. 1 (permessi previsti da particolari disposizioni di legge). | corrected | The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted. |
 
 ## Salary table
 

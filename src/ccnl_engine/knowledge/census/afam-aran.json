@@ -131,11 +131,14 @@
         "section": "Art. 150(4)"
       },
       "discriminant": "thirty_days_each_age_year",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (child sickness age-year entitlement missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "child_sickness_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add age-year-specific 30-day child sickness leave and its pay eligibility; add a collected AFAM test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[afam-aran-child-sickness]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[afam-aran]"
+      ],
+      "remediation": "Recheck Art. 150 c. 4 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 181)."
     },
     {
       "id": "disability_leave_admin_3_days_or_18_hours",
@@ -146,11 +149,14 @@
         "section": "Art. 169"
       },
       "discriminant": "admin_3_days_or_18_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (disability permit bank missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "disability_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add AFAM admin disability 3 days/18 hours election and hourly accounting; add a collected AFAM test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[afam-aran-law-104]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[afam-aran-law-104-by-the-hour]"
+      ],
+      "remediation": "Recheck Art. 169 c. 1 (permessi previsti da particolari disposizioni di legge), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 200)."
     },
     {
       "id": "disciplinary_fine_afam_teacher_four_hours",
@@ -238,11 +244,14 @@
         "section": "Art. 150(2)"
       },
       "discriminant": "full_fixed_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.absence_rules (maternity pay exception missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Daily unpaid-absence divisor is not maternity full fixed pay: implement maternity/paternity eligibility and full fixed pay, with collected AFAM test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[afam-aran-maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[afam-aran-paternity]"
+      ],
+      "remediation": "Recheck Art. 150 c. 2 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 181)."
     },
     {
       "id": "medical_visit_leave_admin_2018_hourly_daily",
@@ -373,11 +382,14 @@
         "section": "Art. 150(3)"
       },
       "discriminant": "first_thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.absence_rules (parental first-30-day pay missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Generic daily deduction/parental hourly rule is not first-30-day shared parental full-pay entitlement; implement and collect AFAM test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[afam-aran-parental]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[afam-aran]"
+      ],
+      "remediation": "Recheck Art. 150 c. 3 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 181)."
     },
     {
       "id": "part_time_proportional_pay_and_leave",
@@ -690,11 +702,14 @@
         "section": "Art. 17(1),(3)-(5),(9)"
       },
       "discriminant": "maternity_equivalent",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (violence leave missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement protected violence leave at maternity-equivalent pay with 13th/holiday accrual and certification/eligibility; collect AFAM test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[afam-aran-violence]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[afam-aran]"
+      ],
+      "remediation": "Recheck Art. 17 c. 3 (congedi per le donne vittime di violenza), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 28)."
     },
     {
       "id": "work_injury_full_salary_until_recovery",

@@ -149,7 +149,11 @@ def month_method(
 
 
 def deduction_limit(
-    pay: Decimal, quota: Decimal, left: Decimal | int, month: int, out: int = 0
+    pay: Decimal,
+    quota: Decimal,
+    left: Decimal | int,
+    month: Decimal | int,
+    out: Decimal | int = 0,
 ) -> Decimal:
     """Return the most the absences of a month deduct.
 
@@ -171,17 +175,20 @@ def deduction_limit(
     return min(pay, max(pay - left * quota, half * quota))
 
 
-def paid_quotas(left: Decimal | int, *, per_day: bool) -> Decimal | int:
+def paid_quotas(
+    left: Decimal | int, *, per_day: bool, one: Decimal | int = 1
+) -> Decimal | int:
     """Return how many daily quotas the absences of a month leave at least.
 
     Args:
         left: Payable days no absence covers.
         per_day: Whether a clause deducts one quota for each day of absence.
+        one: The quota left under the clause, in days of ``left``.
 
     Returns:
-        ``left``; one under the clause, none without a day left.
+        ``left``; ``one`` under the clause, none without a day left.
     """
-    return min(left, 1) if per_day else left
+    return min(left, one) if per_day else left
 
 
 def shares(total: Decimal, weights: tuple[Decimal, ...]) -> tuple[Decimal, ...]:

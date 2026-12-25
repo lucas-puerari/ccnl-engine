@@ -259,6 +259,7 @@ def _field(annotation: str, value: object) -> object:
         "Decimal": lambda v: Decimal(str(v)),
         "int": int,
         "bool": bool,
+        "str": str,
         "OvertimeKind": OvertimeKind,
         "StandbyKind": StandbyKind,
         "PeriodId": lambda v: PeriodId(year=int(v[:4]), month=int(v[5:7])),
@@ -312,6 +313,7 @@ def _request(inputs: dict[str, Any]) -> PeriodInput:
         employment=_employment(inputs),
         employer=EmployerProfile(
             headcount=Headcount(int(inputs["headcount"])),
+            subsector=inputs.get("subsector"),
             inail_rate=(
                 None
                 if "inail_rate" not in inputs
@@ -359,6 +361,7 @@ _EVERY_INPUT: dict[str, Any] = {
     "year": 2026,
     "month": 12,
     "headcount": 20,
+    "subsector": "imprese_viaggi_turismo",
     "inail_rate": "12.50",
     "contract_type": "fixed_term",
     "category": "impiegato",

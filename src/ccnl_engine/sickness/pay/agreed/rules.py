@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.day.condition import day_conditions
 from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.owed.rules import owed_treatment, share_kept
+from ccnl_engine.sickness.owed.rules import kept_share, owed_treatment
 from ccnl_engine.variable_pay.piecework.average.policies import profit_between
 
 if TYPE_CHECKING:
@@ -78,7 +78,7 @@ def _beyond_rate(
         # The rate of a waiting day already carries the share a missed check leaves.
         return rate
     day = rules.treatment(episode, terms.history)(index, first)
-    return day.rate * share_kept(episode, rules, index, first)
+    return day.rate * kept_share(episode, rules.ccnl.owed, index, first)
 
 
 def treatment_pay(

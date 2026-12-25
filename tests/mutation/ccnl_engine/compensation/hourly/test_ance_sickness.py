@@ -91,23 +91,26 @@ def _sick(first: date, last: date) -> dict[str, Decimal]:
 
 
 def test_a_sick_month_pays_art_26_with_the_its() -> None:
-    """The ITS paid by the hour joins the hourly base of the sick pay."""
+    """The ITS paid by the hour joins the hourly base of the sick pay.
+
+    The 18.5% is on 160 hours at 12.981214, the mensa and the EDR in: 384.24.
+    """
     items = _sick(date(2026, 1, 1), date(2026, 1, 31))
 
     assert items["crnz"] == Decimal("175.22")
     assert items["intg"] == Decimal("542.47")
-    assert items["cassa_edile_sickness0"] == Decimal("382.48")
+    assert items["cassa_edile_sickness0"] == Decimal("384.24")
     assert "riposi_annui_sickness0" not in items
 
 
 def test_a_short_illness_pays_the_riposi_of_its_carenza() -> None:
-    """Monday 12 to Wednesday 14 January: 24 hours at 12.921503, 310.12.
+    """Monday 12 to Wednesday 14 January: 24 hours at 12.981214, 311.55.
 
-    4.95% = 15.35 in cash, 18.5% = 57.37 earned; no coefficient on the
+    4.95% = 15.42 in cash, 18.5% = 57.64 earned; no coefficient on the
     waiting days of an illness of at most 6 days.
     """
     items = _sick(date(2026, 1, 12), date(2026, 1, 14))
 
-    assert items["riposi_annui_sickness0"] == Decimal("15.35")
-    assert items["cassa_edile_sickness0"] == Decimal("57.37")
+    assert items["riposi_annui_sickness0"] == Decimal("15.42")
+    assert items["cassa_edile_sickness0"] == Decimal("57.64")
     assert items.get("crnz", Decimal(0)) == Decimal(0)
