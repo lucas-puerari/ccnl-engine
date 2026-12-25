@@ -174,7 +174,7 @@ employment dates and never from the runs already closed:
   (`WorkRules.regular_shift_premiums`; Informatica Unimatica, arts. 114 and 115),
   the caller states their monthly average in `PeriodFacts.shift_premium_average`:
   it is in the tredicesima and its ratei, in the sickness, injury and maternity and
-  the TFR of those days, in the notice, in a holiday on a Sunday and in the leave
+  the TFR of those days and of a paternity leave, in the notice, in a holiday on a Sunday and in the leave
   left at the end. Unstated for a worker on shifts, a run that pays one of these
   reports a `missing_fact` blocker `shift_premium_average_unknown`;
 - when the employment ends before an extra month's payment month, the ratei

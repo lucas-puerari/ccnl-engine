@@ -306,15 +306,15 @@ of `Employment` decide where it goes and how the fund grows.
 
 ### Variable pay of the days away
 
-In a sickness, an injury, a maternity or a compulsory paternity leave the base
-holds "l'equivalente della retribuzione a cui il lavoratore avrebbe avuto
-diritto in caso di normale svolgimento del rapporto di lavoro" (art. 2120 c. 3
-c.c.; D.Lgs. 151/2001 art. 29 for the paternity). The fixed pay of the days
-stays in it, and the run adds their share of the average commissions
-(`CommissionFacts.twelve_month_average`), of the average shift premiums
-(`PeriodFacts.shift_premium_average`) and of the part of an agreed diaria that is pay
-(`PeriodFacts.agreed_diaria_average`), by the units deducted over the divisor of the
-CCNL, and the [average piecework](work-rules-sickness.md#piecework-of-the-days-away).
+In a sickness, an injury, a maternity or a compulsory paternity leave the base holds
+"l'equivalente della retribuzione a cui il lavoratore avrebbe avuto diritto in caso di
+normale svolgimento del rapporto di lavoro" (art. 2120 c. 3 c.c.; D.Lgs. 151/2001 art.
+29 for the paternity). The fixed pay of the days stays in it, and the run adds their
+share of the average commissions (`CommissionFacts.twelve_month_average`), of the
+average shift premiums (`PeriodFacts.shift_premium_average`) and of the part of an
+agreed diaria that is pay (`PeriodFacts.agreed_diaria_average`), by the units deducted
+over the divisor of the CCNL, and the [average
+piecework](work-rules-sickness.md#piecework-of-the-days-away).
 
 | Absence | Average in the TFR base | Why |
 | --- | --- | --- |
@@ -324,17 +324,16 @@ CCNL, and the [average piecework](work-rules-sickness.md#piecework-of-the-days-a
 | Compulsory paternity leave | yes | "Il trattamento economico e normativo è determinato ai sensi dell'articolo 22, commi da 2 a 7, e dell'articolo 23" (D.Lgs. 151/2001 art. 29 c. 1) |
 | Gender-violence leave | yes | its own law (D.Lgs. 80/2015 art. 24 c. 4) |
 | Parental leave, unpaid absence, unpaid leave asked after the comporto (Commercio art. 196) | no | no cause of art. 2110 c.c., or an "aspettativa non retribuita"; the fixed pay is out too |
-| Permits of L. 104/1992 | no | no cause of art. 2110 c.c.; the fixed pay stays in |
-| Recall to arms | no | the CCNL names the "normale retribuzione" (Commercio art. 182) |
+| Permits of L. 104/1992, recall to arms | no | no cause of art. 2110 c.c.: the permits keep the fixed pay in, the recall is of the "normale retribuzione" (Commercio art. 182) |
 
 The monthly minimum of a worker paid by commission (`work_rules.commission_guarantee`)
 counts the average commissions of the days away as paid, but not on a day whose pay
 holds none: a waiting day or a day past the comporto nobody pays, a day the insurer
 alone pays on the fixed pay of the run (no `inps_base`, `maternity_base_pay` or
-`paternity_base_pay`). A day paid at 75% or 60%
-counts whole. The TFR base holds the average of every day of a suspension, so there all
-of them reduce the minimum: the part paid for the days left out is the allowance
-`commission_guarantee_absence`, outside the TFR.
+`paternity_base_pay`). A day paid at 75% or 60% counts whole. The TFR base holds the
+average of every day of a suspension, so there all of them reduce the minimum: the part
+paid for the days left out is the allowance `commission_guarantee_absence`, outside the
+TFR.
 
 ### Fondo Tesoreria
 

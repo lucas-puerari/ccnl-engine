@@ -41,9 +41,11 @@ from ccnl_engine import (
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import (
+    GenderViolenceLeaveEvent,
     MaternityLeaveEvent,
     NightShiftEvent,
     NoticeIndemnityEvent,
+    PaternityLeaveEvent,
     ShiftWorkEvent,
     SicknessEpisode,
     WorkInjuryEvent,
@@ -192,29 +194,47 @@ def test_an_absence_is_paid_on_the_average(
     assert ivs - Decimal(more) / 200 - Decimal("0.02") <= tfr <= ivs
 
 
+_WEEK = tuple(date(2026, 3, day) for day in range(2, 7))
+#: Five working days away, and whether they are paid on the average.
+FIVE_DAYS = (
+    pytest.param(
+        SicknessEpisode(
+            "ill",
+            _WEEK[0],
+            _WEEK[4],
+            hospital_stays=(),
+            serious_illness=False,
+            excluded_comporto_days=(),
+        ),
+        "60.00",
+        id="sickness",
+    ),
+    pytest.param(WorkInjuryEvent(date(2026, 3, 1), _WEEK[4]), "60.00", id="injury"),
+    pytest.param(MaternityLeaveEvent(_WEEK[0], _WEEK[4]), "60.00", id="maternity"),
+    pytest.param(PaternityLeaveEvent(_WEEK), "0", id="paternity"),
+    pytest.param(GenderViolenceLeaveEvent(_WEEK), "60.00", id="violence"),
+)
+
+
 @pytest.mark.parametrize("category", [IMPIEGATO, OPERAIO])
-def test_the_days_away_enter_the_tfr_base_once(category: WorkerCategory) -> None:
+@pytest.mark.parametrize(("away", "paid"), FIVE_DAYS)
+def test_the_days_away_enter_the_tfr_base_once(
+    away: WorkEvent, paid: str, category: WorkerCategory
+) -> None:
     """260 a month, from Monday 2 to Friday 6 March: 5 x 7.8 of 169 hours, 60.00.
 
     The part of the month the days take off, and what the run pays for them: 120.00
     would be the same days added by two paths, 50.00 a day of 1/26 the pay is not of.
+    INPS alone pays the paternity, on the pay of the month before.
     """
-    ill = SicknessEpisode(
-        "ill",
-        _FIRST,
-        date(2026, 3, 6),
-        hospital_stays=(),
-        serious_illness=False,
-        excluded_comporto_days=(),
-    )
 
     def month(average: str) -> tuple[Decimal, Decimal]:
-        found = _run(_MARCH, Decimal(average), ill, category=category)
+        found = _run(_MARCH, Decimal(average), away, category=category)
         (decision,) = (d for d in found.decisions if d.capability == "tfr")
         return Decimal(str(decision.inputs["base"])), found.period_gross
 
     assert month("260")[0] - month("0")[0] == Decimal("60.00")
-    assert month("260")[1] - month("0")[1] == Decimal("60.00")
+    assert month("260")[1] - month("0")[1] == Decimal(paid)
 
 
 @pytest.mark.parametrize(
@@ -289,7 +309,11 @@ def test_a_worker_on_shifts_states_the_average(
     assert _UNKNOWN not in codes(Decimal(0))
 
 
-@pytest.mark.parametrize("away", AWAY, ids=["sickness", "injury", "maternity"])
+@pytest.mark.parametrize(
+    "away",
+    [*AWAY, PaternityLeaveEvent(_WEEK)],
+    ids=["sickness", "injury", "maternity", "paternity"],
+)
 def test_a_worker_on_shifts_who_is_away_states_the_average(away: WorkEvent) -> None:
     """Never a lower pay in silence: a blocker names the missing average."""
 

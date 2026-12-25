@@ -20,14 +20,13 @@ from ccnl_engine.variable_pay.shift_premium.rules import (
     thirteenth_shift_average,
     with_shift_average,
 )
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, OPERAIO
+from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO
 from tests.knowledge.ccnl_engine.variable_pay import (
     test_unimatica_shift_premiums_text as text,
 )
 
 if TYPE_CHECKING:
     from ccnl_engine.events import WorkEvent
-    from ccnl_engine.inputs import WorkerCategory
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
 _CCNL = load_ccnl("informatica-pmi-unimatica")
@@ -123,7 +122,7 @@ def test_an_absence_pays_it(away: WorkEvent, more: str) -> None:
     text.test_an_absence_is_paid_on_the_average(away, more, IMPIEGATO)
 
 
-@pytest.mark.parametrize("category", [IMPIEGATO, OPERAIO])
-def test_five_days_away_enter_the_tfr_once(category: WorkerCategory) -> None:
-    """260 a month, five days of sickness: 60.00 more in the base."""
-    text.test_the_days_away_enter_the_tfr_base_once(category)
+@pytest.mark.parametrize(("away", "paid"), text.FIVE_DAYS)
+def test_five_days_away_enter_the_tfr_once(away: WorkEvent, paid: str) -> None:
+    """260 a month: 60.00 more in the base of the five absences."""
+    text.test_the_days_away_enter_the_tfr_base_once(away, paid, IMPIEGATO)
