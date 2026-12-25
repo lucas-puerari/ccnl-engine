@@ -960,6 +960,56 @@
           "AMBIGUOUS in the text, our reading declared in each rule: the special allowance of an apprentice, whole or by the share of the period; the base of the 10% of a flexible week; a 3 Super, foreman who works with his hands but in the table of the notice of the impiegati; the notice indemnity in the TFR base; the limit on the net pay with or without the special allowance.",
           "MATCH: 11.61% for the employer of an apprentice, 3.11% and 4.61% in the first two years up to nine employees, 5.84% for the worker, the cuts of L. 388/2000 and L. 266/2005 not due; renewals signed on 27 October 2022 and 17 December 2025. NOT ASKED: the INPS rates of the other workers, which a payroll program holds equal in a row of its own (26.93% and 9.19%)."
         ]
+      },
+      {
+        "id": "2026-12-25-ai-pulizia-artigianato-confartigianato-absence-hour",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What an unpaid absence of some hours deducts, read on the page of the signed text: the price of the hour, and whether a clause stops the hours of a date at the day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          }
+        ],
+        "findings": [
+          "One hour of absence, until now refused without AbsenceEvent.hourly_rate, deducts 1/173: 8.35 at level 5 in April 2026. Eight hours of one date stop at the 1/22 of a five-day week, 65.65, not 66.79.",
+          "Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule.",
+          "A search of the OCR text of the 2022 renewal finds no clause on an absence of some hours."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-pulizia-artigianato-confartigianato-absence-hour-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the price of an hour and of a day of unpaid absence by a separate model, on the page images alone, with open questions. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-pulizia-artigianato-confartigianato-absence-hour"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          }
+        ],
+        "findings": [
+          "MATCH: the hour is the monthly pay over 173 (art. 34, p. 19): on 1,720.00 it finds 9.94 for one hour, 29.83 for three and 79.54 for eight at the hourly quota.",
+          "MATCH: the day of a five-day week is the 1/22, 78.18; six days a week have the 1/26.",
+          "MATCH: art. 56 (p. 31) lets the employer leave short leave unpaid and gives no amount; no clause it read stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading.",
+          "DIFFERS: for a part-timer on half the hours it lists two amounts for a whole day, 39.09, the 1/22 of his pay, and 19.88, his halved pay over the undivided 173 for each of four hours. The second one halves the pay twice; the engine takes the 1/22 of his pay and says that it reads his part-time as horizontal."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -6338,7 +6388,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "179a99d096f1dcebc7293dfcf6abf3943d1bfdf6ca9e82819ebf9e7f485062d3",
+    "source_hash": "224d04b44f68a98272e326410d37eb78024c3db0f14503e5beb444227c7deeaa",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -7481,6 +7531,35 @@
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
           "effective_from": "2022-11-01"
+        }
+      },
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-2014-filcams.pdf",
+              "title": "Art. 38",
+              "kind": "associazione",
+              "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+              "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+            },
+            "page": "19, 31",
+            "section": "Art. 34 - Determinazione della retribuzione oraria/giornaliera; art. 56 - Assenze, permessi",
+            "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173."
+          },
+          "transformation": "No clause prices an absence of some hours (art. 56, p. 31, lets the employer leave short leave unpaid and gives no amount): that it deducts the hour of the CCNL is our reading. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker. Level 5, five-day week, hired on 1 January 2020, 1,444.26 a month, April 2026: 8.35 for one hour, 25.04 for three, 65.65 for 8, the 1/22; 66.79 with each hour whatever the day costs, the other reading.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T02:44:00Z",
+            "effective_from": "2022-11-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T02:44:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-pulizia-artigianato-confartigianato-absence-hour"
+          }
         }
       },
       "week_days_methods": [

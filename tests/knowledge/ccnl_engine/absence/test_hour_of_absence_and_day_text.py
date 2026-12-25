@@ -22,6 +22,8 @@ and a whole day stated in hours on Wednesday 8 April:
   the definitive text of 29 July 2026): 1/173, "ai fini dei vari istituti
   contrattuali".  No clause sets a day: it is refused.  2,206.20 at level 5 and
   2,158.26 at C3.
+- Pulizia artigianato arts. 34 and 56 (pp. 19, 31): 1/173 and 1/26, or 1/22 on
+  five days.  1,304.97 and 88.17 at level 5, 1,393.14.
 """
 
 from __future__ import annotations
@@ -86,6 +88,7 @@ def _run(ccnl_id: str, level: str, *events: AbsenceEvent) -> PeriodResult:
         ("studi-professionali-confprofessioni", "3", "10.04", "30.11", "65.63"),
         ("logistica-trasporto-confetra", "3S", "11.91", "35.72", "90.93"),
         ("logistica-trasporto-confetra-viaggiante", "C3", "12.03", "36.10", "91.89"),
+        ("pulizia-artigianato-confartigianato", "5", "8.05", "24.16", "53.58"),
     ],
 )
 def test_the_hours_of_a_date_take_the_hour_up_to_the_day(
