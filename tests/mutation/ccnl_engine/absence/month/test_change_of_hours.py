@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -32,6 +33,9 @@ from ccnl_engine.period.services import (
     calculate_period,
 )
 from ccnl_engine.run.types import PeriodId
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.results import PeriodResult
 
 _CCNL = "aziende-termali-federterme"
 _HIRED = date(2026, 1, 1)
@@ -60,7 +64,26 @@ def _deducted(
     Returns:
         The sum of the absences alone, without a sickness.
     """
-    result = calculate_period(
+    result = _result(before, after, events, ccnl, opening)
+    absences = [
+        d.amount or Decimal(0) for d in result.decisions if d.capability == "absence"
+    ]
+    return -sum(absences, Decimal(0)), _NOTICE in {i.code for i in result.issues}
+
+
+def _result(
+    before: WeeklyHours,
+    after: WeeklyHours,
+    events: tuple[WorkEvent, ...],
+    ccnl: tuple[str, str],
+    opening: str | None = None,
+) -> PeriodResult:
+    """Return the run of April, the terms changing on the 16th.
+
+    Returns:
+        The result.
+    """
+    return calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(20)),
             period_id=PeriodId(2026, 4),
@@ -83,10 +106,6 @@ def _deducted(
         repo=bundled_repository(),
         resolver=bundled_policies(),
     )
-    absences = [
-        d.amount or Decimal(0) for d in result.decisions if d.capability == "absence"
-    ]
-    return -sum(absences, Decimal(0)), _NOTICE in {i.code for i in result.issues}
 
 
 @pytest.mark.parametrize(
@@ -359,3 +378,50 @@ def test_a_change_of_level_alone_keeps_the_quotas_before_it() -> None:
 
     assert one == Decimal("119.39")
     assert _deducted(_FULL, _FULL, (ten,), ccnl, "Q")[0] == Decimal("1193.92")
+
+
+@pytest.mark.parametrize(("before", "after"), [(_HALF, _FULL), (_FULL, _HALF)])
+def test_the_notice_of_the_saturday_tells_what_is_deducted(
+    before: WeeklyHours, after: WeeklyHours
+) -> None:
+    """Commercio 4, five days on each side of the change: 5 x 102.79 = 513.95.
+
+    With the two Saturdays 6 x 102.79 = 616.74, whichever side is at 40 hours.
+    """
+    weeks = (_in_days(_off(6, 10, 40), 5), _in_days(_off(20, 24, 40), 5))
+
+    result = _result(before, after, weeks, _COMMERCIO)
+
+    (message,) = (i.message for i in result.issues if "Saturdays" in i.message)
+    assert "hold 10 working days: they deduct 513.95, 12 days" in message
+    assert "would deduct 616.74, 102.79 more" in message
+    assert _deducted(before, after, weeks, _COMMERCIO)[0] == Decimal("513.95")
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "days", "expected"),
+    [
+        (_HALF, _FULL, (1, 14), "381.12"),
+        (_HALF, _FULL, (16, 29), "685.26"),
+        (_FULL, _HALF, (1, 14), "762.25"),
+        (_FULL, _HALF, (16, 29), "342.63"),
+    ],
+)
+def test_the_level_and_the_hours_change_together(
+    before: WeeklyHours, after: WeeklyHours, days: tuple[int, int], expected: str
+) -> None:
+    """Commercio from 3 to 4: ten days of 76.225 or 68.526, or ten halves."""
+    event = _in_days(_off(*days, 80), 10)
+
+    assert _deducted(before, after, (event,), _COMMERCIO, "3")[0] == Decimal(expected)
+
+
+def test_the_notice_of_a_part_timer_is_of_his_own_days() -> None:
+    """Commercio 4 at 20 hours, a week in hours or days: 5 or 6 x 34.263."""
+    result = _result(_HALF, _HALF, (_off(6, 10, 20),), _COMMERCIO)
+    in_days = _result(_HALF, _HALF, (_in_days(_off(6, 10, 20), 5),), _COMMERCIO)
+
+    for run in (result, in_days):
+        (message,) = (i.message for i in run.issues if "Saturdays" in i.message)
+        assert "hold 5 working days: they deduct 171.32, 6 days" in message
+        assert "would deduct 205.58, 34.26 more" in message

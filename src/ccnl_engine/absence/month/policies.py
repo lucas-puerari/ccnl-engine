@@ -16,6 +16,7 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Mapping
@@ -105,10 +106,19 @@ def five_day_notice(
     if not weeks:
         return {}
     first = min(weeks)
-    stated = sum(_in_days(derived[i], quotas[i]).working_days or 0 for i in weeks)
-    counted = sum(weeks.values())
-    day = quotas[first].base.monthly / DAILY_DIVISORS[DailyDivisorMethod.BY_26]
-    low, high = (min(money(n * day), limit(n - stated)) for n in (stated, counted))
+    held = {i: present(_in_days(derived[i], quotas[i]).working_days) for i in weeks}
+    stated, counted = sum(held.values()), sum(weeks.values())
+    # What a day of each deducts, at the hours of the worker on its dates.
+    day = {
+        i: quotas[i].hourly_rate * derived[i].hours / days for i, days in held.items()
+    }
+    low, high = (
+        min(
+            money(sum((n * day[i] for i, n in days.items()), Decimal(0))),
+            limit(sum(days.values()) - stated),
+        )
+        for days in (held, weeks)
+    )
     message = (
         f"the CCNL deducts a day of absence at 1/26 of the month, which counts "
         f"the days from Monday to Saturday, and the absences from "
