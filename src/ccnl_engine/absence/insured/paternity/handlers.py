@@ -18,6 +18,7 @@ from ccnl_engine.absence.insured.handlers import _INTEGRATION, _decision, _span
 from ccnl_engine.absence.insured.issue.rules import no_quota
 from ccnl_engine.absence.insured.paternity.rules import employer_split, paternity_pay
 from ccnl_engine.absence.insured.posting.services import post_lines
+from ccnl_engine.absence.payer.rules import day_cover
 
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
@@ -96,5 +97,6 @@ def _handle_paternity_leave(
         )
     ]
     effect.issues = [*base.issues, *terms.payer(PATERNITY)]
+    effect.cover = day_cover(pay)
     effect.limitations = base.limitations
     return effect

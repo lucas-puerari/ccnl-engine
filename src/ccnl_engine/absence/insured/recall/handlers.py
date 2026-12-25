@@ -32,6 +32,7 @@ from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.recall.inputs import FEATURE
 from ccnl_engine.absence.insured.recall.rules import paid_directly
 from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.pay_item.rounding.policies import money
@@ -171,5 +172,6 @@ def _handle_military_recall(
     effect.decisions = [
         _decision(FEATURE, terms, span, pay, modelled=True, advanced=not direct)
     ]
+    effect.cover = day_cover(pay)
     effect.issues = issues
     return effect

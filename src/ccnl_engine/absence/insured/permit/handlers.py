@@ -36,6 +36,7 @@ from ccnl_engine.absence.insured.permit.allowance.handlers import (
 from ccnl_engine.absence.insured.permit.inputs import InsuredPermitKind
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -97,6 +98,7 @@ def _handle_disability_permit(
     if issues:
         incomplete = CalculationStatus.INCOMPLETE
         decision = replace(decision, status=incomplete, reason_code=HOURS_UNDERIVED)
+    effect.cover = day_cover(pay)
     effect.decisions = [decision]
     effect.issues = issues
     return effect

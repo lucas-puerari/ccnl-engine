@@ -13,7 +13,7 @@ from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.event.total.handlers import EVENT_FEATURES
+from ccnl_engine.event.total.policies import EVENT_FEATURES
 
 _D = Decimal
 _ZERO = _D(0)

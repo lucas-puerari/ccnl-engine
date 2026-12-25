@@ -175,6 +175,32 @@ def _edilizia_operaio(province: str | None) -> PeriodInput:
     return replace(_january(employment), facts=facts)
 
 
+def _saturday_absence(week_days: int | None) -> PeriodInput:
+    """Build the January run of Commercio VII without pay on the 16th and 17th.
+
+    The month pays less than the INPS minimum; Friday and Saturday are one
+    day of a week of five and two of a week of six.
+
+    Returns:
+        The run with the days of the week, or without them.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="commercio-confcommercio",
+        level_code="7",
+        full_time_week_days=week_days,
+    )
+    absence = AbsenceEvent(
+        date(2026, 1, 16),
+        Decimal(16),
+        end_date=date(2026, 1, 17),
+        suspends_accrual=False,
+        no_pay_due=True,
+        working_days=2,
+    )
+    return _january(employment, events=(absence,))
+
+
 def _panificazione(province: str | None) -> PeriodInput:
     """Build the January run of a panificazione operaio of level A2.
 
@@ -1026,6 +1052,11 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
                 )
             ),
             "meal_benefit_days",
+        ),
+    ),
+    "Employment.full_time_week_days": (
+        DefaultCase(
+            _saturday_absence(5), _saturday_absence(None), "full_time_week_days"
         ),
     ),
     "Employment.work_pattern": (

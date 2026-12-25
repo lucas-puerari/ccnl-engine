@@ -320,8 +320,7 @@ The base INPS contributions are computed on has two floors (INPS circ.
   58.13 in Tabella A of allegato 1 keeps its amount (`daily_by_category`,
   with no published hourly minimum).
 
-The run that posts the monthly pay of a fully employed month without an
-unpaid absence or a sick leave raises its INPS base to that minimum
+The run that posts the monthly pay raises its INPS base to that minimum
 (`minimum_base_reason` `raised_to_minimum`); the pay itself, the gross and
 the TFR quota are unchanged, while the contributions, the 0.50% IVS taken
 from the TFR, the IRPEF taxable and the year-to-date base follow the raised
@@ -331,33 +330,87 @@ hourly contributions. Whether the EUR 51.70 Tabella A lists for the operai
 agricoli is a floor is not settled (limitation
 `inps_minimum_base_exempt_category`).
 
-The bundle cannot fix the minimum of a partly employed month, of a month
-with an absence or a sick leave (whose reduced pay circ. 6/2026 par. 1 and
-the Uniemens element `RispettoMinimale` exempt), of a run that adds pay to
-a month another run posted (an adjustment, a termination after the regular
-run) or settles the extra-month ratei at termination, of a part-time week whose hourly minimum is not
-published (only 40 and, for the Gestione pubblica, 36 hours are), of the
-Gestione pubblica (no sourced day count of a month), or of an agricultural
-level whose category is open. When the base of such a run is below the
-highest minimum its month can have (26 days, or 27 where the day count is
-not sourced, fewer days of a six-day week in a partly employed span,
-scaled to the part-time hours), its `inps_employee` and
-`inps_employer` decisions are `incomplete` with reason
-`minimum_base_undetermined` and no amount, an issue
-`inps_minimum_base_undetermined` explains it (with `fact="category"` for
-the open category), and the result is not payable. A base above that bound
-needs no day count and is final.
+### The days of a month not paid in full
+
+The minimum of the month is the daily one times the days to pay (INAIL circ.
+25/2026 p. 7). INPS counts six days for a week whatever the days worked
+(UniEmens technical document pp. 55-56) and gives no example of a month paid
+in part. Our reading, for a worker paid by the month:
+
+| Month | Days or hours of the minimum |
+|---|---|
+| Begun or ended | Its days from Monday to Saturday, at most 26 |
+| With unpaid days | 26 less one for each day, less six for a week absent on all its working days |
+| With no day to pay | None: no minimum |
+| Part time with unpaid hours | Its hours of the month less the unpaid ones |
+| With a benefit of INPS or INAIL | None: the base is the pay (`insurer_benefit_paid`, circ. 6/2026 par. 1), also with a hire or an unpaid day in the month |
+
+A sickness or a leave the employer pays alone, in whole or in part, is time
+paid. The working days are those of `Employment.work_pattern` or
+`full_time_week_days`, five from Monday when neither is stated.
+
+Some absences leave more than one possible count:
+
+- three or four days of a week of five are one day each, or their share of
+  six (1.20 each, INPS circ. 64/1998);
+- the Saturdays the `working_days` of a CCNL with 26 daily quotas count are
+  days of the week only for a worker on six days: `full_time_week_days` or
+  `work_pattern` settles it (`week_days_unknown`);
+- hours that do not say which whole days they take, and an absence the CCNL
+  pays in part, take between none and all of their days; hours stated in one
+  total on fewer dates than they take can take any day of the month.
+
+When the pay is above the minimum of every possible count, the base is the
+pay whatever the count: the run is payable and has no notice. When the counts
+give different bases the run is refused (`week_partly_absent`,
+`week_days_unknown`, `absence_in_month`) and the issue shows the base of the most and of the
+fewest days. When the only count gives a base above the pay, the base is
+raised and the notice `inps_minimum_base_days`, which does not block, states
+the days or the hours counted.
+
+The minimum also stays open, below the highest one the month can have, when:
+
+- nobody pays some days of a sickness or a leave (`days_paid_by_nobody`);
+- a part-timer is hired or leaves inside the month (`partial_month`);
+- the worker is paid by the hour (`paid_by_the_hour`);
+- the CCNL gives no rule for the pay of the month (`month_pay_unknown`);
+- the run adds pay to a month another run posted (`pay_added_to_month`);
+- the contributions of the worker on the minimum are more than the pay left
+  (`contributions_above_pay`): a stated `hourly_rate` or ferie in excess take
+  almost all of it, and the issue shows the amounts;
+- no source gives the hourly minimum of the part-time week (only 40 and, for
+  the Gestione pubblica, 36 hours are published) or the days of a month of
+  the Gestione pubblica, or the category of an agricultural level is not
+  stated.
+
+The highest minimum is that of 26 days, or 27 where the day count is not
+sourced, scaled to the part-time hours. The `inps_employee` and
+`inps_employer` decisions of a refused run are `incomplete` with reason
+`minimum_base_undetermined` and no amount, and the issue
+`inps_minimum_base_undetermined` names the reason. A base above the highest
+minimum needs no day count and is final.
+
+### The extra months and the end of the employment
 
 An extra month paid by a run of its own has no minimum
-(`minimum_base_reason` `extra_month`): its contributions are on its pay. No
-source found says for every employee whether it counts toward the minimum
-of the month it is paid in, as INPS circ. 196/1995 says for the Fondo Volo.
-The base of its run is the same in both readings, so the run is not blocked:
-it has the notice `inps_minimum_base_extra_month`. The ordinary run of that
-month has the same notice when its base was raised, with the raise that
-would not be due, in whole or in part, in the other reading (limitation
-`inps_minimum_extra_month`). The rule is the `minimum_base` block of
-the INPS rules of the year.
+(`minimum_base_reason` `extra_month`): its contributions are on its pay. The
+ratei paid with a month, by consent or at the end of the employment, the
+leave left and the notice indemnity are treated the same way: the pay of the
+month is raised by itself and they are added to it. Ferie taken in excess
+and withheld at the end are set against that pay first; what is left of them
+lowers the pay the minimum is compared with.
+
+No source found says for every employee whether that pay counts toward the
+minimum of its month, as INPS circ. 196/1995 says for the Fondo Volo. Two
+texts lean toward it for the ratei paid every month and do not settle it: the
+UniEmens technical document (pp. 46 and 54) lets `<RetribTeorica>`, brought up to the
+minimum, hold the extra months already in the monthly pay, for the
+unemployment benefits; INAIL circ. 25/2026 (p. 14) counts them in the
+contractual hourly pay of a part-timer, compared with the hourly minimum, for
+the INAIL premium. If it does, all or part of the raise is not due: the notice
+`inps_minimum_base_extra_month` states the raise and, for a run that pays
+both, the base of the other reading (limitation `inps_minimum_extra_month`).
+The rule is the `minimum_base` block of the INPS rules of the year.
 
 **API reference:** [`CalculationDecision`](../api/results.md),
 [`REGION_CODES`](surtax.md),
