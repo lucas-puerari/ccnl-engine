@@ -75,6 +75,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.violence.inputs import (
         GenderViolenceLeaveEvent,
     )
+    from ccnl_engine.absence.insured.weather.inputs import WeatherStopEvent
 
 __all__ = [
     "INJURY",
@@ -104,6 +105,7 @@ def _span(
     | DisabilityPermitEvent
     | NursingRestEvent
     | ExtraordinaryLeaveEvent
+    | WeatherStopEvent
     | WorkInjuryEvent,
     terms: InsuredTerms | None,
     feature: str,

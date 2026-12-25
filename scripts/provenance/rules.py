@@ -123,6 +123,7 @@ _NAMED_BLOCKS: Final[dict[str, _Blocks]] = {
         ("disability_permit", ("disability_permits",), False),
         ("extraordinary_leave", ("extraordinary_leave",), False),
         ("injury", ("workplace_injury",), False),
+        ("wage_guarantee", ("weather_stop",), False),
     ),
 }
 #: CCNL work rules read by every run that needs them: key and capabilities.
