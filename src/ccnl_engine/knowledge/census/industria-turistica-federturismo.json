@@ -1056,9 +1056,10 @@
         "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_an_employer_that_omits_a_fund_pays_the_worker[funds1-expected1]",
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[industria-turistica-federturismo-fontur-10-132.55]",
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[industria-turistica-federturismo-fontur-16.00]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[industria-turistica-federturismo-fontur-4.00-12.00]"
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[industria-turistica-federturismo-fontur-4.00-12.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[industria-turistica-federturismo-fontur-16.00-8.00]"
       ],
-      "remediation": "Recheck the linked tests against art. 111 (2024 text, PDF p. 26) when the text changes"
+      "remediation": "Recheck the linked tests against art. 111 (2024 text, PDF p. 26) when the text changes. DECLARED READING: by the hours of a part-timer, the clause saying nothing (D.Lgs. 81/2015 art. 7 c. 2)."
     },
     {
       "id": "healthcare_fund_quadri",

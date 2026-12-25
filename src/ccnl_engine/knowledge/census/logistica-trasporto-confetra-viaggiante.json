@@ -68,9 +68,13 @@
       "calculation": "src/ccnl_engine/fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_drivers_of_a_firm_outside_ebna"
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_drivers_of_a_firm_outside_ebna",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[logistica-trasporto-confetra-viaggiante-ebna-164.51]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[logistica-trasporto-confetra-viaggiante-ebna-30.00-15.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[logistica-trasporto-confetra-viaggiante-ebna-30.00-0]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[logistica-trasporto-confetra-viaggiante-ebna-7.50-0]"
       ],
-      "remediation": "Recheck art. 1 point 4 of the artisan section at the next renewal"
+      "remediation": "Recheck art. 1 point 4 of the artisan section at the next renewal: 30.00 a month, pay of the month, and in the 13th."
     },
     {
       "id": "base_salary_artisan_reinsertion_over_29",
@@ -106,7 +110,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_ebilog_and_its_ear[logistica-trasporto-confetra-viaggiante]"
       ],
-      "remediation": "Recheck arts. 51 and 52 at the next renewal"
+      "remediation": "Recheck arts. 51 and 52 at the next renewal. OPEN: art. 52 calls the 8.00 'elemento aggiuntivo della retribuzione' and does not say on which institutes it weighs: it is a sum apart, for twelve months."
     },
     {
       "id": "base_salary_daily_divisor",
@@ -440,9 +444,13 @@
       "calculation": "src/ccnl_engine/fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_drivers_not_enrolled_in_sanarti"
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_drivers_not_enrolled_in_sanarti",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[logistica-trasporto-confetra-viaggiante-sanarti-164.12]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[logistica-trasporto-confetra-viaggiante-sanarti-25.00-12.50]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[logistica-trasporto-confetra-viaggiante-sanarti-25.00-25.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[logistica-trasporto-confetra-viaggiante-sanarti-6.25-18.75]"
       ],
-      "remediation": "Recheck the interconfederal agreement on SAN.ARTI. at the next renewal of the section"
+      "remediation": "Recheck the interconfederal agreement on SAN.ARTI. at the next renewal of the section. DECLARED READING: pay of the month as the E.A.R. of art. 1 point 4, 'così come previsto dal presente CCNL'."
     },
     {
       "id": "base_salary_third_element_1981",

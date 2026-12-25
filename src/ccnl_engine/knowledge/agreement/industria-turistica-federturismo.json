@@ -846,6 +846,27 @@
           "The 13th and the 14th hold the two sums by the words on every institute: the sums themselves are due 'per ciascun mese di calendario' and 'per ogni mese di mancata contribuzione', twelve a year. For the EBIT the reader leaves open fourteen, as the contribution is.",
           "OPEN: the clause does not proportion the 16.00 to the hours of a part-timer, and the reader finds better grounded that they are whole. The run pays 8.00 at half time, as before this review."
         ]
+      },
+      {
+        "id": "2026-12-25-ai-industria-turistica-federturismo-element-part-time",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 16.00 of the Fontur for a part-timer: art. 111 of the agreement of 21 December 2024 (p. 26).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html",
+            "sha256": "907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696"
+          }
+        ],
+        "findings": [
+          "The note said that a part-timer has the 16.00 whole, while the run pays 8.00 at half time. The clause has no word on the part time, so the rule of the law holds, in proportion to the hours: the note is corrected, no amount changes."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -12426,17 +12447,17 @@
             "section": "Art. 118 - Assistenza sanitaria integrativa; art. 111 - Trattamento economico complessivo",
             "quote": "Al Fondo sono iscritti i lavoratori dipendenti a tempo indeterminato, compresi gli apprendisti [...] a decorrere dal 1° gennaio 2018 il contributo dovuto al fondo di assistenza sanitaria integrativa per tutti i lavoratori è pari a euro 12,00 mensili, di cui euro 10,00 a carico azienda ed euro 2,00 a carico lavoratore [...] a decorrere dal 1° gennaio 2027, il contributo dovuto al fondo di assistenza sanitaria integrativa per tutti i lavoratori è pari a curo 15,00 mensili, di cui euro 13,00 a carico azienda ed euro 2,00 a carico lavoratore [...] un elemento distinto della retribuzione pari a € 16 lordi per ciascun mese di calendario in cui avvenga tale omissione"
           },
-          "transformation": "12 euro a month, 10 of the employer and 2 of the worker; 15 from January 2027, 13 and 2. Permanent staff and apprentices of the levels below the quadri, who have the Qu.A.S. (art. 101). The first enrolment costs the employer 15 euro. In place of the contribution an employer that omits it pays the worker 16 euro a month, whole for a part-time worker too, in the extra months and in the TFR. Art. 111 (agreement of 21 December 2024, p. 26), of the 16 euro and of the 0.60%: 'I predetti importi avranno incidenza su tutti gli istituti diretti, indiretti e differiti'. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month.",
+          "transformation": "12 euro a month, 10 of the employer and 2 of the worker; 15 from January 2027, 13 and 2. Permanent staff and apprentices of the levels below the quadri, who have the Qu.A.S. (art. 101). The first enrolment costs the employer 15 euro. In place of the contribution an employer that omits it pays the worker 16 euro a month, in the extra months and in the TFR. Art. 111 (agreement of 21 December 2024, p. 26), of the 16 euro and of the 0.60%: 'I predetti importi avranno incidenza su tutti gli istituti diretti, indiretti e differiti'. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month. The clause says nothing of the part time, so the element, which is pay, is in proportion to the hours: D.Lgs. 81/2015 art. 7 c. 2. OUR READING; the other one is 16.00 whole at half time in place of 8.00.",
           "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:19:00Z",
+            "extraction_timestamp": "2026-12-25T05:55:00Z",
             "effective_from": "2025-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:19:00Z",
+            "verified_at": "2026-12-25T05:55:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-25-ai-industria-turistica-federturismo-element-in-pay"
+            "review_id": "2026-12-25-ai-industria-turistica-federturismo-element-part-time"
           }
         }
       },
@@ -14114,7 +14135,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "67a21e6d8a2adf2909cef5e89b50a176e817930b249023044c11558cdc54eb31",
+    "source_hash": "10c4a88d1903a412dcdbf22a465a272fc8b2c60a74cf52c2997c75238f23f2b0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

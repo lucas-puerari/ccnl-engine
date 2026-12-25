@@ -530,9 +530,11 @@
         "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_an_absence_without_pay[a-day]",
         "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_hour_of_a_late_start",
         "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_hour_does_not_change_with_the_week[full]",
-        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_superminimo_is_in_the_hour[element1-25.98]"
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_superminimo_is_in_the_hour[element1-25.98]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[studi-professionali-confprofessioni-cadiprof-121.32]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[studi-professionali-confprofessioni-ebipro-121.32]"
       ],
-      "remediation": "Recheck art. 137 (PDF pp. 122-123) when the text changes. DECLARED: the 43 EUR of an employer outside the bilateral system stay out of the quotas (about 0.25 EUR an hour)."
+      "remediation": "Recheck art. 137 (PDF pp. 122-123) when the text changes. The 43 EUR of an employer outside the bilateral system are in the quotas of the hour and of the day."
     },
     {
       "id": "base_salary_employer_suspension",
@@ -924,7 +926,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/test_studi_funds.py::test_an_employer_in_the_bilateral_system_pays_both_funds",
-        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_enrolment_at_cadiprof[month-after]"
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_enrolment_at_cadiprof[month-after]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[studi-professionali-confprofessioni-cadiprof-43.00-43.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[studi-professionali-confprofessioni-cadiprof-43.00-43.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[studi-professionali-confprofessioni-cadiprof-10.75-32.25]"
       ],
       "remediation": "Recheck art. 13 (PDF pp. 30-31) when the text changes."
     },

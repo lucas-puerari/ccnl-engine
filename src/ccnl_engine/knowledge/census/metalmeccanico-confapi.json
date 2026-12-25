@@ -541,7 +541,10 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_does_not_adhere_owes_the_ear_once"
+        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_does_not_adhere_owes_the_ear_once",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[metalmeccanico-confapi-ebm-150.21]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[metalmeccanico-confapi-ebm-25.00-12.50]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[metalmeccanico-confapi-ebm-6.25-0]"
       ],
       "remediation": "Recheck 25 a month for 13 months from a firm that does not adhere."
     },
@@ -558,9 +561,12 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_does_not_adhere_owes_the_ear_once"
+        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_does_not_adhere_owes_the_ear_once",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[metalmeccanico-confapi-ebm-150.21]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[metalmeccanico-confapi-ebm-25.00-12.50]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[metalmeccanico-confapi-ebm-6.25-0]"
       ],
-      "remediation": "Recheck 25 a month for 13 months, by the hours of a part time and out of the TFR."
+      "remediation": "Recheck p. 131 point 2: 25 a month, pay of the month, and in the 13th, by the hours of a part time and out of the TFR."
     },
     {
       "id": "bilateral_funds_observatory_contribution",
