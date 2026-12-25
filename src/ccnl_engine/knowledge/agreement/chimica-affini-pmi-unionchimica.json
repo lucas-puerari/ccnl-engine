@@ -63,10 +63,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T23:07:24Z",
+          "extraction_timestamp": "2026-12-25T23:12:27Z",
           "effective_from": "2009-12-17",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T23:07:24Z",
+          "verified_at": "2026-12-25T23:12:27Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-chimica-pmi-concia-piecework"
         }
@@ -1183,11 +1183,120 @@
         ],
         "findings": [
           "No pay error found. The same as the file: the minimi of the eight levels at the five dates, the increments, the percentages of the hours, nights, holidays and shifts, the part time, the ferie, the comporto of 215 and 260 working days, the bands of the sick pay, the notice by group, the travel table, the cash allowance, the perequativo, ENFEA, Fondapi and the TFR base. The line that cut the 25 euro of ENFEA for the apprentices is struck through in the renewal of 2019: the file pays them whole.",
-          "It confirms that no page prints annex 10 of the CCNL of 5 October 2006 (concia), the contingenza behind the 5% of the piecework and the amount of the element of 1983 of the levels E, F and G. The file pays none of the three as right.",
-          "OPEN, pay, level D of 2026 at 2,267.00: the perequativo of D, 149.00 a year from the table of 2017, as the signed table of 2019 has lost the row of D; the cash allowance and the indennità di funzione outside the TFR, 70.24 a year at D and 154.07 at H if they were inside; the notice indemnity inside the TFR, by art. 62 against the closed list of art. 63; the apprentice started at the lowest level the clause allows, two below; a promotion keeps the euro of the increments matured, some cents apart on the fraction.",
+          "No page it was given prints the annexes of the CCNL of 5 October 2006 (concia), the contingenza behind the 5% of the piecework and the amount of the element of 1983 of the levels E, F and G. The first two were found after, in the texts of 2006 and 1994 deposited at the CNEL, and read by a packet of their own (2026-12-26-gpt-chimica-pmi-concia-piecework). The third is still not held: the file does not pay it and says so.",
+          "OPEN, pay, level D of 2026 at 2,267.00: the perequativo of D, 149.00 a year from the table of 2017, as the signed table of 2019 has lost the row of D: an amount expired and probably too low, as a page that is not signed gives 155.00, 0.50 a month more; the cash allowance and the indennità di funzione outside the TFR, 70.24 a year at D and 154.07 at H if they were inside; the notice indemnity inside the TFR, by art. 62 against the closed list of art. 63; the apprentice started at the lowest level the clause allows, two below; a promotion keeps the euro of the increments matured, some cents apart on the fraction.",
           "OPEN, ferie and shifts: ten days left are 971.57 by the hours of the note to art. 21 and 906.80 by the 25th, and 1,036.34 for the shifts 3x7 and 2x7 on the 40 hours of art. 12 A3, where 'orario medio' may mean the hours net of the reductions; the average of the shift premiums (14%, 317.38 a month, on two day shifts and a night) in the notice and in the ferie and permits left at the end, which art. 34 does not name: the file takes the readings more favourable to the worker.",
-          "OPEN, hours: the 16% and the 10% of a part time hold their effect on the other institutes, and whether the ordinary pay of those hours enters them is not said; the 20% of a short notice in place of the 10%; the hour of a discontinuous worker over 175; a rest day of a shift worker that is a Sunday and a holiday; the higher duties paid in every assignment.",
-          "OPEN, absences: the pay of the sick, gross or net; what matures past the comporto; the day of the injury; months four and five of the violence leave, paid whole by the firm in the file (the reader prefers the firm too, and finds the amount unclear); the TFR past the comporto; the ten hours of 2026, not said to be paid; the study hours of a part-timer, not reduced."
+          "OPEN, hours: the 16% and the 10% of a part time hold their effect on the other institutes, and whether the ordinary pay of those hours enters them is not said; the 20% of a short notice in place of the 10%; the hour of a discontinuous worker over 175; a rest day of a shift worker that is a Sunday and a holiday; the higher duties paid in every assignment; the travel time beside the indemnity of a transfer, which the clause says it absorbs ('assorbe anche l'eventuale trattamento per il tempo di viaggio'), 6.48 for an hour of level D past the normal ones; when the 10% of the 32 flexible hours is paid.",
+          "OPEN, absences: the pay of the sick, gross or net; what matures past the comporto; the day of the injury; months four and five of the violence leave, paid whole by the firm in the file (the reader prefers the firm too, and finds the amount unclear); the TFR past the comporto; the ten hours of 2026, not said to be paid; the study hours of a part-timer, not reduced.",
+          "OPEN, not asked: whether the notice of a fixed-term worker who resigns is paid in lieu, and the 'o' in the condition of the perequativo (art. 32: no premium in the firm 'o' none negotiated)."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-chimica-pmi-concia-piecework",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "checked": [
+          "coverage.notes",
+          "meta.main_subsector",
+          "parameters.seniority_increments",
+          "work_rules.hire_cohorts",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_category",
+          "work_rules.piecework",
+          "work_rules.subsector_rules.concia",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.role_week"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4513",
+            "sha256": "44bfa973e8a880539a497572c3862051e76bdddd3e8421f3a4bc6bc639dc1f6b"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3730",
+            "sha256": "a97903fd39821eb2c82f6a725d5eef0a3787b82e3b586656454bd66e0a0fa139"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1746",
+            "sha256": "63c7c1dc238597552bdbe3f2acdf63f63f70e4a4b7b67bdc7b96e919d45a3b3e"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
+            "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf",
+            "sha256": "f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+            "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
+          }
+        ],
+        "scope": "The CCNL of 14 May 1994 (art. 19) and of 5 October 2006 (arts. 14, 15, 18, 30, 31, 58, 59 and annexes 7 to 12), texts deposited at the CNEL (4513 and 3730), against the text of 2009 and the renewals of 2008 (5842, 5948), 2013, 2016, 2019, 2023 and 2026.",
+        "findings": [
+          "The two texts the review of 2026-12-25 on the refused cases did not find are in the archive of the CNEL. The piecework and the discontinuous workers of the concia are computed; what that review says of them no longer holds.",
+          "The note on the concia of 2009 prints annex 10 under arts. 16, 21 and 63; in 2006 the annexes are 10, 8 and 12. The renewals after 2006 change none of them. The 12 months the renewal of 2016 adds to the bands of art. 21 are not read on annex 8.",
+          "The minimum of a month of piecework is 59.06, 65.90, 75.87 and 87.37 euro at A, B, C and D in 2026. The five increments at most are in words in art. 18 of 2006."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-chimica-pmi-concia-piecework",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "separate_model",
+        "outcome": "confirmed",
+        "checked": [
+          "coverage.notes",
+          "meta.main_subsector",
+          "parameters.seniority_increments",
+          "work_rules.hire_cohorts",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_category",
+          "work_rules.piecework",
+          "work_rules.subsector_rules.concia",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.role_week"
+        ],
+        "rechecks": [
+          "2026-12-26-ai-chimica-pmi-concia-piecework"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4513",
+            "sha256": "44bfa973e8a880539a497572c3862051e76bdddd3e8421f3a4bc6bc639dc1f6b"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3730",
+            "sha256": "a97903fd39821eb2c82f6a725d5eef0a3787b82e3b586656454bd66e0a0fa139"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1746",
+            "sha256": "63c7c1dc238597552bdbe3f2acdf63f63f70e4a4b7b67bdc7b96e919d45a3b3e"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
+            "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3"
+          }
+        ],
+        "scope": "Blind reading of 15 questions on the tanneries, the piecework, the TFR, the increments and the conto ore, by a separate model that had neither the values nor the readings of the file. It was given text alone: excerpts of the CCNL of 1994 and 2006 and pages of the scans of 2009, 2013 and 2016.",
+        "findings": [
+          "No pay error found. The same as the file: the annexes 10, 8 and 12 behind the notes; 20, 23 and 24 days for the operai of a tannery and 20, 24 and 25 for the others; 25 for who was hired in 1989; the 10% from 48 to 60 hours and from 45 to 54; the contingenza by level and the four minimums; 80%, 85% and the whole average; no piecework for an apprentice, in the premiums of art. 17 or in the TFR; no merit in the TFR of a tannery; five increments; the premiums of the conto ore paid at once.",
+          "On the bands of the ferie it prefers 10 and 18 years for a tannery, sure at a medium degree, and names 11 and 19 as the other reading. The file had the second and now has the first: the doubt goes to the worker.",
+          "OPEN: the hours past the 54th of a discontinuous worker with a week of 45, where the annex prints OMISSIS (the file has the 30% of art. 17), and whether who is hired today for 45 hours is of that group (the file says so); both amounts are in the note of the rule.",
+          "OPEN: half of the service as an operaio counts for the ferie of who becomes impiegato in a tannery (art. 9 of 2009): annex 9 of 2006 names the notice alone for that passage. In a tannery of furs the 13th of a pieceworker is on the average of twelve months (art. 33): the caller states the average."
         ]
       }
     ]
@@ -4141,7 +4250,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "bcd1fda8b1c8972ae278d42689fa1df56901d11be640ba5bd110f7db25c90d17",
+    "source_hash": "9a4700187a321ba37399a463dc028cfc548059a19d1e4dd58deb21ce5f0d3d96",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -4175,14 +4284,14 @@
               "section": "Allegato 10, Art. 30 - Disposizioni per i lavoratori addetti a mansioni discontinue o a mansioni di semplice attesa o custodia per il settore concia",
               "quote": "l'orario normale non deve superare le 48 ore settimanali per gli operai già ad orario settimanale di 60 ore e le 45 ore settimanali per quelli già ad orario settimanale di 54 ore. [...] le ore prestate oltre l'orario contrattuale degli altri lavoratori saranno compensate con quote orarie di retribuzione normale se non eccedano rispettivamente le 48 o le 45 ore, mentre saranno compensate con quote orarie maggiorate del 10% le ore comprese rispettivamente tra le 48 e le 60 settimanali o quelle tra le 45 e 54 settimanali."
             },
-            "transformation": "The text of 2009 sends the concia here by a note (note 1 of art. 16, PDF p. 136): 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl'. READING DECLARED: it prints number 10 under arts. 16, 21 and 63 alike; in the text of 2006 number 10 is the annex on the discontinuous workers, 8 the one on the ferie and 12 the one on the TFR, and art. 31 of 2006 closes with 'Per il settore concia vedi allegato 10'. Each note is read as the annex on its own subject. The renewals of 2008, 2013, 2016, 2019, 2023 and 2026 change nothing of it for the concia. Who has the limit of 48 hours is paid as in the Chimica. DECLARED READING: the two groups are those of the old weeks of 60 and 54 hours, which no request states; a tannery that hires a discontinuous worker for 45 hours or less is read as the group of 45, so the 10% begins from the 46th hour and not from the 49th: 1.05 an hour at level B in 2026, for three hours a week. The annex stops at 54 hours for them and prints OMISSIS for the rest, which is read as art. 16 of the general text: past the 54th, as past the 60th of the others, the overtime of art. 17 (30%), and so past the tenth hour of the day; the night guardians, the 13th, the ferie and the holidays too.",
+            "transformation": "The text of 2009 sends the concia here by a note (note 1 of art. 16, PDF p. 136): 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl'. READING DECLARED: it prints number 10 under arts. 16, 21 and 63 alike; in the text of 2006 number 10 is the annex on the discontinuous workers, 8 the one on the ferie and 12 the one on the TFR, and art. 31 of 2006 closes with 'Per il settore concia vedi allegato 10'. Each note is read as the annex on its own subject. The renewals of 2008, 2013, 2016, 2019, 2023 and 2026 change nothing of it for the concia. Who has the limit of 48 hours is paid as in the Chimica. DECLARED READING: the two groups are those of the old weeks of 60 and 54 hours, which no request states; a tannery that hires a discontinuous worker for 45 hours or less is read as the group of 45, so the 10% begins from the 46th hour and not from the 49th: 1.05 an hour at level B in 2026, for three hours a week. On the other reading (the group is only of who had the week of 54 hours) a new hire at level B with a week of 45 would have the 10% from the 49th hour, 3.14 euro a week less with 48 hours of work, and from the 55th to the 60th the 10% in place of the 30%, 2.09 an hour less. The annex stops at 54 hours for them and prints OMISSIS for the rest, which is a DECLARED READING as art. 16 of the general text: past the 54th, as past the 60th of the others, the overtime of art. 17 (30%), and so past the tenth hour of the day; the night guardians, the 13th, the ferie and the holidays too.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T23:07:24Z",
+              "extraction_timestamp": "2026-12-25T23:12:27Z",
               "effective_from": "2009-12-17",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T23:07:24Z",
+              "verified_at": "2026-12-25T23:12:27Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-pmi-concia-piecework"
             }
@@ -6891,10 +7000,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T23:07:24Z",
+            "extraction_timestamp": "2026-12-25T23:12:27Z",
             "effective_from": "2009-12-17",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T23:07:24Z",
+            "verified_at": "2026-12-25T23:12:27Z",
             "verification_status": "verified",
             "review_id": "2026-12-26-ai-chimica-pmi-concia-piecework"
           }
@@ -7163,10 +7272,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T23:07:24Z",
+          "extraction_timestamp": "2026-12-25T23:12:27Z",
           "effective_from": "1994-05-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T23:07:24Z",
+          "verified_at": "2026-12-25T23:12:27Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-chimica-pmi-concia-piecework"
         }
@@ -7336,10 +7445,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T23:07:24Z",
+          "extraction_timestamp": "2026-12-25T23:12:27Z",
           "effective_from": "2009-12-17",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T23:07:24Z",
+          "verified_at": "2026-12-25T23:12:27Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-chimica-pmi-concia-piecework"
         }
@@ -7355,11 +7464,11 @@
               "annual_days": "20"
             },
             {
-              "service_months_min": 132,
+              "service_months_min": 120,
               "annual_days": "24"
             },
             {
-              "service_months_min": 228,
+              "service_months_min": 216,
               "annual_days": "25"
             }
           ],
@@ -7516,14 +7625,14 @@
               "section": "Allegato 8, Art. 14 - Ferie per il settore concia",
               "quote": "2) lavoratori di cui ai Gruppi 1), 2), 3), art. 7: - fino al 10° anno compiuto di anzianità: *4 settimane -per anzianità di servizio oltre il 10° anno e fino al 18° anno compiuto: [...] *4 settimane + 4 giorni dall'1.1.97 -oltre il 18° anno di anzianità: *5 settimane"
             },
-            "transformation": "Groups 1), 2) and 3), who are no operai: 20 days, 24 past the tenth year and 25 past the eighteenth. The Chimica has 25 past the tenth: a day less in the band. The Chimica's 27 days of who was hired by 31 July 1990 are not in the annex. The text of 2009 sends the concia here by a note (note 1 of art. 21, PDF p. 149): 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl'. READING DECLARED: it prints number 10 under arts. 16, 21 and 63 alike; in the text of 2006 number 10 is the annex on the discontinuous workers, 8 the one on the ferie and 12 the one on the TFR, and art. 15 of 2006 closes with 'Per il settore concia vedi allegato 8'. Each note is read as the annex on its own subject. The renewals of 2008, 2013, 2016, 2019, 2023 and 2026 change nothing of it for the concia but the bands. Bands of 11 and 19 years: art. 21 of the renewal of 26 July 2016 (PDF p. 8) moves 'ciascuna fascia di anzianità' by 12 months from 1 January 2017, with no sector named. DECLARED READING: it is read on the annex too, which is art. 21 of the tanneries; without it the more days come a year sooner. A week is five working days (2009, p. 150). The rest of art. 21 (the count of the months, the value of a day, the permits) names no exception and stays.",
+            "transformation": "Groups 1), 2) and 3), who are no operai: 20 days, 24 past the tenth year and 25 past the eighteenth. The Chimica has 25 past the tenth: a day less in the band. The Chimica's 27 days of who was hired by 31 July 1990 are not in the annex. The text of 2009 sends the concia here by a note (note 1 of art. 21, PDF p. 149): 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl'. READING DECLARED: it prints number 10 under arts. 16, 21 and 63 alike; in the text of 2006 number 10 is the annex on the discontinuous workers, 8 the one on the ferie and 12 the one on the TFR, and art. 15 of 2006 closes with 'Per il settore concia vedi allegato 8'. Each note is read as the annex on its own subject. The renewals of 2008, 2013, 2016, 2019, 2023 and 2026 change nothing of it for the concia. DECLARED READING: the bands stay at 10 and 18 years. The renewal of 26 July 2016 (PDF p. 8, 'Art. 21 - FERIE', no sector named) moves 'ciascuna fascia di anzianità' by 12 months from 1 January 2017; the bands of the tanneries are in the annex, not in art. 21, and the doubt goes to the worker. On the other reading they would be 11 and 19 years: in the eleventh year of service 3 days less to the operai and 4 to the others, in the nineteenth 1 day less to all; a day of level D with five increments is 100.14 euro when it is paid out. A week is five working days (2009, p. 150). The rest of art. 21 (the count of the months, the value of a day, the permits) names no exception and stays.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T23:07:24Z",
-              "effective_from": "2017-01-01",
+              "extraction_timestamp": "2026-12-25T23:12:27Z",
+              "effective_from": "1997-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T23:07:24Z",
+              "verified_at": "2026-12-25T23:12:27Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-pmi-concia-piecework"
             }
@@ -7538,11 +7647,11 @@
                 "annual_days": "20"
               },
               {
-                "service_months_min": 132,
+                "service_months_min": 120,
                 "annual_days": "23"
               },
               {
-                "service_months_min": 228,
+                "service_months_min": 216,
                 "annual_days": "24"
               }
             ],
@@ -7698,14 +7807,14 @@
                 "section": "Allegato 8, Art. 14 - Ferie per il settore concia",
                 "quote": "1) lavoratori di cui al Gruppo 4), art. 7: -fino al 10° anno compiuto di anzianità: *4 settimane -per anzianità di servizio oltre il 10° anno e fino al 18° anno compiuto: [...] *4 settimane + 3 giorni dall'1.1.97 -per anzianità di servizio oltre il 18° anno: *4 settimane + 4 giorni dall'1.1.96"
               },
-              "transformation": "Group 4), the operai: 20 days, 23 past the tenth year and 24 past the eighteenth. The Chimica has 25 past the eighteenth: a day less. The text of 2009 sends the concia here by a note (note 1 of art. 21, PDF p. 149): 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl'. READING DECLARED: it prints number 10 under arts. 16, 21 and 63 alike; in the text of 2006 number 10 is the annex on the discontinuous workers, 8 the one on the ferie and 12 the one on the TFR, and art. 15 of 2006 closes with 'Per il settore concia vedi allegato 8'. Each note is read as the annex on its own subject. The renewals of 2008, 2013, 2016, 2019, 2023 and 2026 change nothing of it for the concia but the bands. Bands of 11 and 19 years: art. 21 of the renewal of 26 July 2016 (PDF p. 8) moves 'ciascuna fascia di anzianità' by 12 months from 1 January 2017, with no sector named. DECLARED READING: it is read on the annex too, which is art. 21 of the tanneries; without it the more days come a year sooner. A week is five working days (2009, p. 150). The rest of art. 21 (the count of the months, the value of a day, the permits) names no exception and stays.",
+              "transformation": "Group 4), the operai: 20 days, 23 past the tenth year and 24 past the eighteenth. The Chimica has 25 past the eighteenth: a day less. The text of 2009 sends the concia here by a note (note 1 of art. 21, PDF p. 149): 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl'. READING DECLARED: it prints number 10 under arts. 16, 21 and 63 alike; in the text of 2006 number 10 is the annex on the discontinuous workers, 8 the one on the ferie and 12 the one on the TFR, and art. 15 of 2006 closes with 'Per il settore concia vedi allegato 8'. Each note is read as the annex on its own subject. The renewals of 2008, 2013, 2016, 2019, 2023 and 2026 change nothing of it for the concia. DECLARED READING: the bands stay at 10 and 18 years. The renewal of 26 July 2016 (PDF p. 8, 'Art. 21 - FERIE', no sector named) moves 'ciascuna fascia di anzianità' by 12 months from 1 January 2017; the bands of the tanneries are in the annex, not in art. 21, and the doubt goes to the worker. On the other reading they would be 11 and 19 years: in the eleventh year of service 3 days less to the operai and 4 to the others, in the nineteenth 1 day less to all; a day of level D with five increments is 100.14 euro when it is paid out. A week is five working days (2009, p. 150). The rest of art. 21 (the count of the months, the value of a day, the permits) names no exception and stays.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-25T23:07:24Z",
-                "effective_from": "2017-01-01",
+                "extraction_timestamp": "2026-12-25T23:12:27Z",
+                "effective_from": "1997-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-25T23:07:24Z",
+                "verified_at": "2026-12-25T23:12:27Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-pmi-concia-piecework"
               }
@@ -7735,10 +7844,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T23:07:24Z",
+              "extraction_timestamp": "2026-12-25T23:12:27Z",
               "effective_from": "1994-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T23:07:24Z",
+              "verified_at": "2026-12-25T23:12:27Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-pmi-concia-piecework"
             }

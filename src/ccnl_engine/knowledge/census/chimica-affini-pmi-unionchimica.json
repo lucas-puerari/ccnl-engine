@@ -53,13 +53,17 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[operaio-11th]",
         "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[operaio-14]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[operaio-19th]",
         "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[operaio-21]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[impiegato-11th]",
         "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[impiegato-14]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[impiegato-19th]",
         "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[impiegato-21]",
         "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[impiegato-1989]"
       ],
-      "remediation": "Annex 8 of the CCNL of 5 October 2006 (CNEL deposit 3730): 20, 23 and 24 days for the operai, 20, 24 and 25 for the others. The 12 months of the renewal of 2016 are read on it too, in the note of the rule. Recheck when the text changes."
+      "remediation": "Annex 8 of the CCNL of 5 October 2006 (CNEL deposit 3730): 20, 23 and 24 days for the operai, 20, 24 and 25 for the others, past 10 and 18 years. The 12 months of the renewal of 2016 are not read on it, in the note of the rule. Recheck when the text changes."
     },
     {
       "id": "annual_leave_hours_in_week",

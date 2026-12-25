@@ -6,11 +6,11 @@ them to the CCNL of 5 October 2006 (CNEL deposit 3730).
 Annex 8, ferie.  Operai: "4 settimane + 3 giorni" past ten years, "4 settimane + 4
 giorni" past eighteen; the others "4 settimane + 4 giorni", then "5 settimane".  In days
 of a week of five: 20, 23, 24 and 20, 24, 25.  The Chimica: 20, 23, 25 and 20, 25, with
-27 for who was hired by 31 July 1990.  Each limit is 12 months later since 2017 (renewal
-of 26 July 2016, p. 8), a reading declared for the annex.
+27 for who was hired by 31 July 1990.  The renewal of 26 July 2016 (p. 8) moves the
+limits of art. 21 by 12 months from 2017; those of the annex stay, a reading declared.
 At the end of the employment, level D with five scatti of 13.94, a day is 2,336.70 x 7.5
-/ 175 = 100.1443.  September matures a twelfth of the year: of 23 days 191.94, of 24
-200.29, of 25 208.63, of 27 225.32.
+/ 175 = 100.1443.  September matures a twelfth of the year: of 20 days 166.91, of 23
+191.94, of 24 200.29, of 25 208.63, of 27 225.32.
 
 Annex 10, discontinuous workers.  "Quote orarie maggiorate del 10% le ore comprese
 rispettivamente tra le 48 e le 60 settimanali o quelle tra le 45 e 54 settimanali".
@@ -47,10 +47,22 @@ _DISCONTINUOUS = frozenset({"discontinuo"})
 @pytest.mark.parametrize(
     ("category", "hired", "tannery", "chimica"),
     [
+        pytest.param(
+            WorkerCategory.OPERAIO, 2016, "191.94", "166.91", id="operaio-11th"
+        ),
         pytest.param(WorkerCategory.OPERAIO, 2012, "191.94", "191.94", id="operaio-14"),
+        pytest.param(
+            WorkerCategory.OPERAIO, 2008, "200.29", "191.94", id="operaio-19th"
+        ),
         pytest.param(WorkerCategory.OPERAIO, 2005, "200.29", "208.63", id="operaio-21"),
         pytest.param(
+            WorkerCategory.IMPIEGATO, 2016, "200.29", "166.91", id="impiegato-11th"
+        ),
+        pytest.param(
             WorkerCategory.IMPIEGATO, 2012, "200.29", "208.63", id="impiegato-14"
+        ),
+        pytest.param(
+            WorkerCategory.IMPIEGATO, 2008, "208.63", "208.63", id="impiegato-19th"
         ),
         pytest.param(
             WorkerCategory.IMPIEGATO, 2005, "208.63", "208.63", id="impiegato-21"
