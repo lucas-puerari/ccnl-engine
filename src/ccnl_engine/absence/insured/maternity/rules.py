@@ -13,6 +13,8 @@ from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.fact.category.rules import CATEGORY_FACT
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.absence.insured.maternity_rules import MaternityRules
     from ccnl_engine.absence.insured.models import InsuredAbsenceRules
     from ccnl_engine.employment.category.models import WorkerCategory
@@ -24,14 +26,25 @@ MATERNITY_CATEGORY_UNKNOWN = "maternity_category_unknown"
 
 
 def top_up_of_category(
-    treatment: InsuredAbsenceRules | None, category: WorkerCategory | None
+    treatment: InsuredAbsenceRules | None,
+    category: WorkerCategory | None,
+    leave_from: date,
+    paid_from: date,
 ) -> tuple[MaternityRules | None, tuple[CalculationIssue, ...]]:
     """Return the maternity rules for a worker of ``category``, and what the run asks.
+
+    Args:
+        treatment: The insured absences of the CCNL.
+        category: The category of the worker, ``None`` when not known.
+        leave_from: First day of the whole leave, the top-up counts from.
+        paid_from: First day of the leave the run pays.
 
     Returns:
         The rules of ``treatment``, or a copy without the top-up of the leave
         for a category the clause leaves out and for one not known, with an
-        issue naming it.  The holiday keeps its own categories.
+        issue naming it.  The holiday keeps its own categories.  Past the
+        last day of the top-up the category no longer changes the pay, so
+        nothing is asked.
     """
     rules = None if treatment is None else treatment.maternity
     if rules is None or not rules.integration_categories:
@@ -50,7 +63,15 @@ def top_up_of_category(
             "extra_months_withheld": False,
         }
     )
-    return law, () if category is not None else (_unknown(),)
+    asked = category is None and not _past_top_up(rules, leave_from, paid_from)
+    return law, (_unknown(),) if asked else ()
+
+
+def _past_top_up(rules: MaternityRules, leave_from: date, paid_from: date) -> bool:
+    if rules.next_integration_rate is not None or rules.extra_months_withheld:
+        return False
+    last = rules.integration_end(leave_from)
+    return last is not None and paid_from > last
 
 
 def _unknown() -> CalculationIssue:

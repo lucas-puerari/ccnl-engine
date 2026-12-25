@@ -25,8 +25,8 @@ from ccnl_engine.sickness.day.rules import (
     SickDayKind,
     SickDaySegment,
     classify_days,
-    segment_units,
 )
+from ccnl_engine.sickness.day.unit.rules import segment_units
 from ccnl_engine.sickness.hospital.rules import before_reduction
 from ccnl_engine.sickness.pay.agreed.rules import treatment_pay
 from ccnl_engine.sickness.pay.daily_share import with_daily_share
@@ -231,13 +231,13 @@ def episode_pay(
         return None
     recognised = recognised_share(rules, episode)
     segments = classify_days(episode, span, terms.history, rules)
+    excluded = rules.ccnl.apprentices_excluded and terms.apprentice
     units = within_month(
-        segment_units(segments, quota),
+        segment_units(segments, quota, unpaid=excluded),
         terms.counted,
         quota.divisor,
     )
     absence = inps = integration = carenza = ratei = unpaid = _ZERO
-    excluded = rules.ccnl.apprentices_excluded and terms.apprentice
     inps_base = episode_daily_base(episode, terms)
     counted_part = episode_share(
         episode, terms, chain, inps_base, rules.ccnl.counted_indemnity

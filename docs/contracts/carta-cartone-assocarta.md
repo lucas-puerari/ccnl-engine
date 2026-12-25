@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-10 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-25 |
 | **Latest salary tranche** | 2028-09-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 11 of the 2021 text (IPSOA reproduction) by sha256, for work_rules.union_dues; the ipotesi of 10 February 2026 (CNEL 246200) checked by OCR for amendments. | corrected | The union dues of art. 11 were missing: 1% of the contractual salary each month, encoded as derived (third-party reproduction). |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the ipotesi of 10 February 2026, PDF pp. 1 and 4 (page images). | confirmed | 4 October searched on 23 December 2026: the ipotesi of 10 February 2026 (CNEL G022, 246200, PDF p. 4, sha256 6568c6df...) adds '4 ottobre' to the list of art. 43, 'per il ciclo continuo può essere sostituito con la giornata di Pasqua a livello aziendale'. It applies 'all'atto della firma definitiva', which was not found: the day stays out until then. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 21, PDF p. 35 and 36, and art. 41 of the renewal of 2026, p. 3 (page images); art. 49, p. 151 (text layer). | corrected | Overtime on a holiday was 80%, the rate of the Sunday with the rest on another day: 55%.<br>Overtime on that Sunday was 30%: 80%.<br>Overtime on a holiday at night had no rate and was refused: 55%.<br>30% by day and 55% at night match.<br>Not modelled: the minimum of three and four hours of the overtime apart from the normal time. |
+| 2026-12-25 | claude-opus-5-6 (ai) | The sick days that count for the comporto and the pay: art. 70 of the signed renewal of 2021, p. 42, and the article of the impiegati of the printed text, p. 88 (page images). | corrected | The hospital stays, the therapies and the absences over a month (90 days at most) counted like the others: now out of both counts.<br>The absences of up to 3 days counted once: now twice from the fifth.<br>The half pay of the second six months topped up INPS: it is owed on the days INPS does not pay.<br>The sha256 of the renewal of 2021 in the review of 31 October 2026 was not that of the decoded PDF: corrected. |
 
 ## Salary table
 

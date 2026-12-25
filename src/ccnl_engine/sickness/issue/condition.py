@@ -15,13 +15,20 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.sickness.term.rules import SicknessTerms
 
-__all__ = ["PROBATION_EXTENSION", "PROBATION_UNKNOWN", "condition_issues"]
+__all__ = [
+    "PROBATION_EXTENSION",
+    "PROBATION_UNKNOWN",
+    "SERVICE_UNKNOWN",
+    "condition_issues",
+]
 
 CAPABILITY = "sickness"
 #: The CCNL pays after the probation and its end is not stated.
 PROBATION_UNKNOWN = "sickness_probation_unknown"
 #: The probation is over unless an absence the run does not know extended it.
 PROBATION_EXTENSION = "sickness_probation_extension_unknown"
+#: The CCNL pays after some months of service and the hire is not stated.
+SERVICE_UNKNOWN = "sickness_service_unknown"
 #: Days on which the CCNL pays nothing, whatever the facts.
 _NO_CCNL_PAY = frozenset({SickDayKind.BEYOND_COMPORTO, SickDayKind.FIXED_TERM_LIMIT})
 
@@ -36,7 +43,8 @@ def condition_issues(
         pay of a day within the comporto: the hospital stays of a CCNL that
         pays them apart, unless the probation covers the episode; the end of
         the probation of a CCNL that pays after it, when the CCNL pays the
-        episode something and the probation can still last.
+        episode something and the probation can still last; the hire, for one
+        that pays after some months of service.
     """
     rules = terms.rules
     open_days = [s for s in segments if s.kind not in _NO_CCNL_PAY]
@@ -62,6 +70,20 @@ def condition_issues(
             )
         )
     paid = any(s.worker_rate > s.inps_rate for s in open_days)
+    entitlement = rules.ccnl.entitlement
+    months = None if entitlement is None else entitlement.service_months
+    if months is not None and paid and rules.worker.hired_on is None:
+        issues.append(
+            CalculationIssue(
+                SERVICE_UNKNOWN,
+                f"{name}: the CCNL pays the sickness after {months} months of "
+                "service; state the hire (EmploymentPeriod.started_on), the "
+                "treatment is paid meanwhile",
+                CalculationStatus.PROVISIONAL,
+                capability=CAPABILITY,
+                cause=IssueCause.CONDITION,
+            )
+        )
     if (
         rules.ccnl.after_probation
         and rules.worker.probation_until is None

@@ -191,5 +191,5 @@ def sick_days(
         twice added once more.
     """
     spans = (e.within(first, last) for e in episodes)
-    doubled = doubled_window_days(cumulation.short_doubled, episodes, first, last)
+    doubled = doubled_window_days(cumulation.short_doubled, episodes, first, last, days)
     return sum(days(*span) for span in spans if span is not None) + doubled

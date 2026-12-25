@@ -42,7 +42,6 @@ from ccnl_engine.pay_item.services import (
     _treatment_from_resolution,
 )
 from ccnl_engine.sickness.carenza_adjustment import carenza_adjustment
-from ccnl_engine.sickness.cure.rules import cure_terms
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.holiday.category.rules import holiday_category_issue
 from ccnl_engine.sickness.holiday.rules import legacy_section_issue
@@ -53,6 +52,7 @@ from ccnl_engine.sickness.issue.handlers import (
     episode_limitations,
 )
 from ccnl_engine.sickness.issue.rules import therapy_path
+from ccnl_engine.sickness.notice.rules import episode_terms
 from ccnl_engine.sickness.owed.rules import kept_share
 from ccnl_engine.sickness.pay.guarantee.rules import within_wage_guarantee
 from ccnl_engine.sickness.pay.handlers import (
@@ -231,7 +231,7 @@ def _handle_sickness_episode(
         The items, entries, base deltas, decision and issues, and the episode
         cut at its last day in the month, to record, but a cycle of thermal cures.
     """
-    terms = cure_terms(ctx.sickness, event)
+    terms = episode_terms(ctx.sickness, event)
     span = _span(event, terms)
     paid = with_short_deduction(episode_pay(event, span, terms), event, span, terms)
     pay = within_wage_guarantee(paid, event, terms)

@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.apprenticeship.dual.settlement import ratei_apprentice
 from ccnl_engine.compensation.change.rules import MonthSegment, blended
 from ccnl_engine.compensation.change.stretch.models import MonthChains
+from ccnl_engine.compensation.duties.rules import terms_day, with_duties
 from ccnl_engine.compensation.element.services import _resolve_chain
 from ccnl_engine.compensation.entry.step.rules import step_started_on
 from ccnl_engine.compensation.seasonal.rules import with_seasonal_supplement
@@ -18,12 +19,14 @@ from ccnl_engine.pension_fund.conversion.services import (
     kept_seniority_months,
     seniority_conversion,
 )
+from ccnl_engine.run.models import RunKind
 from ccnl_engine.seniority.age.rules import months_from_age
 from ccnl_engine.seniority.credit import credited_increment_months
 from ccnl_engine.seniority.freeze.rules import (
     months_in_cohort,
     months_without_freeze,
 )
+from ccnl_engine.seniority.promotion.rules import before_promotion
 from ccnl_engine.seniority.services import seniority_months_at
 from ccnl_engine.working_time.flat_pay.rules import job_shared
 
@@ -175,17 +178,14 @@ def with_change(
 ) -> MonthChains:
     """Return the chain and the full-time chain of a month split by a promotion.
 
-    The level before is priced with the seniority before the promotion.
+    The level before is priced with the seniority before the promotion, the
+    earlier one still in force.
 
     Returns:
         Each chain shared between the level before and the level of the run,
         with the chain of each level.
     """
-    seniority = request.seniority
-    before = replace(
-        request,
-        seniority=None if seniority is None else replace(seniority, promotion=None),
-    )
+    before = replace(request, seniority=before_promotion(request.seniority))
     old = replace(contract, level=contract.ccnl.level_by_code(change.from_level))
     old_chain, _ = base_chain(before, old, worker_category)
     old_full, _ = base_chain(before, old, worker_category, part_time=False)
@@ -228,6 +228,8 @@ def ratei_chain(
     chain, settlements = chains
     if settlements and request.month_segments:
         chain = base_chain(request, contract, worker_category)[0]
+        closing = terms_day(request, RunKind.REGULAR)
+        chain = with_duties(chain, request, contract.ccnl, closing)
     ccnl_id = contract.ccnl.meta.ccnl_id
     apprentice = ratei_apprentice(request.contract_type, settlements, ccnl_id)
     if apprentice is None:

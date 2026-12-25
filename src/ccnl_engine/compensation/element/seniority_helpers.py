@@ -58,13 +58,13 @@ def _cohort_rules(ccnl: CCNL, hired_on: date | None) -> CCNL:
     return ccnl.model_copy(update={"parameters": parameters})
 
 
-def _reprices_on_promotion(ccnl: CCNL) -> bool:
+def _reprices_on_promotion(ccnl: CCNL, category: WorkerCategory | None) -> bool:
     """Return whether the CCNL keeps the matured increments on a promotion.
 
     Returns:
         ``True`` when its seniority rules reprice them only at the next
-        increment or keep them at the amounts of the level of origin; a
-        CCNL without the clause reprices them at once.
+        increment or keep them at the amounts of the level of origin for
+        ``category``; a CCNL without the clause reprices them at once.
     """
     rule = ccnl.parameters.seniority_increments.on_promotion
-    return rule is not None and (rule.at_next_increment or rule.kept_fixed)
+    return rule is not None and rule.keeps_matured(category)

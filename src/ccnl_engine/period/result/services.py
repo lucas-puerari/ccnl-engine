@@ -54,7 +54,7 @@ from ccnl_engine.period.payslip.services import check_net_covered, run_facts
 from ccnl_engine.period.result.rules import employer_cost
 from ccnl_engine.period.results import PeriodResult
 from ccnl_engine.reconciliation.validators import check_period
-from ccnl_engine.seniority.services import run_seniority
+from ccnl_engine.seniority.promotion.services import seniority_issues
 from ccnl_engine.severance.advance.rules import advances_of_run
 from ccnl_engine.severance.revaluation.services import tfr_revaluation_issues
 from ccnl_engine.termination.notice.deferral.rules import notice_spans
@@ -167,7 +167,7 @@ def _input_issues(
         category_rate_issue(
             ctx.contract.year_rules, ctx.request.contract_type, ctx.worker_category
         ),
-        run_seniority(ctx).issue(),
+        *seniority_issues(ctx),
         *fact_issues(ctx),
         pension_fund_issue(ctx),
         deferral_issue(ctx),

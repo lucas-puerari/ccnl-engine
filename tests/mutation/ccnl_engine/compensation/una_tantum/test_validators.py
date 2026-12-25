@@ -13,9 +13,17 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.una_tantum.validators import una_tantum_hire_issue
+from ccnl_engine.compensation.una_tantum.validators import (
+    una_tantum_hire_issue,
+    una_tantum_issues,
+)
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, PriorYearTaxFacts
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    Permanent,
+    PriorYearTaxFacts,
+    TerminationCause,
+)
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.run.types import PeriodId
 
@@ -98,3 +106,34 @@ def test_no_notice_for_a_clause_that_settles_it() -> None:
         EmploymentPeriod(date(2025, 1, 1)), _FIAIP, "IV", date(2025, 9, 27)
     )
     assert una_tantum_hire_issue(context) is None
+
+
+def _exit(hired: date, cause: TerminationCause | None = None) -> RunContext:
+    period = EmploymentPeriod(hired, date(2026, 4, 30), ended_by=cause)
+    return _context(period, "portieri-fabbricati-confedilizia", "A3", date(2026, 4, 27))
+
+
+def test_an_exit_names_its_missing_cause() -> None:
+    """Proprietari di fabbricati art. 147 c. 5: the balance after a dismissal."""
+    issues = [i for i in una_tantum_issues(_exit(date(2020, 1, 1))) if i is not None]
+
+    assert [(i.code, i.capability, i.fact, i.status) for i in issues] == [
+        (
+            "una_tantum_exit_cause_unknown",
+            "una_tantum",
+            "ended_by",
+            CalculationStatus.INCOMPLETE,
+        )
+    ]
+    assert issues[0].message == (
+        "the installments still to come of the una tantum UT_2025 are due at the "
+        "end of the employment for some ends only and that of the worker is not "
+        "stated: the run pays none of them; state EmploymentPeriod.ended_by"
+    )
+
+
+def test_an_exit_that_changes_nothing_asks_for_no_cause() -> None:
+    """A stated cause, or a hire after the vacancy, owed nothing."""
+    stated = _exit(date(2020, 1, 1), TerminationCause.DISMISSAL)
+    assert not any(una_tantum_issues(stated))
+    assert not any(una_tantum_issues(_exit(date(2025, 11, 1))))

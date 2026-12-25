@@ -55,6 +55,8 @@ class HolidayBonus(BaseModel):
         payment_month: Month whose regular run pays the bonus; the window
             is the twelve months that end with the month before it, so the
             bonus is paid in February to December.
+        tfr_relevant: Whether the bonus is in the TFR base; false under a
+            closed list that leaves it out (Chimica art. 42).
         provenance: Source of the clause.
     """
 
@@ -70,6 +72,7 @@ class HolidayBonus(BaseModel):
     role: str | None = None
     base_allowances: tuple[str, ...] = ()
     payment_month: int = Field(ge=2, le=12)
+    tfr_relevant: bool = True
     provenance: RuleProvenance
 
     @model_validator(mode="after")

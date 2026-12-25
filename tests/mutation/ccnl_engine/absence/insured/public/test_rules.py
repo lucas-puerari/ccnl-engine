@@ -155,6 +155,8 @@ def test_the_clause_of_a_leave() -> None:
     ("leave", "limits"),
     [
         (PublicLeave.PARENTAL, {}),
+        (PublicLeave.MARRIAGE, {}),
+        (PublicLeave.MEDICAL, {"max_days": 10}),
         (PublicLeave.CHILD_SICKNESS, {"max_days": 30}),
         (PublicLeave.CHILD_SICKNESS, {"child_age_years": 3}),
         (PublicLeave.MATERNITY, {"max_days": 30}),

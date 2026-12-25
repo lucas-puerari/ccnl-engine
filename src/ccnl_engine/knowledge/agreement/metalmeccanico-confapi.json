@@ -990,6 +990,9 @@
         },
         "welfare": true,
         "excludes_probation": true,
+        "minimum_fixed_term_months": 3,
+        "fixed_term_months_in_year": true,
+        "late_entry_whole": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -1009,14 +1012,14 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T15:57:58Z",
-            "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T15:57:58Z",
-            "verification_status": "verified",
+            "extraction_timestamp": "2026-12-25T02:54:28Z",
             "effective_from": "2022-01-01",
-            "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T02:54:28Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-metalmeccanico-confapi-welfare-conditions"
           },
-          "note": "Due to who has passed the probation, is in service on 1 January or is hired by 31 December, with three months in the year for a fixed term, and not to who is in an unpaid leave without indemnity (2017, p. 126). The run charges it in its one month: the caller states a WelfareEvent for who gets the right later in the year. A firm that hires the same worker again owes it once."
+          "note": "Due 'superato il periodo di prova, in forza al 1° gennaio di ciascun anno o successivamente assunti entro il 31 dicembre di ciascun anno' (2017, p. 126; the renewals of 2021 and 2026 change the sum and the month alone). Who is hired after the month charged, or ends the probation after it, has the whole amount in the month of the hiring or of the day after the probation; a probation that ends past 31 December gives the amount of the next year alone. READING: a worker hired before 1 January and then in probation has it once the probation is over, the reading more favourable to the worker; other reading, the probation must be over on that day: 0 instead of 200. A fixed term has it when it holds three months in the year by its stated end. READING: the months of the contract are counted, not those already worked ('abbiano maturato almeno tre mesi'); other reading, it is due once the third month is worked, the same sum later in the year and none for who leaves before. The run sees one contract with the end stated that day: for two terms that reach three months together ('anche non consecutivi'), or a term extended to three months after the month it would be charged in, state a WelfareEvent. Who the same firm hires again in the year has it 'un'unica volta': name flexible_benefits in Employment.funds_paid_this_year. Out: 'i lavoratori in aspettativa non retribuita né indennizzata nell’anno di riferimento'. READING: a leave of the whole period; other reading, any leave in it. A month cannot show it: the amount is charged with a notice that does not block, and the same field leaves it out. Who is in service on 1 January and leaves before the month charged (January; from 2028 January to May) has the right and no run that charges it: state a WelfareEvent of 200, or 250 from 2028."
         }
       },
       {
@@ -4831,7 +4834,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "9c233c0a2c7cf60bf8479072809f08edf8cad640207fcad6746e4fb87ba61c85",
+    "source_hash": "c22c0227fc858a4c07aa0576876bb27b44f1ec099f3c755a7cc7bb331f1b64f9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11263,6 +11266,56 @@
           "Silent or ambiguous for it, and declared readings of the file: the welfare of 2025-2027, the regular premiums, the EDR and the cash handling in the TFR, the 48 hours of the steel sector on top of the other permits, the full or half pay of an injury past the first months, the days of a late birth.",
           "The table of the former contingenza, which these pages do not hold, was read blind apart (2026-12-24-gpt-metalmeccanico-confapi-contingenza-table).",
           "The minimo of level 3 of June 2026 is again 2,009.18 on its OCR of the minutes of 17 June 2026: the image prints 2,009.48."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-metalmeccanico-confapi-welfare-conditions",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The conditions of the yearly welfare in art. 52, on the texts of 2017 and 2026.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds[flexible_benefits]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+            "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+          }
+        ],
+        "findings": [
+          "Due to who is hired, or ends the probation, after February: the caller had to state it as an event, else 200 a year less.",
+          "Not due to a fixed term with less than three months in the year: it was charged to every contract, 200 a year more.",
+          "The three months are read on the contract, a declared reading. Who leaves in January is due it and no run charges it: stated in the note.",
+          "Two more declared readings: a probation that ends after the day of the right, and a leave of a part of the period, both read for the worker."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-metalmeccanico-confapi-welfare-conditions-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The words of the welfare article alone, as text, on thirteen cases, without the data nor our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds[flexible_benefits]"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-metalmeccanico-confapi-welfare-conditions"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+            "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+          }
+        ],
+        "findings": [
+          "Same result: hired in April, whole; a fixed term with less than three months in the year, 0, the months of the year before not counted; leave without indemnity all year, 0; parental leave with the INPS indemnity, whole; part time, whole.",
+          "OPEN: the words do not say when the probation must be over, nor whether a leave of a part of the period takes the right away, nor whether the months of a fixed term must be worked before the amount is given. The file declares the three readings with the other result.",
+          "A worker who leaves on 15 January is due it: no run charges it, and the note says what to state."
         ]
       }
     ],
