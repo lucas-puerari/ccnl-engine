@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from decimal import Decimal
-from typing import TYPE_CHECKING, Annotated
+from typing import TYPE_CHECKING, Annotated, Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.insured.maternity_base import maternity_offset
 from ccnl_engine.pay_item.rounding.policies import money
@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.base.inputs import InpsSicknessBase
 
 __all__ = [
+    "ParentalRateStep",
     "ParentalTopUp",
     "sixth_month_days",
     "sixth_month_integration",
@@ -26,6 +27,15 @@ __all__ = [
 ]
 
 _MONTH_DAYS = 30
+
+
+class ParentalRateStep(BaseModel):
+    """The rate of a top-up on the days from ``valid_from``."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    valid_from: date
+    rate: Annotated[Decimal, Field(gt=Decimal(0), le=Decimal(1))]
 
 
 class ParentalTopUp(BaseModel):
@@ -36,6 +46,9 @@ class ParentalTopUp(BaseModel):
     ``of_monthly_pay`` measures the rate on a thirtieth of the monthly pay
     (Autoscuole art. 24 c. 6: "il 40% della retribuzione mensile"), not on
     the daily base of INPS, which holds the ratei of the extra months.
+    ``later_rates`` replace ``rate`` on the days from their dates, in date
+    order, under the same ``max_days`` (Unionchimica art. 46: 50% from 1
+    January 2024, 60% "Dal 1°marzo 2026").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -45,12 +58,35 @@ class ParentalTopUp(BaseModel):
     valid_from: date | None = None
     only_standard_rate: bool = False
     of_monthly_pay: bool = False
+    later_rates: tuple[ParentalRateStep, ...] = ()
     provenance: RuleProvenance
 
-    def due(self, insurer_rate: Decimal, daily: Decimal, pay: MonthPay) -> Decimal:
+    @model_validator(mode="after")
+    def _later_in_order(self) -> Self:
+        starts = [step.valid_from for step in self.later_rates]
+        if starts != sorted(set(starts)) or (
+            starts and self.valid_from is not None and starts[0] <= self.valid_from
+        ):
+            msg = f"later parental rates must follow valid_from in order; got {starts}"
+            raise ValueError(msg)
+        return self
+
+    def rate_on(self, day: date) -> Decimal:
+        """Return the rate of the top-up on ``day``.
+
+        Returns:
+            The rate of the last step in force, ``rate`` before the first.
+        """
+        steps = (s.rate for s in reversed(self.later_rates) if s.valid_from <= day)
+        return next(steps, self.rate)
+
+    def due(
+        self, day: date, insurer_rate: Decimal, daily: Decimal, pay: MonthPay
+    ) -> Decimal:
         """Return the supplement of one day above the share INPS pays.
 
         Args:
+            day: The day of leave.
             insurer_rate: Rate INPS pays the day at.
             daily: Daily base INPS pays on.
             pay: Pay of the month.
@@ -59,7 +95,7 @@ class ParentalTopUp(BaseModel):
             The unrounded supplement, zero when INPS pays as much or more.
         """
         base = pay.monthly / _MONTH_DAYS if self.of_monthly_pay else daily
-        return max(self.rate * base - insurer_rate * daily, Decimal(0))
+        return max(self.rate_on(day) * base - insurer_rate * daily, Decimal(0))
 
 
 def sixth_month_days(
@@ -132,5 +168,5 @@ def top_up_integration(
     """
     if rules is None:
         return Decimal(0)
-    due = (rules.due(rates[day] or Decimal(0), daily, pay) for day in days)
+    due = (rules.due(day, rates[day] or Decimal(0), daily, pay) for day in days)
     return money(sum(due, Decimal(0)))

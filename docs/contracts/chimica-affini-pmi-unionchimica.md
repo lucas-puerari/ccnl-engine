@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 56 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 64 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-23 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-25 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -73,6 +73,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Artt. 11, 21 and 62 of the text of 2010 (PDF pp. 56, 149-150, 261) and the cover and artt. 62 and 77 of the ipotesi of 23 February 2026 (PDF pp. 1, 15, 17). | corrected | Art. 11 puts impiegati and operai in B, C and D, and the qualifica speciale in C and D; the file reserved B and C to operai and D to impiegati.<br>Art. 62 as renewed has no date of its own: with art. 77 the month added after a training starts on 1 January 2026; it started on 23 February.<br>Not read: allegato 10 of the CCNL of 5 October 2006, named by the Concia note of art. 21. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 24 and 45 (PDF pp. 160, 161 and 209, page images), on the daily quota of a sick or injured day. | corrected | The sick day followed the hours of the month: it goes to the daily pay of art. 24, 1/25. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 44, Infortunio e malattia professionale, Chimica - Concia; art. 45 B (PDF p. 200, 209, page image), on the pay of a work injury. | corrected | The file had no injury rule: the run paid the waiting days at the 60% of the law and no top-up.<br>Art. 44 writes the injury by sector. Chimica - Concia and Plastica e Gomma send to art. 45; Ceramica (p. 202) pays the net pay for 3, 4 or 6 months by seniority, Vetro has its own months (pp. 203-204) and Abrasivi art. 44 bis.<br>The apprentices have their own clause (p. 23): the net pay of a worker of the same qualification who is no apprentice. It stays open in the census. |
+| 2026-12-25 | claude-opus-5-6 (ai) | Pay clauses read on the page images: text of 2009, arts. 12, 21, 22, 24, 45 B, 46 and 63 (PDF pp. 149, 150, 156, 209, 218, 266); renewal of 26 July 2016, arts. 1, 4 and 21 (pp. 4, 7, 8); renewal of 5 December 2023, art. 46 (p. 12); renewal of 23 February 2026, arts. 45 and 46 (pp. 11, 12). Arts. 12, 24 and 33 (pp. 116, 160, 186) on the text of the scan. | corrected | Art. 45 B: the sickness treatment is for the 'lavoratore non in prova'. The file paid it in the probation too: 634.76 too much on 7-18 September at level D, operaio.<br>Art. 46 B: the whole pay for the first five months of maternity was missing, 302.27 a month at level D.<br>Art. 46 B, renewal of 2023: one day of paternity leave after the ten of the law, paid by the employer from 1 January 2024, was refused.<br>Art. 21: the renewal of 2016 moves each band of the ferie by 12 months from 1 January 2017. The file kept 120 and 216 months.<br>Art. 21, nota a verbale: a day is a fifth of the average week, so 7.5 hours over 175. The ferie did not mature and those left at the end were not paid.<br>Art. 63: the closed list of the TFR base has neither the indennità di funzione nor overtime nor premiums. The file put the 160.00 of level H in it.<br>Art. 4, renewal of 2016: part-time supplementary hours at 16%, 50% past 30% of the year; elastic clauses at 10%, 20% on short notice. The engine refused them.<br>Reading declared, ferie of a month served in part: art. 21 is silent for the Chimica - Concia; a month of more than 15 days counts whole, as for the other sectors and for the tredicesima. |
+| 2026-12-25 | claude-opus-5-6 (ai) | Read on the page images: renewal of 25 July 2013, art. 45 (PDF pp. 6, 7); renewal of 5 December 2023, art. 46 (p. 12); renewal of 23 February 2026, art. 46 (p. 12). The rest of the renewal of 2013 on the text of the scan. | corrected | Art. 45, renewal of 2013: the sickness pay starts anew after four months without illness, or 12 months after the full pay ended. The file counted every illness of the last 1,095 days.<br>Reading declared: the restart is applied although p. 6 of the renewal of 2013 ties an additional treatment to the income fund of ENFEA; no later text read confirms or removes it.<br>Art. 46: the parental leave is topped up to 50% from 1 January 2024 and to 60% from 1 March 2026, for three months. The file had no top-up. |
 
 ## Salary table
 
@@ -297,7 +299,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 | Jan 2026 tabelle retributive for CNEL B018 Unionchimica Confapi | tabella_retributiva | 2026-02-23 | [↗](https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=181) |
 
 ??? note "Coverage notes"
-    SALARY MODEL: split. base_salary = minimum contractual (minimo tabellare). Levels H, G, F, E carry fixed_allowances: H has indennità di funzione (IND_FUN, EUR 160.00); G, F, E have aggiunta personale (AGG_PERSONALE, EUR 25.82 / 15.49 / 5.16). All allowances are TFR-relevant and contribution-relevant (default).
+    SALARY MODEL: base_salary is the minimo contrattuale. Level H has the indennità di funzione (IND_FUN, EUR 160.00), out of the TFR base (art. 63, closed list). Levels G, F and E have the elemento aggiuntivo ad personam (AGG_PERSONALE, EUR 25.82, 15.49 and 5.16) of the workers in service on 6 February 1987 alone, in the TFR base. Both bear contributions.
     
     RENEWAL: Unionchimica Confapi CCNL signed 23 February 2026, effective 1 January 2026 – 31 December 2028. Five tranches: 1 Jan 2026, 1 Apr 2027, 1 Dec 2027, 1 Jun 2028, 1 Dec 2028. Source: kitech.it B018.
     
@@ -322,6 +324,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto'. The 90 days are working days as the comporto they lengthen, at rate 0, for a worker with the role certified_disability (cumulation.disability). The engine does not stop the seniority of those days: ratei, TFR and increments go on as on the other sick days, and the run says so (issue sickness_disability_accrual_not_stopped). The aspettativa for grave cases (6, from 2026 10 months) is unpaid.
     
     WORK INJURY OF THE OTHER SECTORS: art. 44 writes the injury by sector and the file holds Chimica - Concia (p. 200). Plastica e Gomma sends to art. 45 too, but the hours and the daily pay of the file are those of Chimica - Concia; Ceramica (p. 202) pays the net pay for 3, 4 or 6 months by seniority, Vetro has its own months (pp. 203-204) and Abrasivi has art. 44 bis. The request accepts none of these sectors (EmployerProfile.subsector): a run that names one is refused, and a run without a sector is of Chimica - Concia.
+    
+    CONCIA: arts. 21 (ferie), 62 and 63 (TFR) send to allegato 10 of the CCNL of 5 October 2006, 'da riportare in sede di stampa del presente ccnl'. No text read prints it: the file gives the concia the rules of the Chimica.
     
 
 ## Raw data

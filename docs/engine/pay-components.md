@@ -210,6 +210,15 @@ records it from an `EmploymentChange` of level; state it for a promotion
 before the plan. Federmeccanica art. 6, Confapi art. 41 and Studi art. 134
 reprice at once, as a CCNL without the clause does.
 
+A worker put on the duties of a higher level for some days goes back to the
+level of the contract. The change that returns to a level the worker held
+before takes the promotion away: the increments are again those of that level,
+at its amounts, and one that matures in the meantime or after matures on its
+date. During the stretch the rule of the CCNL on a promotion applies. A
+promotion for good followed, in the same plan, by a return for good to the old
+level is read the same way: state the amount kept, if any, in
+`SeniorityFact.earned`.
+
 Every run records a `seniority` decision with one of four reasons:
 
 | Reason | When | Amount |

@@ -305,23 +305,46 @@ class TestMissingRulesAndFacts:
         assert issue.status.value == "provisional"
 
 
+class _ByTheHour(BundledKnowledgeRepository):
+    """The medical managers with days of 7.6 hours, or of no stated hours."""
+
+    def __init__(self, daily_hours: Decimal | None) -> None:
+        super().__init__()
+        self._daily_hours = daily_hours
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        ccnl = load_ccnl(ccnl_id)
+        assert ccnl.work_rules is not None
+        assert ccnl.work_rules.absence_rules is not None
+        absence = ccnl.work_rules.absence_rules.model_copy(
+            update={
+                "daily_divisor_method": DailyDivisorMethod.BY_HOURLY,
+                "daily_hours": self._daily_hours,
+            }
+        )
+        rules = ccnl.work_rules.model_copy(update={"absence_rules": absence})
+        return ccnl.model_copy(update={"work_rules": rules})
+
+
+def _by_the_hour(daily_hours: Decimal | None) -> PeriodResult:
+    request = _req(
+        3,
+        _MARCH,
+        slug="dirigenza-sanitaria-medico-veterinaria-aran",
+        level="DIRIGENTE",
+        category=None,
+    )
+    return calculate_period(
+        request, repo=_ByTheHour(daily_hours), resolver=bundled_policies()
+    )
+
+
 def test_hourly_quota_counts_hours() -> None:
-    """Dirigenza sanitaria: by_hourly, 7.6 hours a day.
+    """Days of 7.6 hours, by_hourly.
 
     Carenza 9-11 March: 3 * 7.6 = 22.8 hours; 12-13 March: 15.2 hours.
     """
-    result = calculate_period(
-        _req(
-            3,
-            _MARCH,
-            slug="dirigenza-sanitaria-medico-veterinaria-aran",
-            level="DIRIGENTE",
-            category=None,
-        ),
-        repo=bundled_repository(),
-        resolver=bundled_policies(),
-    )
-    inputs = _decision(result).inputs
+    inputs = _decision(_by_the_hour(Decimal("7.6"))).inputs
     assert inputs["divisor_method"] == "by_hourly"
     assert inputs["inps_cover"] == "false"
     segments = str(inputs["segments"])
@@ -331,27 +354,8 @@ def test_hourly_quota_counts_hours() -> None:
 
 def test_hourly_quota_without_daily_hours_is_missing() -> None:
     """A by_hourly rule without the hours of a day sets no quota."""
-
-    class _NoHours(BundledKnowledgeRepository):
-        def load_ccnl(self, ccnl_id: str) -> CCNL:
-            ccnl = load_ccnl(ccnl_id)
-            assert ccnl.work_rules is not None
-            assert ccnl.work_rules.absence_rules is not None
-            absence = ccnl.work_rules.absence_rules.model_copy(
-                update={"daily_hours": None}
-            )
-            rules = ccnl.work_rules.model_copy(update={"absence_rules": absence})
-            return ccnl.model_copy(update={"work_rules": rules})
-
-    request = _req(
-        3,
-        _MARCH,
-        slug="dirigenza-sanitaria-medico-veterinaria-aran",
-        level="DIRIGENTE",
-        category=None,
-    )
-    result = calculate_period(request, repo=_NoHours(), resolver=bundled_policies())
-    assert _decision(result).reason_code == "sickness_daily_quota_missing"
+    decision = _decision(_by_the_hour(None))
+    assert decision.reason_code == "sickness_daily_quota_missing"
 
 
 class _OneTwentyFifth(BundledKnowledgeRepository):

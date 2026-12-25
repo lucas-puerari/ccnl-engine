@@ -229,8 +229,8 @@
       "institute": "bilateral_funds",
       "variant": "contributions",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 7 point 5, p. 22"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "Ipotesi 2 luglio 2013, punto 5, p. 4"
       },
       "discriminant": "contributions",
       "rule": "parameters.health_funds[bilateralita_confapi,bilateralita_confapi_rls]",
@@ -250,8 +250,8 @@
       "institute": "bilateral_funds",
       "variant": "firm_out",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 7 point 3, p. 22"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "Ipotesi 2 luglio 2013, punto 3, p. 4"
       },
       "discriminant": "firm_out",
       "rule": "parameters.health_funds[bilateralita_confapi].alternative",
@@ -270,8 +270,8 @@
       "institute": "disciplinary_fine",
       "variant": "three_hours",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 61, p. 105"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 51, p. 134"
       },
       "discriminant": "three_hours",
       "rule": "work_rules.fine_caps",
@@ -287,8 +287,8 @@
       "institute": "fixed_allowance",
       "variant": "cash_handling",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 83, p. 125"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 72, p. 158"
       },
       "discriminant": "cash_handling",
       "rule": "levels[].fixed_allowances[MANEGGIO_DENARO]",
@@ -431,11 +431,14 @@
         "section": "Art. 37"
       },
       "discriminant": "temporary",
-      "rule": "period.month_segments",
-      "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The clause pays the difference between the 'retribuzione di fatto percepita' and the minimum of the higher level (art. 37). The stretch of the month pays the difference of the two levels, right for who has the minimo alone (50.79 for nine weekdays of 22, level 6 to 5 in March 2026) and more than owed for who has scatti or a superminimo: with three scatti 51.11 for 34.62."
+      "rule": "src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.higher_duties",
+      "calculation": "compensation.duties",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_higher_duties_text.py::test_the_difference_from_the_pay_of_the_worker[three-increments]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_higher_duties_text.py::test_five_months_in_a_row_give_the_level[five-months-on-31-march]"
+      ],
+      "remediation": "Recheck art. 37 (signed text p. 72) at the next renewal: the difference from the pay in fact, the level after five months in a row or more than six in nine. The caller states the periods in Employment.higher_duties and the promotion as a change of level."
     },
     {
       "id": "homework_percentages",
@@ -519,8 +522,8 @@
       "institute": "maternity",
       "variant": "whole_pay",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 53, p. 100"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 43, p. 128"
       },
       "discriminant": "whole_pay",
       "rule": "work_rules.insured_absence.maternity",
@@ -758,8 +761,8 @@
       "institute": "paid_leave",
       "variant": "right_to_study",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 50, p. 96"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 40, p. 125"
       },
       "discriminant": "right_to_study",
       "rule": "work_rules.study_permits.right_to_study",
@@ -791,8 +794,8 @@
       "institute": "paid_leave",
       "variant": "students",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 51, p. 97"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 41, p. 126"
       },
       "discriminant": "students",
       "rule": "work_rules.study_permits.exam_preparation",
@@ -896,8 +899,8 @@
       "institute": "pension_fund",
       "variant": "fondapi",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 59, pp. 103-104"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "Ipotesi 16 settembre 2010, p. 26; CCNL 2006, art. 49, p. 132"
       },
       "discriminant": "fondapi",
       "rule": "parameters.employer_funds[FONDAPI]",
@@ -1066,14 +1069,17 @@
       "variant": "during_notice",
       "source": {
         "document_id": "unimatica-ccnl-2018-cnel-90438",
-        "section": "Malattia e infortunio"
+        "section": "Trattamento in caso di infortunio sul lavoro e malattia professionale, p. 77"
       },
       "discriminant": "during_notice",
-      "rule": "work_rules.sickness_rules",
+      "rule": "work_rules.notice_sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The notice worked is paid whole for the hours lost to sickness, less what INPS pays. Within the 180 days it is the pay of the sickness itself; past them the clause pays the whole and the engine a half."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_notice_sickness_text.py::test_the_pay_of_an_illness_of_the_notice[impiegato-past-180-days]",
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_notice_sickness_text.py::test_the_pay_of_an_illness_of_the_notice[operaio]"
+      ],
+      "remediation": "Recheck the clause on the illness of the notice (signed text p. 77) at the next renewal: the normal pay less what INPS owes. The caller states SicknessEpisode.during_notice."
     },
     {
       "id": "sickness_excluded_episodes",
@@ -1157,9 +1163,12 @@
       "discriminant": "vertical_part_time",
       "rule": "work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "A vertical part-timer keeps the job 325 working days (390 on six days a week) and has 129 (154) whole and 86 (103) at a half, each in proportion to the hours, in place of the calendar days (art. 27, p. 26). The engine counts the calendar days for this CCNL: the pay changes past the 180th day alone."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_vertical_sickness_text.py::test_the_days_agreed_set_the_pay[six-illnesses]",
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_vertical_sickness_text.py::test_the_days_agreed_set_the_pay[thirteen-illnesses]"
+      ],
+      "remediation": "Recheck the table of art. 27 (signed text p. 26) at the next renewal: it still converts 120 days at a half and fifteen months of comporto, the article has six months and twelve. READING: the half lasts the six months. The caller states the days in Employment.work_pattern. The money of the absence is spread evenly on the weekdays, not on the days agreed: 145.77 where three agreed days of eleven at a half are 135.16."
     },
     {
       "id": "sunday_holiday_discontinuous_sunday",
@@ -1441,6 +1450,21 @@
       "remediation": "Recheck a twelfth for each month and for a part of more than 15 days."
     },
     {
+      "id": "thirteenth_month_sickness_past_comporto",
+      "institute": "thirteenth_month",
+      "variant": "sickness_past_comporto",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Artt. 64 and 72, pp. 78 and 81"
+      },
+      "discriminant": "sickness_past_comporto",
+      "rule": "parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The sick days count for the 13th and the gratifica natalizia 'nei limiti della conservazione del posto' (signed text pp. 78 and 81): those past the comporto accrue nothing. The engine counts them all."
+    },
+    {
       "id": "travel_allowance_day_trip",
       "institute": "travel_allowance",
       "variant": "day_trip",
@@ -1513,8 +1537,8 @@
       "institute": "union_dues",
       "variant": "one_percent",
       "source": {
-        "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-        "section": "Art. 21, p. 40"
+        "document_id": "unimatica-testi-2006-2013-fistel",
+        "section": "CCNL 2006, art. 16, p. 60"
       },
       "discriminant": "one_percent",
       "rule": "work_rules.union_dues",

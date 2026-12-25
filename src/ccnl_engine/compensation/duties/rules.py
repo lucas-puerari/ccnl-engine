@@ -1,0 +1,289 @@
+"""The pay of a month with days on the duties of a higher level.
+
+The worker keeps the level of the contract and is owed what the minimum of
+the higher level has over the pay he has (:class:`HigherDutiesPay`): one
+line beside his own, nil when that pay reaches the minimum.  A period that
+starts or ends inside the month splits it as a change of level does, by the
+payable days of the CCNL daily quota
+(:func:`~ccnl_engine.compensation.change.rules.segment_shares`).
+
+The line is ordinary pay of the days it is owed for, so what the CCNL
+measures on that pay holds it: the hours of overtime, the sick days and the
+holidays of the period, the extra month paid while it lasts, INPS and the
+TFR (art. 2120 c. 2 c.c.: every sum not occasional).
+"""
+
+from __future__ import annotations
+
+import calendar
+from dataclasses import replace
+from datetime import date, timedelta
+from decimal import Decimal
+from typing import TYPE_CHECKING, NoReturn
+
+from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from ccnl_engine.compensation.allowance.models import Allowance
+from ccnl_engine.compensation.change.rules import MonthSegment, month_change
+from ccnl_engine.compensation.proration.hourly_rules import hourly_ratio
+from ccnl_engine.employment.duties.inputs import FEATURE
+from ccnl_engine.employment.inputs import Apprentice
+from ccnl_engine.errors import InvalidInputError, UnknownLevelError
+from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.run.models import RunKind
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.capability.rule.services import Rule
+    from ccnl_engine.compensation.change.rules import MonthChange
+    from ccnl_engine.compensation.duties.models import HigherDutiesPay
+    from ccnl_engine.compensation.element.types import MonthlyPayChain
+    from ccnl_engine.employment.duties.inputs import HigherDuties
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+
+__all__ = [
+    "HIGHER_DUTIES",
+    "clause_of",
+    "duties_on",
+    "duties_rules",
+    "split_month",
+    "terms_day",
+    "with_duties",
+]
+
+#: Code of the earning that pays the difference.
+HIGHER_DUTIES = "HIGHER_DUTIES"
+_FIELD = "Employment.higher_duties"
+_ZERO = Decimal(0)
+_PAYING = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
+
+
+def _reject(reason: str) -> NoReturn:
+    msg = f"{_FIELD}: {reason}"
+    raise InvalidInputError(msg, field=_FIELD, feature=FEATURE)
+
+
+def _span(request: PeriodCalculationRequest) -> tuple[date, date]:
+    """Return the employed days of the month of the run.
+
+    Returns:
+        First and last of them; the whole month without a known period.
+    """
+    year, month = request.period_id.year, request.period_id.month
+    period = request.employment_period
+    span = None if period is None else period.span_in_month(year, month)
+    return span or (
+        date(year, month, 1),
+        date(year, month, calendar.monthrange(year, month)[1]),
+    )
+
+
+def terms_day(request: PeriodCalculationRequest, kind: RunKind) -> date:
+    """Return the day whose duties a run without stretches pays.
+
+    Returns:
+        The last employed day of the month of a run that pays it; for an
+        extra month, the pay in force when it is paid, no later than that.
+    """
+    last = _span(request)[1]
+    return last if kind in _PAYING else min(last, request.payment_date)
+
+
+def duties_on(request: PeriodCalculationRequest, day: date) -> HigherDuties | None:
+    """Return the higher duties the worker is on, on ``day``.
+
+    Returns:
+        The period that covers the day, ``None`` for none.
+    """
+    return next((d for d in request.higher_duties if d.covers(day)), None)
+
+
+def clause_of(ccnl: CCNL) -> HigherDutiesPay | None:
+    """Return the clause of the CCNL on the difference.
+
+    Returns:
+        ``work_rules.higher_duties``, ``None`` without it.
+    """
+    return None if ccnl.work_rules is None else ccnl.work_rules.higher_duties
+
+
+def _touched(request: PeriodCalculationRequest) -> bool:
+    first, last = _span(request)
+    return any(
+        d.started_on <= last and (d.ended_on is None or d.ended_on >= first)
+        for d in request.higher_duties
+    )
+
+
+def duties_rules(request: PeriodCalculationRequest, ccnl: CCNL) -> tuple[Rule, ...]:
+    """Return the rule a run with higher duties in its month read.
+
+    Returns:
+        The path of the clause with its provenance; ``()`` for a month
+        without such duties.
+    """
+    clause = clause_of(ccnl)
+    if clause is None or not _touched(request):
+        return ()
+    name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
+    return ((f"{name}:work_rules.higher_duties", clause.provenance),)
+
+
+def _with_segments(
+    request: PeriodCalculationRequest, ccnl: CCNL, kind: RunKind
+) -> PeriodCalculationRequest:
+    """Return ``request`` with a stretch from each day the duties change.
+
+    Returns:
+        A copy whose ``month_segments`` split where a period of higher
+        duties starts and after it ends, on top of the changes of level or
+        hours of the month; ``request`` itself when none falls inside the
+        employed days or the run does not pay the month.
+    """
+    if kind not in _PAYING or not _touched(request):
+        return request
+    first, last = _span(request)
+    days = {
+        day
+        for d in request.higher_duties
+        for day in (
+            d.started_on,
+            None if d.ended_on is None else d.ended_on + timedelta(days=1),
+        )
+        if day is not None and first < day <= last
+    }
+    segments = request.month_segments or _own_segments(request, ccnl, kind)
+    starts = {s.starts_on for s in segments}
+    added = (
+        replace([s for s in segments if s.starts_on < day][-1], starts_on=day)
+        for day in days - starts
+    )
+    ordered = sorted((*segments, *added), key=lambda s: s.starts_on)
+    if len(ordered) == 1:
+        return request
+    return replace(request, month_segments=tuple(ordered))
+
+
+def split_month(
+    request: PeriodCalculationRequest, ccnl: CCNL, kind: RunKind
+) -> tuple[PeriodCalculationRequest, MonthChange | None]:
+    """Return the request with its stretches, and the promotion left to split it.
+
+    Returns:
+        ``request`` with a stretch from each day the higher duties change,
+        and the promotion inside a month without stretches of its own.
+    """
+    request = _with_segments(request, ccnl, kind)
+    return request, month_change(request, ccnl, kind)
+
+
+def _own_segments(
+    request: PeriodCalculationRequest, ccnl: CCNL, kind: RunKind
+) -> tuple[MonthSegment, ...]:
+    """Return the stretches of a month the request states none of.
+
+    Returns:
+        The one from the first of the month, and the one from a promotion
+        inside it.
+    """
+    start = date(request.period_id.year, request.period_id.month, 1)
+    now = MonthSegment(start, request.level_code, request.weekly_hours)
+    change = month_change(request, ccnl, kind)
+    if change is None:
+        return (now,)
+    before = replace(now, level_code=change.from_level)
+    return before, replace(now, starts_on=change.starts_on)
+
+
+def with_duties(
+    chain: MonthlyPayChain,
+    request: PeriodCalculationRequest,
+    ccnl: CCNL,
+    day: date,
+    *,
+    part_time: bool = True,
+) -> MonthlyPayChain:
+    """Return the pay of a month with the difference for the duties of ``day``.
+
+    Args:
+        chain: The monthly pay of the worker at the level of the contract.
+        request: The request, at the level and the hours of ``day``.
+        ccnl: The CCNL of the run.
+        day: Day the duties are read on.
+        part_time: Whether ``chain`` is at the weekly hours of the worker;
+            false for one at full time.
+
+    Returns:
+        ``chain`` itself on a day without higher duties, or when it reaches
+        the minimum of their level; else with one more line.  The duties are
+        refused (``InvalidInputError``) for an apprentice, on a CCNL without
+        the clause and at a level that is not above that of the worker.
+    """
+    duties = duties_on(request, day)
+    if duties is None:
+        return chain
+    clause = clause_of(ccnl)
+    if clause is None:
+        _reject(
+            "the data of this CCNL hold no clause that pays the difference from "
+            "the minimum of the higher level; state the days at the higher level "
+            "as EmploymentChange.level_code (CompetenceYearPlan."
+            "employment_changes), back to the level of the contract on the day "
+            "after the last"
+        )
+    if isinstance(request.contract_type, Apprentice):
+        _reject("an apprentice is paid by the level of the training")
+    minimum = _higher_minimum(duties, request, ccnl)
+    if part_time:
+        minimum = money(
+            minimum * hourly_ratio(request.weekly_hours, request.full_time_weekly_hours)
+        )
+    paid = sum(
+        (
+            value
+            for allowance, value in chain.allowances
+            if allowance.code not in clause.left_out and not allowance.in_kind
+        ),
+        chain.base + chain.seniority,
+    )
+    if minimum <= paid:
+        return chain
+    line = _line(minimum - paid, duties, clause)
+    return replace(chain, allowances=(*chain.allowances, (line, minimum - paid)))
+
+
+def _higher_minimum(
+    duties: HigherDuties, request: PeriodCalculationRequest, ccnl: CCNL
+) -> Decimal:
+    """Return the monthly minimum of the level of the duties, at full time.
+
+    Returns:
+        The base salary of the level on the competence day of the run.
+
+    Raises:
+        UnknownLevelError: When the CCNL has no such level.
+    """
+    day = date(request.period_id.year, request.period_id.month, 1)
+    levels = {level.code: level for level in ccnl.levels}
+    higher = levels.get(duties.level_code)
+    if higher is None:
+        raise UnknownLevelError(duties.level_code, ccnl.meta.ccnl_id)
+    minimum = higher.base_salary.value_at(day)
+    if minimum <= levels[request.level_code].base_salary.value_at(day):
+        _reject(
+            f"level {duties.level_code} is not above level {request.level_code} of "
+            "the contract; end the period where a promotion reaches the level"
+        )
+    return minimum
+
+
+def _line(amount: Decimal, duties: HigherDuties, clause: HigherDutiesPay) -> Allowance:
+    return Allowance(
+        code=HIGHER_DUTIES,
+        description=f"difference from the minimum of level {duties.level_code}",
+        monthly=TimeSeries(
+            periods=(
+                ValidityPeriod(valid_from=date.min, valid_until=None, value=amount),
+            )
+        ),
+        provenance=clause.provenance,
+    )

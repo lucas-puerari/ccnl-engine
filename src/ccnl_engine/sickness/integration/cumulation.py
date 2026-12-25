@@ -15,6 +15,7 @@ from ccnl_engine.sickness.comporto.prolonged import ProlongedComporto
 from ccnl_engine.sickness.cumulation.doubling.models import ShortAbsenceDoubling
 from ccnl_engine.sickness.cumulation.exclusions import CountExclusions
 from ccnl_engine.sickness.cumulation.pay_count import PayCountRules
+from ccnl_engine.sickness.cumulation.vertical.models import VerticalLimits
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.integration.band.models import (
     ContractShareComporto,
@@ -105,6 +106,8 @@ class SicknessCumulation(BaseModel):
             ``reset_after_days``) leaves out or counts twice, if any.
         short_doubled: The short absences both counts add once more, if the
             CCNL says so (Unimatica-Confapi art. 70).
+        vertical: The limits of a vertical part time, counted in the days it
+            agreed to work, if the CCNL has its own (Unimatica-Confapi art. 27).
         disability: The comporto a certified disability extends, if any.
         term_bands: The bands of a fixed-term or apprenticeship contract by
             its planned length (Chimica art. 40 B-C), in place of the
@@ -166,6 +169,7 @@ class SicknessCumulation(BaseModel):
     working_days: bool = False
     pay_count: PayCountRules | None = None
     short_doubled: ShortAbsenceDoubling | None = None
+    vertical: VerticalLimits | None = None
     disability: DisabilityExtension | None = None
     term_bands: tuple[SicknessTermBand, ...] = ()
     disabled_comporto_increase: Decimal | None = Field(default=None, gt=0, le=1)
