@@ -35,6 +35,7 @@ from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.run.models import PayrollRun
 from ccnl_engine.run.types import PeriodId
+from ccnl_engine.variable_pay.commission.rules import with_commission
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 from tests.knowledge.ccnl_engine.support import regular_period
 
@@ -158,3 +159,21 @@ def test_the_tfr_leaves_out_the_base_of_a_rate_alone() -> None:
     assert inclusive_tfr_excluded(chain, replace(proration, hourly=by_rate)) == Decimal(
         "74.25"
     )
+
+
+def test_an_element_beside_the_rate_keeps_its_tfr() -> None:
+    """20.00 of an element enters the TFR, 7.00 of another does not."""
+    chain = MonthlyPayChain(base=Decimal(70), seniority=Decimal(3), allowances=())
+    chain = with_commission(chain, Decimal(20), "element", "in the TFR")
+    out = with_commission(chain, Decimal(7), "other", "out of the TFR")
+    allowance, amount = out.allowances[-1]
+    outside = allowance.model_copy(update={"tfr_relevant": False})
+    chain = replace(out, allowances=(*chain.allowances, (outside, amount)))
+    by_hours = HourlyBasis(Decimal(5), Decimal(172))
+    by_rate = replace(by_hours, rate=Decimal(14))
+
+    found = [
+        inclusive_tfr_excluded(chain, RunProration(span=None, hourly=basis))
+        for basis in (None, by_hours, by_rate)
+    ]
+    assert found == [Decimal(7), Decimal(7), Decimal(77)]

@@ -15,11 +15,13 @@ def paid_holiday_issue(ctx: RunContext) -> CalculationIssue | None:
 
     Returns:
         An incomplete missing-fact issue, or ``None`` when the count is stated
-        (including zero) or this run cannot pay the holiday quota.
+        (including zero) or this run cannot pay the holiday quota: that of a home
+        worker is in a percentage.
     """
     basis = ctx.proration.hourly
     if (
         basis is None
+        or basis.by_piece
         or not ctx.proration.posts_pay
         or ctx.request.paid_holiday_days is not None
     ):

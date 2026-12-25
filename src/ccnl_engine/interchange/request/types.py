@@ -14,6 +14,7 @@ from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.balance.serializers import STATE_TYPES
 from ccnl_engine.calendar.inputs import CalendarOverride, CalendarOverrideReason
 from ccnl_engine.calendar.models import WorkCalendar
+from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
 from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
@@ -202,6 +203,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             WeatherStopDay,
             PeriodFacts,
             CommissionFacts,
+            HomeWorkFacts,
             PeriodId,
             PeriodInput,
             Permanent,

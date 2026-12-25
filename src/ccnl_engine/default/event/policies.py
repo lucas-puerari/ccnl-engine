@@ -13,6 +13,7 @@ from ccnl_engine.default.event.overtime import (
     FROM_CCNL,
     OCCASIONAL,
     OVERTIME_DEFAULTS,
+    third_shift_week,
 )
 from ccnl_engine.default.event.parental import PARENTAL_DEFAULTS
 from ccnl_engine.default.event.sickness import SICKNESS_DEFAULTS
@@ -50,9 +51,11 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     "NightShiftEvent.shifts": absence_is_fact(_TURNS),
     "NightShiftEvent.service": absence_is_fact(_SERVICE),
     "NightShiftEvent.regular": absence_is_fact(OCCASIONAL),
+    "NightShiftEvent.third_shift_week": third_shift_week("night_work"),
     "HolidayWorkEvent.supplement_amount": absence_is_fact(FROM_CCNL),
     "HolidayWorkEvent.service": absence_is_fact(_SERVICE),
     "HolidayWorkEvent.regular": absence_is_fact(OCCASIONAL),
+    "HolidayWorkEvent.third_shift_week": third_shift_week("holiday_work"),
     "HolidayWorkEvent.hours": absence_is_fact(_SUPPLEMENT_HOURS),
     "HolidayWorkEvent.shifts": absence_is_fact(_TURNS),
     "ShiftWorkEvent.shifts": absence_is_fact(_TURNS),
@@ -157,12 +160,8 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "weekday overtime; a night or holiday band is a fact of the timesheet "
         "the event records"
     ),
-    "SickLeaveEvent.sick_days": absence_is_fact(
-        "a one-day spell of the caller-supplied amount"
-    ),
-    "SickLeaveEvent.waiting_period_days": absence_is_fact(
-        "no waiting day is deducted from the caller-supplied amount"
-    ),
+    "SickLeaveEvent.sick_days": absence_is_fact("one day of the caller's amount"),
+    "SickLeaveEvent.waiting_period_days": absence_is_fact("no waiting day deducted"),
     "SicknessEpisode.relapse_of": absence_is_fact("a new episode, not a relapse"),
     "StandbyEvent.calls": absence_is_fact(
         "no call followed by an intervention; each is a fact of the standby log"

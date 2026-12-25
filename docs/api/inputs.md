@@ -48,6 +48,8 @@ state types.
 
 ::: ccnl_engine.inputs.CommissionFacts
 
+::: ccnl_engine.inputs.HomeWorkFacts
+
 ::: ccnl_engine.inputs.ContributableHours
 
 ::: ccnl_engine.inputs.LevelHours

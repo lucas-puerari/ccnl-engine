@@ -33,6 +33,7 @@ def check_supplement(
     shifts: object = None,
     service: object = None,
     regular: object = None,
+    third_shift_week: object = None,
 ) -> None:
     """Reject a supplement event without a date, or with no amount, hours or turns.
 
@@ -66,8 +67,9 @@ def check_supplement(
     )
     path = f"{event}.service"
     require_str(service, path, feature=feature, non_blank=True, optional=True)
-    if regular is not None:
-        require_bool(regular, f"{event}.regular", feature=feature)
+    for name, value in (("regular", regular), ("third_shift_week", third_shift_week)):
+        if value is not None:
+            require_bool(value, f"{event}.{name}", feature=feature)
     if amount is None and hours is None and not shifts:
         msg = (
             f"{event} needs supplement_amount, or the hours or turns the engine "

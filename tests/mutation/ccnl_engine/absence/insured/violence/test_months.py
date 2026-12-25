@@ -14,7 +14,11 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.days.rules import deducted_days, month_of_leave
+from ccnl_engine.absence.insured.days.rules import (
+    deducted_days,
+    month_of_leave,
+    part_month_of_leave,
+)
 from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.absence.insured.violence.models import GenderViolenceRules
 from ccnl_engine.absence.insured.violence.rules import clause_pay, split_leave
@@ -40,6 +44,13 @@ def _rules(**fields: object) -> GenderViolenceRules:
 def _days(first: date, last: date) -> tuple[date, ...]:
     span = (first + timedelta(days=n) for n in range((last - first).days + 1))
     return tuple(day for day in span if day.weekday() <= 4)
+
+
+def _by_26() -> MonthPay:
+    quota = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26))
+    return replace(
+        _pay(), chain=MonthlyPayChain(Decimal(2600), Decimal(0), ()), quota=quota
+    )
 
 
 def _pay() -> MonthPay:
@@ -166,3 +177,86 @@ def test_the_pay_of_a_clause_of_the_minimo() -> None:
     assert whole == _pay()
     assert (minimo.monthly, minimo.agreed_share) == (Decimal(1730), Decimal(0))
     assert minimo.piecework == {}
+
+
+@pytest.mark.parametrize(
+    ("days", "units"),
+    [
+        (_days(date(2026, 8, 3), date(2026, 8, 31)), 26),
+        (_days(date(2026, 10, 1), date(2026, 10, 31)), 26),
+        (_days(date(2026, 6, 1), date(2026, 6, 30)), 26),
+        (_days(date(2026, 8, 3), date(2026, 8, 7)), 5),
+        (_days(date(2026, 8, 3), date(2026, 8, 10)), 7),
+        (_days(date(2026, 8, 7), date(2026, 8, 11)), 4),
+        (_days(date(2026, 8, 10), date(2026, 8, 14)), 5),
+        ((date(2026, 8, 7), date(2026, 8, 11)), 2),
+        ((date(2026, 8, 6), date(2026, 8, 10)), 2),
+    ],
+    ids=[
+        "from-a-monday",
+        "to-a-saturday",
+        "with-a-holiday",
+        "a-week",
+        "to-the-monday",
+        "from-the-friday",
+        "before-a-saturday-holiday",
+        "no-monday",
+        "no-friday",
+    ],
+)
+def test_a_quota_by_the_26th_holds_the_saturdays_inside(
+    days: tuple[date, ...], units: int
+) -> None:
+    """2,600.00 a month: 100.00 a day, the Saturday between two days of leave too."""
+    assert month_of_leave(_by_26(), days) == (Decimal(units), Decimal(units * 100))
+
+
+def test_a_saturday_named_is_a_working_day() -> None:
+    """A week of six days: those left out are worked, the month is not whole."""
+    six = tuple(sorted({*_days(date(2026, 8, 3), date(2026, 8, 31)), date(2026, 8, 8)}))
+
+    assert month_of_leave(_by_26(), six) == (Decimal(22), Decimal(2200))
+
+
+@pytest.mark.parametrize(
+    ("others", "own", "units"),
+    [
+        ((date(2026, 10, 1), date(2026, 10, 9)), (12, 30), 17),
+        ((date(2026, 10, 1), date(2026, 10, 2)), (5, 30), 23),
+        ((date(2026, 10, 1), date(2026, 10, 10)), (12, 30), 15),
+    ],
+    ids=["two-saturdays", "none-between-the-two", "a-week-of-six-days"],
+)
+def test_the_month_the_leave_shares_with_inps(
+    others: tuple[date, date], own: tuple[int, int], units: int
+) -> None:
+    """The Saturdays inside the days of the firm alone, not those of INPS."""
+    inps = _days(*others)
+    if others[1].day == 10:
+        inps = (*inps, others[1])
+    firm = _days(*(date(2026, 10, day) for day in own))
+
+    assert part_month_of_leave(_by_26(), firm, others=inps)[0] == units
+    assert part_month_of_leave(_by_26(), inps, others=inps)[0] == len(inps)
+    whole = part_month_of_leave(_by_26(), (*inps, *firm), others=inps)
+    assert whole == (Decimal(len(inps) + units), Decimal(100 * (len(inps) + units)))
+
+
+def test_the_shared_month_is_never_more_than_a_month() -> None:
+    """June 2026, one day of INPS: 21 days and 4 Saturdays of the firm, 26 in all."""
+    inps, firm = (date(2026, 6, 1),), _days(date(2026, 6, 2), date(2026, 6, 30))
+    july = _days(date(2026, 7, 2), date(2026, 7, 31))
+
+    assert part_month_of_leave(_by_26(), firm, others=inps)[0] == 25
+    assert part_month_of_leave(_by_26(), july, others=(date(2026, 7, 1),))[0] == 25
+
+
+def test_a_quota_by_the_hour_has_no_saturdays_to_add() -> None:
+    """October 2026: fifteen days of eight hours, and never more than the 173."""
+    inps = _days(date(2026, 10, 1), date(2026, 10, 9))
+    firm = _days(date(2026, 10, 12), date(2026, 10, 30))
+    whole = _days(date(2026, 7, 2), date(2026, 7, 31))
+
+    hours, _ = part_month_of_leave(_pay(), firm, others=inps)
+    month, _ = part_month_of_leave(_pay(), whole, others=(date(2026, 7, 1),))
+    assert (hours, month) == (Decimal(120), Decimal(173))

@@ -21,8 +21,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import OvertimeEvent, OvertimeKind, ShiftKind, ShiftWorkEvent
-from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
+from ccnl_engine.events import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    NightShiftEvent,
+    OvertimeEvent,
+    OvertimeKind,
+    ShiftKind,
+    ShiftWorkEvent,
+)
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    SeniorityFact,
+    SenioritySource,
+    WeeklyHours,
+    WorkerCategory,
+)
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 if TYPE_CHECKING:
@@ -84,15 +98,116 @@ def test_every_hour_of_a_week_of_36(week: int, paid: str) -> None:
     assert _paid(event, WorkerCategory.OPERAIO, week) == Decimal(paid)
 
 
+_THIRD: dict[str, tuple[WorkEvent, str]] = {
+    "day": (OvertimeEvent(_DAY, Decimal(10), third_shift_week=True), "156.51"),
+    "night": (
+        OvertimeEvent(
+            _DAY, Decimal(10), kind=OvertimeKind.NIGHT, third_shift_week=True
+        ),
+        "168.10",
+    ),
+    "holiday": (
+        OvertimeEvent(
+            _DAY, Decimal(10), kind=OvertimeKind.HOLIDAY, third_shift_week=True
+        ),
+        "173.90",
+    ),
+    "night-holiday": (
+        OvertimeEvent(
+            _DAY, Decimal(10), kind=OvertimeKind.NIGHT_HOLIDAY, third_shift_week=True
+        ),
+        "191.29",
+    ),
+    "flexible-week": (
+        OvertimeEvent(
+            _DAY,
+            Decimal(10),
+            kind=OvertimeKind.MULTIWEEK,
+            multiweek_hours_before=Decimal(0),
+            third_shift_week=True,
+        ),
+        "11.59",
+    ),
+    "supplementary": (
+        OvertimeEvent(
+            _DAY, Decimal(10), kind=OvertimeKind.SUPPLEMENTARY, third_shift_week=True
+        ),
+        "127.53",
+    ),
+    "holiday-worked": (
+        HolidayWorkEvent(_DAY, hours=Decimal(8), third_shift_week=True),
+        "134.49",
+    ),
+    "sunday-worked": (
+        HolidayWorkEvent(
+            _DAY,
+            hours=Decimal(8),
+            kind=HolidayWorkKind.SUNDAY,
+            third_shift_week=True,
+        ),
+        "9.27",
+    ),
+    "night-worked": (
+        NightShiftEvent(_DAY, hours=Decimal(8), third_shift_week=True),
+        "37.10",
+    ),
+}
+
+
+@pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO])
+@pytest.mark.parametrize(("event", "paid"), _THIRD.values(), ids=_THIRD)
+def test_the_hours_of_who_rotates_in_the_week_of_the_third_shift(
+    event: WorkEvent, paid: str, category: WorkerCategory
+) -> None:
+    """11.5933 an hour: x 10 at 1.35, 1.45, 1.50, 1.65, 0.10 and 1.10, x 8 at 1.45.
+
+    The Sunday with another rest and the night in the pay of the month: 8 x 11.5933
+    at 10% and at 40%.
+    """
+    assert _paid(event, category) == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("third", "paid", "asked"),
+    [(True, "159.79", False), (False, "144.09", False), (None, "144.09", True)],
+    ids=["third-shift", "another-shift", "not-stated"],
+)
+def test_ten_hours_with_three_increments(
+    third: bool | None, paid: str, asked: bool
+) -> None:
+    """1,846.51 a month: 10 x 1.35 over 156 and over 173, asked when not stated."""
+    result = commercio_run(
+        OvertimeEvent(
+            _DAY, Decimal(10), in_periodic_shift=True, third_shift_week=third
+        ),
+        ccnl_id=_CCNL,
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2019, 6, 1), None),
+        seniority=SeniorityFact(
+            months=80, as_of=date(2026, 3, 1), source=SenioritySource.EMPLOYER_RECORDS
+        ),
+    )
+
+    assert amounts(result, "2026-03-regular_evt0") == [Decimal(paid)]
+    codes = [i.code for i in result.issues]
+    assert ("third_shift_week_unknown" in codes) is asked
+    assert "overtime_tier_exception_not_checked" not in codes
+
+
 @pytest.mark.parametrize(
     ("kind", "paid"),
     [
         (OvertimeKind.SUPPLEMENTARY, "115.00"),
         (OvertimeKind.ELASTIC_PLACEMENT, "8.36"),
+        (OvertimeKind.ELASTIC_INCREASE, "115.00"),
     ],
 )
 def test_the_hours_of_a_part_timer(kind: OvertimeKind, paid: str) -> None:
-    """Ten hours: 10 x 10.4541 x 1.10, and 8% of hours already in the pay."""
+    """Ten hours: 10 x 10.4541 x 1.10, and 8% of hours already in the pay.
+
+    Art. 39 prints no premium for the hours a clause adds: the 10% again.
+    """
     result = commercio_run(
         OvertimeEvent(_DAY, hours=Decimal(10), kind=kind),
         ccnl_id=_CCNL,

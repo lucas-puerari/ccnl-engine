@@ -75,6 +75,7 @@ def _request(
         roles=None,
         level_code="1",
         service_percentage_pay=None,
+        home_work=None,
     )
     return cast("PeriodCalculationRequest", fake)
 
@@ -171,6 +172,7 @@ def test_untracked_employment_is_a_full_month() -> None:
         roles=None,
         level_code="1",
         service_percentage_pay=None,
+        home_work=None,
     )
     proration = run_proration(
         cast("PeriodCalculationRequest", fake),
@@ -294,6 +296,7 @@ def _hourly_request(
         roles=None,
         level_code="1",
         service_percentage_pay=None,
+        home_work=None,
     )
     return cast("PeriodCalculationRequest", fake)
 
@@ -440,6 +443,7 @@ def test_an_exit_in_probation_names_the_day_paid_to() -> None:
             roles=None,
             level_code="4",
             service_percentage_pay=None,
+            home_work=None,
         ),
     )
     ccnl = load_ccnl("autoscuole-unasca")
@@ -470,6 +474,7 @@ def _waiter_request(started_on: date) -> PeriodCalculationRequest:
         "roles": frozenset({"percentualista"}),
         "level_code": "4",
         "service_percentage_pay": Decimal(1000),
+        "home_work": None,
         "paid_holiday_days": None,
     })
     return cast("PeriodCalculationRequest", fake)

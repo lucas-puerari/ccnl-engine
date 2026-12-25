@@ -29,10 +29,15 @@ from __future__ import annotations
 
 from dataclasses import replace
 from decimal import Decimal
+from functools import partial
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base, run_daily_base
-from ccnl_engine.absence.insured.days.rules import deducted_days, month_of_leave
+from ccnl_engine.absence.insured.days.rules import (
+    deducted_days,
+    month_of_leave,
+    part_month_of_leave,
+)
 from ccnl_engine.absence.insured.handlers import _decision, _span
 from ccnl_engine.absence.insured.hours.rules import hours_pay
 from ccnl_engine.absence.insured.issue.rules import no_quota
@@ -84,12 +89,12 @@ def _measure(shares: tuple[DayShare, ...], rules: GenderViolenceRules | None) ->
 
     Returns:
         :func:`month_of_leave` when the days are all of the months a CCNL adds,
-        else :func:`deducted_days`.
+        :func:`part_month_of_leave` when some are, else :func:`deducted_days`.
     """
-    months = rules is not None and rules.employer_months is not None
-    if months and all(s.employer == 1 for s in shares):
-        return month_of_leave
-    return deducted_days
+    if rules is None or rules.employer_months is None:
+        return deducted_days
+    others = tuple(s.day for s in shares if s.employer != 1)
+    return partial(part_month_of_leave, others=others) if others else month_of_leave
 
 
 def _employer_pay(

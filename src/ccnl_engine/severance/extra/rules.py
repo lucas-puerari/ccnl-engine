@@ -1,0 +1,29 @@
+"""The TFR a run accrues beside the share of its pay."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ccnl_engine.compensation.fixed_term.rules import overtime_tfr
+from ccnl_engine.compensation.home_work.policies import home_work_tfr
+from ccnl_engine.compensation.hourly.supplementary.rules import supplementary_tfr
+
+if TYPE_CHECKING:
+    from decimal import Decimal
+
+    from ccnl_engine.period.context.services import RunContext
+
+__all__ = ["extra_tfr_quota"]
+
+
+def extra_tfr_quota(ctx: RunContext) -> Decimal:
+    """Return the TFR quotas of the run that are no share of its TFR base.
+
+    Returns:
+        That of the non-occasional overtime of a fixed-term worker, of the
+        supplementary hours and of the pay of a home worker.
+    """
+    contract, events = ctx.contract, ctx.request.events
+    day = contract.tctx.competence
+    overtime = overtime_tfr(contract.ccnl, contract.level, events, day)
+    return overtime + supplementary_tfr(ctx) + home_work_tfr(ctx)
