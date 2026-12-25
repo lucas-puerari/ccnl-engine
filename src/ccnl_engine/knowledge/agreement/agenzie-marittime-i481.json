@@ -426,6 +426,52 @@
         "findings": [
           "The four bands cited a secondary site: art. 19 confirms 25%, 50%, 65% and 75%. The renewal of 2024 does not name the article."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-agenzie-marittime-i481-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 25 - Quattordicesima mensilità, p. 27 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+            "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-agenzie-marittime-i481-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the text layer of p. 27 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-agenzie-marittime-i481-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+            "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+          }
+        ],
+        "findings": [
+          "MATCH: the clause names the twelve months, 1 July to 30 June.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
+        ]
       }
     ]
   },
@@ -580,6 +626,35 @@
           "verified_at": "2026-10-18T11:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenziemarittime21-23.pdf",
+            "title": "ART. 25",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+            "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+          },
+          "page": "27",
+          "section": "Art. 25 - Quattordicesima mensilità",
+          "quote": "La quattordicesima mensilità è riferita all’anno che precede la data di pagamento, cioè al periodo dal 1° luglio dell’anno precedente al 30 giugno dell’anno in corso."
+        },
+        "transformation": "The period the clause names.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2024-09-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-agenzie-marittime-i481-fourteenth-accrual"
         }
       }
     },
@@ -1615,7 +1690,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
     "verification_status": "unverified",
-    "source_hash": "0d442acabfab0203651a897af33a4b28fc88496fa7361e9a661229e261162651",
+    "source_hash": "059893c2e0dd911c516661bca948725ba4f2525e222a5b6e023f08f30de1c77e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
