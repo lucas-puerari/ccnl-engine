@@ -62,41 +62,42 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~60k"
+    "workers_estimate": "~60k",
+    "inps_sectors": [
+      "artigianato",
+      "industria",
+      "terziario"
+    ]
   },
   "coverage": {
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: conglobated (minimi tabellari conglobati). Confirmed: ilccnl.it shows contingenza=0.00 for all levels. Back-calculation at Jul 2025: livello 4=1763.56/173=10.194 EUR/h, livello 1B=2160.15/173=12.487 EUR/h, livello 6=1452.42/173=8.394 EUR/h — all values divide to proportional hourly rates consistent with divisor 173, confirming conglobated model."
+        "text": "SALARY MODEL: the minimi of the verbale integrativo of 25 November 2024 (pp. 2-3, read on the page images) are one amount for each level, with no contingenza or EDR beside it."
       },
       {
         "kind": "info",
-        "text": "CNEL CODE: G016 confirmed from kitech.it and ADAPT farecontrattazione.it."
+        "text": "CNEL CODE: G016, archive of the CNEL, deposit 198585 (verbale integrativo of 25 November 2024)."
       },
       {
         "kind": "info",
-        "text": "TRANCHE DATES: four tranches — 2024-12-01 (from Nov 2024 verbale integrativo), 2025-07-01, 2026-03-01, 2026-11-01. Source: redigo.info. Cross-validated Mar 2026 values against kitech.it."
+        "text": "TRANCHE DATES: 1 December 2024, 1 July 2025, 1 March 2026 and 1 November 2026, the columns of the verbale integrativo of 25 November 2024, pp. 2-3."
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 173. Source: ilccnl.it explicit '173.00 ore'. Cross-validated via back-calculation across 3 levels (see conglobated check above)."
+        "text": "HOURLY DIVISOR: 173 for the week of 40 hours, 156 for that of 36: arts. 60 (operai, p. 52) and 65 (impiegati, p. 54), signed text of 27 February 2018 (sha256 0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513)."
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13 (tredicesima only). Source: ilccnl.it ('una mensilita globale di fatto'). No quattordicesima."
+        "text": "ADDITIONAL MONTHS: the thirteenth alone, arts. 61 (operai) and 66 (impiegati, p. 55), signed text of 27 February 2018 (sha256 0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513)."
       },
       {
         "kind": "info",
-        "text": "SENIORITY: biennale (every 24 months), maximum 5 scatti. Per-level EUR amounts from two independent aggregators (kitech.it, lavoro-economia.it): 1A=16.01, 1B=16.01, 2=14.20, 3=13.43, 4=12.65, 5bis=11.88, 5=11.36, 6=10.33. Cadence confirmed '5 aumenti biennali' from lavoro-economia.it. SIMPLIFICATION: primary source (CCNL PDF or official signatory site) not fetched; amounts not disputed by the 2024 rinnovo analysis (informaimpresa.it mentions only the NEW EUR 10 apprentice scatto, not a change to permanent scatti)."
+        "text": "SENIORITY: an increment every two years, five at most, arts. 58 (operai) and 67 (impiegati), signed text of 27 February 2018 (sha256 0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513): 1A and 1B 16.01, 2 14.20, 3 13.43, 4 12.65, 5bis 11.88, 5 11.36, 6 10.33."
       },
       {
         "kind": "info",
         "text": "APPRENTICE SENIORITY: EUR 10.00 from 2025-01-01. New clause introduced by Nov 2024 rinnovo ('Migliorata la norma relativa agli apprendisti che andranno a maturare gli scatti di anzianita'). Amount EUR 10.00 from CNA Ancona official communication. Zero before Jan 2025."
-      },
-      {
-        "kind": "info",
-        "text": "LEVEL 1A FUNCTION ALLOWANCE: indennita di funzione EUR 51.65, confirmed kitech.it Mar 2026 (base 2490.07 + allowance 51.65 = total 2541.72). Assumed constant from Dec 2024; no primary source shows a change in this amount through the 2024 rinnovo."
       },
       {
         "kind": "info",
@@ -109,7 +110,8 @@
       },
       {
         "kind": "info",
-        "text": "INPS: reuses 2026-artigianato.json (ARTIGIANATO sector)."
+        "text": "INPS SECTOR OF THE EMPLOYER: the CCNL has a Parte I for the artisan firms and a Parte II for the PMI and the micro-imprese that are not artisan. An artisan firm is classified artigianato; the others by the activity they carry out (art. 49 L. 88/1989), industria (printing) or terziario (agencies, web, photography). The employer states EmployerProfile.inps_sector; until it does the run is computed on the rates of the artigianato and has a missing_fact blocker. The FSBA is of the artisan firms alone (solidarity_funds.sectors).",
+        "capability": "inps_employer"
       },
       {
         "kind": "info",
@@ -356,48 +358,105 @@
         "note": "Scanned text read by OCR; the same sentence is in the consolidated text published by CNA Parma. Not amended by the ipotesi of 16 May 2022 and 18 November 2024."
       }
     },
-    "solidarity_fund": {
-      "code": "FSBA",
-      "covers_fixed_term": true,
-      "top_up_tiers": [
-        {
-          "max_employees": 15,
-          "employer_rate": "0.0045",
-          "employee_rate": "0.0015"
+    "solidarity_funds": [
+      {
+        "code": "FSBA",
+        "covers_fixed_term": true,
+        "top_up_tiers": [
+          {
+            "max_employees": 15,
+            "employer_rate": "0.0045",
+            "employee_rate": "0.0015"
+          },
+          {
+            "max_employees": null,
+            "employer_rate": "0.0075",
+            "employee_rate": "0.0025"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fsba-regolamento-2024",
+              "title": "Regolamento FSBA 11 settembre 2024",
+              "kind": "associazione",
+              "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+              "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+            },
+            "page": "2",
+            "section": "Art. 3 Aliquote contributive",
+            "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
+          },
+          "transformation": "Art. 3 c. 1 (from 1 January 2023): 0.60% of the INPS taxable pay up to 15 employees, 1.00% above, three quarters employer and one quarter worker; art. 1: employers of the artigianato (CSC 4, code 7B) are bound to FSBA, so every employee of the CCNL is charged, fixed terms included. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the employer headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-08T09:00:00Z",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-08T09:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-08-ai-comunicazione-artigianato-confartigianato-fsba"
+          }
         },
-        {
-          "max_employees": null,
-          "employer_rate": "0.0075",
-          "employee_rate": "0.0025"
-        }
-      ],
-      "provenance": {
-        "status": "verified",
-        "location": {
+        "sectors": [
+          "artigianato"
+        ]
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-11-18",
+        "tables_from": "2024-12-01",
+        "source": {
           "source_document": {
-            "document_id": "fsba-regolamento-2024",
-            "title": "Regolamento FSBA 11 settembre 2024",
-            "kind": "associazione",
-            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
-            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+            "document_id": "doc-d1c98be93c3e",
+            "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+            "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
           },
           "page": "2",
-          "section": "Art. 3 Aliquote contributive",
-          "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
+          "section": "Tabelle retributive Imprese artigiane, 'Nuovi minimi contrattuali', column 'Minimi dal 1° dicembre 2024', row 4; accordo of 18 November 2024, tables of the verbale integrativo of 25 November 2024",
+          "quote": "4 € 1.648,56 € 1.718,56 € 1.763,56 € 1.808,56 € 1.848,56"
         },
-        "transformation": "Art. 3 c. 1 (from 1 January 2023): 0.60% of the INPS taxable pay up to 15 employees, 1.00% above, three quarters employer and one quarter worker; art. 1: employers of the artigianato (CSC 4, code 7B) are bound to FSBA, so every employee of the CCNL is charged, fixed terms included. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the employer headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T09:00:00Z",
-          "effective_from": "2023-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T09:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-11-08-ai-comunicazione-artigianato-confartigianato-fsba"
+        "minimum_before": {
+          "1A": "2316.86",
+          "1B": "2019.29",
+          "2": "1894.34",
+          "3": "1776.68",
+          "4": "1648.56",
+          "5bis": "1508.00",
+          "5": "1441.80",
+          "6": "1357.71"
+        },
+        "minimum_before_by_subsector": {
+          "pmi": {
+            "1A": "2333.72",
+            "1B": "2033.99",
+            "2": "1908.13",
+            "3": "1789.61",
+            "4": "1660.56",
+            "5bis": "1518.97",
+            "5": "1452.30",
+            "6": "1367.60"
+          }
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "doc-d1c98be93c3e",
+            "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+            "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+          },
+          "page": "2-3",
+          "section": "Tabelle retributive Imprese artigiane (p. 2) and PMI (p. 3), 'Nuovi minimi contrattuali', column 'Minimi fino al 30 novembre 2024'",
+          "quote": "4 € 1.648,56 [...] [PMI] 4 € 1.660,56"
         }
       }
-    }
+    ]
   },
   "levels": [
     {
@@ -3551,7 +3610,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "0340c02ccedaa6eb9f8cd81809e78c895052eb8a41b4a8abba925e36c2a188cc",
+    "source_hash": "977c0f6951fa2227c684db46d8abd7798b45a530e23d78799f6c6d44164f7453",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4281,7 +4340,7 @@
         },
         {
           "code": "U_NIGHT_SHIFT_7",
-          "description": "Terzo turno e ore dopo le 22 del secondo turno terminante entro le 24; verificare non cumulo con lavoro notturno ordinario.",
+          "description": "Terzo turno, di 36 ore settimanali a parità di retribuzione.",
           "work": "night_shift",
           "rate": {
             "periods": [
@@ -4307,17 +4366,93 @@
               "section": "Art. 26 lett. a",
               "quote": "Per il 3° turno la maggiorazione è del 24%. Normalmentei turni si intendono di 8 ore ciascuno, comprensivi di mezz'ora di intervallo retribuito. In caso di turni non avvicendati è esclusa la maggiorazione per il 1° turno purchè questi inizi dopo le ore 6, termini entro le ore 14 e comprenda l'intervallo meridiano retribuito di 30 minuti. Il 2° turno non potrà terminare oltre le ore 24 con, in tal caso, una maggiorazione pari al 24% dopo le ore 22."
             },
-            "transformation": "Terzo turno e ore dopo le 22 del secondo turno terminante entro le 24; verificare non cumulo con lavoro notturno ordinario.",
+            "transformation": "24% of the hour of the third shift, the monthly pay over 156: art. 25 (p. 25) sets 'l'orario per il 3° turno [...] di 36 ore settimanali a parità di retribuzione', art. 60 (p. 52) 'In caso di orario settimanale di 36 ore la retribuzione oraria si ottiene dividendo la retribuzione mensile per 156', art. 65 (p. 54) the same for the impiegati 'per l'orario collegato al turno notturno'. An event of the night shift that states no service is this one. DECLARED READING: also in a rotation, where the week of the third shift is of 36 hours; over 173, eight hours of a level 4 in March 2026 would be 20.07 and not 22.26.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:20:06Z",
               "effective_from": "2018-02-27",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:20:06Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements"
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
             }
+          },
+          "shift_divisor": 156
+        },
+        {
+          "code": "U_SECOND_SHIFT_AFTER_22",
+          "description": "Ore dopo le 22 del 2° turno, che non termina oltre le 24.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.24"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fistelcisl-it-wp-content-uploads-2020-09-ccnl-area-comunicazione-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "26",
+              "section": "Art. 26 lett. a",
+              "quote": "Il 2° turno non potrà terminare oltre le ore 24 con, in tal caso, una maggiorazione pari al 24% dopo le ore 22."
+            },
+            "transformation": "24% of the hour of the second shift, the monthly pay over 173 (its week is of 40 hours), on the hours after 22: the event states the service secondo_turno_dopo_22.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:20:06Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:20:06Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+            }
+          },
+          "service": "secondo_turno_dopo_22"
+        }
+      ],
+      "week_divisors": [
+        {
+          "weekly_hours": "36",
+          "divisor": "156",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "52",
+              "section": "Articolo 60 Determinazione della retribuzione oraria; Articolo 65 (impiegati, p. 54); Articolo 25 (p. 25)",
+              "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173. In caso di orario settimanale di 36 ore la retribuzione oraria si ottiene dividendo la retribuzione mensile per 156. [Art. 25] l'orario per il 3° turno è di 36 ore settimanali a parità di retribuzione."
+            },
+            "transformation": "A worker always on the third shift states full_time_weekly_hours 36: the monthly pay is that of the 40 hours and every hour is paid over 156. For who rotates between the shifts only the 24% of the third shift is over 156; an hour of overtime in that week keeps 173, less than the text gives, unless the caller states the 36 hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:20:06Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:20:06Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
           }
         }
       ]
@@ -4345,33 +4480,268 @@
       }
     },
     "leave_rules": {
-      "default_annual_days": "20",
-      "entitlement_tiers": [
-        {
-          "service_months_min": 0,
-          "annual_days": "20"
-        },
-        {
-          "service_months_min": 60,
-          "annual_days": "22"
-        }
-      ],
+      "default_annual_days": "22.5",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "comunicazione-artigianato-confartigianato",
-            "title": "CCNL Comunicazione Artigianato (Confartigianato/CNA)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/comunicazione-artigianato"
+            "document_id": "ccnl-area-comunicazione-2018",
+            "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
           },
-          "section": "Ferie — 20 gg (<5aa), 22 gg (>=5aa); base 5 gg/settimana"
+          "page": "28",
+          "section": "Articolo 32 Ferie; Articolo 25 Orario di lavoro (p. 25)",
+          "quote": "i lavoratori che hanno un'anzianità di 12 mesi consecutivi presso la stessa azienda, hanno diritto ogni anno ad un periodo di ferie, con la retribuzione commisurata all'orario contrattuale pari a 180 ore a far data dal 1° luglio 1990. [Art. 25] fissato in 8 ore giornaliere e/o 40 settimanali."
         },
+        "transformation": "180 hours a year for every worker, whatever the service, in days of eight hours on the week of five days: 22.5. The contractual week is of 40 hours, so the 180 hours are four weeks and a half; the worker of the third shift (36 hours at the same pay) has the same four weeks and a half at the same monthly pay, not 180 hours of the higher hour. The text gives no more days by length of service and keeps none of an older clause but the conditions 'che siano praticate al lavoratore', assigned 'ad personam' (art. 56, p. 49), which are of the single worker. The file had 20 days, 22 after five years, of an aggregator.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T03:20:06Z",
+          "effective_from": "2018-02-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T03:20:06Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "27",
+          "ferie_divisor": "25.95",
+          "permit_hours": [
+            {
+              "bucket": "ex_festivita",
+              "hours": "26.66666666666666666666666667",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-comunicazione-2018",
+                    "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                    "kind": "associazione",
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                    "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+                  },
+                  "page": "51",
+                  "section": "Articolo 59 Riposi e festività, lett. c)",
+                  "quote": "4 giorni di riposo compensativo retribuito (8 ore per regime di prestazione su 5 giorni e 6 ore e 40 minuti per prestazione su 6 giorni, a parità di retribuzione rispetto alle 40 ore)"
+                },
+                "transformation": "Four days of 6 hours and 40 minutes: 26.67 hours on a week of six days.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T03:20:06Z",
+                  "effective_from": "2018-02-27",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T03:20:06Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+                },
+                "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
+              }
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "28",
+              "section": "Articolo 32 Ferie; Articolo 25 Orario di lavoro (p. 25)",
+              "quote": "i lavoratori che hanno un'anzianità di 12 mesi consecutivi presso la stessa azienda, hanno diritto ogni anno ad un periodo di ferie, con la retribuzione commisurata all'orario contrattuale pari a 180 ore a far data dal 1° luglio 1990. [Art. 25] Nel caso in cui la distribuzione dell'orario settimanale sia articolato in 6 giorni l'orario giornaliero è di 6 ore e 40 minuti."
+            },
+            "transformation": "180 hours in days of 6 hours and 40 minutes: 27 days, each of 173 / 6.6667 = 25.95 of the monthly pay; the same 180 hours are paid on both weeks.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:20:06Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:20:06Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "28-29",
+            "section": "Articolo 32 Ferie, cc. 2-4",
+            "quote": "Comunque ai lavoratori, che non abbiano maturato il diritto alle ferie intere, spetteranno tanti dodicesimi di ferie quanti sono i mesi interi di anzianità. Ai fini della maturazione di cui sopra, la frazione di un mese superiore ai 15 giorni sarà considerata come mese intero. Si computano, nell'anzianità, agli effetti della maturazione del diritto alle ferie, i periodi di assenza per malattia, infortunio, gravidanza e puerperio nei limiti previsti dal presente contratto e per assenze giustificate per un periodo non superiore a tre mesi complessivi nell'anno."
+          },
+          "transformation": "A twelfth for each month served more than 15 days. A justified absence without pay counts as service up to three months in the year: the caller states what an absence does to the accrual, and has to state it lost past the three months.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:20:06Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:20:06Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
+        }
+      },
+      "permits": [
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "16"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "25",
+              "section": "Articolo 25 Orario di lavoro",
+              "quote": "Le parti convengono che a partire dal 1° luglio 1990 ogni lavoratore avrà diritto a permessi retribuiti pari a 16 ore per anno solare. [...] I permessi di cui ai commi precedenti matureranno per le frazioni di anno in dodicesimi considerando un dodicesimo la frazione di mese superiore a 15 giorni."
+            },
+            "transformation": "16 hours of paid permits a year, in twelfths, a month served more than 15 days counting whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:20:06Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:20:06Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
+          }
+        },
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "32"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "51",
+              "section": "Articolo 59 Riposi e festività, lett. c); Articolo 64 (impiegati, p. 54)",
+              "quote": "c) A decorrere dal 1° gennaio 1985 i lavoratori usufruiranno di 4 giorni di riposo compensativo retribuito (8 ore per regime di prestazione su 5 giorni e 6 ore e 40 minuti per prestazione su 6 giorni, a parità di retribuzione rispetto alle 40 ore) in relazione alla soppressione delle festività di cui alla legge n. 54/1977. [Art. 64] In sostituzione delle festività infrasettimanali abolite dalla legge n. 54/1977, [...] vengono riconosciute 4 giornate di riposo con decorrenza della retribuzione."
+            },
+            "transformation": "Four days of eight hours, 32 hours a year, for operai and impiegati. DECLARED READING: the text does not say how they accrue in a year worked in part; they accrue in twelfths like the permits of art. 25 and the ferie of art. 32. Read as due for each abolished holiday that falls in the employment, a worker who leaves on 30 June would have all four (19 March, Ascension, Corpus Christi, 29 June), 32 hours in place of 16, and one hired on 1 July none.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:20:06Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:20:06Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
+          }
+        }
+      ],
+      "termination": {
+        "ferie_divisor": "21.625",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "52",
+            "section": "Articolo 60 Determinazione della retribuzione oraria; Articolo 65 (impiegati, p. 54); Articolo 25 (p. 25)",
+            "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173. [Art. 25] La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore"
+          },
+          "transformation": "The ferie and the permits left at the end are paid by the hour, the monthly pay over 173: a day of ferie of eight hours is the monthly pay over 21.625. DECLARED READINGS: the text has no clause of its own on the ferie left at the end (art. 32 gives as many twelfths as the months of service); the hours for the abolished holidays not taken are paid as the permits of art. 25, though art. 59 does not say it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:20:06Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:20:06Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
+        }
+      },
+      "permit_deadline": {
+        "carry_until_month": 1,
+        "buckets": [
+          "rol"
+        ],
+        "carry_fixed": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "25",
+            "section": "Articolo 25 Orario di lavoro, ultimo comma",
+            "quote": "Tali permessi dovranno essere utilizzati nel corso dell'anno. La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell'anno successivo."
+          },
+          "transformation": "The hours of a year not taken are paid with the pay of January of the next year, the last month of the clause.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:20:06Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:20:06Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
         }
       }
     },
@@ -4456,7 +4826,7 @@
           "section": "Art. 64 Riposi settimanali e giorni festivi (impiegati)",
           "quote": "Nel caso in cui le festività sopra elencate cadano di domenica, sarà dovuto, oltre alla normale retribuzione mensile, un ventiseiesimo della retribuzione stessa. [...] Per quanto riguarda le festività la cui celebrazione è spostata alla domenica, l'impiegato beneficerà del trattamento previsto per le festività che coincidono con la domenica."
         },
-        "transformation": "Impiegati and quadri: the national holidays and the other holidays of art. 64 (the patron included) on a Sunday, and 4 November celebrated on a Sunday, a 26th of the monthly pay.",
+        "transformation": "Impiegati and quadri: the national holidays and the other holidays of art. 64 (the patron included) on a Sunday, and 4 November celebrated on a Sunday, a 26th of the monthly pay. 4 October, a holiday of the law from 2026, is in neither list of arts. 59 and 64, which are closed: a 4 October on a Sunday pays nothing. Under the other reading, that the CCNL quota reaches every holiday of the law, 4 October 2026 would pay a level 4 impiegato 69.56 (1,808.56 / 26).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4501,7 +4871,7 @@
               "section": "Art. 59 Riposi e festività (operai), lett. b) e d)",
               "quote": "d) Le festività che cadono di domenica o nel giorno di riposo compensativo saranno retribuite nella misura di 1/6 dell'orario settimanale contrattuale."
             },
-            "transformation": "Operai: the holidays of letter b) (the patron included) on a Sunday or on the compensatory rest day, each paid a sixth of the contractual week (40 hours) at the hourly pay (the monthly pay over 173); 4 November is not named.",
+            "transformation": "Operai: the holidays of letter b) (the patron included) on a Sunday or on the compensatory rest day, each paid a sixth of the contractual week (40 hours) at the hourly pay (the monthly pay over 173); 4 November is not named. 4 October, a holiday of the law from 2026, is in neither list of arts. 59 and 64, which are closed: a 4 October on a Sunday pays nothing. Under the other reading, that the CCNL quota reaches every holiday of the law, 4 October 2026 would pay a level 4 operaio 69.69 (6.6667 hours of 10.4541).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5101,6 +5471,94 @@
           }
         }
       }
+    },
+    "sickness_rules_by_category": {
+      "operaio": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "carenza_min_days": 6,
+        "day_bands": [
+          {
+            "day_from": 4,
+            "day_until": 181,
+            "integration_rate": "1"
+          },
+          {
+            "day_from": 181,
+            "day_until": null,
+            "integration_rate": "0"
+          }
+        ],
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 21,
+            "comporto_days": 365
+          }
+        ],
+        "max_duration_days": 365,
+        "holiday": {
+          "rate": "1",
+          "excluded_days": [
+            "10-04"
+          ],
+          "includes_patron_saint": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "52",
+              "section": "Articolo 59 Riposi e festività, ultimo comma",
+              "quote": "Nel caso di assenza per malattia, infortunio, gravidanza e puerperio, l'azienda integrerà il trattamento degli Istituti mutualistici ed infortunistici, ove corrisposto, fino a raggiungere la retribuzione che per detta festività l'operaio avrebbe percepito se non fosse stato ammalato o infortunato."
+            },
+            "transformation": "A holiday of letter b) in the sickness reaches the whole pay of the day, on a waiting day not paid too. The list is closed: 4 October is not of it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:20:06Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:20:06Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "52",
+            "section": "Articolo 62 Trattamento economico per malattie ed infortuni, lett. a); Articolo 43 (pp. 42-43)",
+            "quote": "Al lavoratore assente per malattia verrà corrisposta una integrazione a quanto il lavoratore percepisce, in forza delle disposizioni legislative, fino al raggiungimento della paga globale di fatto. Questo dal 4º al 180º giorno. Se la malattia - o l'infortunio - hanno una durata certificata superiore ai 6 giorni, il trattamento economico di cui al 1° comma decorre dal 1º giorno. [Art. 43] nell'arco di 21 mesi si raggiungerà il limite predetto anche con più malattie"
+          },
+          "transformation": "Operai (and the apprentices for an operaio qualification, art. 36 point 12): topped up to the whole pay from the 4th to the 180th day; the first three days are paid only when the sickness lasts more than 6 days (carenza_min_days 6), so a sickness of 3 days pays nothing and one of 7 pays from the first. Nothing after day 180. The top-up is on the gross pay ('paga globale di fatto'): the share of INPS is taken off as it is. The job is kept for 12 months (365 days) of one illness, or of several in 21 months. The file paid the waiting days of every sickness.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:20:06Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:20:06Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
+        }
+      }
     }
   },
   "verification": {
@@ -5149,7 +5607,7 @@
         ],
         "independence": "same_process",
         "checked": [
-          "parameters.solidarity_fund"
+          "parameters.solidarity_funds"
         ]
       },
       {
@@ -5521,6 +5979,40 @@
           "Night overtime on a holiday had no rate and was refused: 65%.",
           "50% on a holiday matches.",
           "The quadri take art. 27 with a notice: art. 71 sends them to the company treatment."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 25, 26, 32, 43, 59, 60, 62, 64 and 65 of the signed text of 2018, read on the OCR and on the images of pp. 25, 26, 28, 51 and 52; the tables of the verbale of 25 November 2024, read on the images of pp. 2-3.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.time_supplements",
+          "work_rules.sunday_holidays",
+          "parameters.renewals",
+          "parameters.solidarity_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+            "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+          }
+        ],
+        "findings": [
+          "Ferie: 20 days (22 after five years) of an aggregator became the 180 hours of art. 32; they accrue, and what is left is paid at the end.",
+          "The 16 hours of permits and the four days for the abolished holidays were missing.",
+          "Operaio sick for up to six days: the first three days were paid, the text does not pay them.",
+          "The hour of the third shift is over 156, not 173.",
+          "The renewal increments in the minimo are measured on the table of 30 November 2024."
         ]
       }
     ]

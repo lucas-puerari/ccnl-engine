@@ -69,6 +69,14 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown number of the damage in the year: a light vehicle is charged "
         "the full measure, with a non-blocking damage_facts_unknown notice",
     ),
+    "Employment.assigned_tasks": requires_fact(
+        "base_salary",
+        "employment.assigned_tasks",
+        FactEnforcement.REPORTED,
+        "unknown tasks entrusted to a porter (Portieri art. 115): their "
+        "allowances are not paid, but the on-call duty of a full-time contract, "
+        "with a non-blocking assigned_tasks_unstated notice",
+    ),
     "Employment.holiday_company_offset": requires_fact(
         "base_salary",
         "employment.holiday_company_offset",
