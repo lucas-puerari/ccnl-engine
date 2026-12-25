@@ -611,11 +611,14 @@
         "section": "Art. 35(1)"
       },
       "discriminant": "disability_caregiver",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-law-104]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-law-104-by-the-hour]"
+      ],
+      "remediation": "Recheck Art. 35 c. 1 (assenze previste da particolari disposizioni di legge), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 60)."
     },
     {
       "id": "paid_leave_personal_hours",
@@ -671,11 +674,14 @@
         "section": "Art. 41(4)"
       },
       "discriminant": "child_illness",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-child-sickness]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Recheck Art. 41 c. 4 (congedi dei genitori), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 70)."
     },
     {
       "id": "parental_leave_first_thirty_days",
@@ -686,11 +692,14 @@
         "section": "Art. 41(3)"
       },
       "discriminant": "first_thirty_days",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-parental]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Recheck Art. 41 c. 3 (congedi dei genitori), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 69)."
     },
     {
       "id": "position_guarantee_fifteen_to_nineteen",
@@ -1440,11 +1449,14 @@
         "section": "Art. 36(1-3)"
       },
       "discriminant": "ninety_days",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:violence_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-violence]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Recheck Art. 36 c. 3 (congedi per le donne vittime di violenza), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 61)."
     },
     {
       "id": "wage_advance_vacancy_ipca",

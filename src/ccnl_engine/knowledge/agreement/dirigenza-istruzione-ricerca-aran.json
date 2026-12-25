@@ -652,7 +652,7 @@
     "effective_until": "2024-12-31",
     "source": "https://quifinanza.it/lavoro/ccnl-istruzione-ricerca-2022-2024-tabelle-retributive/1011686/",
     "verification_status": "unverified",
-    "source_hash": "8bdbb60dad71fe3e9cb59180a1c4818e4703108e07467b16d4cf33b91ea9c22d",
+    "source_hash": "c9ede619c5add2d1589169f77d74c74eaeb043b0a56d4d08c73ae859a53d3c67",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -943,7 +943,197 @@
           },
           "transformation": "The whole pay for every day of the injury, the waiting days included (carenza and integration at 1); the CCNL Area IR 2019-2021 (art. 1 c. 13) keeps the 2019 text in force where it does not replace it. The area mixes State dirigenti scolastici (INAIL gestione per conto dello Stato) and dirigenti of universities and research bodies: inail_indemnity is left at its default, so the INAIL share of the total is split on the derived daily base."
         }
-      }
+      },
+      "employer_paid": [
+        {
+          "leave": "maternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-ir-2019-2021",
+                "title": "CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario)",
+                "kind": "amministrazione",
+                "url": "https://www.flcgil.it/files/pdf/20240808/ccnl-area-dirigenza-istruzione-e-ricerca-2019-2021-del-7-agosto-2024.pdf",
+                "published_on": "2024-08-07",
+                "sha256": "2135b83f4ab2230ccacf14b657733ae67c3d0c2429b033cba605a7272e460a95"
+              },
+              "page": "20",
+              "section": "Art. 14 c. 2 (congedi dei genitori)",
+              "quote": "Nel periodo di congedo per maternità e per paternità di cui agli artt. 16, 17, 27-bis e 28, del d.lgs. n. 151/2001, alla lavoratrice o al lavoratore spettano l’intera retribuzione fissa mensile, inclusa la retribuzione di posizione, nonché quella di risultato nella misura in cui l’attività svolta risulti comunque valutabile a tal fine."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-08-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-istruzione-ricerca-aran-employer-paid-leaves"
+            },
+            "transformation": "The pay of the days stays as it is, with every contribution: the administration pays it, not INPS (D.Lgs. 151/2001 art. 2 c. 2). The pay tied to the presence is not in it, and the performance premium follows the local agreement. The retribuzione di posizione stays."
+          }
+        },
+        {
+          "leave": "paternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-ir-2019-2021",
+                "title": "CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario)",
+                "kind": "amministrazione",
+                "url": "https://www.flcgil.it/files/pdf/20240808/ccnl-area-dirigenza-istruzione-e-ricerca-2019-2021-del-7-agosto-2024.pdf",
+                "published_on": "2024-08-07",
+                "sha256": "2135b83f4ab2230ccacf14b657733ae67c3d0c2429b033cba605a7272e460a95"
+              },
+              "page": "20",
+              "section": "Art. 14 c. 2 (congedi dei genitori)",
+              "quote": "Nel periodo di congedo per maternità e per paternità di cui agli artt. 16, 17, 27-bis e 28, del d.lgs. n. 151/2001, alla lavoratrice o al lavoratore spettano l’intera retribuzione fissa mensile, inclusa la retribuzione di posizione, nonché quella di risultato nella misura in cui l’attività svolta risulti comunque valutabile a tal fine."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-08-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-istruzione-ricerca-aran-employer-paid-leaves"
+            },
+            "transformation": "The days of the leave of the father are paid as they are; the leave of art. 28 D.Lgs. 151/2001 is a maternity leave of the father. The retribuzione di posizione stays."
+          }
+        },
+        {
+          "leave": "parental_leave",
+          "share": "1",
+          "max_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-ir-2019-2021",
+                "title": "CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario)",
+                "kind": "amministrazione",
+                "url": "https://www.flcgil.it/files/pdf/20240808/ccnl-area-dirigenza-istruzione-e-ricerca-2019-2021-del-7-agosto-2024.pdf",
+                "published_on": "2024-08-07",
+                "sha256": "2135b83f4ab2230ccacf14b657733ae67c3d0c2429b033cba605a7272e460a95"
+              },
+              "page": "20",
+              "section": "Art. 14 c. 3 (congedi dei genitori)",
+              "quote": "Nell’ambito del congedo parentale previsto per ciascun figlio dall’art. 32, comma 1, del d.lgs. n. 151/2001, per le lavoratrici madri o, in alternativa, per i lavoratori padri, i primi trenta giorni di assenza, computati complessivamente per entrambi i genitori e fruibili anche frazionatamente, non riducono le ferie, sono valutati ai fini dell’anzianità di servizio e sono retribuiti per intero secondo quanto previsto dal comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-08-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-istruzione-ricerca-aran-employer-paid-leaves"
+            },
+            "transformation": "Thirty calendar days for each child, of the two parents together (ParentalLeaveEvent.topped_up_days_before holds those already paid). They are days of the leave of art. 32, so they take the place of the first month the law pays at 80% and do not add to it. The later days have the share of art. 34 D.Lgs. 151/2001 of the pay they lose, which the administration pays (INPS circ. 40/2016 par. 1). The holidays between two periods count (c. 5)."
+          }
+        },
+        {
+          "leave": "child_sickness",
+          "share": "1",
+          "max_days": 30,
+          "child_age_years": 3,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-ir-2019-2021",
+                "title": "CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario)",
+                "kind": "amministrazione",
+                "url": "https://www.flcgil.it/files/pdf/20240808/ccnl-area-dirigenza-istruzione-e-ricerca-2019-2021-del-7-agosto-2024.pdf",
+                "published_on": "2024-08-07",
+                "sha256": "2135b83f4ab2230ccacf14b657733ae67c3d0c2429b033cba605a7272e460a95"
+              },
+              "page": "20",
+              "section": "Art. 14 c. 4 (congedi dei genitori)",
+              "quote": "Successivamente al congedo per maternità o paternità di cui al comma 2 e fino al compimento del terzo anno di vita del bambino, nei casi previsti dall’art. 47 del d.lgs. n. 151/2001, alle lavoratrici madri ed ai lavoratori padri sono riconosciuti trenta giorni per ciascun anno, computati complessivamente per entrambi i genitori, di assenza retribuita secondo le modalità indicate nel comma 3."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-08-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-istruzione-ricerca-aran-employer-paid-leaves"
+            },
+            "transformation": "An AbsenceEvent of reason child_sickness before the third birthday of the child, within the thirty calendar days of the year of the two parents together, takes nothing off the month. The days past them, and those of an older child, have no pay (D.Lgs. 151/2001 artt. 47 and 48)."
+          }
+        },
+        {
+          "leave": "gender_violence_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-ir-2019-2021",
+                "title": "CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario)",
+                "kind": "amministrazione",
+                "url": "https://www.flcgil.it/files/pdf/20240808/ccnl-area-dirigenza-istruzione-e-ricerca-2019-2021-del-7-agosto-2024.pdf",
+                "published_on": "2024-08-07",
+                "sha256": "2135b83f4ab2230ccacf14b657733ae67c3d0c2429b033cba605a7272e460a95"
+              },
+              "page": "21",
+              "section": "Art. 15 c. 3 (congedi per le donne vittime di violenza)",
+              "quote": "Il trattamento economico spettante alla lavoratrice è quello previsto per il congedo di maternità, secondo la disciplina di riferimento."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-08-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-istruzione-ricerca-aran-employer-paid-leaves"
+            },
+            "transformation": "The days, or their halves by the hour, are paid as the maternity leave: the whole pay with every contribution. Ninety working days (c. 1), the length of the law."
+          }
+        },
+        {
+          "leave": "disability_permits",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "legge-104-1992-art33",
+                "title": "L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;104~art33",
+                "sha256": "6bd752dc31395051445668f14afa7712087cdd00a2972fa64259f8ef5574db40"
+              },
+              "page": "art. 33",
+              "section": "Art. 33 c. 3 L. 104/1992",
+              "quote": "ha diritto a fruire di tre giorni di permesso mensile retribuito coperto da contribuzione figurativa, anche in maniera continuativa"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2022-08-13",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-istruzione-ricerca-aran-employer-paid-leaves"
+            },
+            "transformation": "The three days, or their hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution. CCNL 6 August 2026 (PDF p. 9, c. 5) makes the days count for the holidays and the 13th."
+          }
+        }
+      ]
     }
   },
   "verification": {
@@ -1040,6 +1230,31 @@
         ],
         "findings": [
           "The advance of the 2025-2027 renewal, 0.6% of the tabellare from April 2025 and 1% from July 2025, was not in the file."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dirigenza-istruzione-ricerca-aran-employer-paid-leaves",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Leaves the administration pays itself: CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario), Art. 14 c. 2 (congedi dei genitori); CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario), Art. 14 c. 2 (congedi dei genitori); CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario), Art. 14 c. 3 (congedi dei genitori); CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario), Art. 14 c. 4 (congedi dei genitori); CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario), Art. 15 c. 3 (congedi per le donne vittime di violenza); L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026), Art. 33 c. 3 L. 104/1992.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flcgil.it/files/pdf/20240808/ccnl-area-dirigenza-istruzione-e-ricerca-2019-2021-del-7-agosto-2024.pdf",
+            "sha256": "2135b83f4ab2230ccacf14b657733ae67c3d0c2429b033cba605a7272e460a95"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;104~art33",
+            "sha256": "6bd752dc31395051445668f14afa7712087cdd00a2972fa64259f8ef5574db40"
+          }
+        ],
+        "findings": [
+          "The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted."
         ]
       }
     ]
