@@ -214,14 +214,17 @@ def test_the_surtax_of_the_total_less_what_the_other_payer_withheld() -> None:
 
 
 def test_the_somma_esente_the_other_payer_paid_is_recovered() -> None:
-    """100.00 paid and not due on the total: recovered in ten installments.
+    """100.00 paid and not due on the total: set against the deduction due instead.
 
-    L. 207/2024 art. 1 c. 4: a somma esente recovered above 60.00 is
-    withheld in ten installments, 10.00 on the conguaglio.
+    AdE circ. 4/E/2025 par. 1.2, p. 17: the somma esente not due because the
+    ulteriore detrazione is, is recovered "al netto dell'ulteriore detrazione
+    fiscale spettante".  The conguaglio gives 1,000.00 of it: nothing is put off.
     """
     result = _conguaglio((replace(_PRIOR, somma_esente_paid=Decimal(100)),))
 
     account = result.closing_state.cash.somma_esente
     assert account.recognized == Decimal(100)
-    assert account.recovered == Decimal("10.00")
-    assert account.reason == "overpayment_recovery_opened"
+    assert account.recovered == Decimal(100)
+    assert account.reason == "overpayment_recovered"
+    assert result.closing_state.cash.ulteriore_detrazione.net == Decimal(1000)
+    assert result.closing_state.cash.obligations.recoveries == ()

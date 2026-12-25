@@ -1,0 +1,53 @@
+"""The month of the qualified worker, through an injury (Chimica affini PMI).
+
+September 2026, three waiting days from the 8th, a twenty-fifth of the month each.
+Level D, 2,267.00 at 9.49%, is 272.04, and 262.33 at the 6.14% of an apprentice.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.events import WorkInjuryEvent
+from ccnl_engine.inputs import Apprentice, WorkerCategory
+from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
+
+_TRAINING = Apprentice(
+    30, "professionalizzante_C_H", training_ends_on=date(2027, 2, 28)
+)
+
+
+@pytest.mark.census("chimica-affini-pmi-unionchimica")
+@pytest.mark.parametrize(
+    ("apprentice", "waiting"),
+    [(_TRAINING, "262.33"), (None, "272.04")],
+    ids=["apprentice", "qualified"],
+)
+def test_the_waiting_days_of_a_level_d(
+    apprentice: Apprentice | None, waiting: str
+) -> None:
+    """The level the training leads to, with no increment for its months."""
+    month = run(
+        9,
+        WorkInjuryEvent(date(2026, 9, 7), date(2026, 9, 10)),
+        ccnl="chimica-affini-pmi-unionchimica",
+        level="D",
+        hired=date(2024, 3, 1) if apprentice else date(2026, 4, 1),
+        apprentice=apprentice,
+        category=WorkerCategory.OPERAIO,
+    )
+
+    assert paid(month, "_evt0_crnz") == Decimal(waiting)
+
+
+@pytest.mark.census("metalmeccanico-federmeccanica")
+def test_a_clause_that_does_not_compare_keeps_his_own_pay() -> None:
+    """Federmeccanica: the waiting days are of the pay of the training."""
+    training = Apprentice(5, "professionalizzante_36")
+    injury = WorkInjuryEvent(date(2026, 9, 7), date(2026, 9, 10))
+    month = run(9, injury, hired=date(2025, 4, 1), apprentice=training)
+
+    assert paid(month, "_evt0_crnz") == paid(month, "_evt0_abs")

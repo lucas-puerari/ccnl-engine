@@ -8,7 +8,6 @@ retribuzione di fatto [...] in atto al momento della scadenza".
 
 from __future__ import annotations
 
-from collections import Counter
 from dataclasses import dataclass
 from datetime import timedelta
 from decimal import Decimal
@@ -23,6 +22,20 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.element.types import MonthlyPayChain
 
 __all__ = ["MonthChains"]
+
+
+def _shares(
+    held: tuple[int, ...], weights: tuple[Decimal, ...]
+) -> tuple[tuple[int, Decimal], ...]:
+    """Return the share of each stretch in the weights of some days.
+
+    Returns:
+        The position of each stretch in ``held``, in order, and its share.
+    """
+    of = {n: Decimal(0) for n in sorted(held)}
+    for position, weight in zip(held, weights, strict=True):
+        of[position] += weight
+    return tuple((n, weight / sum(weights)) for n, weight in of.items())
 
 
 @dataclass(frozen=True)
@@ -79,23 +92,28 @@ class MonthChains:
         return tuple(reversed(found))
 
     def over(
-        self, days: tuple[date, ...]
+        self, days: tuple[date, ...], hours: tuple[Decimal, ...] = ()
     ) -> tuple[int, MonthlyPayChain, MonthlyPayChain]:
         """Return the stretch and the chains of the days of an event.
 
         A day of the event before the month takes the terms before the change.
 
+        Args:
+            days: The days of the event.
+            hours: The hours of the event on each of them, in any unit, for one
+                priced by the hour; the same on each when empty.
+
         Returns:
             Position of the last stretch the days touch, the chain and the
-            full-time chain in force on them, their mean by day when a change
-            falls between them.
+            full-time chain in force on them: when a change falls between
+            them, their mean by day and, the full-time one, by hour.
         """
         starts = [day for day, _ in self.stretches]
-        held = Counter(max(sum(s <= day for s in starts), 1) - 1 for day in days)
-        total = held.total()
-        shares = [(n, Decimal(count) / total) for n, count in sorted(held.items())]
+        held = tuple(max(sum(s <= day for s in starts), 1) - 1 for day in days)
+        even = (Decimal(1),) * len(days)
+        by_day, by_hour = _shares(held, even), _shares(held, hours or even)
         return (
             max(held),
-            blended_segments(tuple((self.stretches[n][1], s) for n, s in shares)),
-            blended_segments(tuple((self.full_stretches[n], s) for n, s in shares)),
+            blended_segments(tuple((self.stretches[n][1], s) for n, s in by_day)),
+            blended_segments(tuple((self.full_stretches[n], s) for n, s in by_hour)),
         )

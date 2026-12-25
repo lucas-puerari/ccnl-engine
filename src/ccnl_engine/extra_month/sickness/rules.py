@@ -2,17 +2,23 @@
 
 A CCNL may accrue them "nei limiti del periodo di conservazione del posto"
 (lavoro domestico art. 39 c. 3, ``SicknessCumulation.extra_months_within_comporto``):
-the days past the comporto, counted as the sick pay counts them, accrue
-nothing.  With a seniority not stated the longest comporto ends the accrual:
-the run reports the missing seniority, and no day is cut on a guess.
+the days past the comporto, counted as the sick pay counts them, with the same
+facts of the worker, accrue nothing.  With a seniority not stated the longest
+comporto ends the accrual, with a contract of unknown length the one of a permanent
+worker: the run of the sick days reports the missing fact, and no day is cut on a
+guess.  The days a certified disability adds to it accrue nothing either:
+in them "non decorrerà la retribuzione e l'anzianità in riferimento ad ogni
+[istituto]" (Informatica Unimatica, renewal of 8 April 2025, p. 7).
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
+from ccnl_engine.sickness.cumulation.vertical.rules import with_vertical_limits
 from ccnl_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
@@ -21,7 +27,6 @@ if TYPE_CHECKING:
 
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.seniority.inputs import SeniorityFact
     from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
 
 __all__ = ["late_sickness_days"]
@@ -59,7 +64,7 @@ def late_sickness_days(
     events: Iterable[WorkEvent],
     recorded: Iterable[SicknessEpisode],
     ccnl: CCNL | None,
-    seniority: SeniorityFact | None = None,
+    worker: SicknessWorker | None = None,
 ) -> frozenset[date]:
     """Return the sick days that accrue no extra month.
 
@@ -67,7 +72,7 @@ def late_sickness_days(
         events: Every event of the year, of any run.
         recorded: The episodes the opening state records.
         ccnl: The contract, whose clause ends the accrual.
-        seniority: The recognised seniority, which selects the comporto.
+        worker: The facts that select the comporto; ``None`` for none stated.
 
     Returns:
         The days past the comporto; empty without the clause.
@@ -81,18 +86,20 @@ def late_sickness_days(
         or not cumulation.extra_months_within_comporto
     ):
         return frozenset()
-    if seniority is None:
+    worker = SicknessWorker() if worker is None else worker
+    if len(cumulation.bands) == 1:
+        # One comporto: an illness before the seniority counts from is no error.
+        worker = replace(worker, seniority=None)
+    if worker.seniority is None:
         cumulation = _longest(cumulation)
+    if worker.contract_months is None:
+        worker = replace(worker, fixed_term=False)
+    cumulation = with_vertical_limits(cumulation, worker)
     episodes = _episodes(events, recorded)
     late: set[date] = set()
     for rank, episode in enumerate(episodes):
-        treatment = CumulativeTreatment(
-            rules,
-            cumulation,
-            episode,
-            tuple(episodes[:rank]),
-            SicknessWorker(seniority=seniority),
-        )
+        earlier = tuple(episodes[:rank])
+        treatment = CumulativeTreatment(rules, cumulation, episode, earlier, worker)
         days = (episode.started_on + timedelta(days=n) for n in range(episode.days))
         limit = treatment.comporto_limit()
         late.update(day for day in days if treatment.comporto_count(day) > limit)

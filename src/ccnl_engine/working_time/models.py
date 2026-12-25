@@ -26,6 +26,7 @@ from ccnl_engine.working_time.supplement.models import (
 from ccnl_engine.working_time.tfr.models import SupplementTfr
 from ccnl_engine.working_time.week.divisor import WeekDivisor, overlapping
 from ccnl_engine.working_time.week.normal.models import NormalWeek
+from ccnl_engine.working_time.week.role.models import RoleWeek
 
 
 class TimeSupplementKind(StrEnum):
@@ -157,8 +158,8 @@ class TimeSupplements(BaseModel):
     only when ``hourly_base_provenance`` is verified; otherwise the caller
     states the rate.  ``hourly_divisor_weekly_hours``, when set, is the
     full-time week of the divisor: another full-time week is not derived,
-    unless ``week_divisors`` holds its divisor; unset, the divisor holds for
-    every week but those, ``normal_week`` being the contractual one.
+    unless ``week_divisors`` holds its divisor or ``role_week`` covers it; unset, it
+    holds for every week but those, ``normal_week`` being the contractual one.
     ``individual_elements`` says whether the worker's individual elements
     enter the base (:class:`IndividualElementsRule`).
     ``hourly_minimum_by_level`` holds hourly floors of a sub-sector's own table.
@@ -183,9 +184,8 @@ class TimeSupplements(BaseModel):
     yearly 'quote esenti' (:class:`OvertimeExemptQuota`);
     ``supplementary_excess`` the rate of the part-time supplementary hours
     past a share of the agreed annual hours (:class:`SupplementaryExcess`);
-    ``multiweek_excess`` the points added to the multi-week premiums past a
-    threshold of hours (:class:`MultiweekExcess`); ``annual_limits`` those of
-    the year (:class:`AnnualLimits`); ``elastic_allowance`` what replaces them.
+    ``multiweek_excess`` the points added to the multi-week premiums past some hours,
+    ``annual_limits`` those of the year; ``elastic_allowance`` what replaces them.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -196,6 +196,7 @@ class TimeSupplements(BaseModel):
     hourly_divisor_weekly_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     week_divisors: tuple[WeekDivisor, ...] = Field(default=())
     normal_week: NormalWeek | None = None
+    role_week: RoleWeek | None = None
     individual_elements: IndividualElementsRule | None = None
     hourly_base_excluded: tuple[str, ...] = Field(default=())
     hourly_base_elements: HourlyBaseElements = HourlyBaseElements()

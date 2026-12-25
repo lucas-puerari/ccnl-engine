@@ -76,8 +76,21 @@ UNSUMMED = "sickness_illnesses_not_summed"
 _PROVISIONAL, _RULE = CalculationStatus.PROVISIONAL, IssueCause.RULE
 
 
+def _still_accrued(terms: SicknessTerms) -> str:
+    """Return what the run accrues on the days a disability adds.
+
+    Returns:
+        The words of the issue, without the ratei where the CCNL ends them
+        with the comporto.
+    """
+    cumulation = None if terms.rules is None else terms.rules.ccnl.cumulation
+    if cumulation is not None and cumulation.extra_months_within_comporto:
+        return "stops the ratei and goes on accruing ferie, permits, TFR"
+    return "goes on accruing ratei, ferie, permits, TFR"
+
+
 def _messages(
-    episode: SicknessEpisode, report: CumulationReport
+    episode: SicknessEpisode, report: CumulationReport, terms: SicknessTerms
 ) -> tuple[tuple[bool, str, str, str | None], ...]:
     """Return each condition with its issue code, message and fact.
 
@@ -134,8 +147,8 @@ def _messages(
             (
                 f"{name}: a certified disability keeps days past the comporto "
                 "without pay, and the CCNL stops the seniority of those days "
-                "for every institute; the run goes on accruing ratei, ferie, "
-                "TFR and seniority on them"
+                f"for every institute; the run {_still_accrued(terms)} and "
+                "seniority on them"
             ),
             None,
         ),
@@ -195,7 +208,7 @@ def cumulation_issues(
     """
     issues = [
         CalculationIssue(code, message, _PROVISIONAL, None, fact, "sickness", _RULE)
-        for holds, code, message, fact in _messages(episode, report)
+        for holds, code, message, fact in _messages(episode, report, terms)
         if holds
     ]
     serious = _serious_issue(episode, report, terms)

@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.hour.rules import beyond_its_dates
 from ccnl_engine.absence.month.rules import deduction_limit, paid_quotas
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -26,10 +27,6 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.inputs import AbsenceEvent
 
 __all__ = ["MonthLimit", "hours_deducted", "touched"]
-
-#: Most hours of absence one date can stand for: past them the dates stated
-#: are not those of the hours.  A bound of the engine, above any shift.
-_DAY_HOURS = 12
 
 
 @dataclass(frozen=True)
@@ -100,7 +97,7 @@ def touched(
     days = set(absent)
     for event in absences:
         in_days = event.working_days is not None or event.no_pay_due
-        if not in_days and event.hours > _DAY_HOURS * len(event.days):
+        if not in_days and beyond_its_dates(event):
             return frozenset(month)
         days.update(event.days)
     return frozenset(days)

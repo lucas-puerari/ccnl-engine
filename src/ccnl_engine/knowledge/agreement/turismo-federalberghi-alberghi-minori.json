@@ -5051,7 +5051,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "661c680d4002c765ba20f0b3f576ec5515e7255d3901c98f3167d289e2a57556",
+    "source_hash": "5580a8a443f8693ac9a2f72a4ad9b166f57d56f7618b48216ad2ae29179a3207",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5798,7 +5798,37 @@
           "review_id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-compared-with-hotels"
         }
       },
-      "quota_per_absent_day": true
+      "quota_per_absent_day": true,
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-turismo-2010",
+              "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+              "kind": "associazione",
+              "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+              "published_on": "2010-02-20",
+              "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+            },
+            "page": "134-135",
+            "section": "Art. 151 c. 1 - Retribuzione oraria",
+            "quote": "La retribuzione oraria si ottiene dividendo la retribuzione per: [...] 172 per il personale con orario normale di quaranta ore settimanali."
+          },
+          "transformation": "No clause speaks of an absence of some hours. Art. 150 c. 2 (p. 134) makes the 26th valid for the deduction of unpaid absences, and prices days: an absence of hours takes the price the CCNL prints for the hour, our reading. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker. Level 4 of the hotels with one and two stars, 1,653.86 a month, April 2026: 9.62 for one hour, 28.85 for three, 63.61 for 8, the 1/26; 76.92 with each hour whatever the day costs, the other reading. A third one takes the hour as an eighth of the 26th, 7.95: no clause prints a fraction of the day, and the article on the hour prints its price.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T09:31:00Z",
+            "effective_from": "2010-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T09:31:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-absence-hour"
+          }
+        }
+      }
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -6148,7 +6178,7 @@
             "quote": "il datore di lavoro corrisponderà al lavoratore assunto a tempo indeterminato, a titolo di anticipazione, l'indennità per inabilità temporanea assoluta e ne chiederà il rimborso all'Istituto assicuratore"
           },
           "transformation": "Injury day in full and 60% for the three days of carenza (Art. 170 c. 3, as D.P.R. 1124/1965 art. 73); the employer advances the INAIL indemnity to permanent workers (Art. 172); no top-up in the general part nor in the part of the aziende alberghiere (Art. 229 concerns uninsured impiegati only).",
-          "note": "Art. 170 c. 3 (OCR, p. 149): 'il datore di lavoro è tenuto a corrispondere ai lavoratori soggetti all'obbligo assicurativo contro gli infortuni sul lavoro l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza)'. Art. 172 c. 5: the advance is subject to INAIL authorisation.",
+          "note": "Art. 170 c. 3 (OCR, p. 149): 'il datore di lavoro è tenuto a corrispondere ai lavoratori soggetti all'obbligo assicurativo contro gli infortuni sul lavoro l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza)'. Art. 172 c. 5: the advance is subject to INAIL authorisation. READING, vertical part time by the week (Employment.work_pattern): of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. Level 4, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 48.60 lost with no day of work missed; the 60% on top of the whole month, 72.91 more. A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -8708,6 +8738,54 @@
         ],
         "findings": [
           "Confirmed on the clauses alone, arts. 23 c. 3 and 163 c. 10, which are the same for both kinds of hotel: the two sums are in every institute 'incluso il trattamento di fine rapporto'. The questions had the pay table of the other hotels: no amount of this file was read again."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-absence-hour",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What an unpaid absence of some hours deducts in the hotels with one and two stars, read on the page of the signed text (arts. 150 and 151): the price of the hour, and whether a clause stops the hours of a date at the day. The rule of the other hotels, on their own pay.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "One hour of absence, until now refused without AbsenceEvent.hourly_rate, deducts 1/172: 9.62 at level 4 in April 2026. Eight hours of one date stop at the 1/26, 63.61, not 76.92. A part-timer's day stated in hours takes his 1/26 too, 31.81 at 20 hours.",
+          "Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-turismo-federalberghi-alberghi-minori-absence-hour-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the price of an hour and of a day of unpaid absence by a separate model, on the page images alone, with open questions. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-turismo-federalberghi-alberghi-minori-absence-hour"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "MATCH: the hour is the monthly pay over 172 for the 40-hour week (art. 151, p. 135) and the day the 26th, valid for the deduction of unpaid absences (art. 150 c. 2, p. 134): on 1,650.00 it finds 9.59 for one hour, 28.78 for three, 76.74 for eight at the hourly quota and 63.46 for the day.",
+          "OPEN: no page prices a part of a day. It lists the hour of art. 151, an eighth of the 26th (7.93 on 1,650.00) and a whole day, and says that the pages do not choose. The file takes the hour the CCNL prints, as for the other hotels.",
+          "MATCH: no clause it read stops the hours of a date at the day, or says which of the two amounts a whole day stated in hours takes: declared in the file as our reading."
         ]
       },
       {

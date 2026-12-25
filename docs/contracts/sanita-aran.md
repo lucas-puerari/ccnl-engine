@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-27 |
-| **Last review** | 2026-12-24 |
+| **Last review** | 2026-12-25 |
 | **Latest salary tranche** | 2024-01-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-24 | claude-opus-5-6 (ai) | Leaves the ente pays itself: CCNL 27.10.2025 arts. 39 c. 1, 44, 45, 51 c. 1, 59, 60 and CCNL 2.11.2022 art. 53, with D.Lgs. 151/2001 arts. 2, 22, 27-bis, 32, 34, 35, 42, 47, 57. | corrected | The maternity, the paternity, the first thirty days of parental leave, the violence leave and the permits of L. 104/1992 had the INPS indemnity of the private sector, free of contributions, in place of the ordinary pay of the ente: a nurse on leave for March 2026 had 2,070.18 in place of 2,298.21.<br>Thirty days a year of the sickness of a child were deducted as an unpaid absence: 399.34 a week. |
 | 2026-12-24 | claude-opus-5-6 (ai) | The pay an unpaid absence divides, apart from that of a strike: CCNL 27.10.2025 arts. 57 and 59. | corrected | An unpaid day took off the tabellare alone, the base art. 57 names for the strike: a nurse lost 79.87 in place of 88.39 a day. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL Comparto Sanità 2019-2021, 2 novembre 2022, Art. 50 cc. 2 and 4 (permessi giornalieri retribuiti); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025. | corrected | Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading. |
+| 2026-12-25 | claude-opus-5-6 (ai) | Whether the hours of an unpaid absence on one date stop at the day, and the hours of a strike: the articles on the hour, the day and the strike shorter than the day. | corrected | The hours of one date had no limit: 7 hours and 12 minutes took off 106.07 where the day is 88.39. They stop at the day, our reading.<br>The strike shorter than the day keeps the price of each hour, as its clause says. |
 
 ## Salary table
 
