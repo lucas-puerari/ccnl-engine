@@ -38,6 +38,16 @@ def test_a_fraction_counts_above_half_a_step(units: str, count: int) -> None:
     assert task.count(Decimal(units)) == count
 
 
+@pytest.mark.parametrize(
+    ("units", "count"), [("300", 0), ("301", 6), ("325", 6), ("326", 7), ("400", 8)]
+)
+def test_a_task_paid_from_a_size_counts_every_unit(units: str, count: int) -> None:
+    """Fifty square metres a step, all of them once above 300."""
+    task = _task(above=Decimal(300), step=Decimal(50))
+
+    assert task.count(Decimal(units)) == count
+
+
 def test_a_divisible_task_counts_its_units_as_they_are() -> None:
     """The euros collected, beyond the free ones."""
     assert _task(divisible=True).count(Decimal("12.5")) == Decimal("12.5")
@@ -85,7 +95,7 @@ def test_a_task_is_whole_continuous_and_reduced_by_default() -> None:
     """What a task is when the data say nothing."""
     task = _task()
 
-    assert (task.free, task.step) == (Decimal(0), Decimal(1))
+    assert (task.free, task.above, task.step) == (Decimal(0), Decimal(0), Decimal(1))
     assert (task.maximum, task.group) == (None, None)
     assert not task.divisible
     assert not task.full_time_default

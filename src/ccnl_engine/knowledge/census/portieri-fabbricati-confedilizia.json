@@ -771,10 +771,10 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-cadastral_rooms-56-0.97]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-floors_cleaned-9-15.92]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A5-yard_square_metres-426-2.91]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A5-yard_square_metres-425-1.94]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-green_square_metres-250-2.91]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-green_square_metres_machine_watered-250-1.46]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A5-yard_square_metres-426-8.73]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A5-yard_square_metres-425-7.76]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-green_square_metres-250-4.85]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-green_square_metres_machine_watered-250-2.43]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A6-sums_collected-12345.60-61.73]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-boilers_gas_oil-2-45.96]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_gas_oil-2-45.92]",
@@ -790,7 +790,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-lifts_rescue-4-6.89]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-lifts_rescue-7-8.14]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[office_flats-2-amounts4]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_fifty_five_rooms_are_within_the_salary",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_what_the_tables_leave_out_is_within_the_salary",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_a_part_time_keeps_whole_the_tasks_of_article_121",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_thirteenth_counts_the_continuous_tasks",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_hourly_pay_counts_the_continuous_tasks"

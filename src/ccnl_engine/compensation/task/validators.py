@@ -54,13 +54,13 @@ def task_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
                 "none is stated and none is paid; state Employment.assigned_tasks",
             )
         )
-    elif request.assigned_tasks and request.individual_elements:
+    paid = owed or any((request.assigned_tasks or {}).values())
+    if paid and request.individual_elements:
         issues.append(
             _notice(
                 REPEATED,
-                "tasks and individual elements are both stated: check that no "
-                "element is the allowance of a task already in "
-                "Employment.assigned_tasks",
+                "the run pays both tasks and individual elements: check that no "
+                "element is the allowance of a task, or it is paid twice",
             )
         )
     if owed:

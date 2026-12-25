@@ -57,7 +57,9 @@ class TaskAllowance(BaseModel):
         code: Code the caller names in ``Employment.assigned_tasks``.
         description: Name and article of the task.
         prices: Prices by level; a level without one is not paid the task.
-        free: Units the salary already covers (50 rooms, 300 square metres).
+        free: Units the salary already covers (50 rooms).
+        above: Size the building must exceed for the task to be paid, then on
+            all its units ("per superfici superiori a mq. 300").
         step: Units one price is for (10 rooms); a fraction counts as a
             whole step when it is above half of it ("frazione superiore a 5").
         maximum: Most units the agreement admits (6 entrances).
@@ -77,6 +79,7 @@ class TaskAllowance(BaseModel):
     description: str
     prices: tuple[TaskPrice, ...] = Field(min_length=1)
     free: Decimal = Field(default=_ZERO, ge=0)
+    above: Decimal = Field(default=_ZERO, ge=0)
     step: Decimal = Field(default=_ONE, gt=0)
     maximum: Decimal | None = Field(default=None, gt=0)
     divisible: bool = False
@@ -107,8 +110,11 @@ class TaskAllowance(BaseModel):
 
         Returns:
             The steps beyond the free units, a fraction above half a step
-            counted whole; the units as they are for a divisible task.
+            counted whole; the units as they are for a divisible task; none of
+            a building not above the size the task is paid from.
         """
+        if units <= self.above:
+            return _ZERO
         beyond = max(units - self.free, _ZERO)
         if self.divisible:
             return beyond

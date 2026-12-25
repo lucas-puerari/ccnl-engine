@@ -200,8 +200,12 @@ assigned_tasks = {
 - A task the CCNL does not pay at the level, an unknown code, or two tasks that
   exclude each other raise `InvalidInputError`.
 - Remove from `Employment.individual_elements` an allowance stated here, or it
-  is paid twice. A run with both gives a notice.
-- The boilers are paid in the season only: state them run by run.
+  is paid twice. A run that pays both gives a notice.
+- `yard_square_metres` and `green_square_metres` take the whole area: above 300
+  and 100 square metres all of it is paid.
+- The boilers are paid in the season only: state them run by run. 2 units are
+  two boilers in the same room (+50%); on two in different rooms the text is
+  silent.
 
 ## Seniority increments (*scatti di anzianità*)
 

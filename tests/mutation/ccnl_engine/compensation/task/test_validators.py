@@ -88,6 +88,16 @@ def test_the_notices_of_a_porter_with_lodging() -> None:
             {"assigned_tasks_beside_individual_elements"},
         ),
         ("A4", {"on_call": Decimal(0)}, (), set()),
+        ("A4", {"on_call": Decimal(0)}, _EXTRA, set()),
+        (
+            "A4",
+            {},
+            _EXTRA,
+            {
+                "assigned_task_by_default",
+                "assigned_tasks_beside_individual_elements",
+            },
+        ),
         ("C3", None, (), set()),
     ],
 )
@@ -106,8 +116,8 @@ def test_the_double_count_is_named() -> None:
     (issue,) = _issues("A3", {"lifts": Decimal(1)}, _EXTRA).values()
 
     assert issue.message == (
-        "tasks and individual elements are both stated: check that no element is "
-        "the allowance of a task already in Employment.assigned_tasks"
+        "the run pays both tasks and individual elements: check that no element is "
+        "the allowance of a task, or it is paid twice"
     )
 
 

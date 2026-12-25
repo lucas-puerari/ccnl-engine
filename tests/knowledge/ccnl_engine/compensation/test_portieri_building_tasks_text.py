@@ -11,9 +11,10 @@ pp. 71-74.  By hand, March 2026:
   5.78.
 - 4 entrances: 53.53 + 2 x 26.76 = 107.05; 48.19 + 48.18 = 96.37; 51.04 + 51.04
   = 102.08; 53.90 + 53.90 = 107.80.
-- 9 floors, four from the sixth: 15.92.  426 square metres of yard, 126 beyond
-  300: two fifties and 26, above 25, three steps of 0.97, 2.91; 425, 1.94.  250 of
-  green: three, 2.91; watered by a machine 1.455, 1.46.
+- 9 floors, four from the sixth: 15.92.  A yard above 300 square metres pays its
+  whole area: 426 are eight fifties and 26, above 25, nine steps of 0.97, 8.73;
+  425, eight, 7.76.  250 of green, above 100: five, 4.85; watered by a machine
+  2.425, 2.43.
 - 0.50% of 12,345.60 collected: 61.73.
 - Boilers: coal 48.34, two in a room 72.51, 48.29 and 72.44 (72.435) for A8 and A9;
   gas oil 30.64 and 45.96, 30.61 and 45.92; gas 17.55 and 26.33, 17.53 and 26.30; hot
@@ -113,10 +114,11 @@ def test_each_profile_has_its_column(
     [
         ("A3", "cadastral_rooms", "56", "0.97"),
         ("A3", "floors_cleaned", "9", "15.92"),
-        ("A5", "yard_square_metres", "426", "2.91"),
-        ("A5", "yard_square_metres", "425", "1.94"),
-        ("A3", "green_square_metres", "250", "2.91"),
-        ("A3", "green_square_metres_machine_watered", "250", "1.46"),
+        ("A5", "floors_cleaned", "9", "15.92"),
+        ("A5", "yard_square_metres", "426", "8.73"),
+        ("A5", "yard_square_metres", "425", "7.76"),
+        ("A3", "green_square_metres", "250", "4.85"),
+        ("A3", "green_square_metres_machine_watered", "250", "2.43"),
         ("A6", "sums_collected", "12345.60", "61.73"),
         ("A3", "boilers_coal", "1", "48.34"),
         ("A1", "boilers_coal", "2", "72.51"),
@@ -151,9 +153,16 @@ def test_the_units_of_a_task_pay_the_amount_of_the_table(
     assert _paid(_run(level, {task: units})) == {task: amount}
 
 
-def test_fifty_five_rooms_are_within_the_salary() -> None:
-    """A fraction of five is not "superiore a 5"."""
-    assert _paid(_run("A3", {"cadastral_rooms": "55"})) == {}
+def test_what_the_tables_leave_out_is_within_the_salary() -> None:
+    """A fraction of five rooms, five floors, areas not above the size."""
+    tasks = {
+        "cadastral_rooms": "55",
+        "floors_cleaned": "5",
+        "yard_square_metres": "300",
+        "green_square_metres": "100",
+    }
+
+    assert _paid(_run("A3", tasks)) == {}
 
 
 @pytest.mark.parametrize(
@@ -238,7 +247,7 @@ def test_a_part_time_keeps_whole_the_tasks_of_article_121() -> None:
     assert _paid(result) == {
         "lifts": "1.27",
         "entrances": "26.77",
-        "yard_square_metres": "1.94",
+        "yard_square_metres": "7.76",
         "waste_bags": "15.00",
     }
 
@@ -289,6 +298,11 @@ def test_what_a_run_says_of_the_tasks() -> None:
     assert codes("A3", None, elements=(extra,)) == {"assigned_tasks_unstated"}
     assert codes("A3", {"lifts": "1"}, elements=(extra,)) == {
         "assigned_tasks_beside_individual_elements"
+    }
+    assert codes("A4", None, elements=(extra,)) == {
+        "assigned_tasks_unstated",
+        "assigned_task_by_default",
+        "assigned_tasks_beside_individual_elements",
     }
     assert codes("A3", {}) == set()
     assert codes("C3", None) == set()
