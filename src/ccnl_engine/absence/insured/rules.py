@@ -106,26 +106,27 @@ class MonthPay:
         out = sum(never, _ZERO)
         return out / self.monthly if out else _ZERO
 
-    def deducted(self, first: date, last: date) -> tuple[Decimal, Decimal]:
+    def deducted(
+        self, first: date, last: date, off: frozenset[date] = frozenset()
+    ) -> tuple[Decimal, Decimal]:
         """Return the payable units of ``first``-``last`` and their pay.
 
-        A whole calendar month is the divisor: the monthly pay is deducted
-        in full whatever the working days of the month.
+        A whole calendar month is the divisor, whatever its working days; the
+        units of the days ``off`` among them are then left out.
 
         Returns:
             ``(units, pay)``: the CCNL payable days (hours for an hourly
-            quota), never more than the divisor, and the quota of the chain
-            for them, rounded once.
+            quota), within the divisor, and their pay, rounded once.
         """
         if last < first:
             return _ZERO, _ZERO
-        divisor = self.quota.divisor
-        per_day = self.quota.daily_hours or _ONE
-        quota = self.quota
+        quota, divisor = self.quota, self.quota.divisor
+        per_day = quota.daily_hours or _ONE
         days = Decimal(payable_days(quota.method, first, last, quota.rest_day))
+        free = sum(payable_days(quota.method, d, d, quota.rest_day) for d in off)
         month_end = calendar.monthrange(last.year, last.month)[1]
         whole = first.day == 1 and last.day == month_end and first.month == last.month
-        units = divisor if whole else min(days * per_day, divisor)
+        units = (divisor if whole else min(days * per_day, divisor)) - free * per_day
         part = self.chain.prorated(units, divisor)
         return units, part.base + part.seniority + part.absence_total
 
@@ -140,13 +141,15 @@ class MonthPay:
             return units, pay
         return units, self.room if self.takes_rest else min(pay, self.room)
 
-    def owed(self, first: date, last: date) -> Decimal:
+    def owed(
+        self, first: date, last: date, off: frozenset[date] = frozenset()
+    ) -> Decimal:
         """Return the pay the CCNL treatment of ``first``-``last`` is of.
 
         Returns:
             The pay :meth:`deducted` with the agreed share of its units.
         """
-        units, pay = self.deducted(first, last)
+        units, pay = self.deducted(first, last, off)
         return pay + self.agreed_share * units / self.quota.divisor
 
     def grossed(self, insurer: Decimal, *, net_basis: bool) -> Decimal:

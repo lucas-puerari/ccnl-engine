@@ -4747,7 +4747,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "62978b1e06de2f5571513196101e5978b9ef7cab3393fb7b151678d92a144458",
+    "source_hash": "b7ca61492658dbbaac158548de37a42e762bad4bcb524c002609d84b54741f1d",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -6403,7 +6403,8 @@
             "verified_at": "2026-12-23T13:04:00Z",
             "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
             "effective_from": "2023-02-28"
-          }
+          },
+          "note": "READING, vertical part time by the week (Employment.work_pattern): of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. In the probation, where the law alone is due, level 1, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 27.79 lost with no day of work missed; the 60% on top of the whole month, 41.69 more. A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL."
         },
         "after_probation": "everyone",
         "extra_months_withheld": true

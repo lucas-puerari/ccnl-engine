@@ -75,11 +75,11 @@
       },
       {
         "kind": "info",
-        "text": "RENEWAL OF 2025 IN FORCE: the deposit has the ipotesi of 8 April 2025, subject to the assemblies by 10 May. The national secretariats of the three unions told Confapi on 20 May 2025, 'a seguito della consultazione svoltasi', 'il positivo scioglimento della riserva' (letter reproduced by ilccnl.it, https://ilccnl.it/ccnl/comunicazione---piccola-industria/comunicazione---piccola-industria-dal-010801, which prints 8 April 2024 for the date of the ipotesi; IPSOA reports the same of 8 April 2025). Secondary evidence: the letter itself has not been found on the site of a signatory."
+        "text": "RENEWAL OF 2025 IN FORCE: the deposit has the ipotesi of 8 April 2025, subject to the assemblies by 10 May. The national secretariats of the three unions told Confapi on 20 May 2025, 'a seguito della consultazione svoltasi', 'il positivo scioglimento della riserva' (letter reproduced by ilccnl.it, https://ilccnl.it/ccnl/comunicazione---piccola-industria/comunicazione---piccola-industria-dal-010801, which prints 8 April 2024 for the date of the ipotesi; IPSOA reports the same of 8 April 2025). Secondary evidence: the letter itself is not on the sites of the three unions, searched again on 25 December 2026; SLC-CGIL lists the ipotesi and the verbale of 14 April 2025 among its contracts in force. Only the entry into force rests on it: every amount is printed in the signed texts deposited at the CNEL (216350), the minimi of 2025, 2026 and 2027, and with them the increases taxed at 5% by L. 199/2025, in the verbale of 14 April 2025 (p. 12); the 300 euro of welfare of 2025-2027 (p. 5) and the 90 days more of comporto for a certified disability (p. 7) in the ipotesi. Without the renewal the minimi of September 2023 would still hold."
       },
       {
         "kind": "info",
-        "text": "SALARY MODEL — CONGLOBATED: base_salary values are the total monthly pay at each date: minimo of the table signed on 14 April 2025 (CNEL 216350, p. 12), contingenza of annex 24 of the printed edition of 2021, frozen since 1994, and EDR of EUR 10.33. No level has a function allowance: the EUR 51.65 a month of art. 88 are only of the quadri of the graphic and publishing sector in force on 16 March 1993. fixed_allowances holds the cash allowance alone, owed for the role maneggio_denaro."
+        "text": "SALARY MODEL — CONGLOBATED: base_salary values are the total monthly pay at each date: minimo of the table signed on 14 April 2025 (CNEL 216350, p. 12), contingenza of annex 24 of the printed edition of 2021, frozen since 1994, and EDR of EUR 10.33. No level has a function allowance: the EUR 51.65 a month of art. 88 are only of the quadri of the graphic and publishing sector in force on 16 March 1993. fixed_allowances holds the cash allowance alone, owed for the role maneggio_denaro. The staff that came from another CCNL in 2001 keeps the difference above the contractual pay as 'superminimo ad personam' (agreement of 11 December 2001, printed edition of 2021, p. 217): the caller states it as Employment.individual_elements, not absorbable."
       },
       {
         "kind": "info",
@@ -103,7 +103,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY: 5 scatti biennali (cadence 24 months). Source: Art. 45 G029 CCNL 2021 PDF ('per ogni biennio, e fino ad un massimo di 5 bienni'). Per-level amounts from same article (effective from 01/01/2002 update). kitech April 2025 table confirms same amounts unchanged in the 2025 renewal."
+        "text": "SENIORITY: five biennial increments by level (CCNL of 12 April 2006, art. 36, pp. 81-82; printed edition of 2021, art. 45, pp. 93-95). The run reprices the matured increments at the level it is given, as the article wants for a promotion. Two cases need SeniorityFact.earned, the count and the amount on the payslip: an automatic passage of level, which leaves the matured increments at their amount, and the staff that came from another CCNL in 2001, whose old amounts stay, with up to six increments for who had three. Without it the run pays the amounts of the level and five increments at most."
       },
       {
         "kind": "info",
@@ -639,6 +639,44 @@
           "It leaves open what the file declares as a reading: the half pay of a vertical part time for 86 days or for six months, the overtime, the thirteenth and the TFR on the difference of the higher duties, the INPS indemnity set against the gross pay in the notice.",
           "No clause on money without a row or an exclusion in the articles it listed."
         ]
+      },
+      {
+        "id": "2026-12-25-ai-unimatica-pay-rows",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The pay before the renewal of 2025, the biennial increments (art. 45), the sick days that count for the thirteenth (arts. 64 and 72) and the staff that came from another CCNL in 2001 (annex 14).",
+        "independence": "same_process",
+        "checked": [
+          "levels",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "work_rules.sickness_rules",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+            "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+          },
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+            "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
+          }
+        ],
+        "findings": [
+          "The sick days past the comporto matured the thirteenth; the two articles count them 'nei limiti della conservazione del posto'. They now stop, with the comporto of a permanent worker, of a fixed term, of an apprentice and of a vertical part time; the 90 days more of a certified disability mature nothing.",
+          "The increases of the renewal of 8 April 2025 were not measured, so a worker with up to 33,000 euro in 2025 had the ordinary IRPEF on them and an open issue: the table before the renewal is now in the file and they take the 5% of L. 199/2025.",
+          "The minimo of level 4 before the renewal is 1,518.10 in three texts and 1,518.13 in two; the file follows the table of 14 April 2025, which corrects the one of 8 April.",
+          "The overtime of a firm outside the bilateral funds was refused, as the file did not say whether its 25.00 euro are in the hour: they are.",
+          "The biennial increments rested on a private site; they are now cited from the CCNL of 2006, with the same amounts."
+        ]
       }
     ]
   },
@@ -646,7 +684,7 @@
     "hourly_divisor": {
       "periods": [
         {
-          "valid_from": "2025-01-01",
+          "valid_from": "2023-09-01",
           "valid_until": null,
           "value": "169"
         }
@@ -655,7 +693,7 @@
     "additional_months": {
       "periods": [
         {
-          "valid_from": "2025-01-01",
+          "valid_from": "2023-09-01",
           "valid_until": null,
           "value": "13",
           "provenance": {
@@ -673,7 +711,7 @@
               "quote": "L'azienda corrisponderà una tredicesima mensilità pari a 30/26 della normale retribuzione mensile percepita dall'impiegato. Dal 1° gennaio 2019 la tredicesima mensilità è fissata nella normale retribuzione mensile percepita."
             },
             "transformation": "13 monthly pays: twelve and the additional months the article sets.",
-            "note": "Held by the text signed on 9 July 2018, whose art. 64 (p. 78) gives the operai 169 hours from the same day; printed edition of 2021, arts. 80 and 72. | Held by the text signed on 9 July 2018, whose art. 64 (p. 78) gives the operai 169 hours from the same day; printed edition of 2021, arts. 80 and 72."
+            "note": "Held by the text signed on 9 July 2018, whose art. 64 (p. 78) gives the operai 169 hours from the same day; printed edition of 2021, arts. 80 and 72."
           }
         }
       ]
@@ -685,7 +723,7 @@
         "Q": {
           "periods": [
             {
-              "valid_from": "2025-01-01",
+              "valid_from": "2023-09-01",
               "valid_until": null,
               "value": "16.01"
             }
@@ -694,7 +732,7 @@
         "1": {
           "periods": [
             {
-              "valid_from": "2025-01-01",
+              "valid_from": "2023-09-01",
               "valid_until": null,
               "value": "16.01"
             }
@@ -703,7 +741,7 @@
         "2": {
           "periods": [
             {
-              "valid_from": "2025-01-01",
+              "valid_from": "2023-09-01",
               "valid_until": null,
               "value": "16.01"
             }
@@ -712,7 +750,7 @@
         "3": {
           "periods": [
             {
-              "valid_from": "2025-01-01",
+              "valid_from": "2023-09-01",
               "valid_until": null,
               "value": "14.46"
             }
@@ -721,7 +759,7 @@
         "4": {
           "periods": [
             {
-              "valid_from": "2025-01-01",
+              "valid_from": "2023-09-01",
               "valid_until": null,
               "value": "13.94"
             }
@@ -730,7 +768,7 @@
         "5": {
           "periods": [
             {
-              "valid_from": "2025-01-01",
+              "valid_from": "2023-09-01",
               "valid_until": null,
               "value": "13.43"
             }
@@ -739,7 +777,7 @@
         "6": {
           "periods": [
             {
-              "valid_from": "2025-01-01",
+              "valid_from": "2023-09-01",
               "valid_until": null,
               "value": "13.17"
             }
@@ -748,7 +786,7 @@
         "7": {
           "periods": [
             {
-              "valid_from": "2025-01-01",
+              "valid_from": "2023-09-01",
               "valid_until": null,
               "value": "12.91"
             }
@@ -757,7 +795,7 @@
         "8": {
           "periods": [
             {
-              "valid_from": "2025-01-01",
+              "valid_from": "2023-09-01",
               "valid_until": null,
               "value": "12.39"
             }
@@ -766,7 +804,7 @@
         "9": {
           "periods": [
             {
-              "valid_from": "2025-01-01",
+              "valid_from": "2023-09-01",
               "valid_until": null,
               "value": "11.88"
             }
@@ -775,7 +813,7 @@
         "10": {
           "periods": [
             {
-              "valid_from": "2025-01-01",
+              "valid_from": "2023-09-01",
               "valid_until": null,
               "value": "11.62"
             }
@@ -783,27 +821,36 @@
         }
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "informatica-pmi-unimatica",
-            "title": "informatica-pmi-unimatica",
-            "kind": "tabella_retributiva",
-            "url": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/"
+            "document_id": "unimatica-testi-2006-2013-fistel",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+            "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
           },
-          "section": "Scatti di anzianità"
+          "page": "123",
+          "section": "CCNL 12 aprile 2006, art. 36 - Aumenti periodici di anzianità, pp. 81-82",
+          "quote": "Gli aumenti periodici decorrono dal 1° del mese immediatamente successivo a quello in cui si compie il biennio di anzianità."
         },
+        "transformation": "'Per ogni biennio, e fino ad un massimo di 5 bienni, un aumento in cifra fissa' by level: Q, 1 and 2 16.01; 3 14.46; 4 13.94; 5 13.43; 6 13.17; 7 12.91; 8 12.39; 9 11.88; 10 11.62. On a change of level 'si farà luogo alla rivalutazione degli scatti maturati al valore valevole per il livello di acquisizione e la frazione di biennio in corso di maturazione sarà utile': the run prices all the increments at the level it is given. 'Tale norma [...] non si applica ai passaggi di livello che avvengono in forma automatica' (level 10 to 9 after 24 months, the levels after an apprenticeship): the caller states the increments kept as SeniorityFact.earned. A reading: the biennium in course at an automatic passage goes on, as the seniority is 'quella aziendale', and its increment has the amount of the new level. An older clause reads otherwise: the CCNL of 1996, annexed to the booklet of 2006, has the seniority 'qualora vi sia automatismo di carriera' run from the month after the passage; the article in force does not repeat it.",
+        "note": "Read on the page images. The printed edition of 9 March 2021 has the same article as art. 45 (pp. 93-95). The staff that came from another CCNL (agreement of 11 December 2001, annex 16 of 2006 and 14 of 2021) keeps the amounts it had, within five increments, six for who had three: SeniorityFact.earned too. The run does not ask for it, as only that staff has them.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T04:46:51Z",
+          "effective_from": "2002-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:46:51Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-unimatica-pay-rows"
         }
       },
       "apprentice_amount": {
         "periods": [
           {
-            "valid_from": "2024-01-01",
+            "valid_from": "2023-09-01",
             "valid_until": null,
             "value": "0.00",
             "provenance": {
@@ -826,7 +873,7 @@
                 "method": "ai",
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-11-14T05:00:00Z",
-                "effective_from": "2024-01-01",
+                "effective_from": "2023-09-01",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-11-14T05:00:00Z",
                 "verification_status": "verified",
@@ -865,7 +912,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-unimatica-open-rows"
         },
-        "note": "Held by the text signed on 9 July 2018; art. 64 (p. 78) has the same count for the operai; printed edition of 2021, art. 80, p. 123. | Held by the text signed on 9 July 2018; art. 64 (p. 78) has the same count for the operai; printed edition of 2021, art. 80, p. 123."
+        "note": "Held by the text signed on 9 July 2018; art. 64 (p. 78) has the same count for the operai; printed edition of 2021, art. 80, p. 123."
       }
     },
     "health_funds": [
@@ -916,7 +963,7 @@
             "quote": "flex benefits per un importo di euro 258,00 che le aziende dovranno mettere a disposizione di tutti i dipendenti a partire dal mese di febbraio di ogni singolo anno [...] Per gli anni 2025, 2026 e 2027 tale importo è elevato a euro 300."
           },
           "transformation": "300 a year in February for 2025, 2026 and 2027, 258 after them; not reduced for a part-timer, outside the pay.",
-          "note": "The increase is transitory: at the end of 2027 the parties review it, so 258 from 2028 is the text as it stands. Who is hired after February, or ends the probation after it, has the whole amount in the month of the hiring or of the day after the probation ('superato il periodo di prova, in forza al primo gennaio di ciascun anno o successivamente assunti entro il 31 dicembre'). A probation that ends past 31 December gives the amount of the next year alone. A fixed term has it in the same month when its stated end leaves six months in the year. Who the same firm hires again in the year has it 'un'unica volta': state it in Employment.funds_paid_this_year. Who is 'in aspettativa non retribuita né indennizzata' from 1 January to 31 December has none: the engine charges it in February to them too, a cost of the firm more than owed. Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+          "note": "The increase is transitory: at the end of 2027 the parties review it, so 258 from 2028 is the text as it stands. Who is hired after February, or ends the probation after it, has the whole amount in the month of the hiring or of the day after the probation ('superato il periodo di prova, in forza al primo gennaio di ciascun anno o successivamente assunti entro il 31 dicembre'). A probation that ends past 31 December gives the amount of the next year alone. A fixed term has it in the same month when its stated end leaves six months in the year. Who the same firm hires again in the year has it 'un'unica volta': state it in Employment.funds_paid_this_year. Who is 'in aspettativa non retribuita né indennizzata' from 1 January to 31 December has none: the engine charges it in February to them too, a cost of the firm more than owed. Who was in force on 1 January past the probation and leaves before February has the right by the same words, and the engine charges none: state a WelfareEvent of 300 euro in January. Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1211,6 +1258,42 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2025-04-08",
+        "tables_from": "2025-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "unimatica-rinnovo-2025-cnel-216350",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          "page": "12",
+          "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico",
+          "quote": "aumento 01/01/2025, 01/01/2026, 01/01/2027; livello 5: 60,00, 60,00, 30,00"
+        },
+        "allowances": [
+          {
+            "code": "MANEGGIO_DENARO",
+            "source": {
+              "source_document": {
+                "document_id": "unimatica-testi-2006-2013-fistel",
+                "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+                "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
+              },
+              "page": "158",
+              "section": "CCNL 12 aprile 2006, art. 72 - Indennità di cassa",
+              "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount."
+          }
+        ]
+      }
     ]
   },
   "levels": [
@@ -1220,6 +1303,38 @@
       "description": "Livello 10 — entry-level worker, simple tasks under close supervision (PAR 100)",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2023-09-01",
+            "valid_until": "2025-01-01",
+            "value": "1355.57",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+                },
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico, colonna 'minimi'",
+                "quote": "minimi: livello 10, 832.37"
+              },
+              "transformation": "Minimo 832.37 in force before the renewal, plus contingenza 512.87 and EDR 10.33: the table from which the increases of the renewal are measured (L. 199/2025 art. 1 c. 7).",
+              "note": "From 1 September 2023 in the text signed on 9 March 2021 (CNEL 133946, p. 14), with the same amount. Read on the page images of both.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-25T04:46:51Z",
+                "effective_from": "2023-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:46:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-25-ai-unimatica-pay-rows"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -1325,7 +1440,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2025-01-01",
+                "valid_from": "2023-09-01",
                 "valid_until": null,
                 "value": "0"
               }
@@ -1392,6 +1507,38 @@
       "description": "Livello 9 — basic technical tasks, limited autonomy (PAR 114)",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2023-09-01",
+            "valid_until": "2025-01-01",
+            "value": "1474.09",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+                },
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico, colonna 'minimi'",
+                "quote": "minimi: livello 9, 948.36"
+              },
+              "transformation": "Minimo 948.36 in force before the renewal, plus contingenza 515.40 and EDR 10.33: the table from which the increases of the renewal are measured (L. 199/2025 art. 1 c. 7).",
+              "note": "From 1 September 2023 in the text signed on 9 March 2021 (CNEL 133946, p. 14), with the same amount. Read on the page images of both.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-25T04:46:51Z",
+                "effective_from": "2023-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:46:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-25-ai-unimatica-pay-rows"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -1497,7 +1644,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2025-01-01",
+                "valid_from": "2023-09-01",
                 "valid_until": null,
                 "value": "0"
               }
@@ -1564,6 +1711,38 @@
       "description": "Livello 8 — qualified technical worker, applies skills to defined problems (PAR 125)",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2023-09-01",
+            "valid_until": "2025-01-01",
+            "value": "1567.63",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+                },
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico, colonna 'minimi'",
+                "quote": "minimi: livello 8, 1039.95"
+              },
+              "transformation": "Minimo 1039.95 in force before the renewal, plus contingenza 517.35 and EDR 10.33: the table from which the increases of the renewal are measured (L. 199/2025 art. 1 c. 7).",
+              "note": "From 1 September 2023 in the text signed on 9 March 2021 (CNEL 133946, p. 14), with the same amount. Read on the page images of both.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-25T04:46:51Z",
+                "effective_from": "2023-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:46:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-25-ai-unimatica-pay-rows"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -1669,7 +1848,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2025-01-01",
+                "valid_from": "2023-09-01",
                 "valid_until": null,
                 "value": "0"
               }
@@ -1736,6 +1915,38 @@
       "description": "Livello 7 — technical specialist, independent in structured contexts (PAR 133)",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2023-09-01",
+            "valid_until": "2025-01-01",
+            "value": "1657.98",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+                },
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico, colonna 'minimi'",
+                "quote": "minimi: livello 7, 1128.02"
+              },
+              "transformation": "Minimo 1128.02 in force before the renewal, plus contingenza 519.63 and EDR 10.33: the table from which the increases of the renewal are measured (L. 199/2025 art. 1 c. 7).",
+              "note": "From 1 September 2023 in the text signed on 9 March 2021 (CNEL 133946, p. 14), with the same amount. Read on the page images of both.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-25T04:46:51Z",
+                "effective_from": "2023-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:46:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-25-ai-unimatica-pay-rows"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -1841,7 +2052,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2025-01-01",
+                "valid_from": "2023-09-01",
                 "valid_until": null,
                 "value": "0"
               }
@@ -1908,6 +2119,38 @@
       "description": "Livello 6 — senior technician, coordinates others in limited contexts (PAR 150)",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2023-09-01",
+            "valid_until": "2025-01-01",
+            "value": "1834.54",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+                },
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico, colonna 'minimi'",
+                "quote": "minimi: livello 6, 1301.20"
+              },
+              "transformation": "Minimo 1301.20 in force before the renewal, plus contingenza 523.01 and EDR 10.33: the table from which the increases of the renewal are measured (L. 199/2025 art. 1 c. 7).",
+              "note": "From 1 September 2023 in the text signed on 9 March 2021 (CNEL 133946, p. 14), with the same amount. Read on the page images of both.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-25T04:46:51Z",
+                "effective_from": "2023-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:46:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-25-ai-unimatica-pay-rows"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -2013,7 +2256,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2025-01-01",
+                "valid_from": "2023-09-01",
                 "valid_until": null,
                 "value": "0"
               }
@@ -2080,6 +2323,38 @@
       "description": "Livello 5 — reference level (PAR 169); experienced specialist with consultancy role",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2023-09-01",
+            "valid_until": "2025-01-01",
+            "value": "1945.18",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+                },
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico, colonna 'minimi'",
+                "quote": "minimi: livello 5, 1409.38"
+              },
+              "transformation": "Minimo 1409.38 in force before the renewal, plus contingenza 525.47 and EDR 10.33: the table from which the increases of the renewal are measured (L. 199/2025 art. 1 c. 7).",
+              "note": "From 1 September 2023 in the text signed on 9 March 2021 (CNEL 133946, p. 14), with the same amount. Read on the page images of both.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-25T04:46:51Z",
+                "effective_from": "2023-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:46:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-25-ai-unimatica-pay-rows"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -2185,7 +2460,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2025-01-01",
+                "valid_from": "2023-09-01",
                 "valid_until": null,
                 "value": "0"
               }
@@ -2252,6 +2527,38 @@
       "description": "Livello 4 — senior specialist, responsible for team performance (PAR 182)",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2023-09-01",
+            "valid_until": "2025-01-01",
+            "value": "2056.49",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+                },
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico, colonna 'minimi'",
+                "quote": "minimi: livello 4, 1518.13"
+              },
+              "transformation": "Minimo 1518.13 in force before the renewal, plus contingenza 528.03 and EDR 10.33: the table from which the increases of the renewal are measured (L. 199/2025 art. 1 c. 7). Level 4 has 1518.13 here and in the table of art. 108 of the printed edition of 2021; the text signed on 9 March 2021 (CNEL 133946, p. 14: 1488.93 + 29.17), the table of 8 April 2025 (p. 8) and annex 24 of the printed edition have 1518.10. Every amount of the file is of the table of 14 April 2025, whose increase of 64.62 starts from 1518.13: the three cents are 0.0015 a month of substitute tax.",
+              "note": "From 1 September 2023 in the text signed on 9 March 2021 (CNEL 133946, p. 14). Read on the page images of both.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-25T04:46:51Z",
+                "effective_from": "2023-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:46:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-25-ai-unimatica-pay-rows"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -2357,7 +2664,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2025-01-01",
+                "valid_from": "2023-09-01",
                 "valid_until": null,
                 "value": "0"
               }
@@ -2424,6 +2731,38 @@
       "description": "Livello 3 — senior professional, leads in complex environments (PAR 195)",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2023-09-01",
+            "valid_until": "2025-01-01",
+            "value": "2163.86",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+                },
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico, colonna 'minimi'",
+                "quote": "minimi: livello 3, 1623.13"
+              },
+              "transformation": "Minimo 1623.13 in force before the renewal, plus contingenza 530.40 and EDR 10.33: the table from which the increases of the renewal are measured (L. 199/2025 art. 1 c. 7).",
+              "note": "From 1 September 2023 in the text signed on 9 March 2021 (CNEL 133946, p. 14), with the same amount. Read on the page images of both.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-25T04:46:51Z",
+                "effective_from": "2023-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:46:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-25-ai-unimatica-pay-rows"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -2529,7 +2868,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2025-01-01",
+                "valid_from": "2023-09-01",
                 "valid_until": null,
                 "value": "0"
               }
@@ -2596,6 +2935,38 @@
       "description": "Livello 2 — expert professional, strategic solutions, wide autonomy (PAR 209)",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2023-09-01",
+            "valid_until": "2025-01-01",
+            "value": "2282.53",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+                },
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico, colonna 'minimi'",
+                "quote": "minimi: livello 2, 1739.01"
+              },
+              "transformation": "Minimo 1739.01 in force before the renewal, plus contingenza 533.19 and EDR 10.33: the table from which the increases of the renewal are measured (L. 199/2025 art. 1 c. 7).",
+              "note": "From 1 September 2023 in the text signed on 9 March 2021 (CNEL 133946, p. 14), with the same amount. Read on the page images of both.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-25T04:46:51Z",
+                "effective_from": "2023-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:46:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-25-ai-unimatica-pay-rows"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -2701,7 +3072,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2025-01-01",
+                "valid_from": "2023-09-01",
                 "valid_until": null,
                 "value": "0"
               }
@@ -2768,6 +3139,38 @@
       "description": "Livello 1 — top professional, full strategic responsibility (PAR 247)",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2023-09-01",
+            "valid_until": "2025-01-01",
+            "value": "2608.27",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+                },
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico, colonna 'minimi'",
+                "quote": "minimi: livello 1, 2057.95"
+              },
+              "transformation": "Minimo 2057.95 in force before the renewal, plus contingenza 539.99 and EDR 10.33: the table from which the increases of the renewal are measured (L. 199/2025 art. 1 c. 7).",
+              "note": "From 1 September 2023 in the text signed on 9 March 2021 (CNEL 133946, p. 14), with the same amount. Read on the page images of both.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-25T04:46:51Z",
+                "effective_from": "2023-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:46:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-25-ai-unimatica-pay-rows"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -2873,7 +3276,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2025-01-01",
+                "valid_from": "2023-09-01",
                 "valid_until": null,
                 "value": "0"
               }
@@ -2940,6 +3343,38 @@
       "description": "Quadro — manager, exceptional leadership and innovative thinking (PAR 248)",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2023-09-01",
+            "valid_until": "2025-01-01",
+            "value": "2618.15",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "unimatica-rinnovo-2025-cnel-216350",
+                  "title": "CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+                  "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+                },
+                "page": "12",
+                "section": "Verbale di accordo 14 aprile 2025, Settore Grafico / Informatico, colonna 'minimi'",
+                "quote": "minimi: livello Q, 2066.17"
+              },
+              "transformation": "Minimo 2066.17 in force before the renewal, plus contingenza 541.65 and EDR 10.33: the table from which the increases of the renewal are measured (L. 199/2025 art. 1 c. 7).",
+              "note": "From 1 September 2023 in the text signed on 9 March 2021 (CNEL 133946, p. 14), with the same amount. Read on the page images of both.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-25T04:46:51Z",
+                "effective_from": "2023-09-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T04:46:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-25-ai-unimatica-pay-rows"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -3045,7 +3480,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2025-01-01",
+                "valid_from": "2023-09-01",
                 "valid_until": null,
                 "value": "0"
               }
@@ -3226,7 +3661,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "762bf585c8e7fbd1cd87205dd4448be034c432fce4b14a04fa3da29901d60e34",
+    "source_hash": "acf18d1681e33d1f75fb62c2187863ab346c43b5c0342c68cf5d59ef16798ec4",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4276,7 +4711,36 @@
       },
       "hourly_base_excluded": [
         "MANEGGIO_DENARO"
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unimatica-testi-2006-2013-fistel",
+              "title": "CCNL UNIGEC/UNIMATICA Confapi 12 aprile 2006 con le ipotesi di rinnovo del 16 settembre 2010 e del 2 e 16 luglio 2013 (fascicolo FISTeL-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+              "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
+            },
+            "page": "4",
+            "section": "Ipotesi 2 luglio 2013, art. sulla bilateralità, punto 3",
+            "quote": "un elemento retributivo aggiuntivo pari ad euro 25,00 lordi, mensili per tredici mensilità. Tale importo, non è a nessun titolo assorbibile e rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR"
+          },
+          "transformation": "The hour is 'la retribuzione mensile' over 169 (art. 113), and the normale retribuzione is 'la somma di quanto compete al lavoratore quale corrispettivo in via ordinaria', less the annual sums and the cash allowance alone (art. 115, printed edition of 2021, p. 174; CCNL 2006, art. 104, p. 175): the element of the firm outside the bilateral funds and the superminimi enter the hour. A reading: the table of art. 41 names no base for the maggiorazione, which is on the same hour as for every other element of the pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:46:51Z",
+            "effective_from": "2013-07-29",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:46:51Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-unimatica-pay-rows"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_hourly",
@@ -4675,7 +5139,8 @@
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           }
-        }
+        },
+        "extra_months_within_comporto": true
       },
       "provenance": {
         "status": "verified",
@@ -4691,7 +5156,7 @@
           "section": "Malattia e infortunio non sul lavoro - Conservazione del posto; Trattamento economico",
           "quote": "Conservazione del posto, senza interruzione di anzianità per tutta la durata della malattia fino ad un massimo di 12 mesi; [...] Corresponsione da parte dell'azienda a partire dal 1° giorno e fino al 180° giorno, di una integrazione di quanto il lavoratore percepisce, in forza di disposizioni di legge e/o di altre norme, fino a raggiungere il 100% della normale retribuzione giornaliera di fatto netta (escluso l'eventuale compenso per lavoro straordinario); Per i successivi 6 mesi corresponsione del 50% della normale retribuzione di fatto netta come sopra definita. Tale trattamento aggiuntivo non può sommarsi all'indennità INPS e pertanto opererà esclusivamente per i periodi, all'interno dei 6 mesi successivi al primo semestre, non coperti dall'intervento economico dell'INPS. In caso di più assenze il periodo di conservazione del posto e il trattamento economico si intendono riferiti ad un arco temporale di 36 mesi precedente ciascun giorno di assenza per malattia od infortunio non sul lavoro."
         },
-        "transformation": "One rule for every category: the sick days of the 36 months before each day are summed, for the comporto and the pay alike; the job is kept 12 months (365 days); the net pay is brought to 100% from day 1 to day 180 and to 50% for the next 6 months, on the days INPS does not pay alone. A cumulation of one band over a three-year window (1095 or 1096 days; the text says 1095). From 2025 (renewal of 8 April 2025, CNEL 216350 p. 7) a worker with a disability certified under L. 68/1999 keeps the job 90 days more, without pay: 'il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità'.",
+        "transformation": "One rule for every category: the sick days of the 36 months before each day are summed, for the comporto and the pay alike; the job is kept 12 months (365 days); the net pay is brought to 100% from day 1 to day 180 and to 50% for the next 6 months, on the days INPS does not pay alone. A cumulation of one band over a three-year window (1095 or 1096 days; the text says 1095). From 2025 (renewal of 8 April 2025, CNEL 216350 p. 7) a worker with a disability certified under L. 68/1999 keeps the job 90 days more, without pay: 'il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni [istituto]' (the page prints 'istituito', a misprint). The thirteenth: 'I periodi di assenza per malattia ed infortunio, nei limiti della conservazione al posto [...] saranno utilmente computati ai fini della tredicesima mensilità' (art. 72, p. 81; art. 64, p. 78, for the gratifica natalizia of the operai): the sick days past the comporto mature none, nor do the 90 days added for a disability (extra_months_within_comporto).",
         "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
         "extraction": {
           "method": "ai",
@@ -5333,7 +5798,8 @@
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           }
-        }
+        },
+        "extra_months_within_comporto": true
       },
       "provenance": {
         "status": "verified",
@@ -5349,7 +5815,7 @@
           "section": "Art. 30 - Apprendistato, Malattia - Apprendisti settori grafico-editoriale, informatico-servizi innovativi",
           "quote": "L'apprendista non in prova assente dal lavoro per malattia ha diritto alla conservazione del posto, senza interruzione di anzianità, per tutta la durata della malattia, sino ad un massimo di 15 mesi [...] L'obbligo di conservazione del posto cesserà ove nell'arco di 36 mesi (pari a 1095 gg di calendario) si raggiungano i limiti precedenti anche con più malattie. [...] il trattamento economico dovuto all'apprendista assente per malattia, corrisposto da parte dell'azienda, nell'ambito del periodo contrattuale di conservazione al posto di cui al precedente comma, a partire dal primo fino al 180° giorno [...] A decorrere dall'01.07.2013 il suddetto trattamento verrà elevato al 100%."
         },
-        "transformation": "The apprentice keeps the job 15 months, 456 days (365 x 15 / 12), and has 100% to day 180 like the others. The counts, the 50% of the 6 months after and the net pay are those of the qualified workers: the article refers to their rules 'per tutto quanto non previsto'. From 2025 (renewal of 8 April 2025, CNEL 216350 p. 7) a worker with a disability certified under L. 68/1999 keeps the job 90 days more, without pay: 'il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità'.",
+        "transformation": "The apprentice keeps the job 15 months, 456 days (365 x 15 / 12), and has 100% to day 180 like the others. The counts, the 50% of the 6 months after and the net pay are those of the qualified workers: the article refers to their rules 'per tutto quanto non previsto'. From 2025 (renewal of 8 April 2025, CNEL 216350 p. 7) a worker with a disability certified under L. 68/1999 keeps the job 90 days more, without pay: 'il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni [istituto]' (the page prints 'istituito', a misprint). The thirteenth: 'I periodi di assenza per malattia ed infortunio, nei limiti della conservazione al posto [...] saranno utilmente computati ai fini della tredicesima mensilità' (art. 72, p. 81; art. 64, p. 78, for the gratifica natalizia of the operai): the sick days past the comporto mature none, nor do the 90 days added for a disability (extra_months_within_comporto).",
         "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
         "extraction": {
           "method": "ai",
@@ -5483,7 +5949,7 @@
               "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             },
-            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
+            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
           }
         },
         {
@@ -5523,7 +5989,7 @@
               "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             },
-            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
+            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
           }
         },
         {
@@ -5563,7 +6029,7 @@
               "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             },
-            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
+            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
           }
         },
         {
@@ -5603,7 +6069,7 @@
               "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             },
-            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
+            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
           }
         },
         {
@@ -5643,7 +6109,7 @@
               "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             },
-            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
+            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
           }
         },
         {
@@ -5683,7 +6149,7 @@
               "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             },
-            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
+            "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
           }
         }
       ]

@@ -2280,6 +2280,25 @@
         "tests/knowledge/ccnl_engine/absence/test_studi_injury_text.py::test_the_top_up_reaches_the_average_daily_pay_of_inail[june-past-day-90]"
       ],
       "remediation": "Recheck art. 123 (PDF p. 118) when the text changes. The day of the injury is paid with the month, whole."
+    },
+    {
+      "id": "workplace_injury_waiting_days_vertical",
+      "institute": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 123"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[studi-professionali-confprofessioni-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[studi-professionali-confprofessioni-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[studi-professionali-confprofessioni-wednesday]"
+      ],
+      "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     }
   ]
 }
