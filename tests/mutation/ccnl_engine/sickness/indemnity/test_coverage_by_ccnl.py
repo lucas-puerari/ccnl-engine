@@ -1,25 +1,26 @@
 """A coverage rule can name the CCNLs it concerns.
 
-INPS, Indennità di malattia per lavoratori dipendenti: "Non spetta a
-(elenco non esaustivo): [...] portieri"; the portieri CCNL is filed under the
-terziario, whose operai and impiegati INPS covers.
+INPS circ. 132/2021 par. 1: the subordinate workers insured with the Fondo
+pensioni lavoratori dello spettacolo have the sickness cover, operai and
+impiegati alike; the cinema CCNLs are filed under the industry, whose
+impiegati INPS does not cover.
 """
 
 from __future__ import annotations
 
 from ccnl_engine.sickness.indemnity.models import SickPayCoverage
 
-_PORTIERI = SickPayCoverage(
-    ccnls=frozenset({"portieri-fabbricati-confedilizia"}), covered=False, source="INPS"
+_CINEMA = SickPayCoverage(
+    ccnls=frozenset({"cinema-audiovisivi-industria"}), covered=True, source="INPS"
 )
 
 
 def test_rule_matches_only_its_ccnl() -> None:
-    """The portieri rule concerns that CCNL, whatever the sector."""
-    assert _PORTIERI.matches(
-        "terziario", "operaio", "permanent", "portieri-fabbricati-confedilizia"
+    """The rule of the cinema concerns that CCNL, whatever the sector."""
+    assert _CINEMA.matches(
+        "industria", "impiegato", "permanent", "cinema-audiovisivi-industria"
     )
-    assert not _PORTIERI.matches(
-        "terziario", "operaio", "permanent", "commercio-confcommercio"
+    assert not _CINEMA.matches(
+        "industria", "impiegato", "permanent", "commercio-confcommercio"
     )
-    assert not _PORTIERI.matches("terziario", "operaio", "permanent")
+    assert not _CINEMA.matches("industria", "impiegato", "permanent")

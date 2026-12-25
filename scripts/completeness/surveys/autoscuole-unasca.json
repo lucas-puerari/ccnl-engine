@@ -474,6 +474,17 @@
     },
     {
       "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 23 D c. 1",
+      "text": 0,
+      "page": 25,
+      "quote": "corresponsione dell'intera retribuzione globale mensile per 3 mesi",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "tbc_exclusion",
       "clause": "Art. 23 A c. 8",
       "text": 0,

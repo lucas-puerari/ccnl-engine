@@ -316,6 +316,70 @@
           "note": "Verified on 2026-10-13 by claude-opus-5-5 on the INPS page; no later change found. CCNL Pubblici Esercizi 2018 art. 190 c. 3 states the same 80% INPS regime."
         }
       }
+    },
+    "insured_groups": {
+      "fabbricati_portieri": {
+        "employee_ivs_cut": "0.0035",
+        "employer_ivs_cut": "0.0035",
+        "employer_sickness_cut": "0.0244",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "inps-circolare-194-2014-allegato-1",
+              "title": "INPS Circolare n. 194 del 30 dicembre 2014, Allegato n. 1, Aliquote contributive in vigore dal 1 gennaio 2014",
+              "kind": "inps_circolare",
+              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2014/12/Circolare_3410/Allegati/1456_Circolare-numero-194-del-30-12-2014_Allegato-n-1.pdf",
+              "published_on": "2014-12-30",
+              "sha256": "f89b56c2036cb85a4a4b8e8cc9df92aec7696f069543088f3f600e0b81722184"
+            },
+            "page": "133",
+            "section": "Tabella 7.20: Condomini, proprietari di fabbricato e servizi di culto, CSC 7.06.01 e 7.06.02",
+            "quote": "Portieri: Fondo Pensioni 32,30 [...] Indennità economica di MALATTIA - [...] TOTALE (lav. tempo INDETERMINATO) 35,03 [...] TOTALE a carico LAVORATORE 8,84"
+          },
+          "transformation": "Against the operai e pulitori of the same table (33.00, 9.19 of it the worker's, malattia 2.44, total 38.17), who pay the sector rates: worker 9.19 - 8.84 = 0.35; employer IVS (33.00 - 9.19) - (32.30 - 8.84) = 23.81 - 23.46 = 0.35; malattia 2.44. Employer before the FIS: 35.03 - 8.84 = 26.19 = 28.98 - 0.35 - 2.44.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:14:38Z",
+            "effective_from": "2026-01-01",
+            "effective_until": "2026-12-31",
+            "verification_status": "unverified"
+          },
+          "note": "Part by part, against the sector rates of 2026: NASpI 1.31 and 0.30, CUAF 0.68, maternita 0.24, Fondo di garanzia TFR 0.20 and the 1.40 of a fixed term are the same in Tabella 7.20 and in the table of the sector rates, and are read there. Proved after 2014: the CSC 7.06.01 pays the FIS, INPS circ. 76/2022 p. 22 (https://www.fiscoetasse.com/files/17306/circolare-76-del-30-06-2022.pdf, sha256 f181597163ae73a9918929b40186c69dffb92da5aebfe9653c41b5c1828bb952) lists '7.06.01 – 7.06.02' among the 'C.S.C. contraddistinti dal C.A. “0J” e rientranti nell’ambito di applicazione del FIS', from one employee (art. 29 c. 2-bis D.Lgs. 148/2015); condominiums and owners of buildings are in that CSC, INPS manual of classification 2021 p. 285 (sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678): 'Per i condomini e i proprietari di fabbricato deve essere aperta una posizione contributiva con CSC 70601'; the cleaners are still declared apart, UniEmens allegato tecnico 4.29 of 28 February 2025 (https://www.inps.it/content/dam/inps-site/pdf/prestazioni-e-servizi/uniemens-aziende-private/UniemensInd_Allegato_Tecnico.pdf, sha256 02042da0c8a7ccad9c91ff0b866eed1e3e5317afe50f746b2fd9177e2a9511fb, p. 100), Qualifica1 4: 'Pulitore alle dipendenze di proprietari di fabbricati (dal 1/1/2010)'. Carried over from 2014, no later INPS table of the CSC found on 2026-12-25: the IVS of 32.30, 8.84 of it the worker's. It is the 32% of L. 335/1995 plus the 0.30 of L. 296/2006 art. 1 c. 769, the sum INPS still states for the industrial farms for 2026 (circ. 43/2026 par. 3: '32,30%, di cui l’8,84% a carico del lavoratore'). No sickness contribution: the INPS page on the indemnity, updated on 21 September 2026, says 'Non spetta a (elenco non esaustivo): [...] portieri' (https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.indennit--di-malattia-e-visite-mediche-di-controllo.html)."
+        }
+      },
+      "fabbricati_impiegati": {
+        "employee_ivs_cut": "0",
+        "employer_ivs_cut": "0",
+        "employer_sickness_cut": "0.0244",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "inps-circolare-194-2014-allegato-1",
+              "title": "INPS Circolare n. 194 del 30 dicembre 2014, Allegato n. 1, Aliquote contributive in vigore dal 1 gennaio 2014",
+              "kind": "inps_circolare",
+              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2014/12/Circolare_3410/Allegati/1456_Circolare-numero-194-del-30-12-2014_Allegato-n-1.pdf",
+              "published_on": "2014-12-30",
+              "sha256": "f89b56c2036cb85a4a4b8e8cc9df92aec7696f069543088f3f600e0b81722184"
+            },
+            "page": "133",
+            "section": "Tabella 7.20: Condomini, proprietari di fabbricato e servizi di culto, CSC 7.06.01 e 7.06.02",
+            "quote": "Impiegati: Fondo Pensioni 33,00 [...] Indennità economica di MALATTIA - [...] TOTALE (lav. tempo INDETERMINATO) 35,73 [...] TOTALE a carico LAVORATORE 9,19"
+          },
+          "transformation": "Against the operai e pulitori of the same table (malattia 2.44, total 38.17), who pay the sector rates: malattia 2.44. Employer before the FIS: 35.73 - 9.19 = 26.54 = 28.98 - 2.44.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:14:38Z",
+            "effective_from": "2026-01-01",
+            "effective_until": "2026-12-31",
+            "verification_status": "unverified"
+          },
+          "note": "Part by part, against the sector rates of 2026: NASpI 1.31 and 0.30, CUAF 0.68, maternita 0.24, Fondo di garanzia TFR 0.20 and the 1.40 of a fixed term are the same in Tabella 7.20 and in the table of the sector rates, and are read there. Proved after 2014: the CSC 7.06.01 pays the FIS, INPS circ. 76/2022 p. 22 (https://www.fiscoetasse.com/files/17306/circolare-76-del-30-06-2022.pdf, sha256 f181597163ae73a9918929b40186c69dffb92da5aebfe9653c41b5c1828bb952) lists '7.06.01 – 7.06.02' among the 'C.S.C. contraddistinti dal C.A. “0J” e rientranti nell’ambito di applicazione del FIS', from one employee (art. 29 c. 2-bis D.Lgs. 148/2015); condominiums and owners of buildings are in that CSC, INPS manual of classification 2021 p. 285 (sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678): 'Per i condomini e i proprietari di fabbricato deve essere aperta una posizione contributiva con CSC 70601'; the cleaners are still declared apart, UniEmens allegato tecnico 4.29 of 28 February 2025 (https://www.inps.it/content/dam/inps-site/pdf/prestazioni-e-servizi/uniemens-aziende-private/UniemensInd_Allegato_Tecnico.pdf, sha256 02042da0c8a7ccad9c91ff0b866eed1e3e5317afe50f746b2fd9177e2a9511fb, p. 100), Qualifica1 4: 'Pulitore alle dipendenze di proprietari di fabbricati (dal 1/1/2010)'. Carried over from 2014, no later INPS table of the CSC found on 2026-12-25: no sickness contribution for the office staff. The CCNL signed on 30 October 2025 confirms it, art. 108 c. 1: the employer pays the sickness of profiles A, C and D 'in quanto sprovvisti della relativa copertura previdenziale legale'."
+        }
+      }
     }
   },
   "apprentice": {
@@ -380,7 +444,7 @@
     "published_at": "2026-09-07",
     "source": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2022/10/Circolare_13970/Allegati/13873_Circolare-numero-117-del-20-10-2022_Allegato-n-1.pdf",
     "verification_status": "unverified",
-    "source_hash": "bf83246bbb248d8af6a49c68e713fd8465c9ce7bf76009b06a50333d20c3f03c",
+    "source_hash": "85cc2b48c2798eb5fb4c1b7745ac711e8b9c0aee469591c775744712610cc494",
     "source_type": "institutional_secondary"
   }
 }

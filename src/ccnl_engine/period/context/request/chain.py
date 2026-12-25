@@ -26,6 +26,7 @@ from ccnl_engine.seniority.freeze.rules import (
     months_in_cohort,
     months_without_freeze,
 )
+from ccnl_engine.seniority.promotion.rules import before_promotion
 from ccnl_engine.seniority.services import seniority_months_at
 from ccnl_engine.working_time.flat_pay.rules import job_shared
 
@@ -177,17 +178,14 @@ def with_change(
 ) -> MonthChains:
     """Return the chain and the full-time chain of a month split by a promotion.
 
-    The level before is priced with the seniority before the promotion.
+    The level before is priced with the seniority before the promotion, the
+    earlier one still in force.
 
     Returns:
         Each chain shared between the level before and the level of the run,
         with the chain of each level.
     """
-    seniority = request.seniority
-    before = replace(
-        request,
-        seniority=None if seniority is None else replace(seniority, promotion=None),
-    )
+    before = replace(request, seniority=before_promotion(request.seniority))
     old = replace(contract, level=contract.ccnl.level_by_code(change.from_level))
     old_chain, _ = base_chain(before, old, worker_category)
     old_full, _ = base_chain(before, old, worker_category, part_time=False)

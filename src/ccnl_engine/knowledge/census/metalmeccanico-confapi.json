@@ -2960,9 +2960,19 @@
         "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[february-2027]",
         "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[february]",
         "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[june-2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[part-time]"
+        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[part-time]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_a_month_of_unpaid_leave_is_charged_with_a_notice[metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_the_welfare_named_as_paid_is_left_out[metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-april-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-february-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-past-the-year-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-to-march-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-from-january-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-six-months-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-two-months-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[two-months-of-an-older-term-metalmeccanico-confapi]"
       ],
-      "remediation": "Recheck 200 in February and 250 by 1 June from 2028. No signed text at hand names 2025, 2026 and 2027 (a union flyer prints the common declaration of 17 January 2025 for 2025): declared reading, the 200 goes on; other reading, 200 a year less."
+      "remediation": "Recheck 200 in February and 250 by 1 June from 2028. No signed text at hand names 2025, 2026 and 2027 (a union flyer prints the common declaration of 17 January 2025 for 2025): declared reading, the 200 goes on; other reading, 200 a year less. The three months of a fixed term are read on the contract; other reading, once worked. Two terms that reach three months together, a term extended to them later, and who leaves before the month charged (in service on 1 January, so due) need a WelfareEvent. In an unpaid leave of a whole month it is charged with a notice: 0 if the leave lasts the year."
     },
     {
       "id": "worker_category_apprentice_duration",
