@@ -116,7 +116,8 @@ class SundayHolidayPay(BaseModel):
             "1/6 dell'orario contrattuale", 6); the week is the one of the
             hourly divisor, 40 hours without one (D.Lgs. 66/2003 art. 3).
         ccnl_days: Days of the CCNL outside the national calendar it pays
-            like its holidays (``MM-DD``; Marittimi art. 12: ``08-16``).
+            like its holidays (``MM-DD``, ``ascension`` or ``corpus_domini``;
+            Marittimi art. 12: ``08-16``), once when it is a holiday too.
         half_days: Days owing half a quota (``MM-DD`` or ``good_friday``;
             Marittimi art. 12 c. 5: the semifestive days).
         sunday_paid: The day codes paid when the holiday falls on a Sunday, in

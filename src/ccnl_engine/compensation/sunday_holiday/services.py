@@ -227,7 +227,10 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         d
         for code, d in found
         if code in (STATUTORY if clause is None else clause.holidays_on(d))
-    ] + clause_days(ctx, clause, () if clause is None else clause.ccnl_days)
+    ]
+    # One quota for a day that is also a holiday already paid: 29 June in Rome.
+    of_ccnl = clause_days(ctx, clause, () if clause is None else clause.ccnl_days)
+    days += [d for d in of_ccnl if d not in days]
     half = clause_days(ctx, clause, () if clause is None else clause.half_days)
     by = divisor(rules, clause)
     if clause is not None and (clause.hours or clause.week_hours_divisor):
