@@ -82,6 +82,8 @@ _FUNDS_PAID: Final = frozenset({
     "fontur",
     "ebna",
     "sanarti",
+    "enfea_salute",
+    "bilateralita_confapi",
 })
 
 #: Blockers of a worker eligible to the renewal regime: the increment paid
@@ -147,6 +149,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "metalmeccanico-federmeccanica": frozenset(),
     "studi-professionali-confprofessioni": frozenset(),
     "pulizia-artigianato-confartigianato": frozenset(),
+    "informatica-pmi-unimatica": frozenset(),
     "commercio-confcommercio": frozenset(),
     "cooperative-sociali": frozenset(),
     "logistica-trasporto-confetra": frozenset(),

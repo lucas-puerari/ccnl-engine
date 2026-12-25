@@ -130,13 +130,20 @@
       {
         "kind": "info",
         "text": "EDR ROLL-UP: rolling EDR (EUR 10.33) into base_salary is safe for G029 because G029 uses under_classification apprenticeship, meaning the apprentice pay is determined by the classified level's base_salary directly. The EDR percentage-of-base exemption (Art. 3 L. 537/1993) does not apply to under_classification."
+      },
+      {
+        "kind": "info",
+        "text": "REVIEWED READINGS: the clauses the independent reader finds silent or open are listed, with the amounts, in the findings marked OPEN of the review 2026-12-25-gpt-unimatica-whole-recheck."
       }
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "confidence": "verified",
+    "readiness": "production",
     "verified_cases": 0,
+    "owner": "maintainer",
+    "review_due": "2027-05-01",
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-10-18-ai-accrual-rule",
@@ -356,9 +363,6 @@
           "The eleven minimi at the three dates, the premiums of 55, 61 and 15%, the levels 7 and 9 of the discontinuous workers, the flex benefits, the 51.65 of the graphic sector alone, the whole pay in the maternity and in the injury and the notice terms are the same.",
           "Notice: it reads the levels 8 and 10 as absent from the groups and level 8 as one of operai in the classification, 'Fino al 3° livello' as open between level 3 alone and level 3 and those below it, and the quadri as not named in the general terms: the file declares its reading of each.",
           "Ferie: it reads 175 hours and 30 minutes in the signed text and 173 hours and 15 minutes in the print and does not choose; the file follows the signed text, the only figure that is four and a half weeks of the 39 hours."
-        ],
-        "rechecks": [
-          "2026-12-24-ai-unimatica-pay-clauses"
         ]
       },
       {
@@ -541,7 +545,9 @@
           "work_rules.supplement_tfr",
           "parameters.health_funds",
           "parameters.employer_funds",
-          "apprenticeship"
+          "apprenticeship",
+          "levels[].fixed_allowances[MANEGGIO_DENARO]",
+          "work_rules.sickness_rules.cumulation.disability"
         ],
         "outcome": "corrected",
         "sources": [
@@ -564,7 +570,9 @@
           "Absences without pay of a whole month: no sentence of the agreement settles them and the reader gives no single figure. For 23 working days of 23 it lists 2,105.47 off, as in the file, a deduction by the hour past the month and a 26th a day that leaves 242.94; for 22 of 23 it calls 2,008.29 off and 97.18 left, as in the file, 'more coherent' than nothing left by a plain cap, beside 2,013.93 and 91.54 on the days of the month."
         ],
         "rechecks": [
-          "2026-12-24-ai-unimatica-pay-clauses"
+          "2026-10-31-ai-sickness-comporto",
+          "2026-12-24-ai-unimatica-funds",
+          "2026-12-24-ai-unimatica-hours"
         ]
       },
       {
@@ -711,6 +719,82 @@
           "In the 90 days a certified disability adds, the permits and the ferie above the four weeks matured for every category; the renewal of 2025 stops the seniority of every institute. They now stop.",
           "The premiums of the shifts not occasional were in no thirteenth. The caller now states their average of the year; without it the run of a worker known to be on shifts says what is missing.",
           "Three readings are now written with their amounts: an impiegato who leaves in the probation has the twelfths of the thirteenth, the 90 days of the long absences are out of the quarter of a fixed term too, and the shift premiums count in the thirteenth and the ferie alone."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-unimatica-whole-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading in three packets of 35 questions, on the pay, the absences and the hours, by a separate model that had neither the values nor the readings of the file. The values are checked on the printed edition of 9 March 2021 and on the signed renewals of 2018, 2021 and 2025. The pages of 2006, 2010 and 2013 that the file also cites were not given to the reader: they have signatures and names.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "levels",
+          "levels[].base_salary",
+          "parameters.accrual_rule",
+          "parameters.additional_months",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.health_funds[flexible_benefits]",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "parameters.seniority_increments.apprentice_amount",
+          "work_rules.absence_rules",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.fine_caps",
+          "work_rules.higher_duties",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.injury",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.notice.training_extensions",
+          "work_rules.notice_sickness",
+          "work_rules.separate_work",
+          "work_rules.sickness_rules",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.thirteenth_shift_premiums",
+          "work_rules.time_supplements",
+          "work_rules.travel_allowance",
+          "work_rules.union_dues"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-11-14-ai-informatica-pmi-unimatica-apprenticeship",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-24-ai-unimatica-pay-clauses",
+          "2026-12-24-ai-unimatica-sickness",
+          "2026-12-24-ai-unimatica-general-part",
+          "2026-12-25-ai-unimatica-open-rows",
+          "2026-12-25-ai-unimatica-pay-rows",
+          "2026-12-25-ai-unimatica-comporto-leave-and-shifts"
+        ],
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+            "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          }
+        ],
+        "findings": [
+          "No pay error found. The eleven minimi at the three dates of the renewal, the contingenza and the EDR, the biennial increments, the three periods of the apprentices, the premiums, the standby, the permits, the travel percentages, the fines, the study hours, the 72 and 60 euro of the bilateral bodies (69 and 57 up to 20 hours a week), Enfea Salute and the terms of notice are the same. After it was compared with the file, four readings were written there with their amounts: the thirteenth of an impiegato who leaves in probation, the quarter of a fixed term with the 90 days that do not count, the impiegato without INPS on a fixed term and the institutes that hold the shift premiums.",
+          "The clauses of 25 December are in its reports too: art. 68 credits to the ferie of an operaio the sickness 'nei limiti della conservazione del posto' and art. 77 has no such list for the impiegati; the 90 days of a certified disability mature no institute, the ferie included; art. 114 puts the shift premiums in the thirteenth by their average of the year. The four weeks of the law, which it was not asked about, are our addition: it uses no law.",
+          "OPEN, pay: level 1 before 2025, 2,052.95 in the print and 2,057.95 in the signed table of 2025, followed here; the ferie, 173 hours and 15 minutes in the print and 175 hours and 30 minutes in the signed text of 2018, followed here; the apprentice on the whole pay of the level (1,752.42 for level 7) or on its minimo alone (1,222.46); the thirteenth of an impiegato who leaves in probation; two holidays on one day, one 26th (79.43) or two; an unpaid day by the hours (95.32 at level 5) or by the 26th (79.43); the cash allowance in the TFR, 127.86 a year at level 5.",
+          "OPEN, absences: the days past the 180th of an apprentice; the 90 days on the quarter of a fixed term; the worker without INPS on a fixed term; how a fraction of a day of a vertical part time is rounded; the notice while the worker is ill; the indemnity in lieu of notice and the overtime of every month in the TFR; the group of the quadri and of the levels 8 and 10 in the notice.",
+          "OPEN, hours: the base of the premiums and of the standby, the hour of the month or that of the minimo and the contingenza; the 10% of a short notice added to the premium or in its place; the supplementary hours within the full time; the minimum of a call; the day of the travel allowance, which no text divides; the permits left at the end; the base of FONDAPI and of the union dues; the study hours of a part-timer."
         ]
       }
     ]
@@ -3697,7 +3781,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "3d94d02734187160415122b8daf3c90996ba631c5462d85fbc8f970d7e2d21aa",
+    "source_hash": "5bf4522aa6b59ddd5a2b8800fe086121b574a273e667e8a00b6e53f6262576bd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
