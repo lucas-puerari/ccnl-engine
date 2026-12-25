@@ -136,6 +136,9 @@ class SicknessEpisode:
             takes the place of the INPS indemnity and of the top-up (D.Lgs.
             148/2015 art. 3 c. 7): those days are no episode of the run.  An
             error for a CCNL without such a clause.
+        during_notice: Whether the illness started while the worker worked the
+            notice of the end of the employment; ``None`` when not stated.
+            Read only by a CCNL that pays it apart (Unimatica-Confapi).
 
     Raises:
         InvalidInputError: When the identifier is blank, a day is not a
@@ -175,6 +178,7 @@ class SicknessEpisode:
     missed_check_on: date | None = None
     checked_until: date | None = None
     wage_guarantee_net: Decimal | None = None
+    during_notice: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         validate_episode(self)
