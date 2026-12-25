@@ -164,7 +164,9 @@ def promoted_seniority(
     rule = increments.on_promotion
     if rule is not None and rule.up_to_maximum:
         cadence = increments.cadence_months
-        later = months_now // cadence - months_then // cadence
+        full = then == seniority_maximum(increments, from_level, worker_category)
+        start = months_then if rule.full_restarts_cadence and full else 0
+        later = (months_now - start) // cadence - (months_then - start) // cadence
         most = seniority_maximum(increments, level_code, worker_category)
         kept = priced(from_level, then)
         return max(

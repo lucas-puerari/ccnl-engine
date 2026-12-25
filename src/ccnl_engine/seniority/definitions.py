@@ -30,6 +30,11 @@ class PromotionRepricing(BaseModel):
             add up to the maximum count at the new amount, the last one in
             part (Autoscuole art. 17 c. 5: "sarà diviso per il valore dello
             scatto corrispondente al nuovo livello").
+        full_restarts_cadence: ``True`` when a worker who had the maximum
+            count on the promotion matures the part left a cadence after the
+            promotion, not on the anniversary of the service (Unionchimica
+            art. 29, nota a verbale: "matureranno la frazione di scatto
+            residua trascorsi 24 mesi dal passaggio di parametro").
         provenance: Source of the clause.
     """
 
@@ -38,12 +43,16 @@ class PromotionRepricing(BaseModel):
     at_next_increment: bool
     kept_fixed: bool = False
     up_to_maximum: bool = False
+    full_restarts_cadence: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _check_maximum(self) -> Self:
         if self.up_to_maximum and not self.kept_fixed:
             msg = "up_to_maximum counts the increments kept_fixed keeps"
+            raise ValueError(msg)
+        if self.full_restarts_cadence and not self.up_to_maximum:
+            msg = "full_restarts_cadence matures the part up_to_maximum leaves"
             raise ValueError(msg)
         return self
 

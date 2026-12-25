@@ -59,8 +59,7 @@ class RunContext:
         resolver: Policy resolver of the pay-item kinds.
         contract: CCNL, level, dates and yearly rules.
         withholding_schedule: Withholding slots of the tax year.
-        withholding: Position of the payment in the schedule: the slots it
-            leaves unpaid and whether it settles the conguaglio.
+        withholding: Position of the payment in the schedule.
         worker_category: Canonical category of the worker.
         chain: Pay chain of the run: an extra month or part of a month.
         apprenticeship: Percentage scaling of a percentage apprenticeship,
@@ -72,8 +71,8 @@ class RunContext:
         policy_context: Context the pay-item policies are resolved in.
         cp: Competence period of the run.
         regular_chain: Pay chain of a fully employed regular month.
-        ratei_chain: :attr:`regular_chain` the extra-month settlements pay,
-            at the hours of the ratei of a first- or third-level apprentice.
+        ratei_chain: :attr:`regular_chain` the extra-month settlements pay, at
+            the hours of the ratei of a first- or third-level apprentice.
         proration: Payable part of the month of a regular run.
         settlements: Ratei the run liquidates at the termination of the
             employment, paid as extra-month earnings.
@@ -83,6 +82,7 @@ class RunContext:
             ``contribution_apprentice`` the one whose rates the run charges.
         funds: Contractual funds, then ``renewal`` regime on the minimo, of the run.
         substitute_room: Bound of the pay taxed apart, ``None`` when none binds.
+        qualified_chain: Month an apprentice's injury is measured on, if any.
     """
 
     request: PeriodCalculationRequest
@@ -111,6 +111,7 @@ class RunContext:
     funds: FundOutcome | None = None
     renewal: RenewalMinimumAssessment | None = None
     substitute_room: SubstituteRoom | None = None
+    qualified_chain: MonthlyPayChain | None = None
 
     @property
     def fiscal_year(self) -> int:
@@ -121,8 +122,7 @@ class RunContext:
     def takes_last_slot(self) -> bool:
         """Whether the payment leaves no slot of its tax year unpaid.
 
-        Read by identity from :attr:`withholding`: the runs the tax cash
-        state has paid against the payments of the schedule.
+        Read from :attr:`withholding`: the runs paid against the schedule.
         """
         return self.withholding.settles
 
@@ -244,7 +244,7 @@ class RunContext:
 
     @property
     def regular_gross(self) -> Decimal:
-        """Gross of the pay chain of a fully employed regular month."""
+        """Gross of the regular chain."""
         return chain_gross(self.regular_chain)
 
     @property

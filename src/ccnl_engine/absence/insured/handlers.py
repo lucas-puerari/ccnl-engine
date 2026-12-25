@@ -24,7 +24,6 @@ from ccnl_engine.absence.insured.injury_integration import (
     injury_issues,
     worker_rules,
 )
-from ccnl_engine.absence.insured.injury_pay import injury_pay
 from ccnl_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
@@ -43,6 +42,7 @@ from ccnl_engine.absence.insured.probation.rules import (
     insurer_issues,
     probation_issues,
 )
+from ccnl_engine.absence.insured.qualified.rules import injury_month
 from ccnl_engine.absence.insured.ratei.handlers import with_injury_ratei
 from ccnl_engine.absence.insured.rules import InsuredPay, maternity_pay
 from ccnl_engine.compensation.hourly.absence.handlers import post_absence
@@ -236,18 +236,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
         terms.category,
         terms.sunday_holidays,
     )
-    pay = injury_pay(
-        span[0],
-        span[1],
-        event.injury_on,
-        terms.pay,
-        terms.hourly_divisor,
-        terms.weekly_hours,
-        terms.rates.injury,
-        rules,
-        holidays,
-        event.inail_extra_months_pay,
-    )
+    pay = injury_month(event, span, terms, terms.pay, rules, holidays)
     pay, rules = with_hourly_injury(pay, rules, terms, event, span)
     advanced = employer_advances(rules, terms)
     effect = post_lines(

@@ -236,7 +236,7 @@ class CumulativeTreatment:
             + lim.extra_days(self.cumulation, self.episode),
             self.prolonged_limit(),
         )
-        limit = lim.capped(self.cumulation, self.worker, limit)
+        limit = term.capped(self.cumulation, self.worker, limit)
         return term.disabled_limit(self.cumulation, self.worker.disabled, limit)
 
     def prolonged_limit(self) -> int:

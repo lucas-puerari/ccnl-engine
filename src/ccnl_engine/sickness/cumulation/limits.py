@@ -2,7 +2,7 @@
 
 The pieces of :class:`~ccnl_engine.sickness.cumulation.rules.CumulativeTreatment`
 that read :class:`~ccnl_engine.sickness.comporto.chain.ChainComporto` (ANIA
-artt. 44 and 46) and the fixed-term cap of the cumulation.
+artt. 44 and 46).
 """
 
 from __future__ import annotations
@@ -25,7 +25,6 @@ if TYPE_CHECKING:
 
 __all__ = [
     "DayCount",
-    "capped",
     "chain_window_first",
     "counted_out",
     "counter",
@@ -230,22 +229,6 @@ def hospital_excluded(
         stay_overlap(s, first, day, days) for s in _long(stays, extra.more_than_days)
     )
     return min(found, general + extra.max_days)
-
-
-def capped(cumulation: SicknessCumulation, worker: SicknessWorker, limit: int) -> int:
-    """Return the comporto ``limit`` under the caps of the worker's contract.
-
-    Returns:
-        At most ``fixed_term_cap`` for a fixed-term worker and the comporto
-        of the programme for an apprentice.
-    """
-    if worker.fixed_term:
-        limit = min(limit, cumulation.fixed_term_cap(worker.contract_months) or limit)
-    limits = cumulation.chain_limits
-    if limits is None or not worker.apprentice:
-        return limit
-    days = limits.apprentice_days(worker.programme_months)
-    return limit if days is None else min(limit, days)
 
 
 def counted_out(

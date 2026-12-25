@@ -239,6 +239,9 @@ class ContractShareComporto(BaseModel):
     Attributes:
         divisor: The part, as the number the length is divided by (3).
         minimum_days: Days of the comporto at least.
+        maximum_months: Months of the comporto at most (Unionchimica art. 3:
+            "un quarto della durata del contratto, fino a un massimo di 6
+            mesi di comporto"); ``None`` without a limit.
         provenance: The clause.
     """
 
@@ -246,16 +249,34 @@ class ContractShareComporto(BaseModel):
 
     divisor: int = Field(ge=1)
     minimum_days: int = Field(ge=1)
+    maximum_months: int | None = Field(default=None, ge=1)
     provenance: RuleProvenance
+
+    def counted(self, months: int) -> int:
+        """Return the months of a contract of ``months`` the part is taken of.
+
+        Returns:
+            At most those that give ``maximum_months`` of comporto.
+        """
+        if self.maximum_months is None:
+            return months
+        return min(months, self.maximum_months * self.divisor)
+
+    def part(self, days: int) -> int:
+        """Return the comporto of a contract of ``days``.
+
+        Returns:
+            The part, a fraction as a whole day, at least the minimum.
+        """
+        return max(self.minimum_days, math.ceil(days / self.divisor))
 
     def days(self, months: int) -> int:
         """Return the comporto of a contract of ``months``.
 
         Returns:
-            The part of its months of 30 days, a fraction as a whole day, at
-            least the minimum.
+            :meth:`part` of its months of 30 days.
         """
-        return max(self.minimum_days, math.ceil(months * _MONTH / self.divisor))
+        return self.part(self.counted(months) * _MONTH)
 
 
 class SicknessTermBand(SicknessSeniorityBand):

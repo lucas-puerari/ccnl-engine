@@ -37,6 +37,7 @@ from ccnl_engine.working_time.flat_pay.rules import flat_pay_divisor
 from ccnl_engine.working_time.rota.rules import with_rota
 from ccnl_engine.working_time.subsector.rules import with_subsector
 from ccnl_engine.working_time.week import rules as week
+from ccnl_engine.working_time.week.role.rules import with_role_week
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL, TaxSector
@@ -130,7 +131,11 @@ def load_contract(
     ccnl = with_rota(
         week.with_week_days(
             week.with_week_divisor(
-                flat_pay_divisor(base, request.weekly_hours, request.level_code),
+                with_role_week(
+                    flat_pay_divisor(base, request.weekly_hours, request.level_code),
+                    request.full_time_weekly_hours,
+                    request.held_roles,
+                ),
                 request.full_time_weekly_hours,
                 _category(base, request),
                 request.level_code,

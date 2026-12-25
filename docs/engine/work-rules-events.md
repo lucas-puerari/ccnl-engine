@@ -161,7 +161,10 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   (`work_injury_item` when the CCNL makes the employer advance it), and the
   CCNL top-up. A CCNL can have a share of the indemnity advanced
   (`advanced_shares`): the decision states what INAIL pays the worker
-  (`indemnity_paid_by_insurer`). The daily base is the monthly pay over the
+  (`indemnity_paid_by_insurer`). An apprentice can be owed the net of the
+  INPS contributions of a qualified worker of the level the training leads to
+  (`apprentice_as_qualified`, Chimica affini PMI): the employer adds what INAIL
+  and the pay of the training lack to it. The daily base is the monthly pay over the
   hourly divisor, times a sixth of the full-time week: the one stated, else that
   of the CCNL divisor (Calzaturiero: 169 for 39 hours) or its `normal_week` (38
   in Elettrico, whose 168.60 holds for any week), else 40 hours. It holds a twelfth
