@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 117 (CNEL H011, Commercio e terziario), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-24",
-    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine. INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. The base 1257.46, the contingenza 524.22 and the terzo elemento 2.07 come from its own table. Typed by hand: the EST alternative element 16.00 (art. 104) and the EBT alternative element 5.35 (art. 23, 0.30% of 1781.68), and the 5% substitute tax on the 135.00 of the renewal.",
+    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine. INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. The base 1257.46, the contingenza 524.22 and the terzo elemento 2.07 come from its own table. Typed by hand: the EST alternative element 16.00 (art. 104) and the EBT alternative element 5.35 (art. 23, 0.30% of 1781.68), and the 135.00 of the renewal taxed at 5%. So the gross and the employer cost that holds it are not counted.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
@@ -60,8 +60,8 @@
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "match",
-      "explanation": "Single daily line 69.42692 x 26 holding base, contingenza, terzo elemento and the two alternative elements"
+      "result": "pending",
+      "explanation": "Provider 1805.10, one daily line 69.42692 x 26. Not independent: 1783.75 of it is the table of the program (1257.46 + 524.22 + 2.07), while the elements of an employer outside the EST and the EBT, 16.00 and 5.35, were typed by us."
     },
     {
       "output": "employee_contributions",
@@ -114,13 +114,13 @@
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "explained_difference",
-      "explanation": "Provider total by components 2460.64 = gross 1805.10 + INPS 530.85 + TFR 124.69, no funds (EST and EBT are the elements inside the gross). Engine 2473.32: 12.68 is the 12.69 of the employer INPS less 0.01 of rounding of the TFR."
+      "result": "pending",
+      "explanation": "The provider stores no employer cost; by components it is 2460.64 = 1805.10 + 530.85 + 124.69, and 21.35 of the gross in it were typed by us: not independent. The engine is 12.68 higher, the 12.69 of the later INPS rates less 0.01 of the TFR."
     }
   ],
   "review": {
     "reviewer": "claude-opus-5-6",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "owner": "maintainer",
     "review_by": "2027-06-24"
   },
@@ -141,7 +141,9 @@
       "employer_cost": "2460.64"
     },
     "pending": [
-      "base_salary"
+      "base_salary",
+      "gross",
+      "employer_cost"
     ],
     "progressivi": {
       "opening": "zero_balances_at_january",
@@ -149,7 +151,7 @@
       "march": "compared run"
     },
     "excluded_items": [
-      "the two alternative elements were typed by us: no evidence for them",
+      "the two alternative elements were typed by us: no evidence for them, for the gross and for the employer cost that hold them",
       "no INAIL and no employer cost total in the provider: the cost is the sum of its components"
     ],
     "perimeter": {
@@ -170,9 +172,9 @@
       "tfr": "0.01",
       "employer_cost": "0.01"
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "reason": "Same synthetic inputs computed by an independent payroll program",
-    "closure_evidence": "Gross equal, TFR within 0.01; INPS differs by the FIS and CIGS rates later than the 2019 row; tax and net by the renewal in the presumed income (AdE circ. 2/E/2026 p. 7) and by the INPS, each to the cent",
+    "closure_evidence": "TFR within 0.01; INPS differs by the FIS and CIGS rates later than the 2019 row; tax and net by the renewal in the presumed income (AdE circ. 2/E/2026 p. 7) and by the INPS, each to the cent",
     "artifact_sha256": "92bb829c718cee481aa993309bc3b820dd72302d64b0a56cedd2e3ff5f15c541",
     "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
   }

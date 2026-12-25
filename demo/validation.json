@@ -125,32 +125,33 @@
           "period": "2026-03",
           "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
           "matched": [
-            "gross",
             "tfr"
           ],
           "explained": [
             "employee_contributions",
             "employer_contributions",
             "tax",
-            "net",
-            "employer_cost"
+            "net"
           ],
           "not_compared": [
-            "base_salary"
+            "base_salary",
+            "gross",
+            "employer_cost"
           ]
         }
       ],
       "covered": [
         "base_salary",
-        "gross",
         "employee_contributions",
         "employer_contributions",
         "tax",
         "net",
-        "tfr",
-        "employer_cost"
+        "tfr"
       ],
-      "uncovered": []
+      "uncovered": [
+        "gross",
+        "employer_cost"
+      ]
     },
     "cooperative-sociali": {
       "scenarios": [
@@ -418,12 +419,12 @@
             "employer_contributions",
             "tax",
             "net",
-            "tfr",
-            "employer_cost"
+            "tfr"
           ],
           "not_compared": [
             "base_salary",
-            "gross"
+            "gross",
+            "employer_cost"
           ]
         },
         {
@@ -473,12 +474,12 @@
             "employer_contributions",
             "tax",
             "net",
-            "tfr",
-            "employer_cost"
+            "tfr"
           ],
           "not_compared": [
             "base_salary",
-            "gross"
+            "gross",
+            "employer_cost"
           ]
         },
         {
@@ -668,12 +669,12 @@
             "employee_contributions",
             "employer_contributions",
             "tax",
-            "net",
-            "employer_cost"
+            "net"
           ],
           "not_compared": [
             "base_salary",
-            "gross"
+            "gross",
+            "employer_cost"
           ]
         },
         {
@@ -820,32 +821,33 @@
           "period": "2026-03",
           "provider": "PagheOpen 02.80.34",
           "matched": [
-            "gross",
             "tfr"
           ],
           "explained": [
             "employee_contributions",
             "employer_contributions",
             "tax",
-            "net",
-            "employer_cost"
+            "net"
           ],
           "not_compared": [
-            "base_salary"
+            "base_salary",
+            "gross",
+            "employer_cost"
           ]
         }
       ],
       "covered": [
         "base_salary",
-        "gross",
         "employee_contributions",
         "employer_contributions",
         "tax",
         "net",
-        "tfr",
-        "employer_cost"
+        "tfr"
       ],
-      "uncovered": []
+      "uncovered": [
+        "gross",
+        "employer_cost"
+      ]
     }
   }
 }

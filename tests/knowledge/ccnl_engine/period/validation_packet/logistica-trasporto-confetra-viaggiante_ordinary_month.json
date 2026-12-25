@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 88 (Autotrasporto merci e logistica), level C3, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-24",
-    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine: the minimum 1971.61 and the EPA 50.00 are in its own table of the contract. INPS on its own row 1006, industry from 16 to 50 employees, operai (employee 9.49%, employer 31.28%), chosen by content. Entered by hand as facts of the case: the EDR of the renewal of 18 May 2021, 10.04 (missing from the provider table), and the EAR of art. 52 c. 3, 8.00, owed by an employer that does not pay Ebilog. The provider does not know Sanilog. So the gross is not counted.",
+    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine: the minimum 1971.61 and the EPA 50.00 are in its own table of the contract. INPS on its own row 1006, industry from 16 to 50 employees, operai (employee 9.49%, employer 31.28%), chosen by content. Entered by hand as facts of the case: the EDR of the renewal of 18 May 2021, 10.04 (missing from the provider table), and the EAR of art. 52 c. 3, 8.00, owed by an employer that does not pay Ebilog. The provider does not know Sanilog. So the gross and the employer cost that holds it are not counted.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
@@ -114,13 +114,13 @@
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "explained_difference",
-      "explanation": "Provider total by components 2818.65 = gross 2039.65 + INPS 638.11 + TFR 140.89, no funds. Engine 2831.80 = 2039.65 + 639.36 + 140.29 + Sanilog 12.50: 13.15 = Sanilog 12.50 and its solidarity 1.25, which the provider does not know, less the 0.60 of the EAR in the provider's TFR (art. 37 c. 2)."
+      "result": "pending",
+      "explanation": "The provider stores no employer cost; by components it is 2818.65 = 2039.65 + 638.11 + 140.89, and 18.04 of the gross in it were typed by us: not independent. The engine is 13.15 higher: Sanilog 12.50 and its solidarity 1.25, less the 0.60 of the EAR in the provider's TFR (art. 37 c. 2). The cost on its own table is compared in logistica-trasporto-confetra-viaggiante_ordinary_month_own_table."
     }
   ],
   "review": {
     "reviewer": "claude-opus-5-6",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "owner": "maintainer",
     "review_by": "2027-06-24",
     "rewritten_because": "The renewal of 6 December 2024 is listed: its increments in the minimo and the EPA are taxed at 5% (L. 199/2025 art. 1 c. 7)"
@@ -137,7 +137,8 @@
     },
     "pending": [
       "base_salary",
-      "gross"
+      "gross",
+      "employer_cost"
     ],
     "progressivi": {
       "opening": "zero_balances_at_january",
@@ -145,7 +146,7 @@
       "march": "compared run"
     },
     "excluded_items": [
-      "EDR 2021 and EAR typed by us: no evidence for the gross",
+      "EDR 2021 and EAR typed by us: no evidence for the gross and for the employer cost that holds it",
       "no Sanilog in the provider",
       "no INAIL in the provider payslip"
     ],
@@ -155,7 +156,7 @@
     "tolerances": {
       "employee_contributions": "0.01"
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "reason": "Same synthetic inputs computed by an independent payroll program",
     "closure_evidence": "Employee INPS equal on equal pay; employer INPS equal on the pay, the engine adding the Sanilog solidarity; TFR differs by the EAR the CCNL leaves out (art. 37 c. 2); tax and net by the 5% on the renewal increments, which the provider run does not apply (46.62), and by 0.05, the provider presuming fourteen whole months",
     "artifact_sha256": "880b5d01944a2fa2469b210e45a05def7859f16e026838d92cdca263a805768a",

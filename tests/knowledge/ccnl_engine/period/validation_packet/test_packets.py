@@ -120,8 +120,6 @@ _PROVIDED = {
     "commercio-confcommercio_ordinary_month": (
         "employee_contributions",
         "employer_contributions",
-        "employer_cost",
-        "gross",
         "net",
         "tax",
         "tfr",
@@ -166,7 +164,6 @@ _PROVIDED = {
     "logistica-trasporto-confetra_ordinary_month": (
         "employee_contributions",
         "employer_contributions",
-        "employer_cost",
         "net",
         "tax",
         "tfr",
@@ -182,7 +179,6 @@ _PROVIDED = {
     "logistica-trasporto-confetra-viaggiante_ordinary_month": (
         "employee_contributions",
         "employer_contributions",
-        "employer_cost",
         "net",
         "tax",
         "tfr",
@@ -198,7 +194,6 @@ _PROVIDED = {
     "pubblici-esercizi-fipe-angem_ordinary_month": (
         "employee_contributions",
         "employer_contributions",
-        "employer_cost",
         "net",
         "tax",
         "tfr",
@@ -260,6 +255,14 @@ def test_the_packets_are_valid_and_cover_only_provider_outputs() -> None:
     for name, packet in _PACKETS.items():
         kind = "provider_output" if name in _PROVIDED else "engine_provisional"
         assert packet["artifact"]["kind"] == kind, name
+
+
+def test_no_cost_is_covered_over_a_gross_that_is_not() -> None:
+    """The employer cost adds up the gross: typed by us, it proves neither."""
+    for name in _PROVIDED:
+        result = {o["output"]: o["result"] for o in _PACKETS[name]["outputs"]}
+        if result["gross"] == "pending":
+            assert result["employer_cost"] == "pending", name
 
 
 def test_the_employer_cost_packets_compare_the_employer_side() -> None:

@@ -117,8 +117,6 @@ on the pay table and the INPS row of the program, with nothing typed: it
 explains the base salary, the gross, the INPS totals, the TFR and the employer cost.
 `aziende-termali-federterme` has the same two packets, at level 3 and at level 1.
 Its CCNL has no pension fund (art. 76 II), so its `employer_cost` packet has none.
-`turismo-federalberghi` has one, at level 5, on a pay typed whole: its base salary,
-its gross and its employer cost stay `pending`.
 `pubblici-esercizi-fipe-angem` has them at level 5 and at level 4, both on the
 INPS row of the program: at level 5 only the renewal and the two fund elements
 were typed, so the base salary and the gross stay `pending` there.
@@ -129,6 +127,10 @@ the program equal and the two elements as the difference in gross.
 `pubblici-esercizi-fipe-angem-ristorazione-collettiva` has two, March and October
 2026 at level 4, computed on the pay table of the sibling CCNL with nothing typed:
 the signed table gives the collective catering the same amounts in those months.
+`turismo-federalberghi` has one, at level 5, on a pay typed whole: its base salary,
+its gross and its employer cost stay `pending`.
+`commercio-confcommercio` has one, at level 4, on the pay table of the program with
+two elements typed, 16.00 and 5.35: its gross and its employer cost stay `pending`.
 
 The three ordinary months of domestic work run on the pay table and the INPS
 rows of the program: no amount was typed. The INPS band was, and the hours of

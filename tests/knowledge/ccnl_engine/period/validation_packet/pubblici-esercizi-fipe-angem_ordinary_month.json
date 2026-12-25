@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 402 (CNEL H05Y, Pubblici esercizi ristorazione collettiva e commerciale e turismo), level 5, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-24",
-    "independence": "Independent software with its own INPS and tax tables, not derived from ccnl-engine; INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. Its divisors, 26 and 172, and its 14 payments a year are its own. Its pay table of this CCNL stops at December 2021, 1462.34 at level 5. Typed by hand: 81.52, the increases of June 2024 and June 2025 (accordo integrativo of 26 June 2024); 16.00 and 9.26, the elements of an employer outside the health fund and the bilateral body; the 5% substitute tax on the 81.52. So the base salary and the gross are not counted. Level 5 and not 4: at level 4 the presumed income is within 60 euros of the 20,000, once the renewal is out of it, where the somma esente gives way to the ulteriore detrazione, and the two programs fall on different sides.",
+    "independence": "Independent software with its own INPS and tax tables, not derived from ccnl-engine; INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. Its divisors, 26 and 172, and its 14 payments a year are its own. Its pay table of this CCNL stops at December 2021, 1462.34 at level 5. Typed by hand: 81.52, the increases of June 2024 and June 2025 (accordo integrativo of 26 June 2024); 16.00 and 9.26, the elements of an employer outside the health fund and the bilateral body; the 5% substitute tax on the 81.52. So the base salary, the gross and the employer cost that holds it are not counted. Level 5 and not 4: at level 4 the presumed income is within 60 euros of the 20,000, once the renewal is out of it, where the somma esente gives way to the ulteriore detrazione, and the two programs fall on different sides.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
@@ -114,13 +114,13 @@
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "explained_difference",
-      "explanation": "Provider total by components 2138.95 = gross 1569.12 + INPS 461.44 + TFR 108.39, no funds. Engine 2162.06: 23.11 is the 23.12 of the employer INPS less the 0.01 of the TFR."
+      "result": "pending",
+      "explanation": "The provider stores no employer cost; by components it is 2138.95 = 1569.12 + 461.44 + 108.39, and 106.78 of the gross in it were typed by us: not independent. The engine is 23.11 higher, the 23.12 of the employer INPS less 0.01 of the TFR. The cost on its own table is compared in pubblici-esercizi-fipe-angem_ordinary_month_own_table."
     }
   ],
   "review": {
     "reviewer": "claude-opus-5-6",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "owner": "maintainer",
     "review_by": "2027-06-24"
   },
@@ -141,7 +141,8 @@
     },
     "pending": [
       "base_salary",
-      "gross"
+      "gross",
+      "employer_cost"
     ],
     "progressivi": {
       "opening": "zero_balances_at_january",
@@ -149,7 +150,7 @@
       "march": "compared run"
     },
     "excluded_items": [
-      "pay of the renewal and fund elements typed by us: no evidence for the base salary and the gross",
+      "pay of the renewal and fund elements typed by us: no evidence for the base salary, the gross and the employer cost that holds it",
       "no INAIL and no employer cost total in the provider: the cost is the sum of its components"
     ],
     "perimeter": {
@@ -168,7 +169,7 @@
       "tfr": "0.01",
       "employer_cost": "0.01"
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "reason": "Same synthetic inputs computed by an independent payroll program",
     "closure_evidence": "TFR within 0.01; INPS differs by the FIS and CIGS rates later than the 2019 row and by the 0.77% of the public establishments; tax and net by the renewal in the presumed income (AdE circ. 2/E/2026 p. 7) and by the somma esente of the month (AdE circ. 4/E/2025 pp. 14-15), each to the cent",
     "artifact_sha256": "196b313ac95b0400fff6895f28a2de826a54beca46e6f45a8de60149d6f0b315",
