@@ -35,6 +35,7 @@ from ccnl_engine.absence.insured.permit.models import (
     MedicalPermitRates,
     MedicalPermitRules,
 )
+from ccnl_engine.absence.insured.public.models import EmployerPaidLeave
 from ccnl_engine.absence.insured.recall.models import (
     MilitaryRecallRates,
     MilitaryRecallRules,
@@ -240,6 +241,8 @@ class InsuredAbsenceRules(BaseModel):
     replaces ``injury`` for an employer of the legacy section
     (``EmployerProfile.legacy_section_applicable``; Logistica viaggianti:
     art. 77 of section two, art. 63 B 5 bis for the others).
+    ``employer_paid`` the leaves a public administration pays itself, one
+    clause each.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -257,11 +260,15 @@ class InsuredAbsenceRules(BaseModel):
     military_recall: MilitaryRecallRules | None = None
     medical_permit: MedicalPermitRules | None = None
     marriage_leave: MarriageLeaveRules | None = None
+    employer_paid: tuple[EmployerPaidLeave, ...] = ()
 
     @model_validator(mode="after")
     def _check_direct(self) -> Self:
         tops_up = self.maternity or self.paternity or self.gender_violence
         if self.inps_pays_directly is not None and tops_up is not None:
             msg = "no top-up is modelled on an indemnity INPS pays directly"
+            raise ValueError(msg)
+        if len({c.leave for c in self.employer_paid}) < len(self.employer_paid):
+            msg = "employer_paid holds one clause for each leave"
             raise ValueError(msg)
         return self
