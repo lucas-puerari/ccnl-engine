@@ -1835,7 +1835,7 @@
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "e18b4a9f208d3430b9f0c1861506e109c599e51da650305ed91d1d10d30cb495",
+    "source_hash": "0358cc5f1dc23c99cdf172e933d88a6b5b395c6931f7f0ff740fb24b7729aaac",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2458,12 +2458,16 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-12T08:35:16Z",
           "review_id": "2026-10-12-ai"
-        }
+        },
+        "transformation": "An hour is the monthly pay over 156 (c. 3), a day over 30 (c. 4). C. 4 divides \"la corrispondente retribuzione mensile\" and does not say which notion of c. 2 an unpaid day takes; the strike has that of lett. b) (CCNL 12.2.2018 art. 81, PDF p. 93, on art. 70 of that CCNL). This file holds no element past lett. b), the indennità di amministrazione being no part of it, so every reading takes off the same amount."
       },
       "hours": {
-        "method": "refused",
+        "method": "up_to_day",
+        "each_hour_reasons": [
+          "strike"
+        ],
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
               "document_id": "ccnl-funzioni-centrali-2022-2024",
@@ -2474,19 +2478,19 @@
               "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
             },
             "page": "46",
-            "section": "Art. 29 c. 3",
+            "section": "Art. 29 c. 3 (retribuzione oraria); CCNL 12.2.2018 art. 81 c. 1 (p. 93)",
             "quote": "La retribuzione oraria si ottiene dividendo le corrispondenti retribuzioni mensili per 156."
           },
-          "transformation": "The hour of an unpaid absence is not settled: the divisors of the public families are under review, and the caller states AbsenceEvent.hourly_rate.",
+          "transformation": "An hour without pay is the monthly pay over 156. No clause stops the hours of a date at the day (art. 29 c. 4, over 30): that they do is our reading, the one more favourable to the worker. Level ASSISTENTI, 1,834.56 a month, March 2026: 11.76 for one hour, 35.28 for three, 61.15 for a day of 7 hours and 12 minutes, the 1/30; 84.67 with each hour whatever the day costs, the other reading. A strike shorter than the day has its own clause, CCNL 12.2.2018 art. 81 c. 1 (p. 93): 'la trattenuta per ogni ora', so each hour of it has its price and the day is no limit. A strike of the whole day is stated in working days. Seven hours of strike are 82.32.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T22:55:00Z",
-            "effective_from": "2026-01-01",
+            "extraction_timestamp": "2026-12-25T02:49:00Z",
+            "effective_from": "2025-01-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T22:55:00Z",
+            "verified_at": "2026-12-25T02:49:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-24-ai-funzioni-centrali-aran-absence-hour"
+            "review_id": "2026-12-25-ai-funzioni-centrali-aran-absence-hour"
           }
         }
       }
@@ -2658,22 +2662,23 @@
     "parental_hourly": {
       "day_hours": "6",
       "part_time_scaled": true,
-      "effective_from": "2026-08-07",
+      "effective_from": "2022-05-10",
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-2025-2027.txt",
-            "title": "CCNL comparto Funzioni Centrali 2025-2027",
+            "document_id": "ccnl-funzioni-centrali-2019-2021",
+            "title": "CCNL Comparto Funzioni Centrali 2019-2021, 9 maggio 2022",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
-            "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf",
+            "published_on": "2022-05-09",
+            "sha256": "459fb979cbfc9cc64ea251fdae5fb868533ebe9ecd7c17980c4c99ff0f79285f"
           },
-          "page": "37 (PDF; pagina stampata 35)",
-          "section": "Art. 26, comma 7 (continuazione)",
-          "quote": "151/2001, ai fini del computo dei giorni di congedo parentale fruiti da un lavoratore a\ntempo pieno, 6 ore di congedo parentale sono convenzionalmente equiparate ad un\ngiorno. In caso di part-time il suddetto numero di ore è riproporzionato per tenere conto\ndella minore durata della prestazione lavorativa. I congedi parentali ad ore non sono,\nin ogni caso, fruibili per meno di un’ora."
+          "page": "37",
+          "section": "Art. 28 c. 8 (congedi dei genitori)",
+          "quote": "Ai fini del computo dei giorni di congedo parentale fruiti da un lavoratore a tempo pieno, 6 ore di congedo parentale sono convenzionalmente equiparate ad un giorno. In caso di part time il suddetto numero di ore è riproporzionato per tenere conto della minore durata della prestazione lavorativa."
         },
-        "transformation": "L'art. 26, comma 7 equipara esplicitamente 6 ore a un giorno di congedo per il tempo pieno e riproporziona tale numero per il part-time. L'art. 2, comma 2 fa decorrere gli effetti dal giorno successivo alla stipulazione del 6 agosto 2026: 7 agosto 2026."
+        "transformation": "Six hours are a day of leave, scaled for part time, from the day after the signature (art. 2 c. 2); the same in CCNL 27 January 2025 art. 23 c. 8 (PDF pp. 37-38) and CCNL 6 August 2026 art. 26 c. 7 (PDF pp. 36-37)."
       }
     },
     "sunday_holidays": {
@@ -2717,6 +2722,199 @@
           "transformation": "Since 1 January 2006 the public employees of the comparto have no daily travel allowance for the missions in Italy: the law suppressed it and the analogous clauses of the CCNLs. What is left is the refund of the documented expenses of the mission, a fact of the employer, which the caller states (maintainer decision of 2026-11-15)."
         }
       }
+    },
+    "insured_absence": {
+      "employer_paid": [
+        {
+          "leave": "maternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2025-2027",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                "published_on": "2026-08-06",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e"
+              },
+              "page": "35",
+              "section": "Art. 26 c. 2 (congedi dei genitori)",
+              "quote": "Nel periodo di congedo per maternità e per paternità di cui agli articoli 16, 17 e 28 del d.lgs. n. 151/2001, alla lavoratrice o al lavoratore spettano l’intera retribuzione fissa mensile, inclusi i ratei di tredicesima ove maturati, le voci del trattamento accessorio fisse e ricorrenti"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2026-08-06",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-funzioni-centrali-aran-employer-paid-leaves"
+            },
+            "transformation": "The pay of the days stays as it is, with every contribution: the administration pays it, not INPS (D.Lgs. 151/2001 art. 2 c. 2). The pay tied to the presence is not in it, and the performance premium follows the local agreement."
+          }
+        },
+        {
+          "leave": "paternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2025-2027",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                "published_on": "2026-08-06",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e"
+              },
+              "page": "35",
+              "section": "Art. 26 c. 2 (congedi dei genitori)",
+              "quote": "Nel periodo di congedo per maternità e per paternità di cui agli articoli 16, 17 e 28 del d.lgs. n. 151/2001, alla lavoratrice o al lavoratore spettano l’intera retribuzione fissa mensile, inclusi i ratei di tredicesima ove maturati, le voci del trattamento accessorio fisse e ricorrenti"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2026-08-06",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-funzioni-centrali-aran-employer-paid-leaves"
+            },
+            "transformation": "The days of the leave of the father are paid as they are; the leave of art. 28 D.Lgs. 151/2001 is a maternity leave of the father."
+          }
+        },
+        {
+          "leave": "parental_leave",
+          "share": "1",
+          "max_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2025-2027",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                "published_on": "2026-08-06",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e"
+              },
+              "page": "36",
+              "section": "Art. 26 c. 3 (congedi dei genitori)",
+              "quote": "Nell’ambito del congedo parentale previsto per ciascun figlio dall’art. 32, comma 1, del d.lgs. n. 151/2001, per le lavoratrici madri o in alternativa per i lavoratori padri, i primi trenta giorni, computati complessivamente per entrambi i genitori e fruibili anche frazionatamente, sono retribuiti per intero secondo quanto previsto dal comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2026-08-06",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-funzioni-centrali-aran-employer-paid-leaves"
+            },
+            "transformation": "Thirty calendar days for each child, of the two parents together (ParentalLeaveEvent.topped_up_days_before holds those already paid). They are days of the leave of art. 32, so they take the place of the first month the law pays at 80% and do not add to it. The later days have the share of art. 34 D.Lgs. 151/2001 of the pay they lose, which the administration pays (INPS circ. 40/2016 par. 1). The holidays and the days off within a leave count; of more weekends between two periods only one counts. An hour of leave counts for its part of a day (c. 7)."
+          }
+        },
+        {
+          "leave": "child_sickness",
+          "share": "1",
+          "max_days": 30,
+          "child_age_years": 3,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2025-2027",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                "published_on": "2026-08-06",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e"
+              },
+              "page": "36",
+              "section": "Art. 26 c. 4 (congedi dei genitori)",
+              "quote": "Successivamente al congedo per maternità o di paternità, di cui al comma 2, e fino al terzo anno di vita del bambino, nei casi di congedo per la malattia del figlio previsti dall’art. 47 del d.lgs. n. 151/2001, alle lavoratrici madri ed ai lavoratori padri sono riconosciuti trenta giorni per ciascun anno computati complessivamente per entrambi i genitori, di assenza retribuita secondo le modalità di cui al comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2026-08-06",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-funzioni-centrali-aran-employer-paid-leaves"
+            },
+            "transformation": "An AbsenceEvent of reason child_sickness before the third birthday of the child, within the thirty calendar days of the year of the two parents together, takes nothing off the month. The days past them, and those of an older child, have no pay (D.Lgs. 151/2001 artt. 47 and 48)."
+          }
+        },
+        {
+          "leave": "gender_violence_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2019-2021",
+                "title": "CCNL Comparto Funzioni Centrali 2019-2021, 9 maggio 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf",
+                "published_on": "2022-05-09",
+                "sha256": "459fb979cbfc9cc64ea251fdae5fb868533ebe9ecd7c17980c4c99ff0f79285f"
+              },
+              "page": "35",
+              "section": "Art. 27 c. 3 (congedi per le donne vittime di violenza)",
+              "quote": "Il trattamento economico spettante alla lavoratrice è quello previsto per il congedo di maternità, dall’art. 28 (Congedi dei genitori) del presente contratto."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2022-05-10",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-funzioni-centrali-aran-employer-paid-leaves"
+            },
+            "transformation": "The days, or their halves by the hour, are paid as the maternity leave: the whole pay with every contribution. Ninety working days (c. 1), the length of the law."
+          }
+        },
+        {
+          "leave": "disability_permits",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2016-2018",
+                "title": "CCNL Comparto Funzioni Centrali 2016-2018, 12 febbraio 2018",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf",
+                "published_on": "2018-02-12",
+                "sha256": "d374410b7e202197f2cfd5828994bb56572533daf3dc39c4e775e888c915762e"
+              },
+              "page": "37",
+              "section": "Art. 33 c. 1 (permessi previsti da particolari disposizioni di legge)",
+              "quote": "I dipendenti hanno diritto, ove ne ricorrano le condizioni, a fruire dei tre giorni di permesso di cui all' art. 33, comma 3, della legge 5 febbraio 1992, n. 104. Tali permessi sono utili ai fini delle ferie e della tredicesima mensilità e possono essere utilizzati anche ad ore, nel limite massimo di 18 ore mensili."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2018-02-13",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-funzioni-centrali-aran-employer-paid-leaves"
+            },
+            "transformation": "The three days, or their hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution."
+          }
+        }
+      ]
     }
   },
   "verification": {
@@ -2973,16 +3171,45 @@
         ]
       },
       {
-        "id": "2026-12-24-ai-funzioni-centrali-aran-absence-hour",
+        "id": "2026-12-24-ai-funzioni-centrali-aran-employer-paid-leaves",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The hour of an unpaid absence of a public family, whose divisors are under review.",
+        "scope": "Leaves the administration pays itself: CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026, Art. 26 c. 2 (congedi dei genitori); CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026, Art. 26 c. 2 (congedi dei genitori); CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026, Art. 26 c. 3 (congedi dei genitori); CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026, Art. 26 c. 4 (congedi dei genitori); CCNL Comparto Funzioni Centrali 2019-2021, 9 maggio 2022, Art. 27 c. 3 (congedi per le donne vittime di violenza); CCNL Comparto Funzioni Centrali 2016-2018, 12 febbraio 2018, Art. 33 c. 1 (permessi previsti da particolari disposizioni di legge).",
         "independence": "same_process",
         "checked": [
-          "work_rules.absence_rules.hours"
+          "work_rules.insured_absence"
         ],
-        "outcome": "flagged",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+            "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf",
+            "sha256": "459fb979cbfc9cc64ea251fdae5fb868533ebe9ecd7c17980c4c99ff0f79285f"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf",
+            "sha256": "d374410b7e202197f2cfd5828994bb56572533daf3dc39c4e775e888c915762e"
+          }
+        ],
+        "findings": [
+          "The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-funzioni-centrali-aran-absence-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The hours and the pay an unpaid absence divides: CCNL 27.1.2025 art. 29, CCNL 12.2.2018 art. 81.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
         "sources": [
           {
             "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
@@ -2990,7 +3217,54 @@
           }
         ],
         "findings": [
-          "An absence of hours stays refused without AbsenceEvent.hourly_rate, now by a statement of the file."
+          "An absence of some hours, and so a short strike, asked the caller for its amount."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-funzioni-centrali-aran-parental-hours-date",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The first day the six hours of parental leave count for one day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.parental_hourly"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf",
+            "sha256": "459fb979cbfc9cc64ea251fdae5fb868533ebe9ecd7c17980c4c99ff0f79285f"
+          }
+        ],
+        "findings": [
+          "The clause started in 2026, with the last renewal; the agreement of 2022 had it already, and the runs in between used the half day of the law."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-funzioni-centrali-aran-absence-hour",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the hours of an unpaid absence on one date stop at the day, and the hours of a strike: the articles on the hour, the day and the strike shorter than the day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+            "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf",
+            "sha256": "d374410b7e202197f2cfd5828994bb56572533daf3dc39c4e775e888c915762e"
+          }
+        ],
+        "findings": [
+          "The hours of one date had no limit: 7 hours and 12 minutes took off 84.67 where the day is 61.15. They stop at the day, our reading.",
+          "The strike shorter than the day keeps the price of each hour, as its clause says."
         ]
       }
     ],

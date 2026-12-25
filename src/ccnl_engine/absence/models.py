@@ -2,8 +2,9 @@
 
 from decimal import Decimal
 from enum import StrEnum
+from typing import Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.paid import AbsenceReason
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -70,12 +71,33 @@ class HoursMethod(StrEnum):
 
 
 class AbsentHours(BaseModel):
-    """The clause read on an absence of hours, or on the hour of the month."""
+    """The clause read on an absence of hours, or on the hour of the month.
+
+    ``each_hour_reasons`` are the reasons whose own clause prices each hour, in
+    a CCNL whose other hours stop at the day (Comparto Sanità art. 57 c. 1: a
+    strike, "la trattenuta per ogni ora").
+    """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     method: HoursMethod = HoursMethod.UP_TO_DAY
+    each_hour_reasons: tuple[str, ...] = ()
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _reasons_of_a_day(self) -> Self:
+        if self.each_hour_reasons and self.method is not HoursMethod.UP_TO_DAY:
+            msg = "each_hour_reasons need the up_to_day method"
+            raise ValueError(msg)
+        return self
+
+    def each_hour(self, reason: str | None) -> bool:
+        """Whether each hour of an absence for ``reason`` has its price.
+
+        Returns:
+            False when the hours of a date stop at its daily quota.
+        """
+        return self.method is HoursMethod.EACH_HOUR or reason in self.each_hour_reasons
 
 
 #: Days of the week whose hours ``by_month_hours`` counts.

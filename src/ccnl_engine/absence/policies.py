@@ -175,21 +175,36 @@ def applied_rules(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceRules | str
     )
 
 
-def _pay_divided(day: date, terms: HourlyTerms, rules: AbsenceRules) -> HourlyBase:
-    """Return the monthly pay an absence on ``day`` divides.
+def _own_base(event: AbsenceEvent, rules: AbsenceRules) -> tuple[str, ...] | None:
+    """Return what the base of the absence rule leaves out for ``event``.
+
+    Returns:
+        ``AbsenceRules.base_excluded``; ``None``, the hourly base, for a
+        reason whose clause names that pay.
+    """
+    named = any(r.hourly_base and r.reason == event.reason for r in rules.reasons)
+    return None if named else rules.base_excluded
+
+
+def _pay_divided(
+    event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
+) -> HourlyBase:
+    """Return the monthly pay ``event`` divides.
 
     Returns:
         The elements ``AbsenceRules.base_excluded`` leaves, those of the
         hourly base without it; never the allowances paid in kind.
     """
-    excluded = rules.base_excluded
+    day, excluded = event.event_date, _own_base(event, rules)
     method = None if excluded is None else HourlyBaseMethod.GROSS_INCL_ALLOWANCES
     base = terms.base(day, _FIELD, _FEATURE, method, excluded=excluded)
     return base.without(in_kind(terms.chain))
 
 
-def day_base(day: date, terms: HourlyTerms, rules: AbsenceRules) -> HourlyBase:
-    """Return the monthly pay a whole day of absence on ``day`` divides.
+def day_base(
+    event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
+) -> HourlyBase:
+    """Return the monthly pay a whole day of ``event`` divides.
 
     Returns:
         The pay an absence divides, of a whole month at the hours of the worker
@@ -198,7 +213,7 @@ def day_base(day: date, terms: HourlyTerms, rules: AbsenceRules) -> HourlyBase:
     """
     if terms.part_time or terms.hours_changes:
         terms = replace(terms, chain=terms.month_chain)
-    return _pay_divided(day, terms, rules)
+    return _pay_divided(event, terms, rules)
 
 
 def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
@@ -220,7 +235,7 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
         reject_underived(_FIELD, _FEATURE, day, units, _WHOLE_MONTH)
     count, days = units
     whole = event.working_days is not None and days is not None
-    base = (day_base if whole else _pay_divided)(day, terms, rules)
+    base = (day_base if whole else _pay_divided)(event, terms, rules)
     if days is None:
         return _by_the_hour(event, terms, rules, base)
     amount = money(count * base.monthly / days)
@@ -241,21 +256,19 @@ def day_limit(
         base: The pay its hours divide.
 
     Returns:
-        The quota of a day of absence (:func:`day_base`); ``None`` for a clause
-        that prices each hour, a rule without a daily divisor, an hourly minimum
-        printed as such, more hours than the dates hold, and the days of a
-        vertical part time, stated or shown by more hours on a date than a
-        horizontal one has.
+        The quota of a day (:func:`day_base`); ``None`` for a clause that prices
+        each hour, no daily divisor, an hourly minimum printed as such, more hours
+        than the dates hold, and a vertical part time, stated or shown.
     """
     divisor = DAILY_DIVISORS.get(rules.daily_divisor_method)
-    each = rules.hours is not None and rules.hours.method is HoursMethod.EACH_HOUR
+    each = rules.hours is not None and rules.hours.each_hour(event.reason)
     if divisor is None or each or base.direct or beyond_its_dates(event):
         return None
     share = mean_share(event, terms)
     part_time = share < 1 if terms.hours_changes else terms.part_time
     if part_time and (terms.vertical or over_an_even_day(event, terms, share)):
         return None
-    return day_base(event.event_date, terms, rules).monthly / divisor
+    return day_base(event, terms, rules).monthly / divisor
 
 
 def _by_the_hour(

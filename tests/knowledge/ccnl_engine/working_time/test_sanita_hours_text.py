@@ -35,7 +35,7 @@ A nurse has 2,076.58 of tabellare and, with the allowances, 2,298.21 a month.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import Any
 
@@ -54,7 +54,7 @@ from ccnl_engine.events import (
     StandbyKind,
     WorkEvent,
 )
-from ccnl_engine.inputs import IndividualElement, WorkerCategory
+from ccnl_engine.inputs import IndividualElement, WeeklyHours, WorkerCategory
 from ccnl_engine.leave.types import LeaveBucket
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
@@ -148,16 +148,59 @@ def test_a_strike_of_a_day() -> None:
         working_days=1,
         no_pay_due=True,
         suspends_accrual=False,
+        reason="strike",
     )
 
     assert paid(run(3, strike), "_evt0") == Decimal("79.87")
 
 
-def test_a_strike_of_two_hours() -> None:
-    """2,076.58 / 156 is 13.3114 an hour, without the rateo of the overtime."""
-    strike = AbsenceEvent(_DAY, Decimal(2), no_pay_due=True, suspends_accrual=False)
+@pytest.mark.parametrize(
+    ("hours", "days", "reason", "withheld"),
+    [
+        ("7.2", 1, None, "88.39"),
+        ("36", 5, None, "441.96"),
+        ("2", None, None, "29.46"),
+        ("72", 10, "disciplinary_suspension", "883.93"),
+        ("7.2", None, None, "88.39"),
+    ],
+    ids=[
+        "a-day",
+        "a-week",
+        "two-hours",
+        "a-suspension-of-ten-days",
+        "a-day-in-hours",
+    ],
+)
+def test_an_unpaid_absence_takes_off_the_whole_pay(
+    hours: str, days: int | None, reason: str | None, withheld: str
+) -> None:
+    """Art. 59 cc. 2-4: 2,298.21 of lett. c), over 26 a day and 156 an hour.
 
-    assert paid(run(3, strike), "_evt0") == Decimal("26.62")
+    The hours of a date stop at the day, our reading.
+    """
+    absence = AbsenceEvent(
+        _DAY,
+        Decimal(hours),
+        end_date=None if days is None else _DAY + timedelta(days=days - 1),
+        working_days=days,
+        no_pay_due=False,
+        suspends_accrual=False,
+        reason=reason,
+    )
+
+    assert paid(run(3, absence), "_evt0") == Decimal(withheld)
+
+
+@pytest.mark.parametrize(
+    ("hours", "withheld"), [(2, "26.62"), (7, "93.18")], ids=["two", "seven"]
+)
+def test_a_strike_of_some_hours(hours: int, withheld: str) -> None:
+    """2,076.58 / 156 is 13.3114 for each hour, without the rateo of the overtime."""
+    strike = AbsenceEvent(
+        _DAY, Decimal(hours), no_pay_due=True, suspends_accrual=False, reason="strike"
+    )
+
+    assert paid(run(3, strike), "_evt0") == Decimal(withheld)
 
 
 @pytest.mark.parametrize(
@@ -218,6 +261,7 @@ def test_the_differenziale_in_the_pay_and_in_its_hour() -> None:
         working_days=1,
         no_pay_due=True,
         suspends_accrual=False,
+        reason="strike",
     )
     december = PayrollRun.thirteenth(2026, 12)
 
@@ -228,3 +272,65 @@ def test_the_differenziale_in_the_pay_and_in_its_hour() -> None:
     overtime = _with_a_differenziale(OvertimeEvent(_DAY, Decimal(1)))
     assert paid(overtime, "_evt0") == Decimal("17.32")
     assert paid(_with_a_differenziale(strike), "_evt0") == Decimal("83.42")
+
+
+def _off(result: PeriodResult) -> list[Decimal]:
+    return [i.amount for i in result.pay_items if i.kind == "absence_deduction"]
+
+
+@pytest.mark.parametrize(
+    ("hours", "days", "reason", "withheld"),
+    [
+        ("3.6", 1, "strike", "39.93"),
+        ("3.6", 1, None, "44.20"),
+        ("2", None, "strike", "26.62"),
+    ],
+    ids=["strike-of-a-day", "unpaid-day", "strike-of-two-hours"],
+)
+def test_an_absence_of_a_part_timer_of_18_hours(
+    hours: str, days: int | None, reason: str | None, withheld: str
+) -> None:
+    """Half of each pay over 26: 1,038.29 for a strike, 1,149.12 for a day off.
+
+    An hour is worth the same as at full time, 2,076.58 / 156.
+    """
+    absence = AbsenceEvent(
+        _DAY,
+        Decimal(hours),
+        end_date=None if days is None else _DAY,
+        working_days=days,
+        no_pay_due=False,
+        suspends_accrual=False,
+        reason=reason,
+    )
+
+    result = commercio_run(
+        absence,
+        ccnl_id="sanita-aran",
+        level_code="PROFESSIONISTI",
+        category=WorkerCategory.IMPIEGATO,
+        roles=frozenset({"infermiere"}),
+        weekly_hours=WeeklyHours(Decimal(18)),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+    )
+
+    assert _off(result) == [Decimal(withheld)]
+
+
+def test_a_strike_does_not_lower_the_limit_of_the_month() -> None:
+    """One day at 79.87 and twenty-five at 88.39, whichever is stated first."""
+    strike, rest = (
+        AbsenceEvent(
+            date(2026, 3, first),
+            Decimal("7.2") * days,
+            end_date=date(2026, 3, last),
+            working_days=days,
+            no_pay_due=False,
+            suspends_accrual=False,
+            reason=reason,
+        )
+        for first, last, days, reason in ((2, 2, 1, "strike"), (3, 31, 25, None))
+    )
+
+    assert _off(run(3, strike, rest)) == [Decimal("79.87"), Decimal("2209.82")]
+    assert _off(run(3, rest, strike)) == [Decimal("2209.82"), Decimal("79.87")]

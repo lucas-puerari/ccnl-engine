@@ -12,6 +12,10 @@ Autoscuole art. 23 E-F: an unpaid leave "senza decorrenza di anzianità".  An
 (:mod:`ccnl_engine.absence.named.rules`).  Past the leave of art. 23 A the
 employment "rimane sospeso, salvo la decorrenza dell'anzianità agli effetti
 del preavviso e del T.F.R." (c. 11): the TFR accrues on the pay deducted.
+
+Comparto Sanità 2022-2024 art. 57: a strike takes off "la retribuzione di cui al
+comma 2, lett. b)", the pay of the overtime hour, and not the whole monthly pay
+an unpaid day takes off (``AbsenceRules.base_excluded``).
 """
 
 from __future__ import annotations
@@ -53,6 +57,8 @@ class AbsenceReason(BaseModel):
             institute, the ratei and the ferie among them.
         tfr_accrues: Whether the TFR accrues all the same, on the pay the
             days deduct.
+        hourly_base: Whether the days divide the pay of the hourly base,
+            where the clause on the other absences names more elements.
         provenance: The clause.
     """
 
@@ -62,12 +68,17 @@ class AbsenceReason(BaseModel):
     shares: tuple[PaidShare, ...] = ()
     suspends_accrual: bool = False
     tfr_accrues: bool = False
+    hourly_base: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _one_effect(self) -> Self:
-        if bool(self.shares) == self.suspends_accrual:
-            msg = "an absence reason has shares or suspends the accrual, one of the two"
+        effects = (bool(self.shares), self.suspends_accrual, self.hourly_base)
+        if sum(effects) != 1:
+            msg = (
+                "an absence reason has shares, suspends the accrual or divides the "
+                "hourly base, one of the three"
+            )
             raise ValueError(msg)
         if self.tfr_accrues and not self.suspends_accrual:
             msg = "tfr_accrues is for a reason that suspends the accrual"

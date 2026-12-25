@@ -5,11 +5,13 @@ Commercio at 1,680 a month: 10.00 an hour (1/168), 64.62 a day (1/26).
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
+from pydantic import ValidationError
 
 from ccnl_engine.absence.decision.rules import absence_decision
 from ccnl_engine.absence.hour.services import HOUR_WITHOUT_CLAUSE, hour_notices
@@ -154,6 +156,41 @@ def test_a_clause_that_prices_each_hour_has_no_day() -> None:
     quota = resolve_absence(_off(), _terms(_file(hours=HoursMethod.EACH_HOUR)))
 
     assert (quota.amount, quota.held_to) == (Decimal("80.00"), None)
+
+
+def test_a_reason_whose_clause_prices_each_hour_has_no_day() -> None:
+    """A strike of eight hours is 80.00, another absence 64.62."""
+    ccnl = _file()
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.absence_rules is not None
+    assert work.absence_rules.hours is not None
+    hours = work.absence_rules.hours.model_copy(
+        update={"each_hour_reasons": ("strike",)}
+    )
+    rules = work.absence_rules.model_copy(update={"hours": hours})
+    work = work.model_copy(update={"absence_rules": rules})
+    terms = _terms(ccnl.model_copy(update={"work_rules": work}))
+
+    amounts = [
+        resolve_absence(replace(_off(), reason=reason), terms).amount
+        for reason in ("strike", "lateness", None)
+    ]
+
+    assert amounts == [Decimal("80.00"), Decimal("64.62"), Decimal("64.62")]
+
+
+@pytest.mark.parametrize("method", [HoursMethod.EACH_HOUR, HoursMethod.REFUSED])
+def test_the_reasons_by_the_hour_need_a_day_to_leave(method: HoursMethod) -> None:
+    """They are exceptions to a rule that stops at the day."""
+    ccnl = _file()
+    assert ccnl.work_rules is not None
+    assert ccnl.work_rules.absence_rules is not None
+    record = ccnl.work_rules.absence_rules.provenance
+    assert record is not None
+
+    with pytest.raises(ValidationError, match="need the up_to_day method"):
+        AbsentHours(method=method, each_hour_reasons=("strike",), provenance=record)
 
 
 def test_an_hour_the_file_does_not_settle_is_refused() -> None:

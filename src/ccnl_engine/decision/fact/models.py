@@ -22,6 +22,8 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "agreement_signed_on": "BonusEvent.agreement_signed_on",
     "allocation_pct": "Dependent.allocation_pct",
     "category": "Employment.category",
+    "child_born_on": "AbsenceEvent.child_born_on",
+    "child_paid_days_before": "AbsenceEvent.child_paid_days_before",
     "cohabiting": "Dependent.cohabiting",
     "contribution_history": "Employment.contribution_history",
     "contractual_funds": "EmployerProfile.contractual_funds",

@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.decision.rules import absence_decision
 from ccnl_engine.absence.hour.services import hour_notices
 from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.absence.insured.public.child.rules import other_absence
 from ccnl_engine.absence.month.limit.services import month_limit
 from ccnl_engine.absence.month.models import MonthDeduction
 from ccnl_engine.absence.month.policies import five_day_notice
@@ -37,10 +38,7 @@ from ccnl_engine.absence.policies import (
     resolve_absence,
     verified_rules,
 )
-from ccnl_engine.decision.models import (
-    CalculationDecision,
-    CalculationStatus,
-)
+from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.types import present
 from ccnl_engine.working_time.hourly.components import SENIORITY
@@ -141,8 +139,10 @@ def _by_quota(
     rules = applied_rules(first, terms)
     if isinstance(rules, str):  # pragma: no cover - resolve_absence rejected it
         return {}
-    one = resolve_absence(first, terms)
-    divided = _quota_pay(one, terms)
+    of_run = {i: resolve_absence(event, terms) for i, event in derived.items()}
+    # A strike can divide less than the other absences: the month pays them all.
+    widest = max(of_run, key=lambda i: _quota_pay(of_run[i], terms))
+    divided = _quota_pay(of_run[widest], terms)
     amounts = tuple(
         money(q.amount * (1 - paid_share_of(derived[i], own[i])))
         for i, q in quotas.items()
@@ -155,7 +155,8 @@ def _by_quota(
         rules,
         month,
         absent,
-        rate=one.hourly_rate,
+        widest=derived[widest],
+        rate=of_run[widest].hourly_rate,
         divided=divided,
         cap=pay,
     )
@@ -192,7 +193,7 @@ def month_deductions(
         By position in ``events``, the deductions of a month without any work
         or pay, those the pay limits, and the notice on a week of five days.
     """
-    absences = {i: e for i, e in enumerate(events) if isinstance(e, AbsenceEvent)}
+    absences = {i: e for i, e in enumerate(events) if other_absence(e, terms.ccnl)}
     derived = {i: e for i, e in absences.items() if e.hourly_rate is None}
     pay = month_pay(terms)
     if not derived or terms.employed is None or pay <= _ZERO:

@@ -1,0 +1,166 @@
+"""Handler of the sickness of the child of a public employee.
+
+The agreements pay whole some days a year until a birthday of the child
+(Comparto Sanità 2022-2024 art. 44 c. 4: "fino al terzo anno di vita del
+bambino [...] trenta giorni per ciascun anno, computati complessivamente per
+entrambi i genitori, di assenza retribuita").  A leave within them takes
+nothing off the month.  Past them the leave of art. 47 D.Lgs. 151/2001 has no
+pay, and the credit and life insurance contributions are still due on the
+lost pay (INPS circ. 81/2015 par. 1.1, tipi servizio 63 and 64).
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.absence.insured.issue.rules import no_quota
+from ccnl_engine.absence.insured.public.models import PublicLeave
+from ccnl_engine.absence.insured.public.rules import PublicPay
+from ccnl_engine.absence.insured.public.services import (
+    EMPLOYER_PAYS,
+    clause_unread,
+    post_public_leave,
+)
+from ccnl_engine.decision.models import (
+    CalculationDecision,
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.event.handlers import EventEffect
+from ccnl_engine.sickness.window.rules import months_after
+from ccnl_engine.working_time.handlers import _handle_absence
+
+if TYPE_CHECKING:
+    from ccnl_engine.absence.inputs import AbsenceEvent
+    from ccnl_engine.absence.insured.public.models import EmployerPaidLeave
+    from ccnl_engine.absence.insured.public.rules import PublicPayer
+    from ccnl_engine.absence.insured.services import InsuredTerms
+    from ccnl_engine.event.handlers import _EventHandlerCtx
+
+__all__ = ["CHILD_FACTS_UNKNOWN", "handle_public_absence"]
+
+#: The leave does not say the birth of the child or the days already paid.
+CHILD_FACTS_UNKNOWN = "child_sickness_facts_unknown"
+_FEATURE = "absence"
+_MONTHS = 12
+
+
+def _facts_issue(fact: str) -> CalculationIssue:
+    return CalculationIssue(
+        code=CHILD_FACTS_UNKNOWN,
+        message=(
+            "the agreement pays a number of days a year of the sickness of a "
+            "child, up to a birthday: state the birth of the child and "
+            "the days of the year already paid to the two parents "
+            f"(AbsenceEvent.{fact}); the leave is deducted meanwhile"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        capability=_FEATURE,
+        fact=fact,
+        cause=IssueCause.FACT,
+    )
+
+
+def _paid_days(event: AbsenceEvent, clause: EmployerPaidLeave) -> int:
+    """Return how many calendar days of ``event`` the clause pays.
+
+    Returns:
+        The days before the birthday and within the days of the year left.
+    """
+    born, before = event.child_born_on, event.child_paid_days_before
+    if born is None or before is None:
+        return 0
+    limit = months_after(born, _MONTHS * (clause.child_age_years or 0))
+    young = sum(day < limit for day in event.days)
+    return min(young, max((clause.max_days or 0) - before, 0))
+
+
+def _unpaid(
+    event: AbsenceEvent,
+    ctx: _EventHandlerCtx,
+    terms: InsuredTerms,
+    clause: EmployerPaidLeave,
+) -> EventEffect:
+    """Return the effect of days of leave without pay.
+
+    The day loses the whole pay of the month, not the base of a strike: the
+    leave is of whole days, whatever the hours the absence states.
+
+    Returns:
+        The deduction, with an issue for each fact that could make it paid.
+    """
+    if terms.pay is None:
+        return no_quota(_FEATURE)
+    span = (event.days[0], event.days[-1])
+    units, deduction = terms.pay.taken(*span)
+    pay = PublicPay(
+        units,
+        deduction,
+        Decimal(0),
+        Decimal(len(event.days)),
+        outside_tfs=deduction,
+        figurative=deduction,
+    )
+    source = clause.provenance.location
+    effect = post_public_leave(_FEATURE, pay, span, source, terms, ctx)
+    effect.issues = [
+        _facts_issue(name)
+        for name in ("child_born_on", "child_paid_days_before")
+        if getattr(event, name) is None
+    ]
+    return effect
+
+
+def handle_public_absence(
+    event: AbsenceEvent,
+    ctx: _EventHandlerCtx,
+    terms: InsuredTerms,
+    payer: PublicPayer,
+) -> EventEffect:
+    """Pay or deduct the sickness of a child; any other absence is deducted.
+
+    Returns:
+        The decision alone for days the administration pays whole, their
+        deduction otherwise; that of :func:`._handle_absence` for another
+        absence and for a rate the caller states.
+
+    Raises:
+        InvalidInputError: When the clause pays only a part of the days: the
+            days past it are a leave of their own.
+    """
+    if event.reason != PublicLeave.CHILD_SICKNESS or event.hourly_rate is not None:
+        return _handle_absence(event, ctx)
+    clause = payer.clause(PublicLeave.CHILD_SICKNESS)
+    if clause is None:
+        return clause_unread(_FEATURE)
+    paid = _paid_days(event, clause)
+    if paid and paid < len(event.days):
+        msg = (
+            f"AbsenceEvent: the agreement pays {paid} of the {len(event.days)} "
+            "days of the sickness of the child; state the others as an absence "
+            "of their own"
+        )
+        raise InvalidInputError(msg, field="AbsenceEvent.end_date", feature=_FEATURE)
+    if not paid:
+        return _unpaid(event, ctx, terms, clause)
+    return EventEffect(
+        decisions=[
+            CalculationDecision(
+                capability=_FEATURE,
+                status=CalculationStatus.FINAL,
+                reason_code=EMPLOYER_PAYS,
+                rule=f"{terms.rule}.employer_paid",
+                rule_version=terms.rule_version,
+                inputs={
+                    "first_day": event.days[0].isoformat(),
+                    "last_day": event.days[-1].isoformat(),
+                    "days_paid": Decimal(paid),
+                },
+                source=clause.provenance.location,
+                amount=Decimal(0),
+            )
+        ]
+    )

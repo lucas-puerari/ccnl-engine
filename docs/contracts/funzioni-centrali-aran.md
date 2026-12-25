@@ -57,7 +57,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-08-06 |
-| **Last review** | 2026-12-24 |
+| **Last review** | 2026-12-25 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -75,7 +75,10 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 28 cc. 4, 7 and 9 (PDF pp. 44-45): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the 13th: the rateo rests on the civil code, and the opposite reading is written next to it. The amount does not change. |
 | 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given. The 13th is named only in the yearly pay of art. 29 c. 2 c).<br>Silent on the indemnity in the TFR base: out of it, as the file has it by default. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: art. 25 c. 5 (PDF p. 31) and art. 29 (PDF p. 35), page images. | corrected | The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 30%, at night 50%. |
-| 2026-12-24 | claude-opus-5-6 (ai) | The hour of an unpaid absence of a public family, whose divisors are under review. | flagged | An absence of hours stays refused without AbsenceEvent.hourly_rate, now by a statement of the file. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Leaves the administration pays itself: CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026, Art. 26 c. 2 (congedi dei genitori); CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026, Art. 26 c. 2 (congedi dei genitori); CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026, Art. 26 c. 3 (congedi dei genitori); CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026, Art. 26 c. 4 (congedi dei genitori); CCNL Comparto Funzioni Centrali 2019-2021, 9 maggio 2022, Art. 27 c. 3 (congedi per le donne vittime di violenza); CCNL Comparto Funzioni Centrali 2016-2018, 12 febbraio 2018, Art. 33 c. 1 (permessi previsti da particolari disposizioni di legge). | corrected | The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The hours and the pay an unpaid absence divides: CCNL 27.1.2025 art. 29, CCNL 12.2.2018 art. 81. | corrected | An absence of some hours, and so a short strike, asked the caller for its amount. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The first day the six hours of parental leave count for one day. | corrected | The clause started in 2026, with the last renewal; the agreement of 2022 had it already, and the runs in between used the half day of the law. |
+| 2026-12-25 | claude-opus-5-6 (ai) | Whether the hours of an unpaid absence on one date stop at the day, and the hours of a strike: the articles on the hour, the day and the strike shorter than the day. | corrected | The hours of one date had no limit: 7 hours and 12 minutes took off 84.67 where the day is 61.15. They stop at the day, our reading.<br>The strike shorter than the day keeps the price of each hour, as its clause says. |
 
 ## Salary table
 

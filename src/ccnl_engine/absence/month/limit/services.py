@@ -25,7 +25,11 @@ __all__ = ["month_limit"]
 
 
 def _day_of(
-    terms: HourlyTerms, rules: AbsenceRules, day: date, rate: Decimal
+    terms: HourlyTerms,
+    rules: AbsenceRules,
+    widest: AbsenceEvent,
+    day: date,
+    rate: Decimal,
 ) -> tuple[Decimal | None, Decimal]:
     """Return the hours of a day of the worker and what it is paid.
 
@@ -42,10 +46,10 @@ def _day_of(
         return hours, hours * rate
     if terms.hours_changes:
         full_time = replace(terms, part_time=False, hours_changes=())
-        whole = day_quota(day_base(day, full_time, rules), rules, day)
+        whole = day_quota(day_base(widest, full_time, rules), rules, day)
         return None, whole * terms.day_share
     if week is None or not terms.vertical:
-        return None, day_quota(day_base(day, terms, rules), rules, day)
+        return None, day_quota(day_base(widest, terms, rules), rules, day)
     hours = sum(week, Decimal(0)) / sum(1 for h in week if h)
     return hours, hours * rate
 
@@ -58,6 +62,7 @@ def month_limit(
     month: tuple[date, ...],
     absent: frozenset[date],
     *,
+    widest: AbsenceEvent,
     rate: Decimal,
     divided: Decimal,
     cap: Decimal,
@@ -71,7 +76,9 @@ def month_limit(
         rules: The verified absence rule of the CCNL.
         month: The days of the employed span of the month.
         absent: The days the absences of the month hold whole.
-        rate: What an hour of absence deducts.
+        widest: The absence whose quota divides the most pay: a strike can
+            divide less than the others, and the month pays them all.
+        rate: What an hour of ``widest`` deducts.
         divided: Pay of the run the quotas divide.
         cap: Pay of the run.
 
@@ -82,7 +89,7 @@ def month_limit(
     """
     method = rules.daily_divisor_method
     first = next(iter(absences)).event_date
-    hours, quota = _day_of(terms, rules, first, rate)
+    hours, quota = _day_of(terms, rules, widest, first, rate)
 
     def count(days: Iterable[date]) -> Decimal | int:
         return days_worked(days, terms, method, hours)
