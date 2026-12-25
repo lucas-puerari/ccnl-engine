@@ -5148,7 +5148,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "76e042446a9491343c92d17b877c90475512d50fc9ee90c5fd17c60236c7da86",
+    "source_hash": "db7bb4424b95e3804e47341b16d3d64c01a8b190de98b45d5af244f6177d1d57",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6578,7 +6578,6 @@
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
-      "hours_at_hourly_quota": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -6604,7 +6603,38 @@
           "verified_at": "2026-10-11T18:00:00Z",
           "review_id": "2026-10-11-ai"
         },
-        "transformation": "A late arrival, an absence of hours: the 2026 text, art. 240 (PDF p. 239), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 215 (PDF p. 227), the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 214, as art. 239 deducts 'tante quote giornaliere della retribuzione di fatto'. Each day of absence deducts 1/26 in a month of 27 working days too: art. 214 (PDF p. 226) applies the divisor 'in tutti i casi', with 'l’equivalenza di trattamento sia per le trattenute sia per il pagamento delle giornate lavorative'. Art. 239 counts the days for the unjustified absences: that it holds for the others is our reading. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 70.91, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it."
+        "transformation": "A late arrival, an absence of hours: the 2026 text, art. 240 (PDF p. 240), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 215 (PDF p. 227), the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 214, as art. 239 deducts 'tante quote giornaliere della retribuzione di fatto'. Each day of absence deducts 1/26 in a month of 27 working days too: art. 214 (PDF p. 226) applies the divisor 'in tutti i casi', with 'l’equivalenza di trattamento sia per le trattenute sia per il pagamento delle giornate lavorative'. Art. 239 counts the days for the unjustified absences: that it holds for the others is our reading. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 70.91, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it."
+      },
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "pages": [],
+              "jurisdiction": "it",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "240, 227",
+            "section": "Art. 240 - Rispetto orario di lavoro; art. 215 - Quota oraria",
+            "quote": "Nei confronti dei ritardatari sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo"
+          },
+          "transformation": "A late arrival is an absence of hours, 'spettanze corrispondenti al ritardo': the hour of art. 215 (p. 227), 1/168 for the 40-hour week. That every other unpaid absence of some hours takes it is our reading. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker. Level 4, 1,823.00 a month, April 2026: 10.85 for one hour, 32.55 for three, 70.12 for 8, the 1/26; 86.81 with each hour whatever the day costs, the other reading.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:55:00Z",
+            "effective_from": "2024-03-22",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-commercio-confcommercio-absence-hour"
+          }
+        }
       },
       "quota_per_absent_day": true
     },
@@ -12997,6 +13027,54 @@
           "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
           "A second reading it gives: 'suddetta data' may be the 30 June of the pay instead of the 1 July of the payment, and the twelve months are July to June on both.",
           "Difference on the count, outside the months checked: from this page alone ('mesi interi di servizio prestato') it leaves March out and gives 3/12 to the worker hired on 17 March 2026; the file counts March, 4/12, on the rule of the fractions of 15 days (p. 192), which it was not shown."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-commercio-confcommercio-absence-hour",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What an unpaid absence of some hours deducts, read on the page of the signed text: the price of the hour, and whether a clause stops the hours of a date at the day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "An absence of eight hours of one date without AbsenceEvent.working_days stops at the 1/26: 70.12 at level 4 in April 2026, not 86.81.",
+          "Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-commercio-confcommercio-absence-hour-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the price of an hour and of a day of unpaid absence by a separate model, on the page images alone, with open questions. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-commercio-confcommercio-absence-hour"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "MATCH: the hour is the monthly pay over 168 for the 40-hour week (art. 215, p. 227): on 1,720.00 it finds 10.24 for one hour, 30.71 for three and 81.90 for eight at the hourly quota.",
+          "MATCH: art. 240 deducts 'spettanze corrispondenti al ritardo' and does not print the quota: that it is the hour of art. 215 is our reading, declared. A whole day is the 1/26 of arts. 214 and 239, 66.15.",
+          "MATCH: no clause it read prices an unpaid absence of some hours, and none stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading."
         ]
       }
     ],

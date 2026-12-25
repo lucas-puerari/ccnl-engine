@@ -469,9 +469,8 @@ unpaid absences of the run together, those without `hourly_rate`:
   hours of absence deduct 1,640.82, not 1,720.22, and leave the 8 hours worked.
   The clauses price the hours lost and do not leave work unpaid; their letter
   alone, the other reading, leaves nothing for that day.
-  The hours a daily divisor deducts at the hourly quota (Logistica art. 61
-  c. 3) have only the pay as a limit: 120 hours are 120/168. The hours
-  leave one quota to each payable day no absence touches: 176 hours from 1 to
+  [Hours of absence](work-rules-absence-hours.md) under a daily divisor leave one
+  quota to each payable day no absence touches: 176 hours from 1 to
   30 July deduct 2,027.76 too, and the 31st is paid. More than 12 hours for
   each date of the absence do not tell the days: the pay is their only limit.
 - **A clause of one quota for each day of absence comes first**

@@ -7,6 +7,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.fact.inputs import PublicEndOfService
 from ccnl_engine.employment.full_time.rules import (
@@ -55,7 +56,8 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         week, whether the employment is part time, on a stated pattern or an
         apprenticeship, the province of
         work, the premiums by category when it is not known, the employed
-        days of the month, and whether the worker is under the TFS.
+        days of the month, its unpaid absences, and whether the worker is under
+        the TFS.
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
     weekly = _hours(request.weekly_hours)
@@ -88,6 +90,11 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         / (part_time_ratio(request) or 1),
         full_time_week_days=request.full_time_week_days,
         employed=_employed(ctx),
+        absences=tuple(
+            e
+            for e in request.events
+            if isinstance(e, AbsenceEvent) and e.hourly_rate is None
+        ),
     )
 
 

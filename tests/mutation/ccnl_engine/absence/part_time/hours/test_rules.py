@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -43,6 +44,11 @@ def _terms(
         day_share=_D(share),
         hours_changes=changes,
     )
+
+
+_BY_ANALOGY = replace(
+    _terms("metalmeccanico-federmeccanica"), full_time_weekly_hours=_D(40)
+)
 
 
 def _event(days: int | None = None) -> AbsenceEvent:
@@ -119,13 +125,14 @@ def test_the_notice_names_the_pattern_and_the_first_absence() -> None:
         (_terms(_HOURS), 15, False),
         (_terms(pattern=_STATED), None, False),
         (_terms(part_time=False), None, False),
-        (_terms("metalmeccanico-federmeccanica"), None, False),
+        (_BY_ANALOGY, None, True),
+        (_BY_ANALOGY, 15, False),
     ],
 )
 def test_who_has_the_notice(
     terms: HourlyTerms, days: int | None, noticed: bool
 ) -> None:
-    """Days deducted at a daily quota have their own; Metalmeccanico no rule."""
+    """Days at a daily quota have their own; Metalmeccanico has the hour alone."""
     found = hours_notices({0: _event(days)}, terms, _D(60), _D(100))
     assert bool(found) is noticed
 

@@ -35,8 +35,9 @@ from ccnl_engine.absence.month.rules import (
     shares,
     span_days,
 )
+from ccnl_engine.absence.named.rules import paid_share_of
 from ccnl_engine.absence.part_time.hours.rules import days_worked, hours_notices
-from ccnl_engine.absence.policies import paid_share_of, resolve_absence
+from ccnl_engine.absence.policies import resolve_absence
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.types import present
 
