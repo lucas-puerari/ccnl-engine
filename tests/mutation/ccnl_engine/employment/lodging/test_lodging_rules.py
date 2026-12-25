@@ -2,8 +2,8 @@
 
 A2 in March 2026: Tabella A-bis prints the conventional TFR values 19.34
 (alloggio), 1.72 (energia) and 1.72 (riscaldamento), 22.78 a month, which
-enter the TFR base only.  The fringe benefit of art. 51 c. 4 lett. c TUIR
-is 30% of rendita plus employer expenses less rent, over 12.
+enter the TFR base only; no on-call duty.  The fringe benefit of art. 51 c. 4
+lett. c TUIR is 30% of rendita plus employer expenses less rent, over 12.
 """
 
 from dataclasses import replace
@@ -62,6 +62,7 @@ def _run(
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(hired),
                 service_lodging=lodging,
+                assigned_tasks={"on_call": Decimal(0)} if level == "A2" else {},
             ),
             employer=EmployerProfile(headcount=Headcount(1), patron_saint_day="06-24"),
             facts=PeriodFacts(events=events),

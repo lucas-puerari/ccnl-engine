@@ -32,11 +32,8 @@ days of a vertical part time, fewer than those the divisor counts, and the hours
 of a file that refuses them.  Every refusal names its reason.
 
 The day of a horizontal part-timer is the same share of the month, of the pay at
-his hours (:mod:`~ccnl_engine.absence.part_time.rules`).
-
-A benefit in kind of the global pay is not cash the run paid: the deduction
-leaves it out, and the days without pay take its value off the TFR base
-(:mod:`~ccnl_engine.absence.tfr.rules`).
+his hours (:mod:`~ccnl_engine.absence.part_time.rules`).  A benefit in kind is no
+cash of the run: the deduction leaves it out (:mod:`~ccnl_engine.absence.tfr.rules`).
 """
 
 from __future__ import annotations
@@ -67,11 +64,14 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
 
 __all__ = [
+    "FEATURE",
+    "FIELD",
     "RULE_PATH",
     "AbsenceQuota",
     "applied_rules",
     "day_base",
     "day_limit",
+    "pay_divided",
     "resolve_absence",
     "stated_rules",
     "verified_rules",
@@ -79,12 +79,12 @@ __all__ = [
 
 #: Path of the absence rule in a CCNL file.
 RULE_PATH = "work_rules.absence_rules"
-_FEATURE = "absence"
+FEATURE = "absence"
 _WHOLE_MONTH = (
     "For a month without any work or pay state no_pay_due=True and every calendar "
     "day of the employed month, also a Saturday not worked on the 1st."
 )
-_FIELD = "AbsenceEvent.hourly_rate"
+FIELD = "AbsenceEvent.hourly_rate"
 _WEEK_DAYS = 5
 _WEEKS_PER_MONTH = Decimal(52) / Decimal(12)
 #: Days of a week a daily divisor does not count.
@@ -165,7 +165,7 @@ def applied_rules(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceRules | str
         return verified
     week = terms.full_time_weekly_hours
     if week is None:
-        month = terms.base(event.event_date, _FIELD, _FEATURE).divisor
+        month = terms.base(event.event_date, FIELD, FEATURE).divisor
         week = month / _WEEKS_PER_MONTH
     return rules.model_copy(
         update={
@@ -186,7 +186,7 @@ def _own_base(event: AbsenceEvent, rules: AbsenceRules) -> tuple[str, ...] | Non
     return None if named else rules.base_excluded
 
 
-def _pay_divided(
+def pay_divided(
     event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
 ) -> HourlyBase:
     """Return the monthly pay ``event`` divides.
@@ -197,7 +197,7 @@ def _pay_divided(
     """
     day, excluded = event.event_date, _own_base(event, rules)
     method = None if excluded is None else HourlyBaseMethod.GROSS_INCL_ALLOWANCES
-    base = terms.base(day, _FIELD, _FEATURE, method, excluded=excluded)
+    base = terms.base(day, FIELD, FEATURE, method, excluded=excluded)
     return base.without(in_kind(terms.chain))
 
 
@@ -213,7 +213,7 @@ def day_base(
     """
     if terms.part_time or terms.hours_changes:
         terms = replace(terms, chain=terms.month_chain)
-    return _pay_divided(event, terms, rules)
+    return pay_divided(event, terms, rules)
 
 
 def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
@@ -229,13 +229,13 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     day = event.event_date
     rules = applied_rules(event, terms)
     if isinstance(rules, str):
-        reject_underived(_FIELD, _FEATURE, day, rules, _WHOLE_MONTH)
+        reject_underived(FIELD, FEATURE, day, rules, _WHOLE_MONTH)
     units = absent_units(event, terms, rules)
     if isinstance(units, str | Unstated):
-        reject_underived(_FIELD, _FEATURE, day, units, _WHOLE_MONTH)
+        reject_underived(FIELD, FEATURE, day, units, _WHOLE_MONTH)
     count, days = units
     whole = event.working_days is not None and days is not None
-    base = (day_base if whole else _pay_divided)(event, terms, rules)
+    base = (day_base if whole else pay_divided)(event, terms, rules)
     if days is None:
         return _by_the_hour(event, terms, rules, base)
     amount = money(count * base.monthly / days)

@@ -73,26 +73,25 @@ function setStatus(key, vars) {
   document.getElementById("ps-status").textContent = t(key, vars);
 }
 
-// The text of a PDF, one line per row of glyphs, page after page.
-async function pdfText(buffer) {
+// The words of a PDF with their place: page, distance from its top, left
+// and right ends, height and text.  payslip.py makes rows and columns of them.
+async function pdfWords(buffer) {
   const pdfjs = await import(PDFJS);
   pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
   const doc = await pdfjs.getDocument({ data: buffer, isEvalSupported: false }).promise;
-  const lines = [];
+  const words = [];
   for (let n = 1; n <= doc.numPages; n++) {
-    const content = await (await doc.getPage(n)).getTextContent();
-    const rows = new Map();
-    for (const item of content.items) {
+    const page = await doc.getPage(n);
+    const upright = page.getViewport({ scale: 1 }).transform;
+    for (const item of (await page.getTextContent()).items) {
       if (!("str" in item) || !item.str.trim()) continue;
-      const y = Math.round(item.transform[5]);
-      if (!rows.has(y)) rows.set(y, []);
-      rows.get(y).push([item.transform[4], item.str]);
-    }
-    for (const y of [...rows.keys()].sort((a, b) => b - a)) {
-      lines.push(rows.get(y).sort((a, b) => a[0] - b[0]).map(r => r[1]).join("  "));
+      const [along, across, , , x, y] = pdfjs.Util.transform(upright, item.transform);
+      // Text turned on its side is a margin note or a watermark.
+      if (Math.abs(across) > Math.abs(along)) continue;
+      words.push([n, y, x, x + item.width, item.height, item.str]);
     }
   }
-  return lines.join("\n");
+  return words;
 }
 
 const NUMBER_FIELDS = [
@@ -131,6 +130,28 @@ function payslipOptions(name, ccnl) {
   return ["permanent", "fixed_term", "apprentice"].map(c => ({ code: c, key: `contract.${c}` }));
 }
 
+// Give the level the code its CCNL uses.  One the CCNL does not have cannot be
+// selected: it is asked for, beside the row it was read from.
+function nameLevel(reading) {
+  const { ccnl, level } = reading.fields;
+  if (!level) return;
+  reading.level_read = level;
+  const codes = ccnl ? payslipOptions("level", ccnl).map(o => o.code) : [];
+  const code = py("_payslip.match_level_json", level, JSON.stringify(codes));
+  if (code) reading.fields.level = code;
+  else {
+    delete reading.fields.level;
+    if (!reading.missing.includes("level")) reading.missing.push("level");
+  }
+}
+
+// The level found stays with the visitor who picks the CCNL by hand.
+function levelOf(ccnl) {
+  if (!_reading.level_read || !ccnl) return "";
+  const codes = payslipOptions("level", ccnl).map(o => o.code);
+  return py("_payslip.match_level_json", _reading.level_read, JSON.stringify(codes)) ?? "";
+}
+
 function renderReading() {
   const fields = _reading.fields;
   const names = ["ccnl", "level", "category", "contract", "competence", "region", ...NUMBER_FIELDS];
@@ -143,7 +164,7 @@ function renderReading() {
   renderReadingNotes();
   const ccnl = document.getElementById("ps-ccnl");
   ccnl.addEventListener("change", () => {
-    document.getElementById("ps-level").outerHTML = payslipInput("level", "", ccnl.value);
+    document.getElementById("ps-level").outerHTML = payslipInput("level", levelOf(ccnl.value), ccnl.value);
   });
   show("ps-review", true);
 }
@@ -287,13 +308,14 @@ async function readPayslip(file, sample = false) {
   setStatus("payslip.reading");
   try {
     await payslipModule();
-    const text = await pdfText(await file.arrayBuffer());
+    const words = await pdfWords(await file.arrayBuffer());
     if (!current()) return;
-    if (text.replace(/\s/g, "").length < 40) {
+    if (words.map(word => word.at(-1)).join("").replace(/\s/g, "").length < 40) {
       setStatus("payslip.scan");
       return;
     }
-    _reading = py("_payslip.read_payslip_json", text, JSON.stringify(_lists.ccnls));
+    _reading = py("_payslip.read_payslip_json", JSON.stringify(words), JSON.stringify(_lists.ccnls));
+    nameLevel(_reading);
     _reading.sample = sample;
     setStatus(sample ? "payslip.read_sample" : "payslip.read");
     renderReading();

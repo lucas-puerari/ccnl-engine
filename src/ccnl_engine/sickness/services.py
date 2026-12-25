@@ -36,13 +36,16 @@ from ccnl_engine.sickness.holiday.rules import covered_holidays
 from ccnl_engine.sickness.indemnity.services import (
     daily_base,
     fixed_term_rule,
+    inps_cover,
     inps_rates,
     inps_rule,
 )
 from ccnl_engine.sickness.models import SicknessHistory
+from ccnl_engine.sickness.notice.rules import notice_due
 from ccnl_engine.sickness.owed.rules import pay_share
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps
 from ccnl_engine.sickness.short.rules import applied_rules
+from ccnl_engine.sickness.term.pattern.rules import with_days_off
 from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
 from ccnl_engine.sickness.variant.rules import section_unstated
 from ccnl_engine.sickness.wage.rules import derived_wages
@@ -174,12 +177,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
     if ccnl_rules is not None:
         inps = inps_rates(ctx, ccnl_rules.inps_regime)
         category = ctx.worker_category
-        cover = inps.covers(
-            str(ccnl.meta.tax_sector),
-            None if category is None else str(category),
-            contract.type,
-            ccnl.meta.ccnl_id,
-        )
+        cover = inps_cover(ctx, inps, category)
         rules = SickPayRules(
             inps=inps,
             inps_cover=cover,
@@ -197,11 +195,14 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         employed=_employed(ctx),
         history=SicknessHistory(ctx.opening.accrual.sickness_episodes),
         rules=rules,
-        quota=_quota(
-            ccnl,
-            competence,
-            ctx.request.weekly_rest_day.number,
-            partial=ctx.proration.partial,
+        quota=with_days_off(
+            _quota(
+                ccnl,
+                competence,
+                ctx.request.weekly_rest_day.number,
+                partial=ctx.proration.partial,
+            ),
+            ctx,
         ),
         chain=ctx.regular_chain,
         rule=f"{_name(ccnl)}:work_rules.sickness_rules",
@@ -233,6 +234,10 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         ),
         agreed_share=run_pay_share(ctx),
         thermal_cure=None if ccnl.work_rules is None else ccnl.work_rules.thermal_cure,
+        notice_sickness=None
+        if ccnl.work_rules is None
+        else ccnl.work_rules.notice_sickness,
+        notice_due=notice_due(ctx.request.employment_period),
     )
 
 

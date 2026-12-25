@@ -94,7 +94,7 @@ def test_unknown_duration_is_noticed_and_apprentices_do_not_get_credit() -> None
             contract=SimpleNamespace(
                 ccnl=_CCNL,
                 level=_CCNL.level_by_code("2"),
-                tctx=SimpleNamespace(competence=date(2025, 2, 1)),
+                tctx=SimpleNamespace(competence=date(2025, 2, 1), pay=date(2025, 2, 1)),
             ),
             request=request,
             worker_category=None,

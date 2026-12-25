@@ -1,0 +1,177 @@
+{
+  "_description": "commercio-confcommercio level 4, 2026: Ordinary month, full time, on the pay table and the INPS row of an independent payroll program, synthetic data.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/commercio-confcommercio/4-2026-03-own-table",
+    "kind": "provider_output",
+    "sha256": "d5216b224a20c9bca91b81229dc3179440dfe54004c3675d98c9e35b24b8d3df"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 117 (CNEL H011, Commercio e terziario), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-25",
+    "independence": "Independent software with its own pay table, INPS row and tax tables, not derived from ccnl-engine: no amount was typed. The three amounts of its table, 1257.46 of paga base from November 2025, 524.22 of contingenza and 2.07 of terzo elemento, its divisors, 26 and 168, and its 14 payments a year are its own. INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "commercio-confcommercio",
+    "level_code": "4",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "provincial_pay_element": false,
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1257.46",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "Provider 1257.46 in its own table from 1 November 2025, beside the contingenza 524.22 and the terzo elemento 2.07: its one daily line, 68.60577 x 26 = 1783.75, is the sum of the three."
+    },
+    {
+      "output": "gross",
+      "value": "1805.10",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1783.75, one daily line 68.60577 x 26, none of it entered by us. The 21.35 more are the two elements of an employer that pays no fund, which the program does not hold: 16.00 for the health fund (EST, art. 104) and 5.35 for the bilateral body (EBT, art. 23, 0.30% of 1781.68)."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "176.11",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 167.87 = 1784 x 9.41%, engine 176.11 = 1805 x 9.75667%. On the base: 21 x 9.41% = 1.98. On the rate: 1805 x 0.34667% = 6.26, later than the 2019 row of the program, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015): FIS, art. 29 c. 8, 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1); CIGS above fifteen employees, art. 23 c. 1-bis, 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "543.54",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 524.67 = 1784 x 29.41%, engine 543.54 = 1805 x 30.11333%. On the base: 21 x 29.41% = 6.18. On the rate: 1805 x 0.70333% = 12.70, later than the 2019 row of the program, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015): FIS, art. 29 c. 8, 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1); CIGS above fifteen employees, art. 23 c. 1-bis, 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'. 0.01 is rounding. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "48.15",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Not compared here, on a lower pay. The tax on equal pay is in commercio-confcommercio_ordinary_month."
+    },
+    {
+      "output": "net",
+      "value": "1580.84",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Not compared here, as the tax. The net on equal pay is in commercio-confcommercio_ordinary_month."
+    },
+    {
+      "output": "tfr",
+      "value": "124.68",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 123.21 = 1783.75 / 13.5 - 0.5% x 1784, engine 124.68 = 1805.10 / 13.5 - 0.5% x 1805. The 1.47 more is 21.35 / 13.5 = 1.58 less 0.5% x 21 = 0.11."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2473.32",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 2431.63 = gross 1783.75 + INPS 524.67 + TFR 123.21, none of them typed. Engine 2473.32. The 41.69 is 21.35 of gross + 18.87 of INPS + 1.47 of TFR."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-25",
+    "owner": "maintainer",
+    "review_by": "2027-06-25"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "1257.46",
+      "gross": "1783.75",
+      "employee_contributions": "167.87",
+      "employer_contributions": "524.67",
+      "tfr": "123.21",
+      "employer_cost": "2431.63"
+    },
+    "pending": [
+      "tax",
+      "net"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no fund elements, INAIL or pension fund in the provider payslip",
+      "tax and net on a lower pay: compared on equal pay in the other packet"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-25",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Each difference is explained to the cent by the two elements of an employer outside the EST and the EBT and the rates of D.Lgs. 148/2015",
+    "artifact_sha256": "d5216b224a20c9bca91b81229dc3179440dfe54004c3675d98c9e35b24b8d3df",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

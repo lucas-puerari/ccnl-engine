@@ -24,6 +24,12 @@
       "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21",
       "version": "Edizione a stampa del CCNL 9 marzo 2021",
       "signed_on": "2021-03-09"
+    },
+    {
+      "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+      "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27",
+      "version": "CCNL 12 aprile 2006 con le ipotesi di rinnovo del 2010 e del 2013",
+      "signed_on": "2013-07-02"
     }
   ],
   "institutes": [
@@ -1273,5 +1279,5 @@
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "On 2026-12-25 the articles 1-117 of the printed edition of 2021 were matched to a row or to an exclusion, with the pages the deposits of 2018, 2021 and 2025 change; annexes 9 and 14 were read for the pay of the workers of 2001. The printed edition is the text published by a signatory union: no signed full text of 2013 or 2021 was found. The union Fistel-CISL publishes in one file the signed renewals of 16 September 2010 and of 2 and 16 July 2013 with the full CCNL of 12 April 2006: they say the same as the printed edition on the bilateral funds, Fondapi, the cash allowance, the calls on standby, the dues, the fines, the study permits, the thirteenth, the TFR, the shifts and the definitions of pay. The contribution to Enfea Salute rests on the printed edition alone. The graphic, paper and periodicals sectors are outside the file. Annexes 16 to 18 and 27 are images of agreements on safety and representation, read by their titles alone."
+  "perimeter_reason": "On 2026-12-25 the articles 1-117 of the printed edition of 2021 were matched to a row or to an exclusion, with the pages the deposits of 2018, 2021 and 2025 change; annexes 9 and 14 were read for the pay of the workers of 2001. The printed edition is the text published by a signatory union: no signed full text of 2013 or 2021 was found. The union Fistel-CISL publishes in one file the renewals agreed on 16 September 2010 and on 2 and 16 July 2013, scans of the signed copies, with its printed copy of the CCNL signed on 12 April 2006. The bilateral funds, Fondapi, the cash allowance, the dues, the fines, the study permits, the maternity and the TFR are cited from it, page by page; the thirteenth, the holidays on a Sunday and the calls on standby from the text signed in 2018. The contribution to Enfea Salute and the 15% of the Sunday of the discontinuous workers rest on the printed edition alone. The graphic, paper and periodicals sectors are outside the file. Annexes 16 to 18 and 27 are images of agreements on safety and representation, read by their titles alone."
 }

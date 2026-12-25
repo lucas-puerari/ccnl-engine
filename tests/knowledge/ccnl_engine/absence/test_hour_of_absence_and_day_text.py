@@ -24,6 +24,9 @@ and a whole day stated in hours on Wednesday 8 April:
   2,158.26 at C3.
 - Pulizia artigianato arts. 34 and 56 (pp. 19, 31): 1/173 and 1/26, or 1/22 on
   five days.  1,304.97 and 88.17 at level 5, 1,393.14.
+- Hotels with one and two stars: as Turismo.  1,653.86 at level 4.
+- Multiservizi arts. 19 and 23 (pp. 40, 42) and the short permits (p. 54): 1/173
+  and 1/22.  1,343.50 at level 2 for the cooperatives and 1,303.50 for ANIP.
 """
 
 from __future__ import annotations
@@ -89,6 +92,9 @@ def _run(ccnl_id: str, level: str, *events: AbsenceEvent) -> PeriodResult:
         ("logistica-trasporto-confetra", "3S", "11.91", "35.72", "90.93"),
         ("logistica-trasporto-confetra-viaggiante", "C3", "12.03", "36.10", "91.89"),
         ("pulizia-artigianato-confartigianato", "5", "8.05", "24.16", "53.58"),
+        ("turismo-federalberghi-alberghi-minori", "4", "9.62", "28.85", "63.61"),
+        ("multiservizi-cooperative-confapi", "2", "7.77", "23.30", "61.07"),
+        ("multiservizi-anip", "2", "7.53", "22.60", "59.25"),
     ],
 )
 def test_the_hours_of_a_date_take_the_hour_up_to_the_day(

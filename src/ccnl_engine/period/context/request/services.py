@@ -10,9 +10,9 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.named.rules import with_named_leaves
+from ccnl_engine.absence.named.validators import within_their_clause
 from ccnl_engine.apprenticeship.completion import contribution_contract, training_end
-from ccnl_engine.compensation.allowance.hourly import pay_hourly_allowances
-from ccnl_engine.compensation.change.rules import month_change
+from ccnl_engine.compensation.duties.rules import split_month
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
 from ccnl_engine.compensation.hourly.services import upcoming_percentages
 from ccnl_engine.compensation.presence.rules import add_daily_presence
@@ -35,9 +35,10 @@ from ccnl_engine.pay_item.services import _apply_extra_month_policy
 from ccnl_engine.period.context.agreement.category.services import with_premiums
 from ccnl_engine.period.context.agreement.services import load_contract
 from ccnl_engine.period.context.outcome.services import with_outcomes
-from ccnl_engine.period.context.request.chain import (
-    base_chain,
-    ratei_chain,
+from ccnl_engine.period.context.request.chain import base_chain, ratei_chain
+from ccnl_engine.period.context.request.duties.services import (
+    pay_stated_hours,
+    with_level_hours,
 )
 from ccnl_engine.period.context.request.month.services import month_chains
 from ccnl_engine.period.context.request.net_cap.services import net_capped
@@ -156,14 +157,18 @@ def build_context(
         The run context.
     """
     contract = with_premiums(load_contract(request, repo), request, repo)
-    request = replace(
-        with_contract_full_time(request, contract),
-        events=with_named_leaves(request.events, contract.ccnl),
-    )
-    competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     worker_category = resolve_worker_category(
         contract.ccnl, contract.level, request.category
     )
+    request = replace(
+        with_contract_full_time(request, contract),
+        events=within_their_clause(
+            with_named_leaves(request.events, contract.ccnl),
+            contract.ccnl,
+            worker_category,
+        ),
+    )
+    competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     request, contract, completed = _completed_request(request, contract)
     chain, apprenticeship = net_capped(
         request,
@@ -176,7 +181,7 @@ def build_context(
     settlements = run_settlements(request, contract.ccnl)
     payment = resolve_payment(request)
     kind = payment.run_id.kind
-    change = month_change(request, contract.ccnl, kind)
+    request, change = split_month(request, contract.ccnl, kind)
     month = month_chains(
         request, contract, worker_category, (change, kind), (chain, full_time)
     )
@@ -206,8 +211,12 @@ def build_context(
     )
     accrual = run_accrual(request, contract.ccnl, competence)
     regular_chain = chain
-    proration = run_proration(
-        request, contract.ccnl, payment.run_id.kind, worker_category
+    proration = with_level_hours(
+        run_proration(request, contract.ccnl, kind, worker_category),
+        request,
+        contract,
+        worker_category,
+        repo,
     )
     if proration.hourly is not None:
         upcoming_gross += upcoming_percentages(
@@ -226,9 +235,7 @@ def build_context(
         )
     )
     if payment.run_id.kind in {"regular", "termination"} and proration.posts_pay:
-        paid = request.contributable_hours or request.ordinary_hours_worked
-        hours = None if paid is None else paid.value
-        chain = pay_hourly_allowances(chain, hours, competence)
+        chain = pay_stated_hours(chain, request, proration, competence)
     if payment.run_id.kind == "fourteenth":
         chain = offset_fourteenth(
             chain,

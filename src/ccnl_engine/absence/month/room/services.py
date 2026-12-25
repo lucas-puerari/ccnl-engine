@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.models import MonthDeduction
-from ccnl_engine.absence.month.policies import hours_left
+from ccnl_engine.absence.month.policies import days_out, hours_left
 from ccnl_engine.absence.month.room.models import MonthRoom, StretchQuota
 from ccnl_engine.absence.month.room.quota.rules import changed_limit, day_quota
 from ccnl_engine.absence.month.room.rules import (
@@ -116,14 +116,15 @@ def month_room(
         left = hours_left(full, derived.values(), hours)
         of_month = days_worked(month, terms, quota.method, hours)
     paid = paid_quotas(left, per_day=quota_per_absent_day(terms))
+    out = days_out(terms, quota.method)
     by_hours = quota.method is DailyDivisorMethod.BY_HOURLY and terms.hours_changes
     a_day = stretches[-1].quota if stretches else day_quota(insured.pay)
-    limit = deduction_limit(pay, a_day, paid, of_month)
+    limit = deduction_limit(pay, a_day, paid, of_month, out)
     if stretches and not by_hours:
         days = [day for day in month if payable((day,), quota.method, week)]
         gone = tuple(day for day in days if day in held | absent | taken)
         there = tuple(day for day in days if day not in held | absent)
-        limit = changed_limit(pay, stretches, gone, there, paid)
+        limit = changed_limit(pay, stretches, gone, there, paid, out)
     leaves = {i: e for i, e in enumerate(events) if isinstance(e, UNPAID_LEAVES)}
     of_absence = absence_method(terms) if derived else None
     whole = month_method(of_absence or quota.method, week)

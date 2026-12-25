@@ -438,8 +438,13 @@
             "periods": [
               {
                 "valid_from": "2022-04-01",
-                "valid_until": null,
+                "valid_until": "2025-09-01",
                 "value": "8.00"
+              },
+              {
+                "valid_from": "2025-09-01",
+                "valid_until": null,
+                "value": "11.00"
               }
             ]
           }
@@ -449,20 +454,30 @@
             "periods": [
               {
                 "valid_from": "2022-04-01",
-                "valid_until": null,
+                "valid_until": "2025-09-01",
                 "value": "3.00"
+              },
+              {
+                "valid_from": "2025-09-01",
+                "valid_until": null,
+                "value": "4.00"
               }
             ]
           }
         },
-        "extra_months": true,
+        "extra_months": false,
         "alternative": {
           "monthly": {
             "periods": [
               {
                 "valid_from": "2022-04-01",
-                "valid_until": null,
+                "valid_until": "2025-08-01",
                 "value": "26.00"
+              },
+              {
+                "valid_from": "2025-08-01",
+                "valid_until": null,
+                "value": "30.00"
               }
             ]
           }
@@ -470,31 +485,33 @@
         "alternative_extra_months": true,
         "alternative_tfr": true,
         "alternative_scaled": false,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
-              "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+              "document_id": "ced-rinnovo-2025-07-28",
+              "title": "CCNL CED, ICT, Professioni Digitali e STP, renewal of 28 July 2025",
               "kind": "associazione",
-              "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
-              "published_on": "2022-03-09",
-              "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+              "published_on": "2025-07-28",
+              "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
             },
-            "page": "127",
+            "page": "37",
             "section": "Art. 221 (Finanziamento dell'Ente Bilaterale)",
-            "quote": "Dal 1° aprile 2022 la quota contrattuale di servizio per il finanziamento dell'EBCE è fissata nella misura globale di 11 (undici) euro mensili per 14 (quattordici) mensilità, di cui 8 (otto) euro a carico dei datori di lavoro e 3 (tre) euro a carico dei lavoratori. [...] un elemento distinto della retribuzione non assorbibile di importo pari a euro 26,00. Tale elemento deve essere corrisposto per 14 mensilità e rientra nella retribuzione di fatto e nella base di calcolo per il trattamento di fine rapporto. L'importo non è riproporzionabile"
+            "quote": "Dal 1° settembre 2025 la quota contrattuale di servizio per il finanziamento dell'EBCE è fissata nella misura globale di 15,00 (quindici) euro mensili per 12 (dodici) mensilità, di cui 11,00 (undici) euro a carico dei datori di lavoro e 4,00 (quattro) euro a carico dei lavoratori. [...] a partire dal mese successivo alla stipulazione del presente CCNL, un elemento distinto della retribuzione non assorbibile di importo pari a euro [...] 30,00. Tale elemento deve essere corrisposto per 14 mensilità e rientra nella retribuzione di fatto e nella base di calcolo per il trattamento di fine rapporto. L'importo non è riproporzionabile in caso di contratto di lavoro a tempo parziale."
           },
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-14T00:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:55:00Z",
             "effective_from": "2022-04-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-14T00:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:55:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-14-ai-funds"
-          }
+            "review_id": "2026-12-25-ai-ced-assoced-element-in-pay"
+          },
+          "transformation": "EUR 8 from the employer and 3 from the worker on 14 months until August 2025; from 1 September 2025 EUR 11 and 4 on 12 months (renewal of 28 July 2025, art. 221, p. 37). The element is 30 in place of 26 'a partire dal mese successivo alla stipulazione', from August 2025. LIMIT: the shares on the 13th and the 14th before September 2025 are not posted. The element 'rientra nella retribuzione di fatto e nella base di calcolo per il trattamento di fine rapporto' and 'non è riproporzionabile in caso di contratto di lavoro a tempo parziale': whole for a part-timer. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month."
         }
       },
       {
@@ -508,8 +525,13 @@
             "periods": [
               {
                 "valid_from": "2022-04-01",
-                "valid_until": null,
+                "valid_until": "2025-10-01",
                 "value": "15.00"
+              },
+              {
+                "valid_from": "2025-10-01",
+                "valid_until": null,
+                "value": "17.00"
               }
             ]
           }
@@ -519,8 +541,13 @@
             "periods": [
               {
                 "valid_from": "2022-04-01",
-                "valid_until": null,
+                "valid_until": "2025-10-01",
                 "value": "2.00"
+              },
+              {
+                "valid_from": "2025-10-01",
+                "valid_until": null,
+                "value": "2.50"
               }
             ]
           }
@@ -533,39 +560,46 @@
             "periods": [
               {
                 "valid_from": "2022-04-01",
-                "valid_until": null,
+                "valid_until": "2025-09-01",
                 "value": "36.00"
+              },
+              {
+                "valid_from": "2025-09-01",
+                "valid_until": null,
+                "value": "40.00"
               }
             ]
           }
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
-              "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+              "document_id": "ced-rinnovo-2025-07-28",
+              "title": "CCNL CED, ICT, Professioni Digitali e STP, renewal of 28 July 2025",
               "kind": "associazione",
-              "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
-              "published_on": "2022-03-09",
-              "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+              "published_on": "2025-07-28",
+              "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
             },
-            "page": "151",
-            "section": "Artt. 266 and 268 (Fondo EASI)",
-            "quote": "per tutti i dipendenti con contratto a tempo indeterminato o determinato con durata superiore a 12 mesi e per gli apprendisti [...] Dal 1° aprile 2022, il contributo annuale è fissato in euro 204,00 [...] 12 rate mensili di cui euro 15,00 [...] a carico del datore di lavoro ed euro 2,00 [...] a carico di ciascun lavoratore [...] un elemento distinto della retribuzione di euro 36,00 per quattordici mensilità, utile ai fini di tutti gli istituti contrattuali, compreso il TFR."
+            "page": "45",
+            "section": "Art. 268 (Finanziamento Fondo EASI)",
+            "quote": "A decorrere dal 1° ottobre 2025 [...] il contributo annuale per ogni dipendente a tempo indeterminato o determinato con durata superiore a 12 mesi e per gli apprendisti è fissato in euro 234,00 [...] suddivisi in 12 rate mensili, di cui 17,00 (diciassette/00) a carico del datore di lavoro ed euro 2,50 (due/50) a carico di ciascun lavoratore [...] un elemento distinto della retribuzione di euro [...] 40,00 per quattordici mensilità, utile ai fini di tutti gli istituti contrattuali, compreso il TFR."
           },
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-22T22:06:00Z",
+            "extraction_timestamp": "2026-12-25T05:55:00Z",
             "effective_from": "2022-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T22:06:00Z",
+            "verified_at": "2026-12-25T05:55:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-22-ai-ced-assoced-easi-fixed-term"
-          }
+            "review_id": "2026-12-25-ai-ced-assoced-element-in-pay"
+          },
+          "transformation": "EUR 15 from the employer and 2 from the worker on 12 months; from 1 October 2025 EUR 17 and 2.50 (renewal of 28 July 2025, art. 268, p. 45), and an element of 40 in place of 36 from 1 September 2025, when the renewal starts. The element is 'utile ai fini di tutti gli istituti contrattuali, compreso il TFR'; the clause says nothing of its part time, so it is in proportion to the hours (D.Lgs. 81/2015 art. 7 c. 2). alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month."
         }
       }
     ],
@@ -623,6 +657,7 @@
     "accrual_rule": {
       "min_days": 15,
       "comparison": "at_least",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -637,7 +672,7 @@
           "section": "Art. 161, comma 1; artt. 175–176",
           "quote": "Ad eccezione degli effetti derivanti dalla normativa sugli scatti di anzianità, le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
         },
-        "transformation": "A month counts whole when its fraction is at least 15 days.",
+        "transformation": "A month counts whole when its fraction is at least 15 days. Art. 175 (renewal of 2025, PDF p. 30; text of 2022, p. 110): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi in cui non sia stata corrisposta dal datore di lavoro la retribuzione per una delle cause previste dal presente contratto'; art. 176 (p. 110) sends the quattordicesima to 'le analoghe norme' on the tredicesima. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. A month keeps its twelfth with fifteen days paid or more (art. 161).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -756,7 +791,36 @@
           }
         }
       }
-    ]
+    ],
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-2022.pdf",
+            "title": "Art. 176",
+            "kind": "associazione",
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          },
+          "page": "110",
+          "section": "Art. 176 - Quattordicesima mensilità",
+          "quote": "In caso di prestazione lavorativa ridotta, rispetto all'intero periodo di 12 mesi precedenti alla suddetta data, il lavoratore avrà diritto a tanti dodicesimi"
+        },
+        "transformation": "The twelve months before 1 July, the day of the payment or the one the clause counts from: 1 July to 30 June.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2025-09-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-ced-assoced-fourteenth-accrual"
+        }
+      }
+    }
   },
   "apprenticeship": [
     {
@@ -2787,7 +2851,7 @@
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "455ac3b62da84f01dcf9d4b9ffcf4fe66612202482ffab4a066cc59dd66bbd4f",
+    "source_hash": "3c4087b052c7c7a2fd2c2e905e59212cd13f2311a422be7dcdc0a3b8b25ac90d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3291,7 +3355,37 @@
             }
           }
         }
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "hour_only",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+              "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+              "kind": "associazione",
+              "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+              "published_on": "2022-03-09",
+              "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+            },
+            "page": "81, 107",
+            "section": "Artt. 104, 167 and 168",
+            "quote": "verranno retribuite con la quota oraria della retribuzione di fatto di cui all'art. 171, e con le seguenti maggiorazioni da calcolare sulla quota oraria della normale retribuzione [...] La retribuzione di fatto è costituita dalle voci di cui al precedente art. 167 nonché da tutti gli altri elementi retributivi aventi carattere continuativo"
+          },
+          "transformation": "The superminimo and the other elements of the worker are in the hour, on the retribuzione di fatto, and not in the maggiorazione, on the normale retribuzione. LIMIT: the element in place of EASI is 'utile ai fini di tutti gli istituti contrattuali', and its 15% is left out, 0.03 an hour.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:55:00Z",
+            "effective_from": "2022-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-ced-assoced-element-in-pay"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -3350,6 +3444,8 @@
             }
           ],
           "month_credit": "half_or_more",
+          "unpaid_days_unserved": true,
+          "parental_leave_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3375,7 +3471,7 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-permits"
             },
-            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 161 (PDF p. 104): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 119, repeated in the renewal of 28 July 2025, PDF p. 26, sha256 e197c24e..., PDF p. 86) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 161 (PDF p. 104): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 119, repeated in the renewal of 28 July 2025, PDF p. 26, sha256 e197c24e..., PDF p. 86) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Art. 119 (renewal of 2025, PDF p. 26; text of 2022, p. 86): 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione secondo norma di legge e di contratto'; the declaration names 'la gravidanza e il puerperio, l'assenza facoltativa post-partum, il richiamo alle armi, i permessi e le aspettative non retribuiti anche se indennizzati'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served. READING: the days of the optional parental leave are left out too (parental_leave_unserved). Art. 34 c. 5 D.Lgs. 151/2001 counts them for the 'riposi' 'salvo quanto diversamente previsto dalla contrattazione collettiva'; that wording is of D.Lgs. 105/2022, in force from 13 August 2022: the text of 9 March 2022 is older, the renewal of 28 July 2025 (p. 26) writes the declaration again. By the other reading, the rule of the law, a month of the leave would mature 2.67 hours, and 6 more with four years of service: for who leaves on 30 April 2026, hired in 2020, level 4, 26.70 and 60.08 euro. READING: the month of the compulsory maternity is kept although the declaration names it, because art. 22 of the same decree counts it 'a tutti gli effetti' and leaves nothing to the agreement; by the words of the declaration it would lose the same hours. OPEN: the same declaration leaves out the sickness and the injury 'limitatamente ai periodi durante i quali non è posta a carico del datore di lavoro alcuna integrazione retributiva'. The file keeps those months, as before."
           }
         },
         {
@@ -3433,6 +3529,8 @@
               }
             }
           },
+          "unpaid_days_unserved": true,
+          "parental_leave_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3458,7 +3556,7 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-permits"
             },
-            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 161 (PDF p. 104): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 119, repeated in the renewal of 28 July 2025, PDF p. 26, sha256 e197c24e..., PDF p. 86) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 161 (PDF p. 104): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 119, repeated in the renewal of 28 July 2025, PDF p. 26, sha256 e197c24e..., PDF p. 86) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Art. 119 (renewal of 2025, PDF p. 26; text of 2022, p. 86): 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione secondo norma di legge e di contratto'; the declaration names 'la gravidanza e il puerperio, l'assenza facoltativa post-partum, il richiamo alle armi, i permessi e le aspettative non retribuiti anche se indennizzati'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served. READING: the days of the optional parental leave are left out too (parental_leave_unserved). Art. 34 c. 5 D.Lgs. 151/2001 counts them for the 'riposi' 'salvo quanto diversamente previsto dalla contrattazione collettiva'; that wording is of D.Lgs. 105/2022, in force from 13 August 2022: the text of 9 March 2022 is older, the renewal of 28 July 2025 (p. 26) writes the declaration again. By the other reading, the rule of the law, a month of the leave would mature 2.67 hours, and 6 more with four years of service: for who leaves on 30 April 2026, hired in 2020, level 4, 26.70 and 60.08 euro. READING: the month of the compulsory maternity is kept although the declaration names it, because art. 22 of the same decree counts it 'a tutti gli effetti' and leaves nothing to the agreement; by the words of the declaration it would lose the same hours. OPEN: the same declaration leaves out the sickness and the injury 'limitatamente ai periodi durante i quali non è posta a carico del datore di lavoro alcuna integrazione retributiva'. The file keeps those months, as before."
           }
         }
       ],
@@ -5055,6 +5153,165 @@
           "MATCH: the pay follows the ordinary hours of the period the leave accrued in, not those of the day it is taken; ten days accrued at 20 hours and taken at 30 of 40 are paid at 20.",
           "The text sets no limit to the current year and does not speak of permits nor of the indemnity at the end.",
           "AMBIGUOUS in the text: whether a worker who was, or is now, at full time is covered. The file keeps the reading that pays more in both cases, declared in the rule."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-ced-assoced-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 176 - Quattordicesima mensilità, p. 110 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-ced-assoced-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the text layer of p. 110 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-ced-assoced-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          }
+        ],
+        "findings": [
+          "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "A second reading it gives: 'suddetta data' may be the 30 June of the pay instead of the 1 July of the payment, and the twelve months are July to June on both.",
+          "Difference on the count, outside the months checked: from this page alone ('mesi interi di servizio prestato') it leaves March out and gives 3/12 to the worker hired on 17 March 2026; the file counts March, 4/12, on the rule of the fractions of 15 days (p. 104), which it was not shown."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-ced-assoced-unpaid-periods",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th, the 14th and the paid permits in the periods without pay: arts. 119, 161, 175 and 176 (renewal of 28 July 2025, PDF pp. 26 and 30; text of 9 March 2022, pp. 86, 104 and 110).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+            "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+          },
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 13th and 14th from 1,774.51 to 1,626.63; fifteen days paid keep the twelfth.",
+          "The same month gives no permit in place of 2.67 hours; a month of optional parental leave too."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-ced-assoced-unpaid-periods-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 119, 161, 175 and 176 (renewal of 28 July 2025, PDF pp. 26 and 30; text of 9 March 2022, pp. 86, 104 and 110), on the text of the pages, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-ced-assoced-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+            "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+          },
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths of the 13th and of the 14th for a month without pay and for a leave from the 1st to the 16th of April, nothing lost for a leave to the 15th nor for a day; the words decide, not a choice of the parties.",
+          "Confirmed: a month of unpaid leave and a month of optional parental leave mature no permit. For a leave to the 15th the reader takes the month kept with art. 161 before it, the month lost on the page of art. 119 alone.",
+          "OPEN: the compulsory maternity. By the words of the page its month matures no permit; the reader notes, as its own knowledge, that art. 22 of D.Lgs. 151/2001 leaves no such room to the agreement. The file keeps the month.",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.",
+          "OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-ced-assoced-element-in-pay",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 221 and 268 of the renewal of 28 July 2025 (pp. 37 and 45), and the pay of the hour, arts. 104, 167, 168 and 171 of the CCNL of 2022 (pp. 81 and 107).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+            "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+          }
+        ],
+        "findings": [
+          "The amounts were those of 2022. In force: EBCE 11 and 4 on twelve months from September 2025, and 30.00 for the firm outside it from August; EASI 17 and 2.50 from October, and 40.00 from September.",
+          "The two elements were paid as sums apart: the overtime, the notice and the sickness did not hold them. They are now pay of the month."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-ced-assoced-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-ced-assoced-element-in-pay"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+            "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+          }
+        ],
+        "findings": [
+          "Confirmed, arts. 221 and 268 (pp. 37 and 45): 30.00 and 40.00 for 14 payments, both in the TFR; the shares 11.00 and 4.00 on 12 months from September 2025, 17.00 and 2.50 from October 2025; the EBCE whole for a part-timer; the EBCE and a superminimo in the hour of overtime and not in the maggiorazione (arts. 104, 167 and 168).",
+          "OPEN: the EASI, 'utile ai fini di tutti gli istituti contrattuali', is for the reader in the maggiorazione too, 0.35 on ten hours; the file leaves that part out and says so.",
+          "OPEN: the dates of the two new amounts. The reader finds better September 2025 for the 30.00 and October 2025 for the 40.00; the file reads 'dal mese successivo alla stipulazione', August, and the start of the renewal, September, the readings better for the worker.",
+          "OPEN: the clause of the EASI is silent on the part time, 40.00 whole for the reader; the engine follows the law, D.Lgs. 81/2015 art. 7 c. 2."
         ]
       }
     ]

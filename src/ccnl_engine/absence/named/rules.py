@@ -12,17 +12,22 @@ from __future__ import annotations
 
 import calendar
 from dataclasses import replace
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.paid import paid_share
-from ccnl_engine.absence.policies import stated_rules
+from ccnl_engine.absence.policies import (
+    FEATURE,
+    FIELD,
+    pay_divided,
+    stated_rules,
+)
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
-    from decimal import Decimal
 
     from ccnl_engine.absence.paid import AbsenceReason
     from ccnl_engine.agreement.facade import CCNL
@@ -139,11 +144,17 @@ def paid_share_of(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
 
     Returns:
         The share of its reason (``AbsenceRules.reasons``), zero for an
-        absence the CCNL does not pay.
+        absence the CCNL does not pay; a share of some elements alone, as
+        the part of the whole pay the absence deducts.
     """
-    rules = stated_rules(terms)
-    paid = () if rules is None else rules.reasons
-    return paid_share(paid, event.reason, event.event_date)
+    rules, day = stated_rules(terms), event.event_date
+    paid = None if rules is None else paid_share(rules.reasons, event.reason, day)
+    if rules is None or paid is None:
+        return Decimal(0)
+    if paid.base is None:
+        return paid.share
+    part = terms.base(day, FIELD, FEATURE, paid.base)
+    return paid.share * part.monthly / pay_divided(event, terms, rules).monthly
 
 
 def deducted_reason_path(event: AbsenceEvent, terms: HourlyTerms) -> tuple[str, ...]:

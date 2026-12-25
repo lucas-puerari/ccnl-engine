@@ -457,6 +457,104 @@
         "findings": [
           "Art. 18 pays the hour at the retribuzione di fatto and the premium on the normale retribuzione: in_hourly_base hour_only. A worker with a superminimo was refused on overtime and night service."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-farmacie-rurali-sussidiate-h121-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 63, p. 26-27 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+            "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-farmacie-rurali-sussidiate-h121-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the text layer of p. 26-27 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-farmacie-rurali-sussidiate-h121-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+            "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+          }
+        ],
+        "findings": [
+          "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "Not settled by the page: whether the 15 days of March count, so 3/12 or 4/12; the file leaves them out, on the general rule of the fractions (p. 23), which it was not shown."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-farmacie-rurali-sussidiate-h121-unpaid-periods",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th, the 14th and the paid permits in the periods without pay: arts. 24, 51, 62 and 63 (text of 7 September 2021, PDF pp. 16-17, 23 and 25-26).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 13th and 14th from 976.33 to 894.97; a leave to the 15th costs the same, because fifteen days are not more than fifteen.",
+          "The same month gives no permit in place of 2.67 hours; a month of optional parental leave too."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-farmacie-rurali-sussidiate-h121-unpaid-periods-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 24, 51, 62 and 63 (text of 7 September 2021, PDF pp. 16-17, 23 and 25-26), on the text of the pages, without this file nor its answers. The agreement is the one of the farmacie private: one reading for both files.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-farmacie-rurali-sussidiate-h121-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths of the 13th and of the 14th for a month without pay, if the absence is one of the causes of the agreement.",
+          "OPEN: the permits. For a month of unpaid leave or of optional parental leave the reader prefers eleven months, and notes that the note names the causes and writes no sum; twelve would stand if the note only classed the absence. For a part of a month it finds no figure on the page; the file takes art. 51, more than fifteen days.",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.",
+          "OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say."
+        ]
       }
     ]
   },
@@ -611,6 +709,7 @@
     "accrual_rule": {
       "min_days": 15,
       "comparison": "more_than",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -626,7 +725,7 @@
           "section": "Titolo XVIII - Anzianità di servizio, Art. 51",
           "quote": "Le frazioni di anno sono computate a tutti gli effetti contrattuali per dodicesimi, computando come mese intero le frazioni di mese superiori a 15 giorni."
         },
-        "transformation": "Fractions of a month of more than 15 days count as a whole month.",
+        "transformation": "Fractions of a month of more than 15 days count as a whole month. Art. 62 (PDF p. 25): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi in cui non sia stata corrisposta dal datore di lavoro la retribuzione per una delle cause previste dal presente contratto'; art. 63 (p. 26) sends the quattordicesima to 'le analoghe norme' on the tredicesima. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. A month keeps its twelfth with more than fifteen days paid (art. 51): with fifteen exactly it is lost.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -636,6 +735,35 @@
           "verified_at": "2026-10-18T13:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-farmacie-private-2021",
+            "title": "CCNL dipendenti da farmacia privata, 7 settembre 2021 (Federfarma, Filcams, Fisascat, Uiltucs)",
+            "kind": "associazione",
+            "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+            "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+          },
+          "page": "26-27",
+          "section": "Art. 63",
+          "quote": "solo nel caso in cui abbiano prestato servizio per i dodici mesi precedenti il 1° luglio"
+        },
+        "transformation": "The twelve months before 1 July, the day of the payment or the one the clause counts from: 1 July to 30 June.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2021-11-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-farmacie-rurali-sussidiate-h121-fourteenth-accrual"
         }
       }
     },
@@ -2071,7 +2199,7 @@
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "cf36217a71a5e462d0fe1b8f580e8eff9d56828b5b19692c5bdd7cbef154833c",
+    "source_hash": "d361bc6c558d867fa3e5b8673ee52217ec5d1d3f0355e56d7075b3bf421413c5",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -2774,6 +2902,8 @@
             }
           ],
           "month_credit": "more_than_half",
+          "unpaid_days_unserved": true,
+          "parental_leave_unserved": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2799,7 +2929,7 @@
               "verification_status": "verified",
               "review_id": "2026-10-31-ai-leave-accrual"
             },
-            "transformation": "32 hours = the 4 abolished festivities times a working day of 8 hours: the clause grants the hours in groups of 4 or 8 in place of the 4 festivities and states no total. Accrued in full by every worker (the ramp of the hires from 1 November 2021 keeps 'il godimento delle ore di permesso di cui al primo comma'). A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 51 (PDF p. 23): 'Le frazioni di anno sono computate a tutti gli effetti contrattuali per dodicesimi, computando come mese intero le frazioni di mese superiori a 15 giorni.' The clause of these hours has no month rule of its own."
+            "transformation": "32 hours = the 4 abolished festivities times a working day of 8 hours: the clause grants the hours in groups of 4 or 8 in place of the 4 festivities and states no total. Accrued in full by every worker (the ramp of the hires from 1 November 2021 keeps 'il godimento delle ore di permesso di cui al primo comma'). A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 51 (PDF p. 23): 'Le frazioni di anno sono computate a tutti gli effetti contrattuali per dodicesimi, computando come mese intero le frazioni di mese superiori a 15 giorni.' The clause of these hours has no month rule of its own. Art. 24, nota a verbale (PDF pp. 16-17): 'per prestazioni lavorative ridotte si intendono, oltre a quella dovuta ad assunzione o risoluzione del rapporto nel corso dell'anno, quelle derivanti dall'assenza del lavoratore dal servizio per una delle seguenti cause: T.B.C.; aspettativa per una delle cause previste dal CCNL o dalle leggi vigenti; astensione facoltativa post-partum; o per una delle altre cause per le quali non è prevista la corresponsione della retribuzione'. READING: the note stands under the permits and says which absences reduce them, and the reduction is in twelfths as in art. 51; the article does not write the sum out. By the other reading an unpaid month would keep its hours, 2.67 at level 4. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served. READING: the days of the optional parental leave are left out too (parental_leave_unserved). Art. 34 c. 5 D.Lgs. 151/2001 counts them for the 'riposi' 'salvo quanto diversamente previsto dalla contrattazione collettiva'; that wording is of D.Lgs. 105/2022, in force from 13 August 2022, and the text of 7 September 2021 is older: it could not have it in mind. By the other reading, the rule of the law, a month of the leave would mature 2.67 hours, and 3.33 more with six years of service: for who leaves on 30 April 2026, hired in 2020, level 4, 24.11 and 30.14 euro."
           }
         },
         {
@@ -2855,6 +2985,8 @@
               "transformation": "Hires from 1 November 2021 (hired_after 31 October 2021) of an employer with up to 40 employees: share 0 for the first 36 months, 0.5 from 36, 1 from 72. The service at other pharmacies documented at the hire, which the clause counts, and the count from the first hire of a converted apprenticeship or fixed term (next paragraph of Art. 24) are not modelled: the employment start is the hire."
             }
           },
+          "unpaid_days_unserved": true,
+          "parental_leave_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2881,7 +3013,7 @@
               "review_id": "2026-10-31-ai-leave-accrual"
             },
             "note": "40 hours a year for any employer. Part time: 'detti permessi competono proporzionalmente all’orario contrattuale individuale' (Art. 24).",
-            "transformation": "A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 51 (PDF p. 23): 'Le frazioni di anno sono computate a tutti gli effetti contrattuali per dodicesimi, computando come mese intero le frazioni di mese superiori a 15 giorni.' The clause of these hours has no month rule of its own."
+            "transformation": "A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 51 (PDF p. 23): 'Le frazioni di anno sono computate a tutti gli effetti contrattuali per dodicesimi, computando come mese intero le frazioni di mese superiori a 15 giorni.' The clause of these hours has no month rule of its own. Art. 24, nota a verbale (PDF pp. 16-17): 'per prestazioni lavorative ridotte si intendono, oltre a quella dovuta ad assunzione o risoluzione del rapporto nel corso dell'anno, quelle derivanti dall'assenza del lavoratore dal servizio per una delle seguenti cause: T.B.C.; aspettativa per una delle cause previste dal CCNL o dalle leggi vigenti; astensione facoltativa post-partum; o per una delle altre cause per le quali non è prevista la corresponsione della retribuzione'. READING: the note stands under the permits and says which absences reduce them, and the reduction is in twelfths as in art. 51; the article does not write the sum out. By the other reading an unpaid month would keep its hours, 2.67 at level 4. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served. READING: the days of the optional parental leave are left out too (parental_leave_unserved). Art. 34 c. 5 D.Lgs. 151/2001 counts them for the 'riposi' 'salvo quanto diversamente previsto dalla contrattazione collettiva'; that wording is of D.Lgs. 105/2022, in force from 13 August 2022, and the text of 7 September 2021 is older: it could not have it in mind. By the other reading, the rule of the law, a month of the leave would mature 2.67 hours, and 3.33 more with six years of service: for who leaves on 30 April 2026, hired in 2020, level 4, 24.11 and 30.14 euro."
           }
         }
       ]

@@ -1359,7 +1359,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
     "verification_status": "unverified",
-    "source_hash": "94c2e732be6dfa4594d7d1632c0f88f8ea2591089c05afd4b63c7daecbe21d67",
+    "source_hash": "a69fbf21ae209d8795448cf33459280ed38cd81ae40b72ed973b7b31a5775ba2",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2385,6 +2385,68 @@
             },
             "transformation": "The three days, or their hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution. The article of the CCNL 21 May 2018 on these permits is not read: the law alone gives the pay."
           }
+        },
+        {
+          "leave": "marriage_leave",
+          "share": "1",
+          "max_days": 15,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2022-2024",
+                "title": "CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+                "published_on": "2026-02-23",
+                "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+              },
+              "page": "43",
+              "section": "Art. 31 cc. 2 and 4 (permessi retribuiti)",
+              "quote": "2. Il dipendente ha altresì diritto ad un permesso di 15 giorni consecutivi in occasione del matrimonio [...] Durante i predetti permessi al dipendente spetta l'intera retribuzione, ivi compresa la retribuzione di posizione prevista per gli incarichi di EQ, le indennità per specifiche responsabilità e l’indennità di funzione di cui all’art. 59, (Fondo risorse decentrate: utilizzo) comma 2, rispettivamente, lett. e) ed f) del presente CCNL, esclusi i compensi per le prestazioni di lavoro straordinario nonché le indennità che richiedano lo svolgimento della prestazione lavorativa."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
+              "verification_status": "verified",
+              "effective_from": "2026-02-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:44Z",
+              "review_id": "2026-12-24-ai-funzioni-locali-aran-marriage-and-medical-hours"
+            },
+            "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The pay for overtime and that tied to the presence are left out by the text; they are of the events of the month. Named by the CCNL of 28 October 2026 in its art. 30 c. 6."
+          }
+        },
+        {
+          "leave": "medical_permit",
+          "share": "1",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "l-106-2025-art2",
+                "title": "L. 18 luglio 2025 n. 106, art. 2 (Normattiva)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+                "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+              },
+              "page": "art. 2",
+              "section": "Art. 2 cc. 1-2 L. 106/2025",
+              "quote": "Per le ore di permesso aggiuntive di cui al comma 1 si applica la disciplina prevista per i casi di gravi patologie richiedenti terapie salvavita e ai lavoratori compete un'indennità economica determinata nelle misure e secondo le regole previste dalla normativa vigente in materia di malattia."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:44Z",
+              "review_id": "2026-12-24-ai-funzioni-locali-aran-marriage-and-medical-hours"
+            },
+            "transformation": "Our reading: the hours are paid whole. C. 2 gives them the rules of the life-saving therapies, and art. 28 c. 1 of the CCNL of 28 October 2026 (PDF p. 36: \"all’intera retribuzione\"), the article that now holds the ten hours (c. 5; art. 29 c. 8 for the child) pays whole the days of those. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds. At least an hour a day: ARAN, opinion id 39693 of 15 December 2026, read in the copy https://lentepubblica.it/wp-content/uploads/2026/12/Parere-Aran-39693.pdf and not on the page of ARAN: the hours \"possono essere fruiti per meno di 1 ora solo dopo la prima ora di ogni singola richiesta\". Limit: the ten hours are counted within one event; those of other events and other months of the year are not, so the caller keeps the count."
+          }
         }
       ]
     }
@@ -2664,6 +2726,31 @@
         ],
         "findings": [
           "The clause started in 2026, with the last renewal; the agreement of 2022 had it already, and the runs in between used the half day of the law."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-funzioni-locali-aran-marriage-and-medical-hours",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026, Art. 31 cc. 2 and 4 (permessi retribuiti); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+            "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+            "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+          }
+        ],
+        "findings": [
+          "Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading."
         ]
       },
       {

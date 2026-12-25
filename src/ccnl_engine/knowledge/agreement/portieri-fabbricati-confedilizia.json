@@ -11,6 +11,55 @@
       "related": []
     },
     "tax_sector": "terziario",
+    "insured_groups": {
+      "by_level": {
+        "A1": "fabbricati_portieri",
+        "A2": "fabbricati_portieri",
+        "A3": "fabbricati_portieri",
+        "A4": "fabbricati_portieri",
+        "A5": "fabbricati_portieri",
+        "A6": "fabbricati_portieri",
+        "A7": "fabbricati_portieri",
+        "A8": "fabbricati_portieri",
+        "A9": "fabbricati_portieri",
+        "C1": "fabbricati_impiegati",
+        "C2": "fabbricati_impiegati",
+        "C3": "fabbricati_impiegati",
+        "C4": "fabbricati_impiegati",
+        "C4_PRIMO_IMPIEGO": "fabbricati_impiegati",
+        "D1": "fabbricati_portieri",
+        "D2": "fabbricati_impiegati",
+        "D3": "fabbricati_impiegati",
+        "D4": "fabbricati_impiegati"
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "portieri-ipotesi-2025",
+            "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+            "kind": "altro",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "published_on": "2025-10-30",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          "page": "69",
+          "section": "Art. 110 c. 2 - Iscrizione enti previdenziali ed assicurativi",
+          "quote": "Agli effetti delle contribuzioni INPS, vanno considerati assimilati: a) ai portieri, i lavoratori di cui al profilo professionale D1); b) agli impiegati, i lavoratori di cui ai profili professionali D2), D3) e D4)."
+        },
+        "transformation": "Profiles A are the porters and C the office staff (art. 18); D1 goes with the porters, D2, D3 and D4 with the office staff. Profiles B, the operai e pulitori of INPS Tabella 7.20, pay the rates of the sector and are not listed.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T03:14:38Z",
+          "effective_from": "2025-11-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T03:18:35Z",
+          "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off"
+        }
+      }
+    },
     "signatories": [
       "Confedilizia",
       "FILCAMS-CGIL",
@@ -53,7 +102,7 @@
       },
       {
         "kind": "info",
-        "text": "CONGLOBATED MINIMUMS: base_salary values are the monthly conglobated tabular minimums (paga base + contingenza rolled in), as published by Confedilizia at confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati. fixed_allowances is empty for all levels. Back-calculation: B1 2026 = 1519.10 / 173 = 8.78 EUR/h; C3 2026 = 1795.94 / 173 = 10.38 EUR/h; D1 2026 = 1439.90 / 173 = 8.32 EUR/h — consistent divisor confirmed."
+        "text": "CONGLOBATED MINIMUMS: base_salary values are the monthly conglobated tabular minimums (paga base + contingenza rolled in), as published by Confedilizia at confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati. The allowances of the tasks on the building are apart: see BUILDING TASKS. Back-calculation: B1 2026 = 1519.10 / 173 = 8.78 EUR/h; C3 2026 = 1795.94 / 173 = 10.38 EUR/h; D1 2026 = 1439.90 / 173 = 8.32 EUR/h — consistent divisor confirmed."
       },
       {
         "kind": "info",
@@ -62,7 +111,7 @@
       {
         "kind": "source",
         "capability": "base_salary",
-        "text": "SERVICE LODGING SUBSTITUTES (coordinator correction of 2026-12-06): Tables A to A-quater (PDF pp. 3, 5, 7, 9) print the substitutes: heating EUR 33.96 a month of the local heating period (art. 119 c. 2), housing EUR 123.31 before the lodging is taken (art. 33 c. 2), EUR 11.50 a room for a non-resident substitute (art. 27 c. 5) and the energy as 40 kWh at the supplier's first band, with no EUR amount. Employment.service_lodging states heating_months, lodging_from and non_resident_rooms, and the amounts the tables do not print: energy_substitute (in the TFR, an indemnity, art. 2120 c.c.) and autonomous_heating_refund (art. 119 c. 3, analytic under C.P.N. 1/2019: pay, out of the TFR as a refund of expenses and out of the extra months; art. 134 is silent on it). An unheated lodging without heating_months, an autonomous heating without its refund and a non-resident substitute without the energy value carry a non-blocking notice. The extra allowances of art. 115 (Tables A to A-quater: per 10 vani, lift, staircase, intercom, offices, stair and courtyard cleaning, gardens, collection, boilers, registered mail and parcels, lift intervention, door opening and closing, standby, entrances, keys) depend on the building and are stated as Employment.individual_elements. The pre-2004 frozen scatti of art. 125 c. 5 are SeniorityFact.earned. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate."
+        "text": "SERVICE LODGING SUBSTITUTES (coordinator correction of 2026-12-06): Tables A to A-quater (PDF pp. 3, 5, 7, 9) print the substitutes: heating EUR 33.96 a month of the local heating period (art. 119 c. 2), housing EUR 123.31 before the lodging is taken (art. 33 c. 2), EUR 11.50 a room for a non-resident substitute (art. 27 c. 5) and the energy as 40 kWh at the supplier's first band, with no EUR amount. Employment.service_lodging states heating_months, lodging_from and non_resident_rooms, and the amounts the tables do not print: energy_substitute (in the TFR, an indemnity, art. 2120 c.c.) and autonomous_heating_refund (art. 119 c. 3, analytic under C.P.N. 1/2019: pay, out of the TFR as a refund of expenses and out of the extra months; art. 134 is silent on it). An unheated lodging without heating_months, an autonomous heating without its refund and a non-resident substitute without the energy value carry a non-blocking notice. The extra allowances of arts. 115 and 118 depend on the building: see BUILDING TASKS. The pre-2004 frozen scatti of art. 125 c. 5 are SeniorityFact.earned. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate."
       },
       {
         "kind": "source",
@@ -100,7 +149,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS: uses 2026-terziario.json (same tax_sector as commercio-confcommercio and turismo-federalberghi)."
+        "text": "INPS: the rates of the terziario (CSC 7.06.01), less what the porters and the office staff do not pay: the levels are meta.insured_groups, the shares inps.insured_groups of the contribution file. An apprentice pays the rates of the law, whatever the group. CARRIED OVER FROM 2014: the IVS of the porters (A1 to A9 and D1), 32.30% and 8.84% of it the worker's, is that of INPS circ. 194/2014, allegato 1, Tabella 7.20; no later INPS table of the CSC was found. To be confirmed on an independent payroll or on a real F24 of a condominium with a porter. A first comparison takes a profile B, whose rates are those of the sector table of the year."
       },
       {
         "kind": "info",
@@ -125,6 +174,20 @@
         "kind": "info",
         "text": "TERMINATION NOTICE: arts. 132, 135, 137 and 139 by profile, lodging and service, for either cause, from the next day (the start on the 1st or 16th is optional). The elimination of the porterage (art. 133, 12 months for profile A) is the dismissal ground closure. Not modelled: the doubled notice within one year of a transfer of the building or the formation of a condominium (art. 143 c. 4), and the employer's need of the worker's consent to pay the notice in lieu.",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "info",
+        "text": "SICKNESS OF PROFILES A, C AND D (art. 106, PDF pp. 67-68), what the caller decides: the causes of c. 7 (cosmetic treatment, alcohol and drugs, listed sports, races, wilful crimes) are owed no indemnity, so such an illness is not stated as a sickness of the run; the loss of the indemnity at a missed check (art. 105 c. 6) is not computed and blocks; the indemnity of a part time follows the contractual hours, not the average of the six months before (c. 2)."
+      },
+      {
+        "kind": "info",
+        "capability": "contractual_funds",
+        "text": "FUNDS OF THE CASSA PORTIERI: the assistance contribution (art. 6, PDF pp. 16-17) and the health fund (art. 113, pp. 70-71) are owed by whoever applies the agreement (art. 6 c. 1 'chiunque si avvalga'; art. 11 c. 3 'obbligatoria per tutti i datori di lavoro ed i lavoratori'), so every run posts them whether or not EmployerProfile.contractual_funds names them: the agreement prints no element in their place. The assistance contribution is read on the pay in the INPS base, not on the minimum base of INPS: art. 6 c. 6 speaks of the 'retribuzione lorda'. It leaves the TFR out, which art. 6 c. 6 names among its examples and which is not in the 'imponibile previdenziale' of the same sentence. The worker's 0.40% lowers the net pay and not the IRPEF base."
+      },
+      {
+        "kind": "source",
+        "capability": "base_salary",
+        "text": "BUILDING TASKS (arts. 20, 21, 23, 43, 46, 114, 115, 118; Tables A to A-quater and D): Employment.assigned_tasks states the units of each task entrusted in the month of the run, by code (parameters.task_allowances): lifts, stairs, cadastral rooms, square metres, units that produce waste, and so on. A stated mapping is complete: a task it does not name is not entrusted; without one no task is paid and the run says so. One exception: the on-call duty (EUR 12.52) is part of the full-time contract (art. 46 c. 1), so a full-time A2, A4, A7 or A9 is paid it, with a notice, unless on_call is stated as 0. Whoever stated these allowances as Employment.individual_elements removes them from there when stating the task, or they are paid twice; a run that pays both carries a notice. Limits: the sum collected is stated by run, and in a month employed in part it is reduced by the days like the other allowances; a calculation of the whole year pays the same tasks in every month, so the boilers are stated run by run; two heating boilers in different rooms, on which the text is silent, are one unit, and what is agreed for the second is an individual element; the ad personam conditions of 1991 (art. 23 c. 3) and of A5 before 2000 are Employment.individual_elements; the local agreements (arts. 23 c. 1, 118 c. 1) are the employer's second-level elements."
       }
     ]
   },
@@ -736,6 +799,1188 @@
           "verification_status": "unverified"
         },
         "note": "Quote read by OCR of a scanned PDF."
+      }
+    },
+    "una_tantum": [
+      {
+        "code": "UT_2025",
+        "covers_from": "2023-01-01",
+        "covers_until": "2025-10-31",
+        "paid_on_exit": true,
+        "exit_causes": [
+          "dismissal"
+        ],
+        "installments": [
+          {
+            "paid_in": "2025-11-01",
+            "amounts": {
+              "A1": "456.26",
+              "A2": "456.26",
+              "A3": "500.00",
+              "A4": "500.00",
+              "A5": "456.26",
+              "A6": "478.10",
+              "A7": "478.10",
+              "A8": "500.79",
+              "A9": "500.79",
+              "B1": "558.77",
+              "B2": "531.24",
+              "B3": "530.32",
+              "B4": "493.75",
+              "B5": "465.13",
+              "C1": "822.51",
+              "C2": "754.26",
+              "C3": "660.60",
+              "C4": "556.38",
+              "C4_PRIMO_IMPIEGO": "474.69",
+              "D1": "529.64",
+              "D2": "529.15",
+              "D3": "529.15",
+              "D4": "529.15"
+            }
+          },
+          {
+            "paid_in": "2026-06-01",
+            "amounts": {
+              "A1": "456.26",
+              "A2": "456.26",
+              "A3": "500.00",
+              "A4": "500.00",
+              "A5": "456.26",
+              "A6": "478.10",
+              "A7": "478.10",
+              "A8": "500.79",
+              "A9": "500.79",
+              "B1": "558.77",
+              "B2": "531.24",
+              "B3": "530.32",
+              "B4": "493.75",
+              "B5": "465.13",
+              "C1": "822.51",
+              "C2": "754.26",
+              "C3": "660.60",
+              "C4": "556.38",
+              "C4_PRIMO_IMPIEGO": "474.69",
+              "D1": "529.64",
+              "D2": "529.15",
+              "D3": "529.15",
+              "D4": "529.15"
+            }
+          },
+          {
+            "paid_in": "2027-06-01",
+            "amounts": {
+              "A1": "456.26",
+              "A2": "456.26",
+              "A3": "500.00",
+              "A4": "500.00",
+              "A5": "456.26",
+              "A6": "478.10",
+              "A7": "478.10",
+              "A8": "500.79",
+              "A9": "500.79",
+              "B1": "558.77",
+              "B2": "531.24",
+              "B3": "530.32",
+              "B4": "493.75",
+              "B5": "465.13",
+              "C1": "822.51",
+              "C2": "754.26",
+              "C3": "660.60",
+              "C4": "556.38",
+              "C4_PRIMO_IMPIEGO": "474.69",
+              "D1": "529.64",
+              "D2": "529.15",
+              "D3": "529.15",
+              "D4": "529.15"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "13, 85",
+            "section": "Tabella E - Una tantum per vacanza contrattuale; art. 147 cc. 4 e 5",
+            "quote": "A ristoro del periodo di vacanza contrattuale [...] ai lavoratori verrà corrisposto un importo economico una tantum secondo quanto indicato, per ciascun profilo professionale, nella tabella E) [...]. Detti importi [...] vengono corrisposti ai lavoratori in forza in ciascuna data di scadenza, in n. 3 rate di pari importo, unitamente alla retribuzione dei mesi di novembre 2025, giugno 2026 e giugno 2027. Tali importi non sono utili ai fini del calcolo del TFR e non concorrono alla maturazione di altri istituti contrattuali diretti e/o indiretti. 5. Ai lavoratori che hanno lavorato nel periodo 01/01/2023 - 31/10/2025 e che cesseranno il proprio rapporto di lavoro a seguito di licenziamento nel periodo 01/11/2025 - 30/06/2027, sarà comunque dovuta l’intera somma a titolo di una tantum di cui alla Tabella E), con eventuale saldo ancora dovuto da liquidarsi unitamente alle competenze tutte di fine rapporto."
+          },
+          "transformation": "Table E states the total and each of the three installments: the installments are read. A worker hired after 31 October 2025 is owed none. An apprentice is owed the whole amount of the level: no clause reduces it. A dismissed worker takes the installments still to come with the last pay; a resignation, a death, an agreed end and the end of a fixed term do not (a fixed term ended early by a dismissal states it). 'L'intera somma' is read as all the installments, each still in proportion to the months and the hours of c. 4: read as the whole table amount whatever the service, a worker hired within the period would take more.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:18:35Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:18:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+            "effective_from": "2025-11-01"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-ipotesi-2025",
+                "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                "kind": "altro",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "published_on": "2025-10-30",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "85",
+              "section": "Art. 147 c. 4 - Tabelle retributive",
+              "quote": "Gli importi indicati verranno riproporzionati sulla base della permanenza in servizio di ciascun lavoratore nel periodo 01/01/2023 - 31/10/2025 e sulla base dell'orario di lavoro contrattuale tenuto da ciascun lavoratore nello stesso periodo."
+            },
+            "transformation": "The months of service in the 34 from January 2023 to October 2025. The text does not say what makes a month: one with 15 days of service counts whole. It names no absence, so none reduces it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:18:35Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:18:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+              "effective_from": "2025-11-01"
+            }
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-ipotesi-2025",
+                "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                "kind": "altro",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "published_on": "2025-10-30",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "85",
+              "section": "Art. 147 c. 4 - Tabelle retributive",
+              "quote": "Gli importi indicati verranno riproporzionati sulla base della permanenza in servizio di ciascun lavoratore nel periodo 01/01/2023 - 31/10/2025 e sulla base dell'orario di lavoro contrattuale tenuto da ciascun lavoratore nello stesso periodo."
+            },
+            "transformation": "In proportion to the contractual hours over the full time. The clause looks at the hours of the covered period: those of the run stand for them, so a worker whose hours changed since has the amount of the hours of today.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:18:35Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:18:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+              "effective_from": "2025-11-01"
+            }
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-ipotesi-2025",
+                "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                "kind": "altro",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "published_on": "2025-10-30",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "85",
+              "section": "Art. 147 c. 4 - Tabelle retributive",
+              "quote": "A ristoro del periodo di vacanza contrattuale, durante il quale ha prodotto i suoi effetti il CCNL scaduto il 31.12.2022 [...] nel periodo 01/01/2023 - 31/10/2025"
+            },
+            "transformation": "It pays for months of earlier years: arrears taxed apart (art. 17 c. 1 lett. b TUIR).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:18:35Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:18:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+              "effective_from": "2025-11-01"
+            }
+          }
+        }
+      }
+    ],
+    "health_funds": [
+      {
+        "code": "assistenza_contrattuale",
+        "description": "Contributo di assistenza contrattuale, Art. 6",
+        "levels": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "C4_PRIMO_IMPIEGO",
+          "D4",
+          "D3",
+          "D2",
+          "D1",
+          "C4",
+          "C3",
+          "C2",
+          "C1"
+        ],
+        "rate_base": "inps_pay",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-01",
+                "valid_until": null,
+                "value": "0.017"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-01",
+                "valid_until": null,
+                "value": "0.004"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "16, 17",
+            "section": "Art. 6 - Funzionamento strumenti contrattuali, relazioni sindacali e gestione contratto",
+            "quote": "chiunque si avvalga del presente contratto è tenuto a corrispondere un contributo di assistenza contrattuale. [...] 2. Tale contributo, da calcolare sulla retribuzione mensile lorda per 13 mensilità, è determinato, a decorrere dall’1° aprile 2008, per i lavoratori di cui ai profili professionali A), C), e D) dell'art. 18, nella misura complessiva del 2,10%, così ripartito: a) lo 0,40% a carico dei lavoratori; b) lo 0,40%, a carico dei datori di lavoro; c) l'1,30%, a carico dei datori di lavoro. Per i lavoratori di cui al profilo professionale B), nella misura complessiva dello 0,80%, così ripartito: d) per lo 0,40% a carico dei lavoratori; e) per lo 0,40% a carico dei datori di lavoro. [...] 6. La retribuzione lorda prevista al comma 2 è da intendersi quella di cui all'imponibile previdenziale, omnicomprensiva di tutti gli elementi retributivi a prescindere che essi siano continuativi o non ricorrenti, quali, a titolo di esempio, straordinari, premi, bonus, trattamento di fine rapporto, ferie, permessi."
+          },
+          "transformation": "Employer 1.70% (0.40% + 1.30%, profiles A, C and D) and worker 0.40% of the pay of each run in the INPS base (rate_base inps_pay: overtime, bonuses, ferie paid and the ratei of the 13th included). C. 6 speaks of the 'retribuzione lorda': the pay is read as it is, not raised to the INPS minimum of the month nor rounded to the euro. C. 6 names the TFR among its examples, but the TFR is not in the 'imponibile previdenziale' the same sentence takes as the measure (L. 153/1969 art. 12 c. 4 lett. a): it is left out. The worker's share is withheld and stays in the IRPEF base: no rule of art. 51 TUIR takes it out. C. 1 gives the employer's share 'natura retributiva' and prints no element for the worker of a firm that does not pay it: none is computed.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:00:13Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:00:13Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-funds-and-tasks",
+            "effective_from": "2008-04-01"
+          }
+        }
+      },
+      {
+        "code": "assistenza_contrattuale",
+        "description": "Contributo di assistenza contrattuale, Art. 6",
+        "levels": [
+          "B5",
+          "B4",
+          "B3",
+          "B2",
+          "B1"
+        ],
+        "rate_base": "inps_pay",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-01",
+                "valid_until": null,
+                "value": "0.004"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-01",
+                "valid_until": null,
+                "value": "0.004"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "16, 17",
+            "section": "Art. 6 - Funzionamento strumenti contrattuali, relazioni sindacali e gestione contratto",
+            "quote": "chiunque si avvalga del presente contratto è tenuto a corrispondere un contributo di assistenza contrattuale. [...] 2. Tale contributo, da calcolare sulla retribuzione mensile lorda per 13 mensilità, è determinato, a decorrere dall’1° aprile 2008, per i lavoratori di cui ai profili professionali A), C), e D) dell'art. 18, nella misura complessiva del 2,10%, così ripartito: a) lo 0,40% a carico dei lavoratori; b) lo 0,40%, a carico dei datori di lavoro; c) l'1,30%, a carico dei datori di lavoro. Per i lavoratori di cui al profilo professionale B), nella misura complessiva dello 0,80%, così ripartito: d) per lo 0,40% a carico dei lavoratori; e) per lo 0,40% a carico dei datori di lavoro. [...] 6. La retribuzione lorda prevista al comma 2 è da intendersi quella di cui all'imponibile previdenziale, omnicomprensiva di tutti gli elementi retributivi a prescindere che essi siano continuativi o non ricorrenti, quali, a titolo di esempio, straordinari, premi, bonus, trattamento di fine rapporto, ferie, permessi."
+          },
+          "transformation": "Employer 0.40% (profiles B) and worker 0.40% of the pay of each run in the INPS base (rate_base inps_pay: overtime, bonuses, ferie paid and the ratei of the 13th included). C. 6 speaks of the 'retribuzione lorda': the pay is read as it is, not raised to the INPS minimum of the month nor rounded to the euro. C. 6 names the TFR among its examples, but the TFR is not in the 'imponibile previdenziale' the same sentence takes as the measure (L. 153/1969 art. 12 c. 4 lett. a): it is left out. The worker's share is withheld and stays in the IRPEF base: no rule of art. 51 TUIR takes it out. C. 1 gives the employer's share 'natura retributiva' and prints no element for the worker of a firm that does not pay it: none is computed.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:00:13Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:00:13Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-funds-and-tasks",
+            "effective_from": "2008-04-01"
+          }
+        }
+      },
+      {
+        "code": "fondo_sanitario_portieri",
+        "description": "Assistenza sanitaria integrativa della Cassa Portieri, Art. 113",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2015-01-01",
+                "valid_until": "2027-02-01",
+                "value": "6.00"
+              },
+              {
+                "valid_from": "2027-02-01",
+                "valid_until": null,
+                "value": "12.00"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.10",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "70, 71",
+            "section": "Art. 113 - Assistenza sanitaria integrativa",
+            "quote": "l'assistenza sanitaria integrativa ha carattere generale, con un unico Fondo (istituito nell'ambito della Cassa Portieri con autonoma gestione) per tutti gli addetti al settore [...] un contributo a carico del datore di lavoro pari a € 6,00 mensili per tutti i lavoratori a far data dall’1.1.2015; - un ulteriore contributo a carico del datore di lavoro pari a € 6,00 mensili per tutti i lavoratori a far data dall’1.2.2027"
+          },
+          "transformation": "6.00 EUR a month from January 2015 and 12.00 (6.00 + 6.00) from February 2027, on the employer, for every worker, whole whatever the hours: no clause reduces it. The one-off of 0.50 EUR is for the staff in force on 1 January 2015. Solidarity contribution of 10% on the employer's share by law (D.L. 103/1991 art. 9-bis, converted by L. 166/1991).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:00:13Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:00:13Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-funds-and-tasks",
+            "effective_from": "2015-01-01"
+          }
+        }
+      }
+    ],
+    "task_allowances": {
+      "valid_from": "2026-01-01",
+      "tasks": [
+        {
+          "code": "cadastral_rooms",
+          "description": "Vani catastali serviti oltre i 50, ogni 10 o frazione superiore a 5 (artt. 114-115)",
+          "prices": [
+            {
+              "levels": [
+                "A3",
+                "A4"
+              ],
+              "each": "0.97"
+            },
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A5"
+              ],
+              "each": "0.88"
+            },
+            {
+              "levels": [
+                "A6",
+                "A7"
+              ],
+              "each": "0.93"
+            },
+            {
+              "levels": [
+                "A8",
+                "A9"
+              ],
+              "each": "0.96"
+            }
+          ],
+          "free": "50",
+          "step": "10"
+        },
+        {
+          "code": "lifts",
+          "description": "Ascensori o montacarichi (art. 115)",
+          "prices": [
+            {
+              "levels": [
+                "A3",
+                "A4"
+              ],
+              "each": "2.54"
+            },
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A5"
+              ],
+              "each": "2.31"
+            },
+            {
+              "levels": [
+                "A6",
+                "A7"
+              ],
+              "each": "2.43"
+            },
+            {
+              "levels": [
+                "A8",
+                "A9"
+              ],
+              "each": "2.54"
+            }
+          ]
+        },
+        {
+          "code": "stairs",
+          "description": "Scale oltre la prima (art. 115)",
+          "prices": [
+            {
+              "levels": [
+                "A3",
+                "A4"
+              ],
+              "each": "3.24"
+            },
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A5"
+              ],
+              "each": "2.94"
+            },
+            {
+              "levels": [
+                "A6",
+                "A7"
+              ],
+              "each": "3.10"
+            },
+            {
+              "levels": [
+                "A8",
+                "A9"
+              ],
+              "each": "3.24"
+            }
+          ],
+          "free": "1"
+        },
+        {
+          "code": "intercom_switchboards",
+          "description": "Citofoni con centralino interfono (art. 115)",
+          "prices": [
+            {
+              "levels": [
+                "A3",
+                "A4"
+              ],
+              "each": "2.19"
+            },
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A5"
+              ],
+              "each": "1.99"
+            },
+            {
+              "levels": [
+                "A6",
+                "A7"
+              ],
+              "each": "2.10"
+            },
+            {
+              "levels": [
+                "A8",
+                "A9"
+              ],
+              "each": "2.19"
+            }
+          ]
+        },
+        {
+          "code": "office_flats",
+          "description": "Appartamenti destinati esclusivamente a ufficio, ambulatorio, pensione (art. 115)",
+          "prices": [
+            {
+              "levels": [
+                "A3",
+                "A4"
+              ],
+              "each": "2.89"
+            },
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A5"
+              ],
+              "each": "2.63"
+            },
+            {
+              "levels": [
+                "A6",
+                "A7"
+              ],
+              "each": "2.77"
+            },
+            {
+              "levels": [
+                "A8",
+                "A9"
+              ],
+              "each": "2.89"
+            }
+          ]
+        },
+        {
+          "code": "floors_cleaned",
+          "description": "Pulizia scale, piani dal 6° compreso sommati fra tutte le scale (art. 115)",
+          "prices": [
+            {
+              "levels": [
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "each": "3.98"
+            }
+          ],
+          "free": "5",
+          "part_time_proportionable": false
+        },
+        {
+          "code": "yard_square_metres",
+          "description": "Pulizia cortili, pilotis, porticati e autorimessa oltre 300 mq, ogni 50 o frazione superiore a 25 (art. 115)",
+          "prices": [
+            {
+              "levels": [
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "each": "0.97"
+            }
+          ],
+          "step": "50",
+          "part_time_proportionable": false,
+          "above": "300"
+        },
+        {
+          "code": "green_square_metres",
+          "description": "Pulizia e innaffiamento a mano degli spazi a verde oltre 100 mq, ogni 50 o frazione superiore a 25 (art. 115)",
+          "prices": [
+            {
+              "levels": [
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "each": "0.97"
+            }
+          ],
+          "step": "50",
+          "group": "green",
+          "part_time_proportionable": false,
+          "above": "100"
+        },
+        {
+          "code": "green_square_metres_machine_watered",
+          "description": "Spazi a verde innaffiati con mezzi elettrici o meccanici, metà dell'importo (Tabelle A e A-bis, nota 3)",
+          "prices": [
+            {
+              "levels": [
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "each": "0.485"
+            }
+          ],
+          "step": "50",
+          "group": "green",
+          "part_time_proportionable": false,
+          "above": "100"
+        },
+        {
+          "code": "sums_collected",
+          "description": "Servizio di esazione, 0,50% delle somme riscosse nel mese (art. 115)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "A8",
+                "A9"
+              ],
+              "each": "0.005"
+            }
+          ],
+          "divisible": true,
+          "absence_relevant": false,
+          "part_time_proportionable": false
+        },
+        {
+          "code": "boilers_coal",
+          "description": "Conduzione delle caldaie a carbone nel periodo di accensione, due nello stesso locale +50% (art. 115)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "totals": [
+                "48.34",
+                "72.510"
+              ]
+            },
+            {
+              "levels": [
+                "A8",
+                "A9"
+              ],
+              "totals": [
+                "48.29",
+                "72.435"
+              ]
+            }
+          ],
+          "maximum": "2",
+          "group": "boiler",
+          "extra_months": false,
+          "part_time_proportionable": false
+        },
+        {
+          "code": "boilers_gas_oil",
+          "description": "Conduzione degli impianti a gasolio nel periodo di accensione, due nello stesso locale +50% (art. 115)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "totals": [
+                "30.64",
+                "45.960"
+              ]
+            },
+            {
+              "levels": [
+                "A8",
+                "A9"
+              ],
+              "totals": [
+                "30.61",
+                "45.915"
+              ]
+            }
+          ],
+          "maximum": "2",
+          "group": "boiler",
+          "extra_months": false,
+          "part_time_proportionable": false
+        },
+        {
+          "code": "boilers_gas",
+          "description": "Conduzione degli impianti a gas nel periodo di accensione, due nello stesso locale +50% (art. 115)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "totals": [
+                "17.55",
+                "26.325"
+              ]
+            },
+            {
+              "levels": [
+                "A8",
+                "A9"
+              ],
+              "totals": [
+                "17.53",
+                "26.295"
+              ]
+            }
+          ],
+          "maximum": "2",
+          "group": "boiler",
+          "extra_months": false,
+          "part_time_proportionable": false
+        },
+        {
+          "code": "boilers_hot_water",
+          "description": "Caldaie per la sola acqua calda, a riscaldamento spento (art. 115, nota 5)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A8",
+                "A9"
+              ],
+              "totals": [
+                "14.15"
+              ]
+            }
+          ],
+          "group": "boiler",
+          "extra_months": false
+        },
+        {
+          "code": "registered_mail_homes",
+          "description": "Ritiro raccomandate, unità di un immobile prevalentemente abitativo (artt. 20 c. 4 lett. o, 21)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "A8",
+                "A9",
+                "B5",
+                "D3"
+              ],
+              "each": "0.63"
+            }
+          ],
+          "group": "mail",
+          "part_time_proportionable": false
+        },
+        {
+          "code": "registered_mail_offices",
+          "description": "Ritiro raccomandate, unità di un immobile prevalentemente non abitativo (artt. 20 c. 4 lett. o, 21)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "A8",
+                "A9",
+                "B5",
+                "D3"
+              ],
+              "each": "0.88"
+            }
+          ],
+          "group": "mail",
+          "part_time_proportionable": false
+        },
+        {
+          "code": "mail_and_parcels_homes",
+          "description": "Ritiro raccomandate e pacchi, unità di un immobile prevalentemente abitativo (artt. 20 c. 4 lett. o, 21)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "A8",
+                "A9",
+                "B5",
+                "D3"
+              ],
+              "each": "1.10"
+            }
+          ],
+          "group": "mail",
+          "part_time_proportionable": false
+        },
+        {
+          "code": "mail_and_parcels_offices",
+          "description": "Ritiro raccomandate e pacchi, unità di un immobile prevalentemente non abitativo (artt. 20 c. 4 lett. o, 21)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "A8",
+                "A9",
+                "B5",
+                "D3"
+              ],
+              "each": "1.40"
+            }
+          ],
+          "group": "mail",
+          "part_time_proportionable": false
+        },
+        {
+          "code": "lifts_rescue",
+          "description": "Intervento di emergenza sugli ascensori (art. 20 c. 4 lett. l)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A8",
+                "A9"
+              ],
+              "totals": [
+                "3.13",
+                "4.38",
+                "5.64",
+                "6.89",
+                "8.14"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "gate_opening",
+          "description": "Apertura del portone fuori orario (art. 43 c. 7)",
+          "prices": [
+            {
+              "levels": [
+                "A2",
+                "A4",
+                "A7",
+                "A9"
+              ],
+              "each": "6.26"
+            }
+          ],
+          "maximum": "1"
+        },
+        {
+          "code": "gate_closing",
+          "description": "Chiusura del portone fuori orario (art. 43 c. 7)",
+          "prices": [
+            {
+              "levels": [
+                "A2",
+                "A4",
+                "A7",
+                "A9"
+              ],
+              "each": "6.26"
+            }
+          ],
+          "maximum": "1"
+        },
+        {
+          "code": "on_call",
+          "description": "Reperibilità (art. 46)",
+          "prices": [
+            {
+              "levels": [
+                "A2",
+                "A4",
+                "A7",
+                "A9"
+              ],
+              "each": "12.52"
+            }
+          ],
+          "maximum": "1",
+          "full_time_default": true
+        },
+        {
+          "code": "entrances",
+          "description": "Stabile con più ingressi (art. 23)",
+          "prices": [
+            {
+              "levels": [
+                "A3",
+                "A4"
+              ],
+              "each": "26.76",
+              "totals": [
+                "0",
+                "53.53"
+              ]
+            },
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A5"
+              ],
+              "each": "24.09",
+              "totals": [
+                "0",
+                "48.19"
+              ]
+            },
+            {
+              "levels": [
+                "A6",
+                "A7"
+              ],
+              "each": "25.52",
+              "totals": [
+                "0",
+                "51.04"
+              ]
+            },
+            {
+              "levels": [
+                "A8",
+                "A9"
+              ],
+              "each": "26.95",
+              "totals": [
+                "0",
+                "53.90"
+              ]
+            }
+          ],
+          "maximum": "6"
+        },
+        {
+          "code": "flats_with_keys",
+          "description": "Ritiro e consegna delle chiavi degli appartamenti destinati a locazione (artt. 20 c. 4 lett. m, 21 c. 9)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "A8",
+                "A9",
+                "D3"
+              ],
+              "each": "15.00"
+            }
+          ]
+        },
+        {
+          "code": "waste_bags",
+          "description": "Rifiuti, confezionamento sacchi e bidoni, per unità immobiliare che ne produce (art. 118)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "A8",
+                "A9",
+                "B1",
+                "B2",
+                "B3",
+                "B4",
+                "B5",
+                "D3"
+              ],
+              "each": "0.50"
+            }
+          ],
+          "part_time_proportionable": false
+        },
+        {
+          "code": "waste_bins_washed",
+          "description": "Rifiuti, lavatura bidoni, per unità immobiliare che ne produce (art. 118)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "A8",
+                "A9",
+                "B1",
+                "B2",
+                "B3",
+                "B4",
+                "B5",
+                "D3"
+              ],
+              "each": "0.50"
+            }
+          ],
+          "part_time_proportionable": false
+        },
+        {
+          "code": "waste_moved_nearby",
+          "description": "Rifiuti, movimentazione entro 50 metri, per unità immobiliare che ne produce (art. 118)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "A8",
+                "A9",
+                "B1",
+                "B2",
+                "B3",
+                "B4",
+                "B5",
+                "D3"
+              ],
+              "each": "1.00"
+            }
+          ],
+          "group": "waste_moved",
+          "part_time_proportionable": false
+        },
+        {
+          "code": "waste_moved_to_island",
+          "description": "Rifiuti, movimentazione fino alle isole di raccolta, per unità immobiliare che ne produce (art. 118)",
+          "prices": [
+            {
+              "levels": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "A8",
+                "A9",
+                "B1",
+                "B2",
+                "B3",
+                "B4",
+                "B5",
+                "D3"
+              ],
+              "each": "1.50"
+            }
+          ],
+          "group": "waste_moved",
+          "part_time_proportionable": false
+        },
+        {
+          "code": "commercial_building",
+          "description": "Vigilanza in stabili a prevalente utilizzo commerciale (art. 115 c. 2)",
+          "prices": [
+            {
+              "levels": [
+                "D1"
+              ],
+              "each": "58.64"
+            }
+          ],
+          "maximum": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "portieri-ipotesi-2025",
+            "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+            "kind": "altro",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "published_on": "2025-10-30",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          "page": "2-9, 12, 13, 71-74",
+          "section": "Artt. 114, 115, 118 e 121; Tabelle A, A-bis, A-ter, A-quater e D",
+          "quote": "Ai lavoratori con profilo professionale A), per ogni altra prestazione eccedente i limiti indicati al precedente art. 114, nonché riferita alle mansioni tipiche del portiere, così come indicate all'art. 20, competono al portiere le indennità nelle misure previste ed indicate alle tabelle da A ad A-quater"
+        },
+        "transformation": "The amounts are those of the tables, the same for 2026, 2027 and 2028, read on the page images; a level the table leaves empty has no price. Two boilers of one room in use pay 1.5 times the amount (notes 4), the green watered by a machine half (notes 3), each entrance beyond the second its own amount up to six (art. 23 c. 1). READINGS. Yards and green: 'per superfici superiori a mq. 300, ogni 50 mq.' makes 300 and 100 the size from which the allowance is owed, on the whole area; where the tables pay the excess alone they say 'oltre' (rooms, stairs, entrances) or 'a partire dal' (floors), and art. 114 puts no yard in the salary. Counting the excess alone, a yard of 400 square metres would pay 1.94 in place of 7.76. The reading makes a jump at the size: 300 square metres pay nothing, 301 pay 5.82. Boilers: notes 4 give the 50% for two in the same room and no text speaks of two heating boilers in different rooms. Part time (art. 121): the tasks it lists are paid whole, and the waste too, a 'minimum' on the 'effective number' of units (art. 118); reduced by the hours, 20 units of bags at half time would pay 5.00 in place of 10.00. The others are reduced. 13th (arts. 119 c. 1 lett. c, 130): the continuous allowances are in it, the collection too, an amount that varies for a task that does not: 0.50% of the sums stated on the run of the 13th, against nothing if left out; the boilers are not, limited to the season. On call (art. 46 c. 1): compulsory in the full-time contract, so a full-time porter with lodging is paid 12.52 unless the caller states 0. The table prints no mail amount for B5, to whom art. 21 c. 4 gives the same service: the amounts of the porters, the same as D3's, are paid.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T04:09:02Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:09:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-funds-and-tasks",
+          "effective_from": "2026-01-01"
+        }
       }
     }
   },
@@ -5135,7 +6380,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "7eab8a0a4a759bfd7abfab70a29366b7d60da2b3ea1ba4f36937e0998d2c3f70",
+    "source_hash": "ef73505521e2029812cb5854304fd14d57e0b07cac7dd980f9234d60f6d7c4e8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5637,7 +6882,11 @@
         "ALLOGGIO_PROVA",
         "ALLOGGIO_SOSTITUTO_VANO",
         "ENERGIA_SOSTITUTIVA",
-        "RIMBORSO_RISCALDAMENTO_AUTONOMO"
+        "RIMBORSO_RISCALDAMENTO_AUTONOMO",
+        "boilers_coal",
+        "boilers_gas_oil",
+        "boilers_gas",
+        "boilers_hot_water"
       ]
     },
     "absence_rules": {
@@ -5690,28 +6939,220 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "0",
-      "full_pay_integration_rate": "0.6",
+      "carenza_integration_rate": "0.65",
+      "full_pay_integration_rate": "0.75",
+      "day_bands": [
+        {
+          "day_from": 4,
+          "day_until": 21,
+          "integration_rate": "0.65"
+        },
+        {
+          "day_from": 21,
+          "integration_rate": "0.75"
+        }
+      ],
+      "entitlement": {
+        "service_months": 3,
+        "short_unpaid_days": 2
+      },
+      "carenza_min_days": 8,
+      "comporto_calendar_year": true,
       "max_duration_days": 180,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-portieri-custodi-2025",
-            "title": "CCNL Portieri e Custodi (Confedilizia) 2025",
-            "kind": "tabella_retributiva",
-            "url": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/"
+            "document_id": "portieri-ipotesi-2025",
+            "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+            "kind": "altro",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "published_on": "2025-10-30",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
           },
-          "section": "Art. malattia — carenza 2 giorni (0%); gg3-20: 60%, gg21-60: 68%, gg61-180: 73%"
+          "page": "67-69",
+          "section": "Art. 106 cc. 1, 3 e 5 - Indennità economiche; art. 105 c. 7; art. 107; art. 108 c. 1",
+          "quote": "Durante il periodo di malattia, il datore di lavoro corrisponderà al lavoratore interessato una indennità giornaliera (con esclusione della giornata di riposo settimanale), nelle seguenti misure: a) fino al 20° giorno: una indennità pari al 65% della retribuzione media globale lorda giornaliera [...] con un minimo di € 28,00. In caso di malattia di durata continuativa non superiore ai 14 giorni l'indennità giornaliera di cui sopra decorrerà dal 3° giorno di malattia. [...] Per gli eventi morbosi contratti successivamente all'1/1/2022, il periodo di carenza sarà indennizzato per le malattie di durata superiore a 8 giorni. I primi tre giorni di malattia sono comunque compresi, e quindi computati, nel limite dei 180 giorni [...], ancorché restino esclusi dalla indennità. b) dal 21° giorno di malattia, compreso, in poi: un'indennità pari al 75% [...] con un minimo di € 31,00. [...] 5. Per i lavoratori di nuova assunzione, il diritto alla corresponsione dell'indennità giornaliera prevista dal presente articolo decorre dal 1° giorno successivo al terzo mese dell'assunzione."
         },
+        "transformation": "Profiles A, C and D, whom INPS does not cover (art. 108 c. 1): the employer pays the whole indemnity on the gross daily pay of art. 107 (the month without the extra months, by the divisor of the absences). Days 1 and 2 are unpaid in an illness of up to 8 days and paid from 9 on. Day 3 is paid in both: 'decorrerà dal 3° giorno' and 'i primi tre giorni [...] restino esclusi' disagree, and the reading more favourable to the worker is taken; the other pays one day less (A3: 34.48). Nothing is owed before the day after the third month from the hire, and an illness under way is paid from that day. The minimums of 28 and 31 euro a day are of an indemnity measured on the gross pay, so gross, and go down with a part time (c. 2): no table of the agreement reaches them (the lowest, A1, pays 31.01 at 65% and 35.78 at 75%, an apprentice of D1 at 80% 28.80). An apprentice, whom INPS insures (L. 296/2006 art. 1 c. 773), has the indemnity of INPS and from the employer the rest up to these rates: art. 108 c. 1 gives the lack of cover as the reason of art. 106 and says nothing of the apprentices (arts. 35-36 neither), so the reading better for the worker is taken. The refund the employer asks of the Cassa Portieri (c. 8, on a regulation of art. 11 not held) is not a fact of the payslip.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-10-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T03:18:35Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T03:18:35Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+          "effective_from": "2025-11-01"
+        }
+      }
+    },
+    "sickness_rules_by_level": {
+      "B1": {
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "comporto_calendar_year": true,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "67-69",
+            "section": "Art. 108 c. 2 - Campo di applicazione; art. 105 c. 7",
+            "quote": "2. La stessa normativa non si applica ai lavoratori con profili professionali B), dell'art. 18, in quanto essi già fruiscono dell'indennità economica di malattia da parte dell'Istituto competente per legge."
+          },
+          "transformation": "Profiles B have the INPS indemnity alone (50% from day 4 to day 20, 66.66% from day 21), advanced by the employer: the agreement adds nothing and leaves the three waiting days unpaid. The post is kept for the 180 days of art. 105 c. 7, which names every worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:18:35Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:18:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+            "effective_from": "2025-11-01"
+          }
         }
       },
-      "comporto_calendar_year": true
+      "B2": {
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "comporto_calendar_year": true,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "67-69",
+            "section": "Art. 108 c. 2 - Campo di applicazione; art. 105 c. 7",
+            "quote": "2. La stessa normativa non si applica ai lavoratori con profili professionali B), dell'art. 18, in quanto essi già fruiscono dell'indennità economica di malattia da parte dell'Istituto competente per legge."
+          },
+          "transformation": "Profiles B have the INPS indemnity alone (50% from day 4 to day 20, 66.66% from day 21), advanced by the employer: the agreement adds nothing and leaves the three waiting days unpaid. The post is kept for the 180 days of art. 105 c. 7, which names every worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:18:35Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:18:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+            "effective_from": "2025-11-01"
+          }
+        }
+      },
+      "B3": {
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "comporto_calendar_year": true,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "67-69",
+            "section": "Art. 108 c. 2 - Campo di applicazione; art. 105 c. 7",
+            "quote": "2. La stessa normativa non si applica ai lavoratori con profili professionali B), dell'art. 18, in quanto essi già fruiscono dell'indennità economica di malattia da parte dell'Istituto competente per legge."
+          },
+          "transformation": "Profiles B have the INPS indemnity alone (50% from day 4 to day 20, 66.66% from day 21), advanced by the employer: the agreement adds nothing and leaves the three waiting days unpaid. The post is kept for the 180 days of art. 105 c. 7, which names every worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:18:35Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:18:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+            "effective_from": "2025-11-01"
+          }
+        }
+      },
+      "B4": {
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "comporto_calendar_year": true,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "67-69",
+            "section": "Art. 108 c. 2 - Campo di applicazione; art. 105 c. 7",
+            "quote": "2. La stessa normativa non si applica ai lavoratori con profili professionali B), dell'art. 18, in quanto essi già fruiscono dell'indennità economica di malattia da parte dell'Istituto competente per legge."
+          },
+          "transformation": "Profiles B have the INPS indemnity alone (50% from day 4 to day 20, 66.66% from day 21), advanced by the employer: the agreement adds nothing and leaves the three waiting days unpaid. The post is kept for the 180 days of art. 105 c. 7, which names every worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:18:35Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:18:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+            "effective_from": "2025-11-01"
+          }
+        }
+      },
+      "B5": {
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "comporto_calendar_year": true,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "67-69",
+            "section": "Art. 108 c. 2 - Campo di applicazione; art. 105 c. 7",
+            "quote": "2. La stessa normativa non si applica ai lavoratori con profili professionali B), dell'art. 18, in quanto essi già fruiscono dell'indennità economica di malattia da parte dell'Istituto competente per legge."
+          },
+          "transformation": "Profiles B have the INPS indemnity alone (50% from day 4 to day 20, 66.66% from day 21), advanced by the employer: the agreement adds nothing and leaves the three waiting days unpaid. The post is kept for the 180 days of art. 105 c. 7, which names every worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:18:35Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:18:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+            "effective_from": "2025-11-01"
+          }
+        }
+      }
     },
     "parental_hourly": {
       "provenance": {
@@ -6466,6 +7907,61 @@
           "RISCALDAMENTO_SOSTITUTIVA: It stays in a month wholly without pay (owed_without_pay): a porter on unpaid leave may still live in the unheated lodging. The clause on the lodging in an unpaid leave has not been read (the document is a scan); if the lodging is not kept, that month pays none of the 33.96.",
           "ALLOGGIO_PROVA: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 123.31. The document is a scan: its clause on unpaid leave was not looked for.",
           "ALLOGGIO_SOSTITUTO_VANO: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 11.50 a room. The energy the employer states for the same substitute (Employment.service_lodging.energy_substitute) follows the rooms. The document is a scan: its clause on unpaid leave was not looked for."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 104-108, 110 and 147 and Table E of the agreement of 30 October 2025, on the page images of pp. 13 and 67 and the OCR of the others; INPS circ. 194/2014 allegato 1, Tabella 7.20.",
+        "independence": "same_process",
+        "checked": [
+          "meta.insured_groups",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_level",
+          "parameters.una_tantum"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2014/12/Circolare_3410/Allegati/1456_Circolare-numero-194-del-30-12-2014_Allegato-n-1.pdf",
+            "sha256": "f89b56c2036cb85a4a4b8e8cc9df92aec7696f069543088f3f600e0b81722184"
+          }
+        ],
+        "findings": [
+          "INPS: the file paid every worker the rates of the cleaners. A porter (A, D1) pays 8.84% instead of 9.19% and the employer 0.35 and 2.44 points less; for the office staff (C, D2, D3, D4) the employer owes no 2.44 of sickness. The porters' 32.30% rests on the INPS table of 2014: no later one of the CSC was found.",
+          "Sickness: 65% to day 20 and 75% from day 21, the first two days paid from an illness of 9 days, nothing in the first three months; the file had 60% and no waiting day. Profiles B have the INPS indemnity alone.",
+          "One-off: the installments of June 2026 and June 2027 were missing. Table E read on the page image: 16 rows, each installment a third of its total to the cent."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-portieri-fabbricati-confedilizia-funds-and-tasks",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 6, 11, 20, 21, 23, 43, 46, 113 to 121, 130 and Tables A to A-quater and D of the ipotesi of 30 October 2025 (pp. 2-9, 12, 13, 16, 17, 25-30, 41-43, 70-74, 78), read on the page images.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "The assistance contribution of art. 6 was missing: 0.40% of the worker, 1.70% of the employer (0.40% for profiles B).",
+          "The health fund of art. 113 was missing: 6.00 EUR a month of the employer, 12.00 from February 2027.",
+          "The allowances of the tasks on the building (arts. 20, 21, 23, 43, 46, 115 and 118, 29 of them) were left to Employment.individual_elements: they are data now, paid on the units the caller states; the on-call duty is paid to a full-time porter with lodging unless stated as 0."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "parameters.task_allowances",
+          "work_rules.time_supplements.hourly_base_excluded"
         ]
       }
     ]

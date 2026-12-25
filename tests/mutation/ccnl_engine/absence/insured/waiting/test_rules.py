@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -10,7 +11,11 @@ from pydantic import ValidationError
 
 from ccnl_engine.absence.insured.injury_models import InjuryRules
 from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.insured.waiting.rules import on_injury_base, waiting_pay
+from ccnl_engine.absence.insured.waiting.rules import (
+    on_injury_base,
+    waiting_days_off,
+    waiting_pay,
+)
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
@@ -154,3 +159,84 @@ def test_one_rule_for_the_waiting_days() -> None:
     """A flat rate and the shares by day exclude each other."""
     with pytest.raises(ValidationError, match="not both"):
         _rules(carenza_rate="1", waiting_shares=("1",))
+
+
+def _three_days() -> MonthPay:
+    """Return :func:`_pay` with the days off of a week from Monday to Wednesday.
+
+    Returns:
+        The pay of the month.
+    """
+    pay = _pay()
+    off = frozenset({3, 4, 5, 6})
+    return replace(pay, quota=replace(pay.quota, days_off=off))
+
+
+_THURSDAY = date(2026, 3, 12)
+
+
+@pytest.mark.parametrize(
+    ("rules", "holidays", "off"),
+    [
+        pytest.param(None, (), {_THURSDAY}, id="law"),
+        pytest.param(_rules(carenza_rate="0.80"), (), {_THURSDAY}, id="reduced"),
+        pytest.param(_rules(carenza_rate="1"), (), set(), id="whole"),
+        pytest.param(None, (_THURSDAY,), set(), id="holiday"),
+        pytest.param(
+            _rules(waiting_shares=("0.90", "0.90", "1")), (), set(), id="last-whole"
+        ),
+        pytest.param(
+            _rules(waiting_shares=("1", "1", "0.90")),
+            (),
+            {_THURSDAY},
+            id="last-reduced",
+        ),
+    ],
+)
+def test_a_day_off_paid_less_than_whole_is_left_out(
+    rules: InjuryRules | None, holidays: tuple[date, ...], off: set[date]
+) -> None:
+    """Hurt on Monday 9 March: of the three days after it Thursday is off."""
+    pay = _three_days()
+    days = waiting_days_off(rules, _LAW, pay, _INJURED, _SPAN, frozenset(holidays))
+    assert days == off
+
+
+def test_no_day_is_off_without_a_week_of_some_days() -> None:
+    """The quota of every other worker has no day off."""
+    assert not waiting_days_off(None, _LAW, _pay(), _INJURED, _SPAN, frozenset())
+
+
+def test_the_days_left_out_are_not_paid() -> None:
+    """Two days of the three, 100 each: 60% of them, or 100 and 90 by the day."""
+    off, pay = frozenset({_THURSDAY}), _three_days()
+    shares = _rules(waiting_shares=("1", "0.90", "0.80"))
+    assert waiting_pay(None, _LAW, pay, _INJURED, _SPAN, off) == Decimal(120)
+    assert waiting_pay(shares, _LAW, pay, _INJURED, _SPAN, off) == Decimal(190)
+
+
+@pytest.mark.parametrize(
+    ("last", "off", "units"),
+    [
+        pytest.param(12, (12,), 2, id="days"),
+        pytest.param(15, (14, 15), 4, id="weekend-no-unit"),
+        pytest.param(31, (12, 13), 20, id="whole-month"),
+    ],
+)
+def test_the_units_of_a_span_leave_the_days_out(
+    last: int, off: tuple[int, ...], units: int
+) -> None:
+    """March 2026 over 22; a whole month is 22 less its two days off."""
+    first = date(2026, 3, 1) if last == 31 else date(2026, 3, 10)
+    days = frozenset(date(2026, 3, d) for d in off)
+    taken = _pay().deducted(first, date(2026, 3, last), days)
+    assert taken == (Decimal(units), Decimal(100 * units))
+
+
+def test_the_hours_of_a_day_left_out() -> None:
+    """By the hour, eight of a day: two days of three are sixteen."""
+    pay = replace(
+        _pay(), quota=DailyQuota(DailyDivisorMethod.BY_HOURLY, Decimal(176), Decimal(8))
+    )
+    units, _ = pay.deducted(*_SPAN, frozenset({_THURSDAY}))
+    assert units == Decimal(16)

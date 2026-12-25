@@ -203,7 +203,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-C2-1831.56]",
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-D2-1500.18]"
       ],
-      "remediation": "The reduction stays the sum the article prints, never raised with the renewals; one published table scales it. Recheck the linked tests against art. 240 (2016 text, PDF p. 202) when the text changes"
+      "remediation": "The reduction stays the sum the article prints, never raised with the renewals; one published table scales it. Recheck the linked tests against art. 240 (2016 text, PDF p. 202) when the text changes Art. 240 names a clause of the CCNL of 1999 that is not in our texts, and the sums are those of art. 270: if it set none, every pay of the level would be higher by them (C2 3.36 a month, 1,671.59 in place of 1,668.23 in March 2026)."
     },
     {
       "id": "base_salary_entertainment",
@@ -225,7 +225,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-C2-1831.56]",
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-D2-1500.18]"
       ],
-      "remediation": "The special part prints a table of its own with the night in it. The renewal and its circular do not reprint it: the engine adds the increases of the general table, our reading, which a published table of May 2026 confirms at four levels. Recheck at the next renewal"
+      "remediation": "The special part prints a table of its own with the night in it. The renewal and its circular do not reprint it: the engine adds the increases of the general table, our reading, which a published table of May 2026 confirms at four levels. Recheck at the next renewal At C2 in March 2026: 1,796.56, against 1,708.56 with the increases of 2024 alone."
     },
     {
       "id": "base_salary_general_levels",
@@ -410,7 +410,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_an_employer_that_omits_a_fund_pays_the_worker[funds0-expected0]",
-        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_an_employer_that_omits_a_fund_pays_the_worker[funds1-expected1]"
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_an_employer_that_omits_a_fund_pays_the_worker[funds1-expected1]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[industria-turistica-federturismo-ebit-10.03]"
       ],
       "remediation": "Recheck the linked tests against art. 111 (2024 text, PDF p. 26) when the text changes"
     },
@@ -1052,9 +1053,13 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_an_employer_that_omits_a_fund_pays_the_worker[funds0-expected0]",
-        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_an_employer_that_omits_a_fund_pays_the_worker[funds1-expected1]"
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_an_employer_that_omits_a_fund_pays_the_worker[funds1-expected1]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[industria-turistica-federturismo-fontur-10-132.55]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[industria-turistica-federturismo-fontur-16.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[industria-turistica-federturismo-fontur-4.00-12.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[industria-turistica-federturismo-fontur-16.00-8.00]"
       ],
-      "remediation": "Recheck the linked tests against art. 111 (2024 text, PDF p. 26) when the text changes"
+      "remediation": "Recheck the linked tests against art. 111 (2024 text, PDF p. 26) when the text changes. DECLARED READING: by the hours of a part-timer, the clause saying nothing (D.Lgs. 81/2015 art. 7 c. 2)."
     },
     {
       "id": "healthcare_fund_quadri",
@@ -2329,7 +2334,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_thirteenth_is_whole_and_the_fourteenth_at_seventy"
       ],
-      "remediation": "Recheck the linked tests against art. 284 (2016 text, PDF p. 230) when the text changes"
+      "remediation": "Recheck the linked tests against art. 284 (2016 text, PDF p. 230) when the text changes The institutes are on the whole table pay: without the contingenza art. 271 denies (524.64 at C2) the 13th and each ferie day (1/26) would fall, the 13th from 1,671.59 to 1,146.95 and the day from 64.29 to 44.11 in March 2026."
     },
     {
       "id": "service_percentage_night_clubs_16_18",
@@ -2563,6 +2568,32 @@
         "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_every_working_day_of_an_absence_is_a_quota"
       ],
       "remediation": "An unpaid leave the worker asks for: stated as an unpaid absence. Recheck the linked tests against art. 127 (2016 text, PDF p. 130) when the text changes"
+    },
+    {
+      "id": "sickness_waiting_days_vertical",
+      "institute": "sickness",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 183"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-pubblici-esercizi-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-pubblici-esercizi-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-pubblici-esercizi-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-pubblici-esercizi-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-pubblici-esercizi-whole-week]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[industria-turistica-federturismo-whole-week]"
+      ],
+      "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
     },
     {
       "id": "sunday_holiday_sunday_rest_other_day",
@@ -2987,7 +3018,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_the_sum_follows_the_months_of_the_second_half_of_2024[hired2-0]",
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_a_part_timer_has_the_share_of_the_hours"
       ],
-      "remediation": "Recheck the linked tests against the una tantum clause (2024 text, PDF p. 38) when the text changes"
+      "remediation": "Recheck the linked tests against the una tantum clause (2024 text, PDF p. 38) when the text changes The days in service are counted: with the days worked a hire of 14 October 2024 has 150.00 in place of 225.00."
     },
     {
       "id": "una_tantum_left_before_payment",
@@ -3023,7 +3054,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_each_comparto_pays_its_tranches[imprese_viaggi_turismo-months3]",
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_each_comparto_pays_its_tranches[agenzie_viaggio_minori-months4]"
       ],
-      "remediation": "Recheck the linked tests against the una tantum clause (2024 text, PDF p. 38) when the text changes"
+      "remediation": "Recheck the linked tests against the una tantum clause (2024 text, PDF p. 38) when the text changes The days in service are counted: with the days worked a hire of 14 October 2024 has 106.67 in place of 160.00."
     },
     {
       "id": "union_dues_voluntary",
@@ -3265,6 +3296,28 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "An insurance the employer takes out for the clerks INAIL does not cover (also arts. 213 and 348): a policy, not an item of pay; the capital falls due on death or invalidity alone"
+    },
+    {
+      "id": "workplace_injury_waiting_days_vertical",
+      "institute": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 124"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[industria-turistica-federturismo-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[industria-turistica-federturismo-travel-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[industria-turistica-federturismo-travel-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[industria-turistica-federturismo-travel-wednesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[industria-turistica-federturismo-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[industria-turistica-federturismo-wednesday]"
+      ],
+      "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     }
   ]
 }

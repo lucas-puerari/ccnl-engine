@@ -17,7 +17,7 @@ from ccnl_engine.absence.insured.handlers import _span
 from ccnl_engine.absence.insured.hours.rules import hours_pay
 from ccnl_engine.absence.insured.issue.rules import no_quota
 from ccnl_engine.absence.insured.public.rules import PublicPay
-from ccnl_engine.absence.insured.public.services import post_public_leave
+from ccnl_engine.absence.insured.public.services import post_public_leave, unpriced
 from ccnl_engine.absence.insured.rest.handlers import RESTS, RESTS_UNDERIVED
 from ccnl_engine.decision.models import CalculationIssue
 
@@ -39,24 +39,29 @@ def handle_public_rest(
     """Pay the hours of rest in the month as hours of work.
 
     Returns:
-        The effect of the rests; no item where the hourly pay cannot be derived,
-        which hours paid whole do not need.
+        The effect of the rests; no item and a notice where the hourly pay
+        cannot be derived, which hours paid whole do not need.
     """
     span = _span(event, terms, RESTS)
     if terms.pay is None:
         return no_quota(RESTS)
     hours = event.hours_within(*span)
     pay = hours_pay(event.hours, span, ctx.hourly, RESTS, RESTS_UNDERIVED, whole=True)
+    issues: list[CalculationIssue] = []
+    no_price = Decimal(0)
     if isinstance(pay, CalculationIssue):
-        pay = Decimal(0)
+        issues = unpriced(pay, Decimal(1), hours)
+        no_price, pay = hours, Decimal(0)
     days = Decimal(sum(span[0] <= item.day <= span[1] for item in event.hours))
     source = terms.rates.nursing_rest.provenance.location
-    return post_public_leave(
+    effect = post_public_leave(
         RESTS,
-        PublicPay(hours, pay, pay, days),
+        PublicPay(hours, pay, pay, days, unpriced=no_price, unpriced_whole=True),
         span,
         source,
         terms,
         ctx,
         path="insured_absence",
     )
+    effect.issues += issues
+    return effect

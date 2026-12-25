@@ -5,6 +5,18 @@ cui al gruppo 4) dell'art. 11: 4 settimane + 3 giorni [...] - lavoratori di
 cui gruppi 1), 2) e 3) dell'art. 11; 5 settimane; C. oltre i 18 anni: -
 lavoratori di cui al gruppo 4) dell'art. 11: 5 settimane".  A week is five
 working days (p. 150); group 4 are the operai.
+
+Renewal of 26 July 2016 (p. 8): "a far data dal 01/01/2017 ciascuna fascia di
+anzianità agli effetti della suddetta maturazione viene incrementata di mesi 12":
+11 years, 132 months, and 19 years, 228 months.
+
+The end of the employment.  "La giornata è pari ad un quinto dell'orario medio
+settimanale" (p. 150), 7.5 of the 37.5 hours, and an hour is the monthly pay over
+175: at level D, 2,267.00 x 7.5 / 175 = 97.1571 a day.  Ten days left, and a
+twelfth of twenty more, 1.6667, for a month of more than 15 days:
+
+- end on 15 September: 10 x 97.1571 = 971.57;
+- end on 16 September: 11.6667 x 97.1571 = 1,133.50.
 """
 
 from __future__ import annotations
@@ -16,6 +28,9 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import WorkerCategory
+from ccnl_engine.leave.balance.models import LeaveBalance
+from ccnl_engine.leave.types import LeaveBucket
+from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 
@@ -24,7 +39,7 @@ _DAY = date(2026, 3, 1)
 
 @pytest.mark.parametrize(
     ("months", "operai", "others"),
-    [(0, 20, 20), (119, 20, 20), (120, 23, 25), (215, 23, 25), (216, 25, 25)],
+    [(0, 20, 20), (131, 20, 20), (132, 23, 25), (227, 23, 25), (228, 25, 25)],
 )
 def test_the_ferie_by_group_and_seniority(
     months: int, operai: int, others: int
@@ -39,3 +54,21 @@ def test_the_ferie_by_group_and_seniority(
         operaio.annual_days(months, _DAY),
         work.leave_rules.annual_days(months, _DAY),
     ) == (Decimal(operai), Decimal(others))
+
+
+@pytest.mark.parametrize(
+    ("ended", "due"), [(15, "971.57"), (16, "1133.50")], ids=["15-days", "16-days"]
+)
+def test_the_ferie_left_are_paid_at_the_end(ended: int, due: str) -> None:
+    """A day is 7.5 hours; a month of more than 15 days matures a twelfth."""
+    left = LeaveBalance(LeaveBucket.FERIE, 2026, Decimal(120), Decimal(0))
+    month = run(
+        9,
+        ccnl="chimica-affini-pmi-unionchimica",
+        level="D",
+        hired=date(2025, 1, 1),
+        ended=date(2026, 9, ended),
+        leave=(left,),
+    )
+
+    assert paid(month, "leave_ferie_2026-09-regular") == Decimal(due)

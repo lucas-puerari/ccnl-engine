@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.collection.validators import frozenset_of, items_of_type, tuple_of
+from ccnl_engine.collection.validators import frozenset_of
 from ccnl_engine.compensation.individual.inputs import (
     IndividualElement,
     check_individual_elements,
@@ -18,11 +18,9 @@ from ccnl_engine.contribution.exemption.inputs import (
     MothersExemption,
 )
 from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.category.models import (
-    WorkerCategory,
-    stated_category,
-)
+from ccnl_engine.employment.category.models import WorkerCategory, stated_category
 from ccnl_engine.employment.contract.types import Contract, Permanent, _role
+from ccnl_engine.employment.entrusted.inputs import EntrustedWork
 from ccnl_engine.employment.fact.inputs import (
     FEATURE,
     PublicEndOfService,
@@ -34,20 +32,13 @@ from ccnl_engine.employment.fact.inputs import (
 from ccnl_engine.employment.field_specs import employment_fields
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.employment.level_start import check_level_start
-from ccnl_engine.employment.lodging.inputs import ServiceLodging
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.employment.rest_day.inputs import Weekday, check_rest_day
 from ccnl_engine.employment.rota.inputs import Rota, check_rota
 from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 from ccnl_engine.employment.week_days.inputs import check_week_days
-from ccnl_engine.pension_fund.inputs import (
-    NoPensionFund,
-    PensionFundEnrolment,
-)
-from ccnl_engine.personal_withholding.inputs import (
-    PersonalWithholding,
-    check_personal_withholdings,
-)
+from ccnl_engine.employment.withheld.inputs import WithheldSums
+from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
 from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
 from ccnl_engine.regime.models import EmploymentSector
 from ccnl_engine.seniority.inputs import SeniorityFact
@@ -60,7 +51,6 @@ from ccnl_engine.validators import (
     require_instances,
     require_str,
 )
-from ccnl_engine.withholding.assistance.inputs import Form730Settlement
 
 __all__ = ["Apprentice", "Contract", "Employment", "FixedTerm", "Permanent"]
 
@@ -70,11 +60,15 @@ _CODE_SETS = ("roles", "fund_opt_ins", "funds_joined_before", "funds_paid_this_y
 
 
 @dataclass(frozen=True)
-class Employment:
+class Employment(EntrustedWork, WithheldSums):
     """The employment relationship: contract, level and worker facts.
 
     Facts are validated on construction: a wrong type or an impossible
-    combination raises :class:`~ccnl_engine.errors.InvalidInputError`.
+    combination raises :class:`~ccnl_engine.errors.InvalidInputError`.  The
+    higher duties, the lodging and the tasks are those of
+    :class:`~ccnl_engine.employment.entrusted.inputs.EntrustedWork`, the sums
+    withheld those of
+    :class:`~ccnl_engine.employment.withheld.inputs.WithheldSums`.
 
     Attributes:
         ccnl_id: CCNL slug or CNEL code; ambiguous or unknown ids raise
@@ -148,17 +142,12 @@ class Employment:
             contributions and whether the run accrues the TFR.  ``None`` (unknown)
             gives a run on a public-administration CCNL a ``missing_fact`` blocker.
         individual_elements: Pay above the CCNL minimum, each with its code.
-        personal_withholdings: Garnishments, assignments and advances.
-        union_dues_from: First month of the union delegation; ``union_dues_amount``: the
-            monthly amount agreed in place of the CCNL share, updated by the caller.
         fund_opt_ins: Funds whose optional worker share the worker pays (FASA, FIA
             unless waived, FAST of a fixed term); empty none, ``None`` unknown.
             ``funds_joined_before`` those an earlier employer enrolled it in and
-            ``funds_paid_this_year`` paid for the year of the hiring (QuAS, flex);
+            ``funds_paid_this_year`` paid, or not due, for the year (QuAS, flex);
             ``paid_into_fund_before`` if its TFR or share went to the CCNL's (Prevedi).
         elastic_clause_allowance: Yearly allowance in place of the clause premiums.
-        tax_returns: The 730-4 statements the payslips settle.
-        service_lodging: The employer's dwelling the worker lives in; ``None`` unstated.
         impatriati: Request for the impatriati regime (D.Lgs. 209/2023 art. 5).
         contribution_exemption: The exemption of the employer contributions
             (:mod:`~ccnl_engine.contribution.exemption.inputs`); ``mothers_exemption``
@@ -200,10 +189,6 @@ class Employment:
     una_tantum_reduced_months: Decimal | None = None
     public_end_of_service: PublicEndOfService | None = None
     individual_elements: tuple[IndividualElement, ...] = ()
-    personal_withholdings: tuple[PersonalWithholding, ...] = ()
-    union_dues_from: date | None = None
-    union_dues_amount: Decimal | None = None
-    tax_returns: tuple[Form730Settlement, ...] = ()
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None
     type_b_disadvantaged: bool | None = None
@@ -213,7 +198,6 @@ class Employment:
     funds_paid_this_year: frozenset[str] | None = None
     paid_into_fund_before: bool | None = None
     elastic_clause_allowance: Decimal | None = None
-    service_lodging: ServiceLodging | None = None
     impatriati: ImpatriatiRegime | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -250,14 +234,12 @@ class Employment:
         object.__setattr__(self, "weekly_rest_day", rest)
         check_week_days(self.full_time_week_days)
         object.__setattr__(self, "rota", check_rota(self.rota))
+        EntrustedWork.__post_init__(self)
         elements = check_individual_elements(
             self.individual_elements, "Employment.individual_elements"
         )
         object.__setattr__(self, "individual_elements", elements)
-        withholdings = check_personal_withholdings(
-            self.personal_withholdings, "Employment.personal_withholdings"
-        )
-        object.__setattr__(self, "personal_withholdings", withholdings)
+        WithheldSums.__post_init__(self)
         for name in (
             "holiday_company_offset",
             "una_tantum_reduced_months",
@@ -273,13 +255,6 @@ class Employment:
                 minimum=Decimal(0),
                 optional=True,
             )
-        returns = tuple_of(
-            self.tax_returns,
-            "Employment.tax_returns",
-            items_of_type(Form730Settlement, feature=FEATURE),
-            feature=FEATURE,
-        )
-        object.__setattr__(self, "tax_returns", returns)
 
     def check_seniority_in(self, year: int, month: int) -> None:
         """Reject a seniority whose recognised service starts after a month.

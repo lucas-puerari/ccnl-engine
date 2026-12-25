@@ -19,6 +19,7 @@ from decimal import Decimal
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.element.indemnity import in_tfr
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.leave.hours.rules import days_gap
@@ -186,6 +187,7 @@ def taken_difference(
         policy_id=resolution.policy_id,
     )
     provenance = clause.provenance
+    tfr = in_tfr(amount, terms.monthly_pay, terms.outside_tfr)
     decision = CalculationDecision(
         capability="leave",
         status=CalculationStatus.FINAL,
@@ -202,6 +204,6 @@ def taken_difference(
         items=(item,),
         entries=(entry,),
         inps_base=amount if treatment.inps else _ZERO,
-        tfr_base=amount if treatment.tfr else _ZERO,
+        tfr_base=tfr if treatment.tfr else _ZERO,
         irpef_base=amount if treatment.irpef else _ZERO,
     )

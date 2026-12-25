@@ -1616,6 +1616,56 @@
         ]
       },
       {
+        "id": "2026-12-24-ai-autoscuole-unasca-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 19 c. 2 - Quattordicesima mensilità, p. 20 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual",
+          "parameters.fourteenth_payment_day"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused.",
+          "Added the day of payment of the same clause, by 10 July: a year plan paid it in June."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-autoscuole-unasca-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the OCR text of p. 20 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual",
+          "parameters.fourteenth_payment_day"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-autoscuole-unasca-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "MATCH: the clause names the twelve months, 1 July to 30 June.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "MATCH: paid within the first ten days of July, on the pay in force on 30 June."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-autoscuole-unasca-absence-hour",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -1661,6 +1711,58 @@
           "MATCH: the hour is the monthly pay over 170 (art. 13 c. 3, p. 16): on 1,720.00 it finds 10.12 for one hour, 30.35 for three and 80.94 for eight at the hourly quota.",
           "MATCH: the day is the 1/22 of a five-day week and the 1/26 of a six-day one, 78.18 and 66.15.",
           "MATCH: no clause it read prices an unpaid absence of some hours, and none stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-autoscuole-unasca-element-in-pay",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The element a firm that omits the Fondo EST owes, art. 46 (PDF p. 58), the one of the ente bilaterale, art. 2 punto 4 (p. 7), and the pay the hour is measured on, arts. 13, 15 and 16 (pp. 16-18), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The 16.00 a month of the Fondo EST was paid as a sum apart: the overtime, the notice and the sickness did not hold it. It is now pay of the month. The 13th and the 14th stay 16.00.",
+          "The 3.00 of the ente bilaterale has no such words and stays a sum apart for twelve months.",
+          "Art. 13 c. 1 n. 3 puts the 'eventuali aumenti di merito o superminimi' in the retribuzione globale, the base of the hour and of the maggiorazioni. The file did not say so and refused the overtime of a worker with an element of his own."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-autoscuole-unasca-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-autoscuole-unasca-element-in-pay"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "Confirmed as the better grounded reading, art. 46 (p. 58): the 16.00 are in the retribuzione globale di fatto, 20.27 for the first two hours of overtime and 68.10 a day of sickness; in the 13th, the 14th, the notice and the TFR. The 1% of Priamo holds them on the better grounded reading.",
+          "Confirmed: the clause of the 3.00 of the ente bilaterale (p. 7) has not those words; 0.00 in the 13th and the 14th, in the TFR base as a fixed sum. OPEN in the hour, 0.04 on two hours.",
+          "Confirmed, arts. 13 and 16: a superminimo of 100 is in the hour and in the 15%, 21.41 for two hours. Art. 16 names art. 12 for the pay, a wrong number of article.",
+          "OPEN: art. 13 (p. 16) lists the retribuzione globale mensile and does not name the 16.00: on that list alone they are out of the sickness and of the notice. Nor does it name the EDR of 10.33; without it two hours are 0.14 less."
         ]
       }
     ],
@@ -1914,6 +2016,7 @@
         "alternative_extra_months": true,
         "alternative_tfr": true,
         "suspended_in_unpaid_leave": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -1929,15 +2032,15 @@
             "section": "Art. 46 - Fondo EST",
             "quote": "A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST come fondo di riferimento, integrativo rispetto alle prestazioni garantite dal SSN, al quale sono iscritti tutti i lavoratori assunti a tempo indeterminato. La contribuzione è pari ad € 15,00 mensili a carico dell'azienda ed € 2,00 mensili a carico del lavoratore. L'azienda che omette il versamento del contributo, è tenuta ad erogare al lavoratore un Elemento Distintivo della Retribuzione non assorbibile di importo pari ad € 16,00 lordi per 14 mensilità, che rientra nella retribuzione globale di fatto."
           },
-          "transformation": "15 euro a month from the employer and 2 from the worker, for the permanent workers. 1 January 2018 is the day the fund was chosen ('A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST'); art. 50 (p. 60) gives the 2023 text effect from 1 January 2021. Before it the employer owed 10: extract of the CCNL of 16 December 2016 published by the fund (sha256 828fb850...), '10 euro mensili a carico del datore di lavoro, e di 2 euro a carico del lavoratore'. The renewal of 18 November 2026 does not touch art. 46. The fund has not taken the change in: par. 4.1.7 of its regulation in force from 26 November 2026 (p. 6, sha256 813e3b86...) still applies the CCNL of December 2016 and asks for 12 euro, 10 and 2. The signed CCNL sets the amount, since the regulation itself leaves it to the parties ('potrà essere modificata solo ad opera delle parti stipulanti'). An employer that pays what the fund asks for spends 3.30 a month less, solidarity contribution included; the pay of the worker is the same. The quadri are in: art. 46 enrols 'tutti i lavoratori assunti a tempo indeterminato', where the CCNL of 2016 had 'con esclusione dei quadri'. The regulation still leaves them out, of every CCNL and with no condition (art. 2, p. 2: 'assumono la qualifica di iscritti ad EST i lavoratori dipendenti con contratto a tempo pieno e a tempo parziale, ad esclusione dei Quadri'): on it a quadro keeps the 2 euro a month and the firm spends 16.50 less. The regulation also asks for 30 euro a worker, once, when the firm first joins: they are in enrolment_fee. The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 euro on 14 months, in the retribuzione globale di fatto and so in the TFR base. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. An absence without pay that is no leave, as an unjustified one for the whole month, is suspended too: the texts of the fund do not name it. On the other reading the contribution is owed: 15.00 and 1.50 of solidarity from the employer, 2.00 from the worker.",
+          "transformation": "15 euro a month from the employer and 2 from the worker, for the permanent workers. 1 January 2018 is the day the fund was chosen ('A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST'); art. 50 (p. 60) gives the 2023 text effect from 1 January 2021. Before it the employer owed 10: extract of the CCNL of 16 December 2016 published by the fund (sha256 828fb850...), '10 euro mensili a carico del datore di lavoro, e di 2 euro a carico del lavoratore'. The renewal of 18 November 2026 does not touch art. 46. The fund has not taken the change in: par. 4.1.7 of its regulation in force from 26 November 2026 (p. 6, sha256 813e3b86...) still applies the CCNL of December 2016 and asks for 12 euro, 10 and 2. The signed CCNL sets the amount, since the regulation itself leaves it to the parties ('potrà essere modificata solo ad opera delle parti stipulanti'). An employer that pays what the fund asks for spends 3.30 a month less, solidarity contribution included; the pay of the worker is the same. The quadri are in: art. 46 enrols 'tutti i lavoratori assunti a tempo indeterminato', where the CCNL of 2016 had 'con esclusione dei quadri'. The regulation still leaves them out, of every CCNL and with no condition (art. 2, p. 2: 'assumono la qualifica di iscritti ad EST i lavoratori dipendenti con contratto a tempo pieno e a tempo parziale, ad esclusione dei Quadri'): on it a quadro keeps the 2 euro a month and the firm spends 16.50 less. The regulation also asks for 30 euro a worker, once, when the firm first joins: they are in enrolment_fee. The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 euro on 14 months, in the retribuzione globale di fatto and so in the TFR base. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. An absence without pay that is no leave, as an unjustified one for the whole month, is suspended too: the texts of the fund do not name it. On the other reading the contribution is owed: 15.00 and 1.50 of solidarity from the employer, 2.00 from the worker. The element 'rientra nella retribuzione globale di fatto' (p. 58), the pay of arts. 13, 15, 16, 18, 19 and 23. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month. The contributions to Priamo are on the same retribuzione, so they hold it too, 0.16 a month for the 1%: OUR READING, as the Nota informativa of the fund does not list it.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T13:04:00Z",
+            "extraction_timestamp": "2026-12-25T04:19:00Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T13:04:00Z",
-            "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
+            "verified_at": "2026-12-25T04:19:00Z",
+            "review_id": "2026-12-25-ai-autoscuole-unasca-element-in-pay",
             "effective_from": "2023-02-28"
           }
         },
@@ -2377,6 +2480,67 @@
           "verified_at": "2026-12-23T04:15:21Z",
           "review_id": "2026-12-23-ai-autoscuole-welfare-limits",
           "effective_from": "2022-01-01"
+        }
+      }
+    },
+    "fourteenth_payment_day": {
+      "month": 7,
+      "day": 10,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "20",
+          "section": "Art. 19 c. 2 - Quattordicesima mensilità",
+          "quote": "La corresponsione della suddetta quattordicesima mensilità avverrà entro la prima decade di luglio nella misura della retribuzione globale risultante in vigore al 30 giugno."
+        },
+        "transformation": "Paid by 10 July, the last day of the first ten; the run keeps June as its competence.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2021-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-autoscuole-unasca-fourteenth-accrual"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "20",
+          "section": "Art. 19 c. 2 - Quattordicesima mensilità",
+          "quote": "La quattordicesima mensilità è riferita all'anno che precede la data di pagamento e quindi, precisamente, al periodo dal 1° luglio dell'anno precedente al 30 giugno dell'anno in corso."
+        },
+        "transformation": "The period the clause names.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2021-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-autoscuole-unasca-fourteenth-accrual"
         }
       }
     }
@@ -4631,7 +4795,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "829300e7d996cbc2f50755567ef771d3bc2589477df0968fcf4336c6a0551884",
+    "source_hash": "827ee484e8013b67e6b9c3d56598a781d31296dda2f5e6a49ca3cc2c82ec4f2e",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -4747,7 +4911,8 @@
           "verified_at": "2026-12-23T02:00:02Z",
           "review_id": "2026-12-23-ai-autoscuole-sickness",
           "effective_from": "2023-02-28"
-        }
+        },
+        "note": "READING, vertical part time by the week (Employment.work_pattern): of the waiting days the CCNL does not pay whole only those agreed as days of work are taken off, at the quota of the CCNL, since a day without work due has no pay to lose. Three days a week, Monday to Wednesday, 24 hours of 40, level 1, ill from Thursday to Sunday after the days of whole pay: nothing off, against a loss of 34.74 on the days of the calendar. From the fourth day the indemnity stands on every day INPS counts, worked or not (circular INPS 182 of 4 August 1997, par. 1: a week with 'giornate di totale inattivita'' is 'equiparabile [...] al part time orizzontale'). OPEN: circular INPS 41 of 13 March 2006, par. 6-2, on the part time 'verticale e misto', pays 'in misura ridotta' an illness that starts in a pause; it does not name the week, nor the circular of 1997. Taken, the first: an illness that starts on a day off of the week has the whole rate; other reading, the lower rate of who is out of work."
       },
       "after_probation": true,
       "net_basis": true,
@@ -5736,6 +5901,35 @@
             "effective_from": "2023-02-28"
           }
         }
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "le-scuole-nautiche-studi-di-consulenza-automobilistica-firmato-il-28-02-2023-pdf",
+              "title": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "16, 18",
+            "section": "Artt. 13 c. 1 e 16 c. 6",
+            "quote": "La retribuzione globale mensile dei lavoratori è composta da: [...] 3) eventuali aumenti di merito o superminimi [...] Per il lavoro straordinario saranno corrisposte le seguenti maggiorazioni sulla retribuzione globale determinata in base alle voci previste dall'art. 12"
+          },
+          "transformation": "The superminimo and the other elements of the worker are in the hour and in the maggiorazione: art. 13 c. 1 lists them in the retribuzione globale, c. 3 divides it by 170 and arts. 15 c. 5 and 16 c. 6 put the maggiorazioni on it. Art. 16 names 'le voci previste dall'art. 12', the number the Retribuzione had before this text; art. 12 is now on the festività soppresse.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:19:00Z",
+            "effective_from": "2023-02-28",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:19:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-autoscuole-unasca-element-in-pay"
+          }
+        }
       }
     },
     "capability_basis": {
@@ -6287,7 +6481,8 @@
             "verified_at": "2026-12-23T13:04:00Z",
             "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
             "effective_from": "2023-02-28"
-          }
+          },
+          "note": "READING, vertical part time by the week (Employment.work_pattern): of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. In the probation, where the law alone is due, level 1, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 27.79 lost with no day of work missed; the 60% on top of the whole month, 41.69 more. A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL."
         },
         "after_probation": "everyone",
         "extra_months_withheld": true

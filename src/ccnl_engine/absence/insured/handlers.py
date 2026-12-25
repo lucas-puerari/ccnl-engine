@@ -45,6 +45,7 @@ from ccnl_engine.absence.insured.probation.rules import (
 )
 from ccnl_engine.absence.insured.ratei.handlers import with_injury_ratei
 from ccnl_engine.absence.insured.rules import InsuredPay, maternity_pay
+from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.compensation.hourly.absence.handlers import post_absence
 from ccnl_engine.compensation.hourly.absence.rules import span_days
 from ccnl_engine.decision.models import (
@@ -74,6 +75,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.violence.inputs import (
         GenderViolenceLeaveEvent,
     )
+    from ccnl_engine.absence.insured.weather.inputs import WeatherStopEvent
 
 __all__ = [
     "INJURY",
@@ -103,6 +105,7 @@ def _span(
     | DisabilityPermitEvent
     | NursingRestEvent
     | ExtraordinaryLeaveEvent
+    | WeatherStopEvent
     | WorkInjuryEvent,
     terms: InsuredTerms | None,
     feature: str,
@@ -169,7 +172,8 @@ def _handle_maternity_leave(
     span = _span(event, terms, MATERNITY)
     if terms is None or terms.pay is None:
         return no_quota(MATERNITY)
-    rules, unknown = top_up_of_category(terms.rules, terms.category)
+    since = counted_from(event)
+    rules, unknown = top_up_of_category(terms.rules, terms.category, since, span[0])
     base = leave_base(
         event.maternity_base_pay,
         terms,
@@ -182,7 +186,7 @@ def _handle_maternity_leave(
     holidays, asked = leave_holidays(rules, span, terms.employer, terms.category)
     pay = maternity_pay(
         *span,
-        counted_from(event),
+        since,
         terms.pay,
         terms.rates.maternity,
         rules,
@@ -209,7 +213,7 @@ def _handle_maternity_leave(
     effect.issues.extend(
         first_day_notice(event, rules, topped_up=bool(pay.integration))
     )
-    effect.limitations = base.limitations
+    effect.limitations, effect.cover = base.limitations, day_cover(pay)
     effect.insurer_ratei = pay.insurer_ratei
     return effect
 
@@ -260,6 +264,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     effect.decisions = [
         _decision(INJURY, terms, span, pay, modelled=bool(rules), advanced=advanced)
     ]
+    effect.cover = day_cover(pay)
     effect.issues = [] if rules is not None else [not_modelled(INJURY)]
     effect.issues.extend(injury_issues(rules, terms, span, event.injury_on))
     effect.issues.extend((*asked, *probation_issues(rules, terms, event.injury_on)))

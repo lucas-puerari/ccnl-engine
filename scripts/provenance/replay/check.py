@@ -66,6 +66,7 @@ INPUT_KEYS: Final = frozenset({
     "year",
     "month",
     "headcount",
+    "subsector",
     "inail_rate",
     "contract_type",
     "category",

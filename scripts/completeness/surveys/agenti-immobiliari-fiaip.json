@@ -643,6 +643,28 @@
       ]
     },
     {
+      "id": "paid_leave",
+      "variant": "unpaid_absence",
+      "clause": "Art. 105",
+      "text": 0,
+      "page": 71,
+      "quote": "non computandosi",
+      "requirement_ids": [
+        "paid_leave_unpaid_absence"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "permits_parental_leave",
+      "clause": "Art. 105",
+      "text": 0,
+      "page": 71,
+      "quote": "l'assenza facoltativa post-partum",
+      "requirement_ids": [
+        "paid_leave_permits_parental_leave"
+      ]
+    },
+    {
       "id": "parental_leave",
       "variant": "statutory_30_80",
       "clause": "Art. 146",
@@ -959,6 +981,17 @@
       "quote": "un importo pari ad una mensilità della retribuzione",
       "requirement_ids": [
         "thirteenth_month_standard"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Artt. 168-169",
+      "text": 0,
+      "page": 100,
+      "quote": "saranno detratti i ratei relativi",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
       ]
     },
     {

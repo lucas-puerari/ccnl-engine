@@ -10,6 +10,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -26,6 +28,7 @@ from ccnl_engine.absence.insured.permit.allowance.handlers import (
 )
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import DisabilityPermitEvent, InsuredPermitKind, LeaveHours
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -109,6 +112,24 @@ def test_a_medical_permit_without_a_rule_has_the_inps_share_alone() -> None:
         "inpshours": Decimal("20.89"),
     }
     assert NOT_MODELLED in _codes(result)
+
+
+def test_inps_does_not_pay_part_of_an_hour() -> None:
+    """An hour and a half is of a public employer alone."""
+    event = DisabilityPermitEvent(
+        (),
+        (LeaveHours(date(2026, 3, 3), Decimal("1.5")),),
+        kind=InsuredPermitKind.MEDICAL,
+    )
+
+    with pytest.raises(InvalidInputError) as error:
+        _run(event)
+
+    assert str(error.value) == (
+        "DisabilityPermitEvent.hours: INPS pays a medical permit in whole hours"
+    )
+    assert error.value.field == "DisabilityPermitEvent.hours"
+    assert error.value.feature == "disability_permits"
 
 
 def test_the_hours_of_an_unsourced_base_post_nothing() -> None:

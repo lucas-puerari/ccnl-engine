@@ -962,6 +962,53 @@
         ]
       },
       {
+        "id": "2026-12-25-ai-pulizia-artigianato-confartigianato-element-in-pay",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The pay a firm outside the EBNA owes in place of the contribution: art. 7 punto 4 (PDF p. 5, page image) and the one for SAN.ARTI., art. 18 (p. 11).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          }
+        ],
+        "findings": [
+          "The 30.00 a month of the EBNA was paid as a sum apart: ten hours of overtime, the ratei of an indemnity and the leave left did not hold it. It is now pay of the month: ten hours of March 2026 at level 5 are 1.74 more. The 13th stays 30.00 and the TFR leaves it out.",
+          "Art. 18, the 25.00 for SAN.ARTI., was a sum apart too. It is now pay of the month, out of the TFR: the clause calls it E.A.R. 'così come previsto dal presente CCNL', the element art. 7 defines. A declared reading."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-pulizia-artigianato-confartigianato-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-pulizia-artigianato-confartigianato-element-in-pay"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          }
+        ],
+        "findings": [
+          "Confirmed, art. 7 (p. 5): the 30.00 are in the hour of overtime, 104.08 for ten hours, and not in the base of the 25%; in the 13th once, in the ferie not taken, the notice and the sickness; out of the TFR; 15.00 at half time and 22.50 for an apprentice at 75%.",
+          "OPEN, art. 18 (p. 11): the clause of the 25.00 for SAN.ARTI. does not repeat those words. The reader finds better grounded, as the file does, that they are in the retribuzione globale mensile of art. 31 (p. 18), 'ogni altro compenso comunque denominato, corrisposti con carattere di continuità': 103.79 for ten hours in place of 102.34, 0.96 a day of ferie, 25.00 a month of notice."
+        ]
+      },
+      {
         "id": "2026-12-25-ai-pulizia-artigianato-confartigianato-absence-hour",
         "date": "2026-12-25",
         "reviewer": "claude-opus-5-6",
@@ -1467,6 +1514,7 @@
           }
         },
         "alternative_extra_months": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -1482,17 +1530,17 @@
             "section": "Accordo interconfederale, contribuzione alla bilateralità",
             "quote": "la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad euro 11,65 mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese non aderenti alla Bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a € 30 lordi mensili per 13 mensilità"
           },
-          "transformation": "EUR 11.65 a month on 12 months from the employer, in full for part-time workers and apprentices. An employer outside the bilateralità owes the worker EUR 30 a month on 13 months: the verbale of 2 November 2022 prints it at every level (p. 5, 'Elemento aggiuntivo della retribuzione (E.A.R.)'). Art. 7 of the CCNL (2014, PDF p. 6) keeps it out of the TFR and in proportion to the hours of a part-timer. The FSBA is Parameters.solidarity_fund. solidarity_rate: INPS 10% (L. 166/1991 art. 9-bis) on the EUR 43.84 a year of the EUR 139.80 that pay for services and the EBR, 10% x 43.84 / 139.80 = 3.1359% of the quota, EUR 0.37 a month, as EBNA states for the artisan firms (\"Contributo di solidarietà\", http://www.ebna.it/wp-content/uploads/2024/11/CONTRIBUTO_DI_SOLIDARIETA-1.pdf, sha256 77c72ce5232dd5ac9da2d3cec642642ee98682f8d9679b312c3575536a14c2eb); the employer's cost only.",
+          "transformation": "EUR 11.65 a month on 12 months from the employer, in full for part-time workers and apprentices. An employer outside the bilateralità owes the worker EUR 30 a month on 13 months: the verbale of 2 November 2022 prints it at every level (p. 5, 'Elemento aggiuntivo della retribuzione (E.A.R.)'). Art. 7 of the CCNL (2014, PDF p. 6) keeps it out of the TFR and in proportion to the hours of a part-timer. The FSBA is Parameters.solidarity_fund. solidarity_rate: INPS 10% (L. 166/1991 art. 9-bis) on the EUR 43.84 a year of the EUR 139.80 that pay for services and the EBR, 10% x 43.84 / 139.80 = 3.1359% of the quota, EUR 0.37 a month, as EBNA states for the artisan firms (\"Contributo di solidarietà\", http://www.ebna.it/wp-content/uploads/2024/11/CONTRIBUTO_DI_SOLIDARIETA-1.pdf, sha256 77c72ce5232dd5ac9da2d3cec642642ee98682f8d9679b312c3575536a14c2eb); the employer's cost only. Art. 7 punto 4 (2014, PDF p. 5): 'rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR'. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month.",
           "note": "The renewal of 27 October 2022 (PDF p. 2) takes the accordo in from 1 November 2022.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T20:43:49Z",
+            "extraction_timestamp": "2026-12-25T04:19:00Z",
             "effective_from": "2022-11-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T20:43:49Z",
+            "verified_at": "2026-12-25T04:19:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+            "review_id": "2026-12-25-ai-pulizia-artigianato-confartigianato-element-in-pay"
           }
         },
         "solidarity_rate": "0.031359"
@@ -1525,6 +1573,7 @@
           }
         },
         "alternative_extra_months": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -1539,16 +1588,16 @@
             "section": "Art. 18 - SAN.ARTI.",
             "quote": "sono iscritti al Fondo i dipendenti a tempo indeterminato a cui trova applicazione il presente CCNL, ivi compresi gli apprendisti. Sono altresì iscritti al Fondo anche i lavoratori a tempo determinato il cui rapporto ha una durata iniziale almeno pari a 12 mesi. [...] un contributo a carico dell'azienda pari a 10,42 euro mensili per 12 mensilità. [...] “elemento aggiuntivo della retribuzione” (E.A.R.) pari a 25€ lordi mensili per 13 mensilità così come previsto dal presente CCNL"
           },
-          "transformation": "EUR 10.42 a month on 12 months from the employer for the permanent workers, apprentices included, and for the fixed terms of at least 12 months at the start, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis). Until this review the fixed terms were left out. An employer that does not enrol them owes an E.A.R. of EUR 25 a month on 13 months. The other reading is 30: the clause says 'così come previsto dal presente CCNL', and the E.A.R. of art. 7 is 30 from 1 November 2022, printed under the bare name 'Elemento aggiuntivo della retribuzione (E.A.R.)' (verbale of 2 November 2022, p. 5). The 25 stays because no renewal amends art. 18 and the accordo of 17 December 2021 raises the element of the EBNA contribution alone.",
+          "transformation": "EUR 10.42 a month on 12 months from the employer for the permanent workers, apprentices included, and for the fixed terms of at least 12 months at the start, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis). Until this review the fixed terms were left out. An employer that does not enrol them owes an E.A.R. of EUR 25 a month on 13 months. The other reading is 30: the clause says 'così come previsto dal presente CCNL', and the E.A.R. of art. 7 is 30 from 1 November 2022, printed under the bare name 'Elemento aggiuntivo della retribuzione (E.A.R.)' (verbale of 2 November 2022, p. 5). The 25 stays because no renewal amends art. 18 and the accordo of 17 December 2021 raises the element of the EBNA contribution alone. OUR READING, the one more favourable to the worker: the clause names the 'elemento aggiuntivo della retribuzione' (E.A.R.), as the one of the bilateralità, and adds 'così come previsto dal presente CCNL', so it has the same effects, 'su tutti gli istituti retributivi di legge e contrattuali [...] escluso il TFR'. Art. 31 (p. 18) also counts in the retribuzione globale 'ogni altro compenso comunque denominato, corrisposti con carattere di continuità'. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month. On the other reading it is a sum apart and ten hours of overtime at level 5 are 102.34 in place of 103.79.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T20:43:49Z",
+            "extraction_timestamp": "2026-12-25T04:19:00Z",
             "effective_from": "2022-11-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T20:43:49Z",
+            "verified_at": "2026-12-25T04:19:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
+            "review_id": "2026-12-25-ai-pulizia-artigianato-confartigianato-element-in-pay"
           }
         },
         "minimum_fixed_term_months": 12
@@ -6388,7 +6437,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "224d04b44f68a98272e326410d37eb78024c3db0f14503e5beb444227c7deeaa",
+    "source_hash": "489ac268ced5d25aee8e0a9dfa5dfe1b3d9286ee06b43a936da66d1b9ee8f51c",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

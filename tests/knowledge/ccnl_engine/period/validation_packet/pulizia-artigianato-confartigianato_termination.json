@@ -66,7 +66,7 @@
     },
     {
       "output": "employee_contributions",
-      "value": "191.10",
+      "value": "202.12",
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -74,7 +74,7 @@
     },
     {
       "output": "employer_contributions",
-      "value": "561.61",
+      "value": "593.92",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -82,7 +82,7 @@
     },
     {
       "output": "tax",
-      "value": "356.18",
+      "value": "353.50",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -90,7 +90,7 @@
     },
     {
       "output": "net",
-      "value": "1654.03",
+      "value": "1645.16",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -98,7 +98,7 @@
     },
     {
       "output": "tfr",
-      "value": "141.30",
+      "value": "140.71",
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -106,7 +106,7 @@
     },
     {
       "output": "employer_cost",
-      "value": "2770.61",
+      "value": "2802.33",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -115,9 +115,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-6",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "owner": "maintainer",
-    "review_by": "2027-06-24"
+    "review_by": "2027-06-25",
+    "rewritten_because": "the INPS minimum of the last month of an employment is counted on the pay of the month, with the ratei and the leave on top"
   },
   "versions": {
     "engine": "0.6.0",

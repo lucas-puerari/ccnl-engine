@@ -76,7 +76,9 @@ days, or `months`, are a vertical or mixed one:
   their sum (4, 4, 4, 4, 4, 0, 0: 20 hours); the months alone state no
   hours.
 - `months`: the calendar months worked, e.g. `frozenset(range(1, 7))` for a
-  vertical part time from January to June.
+  vertical part time from January to June. `weekly_hours` is then the week of
+  the months worked (40 for a full week), never the average of the year: the
+  average with the months cuts the pay and the leave twice.
 
 In a month outside `months` the regular or termination run posts no
 monthly pay: its `base_salary` decision has the reason
@@ -175,6 +177,38 @@ The elements enter the CCNL hourly base of overtime, supplements and
 absences as the CCNL says ([Hourly base](#hourly-base)): included in the
 hour and its maggiorazioni, excluded, or in the hour only.
 
+## Tasks entrusted to a porter (Proprietari di fabbricati)
+
+Arts. 115 and 118 pay a porter for what the building has beyond the salary:
+lifts, stairs, rooms, courtyards, boilers, mail, keys, waste.
+`Employment.assigned_tasks` states the units of each task in the month, by the
+codes of `parameters.task_allowances`; the CCNL gives the amount of the level:
+
+```python
+from decimal import Decimal
+
+assigned_tasks = {
+    "lifts": Decimal(2),
+    "cadastral_rooms": Decimal(84),  # all of them: 50 are in the salary
+    "sums_collected": Decimal("12500.00"),  # euros of the month: 0.50%
+}
+```
+
+- A stated mapping is complete: a task it does not name is not entrusted.
+  `None` pays none and gives the notice `assigned_tasks_unstated`.
+- The on-call duty (art. 46) is part of the full-time contract: a full-time A2,
+  A4, A7 or A9 is paid `on_call` (€12.52) with the notice
+  `assigned_task_by_default`, unless the mapping states it as 0.
+- A task the CCNL does not pay at the level, an unknown code, or two tasks that
+  exclude each other raise `InvalidInputError`.
+- Remove from `Employment.individual_elements` an allowance stated here, or it
+  is paid twice. A run that pays both gives a notice.
+- `yard_square_metres` and `green_square_metres` take the whole area: above 300
+  and 100 square metres all of it is paid.
+- The boilers are paid in the season only: state them run by run. 2 units are
+  two boilers in the same room (+50%); on two in different rooms the text is
+  silent.
+
 ## Seniority increments (*scatti di anzianità*)
 
 Pass the recognised seniority as `Employment.seniority`, a `SeniorityFact`:
@@ -205,8 +239,25 @@ promotion; from the next increment every increment takes the amount of the
 new level. The promotion is `SeniorityFact.promotion`, a
 `SeniorityPromotion(effective_on, from_level)`: a `CompetenceYearPlan`
 records it from an `EmploymentChange` of level; state it for a promotion
-before the plan. Federmeccanica art. 6, Confapi art. 41 and Studi art. 134
+before the plan. Two promotions with no increment between them keep the amount
+of the first level: the plan records the chain, and `SeniorityPromotion.earlier`
+states it. Multiservizi art. 22 keeps each increment at the level and at the pay
+table of the month it matured in. Federmeccanica art. 6, Confapi art. 41 and Studi art. 134
 reprice at once, as a CCNL without the clause does.
+
+A worker put on the duties of a higher level for some days goes back to the
+level of the contract. The change that returns to a level the worker held
+before takes the promotion away: the increments are again those of that level,
+at its amounts, and one that matures in the meantime or after matures on its
+date. During the stretch the rule of the CCNL on a promotion applies. A
+promotion for good followed, in the same plan, by a return for good to the old
+level is read the same way: state the amount kept, if any, in
+`SeniorityFact.earned`.
+A plan holds one year: when the worker is at the higher level on 1 January, state
+the first day of those duties as `SeniorityFact.promotion`, or the return in the
+new year keeps the amounts of the higher level. The non-blocking
+`seniority_kept_from_higher_level` notice names it whenever a worker with
+increments is paid at the amounts of a higher level left.
 
 Every run records a `seniority` decision with one of four reasons:
 

@@ -1,4 +1,4 @@
-"""Default policies for worker roles, former-worker holidays and garnishments."""
+"""Defaults of roles, promotions, former-worker holidays and garnishments."""
 
 from __future__ import annotations
 
@@ -31,6 +31,19 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "the last run withholds the installment of an advance only, with a "
         "provisional employer_advance_residual issue naming whole_at_end",
     ),
+    "Employment.higher_duties": absence_is_fact("no duties of a higher level"),
+    "HigherDuties.ended_on": absence_is_fact("the duties still go on"),
+    "HigherDuties.replaces_absent": requires_fact(
+        "base_salary",
+        "employment.higher_duties.replaces_absent",
+        FactEnforcement.REPORTED,
+        "unknown whether the worker stands in for one absent who keeps the job: "
+        "the time counts towards the level, and the non-blocking "
+        "higher_duties_passage_reached notice asks for the fact",
+    ),
+    "SeniorityPromotion.earlier": absence_is_fact(
+        "no promotion before the last one, or an increment matured between them"
+    ),
     "SicknessEpisode.thermal_cure": absence_is_fact("an illness, not a cure"),
     "PersonalWithholding.damage": absence_is_fact("no damage the CCNL measures"),
     "DamageClaim.acknowledged": absence_is_fact("not signed before the union"),
@@ -55,6 +68,14 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "unknown number of the damage in the year: a light vehicle is charged "
         "the full measure, with a non-blocking damage_facts_unknown notice",
+    ),
+    "Employment.assigned_tasks": requires_fact(
+        "base_salary",
+        "employment.assigned_tasks",
+        FactEnforcement.REPORTED,
+        "unknown tasks entrusted to a porter (Portieri art. 115): their "
+        "allowances are not paid, but the on-call duty of a full-time contract, "
+        "with a non-blocking assigned_tasks_unstated notice",
     ),
     "Employment.holiday_company_offset": requires_fact(
         "base_salary",
@@ -110,7 +131,9 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown whether an earlier employer paid the year of a fund the first "
         "employer of the year pays whole (QuAS regulation art. 3): the year is "
         "charged in the month of hiring with a non-blocking "
-        "fund_year_paid_before_unknown notice; an empty set states that none did",
+        "fund_year_paid_before_unknown notice; an empty set states that none did. "
+        "It leaves out the welfare of the year already given, or not due in an "
+        "unpaid leave",
     ),
     "Employment.paid_into_fund_before": requires_fact(
         "pension_fund_contribution",

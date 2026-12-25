@@ -16,7 +16,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.element.indemnity import indemnity_allowances
+from ccnl_engine.compensation.element.indemnity import indemnity_allowances, outside_tfr
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
 from ccnl_engine.compensation.service_percentage.policies import service_percentage
 from ccnl_engine.decision.models import (
@@ -135,6 +135,7 @@ def _settlement_terms(
             ctx.request.held_roles,
         ),
         recover_excess=None if period is None else period.recover_excess_ferie,
+        outside_tfr=outside_tfr(chains.closing),
     )
 
 

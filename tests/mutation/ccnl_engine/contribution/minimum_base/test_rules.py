@@ -17,6 +17,7 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.contribution.minimum_base.day.models import AbsentTime
 from ccnl_engine.contribution.minimum_base.models import (
     HourlyMinimum,
     MinimumBaseRule,
@@ -179,7 +180,7 @@ def test_an_indemnified_month_keeps_the_pay() -> None:
     art. 25): the employer pays no day the daily minimum is counted on,
     even with an absence in the month.
     """
-    position = replace(_FULL_TIME, absence=True, indemnified=True)
+    position = replace(_FULL_TIME, benefit=True, indemnified=True)
     minimum = resolve_minimum_base(_PRIVATE, _D("246.52"), position)
 
     assert minimum.reason is MinimumBaseReason.INDEMNIFIED_MONTH
@@ -200,15 +201,31 @@ def test_impiegato_agricolo_keeps_the_minimum() -> None:
     [
         (_FULL_TIME, MinimumBaseReason.CATEGORY_UNKNOWN),
         (
-            replace(_FULL_TIME, category=WorkerCategory.IMPIEGATO, absence=True),
-            MinimumBaseReason.ABSENCE_IN_MONTH,
+            replace(
+                _FULL_TIME,
+                category=WorkerCategory.IMPIEGATO,
+                unread=MinimumBaseReason.DAYS_PAID_BY_NOBODY,
+            ),
+            MinimumBaseReason.DAYS_PAID_BY_NOBODY,
+        ),
+        (
+            replace(
+                _FULL_TIME,
+                category=WorkerCategory.IMPIEGATO,
+                absent=AbsentTime(3, 4, _D(24), MinimumBaseReason.WEEK_PARTLY_ABSENT),
+            ),
+            MinimumBaseReason.WEEK_PARTLY_ABSENT,
+        ),
+        (
+            replace(_FULL_TIME, category=WorkerCategory.IMPIEGATO, hourly=True),
+            MinimumBaseReason.PAID_BY_THE_HOUR,
         ),
     ],
 )
 def test_open_month_below_the_bound_is_undetermined(
     position: MonthPosition, reason: MinimumBaseReason
 ) -> None:
-    """An unknown category or an absence: 1,000.00 < 1,511.38 stays open."""
+    """No category or no count of the days: 1,000.00 < 1,511.38 stays open."""
     minimum = resolve_minimum_base(_AGRICULTURE, _D("1000.00"), position)
 
     assert minimum.reason is reason
@@ -270,13 +287,13 @@ def test_pay_added_to_a_month_above_the_minimum_is_kept() -> None:
     ("actual", "reason"),
     [
         ("470.00", MinimumBaseReason.ABOVE_MINIMUM),
-        ("460.00", MinimumBaseReason.PARTIAL_MONTH),
+        ("465.03", MinimumBaseReason.RAISED_TO_MINIMUM),
     ],
 )
-def test_partial_month_is_bounded_by_its_working_days(
+def test_partial_month_is_counted_on_its_working_days(
     actual: str, reason: MinimumBaseReason
 ) -> None:
-    """Employed from Monday 22 to Tuesday 30 June 2026: at most 465.04.
+    """Employed from Monday 22 to Tuesday 30 June 2026: 465.04.
 
     8 days of a six-day week (22-27, 29, 30): 8 x 58.13 = 465.04.
     """
@@ -285,6 +302,9 @@ def test_partial_month_is_bounded_by_its_working_days(
 
     assert minimum.bound == _D("465.04")
     assert minimum.reason is reason
+    assert minimum.base == max(_D(actual), _D("465.04"))
+    raised = reason is MinimumBaseReason.RAISED_TO_MINIMUM
+    assert minimum.days == (8 if raised else None)
 
 
 @pytest.mark.parametrize(
@@ -396,14 +416,15 @@ def test_daily_paid_operaio_without_days(
 @pytest.mark.parametrize(
     "position",
     [
-        replace(_OTD, presence_days=25, absence=True),
+        replace(_OTD, presence_days=25, suspended=True),
+        replace(_OTD, presence_days=25, absent=AbsentTime(1, 1, _D(8))),
         replace(_OTD, presence_days=25, adds_to_month=True),
         replace(_OTD, presence_days=25, category=WorkerCategory.IMPIEGATO),
         replace(
             _OTD, presence_days=25, weekly_hours=_D(20), full_time_weekly_hours=_D(39)
         ),
     ],
-    ids=["absence", "added-pay", "other-category", "part-time"],
+    ids=["sick", "absent", "added-pay", "other-category", "part-time"],
 )
 def test_other_hourly_positions_keep_the_month_rule(position: MonthPosition) -> None:
     """Outside the daily-paid case the days are not read: still undetermined."""

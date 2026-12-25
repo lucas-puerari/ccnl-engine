@@ -815,11 +815,14 @@
         "section": "Art. 50 c. 2"
       },
       "discriminant": "marriage",
-      "rule": "ccnl/sanita-aran:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_leave",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 50 c. 2 (PDF p. 74), 'Il dipendente ha altresì diritto ad un permesso di 15 giorni consecutivi in occasione di matrimonio la cui fruizione deve iniziare entro 45 giorni dalla data in cui è stato contratto il matrimonio': fifteen days: a paid absence of a monthly-paid worker: the month's pay runs on unchanged and the tredicesima and the ferie accrue, so the run needs no event and computes nothing of its own."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[sanita-aran]",
+        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[sanita-aran]"
+      ],
+      "remediation": "Recheck Art. 50 cc. 2 and 4 (permessi giornalieri retribuiti), CCNL Comparto Sanità 2019-2021, 2 novembre 2022 (PDF p. 74)."
     },
     {
       "id": "paid_leave_personal_family",

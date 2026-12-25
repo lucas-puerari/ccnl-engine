@@ -304,6 +304,7 @@
     "accrual_rule": {
       "min_days": 15,
       "comparison": "at_least",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -329,7 +330,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-terziario-confesercenti-2026-text"
         },
-        "transformation": "Same rule in the Testo Unico of 12 December 2019, Art. 204, referred to by Artt. 220 and 221 (notes 18-19) (p. 152)."
+        "transformation": "Same rule in the Testo Unico of 12 December 2019, Art. 204, referred to by Artt. 220 and 221 (notes 18-19) (p. 152). Art. 224 (text of 2026, PDF p. 153): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi in cui non sia stata corrisposta dal datore di lavoro la retribuzione per una delle cause previste dal presente contratto'; art. 225 (p. 153) sends the quattordicesima to 'le analoghe norme' on the tredicesima. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. A month keeps its twelfth with fifteen days paid or more (art. 208)."
       }
     },
     "thirteenth_payment_day": {
@@ -391,6 +392,36 @@
           "verified_at": "2026-12-23T11:55:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-terziario-confesercenti-2026-text"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confesercenti-terziario-2026",
+            "title": "CCNL Terziario Distribuzione e Servizi (Confesercenti), 27 febbraio 2026, testo definitivo (CNEL H012, 246163)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "published_on": "2026-10-19",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          },
+          "page": "153",
+          "section": "Art. 225 - Quattordicesima mensilità",
+          "quote": "In caso di prestazione lavorativa ridotta, rispetto all’intero periodo di 12 mesi precedenti alla suddetta data, il lavoratore avrà diritto a tanti dodicesimi"
+        },
+        "transformation": "The twelve months before 1 July, the day of the payment or the one the clause counts from: 1 July to 30 June.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2020-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-terziario-confesercenti-fourteenth-accrual"
         }
       }
     },
@@ -5861,7 +5892,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "0be1b6311b0baeda58ba69bb552566f3570cad5efe5934083995e20b00e7edeb",
+    "source_hash": "25abaaf72dc2912ecacb78f66fd23b19a57f21b0aa539dfb4ea795e32960456b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7472,6 +7503,7 @@
             }
           ],
           "month_credit": "half_or_more",
+          "unpaid_days_unserved": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7497,7 +7529,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-terziario-confesercenti-2026-text"
             },
-            "transformation": "32 hours = the 4 abolished festivities of comma 1 times a working day of 8 hours: the clause grants the hours in groups of 4 or 8 in place of the 4 festivities and states no total. Accrued in full by every worker, the hires after 1 March 2011 included. A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 208 (p. 146): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 161, p. 121) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the parties read the 'mesi interi' of the 13th and of the 14th through it (notes 18 and 19, 'Vedi art. 208'). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Same rule in the Testo Unico of 12 December 2019, Art. 158 - Permessi retribuiti, comma 1 (p. 125)."
+            "transformation": "32 hours = the 4 abolished festivities of comma 1 times a working day of 8 hours: the clause grants the hours in groups of 4 or 8 in place of the 4 festivities and states no total. Accrued in full by every worker, the hires after 1 March 2011 included. A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 208 (p. 146): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 161, p. 121) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the parties read the 'mesi interi' of the 13th and of the 14th through it (notes 18 and 19, 'Vedi art. 208'). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Same rule in the Testo Unico of 12 December 2019, Art. 158 - Permessi retribuiti, comma 1 (p. 125). Art. 161 (PDF p. 121): 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione secondo norma di legge e di contratto'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served. Past the 180th day of a work injury the permits stop (art. 193, PDF p. 138: 'resta esclusa la maturazione della retribuzione e di tutti gli istituti contrattuali e di legge'), the ferie of the law go on."
           },
           "week_absorption": [
             {
@@ -7636,6 +7668,7 @@
               "transformation": "Share 0 for the first 24 months, 0.5 from 24 months, 1 from 48 months: the clause grants 50% after two years and 100% after four and nothing before two years. A month accrues at the share in force on its last day. The count from the first hire of an apprenticeship or a fixed term converted to open-ended is not modelled: the employment start is the hire. Same rule in the Testo Unico of 12 December 2019, Art. 158 - Permessi retribuiti, assunti dopo 1/3/2011 (p. 126)."
             }
           },
+          "unpaid_days_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -7662,7 +7695,7 @@
               "review_id": "2026-12-23-ai-terziario-confesercenti-2026-text"
             },
             "note": "56 hours a year up to 15 employees, 72 above (EmployerProfile.headcount). Part time: the hours in proportion to the weekly hours (Art. 93 via Art. 88).",
-            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 208 (p. 146): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 161, p. 121) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the parties read the 'mesi interi' of the 13th and of the 14th through it (notes 18 and 19, 'Vedi art. 208'). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Same rule in the Testo Unico of 12 December 2019, Art. 158 - Permessi retribuiti, commi 3-4 (p. 125). Apprentices (art. 53, p. 51): 'le ulteriori ore di permesso di cui ai commi terzo e quarto del medesimo art. 161 verranno riconosciute in misura pari al 50% decorso un periodo pari alla metà della durata del contratto e in misura pari al 100% dal termine del periodo di apprendistato', the hours of the first comma kept whole: apprentice_shares 0 in the first half and 0.5 in the second. Art. 133 (p. 109), motorway fuel stations (sub-sector distribuzione_carburanti_autostradale): 'l'orario di lavoro è fissato in 40 ore settimanali. Tale orario settimanale si realizza attraverso l'assorbimento di 24 ore di permesso retribuito di cui al terzo comma dell'art. 161': 56 - 24 = 32 hours, and 72 - 24 = 48 in a firm of more than fifteen employees."
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 208 (p. 146): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 161, p. 121) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the parties read the 'mesi interi' of the 13th and of the 14th through it (notes 18 and 19, 'Vedi art. 208'). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Same rule in the Testo Unico of 12 December 2019, Art. 158 - Permessi retribuiti, commi 3-4 (p. 125). Apprentices (art. 53, p. 51): 'le ulteriori ore di permesso di cui ai commi terzo e quarto del medesimo art. 161 verranno riconosciute in misura pari al 50% decorso un periodo pari alla metà della durata del contratto e in misura pari al 100% dal termine del periodo di apprendistato', the hours of the first comma kept whole: apprentice_shares 0 in the first half and 0.5 in the second. Art. 133 (p. 109), motorway fuel stations (sub-sector distribuzione_carburanti_autostradale): 'l'orario di lavoro è fissato in 40 ore settimanali. Tale orario settimanale si realizza attraverso l'assorbimento di 24 ore di permesso retribuito di cui al terzo comma dell'art. 161': 56 - 24 = 32 hours, and 72 - 24 = 48 in a firm of more than fifteen employees. Art. 161 (PDF p. 121): 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione secondo norma di legge e di contratto'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served. Past the 180th day of a work injury the permits stop (art. 193, PDF p. 138: 'resta esclusa la maturazione della retribuzione e di tutti gli istituti contrattuali e di legge'), the ferie of the law go on."
           },
           "week_absorption": [
             {
@@ -9528,6 +9561,7 @@
               }
             ],
             "month_credit": "half_or_more",
+            "unpaid_days_unserved": true,
             "provenance": {
               "status": "derived",
               "location": {
@@ -9543,7 +9577,7 @@
                 "section": "Protocollo aggiuntivo 1 - Operatori di vendita, art. 6 - Permessi retribuiti",
                 "quote": "In sostituzione delle quattro festività abolite [...] verranno fruiti dai lavoratori altrettanti giorni ovvero mezze giornate di permesso individuale retribuito. [...] Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all'anno [...] I permessi non fruiti entro l'anno di maturazione decadranno e saranno pagati con la retribuzione in atto al momento della scadenza, oppure potranno essere fruiti in epoca successiva e comunque non oltre il 30 giugno dell'anno successivo. In caso di prestazione lavorativa ridotta, nel corso dell'anno di calendario, al lavoratore verrà corrisposto un dodicesimo dei permessi di cui al presente articolo per ogni mese intero di servizio prestato"
               },
-              "transformation": "Art. 6 of the protocol, in place of the permits of art. 161 for levels OV1 and OV2: the four abolished holidays as days, and 9 days a year (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. A fraction of month of 15 days or more counts as a whole month, as for the other workers; the reading of 'mese intero' as a month served every day would lose a twelfth to a hire on the 2nd (general criterion of 2026-12-06). Ferie and the termination keep the general rules.",
+              "transformation": "Art. 6 of the protocol, in place of the permits of art. 161 for levels OV1 and OV2: the four abolished holidays as days, and 9 days a year (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. A fraction of month of 15 days or more counts as a whole month, as for the other workers; the reading of 'mese intero' as a month served every day would lose a twelfth to a hire on the 2nd (general criterion of 2026-12-06). Ferie and the termination keep the general rules. Art. 6 of the protocol (PDF p. 339): 'non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione secondo norma di legge e di contratto'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -9564,6 +9598,7 @@
               }
             ],
             "month_credit": "half_or_more",
+            "unpaid_days_unserved": true,
             "provenance": {
               "status": "derived",
               "location": {
@@ -9579,7 +9614,7 @@
                 "section": "Protocollo aggiuntivo 1 - Operatori di vendita, art. 6 - Permessi retribuiti",
                 "quote": "In sostituzione delle quattro festività abolite [...] verranno fruiti dai lavoratori altrettanti giorni ovvero mezze giornate di permesso individuale retribuito. [...] Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all'anno [...] I permessi non fruiti entro l'anno di maturazione decadranno e saranno pagati con la retribuzione in atto al momento della scadenza, oppure potranno essere fruiti in epoca successiva e comunque non oltre il 30 giugno dell'anno successivo. In caso di prestazione lavorativa ridotta, nel corso dell'anno di calendario, al lavoratore verrà corrisposto un dodicesimo dei permessi di cui al presente articolo per ogni mese intero di servizio prestato"
               },
-              "transformation": "Art. 6 of the protocol, in place of the permits of art. 161 for levels OV1 and OV2: the four abolished holidays as days, and 9 days a year (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. A fraction of month of 15 days or more counts as a whole month, as for the other workers; the reading of 'mese intero' as a month served every day would lose a twelfth to a hire on the 2nd (general criterion of 2026-12-06). Ferie and the termination keep the general rules.",
+              "transformation": "Art. 6 of the protocol, in place of the permits of art. 161 for levels OV1 and OV2: the four abolished holidays as days, and 9 days a year (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. A fraction of month of 15 days or more counts as a whole month, as for the other workers; the reading of 'mese intero' as a month served every day would lose a twelfth to a hire on the 2nd (general criterion of 2026-12-06). Ferie and the termination keep the general rules. Art. 6 of the protocol (PDF p. 339): 'non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione secondo norma di legge e di contratto'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -9765,6 +9800,7 @@
               }
             ],
             "month_credit": "half_or_more",
+            "unpaid_days_unserved": true,
             "provenance": {
               "status": "derived",
               "location": {
@@ -9780,7 +9816,7 @@
                 "section": "Protocollo aggiuntivo 1 - Operatori di vendita, art. 6 - Permessi retribuiti",
                 "quote": "In sostituzione delle quattro festività abolite [...] verranno fruiti dai lavoratori altrettanti giorni ovvero mezze giornate di permesso individuale retribuito. [...] Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all'anno [...] I permessi non fruiti entro l'anno di maturazione decadranno e saranno pagati con la retribuzione in atto al momento della scadenza, oppure potranno essere fruiti in epoca successiva e comunque non oltre il 30 giugno dell'anno successivo. In caso di prestazione lavorativa ridotta, nel corso dell'anno di calendario, al lavoratore verrà corrisposto un dodicesimo dei permessi di cui al presente articolo per ogni mese intero di servizio prestato"
               },
-              "transformation": "Art. 6 of the protocol, in place of the permits of art. 161 for levels OV1 and OV2: the four abolished holidays as days, and 9 days a year (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. A fraction of month of 15 days or more counts as a whole month, as for the other workers; the reading of 'mese intero' as a month served every day would lose a twelfth to a hire on the 2nd (general criterion of 2026-12-06). Ferie and the termination keep the general rules.",
+              "transformation": "Art. 6 of the protocol, in place of the permits of art. 161 for levels OV1 and OV2: the four abolished holidays as days, and 9 days a year (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. A fraction of month of 15 days or more counts as a whole month, as for the other workers; the reading of 'mese intero' as a month served every day would lose a twelfth to a hire on the 2nd (general criterion of 2026-12-06). Ferie and the termination keep the general rules. Art. 6 of the protocol (PDF p. 339): 'non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione secondo norma di legge e di contratto'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -9801,6 +9837,7 @@
               }
             ],
             "month_credit": "half_or_more",
+            "unpaid_days_unserved": true,
             "provenance": {
               "status": "derived",
               "location": {
@@ -9816,7 +9853,7 @@
                 "section": "Protocollo aggiuntivo 1 - Operatori di vendita, art. 6 - Permessi retribuiti",
                 "quote": "In sostituzione delle quattro festività abolite [...] verranno fruiti dai lavoratori altrettanti giorni ovvero mezze giornate di permesso individuale retribuito. [...] Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all'anno [...] I permessi non fruiti entro l'anno di maturazione decadranno e saranno pagati con la retribuzione in atto al momento della scadenza, oppure potranno essere fruiti in epoca successiva e comunque non oltre il 30 giugno dell'anno successivo. In caso di prestazione lavorativa ridotta, nel corso dell'anno di calendario, al lavoratore verrà corrisposto un dodicesimo dei permessi di cui al presente articolo per ogni mese intero di servizio prestato"
               },
-              "transformation": "Art. 6 of the protocol, in place of the permits of art. 161 for levels OV1 and OV2: the four abolished holidays as days, and 9 days a year (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. A fraction of month of 15 days or more counts as a whole month, as for the other workers; the reading of 'mese intero' as a month served every day would lose a twelfth to a hire on the 2nd (general criterion of 2026-12-06). Ferie and the termination keep the general rules.",
+              "transformation": "Art. 6 of the protocol, in place of the permits of art. 161 for levels OV1 and OV2: the four abolished holidays as days, and 9 days a year (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. A fraction of month of 15 days or more counts as a whole month, as for the other workers; the reading of 'mese intero' as a month served every day would lose a twelfth to a hire on the 2nd (general criterion of 2026-12-06). Ferie and the termination keep the general rules. Art. 6 of the protocol (PDF p. 339): 'non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione secondo norma di legge e di contratto'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -12381,6 +12418,54 @@
         ]
       },
       {
+        "id": "2026-12-24-ai-terziario-confesercenti-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 225 - Quattordicesima mensilità, p. 153 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-terziario-confesercenti-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the OCR text of p. 153 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-terziario-confesercenti-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          }
+        ],
+        "findings": [
+          "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "A second reading it gives: 'suddetta data' may be the 30 June of the pay instead of the 1 July of the payment, and the twelve months are July to June on both.",
+          "Difference on the count, outside the months checked: from this page alone ('mesi interi di servizio prestato') it leaves March out and gives 3/12 to the worker hired on 17 March 2026; the file counts March, 4/12, on the rule of the fractions of 15 days (p. 146, 153), which it was not shown."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-terziario-confesercenti-absence-hour",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -12400,6 +12485,60 @@
         "findings": [
           "An absence of eight hours of one date without AbsenceEvent.working_days stops at the 1/26: 70.12 at level IV in April 2026, not 86.81.",
           "Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-terziario-confesercenti-unpaid-periods",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th, the 14th and the paid permits in the periods without pay: arts. 161, 193, 208, 224 and 225 and art. 6 of the protocol (text of 27 February 2026, PDF pp. 121, 138, 146, 153 and 339).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules_by_level"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level IV, the minimum: 14th from 1,257.46 to 1,152.67, 13th from 1,292.46 to 1,184.76; the operatori di vendita from 1,187.00 to 1,088.08 and from 1,220.04 to 1,118.37; fifteen days paid keep the twelfth.",
+          "The same month gives no permit in place of 2.67 hours, and of 6.00 more for the operatori di vendita.",
+          "Art. 193: injured on 1 January 2026, July gives no permit in place of 6.00 and 2.67 hours, June the whole; the ferie of the law and the TFR go on (maintainer criterion)."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-terziario-confesercenti-unpaid-periods-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 161, 193, 208, 224 and 225 and art. 6 of the protocol (text of 27 February 2026, PDF pp. 121, 138, 146, 153 and 339), on the text of the pages, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules_by_level"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-terziario-confesercenti-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths of the 13th and of the 14th and eleven months of permits for a month without pay; nothing lost for a day; no permit, 13th or 14th matures after day 180 of an injury; the words decide, not a choice of the parties.",
+          "OPEN: a leave to the 15th of April. The pages given to the reader do not hold art. 208 (PDF p. 146), and by their words alone the reader prefers a month lost; the file keeps the month with fifteen days, by art. 208, which the notes to arts. 224 and 225 name.",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.",
+          "OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say."
         ]
       }
     ],

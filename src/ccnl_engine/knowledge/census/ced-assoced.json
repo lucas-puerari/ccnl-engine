@@ -358,11 +358,15 @@
         "section": "Art. 268"
       },
       "discriminant": "easi_contribution",
-      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.health_funds[easi]",
-      "calculation": "contractual_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 2025 Art. 268 quote says employer €17 and employee €2.50; the bundle still has €15 and €2. Correct effective dates and amounts, then add a ced-assoced EASI contribution calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine/fund/health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_amounts_of_the_ced_renewal[easi-day3-15-2-36]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_amounts_of_the_ced_renewal[easi-day5-17-2.5-40]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_shares_of_the_ced_are_on_twelve_months"
+      ],
+      "remediation": "Recheck art. 268 at the next renewal."
     },
     {
       "id": "contractual_funds_easi_nonpayment",
@@ -373,11 +377,16 @@
         "section": "Art. 268"
       },
       "discriminant": "easi_nonpayment",
-      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.health_funds[easi].alternative",
-      "calculation": "contractual_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The renewal changes the alternative EASI element from €36 to €40; bundle is still €36. Update dated amount and add a ced-assoced nonpayment payroll/TFR test."
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine/fund/health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[ced-assoced-easi-117.46]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[ced-assoced-easi-40.00-20.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[ced-assoced-easi-40.00-40.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[ced-assoced-easi-10.00-30.00]"
+      ],
+      "remediation": "Recheck art. 268 at the next renewal: 40.00 for 14 months, pay of the month, by the hours of a part-timer (the clause says nothing)."
     },
     {
       "id": "contractual_funds_ebce_contribution",
@@ -388,11 +397,15 @@
         "section": "Art. 221"
       },
       "discriminant": "ebce_contribution",
-      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.health_funds[ebce]",
-      "calculation": "contractual_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 2025 Art. 221 quote says €11 employer + €4 employee for 12 months; bundle has €8 + €3 for 14 months. Update effective dates, amounts and frequency and add a ced-assoced EBCE contribution test."
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine/fund/health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_amounts_of_the_ced_renewal[ebce-day1-8-3-30]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_amounts_of_the_ced_renewal[ebce-day2-11-4-30]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_shares_of_the_ced_are_on_twelve_months"
+      ],
+      "remediation": "Recheck art. 221 at the next renewal. LIMIT: the shares on the 13th and the 14th before September 2025 are not posted."
     },
     {
       "id": "contractual_funds_ebce_nonpayment",
@@ -403,11 +416,17 @@
         "section": "Art. 221"
       },
       "discriminant": "ebce_nonpayment",
-      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.health_funds[ebce].alternative",
-      "calculation": "contractual_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The renewal changes EBCE nonpayment element from €26 to €30; bundle remains €26. Update dated amount and add a ced-assoced alternative-pay and TFR test."
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine/fund/health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[ced-assoced-ebce-116.88]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[ced-assoced-ebce-30.00-30.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[ced-assoced-ebce-30.00-30.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[ced-assoced-ebce-7.50-22.50]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_amounts_of_the_ced_renewal[ebce-day0-8-3-26]"
+      ],
+      "remediation": "Recheck art. 221 at the next renewal: 30.00 for 14 months, pay of the month, whole for a part-timer."
     },
     {
       "id": "contractual_funds_rlst_employer",
@@ -590,6 +609,23 @@
       "remediation": "No nursing-break INPS full-pay rule in work_rules.insured_absence; add payroll rule and ced-assoced test."
     },
     {
+      "id": "leave_permits_parental_leave",
+      "institute": "leave",
+      "variant": "permits_parental_leave",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 119"
+      },
+      "discriminant": "permits_parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.leave_rules.permits",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_parental_leave_matures_no_permit_where_the_text_names_it[ced-assoced]"
+      ],
+      "remediation": "The other reading, art. 34 c. 5 D.Lgs. 151/2001 without the agreement, is in the note of the rule with its amounts. Recheck the linked tests against the clause (PDF p. 26) when the text changes."
+    },
+    {
       "id": "leave_rol_new_hires",
       "institute": "leave",
       "variant": "rol_new_hires",
@@ -648,6 +684,23 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No 12-hour annual paid union assembly entry; add work_rules.leave_rules entry and ced-assoced test."
+    },
+    {
+      "id": "leave_unpaid_absence",
+      "institute": "leave",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 119"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.leave_rules.permits",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[ced-assoced]"
+      ],
+      "remediation": "The days without any pay are not served. Recheck the linked tests against the clause (PDF p. 26) when the text changes."
     },
     {
       "id": "maternity_leave_compulsory",
@@ -1216,6 +1269,23 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Check one real-pay month by Christmas and fractions per whole service month; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "thirteenth_month_unpaid_periods",
+      "institute": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Artt. 175-176"
+      },
+      "discriminant": "unpaid_periods",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[ced-assoced]"
+      ],
+      "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 30) when the text changes."
     },
     {
       "id": "training_indemnity_imef_early_termination",

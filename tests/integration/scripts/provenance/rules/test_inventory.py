@@ -46,6 +46,22 @@ def test_the_insured_absences_are_in_the_inventory() -> None:
         "disability_permit",
         "extraordinary_leave",
         "injury",
+        "wage_guarantee",
+    }
+
+
+def test_each_fund_listed_by_sector_is_a_rule() -> None:
+    """A CCNL may list its solidarity funds by INPS sector, or state the only one."""
+    paths = {
+        (rule.file.rsplit("/", 1)[-1].removesuffix(".json"), rule.path)
+        for rule in inventory()
+        if rule.path.startswith("solidarity_fund")
+    }
+
+    assert paths > {
+        ("comunicazione-artigianato-confartigianato", "solidarity_funds[0]"),
+        ("telecomunicazioni-asstel", "solidarity_funds[3]"),
+        ("pulizia-artigianato-confartigianato", "solidarity_fund"),
     }
 
 

@@ -44,6 +44,16 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "HigherDuties.replaces_absent": (
+        "honoured by the non-blocking higher_duties_passage_reached notice; "
+        "test_unimatica_higher_duties_text.py::"
+        "test_five_months_in_a_row_give_the_level"
+    ),
+    "SicknessEpisode.during_notice": (
+        "honoured by the non-blocking sickness_during_notice_unstated notice; "
+        "test_unimatica_notice_sickness_text.py::"
+        "test_the_run_asks_when_a_notice_may_run"
+    ),
     "DamageClaim.thing": (
         "honoured by the non-blocking damage_facts_unknown notice; "
         "tests/mutation/ccnl_engine/personal_withholding/damage/"
@@ -409,6 +419,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
         ),
         "honoured by the non-blocking service_lodging notice, not a blocker; "
         "test_lodging_rules shows the notice",
+    ),
+    "Employment.assigned_tasks": (
+        "honoured by the non-blocking assigned_tasks_unstated notice, not a "
+        "blocker; the tests of compensation.task show the notice"
     ),
     "Employment.work_pattern": (
         "honoured by the non-blocking holiday_weekdays_unknown notice, not a "

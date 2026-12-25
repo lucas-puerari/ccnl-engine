@@ -49,9 +49,17 @@ def test_the_extra_months_are_paid_on_their_contractual_days() -> None:
 
 
 def test_a_date_the_plan_names_and_an_alternative_calendar() -> None:
-    """March paid on 5 April; the quattordicesima moved to the July salary."""
-    dated = year(commercio_l4(), payment_dates={"2026-03-regular": date(2026, 4, 5)})
-    assert "2026-03-regular@2026-04-05" in _ids(_ENGINE.plan_payments(dated))
+    """March paid on 5 April, the 14th on the day of the July salary or in July.
+
+    Commercio accrues it to 30 June: only its day moves.  Alimentari PMI names
+    no accrual period, and the override moves the run.
+    """
+    dates = {
+        "2026-03-regular": date(2026, 4, 5),
+        "2026-06-fourteenth": date(2026, 7, 28),
+    }
+    dated = _ids(_ENGINE.plan_payments(year(commercio_l4(), payment_dates=dates)))
+    assert {"2026-03-regular@2026-04-05", "2026-06-fourteenth@2026-07-28"} <= set(dated)
     override = CalendarOverride(
         calendar=WorkCalendar.from_additional_months(
             2026, 14, fourteenth_payment_month=7
@@ -59,7 +67,8 @@ def test_a_date_the_plan_names_and_an_alternative_calendar() -> None:
         reason=CalendarOverrideReason.PAYMENT_MONTH,
         note="quattordicesima paid with the July salary",
     )
-    moved = replace(year(commercio_l4()), calendar_override=override)
+    worker = replace(commercio_l4(), ccnl_id="alimentari-pmi-unionalimentari")
+    moved = replace(year(worker), calendar_override=override)
     ids = _ids(_ENGINE.plan_payments(moved))
     assert any(i.startswith("2026-07-fourteenth@") for i in ids)
     assert not any(i.startswith("2026-06-fourteenth@") for i in ids)

@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.absence.insured.services import InsuredTerms
+    from ccnl_engine.absence.payer.models import DayCover
     from ccnl_engine.compensation.polling_duty.rules import PollingDutyTerms
     from ccnl_engine.decision.models import (
         CalculationDecision,
@@ -184,6 +185,8 @@ class EventEffect:
         figurative_pay: Pay a public employee loses in a leave, on which the
             credit and life insurance contributions are due all the same.
         work_tfr: Place in the TFR base of the overtime or premium it pays.
+        cover: Who pays the days a sickness or an insured leave takes off the
+            month; ``None`` when the handler could not say it.
     """
 
     items: list[PayItem] = field(default_factory=list)
@@ -214,6 +217,7 @@ class EventEffect:
     insurer_ferie: Decimal = _ZERO
     limitations: tuple[str, ...] = ()
     work_tfr: TfrShare = field(default_factory=TfrShare)
+    cover: DayCover | None = None
 
     @property
     def deducted(self) -> Decimal:

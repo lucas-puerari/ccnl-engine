@@ -3050,7 +3050,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "6c0bed6aed95edc8604e7a650fdb4bf7b1ac1ca52f73cc1946a3f05f36e7da9b",
+    "source_hash": "9574cf8eaae92996d9c10e927b3fec8bdd204f369e4bab9011946df014810746",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -3739,7 +3739,8 @@
           "verified_at": "2026-10-15T12:28:35Z",
           "review_id": "2026-10-15-ai-texts-domestic"
         },
-        "transformation": "Job kept 10, 45 and 180 calendar days by seniority up to 6 months, up to 2 years and above (c. 4), counted on the 365 days from the event (c. 5); paid 8, 10 and 15 days in the year, 50% up to the third day and 100% after (c. 7). An oncological illness documented by the ASL (c. 6, SicknessEpisode.serious_illness) keeps the post 50% longer: 15, 68 and 270 days (45 x 1.5 = 67.5, the 68th day still in part within the period); the paid days of c. 7 do not change. Art. 39 c. 3 (PDF p. 45): 'La tredicesima mensilità matura anche durante le assenze per malattia, infortunio sul lavoro, malattia professionale e maternità, nei limiti del periodo di conservazione del posto': the sick days past the 10, 45 or 180 days, longer for an oncological illness, accrue none (extra_months_within_comporto)."
+        "transformation": "Job kept 10, 45 and 180 calendar days by seniority up to 6 months, up to 2 years and above (c. 4), counted on the 365 days from the event (c. 5); paid 8, 10 and 15 days in the year, 50% up to the third day and 100% after (c. 7). An oncological illness documented by the ASL (c. 6, SicknessEpisode.serious_illness) keeps the post 50% longer: 15, 68 and 270 days (45 x 1.5 = 67.5, the 68th day still in part within the period); the paid days of c. 7 do not change. Art. 39 c. 3 (PDF p. 45): 'La tredicesima mensilità matura anche durante le assenze per malattia, infortunio sul lavoro, malattia professionale e maternità, nei limiti del periodo di conservazione del posto': the sick days past the 10, 45 or 180 days, longer for an oncological illness, accrue none (extra_months_within_comporto).",
+        "note": "READING, work on some days of the week: the days of sickness are those of the calendar, worked or not, as chiarimento a verbale 2 has them ('giorni di calendario', thirtieths, 'esempio: malattia'). Three days a week, Monday to Wednesday, level DS, ill from Thursday to Sunday: 58.06 lost with no day of work missed, the same as from Monday to Wednesday. Other reading, the agreed days alone: nothing lost there, more in a whole week. No INPS rule bears on it, since INPS pays no sickness to domestic workers."
       }
     },
     "parental_hourly": {
