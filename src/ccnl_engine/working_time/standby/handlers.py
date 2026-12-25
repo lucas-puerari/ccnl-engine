@@ -21,6 +21,7 @@ from ccnl_engine.working_time.standby.rules import (
     standby_issues,
     travel_pay,
 )
+from ccnl_engine.working_time.standby.share.rules import share_pay
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
@@ -160,7 +161,8 @@ def _rules_of(
     """Return the standby rules of the run and the band of the level.
 
     Returns:
-        The rules and the band, ``None`` when the CCNL pays by the turn.
+        The rules and the band, ``None`` when the CCNL pays by the turn or
+        a share of the hour.
 
     Raises:
         MissingRuleError: When the CCNL has no standby rules or the level
@@ -168,7 +170,7 @@ def _rules_of(
     """
     rules = None if terms is None else terms.rules
     band = None if rules is None or terms is None else rules.band_of(terms.level_code)
-    turn = rules is not None and rules.turn_rate is not None
+    turn = rules is not None and (rules.turn_rate or rules.hour_shares) is not None
     if terms is None or rules is None or (band is None and not turn):
         detail = (
             "the CCNL of the run has no standby rates"
@@ -196,8 +198,14 @@ def _band_pay(
 
     Raises:
         MissingRuleError: When the event counts hours and the CCNL pays by
-            the day only (no ``hourly_divisor``).
+            the day only (no ``hourly_divisor``), or the hours of a holiday,
+            which only the CCNLs that pay a share of the hour set.
     """
+    if event.kind is StandbyKind.HOLIDAY_HOURS:
+        msg = "the CCNL sets no pay for an hour of standby on a holiday: state days"
+        raise MissingRuleError(
+            msg, as_of=event.event_date, feature=_FEATURE, ruleset=ruleset
+        )
     call_fee = present(rules.call_fee)
     with rule_scope(ruleset=ruleset, feature=_FEATURE):
         rate = _series(band.rates, event.kind).value_at(event.event_date)
@@ -225,6 +233,9 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
     reject_manager(event, rules, ctx.hourly)
     if event.kind in _FLAT:
         rate, standby = _flat_pay(event, rules, terms.ruleset)
+        fee = _ZERO
+    elif rules.hour_shares is not None:
+        rate, standby = share_pay(event, rules.hour_shares, ctx.hourly)
         fee = _ZERO
     elif band is None:
         rate, standby = _turn_pay(event, rules, terms.ruleset)
