@@ -116,7 +116,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "PMI NON ARTIGIANE: the verbale integrativo of 25 November 2024 (pp. 2-3) has a table of the 'Imprese artigiane' and one of the 'PMI', 7.00 higher at level 4 from November 2026. An employer that is not artisan states EmployerProfile.subsector 'pmi' and is paid the PMI table (levels base_salary_by_subsector); the micro-imprese non artigiane, which the CCNL puts in the same Parte II ('alle micro-imprese non artigiane così come definite dalle normative vigenti'), take it too, the higher table (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). An employer stating no sub-sector is paid the artisan table."
+        "text": "PMI NON ARTIGIANE: the verbale integrativo of 25 November 2024 (pp. 2-3) has a table of the 'Imprese artigiane' and one of the 'PMI', 7.00 higher at level 4 from November 2026. An employer that is not artisan states EmployerProfile.subsector 'pmi' ('pmi_ict' when it is an ICT firm) and is paid the PMI table (levels base_salary_by_subsector); the micro-imprese non artigiane, which the CCNL puts in the same Parte II ('alle micro-imprese non artigiane così come definite dalle normative vigenti'), take it too, the higher table (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). An artisan firm states 'artigianato', or 'ict'; one stating no sub-sector pays the artisan table, with a notice."
       },
       {
         "kind": "simplification",
@@ -179,7 +179,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: operai art. 63 in working days from the next Monday; impiegati art. 70 by level and service from the next 1st or 15th, the ICT companies art. 70 bis (Employer.subsector ict, asked of every employer); sickness and injury suspend the notice. Levels 2 to 6 hold operai and impiegati: Employment.category is asked. A closure gives the operai of 5 and 6 four weeks; a closure in bankruptcy, which art. 49 excludes, is not told apart. The apprentice's notice, which sickness does not suspend, is not distinguished.",
+        "text": "TERMINATION NOTICE: operai art. 63 in working days from the next Monday; impiegati art. 70 by level and service from the next 1st or 15th, the ICT companies art. 70 bis (EmployerProfile.subsector 'ict' or 'pmi_ict', against 'artigianato' or 'pmi'; asked for an impiegato alone); sickness and injury suspend the notice. Levels 2 to 6 hold operai and impiegati: Employment.category is asked. A closure gives the operai of 5 and 6 four weeks; a closure in bankruptcy, which art. 49 excludes, is not told apart. The apprentice's notice, which sickness does not suspend, is not distinguished.",
         "capability": "termination_notice"
       }
     ]
@@ -484,6 +484,16 @@
         },
         "minimum_before_by_subsector": {
           "pmi": {
+            "1A": "2333.72",
+            "1B": "2033.99",
+            "2": "1908.13",
+            "3": "1789.61",
+            "4": "1660.56",
+            "5bis": "1518.97",
+            "5": "1452.30",
+            "6": "1367.60"
+          },
+          "pmi_ict": {
             "1A": "2333.72",
             "1B": "2033.99",
             "2": "1908.13",
@@ -1030,6 +1040,134 @@
               }
             }
           ]
+        },
+        "pmi_ict": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1425.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "6 € 1.367,60 € 1.425,25 € 1.462,31 € 1.499,37 € 1.538,08"
+                },
+                "transformation": "Level 6 of the PMI non artigiane from 2024-12-01: 1425.25 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1462.31",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "6 € 1.367,60 € 1.425,25 € 1.462,31 € 1.499,37 € 1.538,08"
+                },
+                "transformation": "Level 6 of the PMI non artigiane from 2025-07-01: 1462.31 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1499.37",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "6 € 1.367,60 € 1.425,25 € 1.462,31 € 1.499,37 € 1.538,08"
+                },
+                "transformation": "Level 6 of the PMI non artigiane from 2026-03-01: 1499.37 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "1538.08",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "6 € 1.367,60 € 1.425,25 € 1.462,31 € 1.499,37 € 1.538,08"
+                },
+                "transformation": "Level 6 of the PMI non artigiane from 2026-11-01: 1538.08 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
         }
       },
       "passages": [
@@ -1267,6 +1405,134 @@
       },
       "base_salary_by_subsector": {
         "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1513.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 € 1.452,30 € 1.513,52 € 1.552,88 € 1.592,24 € 1.633,35"
+                },
+                "transformation": "Level 5 of the PMI non artigiane from 2024-12-01: 1513.52 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1552.88",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 € 1.452,30 € 1.513,52 € 1.552,88 € 1.592,24 € 1.633,35"
+                },
+                "transformation": "Level 5 of the PMI non artigiane from 2025-07-01: 1552.88 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1592.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 € 1.452,30 € 1.513,52 € 1.552,88 € 1.592,24 € 1.633,35"
+                },
+                "transformation": "Level 5 of the PMI non artigiane from 2026-03-01: 1592.24 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "1633.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 € 1.452,30 € 1.513,52 € 1.552,88 € 1.592,24 € 1.633,35"
+                },
+                "transformation": "Level 5 of the PMI non artigiane from 2026-11-01: 1633.35 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        },
+        "pmi_ict": {
           "periods": [
             {
               "valid_from": "2024-12-01",
@@ -1756,6 +2022,134 @@
               }
             }
           ]
+        },
+        "pmi_ict": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1583.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 BIS € 1.518,97 € 1.583,00 € 1.624,16 € 1.665,32 € 1.708,31"
+                },
+                "transformation": "Level 5 BIS of the PMI non artigiane from 2024-12-01: 1583.00 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1624.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 BIS € 1.518,97 € 1.583,00 € 1.624,16 € 1.665,32 € 1.708,31"
+                },
+                "transformation": "Level 5 BIS of the PMI non artigiane from 2025-07-01: 1624.16 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1665.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 BIS € 1.518,97 € 1.583,00 € 1.624,16 € 1.665,32 € 1.708,31"
+                },
+                "transformation": "Level 5 BIS of the PMI non artigiane from 2026-03-01: 1665.32 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "1708.31",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 BIS € 1.518,97 € 1.583,00 € 1.624,16 € 1.665,32 € 1.708,31"
+                },
+                "transformation": "Level 5 BIS of the PMI non artigiane from 2026-11-01: 1708.31 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -1959,6 +2353,134 @@
       },
       "base_salary_by_subsector": {
         "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1730.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "4 € 1.660,56 € 1.730,56 € 1.775,56 € 1.820,56 € 1.867,56"
+                },
+                "transformation": "Level 4 of the PMI non artigiane from 2024-12-01: 1730.56 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1775.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "4 € 1.660,56 € 1.730,56 € 1.775,56 € 1.820,56 € 1.867,56"
+                },
+                "transformation": "Level 4 of the PMI non artigiane from 2025-07-01: 1775.56 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1820.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "4 € 1.660,56 € 1.730,56 € 1.775,56 € 1.820,56 € 1.867,56"
+                },
+                "transformation": "Level 4 of the PMI non artigiane from 2026-03-01: 1820.56 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "1867.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "4 € 1.660,56 € 1.730,56 € 1.775,56 € 1.820,56 € 1.867,56"
+                },
+                "transformation": "Level 4 of the PMI non artigiane from 2026-11-01: 1867.56 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        },
+        "pmi_ict": {
           "periods": [
             {
               "valid_from": "2024-12-01",
@@ -2414,6 +2936,134 @@
               }
             }
           ]
+        },
+        "pmi_ict": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1865.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "3 € 1.789,61 € 1.865,05 € 1.913,55 € 1.962,05 € 2.012,70"
+                },
+                "transformation": "Level 3 of the PMI non artigiane from 2024-12-01: 1865.05 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1913.55",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "3 € 1.789,61 € 1.865,05 € 1.913,55 € 1.962,05 € 2.012,70"
+                },
+                "transformation": "Level 3 of the PMI non artigiane from 2025-07-01: 1913.55 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1962.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "3 € 1.789,61 € 1.865,05 € 1.913,55 € 1.962,05 € 2.012,70"
+                },
+                "transformation": "Level 3 of the PMI non artigiane from 2026-03-01: 1962.05 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "2012.70",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "3 € 1.789,61 € 1.865,05 € 1.913,55 € 1.962,05 € 2.012,70"
+                },
+                "transformation": "Level 3 of the PMI non artigiane from 2026-11-01: 2012.70 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -2617,6 +3267,134 @@
       },
       "base_salary_by_subsector": {
         "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1988.57",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "2 € 1.908,13 € 1.988,57 € 2.040,28 € 2.091,99 € 2.146,00"
+                },
+                "transformation": "Level 2 of the PMI non artigiane from 2024-12-01: 1988.57 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "2040.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "2 € 1.908,13 € 1.988,57 € 2.040,28 € 2.091,99 € 2.146,00"
+                },
+                "transformation": "Level 2 of the PMI non artigiane from 2025-07-01: 2040.28 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "2091.99",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "2 € 1.908,13 € 1.988,57 € 2.040,28 € 2.091,99 € 2.146,00"
+                },
+                "transformation": "Level 2 of the PMI non artigiane from 2026-03-01: 2091.99 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "2146.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "2 € 1.908,13 € 1.988,57 € 2.040,28 € 2.091,99 € 2.146,00"
+                },
+                "transformation": "Level 2 of the PMI non artigiane from 2026-11-01: 2146.00 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        },
+        "pmi_ict": {
           "periods": [
             {
               "valid_from": "2024-12-01",
@@ -3072,6 +3850,134 @@
               }
             }
           ]
+        },
+        "pmi_ict": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "2119.73",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 B € 2.033,99 € 2.119,73 € 2.174,85 € 2.229,97 € 2.287,54"
+                },
+                "transformation": "Level 1 B of the PMI non artigiane from 2024-12-01: 2119.73 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "2174.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 B € 2.033,99 € 2.119,73 € 2.174,85 € 2.229,97 € 2.287,54"
+                },
+                "transformation": "Level 1 B of the PMI non artigiane from 2025-07-01: 2174.85 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "2229.97",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 B € 2.033,99 € 2.119,73 € 2.174,85 € 2.229,97 € 2.287,54"
+                },
+                "transformation": "Level 1 B of the PMI non artigiane from 2026-03-01: 2229.97 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "2287.54",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 B € 2.033,99 € 2.119,73 € 2.174,85 € 2.229,97 € 2.287,54"
+                },
+                "transformation": "Level 1 B of the PMI non artigiane from 2026-11-01: 2287.54 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -3366,6 +4272,134 @@
       },
       "base_salary_by_subsector": {
         "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "2432.10",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 A € 2.333,72 € 2.432,10 € 2.495,34 € 2.558,58 € 2.624,63"
+                },
+                "transformation": "Level 1 A of the PMI non artigiane from 2024-12-01: 2432.10 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "2495.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 A € 2.333,72 € 2.432,10 € 2.495,34 € 2.558,58 € 2.624,63"
+                },
+                "transformation": "Level 1 A of the PMI non artigiane from 2025-07-01: 2495.34 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "2558.58",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 A € 2.333,72 € 2.432,10 € 2.495,34 € 2.558,58 € 2.624,63"
+                },
+                "transformation": "Level 1 A of the PMI non artigiane from 2026-03-01: 2558.58 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "2624.63",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 A € 2.333,72 € 2.432,10 € 2.495,34 € 2.558,58 € 2.624,63"
+                },
+                "transformation": "Level 1 A of the PMI non artigiane from 2026-11-01: 2624.63 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        },
+        "pmi_ict": {
           "periods": [
             {
               "valid_from": "2024-12-01",
@@ -4304,7 +5338,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "b7767c545845c438728ee3251e2cc97fdb9745e0986e5d87aead0e221c65d01d",
+    "source_hash": "785689616b3ce01da3529bde0f96c8dd0b2ec57198b8f1ea788e1a8218c1aac1",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6009,7 +7043,8 @@
           ],
           "days": 50,
           "working_days": true,
-          "starts": "monday"
+          "starts": "monday",
+          "month_working_days": "21.625"
         },
         {
           "levels": [
@@ -6024,7 +7059,8 @@
           ],
           "days": 40,
           "working_days": true,
-          "starts": "monday"
+          "starts": "monday",
+          "month_working_days": "21.625"
         },
         {
           "levels": [
@@ -6039,7 +7075,8 @@
           ],
           "days": 30,
           "working_days": true,
-          "starts": "monday"
+          "starts": "monday",
+          "month_working_days": "21.625"
         },
         {
           "levels": [
@@ -6054,7 +7091,8 @@
           ],
           "days": 25,
           "working_days": true,
-          "starts": "monday"
+          "starts": "monday",
+          "month_working_days": "21.625"
         },
         {
           "levels": [
@@ -6070,7 +7108,8 @@
           ],
           "days": 20,
           "working_days": true,
-          "starts": "monday"
+          "starts": "monday",
+          "month_working_days": "21.625"
         },
         {
           "levels": [
@@ -6228,7 +7267,7 @@
           "section": "Artt. 49, 63, 69 e 70 - Preavviso",
           "quote": "I termini di disdetta decorrono dal 1° al 15° di ciascun mese."
         },
-        "transformation": "Art. 70, impiegati, for either cause, up to 5 years of service, up to 10 and beyond: 1A and 1B 2 1/2, 3 1/2, 4 1/2 months; 2 and 3 1 1/2, 2, 2 1/2; 4 to 6 1, 1 1/2, 2. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th.",
+        "transformation": "Art. 70, impiegati, for either cause, up to 5 years of service, up to 10 and beyond: 1A and 1B 2 1/2, 3 1/2, 4 1/2 months; 2 and 3 1 1/2, 2, 2 1/2; 4 to 6 1, 1 1/2, 2. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th. The pay of an operaio not given his notice is of 'le ore lavorative mancanti al compimento del preavviso' (art. 63), an hour being the month over 173 (art. 60): eight hours a day are 21.625 days a month, not 22: 30 days of a level 4 hired in 2020 are EUR 2,775.10 in March 2026, not 2,727.80.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6241,6 +7280,7 @@
       }
     },
     "subsector_rules": {
+      "artigianato": {},
       "ict": {
         "notice": {
           "bands": [
@@ -6274,7 +7314,8 @@
               ],
               "days": 50,
               "working_days": true,
-              "starts": "monday"
+              "starts": "monday",
+              "month_working_days": "21.625"
             },
             {
               "levels": [
@@ -6289,7 +7330,8 @@
               ],
               "days": 40,
               "working_days": true,
-              "starts": "monday"
+              "starts": "monday",
+              "month_working_days": "21.625"
             },
             {
               "levels": [
@@ -6304,7 +7346,8 @@
               ],
               "days": 30,
               "working_days": true,
-              "starts": "monday"
+              "starts": "monday",
+              "month_working_days": "21.625"
             },
             {
               "levels": [
@@ -6319,7 +7362,8 @@
               ],
               "days": 25,
               "working_days": true,
-              "starts": "monday"
+              "starts": "monday",
+              "month_working_days": "21.625"
             },
             {
               "levels": [
@@ -6335,7 +7379,8 @@
               ],
               "days": 20,
               "working_days": true,
-              "starts": "monday"
+              "starts": "monday",
+              "month_working_days": "21.625"
             },
             {
               "levels": [
@@ -6483,26 +7528,300 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-area-comunicazione-consolidato-2024",
-                "title": "CCNL Area Comunicazione artigianato, testo coordinato del 18 novembre 2024",
-                "kind": "associazione",
-                "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
-                "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
+                "document_id": "rinnovo-area-comunicazione-2022-05-16",
+                "title": "Ipotesi di accordo per il rinnovo del CCNL Area Comunicazione, 16 maggio 2022 (CNEL, deposito 151664)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+                "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2"
               },
-              "page": "57, 64-65, 69-70",
-              "section": "Art. 70 bis - Preavviso nel settore ICT",
-              "quote": "In caso di dimissioni e licenziamento dei soli lavoratori dipendenti non in prova delle imprese operanti nel settore dell'ICT il periodo di preavviso dovuto ex art. 70 è stabilito nella seguente misura:"
+              "page": "9",
+              "section": "Norme speciali per le imprese dell'ICT - Preavviso (art. 70 bis of the consolidated text)",
+              "quote": "In caso di dimissioni e licenziamento dei soli lavoratori dipendenti non in prova delle imprese operanti nel settore dell'ICT il periodo di preavviso dovuto ex art. 70 è stabilito nella seguente misura: A) Per gli impiegati che non hanno superato i 5 anni di servizio: 1) 3 mesi e 20 gg per gli impiegati dei livelli 1° A e 1° B; 2) 2 mesi e 7 gg per gli impiegati dei livelli 2° e 3°; 3) 1 mese e 15 gg per gli impiegati dei livelli 4°, 5° bis, 5° e 6°."
             },
-            "transformation": "Art. 70 bis, impiegati of ICT companies: 1A and 1B 3 months 20 days, 5 months, 6 months 20 days; 2 and 3 2 months 7 days, 3 months, 3 months 20 days; 4 to 6 1 1/2, 2 1/2, 3 months; the rest of art. 70 applies. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th.",
+            "transformation": "Art. 70 bis, impiegati of ICT companies: 1A and 1B 3 months 20 days, 5 months, 6 months 20 days; 2 and 3 2 months 7 days, 3 months, 3 months 20 days; 4 to 6 1 1/2, 2 1/2, 3 months; the rest of art. 70 applies. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th. The pay of an operaio not given his notice is of 'le ore lavorative mancanti al compimento del preavviso' (art. 63), an hour being the month over 173 (art. 60): eight hours a day are 21.625 days a month, not 22: 30 days of a level 4 hired in 2020 are EUR 2,775.10 in March 2026, not 2,727.80.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-17T00:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-17T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:38:21Z",
+              "effective_from": "2022-05-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:38:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-16-ai-comunicazione-notice"
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        }
+      },
+      "pmi_ict": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "5",
+                "6"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "grounds": [
+                "closure"
+              ],
+              "days": 28,
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 50,
+              "working_days": true,
+              "starts": "monday",
+              "month_working_days": "21.625"
+            },
+            {
+              "levels": [
+                "3"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 40,
+              "working_days": true,
+              "starts": "monday",
+              "month_working_days": "21.625"
+            },
+            {
+              "levels": [
+                "4"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 30,
+              "working_days": true,
+              "starts": "monday",
+              "month_working_days": "21.625"
+            },
+            {
+              "levels": [
+                "5bis"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 25,
+              "working_days": true,
+              "starts": "monday",
+              "month_working_days": "21.625"
+            },
+            {
+              "levels": [
+                "5",
+                "6"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 20,
+              "working_days": true,
+              "starts": "monday",
+              "month_working_days": "21.625"
+            },
+            {
+              "levels": [
+                "1A",
+                "1B"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 3,
+              "days": 20
+            },
+            {
+              "levels": [
+                "1A",
+                "1B"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 5
+            },
+            {
+              "levels": [
+                "1A",
+                "1B"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "months": 6,
+              "days": 20
+            },
+            {
+              "levels": [
+                "2",
+                "3"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 2,
+              "days": 7
+            },
+            {
+              "levels": [
+                "2",
+                "3"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 3
+            },
+            {
+              "levels": [
+                "2",
+                "3"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "months": 3,
+              "days": 20
+            },
+            {
+              "levels": [
+                "4",
+                "5bis",
+                "5",
+                "6"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 1,
+              "days": 15
+            },
+            {
+              "levels": [
+                "4",
+                "5bis",
+                "5",
+                "6"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 2,
+              "days": 15
+            },
+            {
+              "levels": [
+                "4",
+                "5bis",
+                "5",
+                "6"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "months": 3
             }
+          ],
+          "starts": "first_or_fifteenth",
+          "suspended_by": [
+            "sickness",
+            "injury"
+          ],
+          "tfr_base": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rinnovo-area-comunicazione-2022-05-16",
+                "title": "Ipotesi di accordo per il rinnovo del CCNL Area Comunicazione, 16 maggio 2022 (CNEL, deposito 151664)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+                "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2"
+              },
+              "page": "9",
+              "section": "Norme speciali per le imprese dell'ICT - Preavviso (art. 70 bis of the consolidated text)",
+              "quote": "In caso di dimissioni e licenziamento dei soli lavoratori dipendenti non in prova delle imprese operanti nel settore dell'ICT il periodo di preavviso dovuto ex art. 70 è stabilito nella seguente misura: A) Per gli impiegati che non hanno superato i 5 anni di servizio: 1) 3 mesi e 20 gg per gli impiegati dei livelli 1° A e 1° B; 2) 2 mesi e 7 gg per gli impiegati dei livelli 2° e 3°; 3) 1 mese e 15 gg per gli impiegati dei livelli 4°, 5° bis, 5° e 6°."
+            },
+            "transformation": "Art. 70 bis, impiegati of ICT companies: 1A and 1B 3 months 20 days, 5 months, 6 months 20 days; 2 and 3 2 months 7 days, 3 months, 3 months 20 days; 4 to 6 1 1/2, 2 1/2, 3 months; the rest of art. 70 applies. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th. The pay of an operaio not given his notice is of 'le ore lavorative mancanti al compimento del preavviso' (art. 63), an hour being the month over 173 (art. 60): eight hours a day are 21.625 days a month, not 22: 30 days of a level 4 hired in 2020 are EUR 2,775.10 in March 2026, not 2,727.80.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:38:21Z",
+              "effective_from": "2022-05-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:38:21Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
           }
         }
       }
@@ -7573,20 +8892,26 @@
         "date": "2026-12-25",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 35 bis, 38 bis, 53, 63, 66 and 70 of the signed text of 2018, read on the OCR and on the images of the pages.",
+        "scope": "Arts. 35 bis, 38 bis, 53, 63, 66 and 70 of the signed text of 2018 and the special rules on the ICT firms of the renewal of 2022, read on the OCR and on the images of the pages.",
         "independence": "same_process",
         "checked": [
-          "fixed_term_entry_pay"
+          "fixed_term_entry_pay",
+          "work_rules.subsector_rules"
         ],
         "outcome": "corrected",
         "sources": [
           {
             "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
             "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+            "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2"
           }
         ],
         "findings": [
-          "The fixed term of reinsertion of art. 38 bis was missing: its workers were paid at the level of the duties."
+          "The fixed term of reinsertion of art. 38 bis was missing: its workers were paid at the level of the duties.",
+          "No artisan firm outside the ICT could state its notice, and a PMI of the ICT had no value for its table and its notice together."
         ]
       }
     ]
@@ -7671,10 +8996,10 @@
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-6",
-        "extraction_timestamp": "2026-12-25T04:33:30Z",
+        "extraction_timestamp": "2026-12-25T04:38:21Z",
         "effective_from": "2018-02-27",
         "verified_by": "claude-opus-5-6",
-        "verified_at": "2026-12-25T04:33:30Z",
+        "verified_at": "2026-12-25T04:38:21Z",
         "verification_status": "verified",
         "review_id": "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows"
       },

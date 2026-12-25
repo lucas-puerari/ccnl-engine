@@ -115,7 +115,7 @@ def test_the_length_is_asked() -> None:
 def test_the_month_the_level_goes_up_is_no_promotion() -> None:
     """The increments of a stated service are of the level of each day.
 
-    Two increments: 21.70 at level 5 on 10 of the 22 days, 24.62 at level 5bis on 12.
+    Two increments: 22.72 at level 5 on 10 of the 22 days, 23.76 at level 5bis on 12.
     The TFR base is the pay of the month.
     """
     result = artisan(

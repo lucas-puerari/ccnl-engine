@@ -41,7 +41,8 @@ def test_the_first_day_of_each_part(
 def test_a_ccnl_without_the_clause_refuses_it() -> None:
     """Commercio sets no entry pay of a fixed term."""
     with pytest.raises(
-        InvalidInputError, match=r"^commercio-confcommercio sets no entry pay of a fixed"
+        InvalidInputError,
+        match=r"^commercio-confcommercio sets no entry pay of a fixed",
     ) as error:
         commercio_run(
             contract_type=FixedTerm(renewals=0, planned_months=12, entry_pay=True),
