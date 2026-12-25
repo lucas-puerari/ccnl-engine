@@ -119,7 +119,11 @@ def _sum(result: PeriodResult, text: str) -> Decimal:
 
 
 def _more(ccnl_id: str, omitted: str, **case: Any) -> Decimal:  # noqa: ANN401
-    """Return what a firm that omits the fund pays more than one that pays it."""
+    """Return what a firm that omits the fund pays more.
+
+    Returns:
+        The difference of the gross with a firm that pays it.
+    """
     outside, inside = (_run(ccnl_id, o, **case) for o in (omitted, ""))
     return outside.period_gross - inside.period_gross
 

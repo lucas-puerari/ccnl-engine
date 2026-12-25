@@ -1,7 +1,8 @@
 """CED, Fiori and Ortofrutticoli funds, paid or replaced by their element.
 
 CED, renewal of 2025, art. 221 (EBCE 11 + 4 EUR, else 30 EUR) and art. 268 (EASI
-17 + 2.50 EUR, else 40 EUR, both in the pay); Fiori art. 54 (Fondo EST 10 + 2 EUR, else 16 EUR);
+17 + 2.50 EUR, else 40 EUR, both in the pay); Fiori art. 54 (Fondo EST 10 + 2 EUR,
+else 16 EUR);
 Ortofrutticoli art. 23 (Fondo EST 10 EUR by the employer). Health funds
 carry the 10% INPS solidarity contribution on the employer share.
 """
