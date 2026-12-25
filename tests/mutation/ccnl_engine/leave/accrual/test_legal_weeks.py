@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -12,9 +13,13 @@ from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.models import FerieAccrual, LeaveRules
 from ccnl_engine.leave.permit.models import PermitHours, PermitRules
 from ccnl_engine.leave.types import LeaveBucket, MonthCredit
+from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, OPERAIO
 from tests.knowledge.ccnl_engine.leave import (
     test_unimatica_sickness_past_comporto_text as text,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
 
 _FERIE, _ROL = LeaveBucket.FERIE, LeaveBucket.ROL
 _WHOLE = MonthService(served=30, days=30, working=26)
@@ -26,9 +31,9 @@ def _part(served: int, working: int, *, known: bool = True) -> MonthService:
 
 
 def _credits(
+    facts: Mapping[str, MonthService | int | None],
     credit: MonthCredit | None = None,
     annual: str = "27",
-    **facts: MonthService | int | None,
 ) -> dict[LeaveBucket, tuple[Decimal, bool]]:
     rules = LeaveRules(
         default_annual_days=Decimal(annual),
@@ -74,7 +79,7 @@ def test_the_ferie_keep_the_four_weeks(
     facts: dict[str, MonthService | int | None], ferie: str, exact: bool
 ) -> None:
     """20 days of a year, 24 on six days, and what is above on the days that count."""
-    assert _credits(**facts)[_FERIE] == (Decimal(ferie), exact)
+    assert _credits(facts)[_FERIE] == (Decimal(ferie), exact)
 
 
 def test_the_days_that_count_follow_the_month_rule() -> None:
@@ -83,7 +88,7 @@ def test_the_days_that_count_follow_the_month_rule() -> None:
         (MonthCredit.TWENTY_SIXTHS, "23.5"),
         (MonthCredit.MORE_THAN_HALF, "20"),
     ):
-        found = _credits(credit, ferie_service=_part(15, 13))
+        found = _credits({"ferie_service": _part(15, 13)}, credit)
         assert found[_FERIE] == (Decimal(ferie), True)
 
 
@@ -94,10 +99,12 @@ def test_the_twenty_sixths_of_the_days_away_are_off_the_employment() -> None:
     away, 12/26.
     """
     found = _credits(
+        {
+            "employment": _part(30, 27),
+            "service": _part(29, 26),
+            "ferie_service": _part(14, 13),
+        },
         MonthCredit.TWENTY_SIXTHS,
-        employment=_part(30, 27),
-        service=_part(29, 26),
-        ferie_service=_part(14, 13),
     )
     twelfths = Decimal(20) * 25 / 26 + Decimal(7) * 12 / 26
 
@@ -106,7 +113,10 @@ def test_the_twenty_sixths_of_the_days_away_are_off_the_employment() -> None:
 
 def test_a_ccnl_below_the_four_weeks_adds_nothing() -> None:
     """18 days a year stay 18."""
-    assert _credits(annual="18", ferie_service=_NONE)[_FERIE] == (Decimal(18), True)
+    assert _credits({"ferie_service": _NONE}, annual="18")[_FERIE] == (
+        Decimal(18),
+        True,
+    )
 
 
 @pytest.mark.parametrize(
@@ -124,11 +134,11 @@ def test_the_permits_stop(
     facts: dict[str, MonthService | int | None], hours: str, exact: bool
 ) -> None:
     """A month without a day that counts is known to mature nothing."""
-    assert _credits(**facts)[_ROL] == (Decimal(hours), exact)
+    assert _credits(facts)[_ROL] == (Decimal(hours), exact)
 
 
 def test_the_runs_of_a_year() -> None:
     """The facts of the run, on the text of the clause."""
-    text.test_what_a_year_matures(text.OPERAIO, frozenset(), 6, "26.25", 12)
-    text.test_what_a_year_matures(text.IMPIEGATO, text._DISABLED, 5, "21.875", 9)
-    text.test_the_ferie_left_at_the_end(text.OPERAIO, "2085.04")
+    text.test_what_a_year_matures(OPERAIO, frozenset(), 6, "26.25", 12)
+    text.test_what_a_year_matures(IMPIEGATO, text._DISABLED, 5, "21.875", 9)
+    text.test_the_ferie_left_at_the_end(OPERAIO, "2085.04")

@@ -49,9 +49,8 @@ from ccnl_engine.leave.types import LeaveBucket
 from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, OPERAIO
 
 if TYPE_CHECKING:
-    from ccnl_engine.competence.results import CompetenceYearResult
-
     from ccnl_engine.inputs import WorkerCategory
+    from ccnl_engine.year.results import CompetenceYearResult
 
 pytestmark = pytest.mark.census("informatica-pmi-unimatica")
 

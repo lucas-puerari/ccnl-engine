@@ -19,6 +19,7 @@ from ccnl_engine.variable_pay.shift_premium.rules import (
     thirteenth_shift_average,
     with_shift_average,
 )
+from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO
 from tests.knowledge.ccnl_engine.variable_pay import (
     test_unimatica_shift_premiums_text as text,
 )
@@ -96,6 +97,6 @@ def test_the_commissions_keep_their_own_code() -> None:
 
 def test_the_runs_that_pay_it() -> None:
     """The tredicesima and the ratei at the end, on the text of the clause."""
-    text.test_the_thirteenth_holds_the_average_of_the_year(text.IMPIEGATO)
+    text.test_the_thirteenth_holds_the_average_of_the_year(IMPIEGATO)
     text.test_the_end_of_the_employment_pays_the_twelfths()
     text.test_a_month_of_work_pays_the_shifts_as_such()
