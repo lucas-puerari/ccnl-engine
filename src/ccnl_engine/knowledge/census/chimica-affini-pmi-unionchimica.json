@@ -208,7 +208,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_unionchimica_arrears_text.py::test_the_two_months_paid_in_march"
       ],
-      "remediation": ""
+      "remediation": "The caller states the two months as ArrearsEvent: 122.00 at level D, in the INPS and TFR bases. No recheck after 2026."
     },
     {
       "id": "base_salary_merit_in_hourly_base",
@@ -455,7 +455,7 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_the_sum_kept_by_who_leaves_the_shifts[fifteen-years]",
         "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_the_sum_kept_by_who_leaves_the_shifts[ten-years]"
       ],
-      "remediation": ""
+      "remediation": "The caller works the sum out and states it as an IndividualElement out of the TFR; the 180ths are read as months. Recheck on renewal."
     },
     {
       "id": "night_work_shift_average_in_indirect_pay",
@@ -478,7 +478,7 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_the_shift_of_a_day_off_has_no_sum_of_the_night[1-41.89]",
         "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_shift_average_text.py::test_the_thirteenth_holds_the_average"
       ],
-      "remediation": ""
+      "remediation": "The caller states PeriodFacts.shift_premium_average; out of the TFR (art. 63). Recheck the percentages of art. 17 n. 5 on renewal."
     },
     {
       "id": "overtime_beyond_48_30_percent",
@@ -1011,7 +1011,7 @@
         "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[ninety-first]",
         "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[no-disability]"
       ],
-      "remediation": ""
+      "remediation": "The 90 days are unpaid, and the 13th, the permits and the ferie above the four weeks stop; the TFR and the increments go on (issue sickness_disability_accrual_not_stopped). Recheck on renewal."
     },
     {
       "id": "sickness_fixed_term_quarter_max_six_months",
