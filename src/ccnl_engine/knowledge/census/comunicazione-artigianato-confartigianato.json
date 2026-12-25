@@ -265,6 +265,7 @@
       "calculation": "src/ccnl_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_the_superminimo_is_in_the_hour",
         "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_leave_left_at_the_end[five-days]",
         "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_every_hour_of_a_week_of_36[173]"
       ],
@@ -486,6 +487,10 @@
       "calculation": "src/ccnl_engine: equalisation_element",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_the_elements_are_in_every_institute[both]",
+        "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_the_elements_are_in_every_institute[no-ebna]",
+        "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_the_elements_are_in_every_institute[none]",
+        "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_the_elements_stay_out_of_the_tfr",
         "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_what_a_firm_that_pays_no_fund_owes_the_worker[apprentice-at-60]",
         "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_what_a_firm_that_pays_no_fund_owes_the_worker[full-time]",
         "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_what_a_firm_that_pays_no_fund_owes_the_worker[half-time]"
@@ -562,11 +567,14 @@
       "calculation": "src/ccnl_engine: health_fund",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_the_elements_are_in_every_institute[no-sanarti]",
+        "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_the_elements_are_in_every_institute[none]",
+        "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_the_elements_stay_out_of_the_tfr",
         "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_what_a_firm_that_pays_no_fund_owes_the_worker[apprentice-at-60]",
         "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_what_a_firm_that_pays_no_fund_owes_the_worker[full-time]",
         "tests/knowledge/ccnl_engine/fund/test_comunicazione_funds_text.py::test_what_a_firm_that_pays_no_fund_owes_the_worker[half-time]"
       ],
-      "remediation": "Recheck at the next renewal."
+      "remediation": "DECLARED READING: pay of the month, as the element of art. 17 n. 4. Recheck at the next renewal."
     },
     {
       "id": "home_work_expenses_three_percent",
