@@ -502,10 +502,13 @@ The run that closes the employment pays every residual as a
 `leave_settlement_item` (ordinary IRPEF, INPS and TFR base) and decides
 `termination_residual_leave`: final, or provisional when a balance is
 inexact; incomplete with nothing paid when the CCNL accrues no leave
-(`leave_accrual_not_modelled`), gives no basis
-(`termination_basis_not_sourced`, `permit_basis_not_sourced`), a bucket is
+(`leave_accrual_not_modelled`), gives no basis at all
+(`termination_basis_not_sourced`) or imported balances miss the leave
+(`missing_fact leave_balances`). Each bucket is settled on its own: one
 overdrawn (`leave_taken_beyond_accrual`: the recovery is not sourced) or
-imported balances miss the leave (`missing_fact leave_balances`).
+without a basis (`permit_basis_not_sourced`) stays out, with a blocker whose
+message names it and its days or hours, and the others are paid. Its excess is
+not set off against them: no clause read says so.
 
 The hours a worker banks (`OvertimeEvent.banked`) go to the account named by
 `leave_rules.banked_overtime`: a permit bucket, used and paid as its permits
@@ -520,8 +523,8 @@ A CCNL may let the employer withhold the ferie taken beyond the accrual
 (`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7). The
 employer states the choice in `EmploymentPeriod.recover_excess_ferie`: `True`
 withholds the days at the same day of pay, a negative item of the INPS, IRPEF
-and TFR base; `False` leaves them to the worker; not stated, the run settles no
-leave and has a `missing_fact recover_excess_ferie` blocker. A withholding above
+and TFR base; `False` leaves them to the worker; not stated, the ferie stay out
+of the settlement with a `missing_fact recover_excess_ferie` blocker. A withholding above
 the pay of the run raises `OutOfScopeError` (`negative_net`).
 
 | CCNL | Ferie | Permits | Residual at termination |
