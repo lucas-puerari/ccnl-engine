@@ -218,7 +218,7 @@ def hourly_top_up(
         used = min(part, room)
         room -= used
         if day >= span[0]:
-            amount += Fraction(rule.due(rate, daily, pay)) * used
+            amount += Fraction(rule.due(day, rate, daily, pay)) * used
             covered += used
     return money(_decimal(amount)), _decimal(covered)
 

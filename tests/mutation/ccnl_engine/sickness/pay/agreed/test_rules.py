@@ -46,7 +46,9 @@ def _rules(
         SimpleNamespace(
             treatment=treatment,
             worker=SimpleNamespace(probation_until=probation_until),
-            ccnl=SimpleNamespace(after_probation=True, hospital_employer_share=None),
+            ccnl=SimpleNamespace(
+                after_probation=True, hospital_employer_share=None, entitlement=None
+            ),
         ),
     )
 

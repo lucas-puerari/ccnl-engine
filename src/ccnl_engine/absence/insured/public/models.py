@@ -29,10 +29,16 @@ class PublicLeave(StrEnum):
     CHILD_SICKNESS = "child_sickness"
     GENDER_VIOLENCE = "gender_violence_leave"
     DISABILITY_PERMITS = "disability_permits"
+    MARRIAGE = "marriage_leave"
+    MEDICAL = "medical_permit"
 
 
 #: Leaves the agreement pays for a number of days only.
-_CAPPED = frozenset({PublicLeave.PARENTAL, PublicLeave.CHILD_SICKNESS})
+_CAPPED = frozenset({
+    PublicLeave.PARENTAL,
+    PublicLeave.CHILD_SICKNESS,
+    PublicLeave.MARRIAGE,
+})
 
 
 class EmployerPaidLeave(BaseModel):
@@ -44,9 +50,10 @@ class EmployerPaidLeave(BaseModel):
         max_days: Calendar days paid so: of the parental leave of a child, of
             both parents together; of the sickness of a child, a year.  The
             days after them have the share of the law, none for the sickness
-            of a child.  Of the violence leave, the working days it lasts when
-            the agreement gives more than the 90 of the law.  ``None`` for the
-            other leaves, paid so throughout.
+            of a child; a marriage leave longer than them is refused.  Of the
+            violence leave, the working days it lasts when the agreement gives
+            more than the 90 of the law.  ``None`` for the other leaves, paid
+            so throughout.
         child_age_years: Birthday of the child the sickness of a child stops
             being paid on; ``None`` for the other leaves.
         provenance: The clause.

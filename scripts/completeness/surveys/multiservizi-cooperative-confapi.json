@@ -18,6 +18,18 @@
       "sha256": "8f40d0cf7097274493e8baba4949ccc3aa6e4aff1756caf6eb84fa5a3d1c4e61",
       "version": "Accordo integrativo 6 agosto 2025, tabelle (scansione firmata)",
       "signed_on": "2025-08-06"
+    },
+    {
+      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+      "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167",
+      "version": "Ipotesi di accordo di rinnovo 8 giugno 2021 (testo firmato depositato)",
+      "signed_on": "2021-06-08"
+    },
+    {
+      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+      "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7",
+      "version": "CCNL 31 maggio 2011 (testo firmato depositato)",
+      "signed_on": "2011-05-31"
     }
   ],
   "institutes": [
@@ -41,6 +53,17 @@
       "quote": "Il lavoratore assunto con contratto di apprendistato professionalizzante è inquadrato due livelli sotto quello di",
       "requirement_ids": [
         "base_salary_apprentice_grade"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Articolo 17",
+      "text": 0,
+      "page": 41,
+      "quote": "Il lavoratore che sia chiamato a compiere temporaneamente mansioni di livello superiore ha diritto, per la",
+      "requirement_ids": [
+        "base_salary_higher_duties"
       ]
     },
     {
@@ -210,6 +233,17 @@
     },
     {
       "id": "leave",
+      "variant": "abolished_holidays_worked",
+      "clause": "Articolo 41",
+      "text": 0,
+      "page": 58,
+      "quote": "mensile e verranno invece assegnati permessi compensativi retribuiti per quante sono state le giornate",
+      "requirement_ids": [
+        "leave_abolished_holidays_worked"
+      ]
+    },
+    {
+      "id": "leave",
       "variant": "bereavement",
       "clause": "Articolo 35",
       "text": 0,
@@ -287,6 +321,17 @@
     },
     {
       "id": "leave",
+      "variant": "unpaid_permits",
+      "clause": "Articolo 35",
+      "text": 0,
+      "page": 53,
+      "quote": "Al lavoratore che ne faccia domanda le imprese possono accordare brevi permessi per giustificati motivi, con",
+      "requirement_ids": [
+        "leave_unpaid_permits"
+      ]
+    },
+    {
+      "id": "leave",
       "variant": "violence_90_plus_90",
       "clause": "Articolo 52-bis",
       "text": 1,
@@ -305,6 +350,17 @@
       "quote": "corresponsione della retribuzione intera per i primi 4 mesi di assenza e di quanto previsto dalla normativa",
       "requirement_ids": [
         "maternity_impiegate_four_months"
+      ]
+    },
+    {
+      "id": "military_service",
+      "variant": "recall",
+      "clause": "Articolo 43",
+      "text": 0,
+      "page": 59,
+      "quote": "Il servizio militare (chiamata o richiamo alle armi) non risolve il rapporto di lavoro e il tempo passato sotto le",
+      "requirement_ids": [
+        "military_service_recall"
       ]
     },
     {
@@ -496,6 +552,17 @@
     },
     {
       "id": "sickness",
+      "variant": "missed_visits",
+      "clause": "Articolo 51",
+      "text": 0,
+      "page": 64,
+      "quote": "Il lavoratore, che risulti assente alle visite di controllo effettuate nelle fasce orarie predeterminate, decade dal",
+      "requirement_ids": [
+        "sickness_missed_visits"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "operai_180_270_days",
       "clause": "Articolo 51",
       "text": 1,
@@ -517,6 +584,17 @@
       ]
     },
     {
+      "id": "sickness",
+      "variant": "unpaid_leave_four_months",
+      "clause": "Articolo 51",
+      "text": 0,
+      "page": 64,
+      "quote": "Superati i limiti di conservazione del posto, l’azienda su richiesta del lavoratore concederà un periodo di",
+      "requirement_ids": [
+        "sickness_unpaid_leave_four_months"
+      ]
+    },
+    {
       "id": "sixth_day_work",
       "variant": "premium",
       "clause": "Articolo 30",
@@ -525,6 +603,17 @@
       "quote": "Nel caso di prestazione nel 6° giorno sarà corrisposta la retribuzione globale oraria per le ore lavorate, con la",
       "requirement_ids": [
         "sixth_day_work_premium"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "abolished_holidays_on_rest_day",
+      "clause": "Articolo 41",
+      "text": 0,
+      "page": 58,
+      "quote": "Nel caso di coincidenza delle 4 festività religiose con il riposo settimanale di cui all’art. 40 al lavoratore non",
+      "requirement_ids": [
+        "sunday_holiday_abolished_holidays_on_rest_day"
       ]
     },
     {
@@ -558,6 +647,17 @@
       "quote": "Per il personale coinvolto nel passaggio di appalto di cui al presente articolo l'azienda cessante è esonerata dal",
       "requirement_ids": [
         "termination_notice_change_of_contract"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death_and_closure",
+      "clause": "Articolo 56",
+      "text": 0,
+      "page": 68,
+      "quote": "Nel caso di morte del lavoratore le indennità indicate agli art. 55 e 57 devono corrispondersi agli aventi diritto",
+      "requirement_ids": [
+        "termination_notice_death_and_closure"
       ]
     },
     {
@@ -602,6 +702,28 @@
       "quote": "Qualora il licenziamento avvenga oltre i termini predetti, al lavoratore sarà corrisposta la retribuzione fino a",
       "requirement_ids": [
         "termination_notice_probation_end_month"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation_for_cause",
+      "clause": "Articolo 18",
+      "text": 0,
+      "page": 41,
+      "quote": "del trattamento di fine rapporto e dell’indennità sostitutiva del preavviso.",
+      "requirement_ids": [
+        "termination_notice_resignation_for_cause"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "ten_days_of_absence",
+      "clause": "Articolo 48",
+      "text": 0,
+      "page": 62,
+      "quote": "In tale ipotesi di licenziamento senza preavviso, il datore di lavoro tratterrà, a titolo di penale, una somma pari",
+      "requirement_ids": [
+        "termination_notice_ten_days_of_absence"
       ]
     },
     {
@@ -1018,8 +1140,104 @@
       "text": 0,
       "page": 183,
       "quote": "dipendenti dalle imprese che applicano il c.c.n.l. imprese di pulizia e servizi integrati/multiservizi"
+    },
+    {
+      "institute": "late_pay_interest",
+      "clause": "Articolo 18",
+      "reason": "Interessi di mora per il pagamento in ritardo: maturano dopo il cedolino, dal giorno in cui l’impresa paga, e non ne cambiano gli importi.",
+      "text": 0,
+      "page": 41,
+      "quote": "gli interessi nella misura del 2% in più del tasso ufficiale di sconto e con decorrenza dalla scadenza di cui al"
+    },
+    {
+      "institute": "local_agreement_allowances",
+      "clause": "Articolo 24",
+      "reason": "Mezzo proprio, alta montagna, lontananza dai centri abitati e indennità aeroportuale: somme fissate da accordi territoriali, nessun importo nel CCNL. Il chiamante le indica come elemento individuale.",
+      "text": 0,
+      "page": 43,
+      "quote": "La ditta corrisponderà al lavoratore che usa il proprio mezzo per servizio, un’indennità mensile da concordarsi"
+    },
+    {
+      "institute": "travel_between_sites_costs",
+      "clause": "Articoli 24 e 30",
+      "reason": "Rimborso a piè di lista delle spese per spostarsi tra i posti di lavoro: non è retribuzione e non ha un importo nel contratto.",
+      "text": 0,
+      "page": 44,
+      "quote": "all’altro di lavoro, competerà il rimborso a piè di lista delle spese sostenute, qualora detto spostamento non"
+    },
+    {
+      "institute": "work_clothes_and_uniform",
+      "clause": "Articolo 26",
+      "reason": "Indumenti e divisa forniti gratis; il costo della divisa non restituita è un addebito di fine rapporto che il chiamante indica come trattenuta personale.",
+      "text": 0,
+      "page": 45,
+      "quote": "contrario, il costo della divisa sarà computato come onere a carico del lavoratore."
+    },
+    {
+      "institute": "mission_costs",
+      "clause": "Articolo 27",
+      "reason": "Rimborso delle spese effettive di viaggio, vitto e alloggio in trasferta: nessuna diaria e nessun importo nel contratto.",
+      "text": 0,
+      "page": 45,
+      "quote": "a) al rimborso delle spese effettive di viaggio corrispondenti ai normali mezzi di trasporto;"
+    },
+    {
+      "institute": "transfer_costs_and_rent",
+      "clause": "Articolo 29",
+      "reason": "Rimborso di viaggio, trasloco e indennizzo di affitto, fino a quattro mesi di pigione: spese sostenute. L’indennità di trasferimento ha la sua riga.",
+      "text": 0,
+      "page": 46,
+      "quote": "comunicazione del trasferimento, avrà diritto al rimborso di tale indennizzo fino alla concorrenza di un"
+    },
+    {
+      "institute": "hours_at_disposal",
+      "clause": "Articoli 30 e 34, punti 1 e 3",
+      "reason": "Ore a disposizione, in attesa o per spostarsi: contano come lavorate e il mese resta intero. Le ore perse con preavviso sono un’assenza non retribuita.",
+      "text": 0,
+      "page": 47,
+      "quote": "predisposto, ha diritto al trattamento retributivo che gli sarebbe spettato come se avesse lavorato."
+    },
+    {
+      "institute": "disciplinary_dismissal_steps",
+      "clause": "Articoli 48, A e B, e 49",
+      "reason": "Casi e tempi del licenziamento disciplinare: il preavviso dovuto o no è quello dell’art. 57 e la causa la indica il chiamante.",
+      "text": 0,
+      "page": 63,
+      "quote": "In caso di licenziamento per mancanze di cui al punto B) dell'art. 48, l'azienda potrà disporre la sospensione"
+    },
+    {
+      "institute": "driving_licence_leave",
+      "clause": "Articolo 44",
+      "reason": "Conservazione del posto per sei mesi senza retribuzione: assenza non retribuita; adibito ad altro lavoro, l’autista ha la paga del livello di quel lavoro.",
+      "text": 0,
+      "page": 60,
+      "quote": "retribuzione alcuna."
+    },
+    {
+      "institute": "addiction_leave",
+      "clause": "Articolo 50",
+      "reason": "Aspettativa non retribuita per terapie di riabilitazione: assenza non retribuita, nessun importo proprio.",
+      "text": 0,
+      "page": 63,
+      "quote": "periodo di aspettativa non retribuita motivata dalla necessità di assistere a familiari a carico che effettuano"
+    },
+    {
+      "institute": "immigrant_workers_leave",
+      "clause": "Articolo 53",
+      "reason": "Ferie e permessi già maturati fruiti insieme: nessun istituto nuovo.",
+      "text": 0,
+      "page": 67,
+      "quote": "motivate, dei singoli lavoratori di usufruire di periodi continuativi di assenza dal lavoro attraverso l'utilizzo delle"
+    },
+    {
+      "institute": "public_and_union_office_leave",
+      "clause": "Articolo 61",
+      "reason": "Aspettativa e permessi non retribuiti per cariche sindacali o pubbliche: rapporto sospeso, nessun importo proprio.",
+      "text": 0,
+      "page": 73,
+      "quote": "potrà essere concesso un periodo di aspettativa per tutta la durata del loro mandato, durante il quale il"
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "All 14 pages of the renewal of 13 June 2025 and all 5 of the agreement of 6 August 2025 read on the page images. The other clauses come from the reading of the Filcams reproduction of the CCNL of 2021 (259 pages) made for multiservizi-anip: the four associations signed that text too, but it was not read whole again."
+  "perimeter_verified": true,
+  "perimeter_reason": "All 14 pages of the renewal of 13 June 2025 and all 5 of the agreement of 6 August 2025 read on the page images, and the 259 PDF pages of the union's text of 2021 and its annexes, every article a second time on 25 December 2026 for a pay clause with no row. The four associations signed the texts of 2011 and 2021 too: the union's text was compared with the deposits, the articles changed in 2021 with the renewal of 8 June 2021 (CNEL 139292) and the others with the text of 31 May 2011 (CNEL 105782). They agree but for updated references to the laws, arts. 13 and 14 abrogated, the amounts of art. 10 for the parameters 115 and 125 and the long wording of art. 69, the accord of 2014 of Allegato 15; Allegato 8 (accord of 19 July 2012) is in the union's text alone. Pages 168 to 174 (Allegati 14 and 15) are images, read by OCR."
 }

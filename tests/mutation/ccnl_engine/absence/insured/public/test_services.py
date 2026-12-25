@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -10,7 +11,8 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.absence.insured.public.handlers import by_payer
-from ccnl_engine.absence.insured.public.rules import PublicPayer
+from ccnl_engine.absence.insured.public.rules import PublicPay, PublicPayer
+from ccnl_engine.absence.insured.public.services import post_public_leave
 from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.events import (
     AbsenceEvent,
@@ -25,7 +27,9 @@ from ccnl_engine.events import (
     PaternityLeaveEvent,
 )
 from ccnl_engine.inputs import WorkerCategory
+from ccnl_engine.types import present
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from tests.mutation.ccnl_engine.absence.insured.public.builders import context
 
 if TYPE_CHECKING:
     from ccnl_engine.event.handlers import _EventHandlerCtx
@@ -129,3 +133,56 @@ def test_the_extraordinary_leave_asks_no_clause(
     (decision,) = (d for d in result.decisions if d.capability == "extraordinary_leave")
     assert decision.reason_code == "public_employer_pays"
     assert decision.inputs["figurative_pay"] == 0
+
+
+@pytest.mark.parametrize(
+    ("paid", "outside", "unsettled", "said"),
+    [
+        ("80", "0", True, True),
+        ("100", "100", True, True),
+        ("100", "0", True, False),
+        ("80", "0", False, False),
+    ],
+    ids=["reduced", "outside-the-tfs-base", "paid-whole", "day-stated"],
+)
+def test_the_notice_on_a_day_no_clause_prices(
+    paid: str, outside: str, *, unsettled: bool, said: bool
+) -> None:
+    """Only a leave whose loss depends on the quota of the day has it."""
+    ctx = context()
+    insured = present(ctx.insured)
+    payer = replace(present(insured.public), day_unsettled=unsettled)
+    pay = PublicPay(
+        Decimal(5),
+        Decimal(100),
+        Decimal(paid),
+        Decimal(5),
+        outside_tfs=Decimal(outside),
+    )
+
+    effect = post_public_leave(
+        "parental_leave",
+        pay,
+        (_WEEK[0], _WEEK[-1]),
+        None,
+        replace(insured, public=payer),
+        ctx,
+    )
+
+    expected = (
+        "public_leave_day_unsettled",
+        (
+            "the days of leave are deducted by by_26, a reading: the agreement of the "
+            "administration does not say what a day without pay takes off "
+            "(work_rules.absence_rules); compare the deduction with the quota the "
+            "administration applies"
+        ),
+        "provisional",
+        "parental_leave",
+        "condition",
+        False,
+    )
+    assert [
+        (i.code, i.message, i.status.value, i.capability, str(i.cause), i.blocks)
+        for i in effect.issues
+    ] == ([expected] if said else [])
