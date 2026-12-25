@@ -452,7 +452,9 @@
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[logistica-trasporto-confetra-ebna-158.60]",
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[logistica-trasporto-confetra-ebna-30.00-15.00]",
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[logistica-trasporto-confetra-ebna-30.00-0]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[logistica-trasporto-confetra-ebna-7.50-0]"
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[logistica-trasporto-confetra-ebna-7.50-0]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[logistica-trasporto-confetra-ebna-False-41.30-0.21]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[logistica-trasporto-confetra-ebna-True-90.05-0.45]"
       ],
       "remediation": "Recheck art. 1 point 4 of the artisan section at the next renewal: 30.00 a month, pay of the month, and in the 13th."
     },

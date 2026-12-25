@@ -9715,7 +9715,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "15f5664a362af20bc6d884ff67c6374e0cec6adbdd69f56a6ddf3e33499a3b87",
+    "source_hash": "ab8a03d6f4b3e3a553d0ff51eebaba6d0feeab9f551c7a9be3bd57c6b7859cca",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17375,6 +17375,32 @@
         "findings": [
           "The 30.00 and the 25.00 were paid as sums apart: the overtime, the notice and the sickness did not hold them. They are now pay of the month, out of the TFR; for SAN.ARTI. by a declared reading.",
           "The 30.00 on thirteen payments were 32.50 with each monthly pay. The clause says '30 lordi mensili per 13 mensilità': they are now 30.00 a month and 30.00 in the 13th."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-logistica-trasporto-confetra-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-logistica-trasporto-confetra-element-in-pay"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Confirmed, arts. 1 and 61: 30.00 a month and once in the 13th; in the hour of overtime, 158.60 for ten hours with it and 158.22 with the 25.00 of SAN.ARTI.; 15.00 at half time and 22.50 for an apprentice at 75%.",
+          "OPEN, art. 2 (p. 107): the clause of SAN.ARTI. does not repeat 'incide su tutti gli istituti' nor 'escluso il TFR'. The reader finds the element better grounded in the pay, by art. 61 ('eventuali altri aumenti comunque denominati'), and in the TFR too, up to 350.00 a year in its base; the engine keeps it out of the TFR, as the E.A.R. of art. 1 point 4. It is silent on the part time and on the apprentices: 25.00 whole for the reader, in proportion for the engine by D.Lgs. 81/2015 art. 7 c. 2.",
+          "OPEN: the agreement of 17 December 2021 (p. 106) gives the 30.00 'con le modalità previste dagli accordi interconfederali in essere' and does not repeat the effects of point 4; and a 14th measured on the retribuzione globale could hold the 30.00 (22.50 for nine twelfths). The reader keeps the 13 payments, as the file does."
         ]
       }
     ],

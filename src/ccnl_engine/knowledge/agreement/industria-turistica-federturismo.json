@@ -867,6 +867,30 @@
         "findings": [
           "The note said that a part-timer has the 16.00 whole, while the run pays 8.00 at half time. The clause has no word on the part time, so the rule of the law holds, in proportion to the hours: the note is corrected, no amount changes."
         ]
+      },
+      {
+        "id": "2026-12-25-gpt-industria-turistica-federturismo-element-part-time-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-industria-turistica-federturismo-element-part-time"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html",
+            "sha256": "907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696"
+          }
+        ],
+        "findings": [
+          "OPEN, art. 111 (2024, p. 26): the clause is silent on the part time. The reader finds the 16.00 better grounded whole, 'senza distinguere l'orario'; the engine follows the law, D.Lgs. 81/2015 art. 7 c. 2. At half time 8.00 in place of 16.00."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -14135,7 +14159,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "10c4a88d1903a412dcdbf22a465a272fc8b2c60a74cf52c2997c75238f23f2b0",
+    "source_hash": "82a0fa9b65861f2a2c0740ba94922a39ef901ea262eae48def0f6bb87a3388d3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

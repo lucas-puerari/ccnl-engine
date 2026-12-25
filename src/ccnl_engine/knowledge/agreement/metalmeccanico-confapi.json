@@ -4853,7 +4853,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "b8b829882fd1dd125168e7eec72d796bbc4472567c728d33c10f3cde2a8a42e9",
+    "source_hash": "faade2fcb2ec0536f220309ded1a059c0aa60081ecca719561a74069f8d025f3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11306,6 +11306,30 @@
         ],
         "findings": [
           "The 25.00 a month was paid as a sum apart: the overtime, the notice and the sickness did not hold it. It is now pay of the month, once in the 13th and out of the TFR."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-metalmeccanico-confapi-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-metalmeccanico-confapi-element-in-pay"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          }
+        ],
+        "findings": [
+          "Confirmed, p. 131 point 2: 25.00 for 13 months, pay of the month in every institute, out of the TFR; 150.21 for ten hours of overtime, 12.50 at half time, 18.75 for an apprentice at 75%, 6.25 in three twelfths of the 13th."
         ]
       }
     ],

@@ -2822,7 +2822,7 @@
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "15963bf0c618c2af6a842bab1377e4c1e3219b8e6622672f46fbdfd6ef0008ed",
+    "source_hash": "545f7ccd84514fc5bc69a4af22b11bfaf2440f49f79e9af6b8036c2fc8f1ad01",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5207,6 +5207,34 @@
         "findings": [
           "The amounts were those of 2022. In force: EBCE 11 and 4 on twelve months from September 2025, and 30.00 for the firm outside it from August; EASI 17 and 2.50 from October, and 40.00 from September.",
           "The two elements were paid as sums apart: the overtime, the notice and the sickness did not hold them. They are now pay of the month."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-ced-assoced-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-ced-assoced-element-in-pay"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+            "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+          }
+        ],
+        "findings": [
+          "Confirmed, arts. 221 and 268 (pp. 37 and 45): 30.00 and 40.00 for 14 payments, both in the TFR; the shares 11.00 and 4.00 on 12 months from September 2025, 17.00 and 2.50 from October 2025; the EBCE whole for a part-timer; the EBCE and a superminimo in the hour of overtime and not in the maggiorazione (arts. 104, 167 and 168).",
+          "OPEN: the EASI, 'utile ai fini di tutti gli istituti contrattuali', is for the reader in the maggiorazione too, 0.35 on ten hours; the file leaves that part out and says so.",
+          "OPEN: the dates of the two new amounts. The reader finds better September 2025 for the 30.00 and October 2025 for the 40.00; the file reads 'dal mese successivo alla stipulazione', August, and the start of the renewal, September, the readings better for the worker.",
+          "OPEN: the clause of the EASI is silent on the part time, 40.00 whole for the reader; the engine follows the law, D.Lgs. 81/2015 art. 7 c. 2."
         ]
       }
     ]

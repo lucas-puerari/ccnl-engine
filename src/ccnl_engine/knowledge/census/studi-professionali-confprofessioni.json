@@ -929,7 +929,8 @@
         "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_enrolment_at_cadiprof[month-after]",
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[studi-professionali-confprofessioni-cadiprof-43.00-43.00]",
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[studi-professionali-confprofessioni-cadiprof-43.00-43.00]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[studi-professionali-confprofessioni-cadiprof-10.75-32.25]"
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[studi-professionali-confprofessioni-cadiprof-10.75-32.25]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[studi-professionali-confprofessioni-ebipro-43.00-43.00]"
       ],
       "remediation": "Recheck art. 13 (PDF pp. 30-31) when the text changes."
     },

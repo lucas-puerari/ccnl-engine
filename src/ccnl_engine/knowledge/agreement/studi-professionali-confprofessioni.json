@@ -2714,7 +2714,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "76a7ad527b0672ef66954340135de62cb3c62117368bb8e7b3f140b5b5652846",
+    "source_hash": "474ac53696741b2e6075580ac8b35b99751e433cc5143224f046d53876f87904",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5896,7 +5896,34 @@
           }
         ],
         "findings": [
-          "The 43.00 a month was paid as a sum apart: the overtime, the notice and the sickness did not hold it, though art. 13 says that it 'incide su tutti gli istituti retributivi'. It is now pay of the month, whole for a part-timer. The 13th and the 14th of a year worked in part have their ratei of it, no longer 43.00 whole."
+          "The 43.00 a month was paid as a sum apart: the overtime, the notice and the sickness did not hold it, though art. 13 says that it 'incide su tutti gli istituti retributivi'. It is now pay of the month, whole for a part-timer. The 13th and the 14th of a year worked in part have their ratei of it, no longer 43.00 whole.",
+          "A firm that pays the CADIPROF and not the EBIPRO had the 43.00 each month and nothing in the 13th and the 14th. Art. 13: 'per 14 mensilità'; they are now 43.00 in each."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-studi-professionali-confprofessioni-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-studi-professionali-confprofessioni-element-in-pay"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "Confirmed, arts. 13, 95, 121, 135 and 137: the 43.00 are in the hour and in the 15%, 121.32 for ten hours; in the first three days of sickness, 206.93; in the 13th, the 14th, the notice, the ferie and the TFR; whole for a part-timer.",
+          "OPEN, art. 13 (pp. 30-31): a firm that pays one body and not the other. The reader finds the 43.00 whole better grounded, as the file does: the contribution is 'unificato'.",
+          "OPEN: art. 13 is silent on the apprentices. 43.00 whole for the reader and for the engine, 32.25 at 75% on the other reading."
         ]
       }
     ],

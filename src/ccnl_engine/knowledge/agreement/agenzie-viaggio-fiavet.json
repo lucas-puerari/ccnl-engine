@@ -2798,7 +2798,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "67028a9ec8e579d49cf0728afa92febfa427e6c33e8ca7d373f286d32b01b96b",
+    "source_hash": "f0974cc9ca02282f362c14959a08401268b3bfb9af7f8c4a1ff2f99933a8ae25",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -4137,6 +4137,32 @@
         ],
         "findings": [
           "The 16.00 a month was paid as a sum apart: the overtime, the notice and the sickness did not hold it. It is now pay of the month. The 13th and the 14th stay 16.00."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-agenzie-viaggio-fiavet-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-agenzie-viaggio-fiavet-element-in-pay"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2F6eb60a17-3cc4-4200-8c8f-570a782c3c87%2F20396.pdf",
+            "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
+          }
+        ],
+        "findings": [
+          "Confirmed, arts. 161 c. 12, 143, 146 and 116: 16.00 for 14 payments, in the hour and in the 30%, 130.21 for ten hours; a superminimo of 100 is in both, 136.56.",
+          "OPEN: the clause is silent on the part time and on the apprentices. The reader finds the 16.00 better grounded whole; the engine follows the law, D.Lgs. 81/2015 art. 7 c. 2."
         ]
       }
     ]
