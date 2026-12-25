@@ -54,7 +54,6 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.inputs import ContractType
     from ccnl_engine.period.results import PeriodResult
 
 _HIRED = date(2020, 1, 1)
@@ -99,7 +98,7 @@ class _Work:
     ccnl: str
     level: str
     earlier: tuple[SicknessEpisode, ...] = ()
-    contract: ContractType = field(default_factory=Permanent)
+    contract: Permanent | FixedTerm | Apprentice = field(default_factory=Permanent)
     subsector: str | None = None
     full_time: int = 40
     domestic: bool = False
