@@ -7,6 +7,7 @@ its days at the daily quota.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -18,11 +19,14 @@ from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.absence.insured.violence.models import GenderViolenceRules
 from ccnl_engine.absence.insured.violence.rules import clause_pay, split_leave
 from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import GenderViolenceLeaveEvent
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.term.rules import DailyQuota
+from tests.unit.ccnl_engine.builders import _series
 
 _MISSING = RuleProvenance.model_validate({"status": "missing"})
 _MARCH = date(2026, 3, 2)
@@ -117,13 +121,39 @@ def test_a_month_of_leave_is_a_month_of_pay() -> None:
     assert deducted_days(_pay(), days) == (Decimal(168), Decimal(1848))
 
 
+def test_a_month_of_leave_holds_the_allowances() -> None:
+    """1,730 + 173 and an allowance of 86.50: 1,989.50 for the month."""
+    monthly = TimeSeries.model_validate(_series("86.50"))
+    allowance = Allowance(code="CASSA", description="cassa", monthly=monthly)
+    pay = _pay()
+    chain = replace(pay.chain, allowances=((allowance, Decimal("86.50")),))
+    days = _days(date(2026, 2, 2), date(2026, 2, 27))
+
+    month = month_of_leave(replace(pay, chain=chain), days)
+    assert month == (Decimal(173), Decimal("1989.50"))
+
+
+@pytest.mark.parametrize(("month", "last"), [(2, 28), (3, 31), (7, 31)])
+def test_a_whole_month_of_any_length(month: int, last: int) -> None:
+    """160, 176 and 184 hours of work are the same monthly pay."""
+    days = _days(date(2026, month, 1), date(2026, month, last))
+
+    assert month_of_leave(_pay(), days) == (Decimal(173), Decimal(1903))
+
+
 @pytest.mark.parametrize(
     ("days", "hours"),
-    [(_days(date(2026, 6, 3), date(2026, 6, 30)), 160), ((), 0)],
-    ids=["from-the-third", "none"],
+    [
+        (_days(date(2026, 6, 3), date(2026, 6, 30)), 160),
+        (_days(_MARCH, date(2026, 3, 30)), 168),
+        (_days(date(2026, 4, 1), date(2026, 4, 29)), 168),
+        ((_MARCH,), 8),
+        ((), 0),
+    ],
+    ids=["the-first-left", "the-31st-left", "the-30th-left", "one-day", "none"],
 )
 def test_a_part_month_is_its_days(days: tuple[date, ...], hours: int) -> None:
-    """1 June is a day of work: 20 days of eight hours at 11.00."""
+    """One day of work left, the first or the last: days of eight hours at 11.00."""
     assert month_of_leave(_pay(), days) == (Decimal(hours), Decimal(11 * hours))
 
 

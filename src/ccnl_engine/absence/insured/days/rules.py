@@ -47,11 +47,12 @@ def month_of_leave(pay: MonthPay, days: tuple[date, ...]) -> tuple[Decimal, Deci
     """
     if not days:
         return deducted_days(pay, days)
-    year, month = days[0].year, days[0].month
-    last = calendar.monthrange(year, month)[1]
-    away = {*days, *load_national_holidays().in_year(year)}
-    rest = (days[0].replace(day=n) for n in range(1, last + 1))
-    if any(pay.deducted(day, day)[0] for day in rest if day not in away):
+    first = days[0]
+    last = calendar.monthrange(first.year, first.month)[1]
+    away = {*days, *load_national_holidays().in_year(first.year)}
+    month = (first.replace(day=n) for n in range(1, last + 1))
+    left, _ = deducted_days(pay, tuple(day for day in month if day not in away))
+    if left:
         return deducted_days(pay, days)
     part = pay.chain
     return pay.quota.divisor, part.base + part.seniority + part.absence_total
