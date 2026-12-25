@@ -431,11 +431,14 @@
         "section": "Art. 37"
       },
       "discriminant": "temporary",
-      "rule": "period.month_segments",
-      "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The clause pays the difference between the 'retribuzione di fatto percepita' and the minimum of the higher level (art. 37). The stretch of the month pays the difference of the two levels, right for who has the minimo alone (50.79 for nine weekdays of 22, level 6 to 5 in March 2026) and more than owed for who has scatti or a superminimo: with three scatti 51.11 for 34.62."
+      "rule": "src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.higher_duties",
+      "calculation": "compensation.duties",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_higher_duties_text.py::test_the_difference_from_the_pay_of_the_worker",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_higher_duties_text.py::test_five_months_in_a_row_give_the_level"
+      ],
+      "remediation": "Recheck art. 37 (signed text p. 72) at the next renewal: the difference from the pay in fact, the level after five months in a row or more than six in nine. The caller states the periods in Employment.higher_duties and the promotion as a change of level."
     },
     {
       "id": "homework_percentages",

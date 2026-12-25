@@ -41,6 +41,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.agreement.validity.rules import rule_scope
+from ccnl_engine.compensation.duties.rules import duties_rules
 from ccnl_engine.compensation.probation_exit.rules import (
     owed_clause,
     paid_until,
@@ -183,6 +184,8 @@ def run_proration(
         received in place of the base of the table.
     """
     table = _table_proration(request, ccnl, run_kind, worker_category)
+    duties = duties_rules(request, ccnl)
+    table = replace(table, rules=(*table.rules, *duties)) if duties else table
     if run_kind not in PAYING_KINDS or not table.posts_pay:
         return table
     month = request.period_id

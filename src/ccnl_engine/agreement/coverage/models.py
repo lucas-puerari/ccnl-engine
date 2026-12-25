@@ -20,6 +20,7 @@ from ccnl_engine.agreement.coverage.basis import CapabilityBasis
 from ccnl_engine.agreement.types import NoteKind
 from ccnl_engine.compensation.board.live_in.models import LiveInBoardShares
 from ccnl_engine.compensation.board.price.models import BoardPrices
+from ccnl_engine.compensation.duties.models import HigherDutiesPay
 from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
 from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
@@ -188,7 +189,8 @@ class CCNLWorkRules(BaseModel):
     may ask for (Lavoro domestico art. 41 c. 2);
     ``presence_work`` the work asked for in a night of presence (art. 11 c. 2);
     ``piecework`` the profit guaranteed to a worker paid by piecework;
-    ``crew_cover`` the pay of an absent member shared by the crew.
+    ``crew_cover`` the pay of an absent member shared by the crew;
+    ``higher_duties`` the difference owed for the duties of a higher level.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -246,6 +248,7 @@ class CCNLWorkRules(BaseModel):
     presence_work: PresenceWork | None = None
     piecework: PieceworkRules | None = None
     crew_cover: CrewCover | None = None
+    higher_duties: HigherDutiesPay | None = None
 
 
 class CCNLCoverage(BaseModel):

@@ -149,6 +149,7 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "WorkCalendar",
         "Weekday",
         "Rota",
+        "HigherDuties",
         "ServiceLodging",
         "SharedWeeklyHours",
         "ImpatriatiRegime",

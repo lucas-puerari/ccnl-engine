@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.named.rules import with_named_leaves
 from ccnl_engine.apprenticeship.completion import contribution_contract, training_end
 from ccnl_engine.compensation.allowance.hourly import pay_hourly_allowances
-from ccnl_engine.compensation.change.rules import month_change
+from ccnl_engine.compensation.duties.rules import split_month
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
 from ccnl_engine.compensation.hourly.services import upcoming_percentages
 from ccnl_engine.compensation.presence.rules import add_daily_presence
@@ -176,7 +176,7 @@ def build_context(
     settlements = run_settlements(request, contract.ccnl)
     payment = resolve_payment(request)
     kind = payment.run_id.kind
-    change = month_change(request, contract.ccnl, kind)
+    request, change = split_month(request, contract.ccnl, kind)
     month = month_chains(
         request, contract, worker_category, (change, kind), (chain, full_time)
     )
