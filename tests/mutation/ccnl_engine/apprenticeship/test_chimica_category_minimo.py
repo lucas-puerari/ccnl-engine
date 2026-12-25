@@ -26,9 +26,10 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
+from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.apprenticeship.ladder import track_level
 from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
-from ccnl_engine.apprenticeship.rules import apprentice_pay_level
+from ccnl_engine.apprenticeship.rules import _apprentice_chain, apprentice_pay_level
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.errors import OutOfScopeError
 from ccnl_engine.inputs import (
@@ -40,7 +41,13 @@ from ccnl_engine.inputs import (
 )
 
 _ID = "chimica-farmaceutica-federchimica"
-_CCNL = load_ccnl(_ID)
+_EVERY = load_ccnl(_ID)
+#: The agreement of the chemical sector, without the tracks of the other two.
+_CCNL = _EVERY.model_copy(
+    update={
+        "apprenticeship": tuple(t for t in _EVERY.apprenticeship if not t.subsectors)
+    }
+)
 
 
 def _track() -> ApprenticeshipUnderClassification:
@@ -136,6 +143,34 @@ def test_march_2026_pays_the_minimo_of_the_category(
 ) -> None:
     """A D2 apprentice of 12 months in March 2026, by half."""
     assert _gross(months, premium=premium) == Decimal(gross)
+
+
+def test_an_element_the_apprentice_is_not_owed_is_not_read() -> None:
+    """An EDR of D1 without an amount yet does not stop the second half."""
+    gap = TimeSeries.model_validate({
+        "periods": [
+            {"valid_from": "2024-07-01", "valid_until": None, "gap_kind": "unknown"}
+        ]
+    })
+    d1 = _CCNL.level_by_code("D1")
+    unread = d1.model_copy(
+        update={
+            "fixed_allowances": tuple(
+                a.model_copy(update={"monthly": gap}) if a.code == "EDR" else a
+                for a in d1.fixed_allowances
+            )
+        }
+    )
+    levels = tuple(unread if lv.code == "D1" else lv for lv in _CCNL.levels)
+    ccnl = _CCNL.model_copy(update={"levels": levels})
+    second = Apprentice(months_elapsed=8, programme_months=12)
+
+    chain, *_ = _apprentice_chain(
+        ccnl, unread, second, 0, frozenset(), date(2026, 3, 1)
+    )
+
+    assert chain.base == Decimal("2008.03")
+    assert "EDR" not in {a.code for a, _ in chain.allowances}
 
 
 def _series(value: str) -> dict[str, object]:

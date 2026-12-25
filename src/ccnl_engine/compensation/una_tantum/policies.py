@@ -12,7 +12,8 @@ The run that pays its month pays the installment of that month: the regular
 run, or a termination run when the regular one is not closed.  A clause
 that keeps the una tantum of a worker who leaves (``paid_on_exit``) has the
 last month of the employment pay the installments still to come, and the
-later months none.
+later months none; one that keeps it for some ends only (``exit_causes``) pays
+them when the end is one of those, and that of the month otherwise.
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.apprenticeship.rules import apprentice_pay_level
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
-from ccnl_engine.employment.inputs import Apprentice
+from ccnl_engine.employment.inputs import Apprentice, FixedTerm
 from ccnl_engine.run.models import PayrollRun, RunKind
 
 if TYPE_CHECKING:
@@ -37,6 +38,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "due_installments",
+    "exit_cause_missing",
     "installment_level",
     "level_amount",
     "subsector_unknown",
@@ -172,7 +174,34 @@ def due_installments(
     run = date(request.period_id.year, request.period_id.month, 1)
     period = request.employment_period
     ended = None if period is None else period.ended_on
+    cause = None if period is None else period.ended_by
     if una.paid_on_exit and ended is not None and run >= ended.replace(day=1):
         left = una.installments if run == ended.replace(day=1) else ()
-        return tuple(i for i in left if i.paid_in >= run)
+        kept = not una.exit_causes or cause in una.exit_causes
+        return tuple(i for i in left if i.paid_in == run or (kept and i.paid_in > run))
     return tuple(i for i in una.installments if i.paid_in == run)
+
+
+def exit_cause_missing(
+    request: PeriodCalculationRequest, una: UnaTantum, kind: RunKind
+) -> bool:
+    """Return whether installments of ``una`` wait for the cause of the exit.
+
+    Returns:
+        ``True`` in the run that pays the last month of an employment whose
+        end is not stated, when ``una`` pays the installments still to come
+        for some ends only.  A fixed term with no cause stated ends at its
+        term, which none of the causes is.
+    """
+    period = request.employment_period
+    if not una.exit_causes or period is None or period.ended_on is None:
+        return False
+    if isinstance(request.contract_type, FixedTerm):
+        return False
+    run = date(request.period_id.year, request.period_id.month, 1)
+    return (
+        period.ended_by is None
+        and run == period.ended_on.replace(day=1)
+        and _pays_month(request, kind)
+        and any(i.paid_in > run for i in una.installments)
+    )

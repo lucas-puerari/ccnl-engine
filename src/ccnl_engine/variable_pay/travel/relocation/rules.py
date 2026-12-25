@@ -108,7 +108,12 @@ def _months_paid(
         months += family * clause.member_hours / clause.divisor
     amount = money(months * monthly)
     return replace(
-        event, days=1, daily_amount=amount, dependants=0, dependent_children=0
+        event,
+        days=1,
+        daily_amount=amount,
+        dependants=0,
+        dependent_children=0,
+        tfr_base=event.tfr_base or clause.tfr_base,
     )
 
 
@@ -127,9 +132,9 @@ def _trip(
     if event.relocation or event.daily_amount is not None or terms is None:
         return event
     rules = terms.resolved(event.event_date)
-    if rules is None or rules.relocation_share is None:
+    if rules is None or not (rules.relocation_share or rules.relocation_months):
         return event
-    if rules.bands or rules.daily_share is not None:
+    if not rules.transfers_alone:
         return event
     msg = "the CCNL of the run pays a diaria of transfers alone: state daily_amount"
     raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)

@@ -6,8 +6,10 @@ industria; operai e impiegati del settore terziario e servizi; lavoratori
 dell'agricoltura; apprendisti; [...] lavoratori dello spettacolo" and "Non
 spetta a (elenco non esaustivo): collaboratori familiari (colf e badanti);
 impiegati dell'industria; quadri (industria e artigianato); dirigenti;
-portieri".  A worker the page does not place is not known to be covered:
-the engine pays the day as uncovered with a provisional issue.
+portieri".  The porters are read from the contribution
+they do not pay (``inps.insured_groups``).  A worker the page does not place
+is not known to be covered: the engine pays the day as uncovered with a
+provisional issue.
 """
 
 from __future__ import annotations
@@ -20,7 +22,6 @@ from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
 @pytest.mark.parametrize(
     ("sector", "category", "ccnl", "covered"),
     [
-        ("terziario", "operaio", "portieri-fabbricati-confedilizia", False),
         ("terziario", "operaio", "commercio-confcommercio", True),
         ("agricoltura", "operaio", "operai-agricoli-florovivaisti", True),
         ("edilizia", "operaio", "edilizia-ance", True),

@@ -190,13 +190,12 @@ def _resolve_chain(
             and _reprices_on_promotion(ccnl, worker_category)
             and eligible_for_seniority
         ):
-            promotion = seniority.promotion
             with rule_scope(feature="seniority"):
                 stated = promoted_seniority(
                     ccnl.parameters.seniority_increments,
                     level.code,
-                    promotion.from_level,
-                    seniority.months_at(promotion.effective_on),
+                    seniority.promotion,
+                    seniority,
                     seniority_months,
                     as_of,
                     worker_category=worker_category,

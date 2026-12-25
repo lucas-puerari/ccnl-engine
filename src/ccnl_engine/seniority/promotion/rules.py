@@ -13,14 +13,14 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.seniority.inputs import SeniorityPromotion
+from ccnl_engine.seniority.promotion.inputs import SeniorityPromotion
 
 if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.seniority.inputs import SeniorityFact
 
-__all__ = ["LevelTrail", "moved", "trail_of", "with_promotion"]
+__all__ = ["LevelTrail", "before_promotion", "moved", "trail_of", "with_promotion"]
 
 #: The levels a worker came up through, the one in force last, each with the
 #: promotion in force on it.
@@ -31,11 +31,13 @@ def trail_of(level: str, promotion: SeniorityPromotion | None) -> LevelTrail:
     """Return the trail of a worker of ``level`` with a stated ``promotion``.
 
     Returns:
-        The level the promotion left, whose own promotion is not known, and
-        ``level``; ``level`` alone without a promotion.
+        The levels the promotion and the earlier ones left, then ``level``;
+        ``level`` alone without a promotion.
     """
     here = (level, promotion)
-    return (here,) if promotion is None else ((promotion.from_level, None), here)
+    if promotion is None:
+        return (here,)
+    return (*trail_of(promotion.from_level, promotion.earlier), here)
 
 
 def moved(trail: LevelTrail, level: str, day: date) -> LevelTrail:
@@ -46,12 +48,13 @@ def moved(trail: LevelTrail, level: str, day: date) -> LevelTrail:
 
     Returns:
         The trail cut at ``level`` when it is on it; else with ``level``
-        added, promoted on ``day`` from the level in force.
+        added, promoted on ``day`` from the level in force, whose own
+        promotion is the earlier one.
     """
     codes = [code for code, _ in trail]
     if level in codes:
         return trail[: codes.index(level) + 1]
-    return (*trail, (level, SeniorityPromotion(day, codes[-1])))
+    return (*trail, (level, SeniorityPromotion(day, *trail[-1])))
 
 
 def with_promotion(
@@ -63,3 +66,15 @@ def with_promotion(
         A copy; ``None`` for a seniority that is not stated.
     """
     return None if seniority is None else replace(seniority, promotion=trail[-1][1])
+
+
+def before_promotion(seniority: SeniorityFact | None) -> SeniorityFact | None:
+    """Return ``seniority`` as it was on the level the last promotion left.
+
+    Returns:
+        A copy with the earlier promotion, if any; ``seniority`` itself
+        without a promotion.
+    """
+    if seniority is None or seniority.promotion is None:
+        return seniority
+    return replace(seniority, promotion=seniority.promotion.earlier)
