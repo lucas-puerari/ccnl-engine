@@ -637,6 +637,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -654,12 +655,13 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:36:33Z",
+            "extraction_timestamp": "2026-12-25T04:19:00Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:36:33Z",
+            "verified_at": "2026-12-25T04:19:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
-          }
+            "review_id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-element-in-pay"
+          },
+          "transformation": "The element is 'utile ai fini del calcolo di tutti gli istituti contrattuali e di legge, incluso il trattamento di fine rapporto' (art. 23 c. 3, p. 13). alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month."
         }
       },
       {
@@ -734,6 +736,7 @@
             ]
           }
         },
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -751,12 +754,13 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:36:33Z",
+            "extraction_timestamp": "2026-12-25T04:19:00Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:36:33Z",
+            "verified_at": "2026-12-25T04:19:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
-          }
+            "review_id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-element-in-pay"
+          },
+          "transformation": "The element 'rientra nella retribuzione di cui all'articolo 148' and is 'utile ai fini del calcolo di tutti gli istituti contrattuali e di legge, incluso il trattamento di fine rapporto' (art. 163 c. 10, p. 48). alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month."
         },
         "apprentices_permanent": true,
         "fixed_term_opt_in": {
@@ -5047,7 +5051,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "95a2bd41c4940db9d66e8aeb267234663fef46cc0e80a5ee6374b1ccc1f8b433",
+    "source_hash": "b7b3b7a2ac62ecacca1ae622ad84dfb8b012d66f6b0f45a40f9b1b11b5e911bf",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -8651,6 +8655,51 @@
           "The day of a horizontal part-timer was priced at 1/26 of the pay at his hours without the declaration the hotels have: it is now in the file, with the other reading. Level 4, 20 hours of 40, April 2026: 31.81, or 38.46 by the hour.",
           "Two notes on the overtime of a holiday gave the amounts of the hotels: 127.66 and 147.29 by day, 157.11 and 176.75 at night, those the run pays.",
           "The published table has the ten amounts of July 2024 and the allowance of the quadri, 75 and 70, that are in the file. It is a copy of the agreement, no payslip: it proves neither the net pay nor the contributions, the TFR and the cost."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-element-in-pay",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The elements a firm that omits the ente bilaterale and the FAST owes: art. 23 c. 3 (PDF p. 13) and art. 163 c. 10 (p. 48).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "The 0.60% and the 14.00 a month were paid as sums apart: the overtime, the notice and the sickness did not hold them. They are now pay of the month: at level 4 ten hours of daytime overtime are 1.06 more for the 14.00. The 13th and the 14th do not change."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-turismo-federalberghi-alberghi-minori-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-turismo-federalberghi-alberghi-minori-element-in-pay"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "Confirmed on the clauses alone, arts. 23 c. 3 and 163 c. 10, which are the same for both kinds of hotel: the two sums are in every institute 'incluso il trattamento di fine rapporto'. The questions had the pay table of the other hotels: no amount of this file was read again."
         ]
       }
     ]

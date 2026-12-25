@@ -12,11 +12,10 @@ Testo unico of 25 September 2025 (PDF 99d743d09249), pp. 103-107:
   terms "di durata almeno pari a 12 mesi", "€ 10.42 mensili per 12
   mensilità"; not enrolled, "25€ lordi mensili per 14 mensilità".
 
-The CCNL pays 14 months, so the 13 payments of 30.00, EUR 390 a year, are
-32.50 with each monthly pay.  The 10% INPS solidarity on 10.42 is 1.04.  A
-part-timer at 20 of 39 hours takes 30 x 20/39 = 15.38 on 13 payments, 16.66 a
-month, and 25 x 20/39 = 12.82.  The TFR of a month moves by the 0.50% of the
-INPS base alone: 57.50 more of gross, 0.29 or 0.28 less.
+The 13 payments of 30.00 are the twelve months and the 13th, none in the 14th.
+The 10% INPS solidarity on 10.42 is 1.04.  A part-timer at 20 of 39 hours takes
+30 x 20/39 = 15.38 and 25 x 20/39 = 12.82.  The TFR of a month moves by the
+0.50% of the INPS base alone: 55.00 more of gross, 0.27 or 0.28 less.
 """
 
 from __future__ import annotations
@@ -98,9 +97,13 @@ def _items(
         )
     )
     return {
-        i.item_id.replace(f"_{run[0].run_id}", ""): i.amount
+        name: i.amount
         for i in result.pay_items
-        if i.item_id.startswith(("ebna", "sanarti", "ebilog", "sanilog", "tfr"))
+        if (
+            name := i.item_id.replace(f"_{run[0].run_id}", "").removeprefix(
+                "allowance_"
+            )
+        ).startswith(("ebna", "sanarti", "ebilog", "sanilog", "tfr"))
     }
 
 
@@ -138,16 +141,21 @@ def test_ebna_is_whole_for_a_part_timer() -> None:
 
 @pytest.mark.census("logistica-trasporto-confetra")
 def test_a_firm_outside_the_bilateral_system_owes_thirteen_payments() -> None:
-    """30.00 on 13 payments: 32.50 a month, nothing on the extra months."""
+    """30.00 a month and in the 13th, nothing in the 14th."""
     monthly = _shares(_items(frozenset({"sanarti"})))
     thirteenth = _items(
         frozenset({"sanarti"}),
         run=(PayrollRun.thirteenth(2026, 12), date(2026, 12, 16)),
     )
+    fourteenth = _items(
+        frozenset({"sanarti"}),
+        run=(PayrollRun.fourteenth(2026, 6), date(2026, 6, 26)),
+    )
 
-    assert monthly["ebna_element"] == Decimal("32.50")
+    assert monthly["ebna_element"] == Decimal("30.00")
     assert "ebna_er" not in monthly
-    assert "ebna_element" not in thirteenth
+    assert thirteenth["ebna_element"] == Decimal("30.00")
+    assert "ebna_element" not in fourteenth
 
 
 def test_a_firm_that_does_not_enrol_in_sanarti_owes_fourteen_payments() -> None:
@@ -164,19 +172,19 @@ def test_a_firm_that_does_not_enrol_in_sanarti_owes_fourteen_payments() -> None:
 
 @pytest.mark.census("logistica-trasporto-confetra")
 def test_the_elements_of_a_part_timer_follow_the_hours() -> None:
-    """20 of 39 hours: 16.66 and 12.82."""
+    """20 of 39 hours: 15.38 and 12.82."""
     items = _items(_NONE, weekly_hours=20)
 
-    assert items["ebna_element"] == Decimal("16.66")
+    assert items["ebna_element"] == Decimal("15.38")
     assert items["sanarti_element"] == Decimal("12.82")
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
 def test_the_elements_stay_out_of_the_tfr() -> None:
-    """57.50 / 13.5 = 4.26 would accrue: the quota moves by the 0.50% only."""
+    """55.00 / 13.5 = 4.07 would accrue: the quota moves by the 0.50% only."""
     moved = _items(_NONE)["tfr"] - _items(_PAID)["tfr"]
 
-    assert moved in {Decimal("-0.28"), Decimal("-0.29")}
+    assert moved in {Decimal("-0.27"), Decimal("-0.28")}
 
 
 @pytest.mark.parametrize(
@@ -230,7 +238,7 @@ def test_the_drivers_of_an_artisan_firm_are_in_ebna() -> None:
 
 @pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 def test_the_drivers_of_a_firm_outside_ebna() -> None:
-    """30.00 on 13 payments: 32.50 a month, 16.66 at 20 of 39 hours, no TFR."""
+    """30.00 a month and in the 13th, 15.38 at 20 of 39 hours, no TFR."""
     funds = frozenset({"sanarti"})
     whole = _items(funds, ccnl=_TRAVEL)
     part_timer = _items(funds, ccnl=_TRAVEL, weekly_hours=20)
@@ -238,11 +246,11 @@ def test_the_drivers_of_a_firm_outside_ebna() -> None:
         funds, ccnl=_TRAVEL, run=(PayrollRun.thirteenth(2026, 12), date(2026, 12, 16))
     )
 
-    assert whole["ebna_element"] == Decimal("32.50")
-    assert part_timer["ebna_element"] == Decimal("16.66")
-    assert "ebna_element" not in thirteenth
+    assert whole["ebna_element"] == Decimal("30.00")
+    assert part_timer["ebna_element"] == Decimal("15.38")
+    assert thirteenth["ebna_element"] == Decimal("30.00")
     moved = whole["tfr"] - _items(_PAID, ccnl=_TRAVEL)["tfr"]
-    assert moved in {Decimal("-0.16"), Decimal("-0.17")}
+    assert moved in {Decimal("-0.15"), Decimal("-0.16")}
 
 
 @pytest.mark.census("logistica-trasporto-confetra-viaggiante")
@@ -287,8 +295,8 @@ def test_the_drivers_not_enrolled_in_sanarti() -> None:
 def test_the_elements_of_an_apprentice_follow_the_percentage(
     ccnl: str, track: str
 ) -> None:
-    """75% in the first year: 32.50 x 0.75 = 24.375 and 25 x 0.75 = 18.75."""
+    """75% in the first year: 30 x 0.75 = 22.50 and 25 x 0.75 = 18.75."""
     items = _items(_NONE, ccnl=ccnl, track=track)
 
-    assert items["ebna_element"] == Decimal("24.37")
+    assert items["ebna_element"] == Decimal("22.50")
     assert items["sanarti_element"] == Decimal("18.75")

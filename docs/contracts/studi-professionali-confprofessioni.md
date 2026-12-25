@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-02-16 |
-| **Last review** | 2026-12-24 |
+| **Last review** | 2026-12-25 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -110,6 +110,8 @@ formativo e dell’anzianità di servizio. |
 | 2026-12-24 | gpt-6-sol (ai) | Arts. 130, 142 and 143 (2024 text, PDF pp. 68 and 74), on the text of the pages with nine cases, without this file nor its answers. | flagged | Confirmed: eleven twelfths for a month without pay and for a leave from the 1st to the 16th; nothing lost with fifteen days or more paid; the parental leave stays in; the 14th follows 'in tutti gli altri casi'; the words decide, not a choice of the parties.<br>OPEN: the reader sees two other measures, less supported: a twelfth lost from fifteen days absent, or a share of the days of the month.<br>OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay. |
 | 2026-12-24 | claude-opus-5-6 (ai) | The months the quattordicesima accrues over, Art. 143 - Quattordicesima mensilità, p. 128 (page image). | corrected | The clause names the payment and not the twelve months: July to June is our reading, the one the run of June already computed. |
 | 2026-12-24 | gpt-6-sol (ai) | Blind reading of the clause by a separate model on the text layer of p. 128 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading. | flagged | AMBIGUOUS: the words name the payment by 30 June and refer the rest to the article before. Its own reading is July to June, with low confidence; the calendar year is also possible. The file declares July to June.<br>On July to June, July 2026 does not count and a payment in the July payslip changes nothing.<br>Not settled by the page: whether the 15 days of March count, so 3/12 or 4/12; the file counts them, on the rule of the fractions (p. 68), which it was not shown. |
+| 2026-12-25 | claude-opus-5-6 (ai) | The 43.00 an employer outside CADIPROF and EBIPRO owes: art. 13 (testo ufficiale of April 2026, PDF p. 31). | corrected | The 43.00 a month was paid as a sum apart: the overtime, the notice and the sickness did not hold it, though art. 13 says that it 'incide su tutti gli istituti retributivi'. It is now pay of the month, whole for a part-timer. The 13th and the 14th of a year worked in part have their ratei of it, no longer 43.00 whole.<br>A firm that pays the CADIPROF and not the EBIPRO had the 43.00 each month and nothing in the 13th and the 14th. Art. 13: 'per 14 mensilità'; they are now 43.00 in each. |
+| 2026-12-25 | gpt-6-sol (ai) | The same clauses, on the text of the pages with open questions, without this file nor its answers. | flagged | Confirmed, arts. 13, 95, 121, 135 and 137: the 43.00 are in the hour and in the 15%, 121.32 for ten hours; in the first three days of sickness, 206.93; in the 13th, the 14th, the notice, the ferie and the TFR; whole for a part-timer.<br>OPEN, art. 13 (pp. 30-31): a firm that pays one body and not the other. The reader finds the 43.00 whole better grounded, as the file does: the contribution is 'unificato'.<br>OPEN: art. 13 is silent on the apprentices. 43.00 whole for the reader and for the engine, 32.25 at 75% on the other reading. |
 
 ## Salary table
 

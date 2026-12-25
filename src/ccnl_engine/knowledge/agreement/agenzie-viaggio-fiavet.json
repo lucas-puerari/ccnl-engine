@@ -351,6 +351,7 @@
         "alternative_extra_months": true,
         "alternative_tfr": true,
         "suspended_in_unpaid_leave": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -365,16 +366,16 @@
             "section": "Articolo 161 - Assistenza sanitaria integrativa",
             "quote": "Dal 1 novembre 2019 per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili, per dodici mensilità, di cui 10 euro mensili a carico del datore di lavoro e di 2 euro mensili a carico del lavoratore. A decorrere da gennaio 2027, il contributo obbligatorio a favore del Fondo e incrementato di 3 euro mensili a carico del datore di lavoro."
           },
-          "transformation": "Permanent workers other than the quadri (cc. 2-3): employer 10 EUR a month, 13 from January 2027 (renewal of 26 July 2024, pp. 31-32); worker 1 EUR from July 2019 and 2 from November 2019 (2019 text, art. 161 c. 4, p. 62). The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund. A firm that does not pay owes an element of 16 EUR on 14 months, in the retribuzione of art. 143 and so in the TFR base (c. 12, p. 63). The employer owes the enrolment fee once, in the month of hiring: 15 EUR for a full-time worker, 8 for a part-timer (2019 text, art. 161 cc. 2-3, p. 62: \"una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro\"; \"una quota di iscrizione pari a otto euro a carico del datore di lavoro\"). suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. The enrolment fee is owed once for each worker: the regulation of the fund in force from 26 November 2026 (par. 4.1.3, p. 5, sha256 813e3b86...) asks for it 'per ogni nuovo dipendente assunto, ad esclusione di quei dipendenti già iscritti in precedenza al Fondo', where the CCNL says 'all'atto dell'iscrizione'. A worker enrolled before, by an earlier employer or by this one, owes none (first_only, Employment.funds_joined_before); not stated, the fee is charged with a notice.",
+          "transformation": "Permanent workers other than the quadri (cc. 2-3): employer 10 EUR a month, 13 from January 2027 (renewal of 26 July 2024, pp. 31-32); worker 1 EUR from July 2019 and 2 from November 2019 (2019 text, art. 161 c. 4, p. 62). The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund. A firm that does not pay owes an element of 16 EUR on 14 months, in the retribuzione of art. 143 and so in the TFR base (c. 12, p. 63). The employer owes the enrolment fee once, in the month of hiring: 15 EUR for a full-time worker, 8 for a part-timer (2019 text, art. 161 cc. 2-3, p. 62: \"una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro\"; \"una quota di iscrizione pari a otto euro a carico del datore di lavoro\"). suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. The enrolment fee is owed once for each worker: the regulation of the fund in force from 26 November 2026 (par. 4.1.3, p. 5, sha256 813e3b86...) asks for it 'per ogni nuovo dipendente assunto, ad esclusione di quei dipendenti già iscritti in precedenza al Fondo', where the CCNL says 'all'atto dell'iscrizione'. A worker enrolled before, by an earlier employer or by this one, owes none (first_only, Employment.funds_joined_before); not stated, the fee is charged with a notice. The element 'rientra nella retribuzione, di cui all'articolo 143' (c. 12, p. 63). alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:55:00Z",
             "effective_from": "2019-07-24",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-19T00:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:55:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-19-ai-fiavet-health-funds"
+            "review_id": "2026-12-25-ai-agenzie-viaggio-fiavet-element-in-pay"
           }
         },
         "enrolment_fee": {
@@ -2826,7 +2827,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "414a264b82a1043ad080ba39ca5015db9b1b9955b488d36ef9d2385ce46dbbdb",
+    "source_hash": "dd6a87dad1ab93f383801872bfba60e733f57f968740229341dd67d125b67447",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3084,7 +3085,37 @@
             }
           }
         }
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fiavet-testo-firmato-2019-07-24",
+              "title": "CCNL per i dipendenti delle imprese di viaggi e turismo, 24 luglio 2019 (firmato)",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "published_on": "2019-07-24",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "48, 56",
+            "section": "Artt. 116, 143 and 146",
+            "quote": "Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento [...] b) eventuali trattamenti salariali integrativi comunque denominati [...] La retribuzione oraria si ottiene dividendo la retribuzione per: [...] 172"
+          },
+          "transformation": "The superminimo and the other elements of the worker are in the hour and in the maggiorazione: art. 116 raises the retribuzione ragguagliata ad ore, art. 146 divides the retribuzione and art. 143 c. 1 b lists the 'eventuali trattamenti salariali integrativi' in it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:55:00Z",
+            "effective_from": "2019-07-24",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-agenzie-viaggio-fiavet-element-in-pay"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -4159,6 +4190,54 @@
         "findings": [
           "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
           "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-agenzie-viaggio-fiavet-element-in-pay",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The element a firm that omits the Fondo Est owes, art. 161 c. 12 (p. 63), and the pay of the hour, arts. 116, 143 and 146 (pp. 48 and 56).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2F6eb60a17-3cc4-4200-8c8f-570a782c3c87%2F20396.pdf",
+            "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
+          }
+        ],
+        "findings": [
+          "The 16.00 a month was paid as a sum apart: the overtime, the notice and the sickness did not hold it. It is now pay of the month. The 13th and the 14th stay 16.00."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-agenzie-viaggio-fiavet-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-agenzie-viaggio-fiavet-element-in-pay"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2F6eb60a17-3cc4-4200-8c8f-570a782c3c87%2F20396.pdf",
+            "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
+          }
+        ],
+        "findings": [
+          "Confirmed, arts. 161 c. 12, 143, 146 and 116: 16.00 for 14 payments, in the hour and in the 30%, 130.21 for ten hours; a superminimo of 100 is in both, 136.56.",
+          "OPEN: the clause is silent on the part time and on the apprentices. The reader finds the 16.00 better grounded whole; the engine follows the law, D.Lgs. 81/2015 art. 7 c. 2."
         ]
       }
     ]

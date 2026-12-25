@@ -364,7 +364,10 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/test_terme_funds.py::test_unpaid_health_fund_element_also_applies_to_fourteenth"
+        "tests/mutation/ccnl_engine/fund/test_terme_funds.py::test_unpaid_health_fund_element_also_applies_to_fourteenth",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[aziende-termali-federterme-fontur_terme-10-131.60]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[aziende-termali-federterme-fontur_terme-16.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[aziende-termali-federterme-fontur_terme-4.00-12.00]"
       ],
       "remediation": "Recheck the linked text and test when the agreement changes."
     },

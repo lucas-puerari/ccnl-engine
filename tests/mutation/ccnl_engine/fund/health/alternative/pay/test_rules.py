@@ -123,8 +123,41 @@ def test_the_flags_of_the_fund_reach_the_line() -> None:
 
 def test_an_element_posted_apart_is_no_allowance() -> None:
     """Without the flag of the clause the fund posts it as before."""
+    flowers = load_ccnl("fiori-recisi-ancef")
+    assert set(_added(frozenset(), ccnl=flowers).values()) == {()}
+
+
+@pytest.mark.parametrize(
+    "paid", [set(), {"ebipro"}, {"cadiprof"}], ids=["neither", "ebipro", "cadiprof"]
+)
+def test_a_fund_owes_the_element_another_one_holds(paid: set[str]) -> None:
+    """Studi: 43.00 for the two funds, once, though the other one is paid."""
     studi = load_ccnl("studi-professionali-confprofessioni")
-    assert set(_added(frozenset(), ccnl=studi).values()) == {()}
+    (line,) = _added(frozenset(paid), ccnl=studi, level="3")["3"]
+    assert line.code == "cadiprof_element"
+    assert line.monthly.value_at(_MARCH) == Decimal(43)
+    assert not line.part_time_proportionable
+    assert not line.apprenticeship_pct_relevant
+
+
+def test_both_funds_paid_owe_no_element() -> None:
+    """The unified contribution of the Studi: nothing in its place."""
+    studi = load_ccnl("studi-professionali-confprofessioni")
+    paid = frozenset({"cadiprof", "ebipro"})
+    assert set(_added(paid, ccnl=studi, level="3").values()) == {()}
+
+
+def test_a_payment_beyond_the_months_is_in_the_thirteenth() -> None:
+    """Thirteen of the fourteen of the CCNL: 30.00, and not a twelfth more."""
+    ebna = load_ccnl("logistica-trasporto-confetra").parameters.health_funds
+    funds = tuple(
+        f.model_copy(update={"subsectors": None}) for f in ebna if f.code == "ebna"
+    )
+    parameters = _CCNL.parameters.model_copy(update={"health_funds": funds})
+    ccnl = _CCNL.model_copy(update={"parameters": parameters})
+    (line,) = _added(frozenset(), ccnl=ccnl)["4"]
+    assert line.months_per_year == 13
+    assert line.monthly.value_at(_MARCH) == Decimal(30)
 
 
 def test_a_level_not_yet_in_force_has_no_rate() -> None:
