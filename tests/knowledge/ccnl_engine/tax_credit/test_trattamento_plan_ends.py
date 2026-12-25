@@ -14,6 +14,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -22,6 +23,9 @@ from ccnl_engine.balance.obligation.models import TRATTAMENTO_RECOVERY
 from ccnl_engine.events import AbsenceEvent, BonusEvent, OvertimeEvent
 from ccnl_engine.inputs import CurrentYearTaxFacts, EmploymentPeriod, WeeklyHours
 from tests.unit.ccnl_engine.builders import EMPLOYER_50, year_plan
+
+if TYPE_CHECKING:
+    from ccnl_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 
@@ -35,7 +39,7 @@ def test_the_end_of_the_employment_pays_the_credit_due() -> None:
     A bonus of 3,500.00 in May opens a recovery; the unpaid absences from July
     bring the income back, so September pays 897.53 less the 199.47 still held.
     """
-    absences = {
+    events: dict[str, tuple[WorkEvent, ...]] = {
         f"2026-{month:02d}-regular": (
             AbsenceEvent(
                 event_date=date(2026, month, 10),
@@ -45,6 +49,7 @@ def test_the_end_of_the_employment_pays_the_credit_due() -> None:
         )
         for month in (7, 8, 9)
     }
+    events["2026-05-regular"] = (BonusEvent(date(2026, 5, 10), Decimal(3500)),)
     results = (
         PayrollEngine
         .bundled()
@@ -56,10 +61,7 @@ def test_the_end_of_the_employment_pays_the_credit_due() -> None:
                 weekly_hours=WeeklyHours(Decimal(27)),
                 full_time_weekly_hours=_FULL_TIME,
                 employment_period=EmploymentPeriod(date(2026, 1, 1), date(2026, 9, 30)),
-                events={
-                    "2026-05-regular": (BonusEvent(date(2026, 5, 10), Decimal(3500)),),
-                    **absences,
-                },
+                events=events,
             )
         )
         .period_results
