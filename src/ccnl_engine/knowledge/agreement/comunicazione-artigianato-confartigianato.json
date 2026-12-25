@@ -550,19 +550,20 @@
             "section": "Accordo interconfederale, contribuzione alla bilateralità; Tabella, Imprese artigiane e Imprese non artigiane",
             "quote": "la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad euro 11,65 mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese rientranti nel campo di applicazione del titolo I del D.lgs. 148/2015 che applicano i CCNL sottoscritti dalle categorie delle parti in epigrafe, sono tenute al versamento dei 139,80 € annui (11,65 euro per 12 mensilità) [...] le imprese non aderenti alla Bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a € 30 lordi mensili per 13 mensilità"
           },
-          "transformation": "EUR 11.65 a month on 12 months from every employer of the CCNL, artisan or not, whole for part-timers and apprentices. One that does not pay it owes the worker EUR 30 on 13 months, out of the TFR, in proportion to the hours of a part-timer and to the percentage of an apprentice (art. 17 n. 4 of the CCNL, 2018, PDF p. 13). solidarity_rate: the INPS 10% on the EUR 43.84 a year that pay for services, as EBNA states for the artisan firms, EUR 0.37 a month; for the others the table gives 67.66 a year to them, EUR 0.56: the difference, EUR 0.19 a month of the employer's cost, is not modelled.",
+          "transformation": "EUR 11.65 a month on 12 months from every employer of the CCNL, artisan or not, whole for part-timers and apprentices. One that does not pay it owes the worker EUR 30 on 13 months, out of the TFR, in proportion to the hours of a part-timer and to the percentage of an apprentice (art. 17 n. 4 of the CCNL, 2018, PDF p. 13). solidarity_rate: the INPS 10% on the EUR 43.84 a year that pay for services, as EBNA states for the artisan firms, EUR 0.37 a month; for the others the table gives 67.66 a year to them, EUR 0.56: the difference, EUR 0.19 a month of the employer's cost, is not modelled. The same n. 4: 'rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR'. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it. It is whole in the six months of art. 37: n. 4 lowers it for part-timers and apprentices alone.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:24:47Z",
+            "extraction_timestamp": "2026-12-25T04:55:41Z",
             "effective_from": "2022-06-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:24:47Z",
+            "verified_at": "2026-12-25T04:55:41Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
           },
           "note": "The renewal of 16 May 2022 (CNEL deposit 151664, PDF p. 2) takes the accordo in 'con decorrenza dal 1° giugno 2022'. Scanned PDF, read on the page images."
-        }
+        },
+        "alternative_in_pay": true
       },
       {
         "code": "sanarti",
@@ -607,19 +608,20 @@
             "section": "Art. 18 Assistenza sanitaria integrativa - SAN.ARTI.",
             "quote": "è attivato un contributo a carico dell'azienda pari a 10,42 euro mensili per 12 mensilità. A decorrere dal 1° giugno 2014, sono iscritti al Fondo anche i lavoratori a tempo determinato se il rapporto ha una durata iniziale almeno pari a 12 mesi [...] La mancata iscrizione al suddetto fondo sanitario, SAN.ARTI. determina l'obbligo per il datore di lavoro di erogare un importo forfetario [...] pari a 25€ lordi mensili per 13 mensilità così come previsto dal presente CCNL."
           },
-          "transformation": "EUR 10.42 a month on 12 months from the employer, artisan or PMI, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis). An employer that does not enrol the worker owes EUR 25 on 13 months. DECLARED READING: 25 as printed; the element of art. 17, which the clause recalls with 'così come previsto dal presente CCNL', is 30 from 1 June 2022, but no renewal touches art. 18.",
+          "transformation": "EUR 10.42 a month on 12 months from the employer, artisan or PMI, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis). An employer that does not enrol the worker owes EUR 25 on 13 months. DECLARED READING: 25 as printed; the element of art. 17, which the clause recalls with 'così come previsto dal presente CCNL', is 30 from 1 June 2022, but no renewal touches art. 18. OUR READING, the one more favourable to the worker: the clause names the 'elemento aggiuntivo della retribuzione (E.A.R.)' and adds 'così come previsto dal presente CCNL', so it has the effects art. 17 n. 4 gives to that element, 'su tutti gli istituti retributivi di legge e contrattuali [...] escluso il TFR'. alternative_in_pay: the element is pay of the month. On the other reading it is a sum apart: without SAN.ARTI. alone, ten hours of overtime at level 4 are 141.13 in place of 143.08.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:24:47Z",
+            "extraction_timestamp": "2026-12-25T04:55:41Z",
             "effective_from": "2018-02-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:24:47Z",
+            "verified_at": "2026-12-25T04:55:41Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
           },
           "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
-        }
+        },
+        "alternative_in_pay": true
       }
     ],
     "employer_funds": [
@@ -4304,7 +4306,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "86afc5ea568746156500529f9e3aac03694b58437ec245af0c342641b9a30a80",
+    "source_hash": "65f99b038f196bb7b5da4f192b523990b3a10b28bea679181826038b03eef128",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5349,6 +5351,35 @@
           "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
         },
         "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "26, 52, 54",
+            "section": "Artt. 27, 60 e 65",
+            "quote": "maggiorazioni percentuali da calcolarsi sulla retribuzione oraria [...] La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173 [...] Per il computo della retribuzione normale oraria si dividerà la retribuzione mensile per 173"
+          },
+          "transformation": "The superminimo and the other elements of the worker are in the hour and in the maggiorazione: arts. 60 and 65 divide the whole retribuzione mensile, and no clause leaves an element out. Without it ten hours of overtime of a level 4 with a superminimo of EUR 100 would be 141.13 in place of 148.93.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:55:41Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:55:41Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+          }
+        }
       }
     },
     "absence_rules": {
@@ -7544,7 +7575,8 @@
           "work_rules.fine_caps",
           "levels",
           "apprenticeship",
-          "parameters.apprentice_net_cap"
+          "parameters.apprentice_net_cap",
+          "work_rules.time_supplements.individual_elements"
         ],
         "outcome": "corrected",
         "sources": [
@@ -7565,7 +7597,8 @@
           "The contributions to EBNA, SAN.ARTI. and Fon.Te. and the pay owed in their place were missing.",
           "The increments counted the months of training before 1 January 2025.",
           "The passages from level 6 to 5 and from 5 to 5bis gave no notice.",
-          "The apprentice at 100% was paid more than the net pay of a qualified worker, and the last percentage held after the end of the training."
+          "The apprentice at 100% was paid more than the net pay of a qualified worker, and the last percentage held after the end of the training.",
+          "The pay owed in place of the two funds is pay of the month, out of the TFR: art. 17 n. 4 says so of the EBNA element, and art. 18 is read the same way. The superminimo is in the hour: the file did not say so and refused the overtime of a worker who has one."
         ]
       }
     ]
