@@ -249,3 +249,14 @@ def test_the_shared_month_is_never_more_than_a_month() -> None:
 
     assert part_month_of_leave(_by_26(), firm, others=inps)[0] == 25
     assert part_month_of_leave(_by_26(), july, others=(date(2026, 7, 1),))[0] == 25
+
+
+def test_a_quota_by_the_hour_has_no_saturdays_to_add() -> None:
+    """October 2026: fifteen days of eight hours, and never more than the 173."""
+    inps = _days(date(2026, 10, 1), date(2026, 10, 9))
+    firm = _days(date(2026, 10, 12), date(2026, 10, 30))
+    whole = _days(date(2026, 7, 2), date(2026, 7, 31))
+
+    hours, _ = part_month_of_leave(_pay(), firm, others=inps)
+    month, _ = part_month_of_leave(_pay(), whole, others=(date(2026, 7, 1),))
+    assert (hours, month) == (Decimal(120), Decimal(173))

@@ -69,13 +69,14 @@ def _paid(result: PeriodResult) -> dict[str, Decimal]:
     [date(2025, 2, 1), date(2026, 5, 1)],
     ids=["after-the-probation", "in-the-probation"],
 )
-@pytest.mark.parametrize("category", [_OPERAIO, _IMPIEGATO])
+@pytest.mark.parametrize("category", [_OPERAIO, _IMPIEGATO, WorkerCategory.QUADRO])
 def test_an_injury_is_topped_up_to_the_whole_pay(
     category: WorkerCategory, probation: date
 ) -> None:
     """2 to 31 March: three waiting days whole, then what INAIL does not pay.
 
-    In the probation too (art. 21, p. 19 of the whole text of 2024).
+    In the probation too, quadri included (arts. 21 and 23, p. 19 of the whole text
+    of 2024).
     """
     injury = WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 31))
 
