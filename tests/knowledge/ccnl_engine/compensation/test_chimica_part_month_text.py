@@ -256,25 +256,30 @@ def test_the_apprentices_of_a_sector_have_its_minimo(
 
 
 @pytest.mark.parametrize(
-    ("sector", "minimo"),
-    [("fibre", "1998.03"), ("abrasivi", "1828.44")],
+    ("sector", "in_june", "in_july"),
+    [("fibre", "1998.03", "1998.03"), ("abrasivi", "1828.44", "2230.70")],
     ids=["fibre", "abrasivi"],
 )
 def test_the_apprentices_of_a_sector_wait_for_july_2027(
-    sector: str, minimo: str
+    sector: str, in_june: str, in_july: str
 ) -> None:
-    """The minimo of D of July 2026, paid in June 2027 and not payable in July."""
+    """The minimo of D of July 2026 stays, not payable from July 2027.
+
+    The Abrasivi add the gratifica feriale of July, 22% of 1,828.44, 402.26.
+    """
     contract = Apprentice(months_elapsed=30, programme_months=36)
     june, july = (
         _on_the_run(2027, n, sector, contract_type=contract, roles=frozenset())
         for n in (6, 7)
     )
 
-    assert june.period_gross == july.period_gross == Decimal(minimo)
-    assert [
-        [b.detail for b in r.blockers if b.code == "open_limitation"]
-        for r in (june, july)
-    ] == [[], [f"{CCNL}/sector_tables_july_2027"]]
+    assert june.period_gross == Decimal(in_june)
+    assert july.period_gross == Decimal(in_july)
+    awaited = f"{CCNL}/sector_tables_july_2027"
+    assert [awaited in [b.detail for b in r.blockers] for r in (june, july)] == [
+        False,
+        True,
+    ]
 
 
 def test_an_end_and_an_absence_of_the_same_days_pay_the_same() -> None:
