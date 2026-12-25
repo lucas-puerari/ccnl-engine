@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-07-09 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -72,6 +72,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | The notice article read a second time by an independent reader, and the clauses outside it that touch the notice (page images). | confirmed | The terms agree with the second reading.<br>The coverage did not name the ferie during a dismissal notice nor the dismissal past the comporto without notice, nor the end after 180 days without the decree or the licence. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 128, PDF p. 65 (page image); art. 111 of the CCNL of 2023, p. 65 (OCR). | corrected | Overtime on a holiday was 35%: 40%.<br>Overtime on a weekday at night had no rate and was refused: 30%.<br>30%, 35% on the rest day and 40% on the night of a holiday match.<br>Not modelled: the 50% of art. 84 when the institute does not give the union the overtime data. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The months the quattordicesima accrues over, its pay and its day of payment, Art. 129 - Tredicesima e quattordicesima, p. 65 (page image). | corrected | Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused.<br>The clause names no day of the pay the quattordicesima equals ('in atto al 30 giugno' and the like are not in it): the pay of July, when it is paid from 1 July, is a declared reading. The engine took that of June.<br>Added the day of payment of the same clause, by 15 July: a year plan paid it in June. |
+| 2026-12-24 | gpt-6-sol (ai) | Blind reading of the clause by a separate model on the OCR text of p. 65 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading. | confirmed | MATCH: the clause names the twelve months, 1 July to 30 June.<br>MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.<br>Not settled by the clause: it gives no day of the pay the quattordicesima equals. Its own reading is the pay at the payment, with low confidence; the file declares the same.<br>MATCH: paid by 15 July. |
 
 ## Salary table
 

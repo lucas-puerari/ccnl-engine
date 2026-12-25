@@ -459,6 +459,53 @@
         ]
       },
       {
+        "id": "2026-12-24-ai-farmacie-rurali-sussidiate-h121-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 63, p. 26-27 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+            "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-farmacie-rurali-sussidiate-h121-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the text layer of p. 26-27 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-farmacie-rurali-sussidiate-h121-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+            "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+          }
+        ],
+        "findings": [
+          "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "Not settled by the page: whether the 15 days of March count, so 3/12 or 4/12; the file leaves them out, on the general rule of the fractions (p. 23), which it was not shown."
+        ]
+      },
+      {
         "id": "2026-12-25-ai-farmacie-rurali-sussidiate-h121-unpaid-periods",
         "date": "2026-12-25",
         "reviewer": "claude-opus-5-6",
@@ -688,6 +735,35 @@
           "verified_at": "2026-10-18T13:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-farmacie-private-2021",
+            "title": "CCNL dipendenti da farmacia privata, 7 settembre 2021 (Federfarma, Filcams, Fisascat, Uiltucs)",
+            "kind": "associazione",
+            "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+            "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+          },
+          "page": "26-27",
+          "section": "Art. 63",
+          "quote": "solo nel caso in cui abbiano prestato servizio per i dodici mesi precedenti il 1° luglio"
+        },
+        "transformation": "The twelve months before 1 July, the day of the payment or the one the clause counts from: 1 July to 30 June.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2021-11-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-farmacie-rurali-sussidiate-h121-fourteenth-accrual"
         }
       }
     },
@@ -2123,7 +2199,7 @@
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "9e3814f1a5922a0a00891a27ec32f814495b4bb2072a89b56c0e51f4391fc21c",
+    "source_hash": "d361bc6c558d867fa3e5b8673ee52217ec5d1d3f0355e56d7075b3bf421413c5",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
