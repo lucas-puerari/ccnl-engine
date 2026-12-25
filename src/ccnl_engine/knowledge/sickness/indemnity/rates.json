@@ -38,7 +38,7 @@
     "published_at": "2026-12-23",
     "source": "D.L. 30 dicembre 1979 n. 663, artt. 1-2 (conv. L. 29 febbraio 1980 n. 33) for the waiting period and the indemnity; INPS circ. 9/1983, 145/1993 and 120/2004 for the 180 days of a calendar year (annual_max_provenance); cover as summarised by Assolombarda, Lavoro a tempo indeterminato - Tutele previdenziali (secondary, read 2026-10-04)",
     "verification_status": "unverified",
-    "source_hash": "f5861234d9f971cf33a8864f8c32ca7a322e642c3647fbdaa725cb618ac89034",
+    "source_hash": "67e43f2d70cbfb91ba852af0f0560effd7f8c2301cdb2c037c7ab4e6999f660f",
     "source_type": "contracting_party"
   },
   "annual_max_days": 180,
@@ -59,13 +59,6 @@
     "note": "Circ. 145/1993, 9/1983 (sha256 3cfff8331e5da9247589bc105fac6efaa9f2b692bb312f1bfdbcbcc68a86661a), 160/1983 (c78531b7e85bf804deed7e7aa6818f52ebe9c9bd1834f1563e3533100957f750) and 157/1984 (a2ba774423923d751b16de8bed1d912718e97e3af5eb746b6a5734967d79b8dd) read on 2026-12-23 in the INPS originals. Circ. 144/1988 is not published by INPS and is read through circ. 145/1993 and 102/2005. Annex 2 of circ. 120/2004 is an operating manual; for fixed terms it speaks of an 'anno mobile', where circ. 160/1983 says 'ordinario periodo massimo indennizzabile per anno solare', followed here. Fixed terms: the days of c. 1 are counted 'per ogni evento morboso (alla data iniziale della malattia)', not again in the new year; the 30 days of c. 3 are paid once for a sickness that goes on into it (circ. 160/1983). Agriculture: every day counts and each year has its own days of registration (circ. 157/1984, point 2.4). Spettacolo: 'valgono le istruzioni impartite per la generalità dei lavoratori' (circ. 132/2021, point 2.2). Reading: a job within the comporto on which the employer pays nothing restarts with a provisional notice; another reading asks for a pay of the sick days. Not modelled: the illnesses annex 2 leaves out of the count (linked to a pregnancy, tuberculosis, a third party with a successful recovery), which the episode does not state, and the two thirds INPS pays directly in the first two months of a suspension."
   },
   "coverage": [
-    {
-      "ccnls": [
-        "portieri-fabbricati-confedilizia"
-      ],
-      "covered": false,
-      "source": "INPS, Indennità di malattia/degenza ospedaliera e visite mediche di controllo (https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.indennit--di-malattia-e-visite-mediche-di-controllo.html, updated 21 September 2026, read 2026-10-12): 'Non spetta a (elenco non esaustivo): [...] portieri'"
-    },
     {
       "sectors": [
         "pubblica-amministrazione"

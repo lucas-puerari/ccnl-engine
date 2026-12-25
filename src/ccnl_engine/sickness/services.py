@@ -36,6 +36,7 @@ from ccnl_engine.sickness.holiday.rules import covered_holidays
 from ccnl_engine.sickness.indemnity.services import (
     daily_base,
     fixed_term_rule,
+    inps_cover,
     inps_rates,
     inps_rule,
 )
@@ -174,12 +175,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
     if ccnl_rules is not None:
         inps = inps_rates(ctx, ccnl_rules.inps_regime)
         category = ctx.worker_category
-        cover = inps.covers(
-            str(ccnl.meta.tax_sector),
-            None if category is None else str(category),
-            contract.type,
-            ccnl.meta.ccnl_id,
-        )
+        cover = inps_cover(ctx, inps, category)
         rules = SickPayRules(
             inps=inps,
             inps_cover=cover,

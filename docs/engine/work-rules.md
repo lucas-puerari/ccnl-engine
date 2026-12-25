@@ -363,6 +363,17 @@ for `pubblici_esercizi`, in the terziario tables), and every run adds it to
 the employer contributions as the `sick_pay_supplement_employer` component.
 A year whose table has no supplement for the regime is a data error.
 
+A sector table can set some workers apart: the owners of buildings pay for a
+porter less IVS and no sickness contribution, for a clerk no sickness
+contribution (INPS circ. 194/2014, Tabella 7.20). `meta.insured_groups` of the
+CCNL gives the group of each level, `inps.insured_groups` of the year what the
+group does not pay of the sector rates. INPS pays no sickness to a group
+without the contribution; an apprentice has the rates and the cover of the law.
+
+`sickness_rules.entitlement` says from when such a CCNL pays: after some months
+of service (`service_months`), and which first days of a short illness stay
+unpaid (`short_unpaid_days`).
+
 The beach establishments and the day hotels of Pubblici Esercizi are outside the
 regime: arts. 250 and 266 of the CCNL have INPS at 50% and two thirds, and circ. 71/1985
 ties the 80% and the 0.77% to the CCNL classing the business as a pubblico esercizio.
