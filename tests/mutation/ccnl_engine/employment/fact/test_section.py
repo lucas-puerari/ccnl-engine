@@ -13,7 +13,7 @@ from ccnl_engine.employment.fact.section.rules import main_subsector_issue
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
-_MAIN = SimpleNamespace(code="mill", elsewhere={"forge": "annex 1", "kiln": "annex 2"})
+_MAIN = SimpleNamespace(code="mill", apart={"forge": "annex 1", "kiln": "annex 2"})
 
 
 def _ctx(main: object, subsector: str | None) -> RunContext:
@@ -38,9 +38,9 @@ def test_an_unstated_section_gives_a_notice_that_does_not_stop() -> None:
     assert issue.blocks is False
     assert issue.message == (
         "the employer states no sub-sector and is priced as 'mill', which is wrong "
-        "for the ones with rules in a text that is not held (forge: annex 1; kiln: "
-        "annex 2): an employer of one of them has to state it in "
-        "EmployerProfile.subsector; one of the mill states 'mill'"
+        "for the ones with rules of their own (forge: annex 1; kiln: annex 2): an "
+        "employer of one of them has to state it in EmployerProfile.subsector; one "
+        "of the mill states 'mill'"
     )
 
 

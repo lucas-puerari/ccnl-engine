@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.agreement.census.models import Census, RuleState
+from ccnl_engine.agreement.census.models import Census
 from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
 from ccnl_engine.limitation.loaders import load_engine_limitations
 from ccnl_engine.limitation.models import (
@@ -123,8 +123,7 @@ def test_residual_and_future_limitations_seed_no_row() -> None:
 def test_every_weak_rule_and_open_limitation_has_a_row() -> None:
     """The census reconciles all the weak evidence of the bundle.
 
-    The limitations of the unpublished year are future data, not open work;
-    the gap behind a ``refused`` row is a declared residual.
+    The limitations of the unpublished year are future data, not open work.
     """
     files = generate.build()
     censuses = [Census.model_validate(json.loads(text)) for text in files.values()]
@@ -132,11 +131,7 @@ def test_every_weak_rule_and_open_limitation_has_a_row() -> None:
         r for c in censuses for row in c.requirements for r in row.links.rules
     }
     linked = {
-        i
-        for c in censuses
-        for row in c.requirements
-        if row.state is not RuleState.REFUSED
-        for i in row.links.limitations
+        i for c in censuses for row in c.requirements for i in row.links.limitations
     }
     evidence = snapshot()
     covered = report.covered_rules(_ccnl_limitations())

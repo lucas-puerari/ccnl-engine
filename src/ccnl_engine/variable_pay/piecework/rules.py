@@ -8,14 +8,12 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.limitation.models import LimitationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.variable_pay.piecework.inputs import FEATURE
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.variable_pay.piecework.inputs import PieceworkEvent
     from ccnl_engine.variable_pay.piecework.models import PieceworkRules
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
@@ -37,7 +35,8 @@ class PieceworkFloor:
     Attributes:
         share: Share of the hourly minimo; ``None`` when the CCNL sets none
             for the level or the kind of hours.
-        hourly_minimum: Hourly minimo the share is of.
+        hourly_minimum: Hourly minimo the share is of, less what the CCNL takes
+            off it.
         guaranteed: Share of the average profit; ``None`` without one.
         amount: The least profit of the hours, rounded to the cent.
     """
@@ -46,21 +45,6 @@ class PieceworkFloor:
     hourly_minimum: Decimal
     guaranteed: Decimal | None
     amount: Decimal
-
-
-def _missing_text(ccnl: CCNL | None) -> str:
-    """Return the text a declared limitation of the piecework looks for.
-
-    Returns:
-        What closes the limitation, empty when the CCNL declares none.
-    """
-    found = [
-        limitation.remediation
-        for limitation in (() if ccnl is None else ccnl.limitations)
-        if limitation.capability == FEATURE
-        and limitation.status is LimitationStatus.UNSOURCED
-    ]
-    return "".join(f": its text is not held. {text}" for text in found)
 
 
 def piecework_rules(event: PieceworkEvent, terms: HourlyTerms) -> PieceworkRules:
@@ -77,10 +61,7 @@ def piecework_rules(event: PieceworkEvent, terms: HourlyTerms) -> PieceworkRules
     work = None if terms.ccnl is None else terms.ccnl.work_rules
     rules = None if work is None else work.piecework
     if rules is None:
-        msg = (
-            f"the CCNL ({terms.ruleset}) has no piecework minimum in its data"
-            f"{_missing_text(terms.ccnl)}"
-        )
+        msg = f"the CCNL ({terms.ruleset}) has no piecework minimum in its data"
         raise MissingRuleError(
             msg,
             as_of=event.event_date,
@@ -131,7 +112,7 @@ def piecework_floor(
     with rule_scope(ruleset=terms.ruleset, feature=FEATURE):
         share = None if series is None else series.value_at(day)
         divisor = terms.ccnl.parameters.hourly_divisor.value_at(day)
-    minimo = terms.chain.base / divisor
+    minimo = rules.base_of(terms.chain.base, terms.level_code) / divisor
     least = event.hours * minimo * (share or _ZERO)
     guaranteed = None
     if guarantee is not None:
@@ -160,4 +141,5 @@ def piecework_in_premiums(terms: HourlyTerms, day: date) -> Decimal:
     if series is None:
         return _ZERO
     with rule_scope(ruleset=terms.ruleset, feature=FEATURE):
-        return terms.chain.base * series.value_at(day)
+        base = rules.base_of(terms.chain.base, terms.level_code)
+        return base * series.value_at(day)

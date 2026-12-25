@@ -47,5 +47,5 @@ def suspension_tfr(
     if terms is None or terms.pay is None:
         return Decimal(0)
     pay = terms.pay
-    profit = sum((pay.piecework.get(day, Decimal(0)) for day in days), Decimal(0))
+    profit = sum((pay.tfr_piecework.get(day, Decimal(0)) for day in days), Decimal(0))
     return money(pay.tfr_share * units / pay.quota.divisor + profit)

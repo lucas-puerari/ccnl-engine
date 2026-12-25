@@ -96,19 +96,19 @@ class OtherSubsector(BaseModel):
 
 
 class MainSubsector(BaseModel):
-    """The sub-sector whose rules the file holds, with others elsewhere.
+    """The sub-sector of an employer that states none, with others set apart.
 
     Attributes:
         code: Its code, accepted as ``EmployerProfile.subsector``; a run that
             states none is priced as this one, with a notice.
-        elsewhere: The text that holds the rules of each other sub-sector.
-        provenance: The clauses that send them there.
+        apart: What each other sub-sector has rules of its own for, by its code.
+        provenance: The clauses that set them apart.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     code: str = Field(min_length=1)
-    elsewhere: dict[str, str] = Field(min_length=1)
+    apart: dict[str, str] = Field(min_length=1)
     provenance: RuleProvenance
 
 

@@ -42,6 +42,18 @@
       "sha256": "63c7c1dc238597552bdbe3f2acdf63f63f70e4a4b7b67bdc7b96e919d45a3b3e",
       "version": "Ipotesi di rinnovo 25 luglio 2013 (deposito CNEL)",
       "signed_on": "2013-07-25"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3730",
+      "sha256": "a97903fd39821eb2c82f6a725d5eef0a3787b82e3b586656454bd66e0a0fa139",
+      "version": "CCNL 5 ottobre 2006, annexes of the concia (deposito CNEL)",
+      "signed_on": "2006-10-05"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4513",
+      "sha256": "44bfa973e8a880539a497572c3862051e76bdddd3e8421f3a4bc6bc639dc1f6b",
+      "version": "CCNL 14 maggio 1994, art. 19 (deposito CNEL)",
+      "signed_on": "1994-05-14"
     }
   ],
   "institutes": [
@@ -1044,6 +1056,39 @@
       "quote": "è incrementato, a far data dal",
       "requirement_ids": [
         "paternity_leave_extra_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "concia_annex",
+      "clause": "Art. 21, note 1",
+      "text": 0,
+      "page": 149,
+      "quote": "Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006",
+      "requirement_ids": [
+        "annual_leave_concia_annex"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "concia_without_merit",
+      "clause": "Art. 63, note 1",
+      "text": 0,
+      "page": 266,
+      "quote": "Per il settore concia vedi allegato",
+      "requirement_ids": [
+        "termination_tfr_concia_without_merit"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "settling_and_average",
+      "clause": "Art. 28, points 11, 16 and 19",
+      "text": 0,
+      "page": 170,
+      "quote": "guadagno stesso non sia inferiore all'80%",
+      "requirement_ids": [
+        "piecework_settling_and_average"
       ]
     }
   ],

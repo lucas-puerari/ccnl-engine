@@ -1,9 +1,9 @@
-"""Put a bonus in or out of the TFR base.
+"""Put a bonus or the piecework profit in or out of the TFR base.
 
 What the caller states of the agreement comes first
 (:attr:`~ccnl_engine.variable_pay.inputs.BonusEvent.tfr_relevant`), then the
 CCNL, for the productivity bonus of a second-level agreement, then the policy
-of the pay item.
+of the pay item.  The piecework profit is in unless the CCNL leaves it out.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.models import CCNL
     from ccnl_engine.variable_pay.inputs import BonusEvent
 
-__all__ = ["BONUS_TFR_UNSTATED", "bonus_tfr"]
+__all__ = ["BONUS_TFR_UNSTATED", "bonus_tfr", "piecework_in_tfr"]
 
 #: Notice of a productivity bonus in the TFR base by the CCNL alone.
 BONUS_TFR_UNSTATED = CalculationIssue(
@@ -60,3 +60,14 @@ def bonus_tfr(
     ):
         return amount, (BONUS_TFR_UNSTATED,)
     return policy, ()
+
+
+def piecework_in_tfr(ccnl: CCNL | None) -> bool:
+    """Return whether the piecework profit is in the TFR base of ``ccnl``.
+
+    Returns:
+        ``False`` when its rule leaves it out (``SupplementTfrRule.piecework``).
+    """
+    work = None if ccnl is None else ccnl.work_rules
+    rule = None if work is None else work.supplement_tfr
+    return rule is None or rule.piecework is not SupplementTfr.EXCLUDED

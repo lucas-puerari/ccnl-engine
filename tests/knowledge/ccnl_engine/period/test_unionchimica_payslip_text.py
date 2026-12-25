@@ -9,9 +9,8 @@ validation packet of the ordinary month.  The pay is the minimo, 2,206.00 at
 - INPS solidarity (D.L. 103/1991 art. 9-bis): 10% of the 10.00.
 - L. 199/2025 art. 1 c. 7: 5% on the 61.00, out of the IRPEF base.
 
-The same facts say when a tannery is paid.  Annex 10 of the CCNL of 5 October 2006
-(note 1 of arts. 21 and 63, pp. 149 and 266) is not held: a firm that states the
-concia is never payable, every other one is.
+The same facts are payable in every firm of the section, a tannery included, whose
+annexes of the CCNL of 5 October 2006 are held.
 """
 
 from __future__ import annotations
@@ -179,20 +178,12 @@ _FERIE = LeaveTakenEvent(date(2026, 3, 9), LeaveBucket.FERIE, Decimal(5))
     ],
     ids=["ordinary-month", "ferie-taken", "thirteenth", "end-with-ferie-paid"],
 )
-def test_a_stated_concia_is_never_payable(
+def test_every_firm_of_the_section_is_paid(
     scenario: str, events: tuple[LeaveTakenEvent, ...]
 ) -> None:
-    """The one obstacle is the annex; every other firm is paid the same run."""
-    tannery = _run(scenario, "concia", *events)
-    limits = {b.detail for b in tannery.blockers}
+    """Nothing blocks the run of a tannery, of another firm or of an unstated one."""
+    for sector in ("concia", "chimica", "coibentazione", None):
+        month = _run(scenario, sector, *events)
 
-    assert not tannery.is_payable
-    assert not tannery.is_net_pay_payable
-    assert limits <= {f"{_CCNL}/concia_tfr_base", f"{_CCNL}/concia_ferie"}
-    assert all(
-        "annex 10 of the CCNL of 5 October 2006" in limitation.remediation
-        for limitation in tannery.limitations
-        if limitation.id in limits
-    )
-    for other in ("chimica", "coibentazione", None):
-        assert _run(scenario, other, *events).blockers == ()
+        assert month.blockers == ()
+        assert month.is_payable

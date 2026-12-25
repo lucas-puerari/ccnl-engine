@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, piecework, termination_residual_leave, tfr, worker_category |
+| **Limits of this contract** | base_salary |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 87 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 90 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🏁 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -135,34 +135,6 @@ Destination levels: `A`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "chimica-affini-pmi-unionchimica/concia_tfr_base · tfr · impact unknown · unsourced"
-    CONCIA NOT COVERED. The rules of the tanneries are in 'allegato n. 10 del CCNL 5 ottobre 2006' for the TFR (note 1 of art. 63, PDF p. 266), the ferie (note 1 of art. 21, p. 149) and the discontinuous workers (note 1 of art. 16, p. 136), and in an annex for the classification (art. 11, p. 50). No text held prints them. A run of an employer that states the sub-sector concia shows the amounts of the Chimica and is never payable, net pay included: it names this limitation. An employer that states no sub-sector is paid as Chimica with a notice: a tannery has to state it. Not annexed: the minimi, printed for 'Chimica, Concia e Settori accorpati' together, the notice (art. 62, p. 261), the sickness (art. 45), the 13th (art. 33) and the overtime (art. 17).
-
-    **Applies when:** `tfr` applies.
-
-    **Remediation:** Find annex 10 of the CCNL of 5 October 2006 and encode the TFR base of the concia.
-
-!!! warning "chimica-affini-pmi-unionchimica/concia_ferie · termination_residual_leave · impact unknown · unsourced"
-    CONCIA NOT COVERED, FERIE: 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl' (note 1 of art. 21, PDF p. 149). No text held prints the annex: the days of ferie shown to a tannery are those of the Chimica and are not payable.
-
-    **Applies when:** `termination_residual_leave` applies.
-
-    **Remediation:** Find annex 10 of the CCNL of 5 October 2006 and encode the days of ferie of the concia.
-
-!!! warning "chimica-affini-pmi-unionchimica/piecework_contingenza_1994 · piecework · impact unknown · unsourced"
-    PIECEWORK (art. 28, PDF p. 169): the rates must leave 'un utile di cottimo non inferiore al 5% dei minimi di paga base, detratta la contingenza di cui all'art. 19 del CCNL 14.5.1994, successivamente conglobata di minimi tabellari'. The contingenza by level is not in the texts held: art. 23 of 2009 folds it into the minimi, the table art. 22 names (pp. 185-186) is not attached, the tables of 2016 and 2021 are 'comprensivi di minimo, contingenza, E.d.r.', the others print the minimo alone; a search of the published copies found none. The hours of piecework are refused (PieceworkEvent): nobody is paid a wrong minimum. Missing: the contingenza by level of art. 19 of the CCNL of 14 May 1994.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Find the contingenza by level of art. 19 of the CCNL of 14 May 1994, which art. 28 takes off the minimo before the 5%.
-
-!!! warning "chimica-affini-pmi-unionchimica/concia_discontinuous · worker_category · impact unknown · unsourced"
-    CONCIA, DISCONTINUOUS WORKERS: 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del presente ccnl' (note 1 of art. 16, PDF p. 136). No text held prints the annex: the run of a discontinuous worker of an employer that states the sub-sector concia is refused with the name of the annex, and nobody is paid a guessed week. An employer that states no sub-sector is paid as chimica, with a notice that names the annex and the field to state.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Find annex 10 of the CCNL of 5 October 2006 and encode the week, the hours and the rates of the discontinuous workers of the concia.
 
 !!! warning "chimica-affini-pmi-unionchimica/element_1983_ad_personam · base_salary · impact yes · unsourced"
     The element of E, F and G of art. 22 (text of 2009, PDF p. 156: 'l'elemento aggiuntivo della retribuzione di cui all'art. 17 del CCNL 07.04.1983 viene trasformato, con decorrenza dal 06.02.1987, in elemento aggiuntivo ad personam') is due to who was in service at those levels before 6 February 1987, counted in the TFR too (arts. 25 and 63, pp. 162 and 266), and its amount is not held: the table of art. 17 of the CCNL of 7 April 1983 is not in any signed text found. The pay shown is without it and lower than what is due, so the run is not payable. The amounts of a commercial web page (5.16, 15.49 and 25.82 euro) were paid before and are not used. A run whose recognised seniority alone reaches back before that day asks Employment.legacy_pay_element.
@@ -353,7 +325,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     SENIORITY: an increment every two years, five at most, of 10.33 euro at A, 11.88 at B, 12.91 at C, 13.94 at D, 15.49 at E, 18.08 at F, 20.66 at G and 23.24 at H (art. 29, PDF p. 178).
     
-    SECTORS. The CCNL holds five: Chimica, Concia e settori accorpati, Plastica e Gomma, Abrasivi, Ceramica and Vetro, each with its levels, minimi, hours and divisor. The file holds the first alone; of it, the Concia is NOT COVERED.
+    SECTORS. The CCNL holds five: Chimica, Concia e settori accorpati, Plastica e Gomma, Abrasivi, Ceramica and Vetro, each with its levels, minimi, hours and divisor. The file holds the first alone, with the rules the Concia has apart (subsector_rules.concia).
     
     HOURLY DIVISOR 175 and daily divisor 25: 'La retribuzione oraria si ottiene dividendo la retribuzione mensile per 175' (art. 24, Chimica - Concia, PDF p. 160).
     
@@ -364,6 +336,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto'. The 90 days are working days as the comporto they lengthen, at rate 0, for a worker with the role certified_disability (cumulation.disability). Past the comporto, in those days too, the months of the 13th, the permits and the ferie above the four weeks of the law stop (art. 45 A, text of 2009, p. 208); the TFR goes on by law (art. 2120 c. 3 c.c.) and so do the increments, and the run says so (issue sickness_disability_accrual_not_stopped). The aspettativa for grave cases (6, from 2026 10 months) is unpaid.
     
     TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati, C and D the qualifica speciale too (art. 11): Employment.category selects the terms, impiegato for a qualifica speciale; without it the notice is not computed. From 1 January 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). An apprentice has one month, during the training and at its end, whoever withdraws. The request refuses the other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica).
+    
+    CONCIA (EmployerProfile.subsector 'concia'). The minimi, the notice, the sickness, the 13th and the overtime are those of the Chimica. Of its own, by the annexes of the CCNL of 5 October 2006 (CNEL deposit 3730): the ferie (annex 8), the hours of a discontinuous worker with a week of 45 (annex 10) and the TFR without the increases of merit (annex 12). Annex 9 (service as an operaio) and annex 11 (study) are not carried over: arts. 9 and 51 of 2009 (PDF pp. 44 and 250) have no note on the concia, and art. 51 is 'normativa comune a tutti i settori'. OPEN: art. 11 of 2009 (p. 50) sends the classification to an annex, 7 in 2006, that names no parametro E and lets a firm pay a graduate of a technical school in his first job 7% less for two years in the IV area: the level is the one the caller states, and the reduction is a right of the firm the engine does not apply.
     
     WORK INJURY OF THE OTHER SECTORS: art. 44 writes the injury by sector and the file holds Chimica - Concia (p. 200). Plastica e Gomma sends to art. 45 too, but the hours and the daily pay of the file are those of Chimica - Concia; Ceramica (p. 202) pays the net pay for 3, 4 or 6 months by seniority, Vetro has its own months (pp. 203-204) and Abrasivi has art. 44 bis. The request accepts none of these sectors (EmployerProfile.subsector): a run that names one is refused, and a run without a sector is of Chimica - Concia.
     

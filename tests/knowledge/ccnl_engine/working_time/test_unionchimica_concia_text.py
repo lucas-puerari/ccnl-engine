@@ -1,9 +1,26 @@
-"""Chimica affini PMI (CCNL 17 December 2009): what the Concia has elsewhere.
+"""Chimica affini PMI: what the tanneries (concia) have of their own.
 
-Note 1 of arts. 16 (PDF p. 136), 21 (p. 149) and 63 (p. 266): "Per il settore concia
-vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa del
-presente ccnl".  No text held prints the annex.  The tables of the minimi are of
-"Chimica, Concia e Settori accorpati" together.
+The notes of arts. 16, 21 and 63 (CCNL 17 December 2009, PDF pp. 136, 149, 266) send
+them to the CCNL of 5 October 2006 (CNEL deposit 3730).
+
+Annex 8, ferie.  Operai: "4 settimane + 3 giorni" past ten years, "4 settimane + 4
+giorni" past eighteen; the others "4 settimane + 4 giorni", then "5 settimane".  In days
+of a week of five: 20, 23, 24 and 20, 24, 25.  The Chimica: 20, 23, 25 and 20, 25, with
+27 for who was hired by 31 July 1990.  Each limit is 12 months later since 2017 (renewal
+of 26 July 2016, p. 8), a reading declared for the annex.
+At the end of the employment, level D with five scatti of 13.94, a day is 2,336.70 x 7.5
+/ 175 = 100.1443.  September matures a twelfth of the year: of 23 days 191.94, of 24
+200.29, of 25 208.63, of 27 225.32.
+
+Annex 10, discontinuous workers.  "Quote orarie maggiorate del 10% le ore comprese
+rispettivamente tra le 48 e le 60 settimanali o quelle tra le 45 e 54 settimanali".
+Level B, 1,830.43 / 175 = 10.4596: the ordinary hour 10.46, at 10% 11.51, at the 30% of
+art. 17 13.60.
+
+Annex 12, TFR.  The list of art. 63 without "aumenti di merito".  Level D with 100.00 of
+merit: 2,267.00 / 13.5 = 167.93 for a tannery, 2,367.00 / 13.5 = 175.33 for the Chimica.
+The worker's 0.5% on 2,267.00 + 100.00 + 12.42 (perequativo) = 2,379 is 11.90: 156.03
+and 163.43.
 """
 
 from __future__ import annotations
@@ -14,97 +31,126 @@ from functools import partial
 
 import pytest
 
-from ccnl_engine.errors import CcnlEngineError, InvalidInputError
-from ccnl_engine.events import PieceworkEvent
+from ccnl_engine.events import OvertimeEvent
+from ccnl_engine.inputs import IndividualElement, WorkerCategory
+from ccnl_engine.leave.balance.models import LeaveBalance
+from ccnl_engine.leave.types import LeaveBucket
+from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
 from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 
-run = partial(
-    _run, 9, ccnl="chimica-affini-pmi-unionchimica", level="B", hired=date(2026, 1, 1)
-)
+run = partial(_run, 9, ccnl="chimica-affini-pmi-unionchimica")
 _DISCONTINUOUS = frozenset({"discontinuo"})
-_NOTICE = "role_week_subsector_unstated"
-
-
-def test_the_discontinuous_worker_of_the_concia_is_refused() -> None:
-    """The error names the annex."""
-    with pytest.raises(
-        InvalidInputError, match="annex 10 of the CCNL of 5 October 2006"
-    ) as refused:
-        run(roles=_DISCONTINUOUS, subsector="concia")
-
-    assert refused.value.field == "Employment.roles"
 
 
 @pytest.mark.parametrize(
-    ("roles", "subsector", "noticed"),
+    ("category", "hired", "tannery", "chimica"),
     [
-        (_DISCONTINUOUS, None, 1),
-        (_DISCONTINUOUS, "coibentazione", 0),
-        (frozenset(), None, 0),
-        (frozenset(), "concia", 0),
+        pytest.param(WorkerCategory.OPERAIO, 2012, "191.94", "191.94", id="operaio-14"),
+        pytest.param(WorkerCategory.OPERAIO, 2005, "200.29", "208.63", id="operaio-21"),
+        pytest.param(
+            WorkerCategory.IMPIEGATO, 2012, "200.29", "208.63", id="impiegato-14"
+        ),
+        pytest.param(
+            WorkerCategory.IMPIEGATO, 2005, "208.63", "208.63", id="impiegato-21"
+        ),
+        pytest.param(
+            WorkerCategory.IMPIEGATO, 1989, "208.63", "225.32", id="impiegato-1989"
+        ),
     ],
 )
-def test_who_states_no_sector_is_told(
-    roles: frozenset[str], subsector: str | None, noticed: int
+def test_the_ferie_of_a_tannery(
+    category: WorkerCategory, hired: int, tannery: str, chimica: str
 ) -> None:
-    """The pay of the month is the same, 1,830.43; the notice names the annex."""
-    month = run(roles=roles, subsector=subsector)
-    (minimo,) = [i for i in month.pay_items if i.kind == "base_salary_earning"]
-    notices = [i for i in month.issues if i.code == _NOTICE]
+    """The twelfth of September, paid at the end of the employment."""
+    none_left = LeaveBalance(LeaveBucket.FERIE, 2026, Decimal(0), Decimal(0))
+    ends = partial(
+        run,
+        level="D",
+        category=category,
+        hired=date(hired, 1, 1),
+        ended=date(2026, 9, 30),
+        leave=(none_left,),
+    )
 
-    assert minimo.amount == Decimal("1830.43")
-    assert [n.blocks for n in notices] == [False] * noticed
-    assert all("annex 10" in n.message for n in notices)
+    assert [
+        paid(ends(subsector=sector), "leave_ferie_2026-09-regular")
+        for sector in ("concia", "chimica")
+    ] == [Decimal(tannery), Decimal(chimica)]
 
 
 @pytest.mark.parametrize(
-    ("subsector", "ended", "limits"),
+    ("week", "in_week", "tannery", "chimica"),
     [
-        ("concia", None, {"concia_tfr_base"}),
-        ("concia", date(2026, 9, 30), {"concia_tfr_base", "concia_ferie"}),
-        (None, date(2026, 9, 30), set()),
+        pytest.param(45, 45, "11.51", "10.46", id="45-hours-46th"),
+        pytest.param(45, 48, "11.51", "11.51", id="45-hours-49th"),
+        pytest.param(45, 54, "13.60", "11.51", id="45-hours-55th"),
+        pytest.param(42, 44, "10.46", "10.46", id="42-hours-45th"),
+        pytest.param(46, 46, "10.46", "10.46", id="46-hours-47th"),
+        pytest.param(48, 48, "11.51", "11.51", id="48-hours-49th"),
+        pytest.param(48, 54, "11.51", "11.51", id="48-hours-55th"),
+        pytest.param(48, 60, "13.60", "13.60", id="48-hours-61st"),
     ],
 )
-def test_the_run_of_a_tannery_says_what_the_annex_may_change(
-    subsector: str | None, ended: date | None, limits: set[str]
+def test_an_hour_of_a_discontinuous_worker(
+    week: int, in_week: int, tannery: str, chimica: str
 ) -> None:
-    """The TFR base every month, the days of ferie when they are settled."""
-    month = run(subsector=subsector, ended=ended)
-    named = {
-        limit.id.split("/")[1] for limit in month.limitations if "concia" in limit.id
-    }
+    """One hour past the worker's own week, after ``in_week`` hours."""
+    hour = OvertimeEvent(
+        date(2026, 9, 10),
+        Decimal(1),
+        weekly_hours_before=Decimal(in_week),
+        daily_hours_before=Decimal(8),
+    )
+    works = partial(
+        run,
+        hour,
+        level="B",
+        week=(week, week),
+        roles=_DISCONTINUOUS,
+        hired=date(2026, 1, 1),
+    )
 
-    assert named == limits
+    assert [
+        paid(works(subsector=sector), "_evt0") for sector in ("concia", "chimica")
+    ] == [Decimal(tannery), Decimal(chimica)]
+
+
+@pytest.mark.parametrize(
+    ("subsector", "tfr"),
+    [("concia", "156.03"), ("chimica", "163.43"), (None, "163.43")],
+)
+def test_the_merit_in_the_tfr(subsector: str | None, tfr: str) -> None:
+    """The tannery pays the 100.00 and leaves it out of the TFR."""
+    merit = IndividualElement("aumento_di_merito", Decimal(100))
+    month = run(
+        level="D", hired=date(2026, 1, 1), elements=(merit,), subsector=subsector
+    )
+
+    assert paid(month, "aumento_di_merito_2026-09-regular") == Decimal(100)
+    assert paid(month, "tfr_2026-09-regular") == Decimal(tfr)
 
 
 @pytest.mark.parametrize("roles", [frozenset(), _DISCONTINUOUS])
 @pytest.mark.parametrize(
     ("subsector", "noticed"),
-    [(None, 1), ("chimica", 0), ("coibentazione", 0)],
+    [(None, 1), ("chimica", 0), ("coibentazione", 0), ("concia", 0)],
 )
 def test_who_states_the_sector_sees_no_notice(
     roles: frozenset[str], subsector: str | None, noticed: int
 ) -> None:
-    """Once a run, it names the field and the annex, and the pay is the same."""
-    month = run(roles=roles, subsector=subsector)
+    """Once a run, naming the field and the annexes; the month is paid the same."""
+    month = run(level="B", hired=date(2026, 1, 1), roles=roles, subsector=subsector)
     notices = [i for i in month.issues if i.code == "subsector_default"]
 
-    assert month.period_gross == run(roles=roles, subsector="chimica").period_gross
+    assert paid(month, "base_salary_2026-09-regular") == Decimal("1830.43")
+    assert (
+        month.limitations
+        == run(
+            level="B", hired=date(2026, 1, 1), roles=roles, subsector="chimica"
+        ).limitations
+    )
     assert [n.blocks for n in notices] == [False] * noticed
     assert all("EmployerProfile.subsector" in n.message for n in notices)
-    assert all("annex 10 of the CCNL of 5 October 2006" in n.message for n in notices)
-
-
-def test_a_tannery_that_states_its_sector_sees_no_notice() -> None:
-    """It has the limitations of its own."""
-    month = run(subsector="concia")
-
-    assert "subsector_default" not in {i.code for i in month.issues}
-
-
-def test_the_hours_of_piecework_are_refused() -> None:
-    """Art. 28 (p. 169): the 5% is of a minimo less a contingenza not held."""
-    with pytest.raises(CcnlEngineError, match=r"art\. 19 of the CCNL of 14 May 1994"):
-        run(PieceworkEvent(date(2026, 9, 10), Decimal(8), Decimal(4)))
+    assert all("annexes 8, 10 and 12 of the CCNL" in n.message for n in notices)

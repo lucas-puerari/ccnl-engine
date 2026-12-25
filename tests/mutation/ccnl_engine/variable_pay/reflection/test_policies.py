@@ -23,7 +23,7 @@ def _terms(share: str, **piecework: str) -> InsuredTerms:
         tfr_share=Decimal(share),
         agreed_share=Decimal(9999),
         quota=SimpleNamespace(divisor=Decimal(26)),
-        piecework={
+        tfr_piecework={
             _DAY + timedelta(int(name[1:])): Decimal(value)
             for name, value in piecework.items()
         },

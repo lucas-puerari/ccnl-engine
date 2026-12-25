@@ -21,6 +21,7 @@ from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
 from ccnl_engine.sickness.services import sickness_terms
 from ccnl_engine.variable_pay.reflection.services import suspension_share
+from ccnl_engine.variable_pay.tfr.rules import piecework_in_tfr
 
 if TYPE_CHECKING:
     from datetime import date
@@ -216,6 +217,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             agreed_share=sick.agreed_share,
             tfr_share=suspension_share(ctx),
             piecework=sick.piecework,
+            piecework_in_tfr=piecework_in_tfr(ccnl),
         )
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     record = None

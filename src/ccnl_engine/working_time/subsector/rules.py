@@ -50,7 +50,7 @@ def subsectors_of(ccnl: CCNL) -> frozenset[str]:
     rules = ccnl.work_rules
     named = set() if rules is None else _work_subsectors(rules)
     main = ccnl.meta.main_subsector
-    named.update(() if main is None else (main.code, *main.elsewhere))
+    named.update(() if main is None else (main.code, *main.apart))
     named.update(getattr(ccnl.parameters.loyalty_premium, "subsectors", ()))
     for una in ccnl.parameters.una_tantum:
         named.update(una.subsectors, una.excluded_subsectors)
@@ -84,7 +84,8 @@ def _work_subsectors(rules: CCNLWorkRules) -> set[str]:
     leave = rules.leave_rules
     named = {code for band in bands for code in band.subsectors}
     week = None if supplements is None else supplements.role_week
-    named.update(() if week is None else week.elsewhere)
+    lower = None if week is None else week.lower
+    named.update(() if lower is None else lower.subsectors)
     for permit in () if leave is None else leave.permits:
         named.update(c for hours in permit.week_absorption for c in hours.subsectors)
         named.update(c for hours in permit.annual_hours for c in hours.subsectors)

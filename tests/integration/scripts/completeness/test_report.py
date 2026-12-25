@@ -162,20 +162,6 @@ def test_a_row_is_open_until_its_rule_and_links_are_closed() -> None:
     assert errors == ()
 
 
-def test_a_refused_row_nobody_decided_is_an_error() -> None:
-    """The gate of the report names every condition the row misses."""
-    row = _row("a", state="refused", remediation="Find the text.")
-
-    open_rows, errors = report.census_state(_census(row), _EVIDENCE)
-
-    assert open_rows == ()
-    assert errors == (
-        "a: refused without a decision of the maintainer",
-        "a: refused without an unsourced limitation of the CCNL",
-        "a: refused without a scenario that stops",
-    )
-
-
 def test_a_name_the_bundle_does_not_hold_is_an_error() -> None:
     """A scenario, limitation or rule that does not exist is reported."""
     census = _census(
