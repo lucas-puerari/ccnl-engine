@@ -9,11 +9,11 @@ percentages (Comunicazione art. 54 point 6):
 
 - the tariffs are brought up to the hourly pay of an inside worker plus the
   minimum gain, on the hours their measured times give;
-- the percentage in place of the thirteenth, the ferie and the holidays is on
-  the whole pay, the elements of the funds included ("su tutti gli istituti
-  retributivi [...] escluso il TFR", art. 17 n. 4);
-- the one in place of the TFR and the refund of the expenses are on the pay of
-  the tariffs, so brought up.
+- the percentage in place of the thirteenth, the ferie and the holidays and
+  the refund of the expenses are on the whole pay, the elements of the funds
+  included ("su tutti gli istituti retributivi [...] escluso il TFR", art. 17
+  n. 4);
+- the one in place of the TFR is on the pay of the tariffs, so brought up.
 """
 
 from __future__ import annotations
@@ -198,7 +198,7 @@ class HomeWorkBasis(HourlyBasis):
         paid = replace(chain, base=pay, seniority=_ZERO, allowances=elements)
         indirect = money(whole * self.rules.indirect_share)
         paid = with_commission(paid, indirect, INDIRECT, _INDIRECT_TEXT)
-        expenses = money(pay * (self.rules.expenses_share or _ZERO))
+        expenses = money(whole * (self.rules.expenses_share or _ZERO))
         return with_commission(paid, expenses, EXPENSES, _EXPENSES_TEXT)
 
     def recurring(self, chain: MonthlyPayChain) -> MonthlyPayChain:

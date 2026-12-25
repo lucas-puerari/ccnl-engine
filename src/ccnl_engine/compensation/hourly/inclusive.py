@@ -103,11 +103,12 @@ def inclusive_tfr_excluded(chain: MonthlyPayChain, proration: RunProration) -> D
     """Return the pay of the chain the TFR leaves out.
 
     Returns:
-        The allowances the CCNL leaves out of the TFR; the whole pay of a run
-        whose TFR is no share of it: an all-inclusive hourly rate already pays
-        it, a home worker accrues a percentage of its own.
+        The allowances the CCNL leaves out of the TFR, plus the base of a
+        run paid by an all-inclusive hourly rate, which already pays it; the
+        whole pay of a home worker, who accrues a percentage of its own.
     """
     hourly = proration.hourly
-    if hourly is not None and hourly.tfr_apart:
+    if hourly is not None and hourly.by_piece:
         return chain.base + chain.seniority + chain.allowances_total
-    return chain.tfr_excluded_total
+    inclusive = hourly is not None and hourly.rate is not None
+    return chain.tfr_excluded_total + (chain.base if inclusive else Decimal(0))

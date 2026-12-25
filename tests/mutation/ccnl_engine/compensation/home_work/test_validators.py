@@ -62,7 +62,7 @@ def test_the_refund_and_the_elements_are_said() -> None:
     assert (refund.code, elements.code) == (EXPENSES_TAXED, FUND_ELEMENTS)
     assert "on the other reading 30.00 would be out of both bases" in refund.message
     assert "funds, 50, are paid whole" in elements.message
-    assert "on the other reading 50 and that percentage" in elements.message
+    assert "on the other reading 50 and those percentages" in elements.message
     for issue in (refund, elements):
         assert issue.status is CalculationStatus.PROVISIONAL
         assert issue.cause is IssueCause.RULE

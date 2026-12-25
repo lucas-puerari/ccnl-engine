@@ -93,8 +93,8 @@ def test_a_ccnl_without_a_minimum_gain_pays_the_tariffs() -> None:
     assert _basis("1000", minimum_gain=None).issue() is None
 
 
-def test_the_shares_are_on_two_bases() -> None:
-    """The element in the 22%, not in the 3%; another allowance is of the table."""
+def test_the_shares_are_on_the_whole_pay() -> None:
+    """The element is in the 22% and the 3%; another allowance is of the table."""
     chain = with_commission(_CHAIN, Decimal(30), "ebna_element", "in place of EBNA")
     chain = with_commission(chain, Decimal(99), "other", "of the inside workers")
 
@@ -102,7 +102,7 @@ def test_the_shares_are_on_two_bases() -> None:
         "base": Decimal("1000.00"),
         "ebna_element": Decimal(30),
         INDIRECT: Decimal("226.60"),
-        EXPENSES: Decimal("30.00"),
+        EXPENSES: Decimal("30.90"),
     }
 
     for idle in (_basis(None), _basis("0"), _basis("0", "0")):
@@ -126,14 +126,12 @@ def test_the_next_months_are_expected_to_pay_the_same() -> None:
 
 
 def test_the_kind_of_the_basis() -> None:
-    """No hours worked, no table, a TFR of its own."""
+    """No hours worked and no table."""
     basis = _basis("1000")
     table = HourlyBasis(hours=None, divisor=Decimal(173))
-    inclusive = HourlyBasis(hours=None, divisor=Decimal(173), rate=Decimal(10))
 
-    assert (basis.by_hours, basis.by_piece, basis.tfr_apart) == (False, True, True)
-    assert (table.by_hours, table.by_piece, table.tfr_apart) == (True, False, False)
-    assert (inclusive.by_piece, inclusive.tfr_apart) == (False, True)
+    assert (basis.by_hours, basis.by_piece) == (False, True)
+    assert (table.by_hours, table.by_piece) == (True, False)
 
 
 @pytest.mark.parametrize(

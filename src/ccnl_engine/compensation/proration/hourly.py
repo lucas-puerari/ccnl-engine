@@ -92,11 +92,6 @@ class HourlyBasis:
         return False
 
     @property
-    def tfr_apart(self) -> bool:
-        """Whether the TFR is no share of the pay: the rate or a percentage is it."""
-        return self.rate is not None or self.by_piece
-
-    @property
     def nothing_due(self) -> bool:
         """Whether the caller states a month without any pay due."""
         return False

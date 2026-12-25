@@ -47,10 +47,10 @@ def home_work_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
     if elements:
         text = (
             f"the elements owed in place of the bilateral funds, {elements}, are "
-            "paid whole and in the base of the percentage for thirteenth, ferie "
-            "and holidays: the CCNL owes them to each worker and does not name "
-            f"the home workers; on the other reading {elements} and that "
-            "percentage on it are not due"
+            "paid whole and in the base of the percentages for thirteenth, ferie "
+            "and holidays and for the expenses: the CCNL owes them to each worker "
+            f"and does not name the home workers; on the other reading {elements} "
+            "and those percentages on it are not due"
         )
         notices.append((FUND_ELEMENTS, text))
     return tuple(

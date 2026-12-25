@@ -671,7 +671,8 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_elements_in_place_of_the_funds",
         "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_tariffs_and_the_percentages",
-        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_tariffs_yield_seven_per_cent_more_than_inside"
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_tariffs_yield_seven_per_cent_more_than_inside",
+        "tests/knowledge/ccnl_engine/compensation/test_comunicazione_home_work_text.py::test_the_tfr_set_aside_is_paid_at_the_end"
       ],
       "remediation": "On the pay with the minimum of point a) and without the 22%: 74.00 on 1,000.00, 90.28 on the other reading. Recheck at the next renewal."
     },

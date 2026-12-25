@@ -31,8 +31,14 @@ from ccnl_engine.events import (
     LeaveTakenEvent,
     OvertimeEvent,
     OvertimeKind,
+    TerminationTFREvent,
 )
-from ccnl_engine.inputs import EmploymentPeriod, HomeWorkFacts, TerminationCause
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    HomeWorkFacts,
+    TerminationCause,
+    TfrFundBalance,
+)
 from ccnl_engine.run.models import PayrollRun
 from tests.knowledge.ccnl_engine.comunicazione_cases import NO_FUND, artisan, issues
 from tests.knowledge.ccnl_engine.employment.builders import amounts
@@ -99,7 +105,10 @@ def test_the_seniority_adds_nothing_to_the_tariffs() -> None:
 
 
 def test_the_elements_in_place_of_the_funds() -> None:
-    """30.00 and 25.00 whole, in the 22% (232.10), out of the 3% and of the 7.4%."""
+    """30.00 and 25.00 whole, in the 22% and in the 3%, out of the 7.4%.
+
+    1,055.00 x 22% and x 3%; the 0.50% is on 1,318.75: 74.00 - 6.59.
+    """
     result = _home("1000", funds=NO_FUND)
 
     assert _pay(result) == {
@@ -107,7 +116,7 @@ def test_the_elements_in_place_of_the_funds() -> None:
         "ebna_element": Decimal("30.00"),
         "sanarti_element": Decimal("25.00"),
         "home_work_indirect": Decimal("232.10"),
-        "home_work_expenses": Decimal("30.00"),
+        "home_work_expenses": Decimal("31.65"),
         "tfr": Decimal("67.41"),
     }
     assert "home_work_fund_elements" in issues(result)
@@ -115,7 +124,10 @@ def test_the_elements_in_place_of_the_funds() -> None:
 
 
 def test_a_month_without_work_pays_nothing() -> None:
-    """Zero is an answer: no pay, no element, no question on the hours or the days."""
+    """Zero is an answer: no pay, no question on the hours or the days.
+
+    Nor the elements of the funds, as for an inside worker absent all the month.
+    """
     result = _home("0", None, days=None, funds=NO_FUND)
 
     assert result.period_gross == 0
@@ -161,6 +173,30 @@ def test_no_thirteenth_and_no_leave_accrue() -> None:
     assert result.extra_months == ()
     assert result.leave_balances == ()
     assert result.period_gross == Decimal("1250.00")
+
+
+def test_the_tfr_set_aside_is_paid_at_the_end() -> None:
+    """1,000.00 of the years before, 3.01 of revaluation and the 67.75 of the month.
+
+    January 2026: a twelfth of 1.5% and 75% of 100.4 x 1.214 / 121.5 - 1, 3.63 less
+    the 17% of the tax.
+    """
+    end = date(2026, 1, 31)
+    result = _home(
+        "1000",
+        "80",
+        TerminationTFREvent(end),
+        month=1,
+        employment_period=EmploymentPeriod(
+            date(2020, 1, 1), end, TerminationCause.RESIGNATION
+        ),
+        tfr_fund=TfrFundBalance(
+            2025, Decimal(1000), revaluations=Decimal(100), advances=Decimal(0)
+        ),
+    )
+
+    assert amounts(result, "2026-01-regular_evt0") == [Decimal("1070.76")]
+    assert amounts(result, "tfr") == [Decimal("67.75")]
 
 
 def test_the_run_of_the_thirteenth_is_refused() -> None:
