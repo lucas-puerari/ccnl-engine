@@ -12,11 +12,11 @@ __all__ = ["ExtraordinaryLeaveRates", "YearCeiling"]
 
 
 class YearCeiling(BaseModel):
-    """The most an indemnity pays a day in a year.
+    """The most a leave pays in a year, or a day of it.
 
     Attributes:
         year: The calendar year.
-        amount: The daily maximum.
+        amount: The maximum.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -30,12 +30,15 @@ class ExtraordinaryLeaveRates(BaseModel):
 
     Attributes:
         daily_ceilings: The daily maximum of each year INPS published.
+        yearly_totals: The ceiling of each year of the indemnity and its
+            contributions together, for the public administrations.
         provenance: Source of the measures.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     daily_ceilings: tuple[YearCeiling, ...]
+    yearly_totals: tuple[YearCeiling, ...] = ()
     provenance: RuleProvenance
 
     def ceiling(self, year: int) -> Decimal | None:
@@ -45,3 +48,11 @@ class ExtraordinaryLeaveRates(BaseModel):
             The maximum, ``None`` for a year the bundle does not list.
         """
         return next((c.amount for c in self.daily_ceilings if c.year == year), None)
+
+    def yearly_total(self, year: int) -> Decimal | None:
+        """Return the ceiling of ``year``, contributions included.
+
+        Returns:
+            The ceiling, ``None`` for a year the bundle does not list.
+        """
+        return next((c.amount for c in self.yearly_totals if c.year == year), None)

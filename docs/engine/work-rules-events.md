@@ -202,6 +202,9 @@ CCNL daily quota it posts nothing and is `incomplete`
 (`insured_absence_without_daily_quota`). The pay of the month before is the
 monthly pay of the run: its variable pay is not known.
 
+A public administration pays these leaves itself:
+[leaves of a public employee](work-rules-public-leaves.md).
+
 ### Notice of termination
 
 Art. 2118 c.c. leaves the notice of an open-ended employment to the

@@ -3,12 +3,12 @@
 Each production CCNL (the three pilots, Ristorazione collettiva, Turismo,
 Pubblici esercizi, the ANCE operai, the Cooperative sociali and the
 two Logistica Confetra), the Autoscuole, the Metalmeccanica Confapi, the
-Terme, the Studi professionali, the Terziario Confesercenti and the three of
-domestic work, has a packet for each scenario of the minimum set of the
-validation review, ready to hand to a payroll provider.  Until a provider
-computes them they are ``engine_provisional``: valid, covering nothing,
-and pinned to what the engine computes today.  A packet a provider has
-computed covers the totals it matched.
+Terme, the Studi professionali, the Industria turistica, the Terziario
+Confesercenti and the three of domestic work, has a packet for each scenario
+of the minimum set of the validation review, ready to hand to a payroll
+provider.  Until a provider computes them they are ``engine_provisional``:
+valid, covering nothing, and pinned to what the engine computes today.  A
+packet a provider has computed covers the totals it matched.
 """
 
 from __future__ import annotations
@@ -57,6 +57,8 @@ _PILOTS = (
     "aziende-termali-federterme",
     "metalmeccanico-confapi",
     "studi-professionali-confprofessioni",
+    "industria-turistica-federturismo",
+    "pulizia-artigianato-confartigianato",
     "terziario-confesercenti",
     "lavoro-domestico-convivente",
     "lavoro-domestico-convivente-orario-ridotto",
@@ -67,6 +69,7 @@ _NO_PENSION_FUND = frozenset({"aziende-termali-federterme"})
 _CATERING = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
 #: A second run of a scenario: PagheOpen on its own pay table and INPS row.
 _EXTRA = {
+    "industria-turistica-federturismo_ordinary_month_imprese_viaggi",
     "autoscuole-unasca_ordinary_month_own_table",
     "aziende-termali-federterme_ordinary_month_own_table",
     "logistica-trasporto-confetra-viaggiante_ordinary_month_own_table",
@@ -93,6 +96,9 @@ _DOMESTIC = tuple(c for c in _PILOTS if c.startswith("lavoro-domestico"))
 _PROVIDED = {
     **{f"{ccnl}_ordinary_month": tuple(READER_OF) for ccnl in _DOMESTIC},
     **{name: tuple(READER_OF) for name in _EXTRA if _CATERING in name},
+    "industria-turistica-federturismo_ordinary_month": tuple(READER_OF),
+    "industria-turistica-federturismo_ordinary_month_imprese_viaggi": tuple(READER_OF),
+    "pulizia-artigianato-confartigianato_ordinary_month": tuple(READER_OF),
     "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
     "autoscuole-unasca_ordinary_month_own_table": (
         "base_salary",

@@ -152,13 +152,14 @@ def test_no_notice_while_the_leave_may_go_on() -> None:
             "suspends_accrual": True,
             "shares": [{"valid_from": "2026-01-01", "share": "0.5"}],
         },
+        {"suspends_accrual": True, "hourly_base": True},
     ],
-    ids=["none", "both"],
+    ids=["none", "both", "strike-out-of-the-seniority"],
 )
 def test_a_reason_has_one_effect(fields: dict[str, object]) -> None:
-    """Paid in part or out of the seniority."""
+    """Paid in part, out of the seniority or at the hourly base."""
     provenance = RuleProvenance(status=ProvenanceStatus.MISSING)
-    with pytest.raises(ValidationError, match="one of the two"):
+    with pytest.raises(ValidationError, match="one of the three"):
         AbsenceReason.model_validate({
             "reason": "leave",
             "provenance": provenance,

@@ -139,9 +139,8 @@ def _children_within_limit(ctx: RunContext) -> bool | None:
     ]
     if not children:
         return False
-    year = ctx.fiscal_year
-    rules = ctx.repo.load_family_deduction_rules(year)
-    return children_within_income_limit(children, rules.children, year)
+    rules = ctx.repo.load_family_deduction_rules(ctx.fiscal_year)
+    return children_within_income_limit(children, rules.children, ctx.fiscal_year)
 
 
 def _public_terms(ctx: RunContext) -> PublicTerms:
@@ -229,6 +228,7 @@ def amounts_input(
         event_irpef_base=totals.irpef_base - exempt,
         event_separate_base=totals.separate_irpef_base,
         event_apart_inps_base=totals.apart_inps_base,
+        event_figurative_pay=totals.figurative_pay,
         event_substitute_base=totals.substitute_base,
         opening=ctx.opening.cash,
         ytd_inps_base=ctx.ytd_inps_base,

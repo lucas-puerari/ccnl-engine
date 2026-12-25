@@ -41,6 +41,7 @@ from ccnl_engine.event.facade import (
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
+    SeparateWorkEvent,
     ShiftWorkEvent,
     SickLeaveEvent,
     TerminationTFREvent,
@@ -398,6 +399,7 @@ def test_report_leaves_out_declared_amounts() -> None:
 #: records its own decision.
 _FACTS_ONLY = frozenset({
     CallBackEvent,
+    SeparateWorkEvent,
     StandbyEvent,
     IntermittentAvailabilityEvent,
     SicknessEpisode,
