@@ -11,6 +11,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.weather.validators import weather_stop_errors
 from ccnl_engine.compensation.presence.inputs import validate_presence_days
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.balance.validators import imported_window_errors
@@ -82,6 +83,7 @@ def check_employment_fit(request: PeriodCalculationRequest) -> None:
     errors = (
         *event_errors(request.events, period),
         *settled_errors(request.events, state.termination),
+        *weather_stop_errors(request.events),
     )
     if errors:
         raise InvalidInputError(

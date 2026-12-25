@@ -29,8 +29,8 @@ from ccnl_engine.balance.cash.models import TaxCashState
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.balance.obligation.models import EmploymentObligations
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     WeeklyHours,
 )
 from ccnl_engine.employment.inputs import Employment, Permanent

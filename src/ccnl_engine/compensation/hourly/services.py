@@ -121,7 +121,16 @@ def run_percentages(ctx: RunContext) -> tuple[PercentageAmount, ...]:
             if percentage.worked_hours_only:
                 full = ctx.full_time_chain
                 rate_of_hour = percentage_hourly_base(full, percentage, divisor, day)
-                base = money(rate_of_hour * worked)
+                paid_at_levels = sum(
+                    (
+                        percentage_hourly_base(x.chain, percentage, x.divisor, day)
+                        * x.hours
+                        for x in hourly.levels
+                    ),
+                    _ZERO,
+                )
+                own = worked - hourly.level_hours
+                base = money(rate_of_hour * own + paid_at_levels)
             else:
                 base = money(percentage_base(chain, percentage) * scale)
             rate = percentage.rate.value_at(day)
