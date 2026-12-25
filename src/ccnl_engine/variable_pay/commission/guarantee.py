@@ -14,10 +14,16 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.models import Level
 
-__all__ = ["COMMISSION_GUARANTEE", "with_commission_guarantee"]
+__all__ = [
+    "COMMISSION_GUARANTEE",
+    "GUARANTEE_OF_ABSENCE",
+    "with_commission_guarantee",
+]
 
 #: Code of the allowance that tops the month up to the minimum.
 COMMISSION_GUARANTEE = "commission_guarantee"
+#: Code of its part for the days away that hold no commissions.
+GUARANTEE_OF_ABSENCE = "commission_guarantee_absence"
 _CENT = Decimal("0.01")
 _ZERO = Decimal(0)
 
@@ -28,25 +34,43 @@ def _constant(value: Decimal) -> TimeSeries:
     )
 
 
-def _with_fixed_part(level: Level, fixed_part: Decimal, short: Decimal) -> Level:
+def _top_up(code: str, amount: Decimal, *, in_tfr: bool) -> Allowance:
+    return Allowance(
+        code=code,
+        description="minimum of the staff paid by commission",
+        monthly=_constant(amount),
+        part_time_proportionable=False,
+        apprenticeship_pct_relevant=False,
+        tfr_relevant=in_tfr,
+    )
+
+
+def _with_fixed_part(
+    level: Level, fixed_part: Decimal, short: Decimal, short_in_tfr: Decimal
+) -> Level:
     """Return the level paid the fixed part, topped up by ``short``.
+
+    The TFR base takes the average commissions of every day of a suspension
+    (art. 2120 c. 3 c.c.): there the minimum is topped up by ``short_in_tfr``
+    only, the rest of ``short`` being an allowance outside it.
 
     Returns:
         A copy of ``level`` whose base salary is the fixed part, with the
-        top-up allowance when ``short`` is positive.
+        top-up allowances that are positive.
     """
     level = level.model_copy(update={"base_salary": _constant(fixed_part)})
-    if short <= 0:
-        return level
-    added = Allowance(
-        code=COMMISSION_GUARANTEE,
-        description="minimum of the staff paid by commission",
-        monthly=_constant(short),
-        part_time_proportionable=False,
-        apprenticeship_pct_relevant=False,
+    within = max(short_in_tfr, _ZERO)
+    apart = max(short, _ZERO) - within
+    added = tuple(
+        _top_up(code, amount, in_tfr=in_tfr)
+        for code, amount, in_tfr in (
+            (COMMISSION_GUARANTEE, within, True),
+            (GUARANTEE_OF_ABSENCE, apart, False),
+        )
+        if amount > 0
     )
     return level.model_copy(
-        update={"fixed_allowances": (*level.fixed_allowances, added)}
+        update={"fixed_allowances": (*level.fixed_allowances, *added)}
     )
 
 
@@ -60,6 +84,7 @@ def with_commission_guarantee(
     *,
     regular: bool,
     paid_absences: Decimal = _ZERO,
+    suspensions: Decimal | None = None,
 ) -> CCNL:
     """Return the CCNL paying the commission worker's fixed part and minimum.
 
@@ -68,7 +93,9 @@ def with_commission_guarantee(
     the minimum, ``share`` times the paga base (times ``hours_share`` for a
     part-time worker), is compared with the fixed part actually paid and
     the commissions of the month, those the ferie and the paid absences are
-    paid with (``paid_absences``) included, and the shortfall is paid on top.  The
+    paid with (``paid_absences``) included, and the shortfall is paid on top.
+    ``suspensions`` are those the TFR base holds, more than ``paid_absences``
+    when a day away is paid without them; ``None`` for the same amount.  The
     year-end conguaglio is not modelled: the clause states no recovery of
     the monthly sums already paid.
 
@@ -102,12 +129,13 @@ def with_commission_guarantee(
             raise MissingRequiredFactError(msg, feature="base_salary")
         return ccnl
     level = ccnl.level_by_code(level_code)
-    short = Decimal(0)
+    short = in_tfr = _ZERO
     if regular:
         minimum = guarantee.share * level.base_salary.value_at(as_of)
-        short = (
-            (minimum - fixed_part) * hours_share - commissions - paid_absences
-        ).quantize(_CENT, ROUND_HALF_UP)
-    paid = _with_fixed_part(level, fixed_part, short)
+        gap = (minimum - fixed_part) * hours_share - commissions
+        held = paid_absences if suspensions is None else suspensions
+        short = (gap - paid_absences).quantize(_CENT, ROUND_HALF_UP)
+        in_tfr = (gap - held).quantize(_CENT, ROUND_HALF_UP)
+    paid = _with_fixed_part(level, fixed_part, short, in_tfr)
     levels = tuple(paid if lvl.code == level_code else lvl for lvl in ccnl.levels)
     return ccnl.model_copy(update={"levels": levels})

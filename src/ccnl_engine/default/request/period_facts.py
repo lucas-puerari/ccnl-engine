@@ -131,6 +131,15 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "shift_premium_average blocker for a worker whose shifts are known not to "
         "be occasional; zero is none; a CCNL without the clause rejects an average",
     ),
+    "PeriodFacts.piecework_hourly_average": requires_fact(
+        "piecework",
+        "facts.piecework_hourly_average",
+        _PERIOD_REPORTED,
+        "unknown average profit of a worker paid by piecework: a month with a "
+        "sickness, an injury or a protected leave pays none of it, with a "
+        "provisional piecework_hourly_average notice that does not block; zero "
+        "states none; a CCNL without piecework rejects an average",
+    ),
     "PeriodFacts.service_percentage_pay": requires_fact(
         "base_salary",
         "facts.service_percentage_pay",

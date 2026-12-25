@@ -55,20 +55,16 @@ from ccnl_engine.sickness.issue.rules import therapy_path
 from ccnl_engine.sickness.notice.rules import episode_terms
 from ccnl_engine.sickness.owed.rules import kept_share
 from ccnl_engine.sickness.pay.guarantee.rules import within_wage_guarantee
-from ccnl_engine.sickness.pay.handlers import (
-    EpisodePay,
-    episode_pay,
-)
+from ccnl_engine.sickness.pay.handlers import EpisodePay, episode_pay
 from ccnl_engine.sickness.short.rules import short_notice, with_short_deduction
 from ccnl_engine.sickness.variant.rules import section_issue
+from ccnl_engine.variable_pay.reflection.policies import suspension_tfr
 
 if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import (
-        SicknessTerms,
-    )
+    from ccnl_engine.sickness.term.rules import SicknessTerms
 
 __all__ = [
     "CUMULATION_LIMITATION",
@@ -140,7 +136,8 @@ def _postings(
     )
     items: list[PayItem] = []
     intents: list[PostingIntent] = []
-    deltas = [_ZERO, _ZERO, _ZERO]
+    away = sum((pay.units_of(kind) for kind in SickDayKind), _ZERO)
+    deltas = [_ZERO, suspension_tfr(ctx.insured, away, pay.sick_days), _ZERO]
     for item_id, amount, resolution, units in lines:
         if amount == _ZERO:
             continue

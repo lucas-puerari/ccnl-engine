@@ -11,6 +11,7 @@ from ccnl_engine.event.facade import (
     GenderViolenceLeaveEvent,
     MaternityLeaveEvent,
     NightShiftEvent,
+    PaternityLeaveEvent,
     PollingDutyEvent,
     ShiftWorkEvent,
     SicknessEpisode,
@@ -27,12 +28,13 @@ if TYPE_CHECKING:
 __all__ = ["SHIFT_AVERAGE_FACT", "shift_average_issue"]
 
 SHIFT_AVERAGE_FACT = "shift_premium_average"
-#: Absences paid on the normal pay.  Not the ferie and the permits: the caller states
-#: the shifts those days had.
+#: Absences paid on the normal pay, and the paternity, whose TFR holds it.  Not the
+#: ferie and the permits: the caller states the shifts those days had.
 _HOLDING = (
     GenderViolenceLeaveEvent,
     MaternityLeaveEvent,
     NoticeIndemnityEvent,
+    PaternityLeaveEvent,
     PollingDutyEvent,
     SicknessEpisode,
     WorkInjuryEvent,

@@ -921,6 +921,31 @@
       "remediation": "Recheck 2% of the firm and 1.2% of the worker on the minimo, 2.2% for who enrolled under 35 after 5 February 2021."
     },
     {
+      "id": "piecework_average_in_absences",
+      "institute": "piecework",
+      "variant": "average_in_absences",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. VI art. 1, p. 156, art. 2, p. 160 and art. 4, p. 162"
+      },
+      "discriminant": "PeriodFacts.piecework_hourly_average",
+      "rule": "work_rules.piecework",
+      "calculation": "sickness, injury, maternity, tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_a_holiday_is_paid_whole_in_the_reduced_band",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_follows_the_rate_of_the_band[metalmeccanico-federmeccanica-207.60]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[injury-month-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[maternity-month-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[maternity-week-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[paternity-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[sickness-month-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[sickness-week-metalmeccanico-federmeccanica]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[violence-metalmeccanico-federmeccanica]"
+      ],
+      "remediation": "Recheck that the pay of the absences is still what the worker 'avrebbe percepito se avesse lavorato', and the window of the average in the ferie."
+    },
+    {
       "id": "piecework_average_in_leave_and_travel",
       "institute": "piecework",
       "variant": "average",

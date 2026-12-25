@@ -16,19 +16,15 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.variable_pay.commission.rules import absent_share, with_commission
+from ccnl_engine.variable_pay.commission.rules import with_commission
 
 if TYPE_CHECKING:
-    from datetime import date
-
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "SHIFT_PREMIUMS",
-    "absence_shift_tfr",
     "holds_shift_premiums",
     "monthly_shift_average",
     "thirteenth_shift_average",
@@ -92,23 +88,6 @@ def thirteenth_shift_average(
     """
     average = monthly_shift_average(ccnl, request)
     return average if kind == _THIRTEENTH else _ZERO
-
-
-def absence_shift_tfr(
-    ccnl: CCNL, request: PeriodCalculationRequest, competence: date
-) -> Decimal:
-    """Return the shift premiums an absence keeps in the TFR base of the month.
-
-    Art. 2120 c. 3 c.c. puts in the base of a sickness, an injury or a maternity
-    leave the pay due "in caso di normale svolgimento del rapporto di lavoro": the
-    month keeps its whole pay there, and with it the average of the days away,
-    whoever pays them and at whatever rate.
-
-    Returns:
-        The average for each day away over 26, rounded.
-    """
-    average = monthly_shift_average(ccnl, request)
-    return money(average * absent_share(request, competence)) if average else _ZERO
 
 
 def with_shift_average(chain: MonthlyPayChain, amount: Decimal) -> MonthlyPayChain:

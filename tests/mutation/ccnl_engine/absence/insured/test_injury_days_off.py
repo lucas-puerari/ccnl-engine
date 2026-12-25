@@ -17,6 +17,7 @@ from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.sickness.term.rules import DailyQuota
 
 _INJURED = date(2026, 3, 10)
+_WAITING = tuple(date(2026, 3, day) for day in (11, 12, 13))
 
 
 def _amounts(last: date, off: frozenset[int]) -> tuple[Decimal, ...]:
@@ -50,3 +51,19 @@ def test_the_days_off_leave_the_waiting_days(
 ) -> None:
     """Thursday and Friday are out; Saturday 14 and later stay in, off or not."""
     assert _amounts(date(2026, 3, last), frozenset(off)) == expected
+
+
+def test_a_day_off_takes_its_variable_pay_out() -> None:
+    """Two days of 100, their 260 / 26 of the agreed share and 12 of piecework each."""
+    pay = MonthPay(
+        MonthlyPayChain(Decimal(2600), Decimal(0), ()),
+        DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
+        0,
+        Decimal(0),
+        agreed_share=Decimal(260),
+        piecework=dict.fromkeys(_WAITING, Decimal(12)),
+    )
+    first, _, last = _WAITING
+
+    assert pay.owed(first, last) == Decimal(366)
+    assert pay.owed(first, last, frozenset({last})) == Decimal(244)

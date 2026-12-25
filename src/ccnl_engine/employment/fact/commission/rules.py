@@ -9,6 +9,7 @@ from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.fact.diaria.rules import (
     HOLDING_ABSENCES,
+    TFR_SUSPENSIONS,
     pays_lapsed_permits,
 )
 from ccnl_engine.event.facade import LeaveTakenEvent, NightShiftEvent, OvertimeEvent
@@ -18,6 +19,7 @@ from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.commission.window.rules import (
     Window,
     field_of,
+    suspension_average,
     window_amount,
 )
 
@@ -95,7 +97,41 @@ def commission_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
         name = field_of(ccnl, request, window)
         if name is not None and window_amount(ccnl, request, window) is None:
             missing.setdefault(name, []).append(window)
-    return tuple(starmap(_issue, missing.items()))
+    issues = tuple(starmap(_issue, missing.items()))
+    if Window.OTHER.value not in missing and _tfr_unknown(ctx):
+        return (*issues, _tfr_issue())
+    return issues
+
+
+def _tfr_unknown(ctx: RunContext) -> bool:
+    """Return whether the TFR of a suspension needs an average not stated.
+
+    Returns:
+        ``True`` for a worker whose absences are paid without the commissions
+        their TFR holds (Alimentaristi cooperative art. 57).
+    """
+    away = any(isinstance(event, TFR_SUSPENSIONS) for event in ctx.request.events)
+    return away and suspension_average(ctx.contract.ccnl, ctx.request) is None
+
+
+def _tfr_issue() -> CalculationIssue:
+    """Return the blocker of the average the TFR alone reads.
+
+    Returns:
+        A missing-fact issue: the TFR base holds the fixed part only.
+    """
+    return CalculationIssue(
+        code=f"commission_{Window.OTHER.value}_unknown",
+        capability="tfr",
+        message=(
+            "the worker is paid by commission and the TFR of the sickness, injury "
+            "or leave holds their average, which is not stated: the TFR base holds "
+            f"the fixed part only; state CommissionFacts.{Window.OTHER.value}, zero "
+            "for none"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact=Window.OTHER.value,
+    )
 
 
 def _issue(name: str, windows: list[Window]) -> CalculationIssue:

@@ -357,6 +357,11 @@
       {
         "kind": "info",
         "text": "FIRST-LEVEL APPRENTICE KEPT ON (art. 10 bis, p. 52): 'il periodo di apprendistato verrà computato ai fini dell’anzianità di servizio, nella misura del 50% per tutti gli istituti contrattuali'. Half of the months are service: the caller puts them in SeniorityFact.months, with apprenticeship_months 0, which is for the 65% of the other two apprenticeships and for the scatti alone."
+      },
+      {
+        "kind": "info",
+        "capability": "sickness",
+        "text": "PIECEWORK IN THE ABSENCES (CCNL of 3 July 2017, arts. 54, 55 and 57): the sickness (p. 138) is topped up to the 'normale trattamento economico complessivo netto che il lavoratore avrebbe globalmente percepito se avesse lavorato', the injury (p. 133) to the 'normale trattamento economico complessivo netto che il lavoratore, se avesse lavorato', the verb being left out in print, the maternity (p. 140) has 'l'intera retribuzione globale': the piecework profit is part of them. The clauses do not say how the profit is measured. It is an hourly quantity and the text asks for what the worker 'avrebbe percepito se avesse lavorato', so each hour he would have worked in the days away holds the hourly average: 60.00 for five days, Monday to Friday, at 1.50 euro an hour. The other reading takes the days over 26 as the fixed pay does, 259.50 x 5 / 26 = 49.90. A month is of 173 hours whatever its working days, and the hours away are never over it. The average is that of the quarter before, the window of the ferie (art. 33, p. 106: 'utile medio di cottimo realizzato nei periodi di paga del trimestre immediatamente precedente'); the text of the sickness names none. The holiday of a weekday counts for the hours of the day: art. 32 (p. 104) brings a holiday of points b) and c) in a sickness, an injury or a maternity to 'l'intera retribuzione globale', and L. 260/1949 art. 5 pays it to who is paid by piecework on the 'media oraria'. In a reduced band the average has the rate of the band. The run pays it when PeriodFacts.piecework_hourly_average is stated and gives a notice when a pieceworker is away without it. The compulsory paternity leave and the 90 days of gender-violence leave INPS pays have it in the TFR base alone: the law pays them on another base ('voci fisse e continuative', D.Lgs. 80/2015 art. 24 c. 4); the months the CCNL adds to the second, 'retribuiti' with no base named, have it as pay. TFR PAST THE COMPORTO: the injury (p. 133) and the sickness (p. 138) do not interrupt the service for the TFR 'nei limiti dei periodi fissati dal presente articolo per la conservazione del posto' and 'nei limiti della conservazione del posto'. The run keeps the pay in the TFR base past the comporto too, while the employment goes on, as art. 2120 c. 3 c.c. sets no end, and the average follows it. The strict reading takes both out: for a level 5 with its scatti, hired in January 2020, 2,295.12 a month in March 2026, 170.01 of TFR a month, 19.22 more with the average at 1.50 euro an hour. Half pay under the INPS indemnity leaves nothing to pay, with the average or without. The marriage leave (art. 56, p. 140) has the same words, and so do some permits: the run adds no average to them by itself, and the hours are stated as a PieceworkEvent with the guarantee average, as those of the ferie."
       }
     ]
   },
@@ -4857,7 +4862,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "026084a28827322a23f01cb6e142c1e5ce3239b710ef421badbc28946952137c",
+    "source_hash": "1cad681954b0b1217f76465d80765b79788a812f475b51f682f6716b9df556e4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7557,7 +7562,7 @@
             "section": "Art. 65 bis - Misure per le donne vittime di violenza di genere",
             "quote": "le lavoratrici interessate hanno diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito della durata massima di 6 mesi fermo restando quanto stabilito per i primi 3 mesi di astensione dal lavoro dal comma 4 del citato articolo."
           },
-          "transformation": "Six months: the first three are those of art. 24 D.Lgs. 80/2015, 90 working days INPS pays; the other three are 90 working days on the same measure (INPS circ. 65/2016 par. 1). The CCNL calls the whole period 'retribuito' and names no share and no other payer: the employer pays them whole. They may also be read on the ordinary pay, and not on the fixed items of art. 24: the two are the same for who has no variable pay.",
+          "transformation": "Six months: the first three are those of art. 24 D.Lgs. 80/2015, 90 working days INPS pays; the other three are 90 working days on the same measure (INPS circ. 65/2016 par. 1). The CCNL calls the whole period 'retribuito' and names no share and no other payer: the employer pays them whole. They may also be read on the ordinary pay, and not on the fixed items of art. 24: the two are the same for who has no variable pay. On the average piecework (PeriodFacts.piecework_hourly_average) the readings differ: these days have it as pay, the ordinary pay being the reading more favourable to the worker, 60.00 for five days at 1.50 euro an hour; the 90 days of INPS have it in the TFR base alone.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",

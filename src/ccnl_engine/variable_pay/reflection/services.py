@@ -21,9 +21,11 @@ from ccnl_engine.variable_pay.commission.rules import (
     monthly_commission,
     with_commission,
 )
-from ccnl_engine.variable_pay.commission.window.rules import Window
+from ccnl_engine.variable_pay.commission.window.rules import (
+    Window,
+    suspension_average,
+)
 from ccnl_engine.variable_pay.shift_premium.rules import (
-    absence_shift_tfr,
     monthly_shift_average,
     thirteenth_shift_average,
     with_shift_average,
@@ -40,11 +42,11 @@ if TYPE_CHECKING:
 
 __all__ = [
     "absence_pay",
-    "run_absence_tfr",
     "run_commission",
     "run_holiday_pay",
     "run_month_pay",
     "run_pay_share",
+    "suspension_share",
 ]
 
 
@@ -90,19 +92,6 @@ def _shift_average(ctx: RunContext) -> Decimal:
     return monthly_shift_average(ctx.contract.ccnl, ctx.request)
 
 
-def run_absence_tfr(ctx: RunContext) -> Decimal:
-    """Return what the TFR base of the run holds of the variable pay of absences.
-
-    Returns:
-        The average shift premiums of the days away; zero on a run that is not
-        the regular one of the month.
-    """
-    if ctx.run_kind is not RunKind.REGULAR:
-        return Decimal(0)
-    competence = ctx.contract.tctx.competence
-    return absence_shift_tfr(ctx.contract.ccnl, ctx.request, competence)
-
-
 def run_holiday_pay(ctx: RunContext) -> Decimal:
     """Return the monthly variable elements a holiday on a Sunday pays.
 
@@ -121,3 +110,19 @@ def run_pay_share(ctx: RunContext, window: Window = Window.OTHER) -> Decimal:
     """
     commission = run_commission(ctx, window)
     return diaria.run_pay_share(ctx) + commission + _shift_average(ctx)
+
+
+def suspension_share(ctx: RunContext) -> Decimal:
+    """Return the monthly variable elements the TFR of a suspension holds.
+
+    The one source of what art. 2120 c. 3 c.c. adds to the base for the days away:
+    :func:`~ccnl_engine.variable_pay.reflection.policies.suspension_tfr` takes the
+    part of the days.
+
+    Returns:
+        The diaria share, the average shift premiums and the average commissions,
+        also of a worker whose absences are paid without them (Alimentaristi
+        cooperative art. 57).
+    """
+    average = suspension_average(ctx.contract.ccnl, ctx.request) or Decimal(0)
+    return diaria.run_pay_share(ctx) + average + _shift_average(ctx)

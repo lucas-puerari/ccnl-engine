@@ -1059,6 +1059,17 @@
     },
     {
       "id": "piecework",
+      "variant": "average_in_absences",
+      "clause": "Arts. 54, 55 and 57",
+      "text": 0,
+      "page": 138,
+      "quote": "globalmente percepito se avesse lavorato",
+      "requirement_ids": [
+        "piecework_average_in_absences"
+      ]
+    },
+    {
+      "id": "piecework",
       "variant": "minima_by_level",
       "clause": "Art. 37",
       "text": 0,
