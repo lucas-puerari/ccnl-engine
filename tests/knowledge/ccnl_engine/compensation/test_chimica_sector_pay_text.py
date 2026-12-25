@@ -163,7 +163,11 @@ def test_the_ear_of_the_sector(level: str, sector: str | None, ear: list[int]) -
 
 
 def _awaited(result: PeriodResult) -> list[str]:
-    return [b.detail for b in result.blockers if b.code == "open_limitation"]
+    return [
+        b.detail
+        for b in result.blockers
+        if b.code == "open_limitation" and b.detail.startswith(CCNL)
+    ]
 
 
 def _in_2027(
