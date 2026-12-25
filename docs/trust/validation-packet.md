@@ -92,7 +92,7 @@ verified hourly base for those CCNLs. A test keeps the packets on the
 `production` tier: a CCNL promoted to it gets its packets in the same
 change.
 
-Until a provider computes them they are `engine_provisional` (97 of the 117 today): valid, with
+Until a provider computes them they are `engine_provisional` (121 of the 150 today): valid, with
 `result` `pending`, covering nothing, and pinned to what the engine computes
 today by `tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py`.
 After a change of the engine that is meant, rewrite their values with the
@@ -104,10 +104,10 @@ uv run python -m tests.knowledge.ccnl_engine.period.validation_packet.runner \
     --reason "why the values move"
 ```
 
-A total is `pending` when it is, or adds up, what we typed into the program: a
-pay element, a rate row, or the employer cost over a gross that holds one. What
-the program computes on a typed pay with a rate row, a tax scale and a divisor of
-its own (INPS, tax, net, TFR) is compared, and its `provenance` says what was typed.
+A total counts only if the program worked it out. Typed pay, own rates: INPS, tax,
+net and TFR computed by the program with its own rates on a typed pay count, for the
+calculation of that total. The base salary, the gross and the employer cost made of
+typed amounts do not: they stay `pending`. The `provenance` says what was typed.
 
 A scenario may have a second packet when one run cannot prove every total.
 `autoscuole-unasca_ordinary_month` compares the tax, the net and the TFR on
@@ -127,10 +127,11 @@ base salary of the program equal and the two elements as the difference in gross
 `pubblici-esercizi-fipe-angem-ristorazione-collettiva` has two, March and October
 2026 at level 4, computed on the pay table of the sibling CCNL with nothing typed:
 the signed table gives the collective catering the same amounts in those months.
-`turismo-federalberghi` has one, at level 5, on a pay typed whole: its base salary,
-its gross and its employer cost stay `pending`.
-`commercio-confcommercio` has one, at level 4, on the pay table of the program with
-two elements typed, 16.00 and 5.35: its gross and its employer cost stay `pending`.
+`turismo-federalberghi` has them both at level 5. In the first the pay was typed
+whole: typed pay, own rates, so it counts for INPS, tax, net and TFR. The second runs
+on the program's table of October 2015 with nothing typed.
+`commercio-confcommercio` has them both at level 4: in the first the two elements of an
+employer outside the funds were typed, 16.00 and 5.35; in the second nothing was typed.
 
 The three ordinary months of domestic work run on the pay table and the INPS
 rows of the program: no amount was typed. The INPS band was, and the hours of

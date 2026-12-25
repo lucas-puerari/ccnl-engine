@@ -217,20 +217,19 @@ def test_the_summary_lists_each_provider_comparison() -> None:
 
 
 def test_the_summary_names_the_production_ccnls_without_an_employer_cost() -> None:
-    """Commercio and Turismo: PagheOpen's cost holds a gross typed by us."""
+    """None today; a CCNL with no packet of a provider, if promoted."""
     rows = matrix()
     every = "Employer cost has an independent comparison for every `production` CCNL."
+    assert every in summary(rows).splitlines()
+
+    rows["chimica-farmaceutica-federchimica"].readiness = "production"
 
     lines = summary(rows).splitlines()
     assert every not in lines
     assert (
-        "Employer cost has no independent comparison for `commercio-confcommercio`, "
-        "`turismo-federalberghi` among the `production` CCNLs."
+        "Employer cost has no independent comparison for "
+        "`chimica-farmaceutica-federchimica` among the `production` CCNLs."
     ) in lines
-
-    for ccnl in ("commercio-confcommercio", "turismo-federalberghi"):
-        rows[ccnl].readiness = "reviewed"
-    assert every in summary(rows).splitlines()
 
 
 def test_an_explained_difference_has_its_own_column() -> None:
@@ -280,14 +279,16 @@ def test_the_limits_of_a_provider_output_stand_beside_their_text(
 
 
 def test_an_explained_difference_is_no_independent_match() -> None:
-    """Turismo: the TFR matches PagheOpen, a payslip the base; net is explained."""
+    """Turismo: the TFR matches PagheOpen, a payslip the base; the rest is explained."""
     row = matrix()["turismo-federalberghi"]
 
     assert row.explained == {
+        "gross",
         "employee_contributions",
         "employer_contributions",
         "tax",
         "net",
+        "employer_cost",
     }
     assert row.covered("net", "provider output")
     assert "- `turismo-federalberghi`: base_salary, tfr\n" in summary(matrix())

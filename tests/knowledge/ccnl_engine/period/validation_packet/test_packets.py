@@ -72,11 +72,13 @@ _EXTRA = {
     "industria-turistica-federturismo_ordinary_month_imprese_viaggi",
     "autoscuole-unasca_ordinary_month_own_table",
     "aziende-termali-federterme_ordinary_month_own_table",
+    "commercio-confcommercio_ordinary_month_own_table",
     "logistica-trasporto-confetra-viaggiante_ordinary_month_own_table",
     "logistica-trasporto-confetra_ordinary_month_own_table",
     f"{_CATERING}_ordinary_month_own_table",
     f"{_CATERING}_ordinary_month_own_table_october",
     "pubblici-esercizi-fipe-angem_ordinary_month_own_table",
+    "turismo-federalberghi_ordinary_month_own_table",
 }
 _PACKETS: dict[str, dict[str, Any]] = {
     path.stem: json.loads(path.read_text(encoding="utf-8"))
@@ -122,6 +124,14 @@ _PROVIDED = {
         "employer_contributions",
         "net",
         "tax",
+        "tfr",
+    ),
+    "commercio-confcommercio_ordinary_month_own_table": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
         "tfr",
     ),
     "terziario-confesercenti_ordinary_month": (
@@ -211,6 +221,14 @@ _PROVIDED = {
         "employer_contributions",
         "net",
         "tax",
+        "tfr",
+    ),
+    "turismo-federalberghi_ordinary_month_own_table": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
         "tfr",
     ),
     "edilizia-ance-impiegati_ordinary_month": (
