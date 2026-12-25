@@ -107,14 +107,24 @@ def test_divisors_of_5_and_6_at_their_bounds_load() -> None:
     assert rule.daily_amount(_DAY, Decimal(100), None) == Decimal("15.00")
 
 
-def test_a_run_pays_the_hardship_days() -> None:
-    """A March 2026 run of level 2 (still 779.21), three qualifying days: 15.93."""
+@pytest.mark.census("multiservizi-anip")
+@pytest.mark.census("multiservizi-cooperative-confapi")
+@pytest.mark.parametrize(
+    ("ccnl_id", "amount"),
+    [
+        ("multiservizi-anip", "15.93"),
+        ("multiservizi-cooperative-confapi", "16.77"),
+    ],
+    ids=["anip", "cooperative"],
+)
+def test_a_run_pays_the_hardship_days(ccnl_id: str, amount: str) -> None:
+    """March 2026, level 2, three days: 779.21 still, or 819.21, 5.59 a day."""
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(50)),
             period_id=PeriodId(year=2026, month=3),
             payment_date=date(2026, 3, 27),
-            ccnl_id="multiservizi-anip",
+            ccnl_id=ccnl_id,
             level_code="2",
             opening_state=PeriodState.zero(),
             roles=_ROLE,
@@ -125,4 +135,4 @@ def test_a_run_pays_the_hardship_days() -> None:
     )
     assert isinstance(result, PeriodResult)
     items = {getattr(i, "allowance_code", None): i.amount for i in result.pay_items}
-    assert items["HARDSHIP"] == Decimal("15.93")
+    assert items["HARDSHIP"] == Decimal(amount)

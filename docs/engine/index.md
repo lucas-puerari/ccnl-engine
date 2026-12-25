@@ -206,7 +206,8 @@ paid (the "retribuzione in atto" of the CCNLs), so a promotion raises the
 whole rateo; a change of hours does not: each stretch of the rateo is paid at
 the hours it was accrued at. A change of level is recorded on the seniority
 as its last promotion, for a CCNL that reprices the earlier increments only
-at the next one ([Pay components](pay-components.md)).
+at the next one, and the return to the level it left takes it away
+([Pay components](pay-components.md)).
 
 ```python
 from datetime import date
