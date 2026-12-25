@@ -126,6 +126,10 @@
       {
         "kind": "info",
         "text": "APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate."
+      },
+      {
+        "kind": "info",
+        "text": "REVIEWED READINGS: the clauses on which the independent reader leans the other way, or that it finds open, are listed with the amounts in the findings of the review 2026-12-25-gpt-acconciatura-whole-recheck."
       }
     ]
   },
@@ -1794,7 +1798,7 @@
     "effective_until": null,
     "source": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
     "verification_status": "unverified",
-    "source_hash": "c7264f27c6cbba4e76452a94deae3505c103a13e9058782f4951024414c75acd",
+    "source_hash": "817ffdf0fdcaa567860f389f573013de2acf74104ad50044b80456ac11cc0713",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2194,7 +2198,7 @@
               "section": "Nuovo art. 19 - Lavoro a tempo parziale, lett. b)",
               "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva del 10% calcolata sulla retribuzione oraria del lavoratore. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15%. [...] Le maggiorazioni retributive di cui al presente punto B) sono comprensive dell'incidenza su tutti gli istituti contrattuali e di legge."
             },
-            "transformation": "The premium on the hourly pay of art. 14, out of the TFR ('comprensive dell'incidenza su tutti gli istituti'). The hours added are paid, with the premium. DECLARED READING: the clause prints the premium for the 'variazioni della collocazione temporale'; the hours added take it too, since lett. b) treats the two changes together and gives no other rate. Without it ten hours would be paid with no premium.",
+            "transformation": "The premium on the hourly pay of art. 14, out of the TFR ('comprensive dell'incidenza su tutti gli istituti'). The hours added are paid, with the premium. DECLARED READING: the clause prints the premium for the 'variazioni della collocazione temporale'. The hours added take it too: lett. b) treats the two changes together and, where it raises the premium to 15%, goes on 'In tali casi il datore di lavoro può comunicare la variazione della collocazione temporale della prestazione lavorativa o la variazione in aumento della stessa'. Ten hours of a level 3 with three increments are 95.07 in March 2026 (99.40 at 15%); with the 20% of the supplementary work of lett. c), which has a consent and a cap of its own, 103.72; with no premium 86.43.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2239,7 +2243,7 @@
               "section": "Nuovo art. 19 - Lavoro a tempo parziale, lett. b)",
               "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva del 10% calcolata sulla retribuzione oraria del lavoratore. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15%. [...] Le maggiorazioni retributive di cui al presente punto B) sono comprensive dell'incidenza su tutti gli istituti contrattuali e di legge."
             },
-            "transformation": "The premium on the hourly pay of art. 14, out of the TFR ('comprensive dell'incidenza su tutti gli istituti'). The hours added are paid, with the premium. DECLARED READING: the clause prints the premium for the 'variazioni della collocazione temporale'; the hours added take it too, since lett. b) treats the two changes together and gives no other rate. Without it ten hours would be paid with no premium.",
+            "transformation": "The premium on the hourly pay of art. 14, out of the TFR ('comprensive dell'incidenza su tutti gli istituti'). The hours added are paid, with the premium. DECLARED READING: the clause prints the premium for the 'variazioni della collocazione temporale'. The hours added take it too: lett. b) treats the two changes together and, where it raises the premium to 15%, goes on 'In tali casi il datore di lavoro può comunicare la variazione della collocazione temporale della prestazione lavorativa o la variazione in aumento della stessa'. Ten hours of a level 3 with three increments are 95.07 in March 2026 (99.40 at 15%); with the 20% of the supplementary work of lett. c), which has a consent and a cap of its own, 103.72; with no premium 86.43.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2997,7 +3001,7 @@
               "section": "Art. 28, punto 4",
               "quote": "A decorrere dal 1º gennaio 1991 i lavoratori usufruiranno di 4 giorni di riposo compensativo retribuito (8 ore per regime di prestazione su 5 giorni e 6,34 ore per prestazione su 6 giorni, a parità di retribuzione rispetto alle 40 ore) in relazione alla soppressione delle festività di cui alla legge n. 54/1977."
             },
-            "transformation": "4 rests of 8 hours, 32 hours a year on five days a week (25.36 on six, week_days_annual_days). DECLARED READING: the clause does not say how they accrue in a part of a year; the twelfths and the 15 days of the permits of art. 14 are read.",
+            "transformation": "4 rests of 8 hours, 32 hours a year on five days a week (25.36 on six, week_days_annual_days). DECLARED READING: the clause does not say how they accrue in a part of a year; the twelfths and the 15 days of the permits of art. 14 are read. Who is hired on 1 July has two rests, 138.29 at level 3 with three increments, and not the four of a whole year, 276.58.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3665,6 +3669,12 @@
     }
   },
   "verification": {
+    "confidence": "verified",
+    "readiness": "production",
+    "verified_cases": 0,
+    "owner": "maintainer",
+    "review_due": "2027-01-31",
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read",
@@ -4173,6 +4183,94 @@
           "Seniority, classification, thirteenth, sickness, Sunday holidays and hourly parental leave, overtime and the premiums rested on a summary, an unsigned copy or an earlier renewal: each now cites the signed page. No amount changes.",
           "The notes quoted web pages of third parties for the pay and the percentages: rewritten on the signed texts.",
           "One illness was held to 365 days, below the 639 and 730 of a serious illness: a worker with cancer was reported past the comporto from the second year."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-acconciatura-whole-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Every clause that moves money, in seven blind packets (pay, months, days, leave, notice and apprentices, two of open choices), read on the text and the image crops of the pages alone, without our values nor our readings; the pages with names, addresses or signatures were left out or cut. The INPS rates of the apprentices were read by the same model on 24 December 2026 for another artisan CCNL, on circ. 108/2018 and 140/2012. The answers were compared with the file by claude-opus-5-6.",
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-11-08-ai-acconciatura-estetica-confartigianato-fsba",
+          "2026-11-14-ai-artigianato-apprentice-inps",
+          "2026-12-11-ai-acconciatura-notice",
+          "2026-12-23-ai-overtime-rates",
+          "2026-12-23-ai-acconciatura-estetica-confartigianato-renewal-increase",
+          "2026-12-23-ai-acconciatura-estetica-categories",
+          "2026-12-25-ai-acconciatura-other-clauses",
+          "2026-12-25-ai-acconciatura-whole-text"
+        ],
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "levels",
+          "parameters.accrual_rule",
+          "parameters.additional_months",
+          "parameters.employer_funds",
+          "parameters.seniority_increments",
+          "parameters.solidarity_fund",
+          "renewals",
+          "work_rules.absence_rules",
+          "work_rules.capability_basis",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.maternity",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
+          "work_rules.sickness_rules",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+            "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+            "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2022/02/Accordo-interconfederale-Bilateralita-17-dicembre-2021.pdf",
+            "sha256": "68e8ad7ebba848813d96929ad290445b1933e2c9b4d65d9e07e40ed725912ecc"
+          },
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/20240521_CCNL-Acconciatura-ed-Estetica-Confartigianato-e-verbale_integrativo.pdf",
+            "sha256": "87cb4b43c90a9fa85a029710bfd0fe7a6719eef837c5352698972f2d528331fd"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          },
+          {
+            "url": "https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm",
+            "sha256": "67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7"
+          }
+        ],
+        "findings": [
+          "MATCH, no amount wrong: the minimi of the four levels from February 2023 to October 2026 and the part of the renewal of 2024 in them (163.00 at level 3 in January 2026); the increments of 9.30, 8.26, 7.75 and 7.23; the 100 euro of the technical manager at level 1; the cashier at 10% of the minimo; the two elements of 30 and 25 euro as two obligations; the percentages and the lengths of the four apprentice tracks; the notice of 20 and 15 working days; the fine of three hours; the 150 hours of study; Fon.Te. at 14.72; FSBA at 0.15% and 0.45%, 0.25% and 0.75%; the INPS rates of the apprentices.",
+          "MATCH: the twelfths of the thirteenth past 15 days (1,246.04 for a hire on 16 March, 1,121.44 on the 17th); a holiday on a Sunday at 57.51; the marriage leave; the sickness and its comporto; the injury at 100% of the net from the first day; the 16 hours of permits, the 32 and 25.36 of rest; the bank at ten hours for eight; the 10% of the flexible weeks; the premiums of 20%, 10% and 15%, 3% and 4% of the part time; the 441.60 a month of the violence leave.",
+          "MATCH on the readings, 1,495.25 a month: a day of absence is eight hours at 1/173, 69.14, better grounded than 1/26, 57.51 (two packets, medium); the firm owes 1,010.17 of a thirteenth of 1,515.25 after five months of maternity, the whole twelfths worked and 20% of the others (high); the five days of the father leave 75.75 less than the month (medium in one packet, open in two, which had no INPS day); twenty days of ferie left are 1,382.89 (high); the element of SAN.ARTI. at 25 euro, 12.50 at half time.",
+          "THE READER LEANS THE OTHER WAY, for the worker. (1) 4 October 2026, a Sunday: 57.51 due by L. 260/1949 art. 5 (medium, two packets); the file pays nothing, since art. 28 point 4 names 'quelle di cui al punto 3', a closed list. (2) The four rests of who is hired in the year: all four in one packet (medium), open in another; the file counts twelfths, two for a hire on 1 July, 138.29 less. (3) Ten hours ADDED to a part time by an elastic clause: 103.72, the 20% of the supplementary work, in one packet (medium), 86.43 with no premium in another (medium); the file pays the 10% or 15% of lett. b), 95.07 or 99.40. (4) The element of SAN.ARTI. in the TFR: art. 9 bis does not take it out (low); the file does, as art. 9 point 4 for the element of the same name: 24.07 a year.",
+          "THE READER LEANS THE OTHER WAY, against the worker; the file keeps the reading for the worker. (1) Three days of cures of a disability: 0.00, the waiting days of the sickness (medium); the file 207.43. (2) Four hours of overtime at night alone, or on a holiday alone: 46.67 at 35% in one packet (low), 51.86 at 50% in another (medium); the file 51.86. (3) Eight ordinary hours on a holiday: 24.20, the premium alone (medium); the file 93.34, the hours again, which L. 260/1949 art. 5 owes to who has a fixed pay. (4) The ferie of who is hired on 14 January: the months run from the day of hire (medium) or are calendar months served whole (low); the file counts January, 1.67 days. (5) The hours of a bank whose agreement is silent on the premium: eight hours and 17.29 (medium); the file ten hours.",
+          "THE READER LEANS THE OTHER WAY, with no side: the comporto of a vertical part time by the calendar year (high); the file counts the 365 days that end on the day, its reading of 'anno solare' in every CCNL. A day of a part time of three days a week: eight hours at the hour of the full time, 69.14 (medium); the engine divides the reduced pay, less taken off.",
+          "OPEN for the reader and declared in the file: the months of the violence leave run on from the first day, with no accrual (low); the special illnesses and the tuberculosis out of the common comporto (medium); the seniority in an unpaid personal leave; the day the sum of the hours of one date stops at; the indemnity of a notice not worked, 1,495.25 or 1,380.23 on 260 days a year, 1,472.59 in the file for the notice of 31 March 2026, on the working days of the period.",
+          "The payslip of March 2026 at level 3 was computed by another payroll program from its own table: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet."
         ]
       }
     ]

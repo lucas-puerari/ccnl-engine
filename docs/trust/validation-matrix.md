@@ -31,6 +31,7 @@ output, or list what it still misses at each level in
 
 | CCNL | Level | Scenario | Compared with | Totals matched | Difference explained | Not compared |
 |---|---|---|---|---|---|---|
+| `acconciatura-estetica-confartigianato` | 3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 | `autoscuole-unasca` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tax, tfr | net | base_salary, gross, employee_contributions, employer_contributions, employer_cost |
 | `autoscuole-unasca` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
 | `aziende-termali-federterme` | 3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | tax, net, tfr | base_salary, gross, employee_contributions, employer_contributions, employer_cost |
@@ -66,6 +67,7 @@ output, or list what it still misses at each level in
 
 Totals matched against any independent output (provider packets, real or generated payslips, official worked examples), per CCNL:
 
+- `acconciatura-estetica-confartigianato`: base_salary, gross, tfr
 - `autoscuole-unasca`: tax, tfr
 - `commercio-confcommercio`: base_salary, tfr
 - `cooperative-sociali`: base_salary, gross, tfr
@@ -95,6 +97,7 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 
 | CCNL | base_salary | gross | employee_contributions | employer_contributions | tax | net | tfr | employer_cost |
 |---|---|---|---|---|---|---|---|---|
+| `acconciatura-estetica-confartigianato` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `autoscuole-unasca` | explained | explained | explained | explained | independent | explained | independent | explained |
 | `aziende-termali-federterme` | explained | explained | explained | explained | explained | explained | explained | explained |
 | `commercio-confcommercio` | independent | explained | explained | explained | explained | explained | independent | explained |
@@ -117,12 +120,19 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `turismo-federalberghi` | independent | explained | explained | explained | explained | explained | independent | explained |
 | `turismo-federalberghi-alberghi-minori` | explained | explained | explained | explained | explained | explained | explained | explained |
 
-Totals with an independent match: 63 of 168; net 4 of 21; employer cost 1 of 21.
+Totals with an independent match: 66 of 176; net 4 of 22; employer cost 1 of 22.
 
 What the output of the provider does not prove, and the text that does:
 
 | CCNL | Not proved | Text evidence |
 |---|---|---|
+| `acconciatura-estetica-confartigianato` | seniority increments: the worker of the case has none, and the rows of the program for them were not compared | one every 24 months, five in all, 9.30, 8.26, 7.75 and 7.23 EUR by level: art. 36 of the CCNL of 3 October 2011, p. 42 |
+| `acconciatura-estetica-confartigianato` | level 2 from October 2026: the table of the program has 1573.83, the engine 1573.78 | 1.573,78 EUR: table of the renewal of 20 May 2024, signed copy, p. 21 |
+| `acconciatura-estetica-confartigianato` | the day not worked: the case is a month worked in full; the contract of the program has a day of 1/26, the engine takes the hours at 1/173, eight for a day | 'si divide la retribuzione mensile per 173': art. 14 c. 9 of the CCNL of 3 October 2011, p. 22 |
+| `acconciatura-estetica-confartigianato` | events, absences, part time, apprentices, seniority, the thirteenth and the end of the employment were not run in the program: they rest on the text and on amounts worked out by hand | overtime: art. 16 of the CCNL of 3 October 2011, p. 23; part time: art. 19 of the renewal of 8 September 2014, pp. 4-6; sickness and injury: its art. 31, pp. 7-8; thirteenth: its art. 40, p. 15; apprentices: art. 25 of the renewal of 20 May 2024, pp. 3-9; notice: verbale of 21 May 2024, p. 3 |
+| `acconciatura-estetica-confartigianato` | INPS minimum base in a month not paid in full: the program was run on a full month only; the engine counts the minimum on the days paid, which is our reading | 58,13 EUR a day: INPS circ. 6 of 30 January 2026, p. 3; a full month, 26 days, is 1.511,38 EUR: INAIL circ. 25 of 28 May 2026, p. 9; the days paid: same circular, p. 7; six days a week: UniEMENS technical document 4.33 of 29 September 2026, pp. 55-56 |
+| `acconciatura-estetica-confartigianato` | INAIL premium: neither side computes it | none: the rate is a fact of the employer's INAIL position, and the engine asks for it |
+| `acconciatura-estetica-confartigianato` | employer cost as a total of the program: the 1,980.39 is our sum of its gross, INPS and TFR | what the sum leaves out: FSBA, regulation of 11 September 2024, art. 3; EBNA, accord of 17 December 2021, pp. 2-3; SAN.ARTI., regulation, art. 7 |
 | `informatica-pmi-unimatica` | levels other than 3, not run: the table of the program holds the same pay as ours for the eleven levels, read and not computed | minimi by level: agreement of 14 April 2025 in the renewal of 8 April 2025 (CNEL 216350), p. 12; contingenza and EDR: printed edition of 9 March 2021, annex 24 |
 | `informatica-pmi-unimatica` | the hourly pay: the program divides by 170 for the office staff and 173 for the workers, the engine by 169, so no hour of its own is comparable | 169 hours: CCNL of 9 July 2018 (CNEL 90438), art. 64, p. 78 |
 | `informatica-pmi-unimatica` | events, absences and shifts, not run in the program: overtime, night and holiday work, sickness, injury, maternity, leaves, part time, apprentices, seniority, the thirteenth and the end of the employment rest on the text and on amounts worked out by hand | overtime, night and shifts: renewal of 9 March 2021 (CNEL 133946), art. 36, pp. 11-12; part time art. 27, pp. 25-26, sickness and injury pp. 75-77, ferie art. 69, pp. 80-81, thirteenth art. 72, p. 81, notice art. 74, pp. 81-83 of the CCNL of 9 July 2018 (CNEL 90438); seniority and maternity: CCNL of 12 April 2006, arts. 36 and 43 |
@@ -156,6 +166,7 @@ What the output of the provider does not prove, and the text that does:
 
 | CCNL | Readiness | Source | Cycle | Relationship | Variables | Thresholds | Totals | Components | Rates and rules | Outcome | Last review | Review due |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `acconciatura-estetica-confartigianato` | production | payslip generated on fictitious data, validation packet | — | — | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-25 | 2027-01-31 |
 | `alimentari-federalimentare` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 16-50, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-24 | 2027-04-30 |
 | `autoscuole-unasca` | production | payslip generated on fictitious data, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 50, holidays on a Saturday or a Sunday, tranche of November, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-25 | 2027-01-31 |
 | `aziende-termali-federterme` | production | payslip generated on fictitious data, primary, validation packet | ordinary month | permanent, full time | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-25 | 2027-01-31 |
@@ -190,4 +201,4 @@ What the output of the provider does not prove, and the text that does:
 | `turismo-federalberghi-alberghi-minori` | production | payslip generated on fictitious data, validation packet | — | — | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance | 2026-12-25 | 2027-04-30 |
 | `turismo-federalberghi` | production | payslip or official example, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of May, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-25 | 2027-04-30 |
 
-33 CCNLs listed; 0 without any evidence.
+34 CCNLs listed; 0 without any evidence.
