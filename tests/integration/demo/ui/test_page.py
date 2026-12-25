@@ -332,3 +332,16 @@ def test_the_year_is_shown_month_by_month() -> None:
         assert {
             f"months.kind.{k}" for k in ("regular", "thirteenth", "fourteenth")
         } <= (strings.keys())
+
+
+def test_the_simulator_starts_with_no_fact_of_a_worker() -> None:
+    """The ready-made cases stay on the home; the form assumes no fact."""
+    page = (_DEMO / "simulator.html").read_text(encoding="utf-8")
+
+    for field in ("inp-employees", "inp-apprentice-months", "inp-seniority"):
+        (tag,) = re.findall(rf'<input[^>]*id="{field}"[^>]*>', page)
+        assert " value=" not in tag, field
+        assert "data-i18n-placeholder=" in tag, field
+    assert "example-list" not in page
+    assert 'href="index.html#cases"' in page
+    assert 'id="cases"' in (_DEMO / "index.html").read_text(encoding="utf-8")
