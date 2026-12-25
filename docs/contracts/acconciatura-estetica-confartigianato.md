@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 29 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 40 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-05-20 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-25 |
 | **Latest salary tranche** | 2026-10-01 |
 
 ## Review history
@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 16, PDF p. 23 (page image). | corrected | Overtime on a Sunday with the rest on another day took the 25%: the Sunday is festivo, 50%.<br>Night overtime on a holiday had no rate and was refused: 50%.<br>25% and 50% match the text; they were cited to a secondary table. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 13: the category each level admits, on the page images of the agreement of 20 May 2024 (pp. 10-13, 15 and 16) and of the CCNL of 2011 (pp. 18-19). | corrected | Level 1 was reserved to the impiegati and levels 2 and 3 to the operai: a hairdresser of level 1 stated as operaio and a receptionist of level 2 stated as impiegato were refused, and an unstated category was taken for the one of the level.<br>The allowance of the Responsabile Tecnico was also at level 2 and ran from 1 February 2023: art. 13 has it at level 1 alone, from the signing of 20 May 2024. |
+| 2026-12-25 | claude-opus-5-6 (ai) | The clauses that change a pay: arts. 9, 9 bis, 14, 17, 19, 25 point 7, 28, 31, 33, 37 and 61 bis, on the CCNL of 3 October 2011 and the renewals of 8 September 2014, 10 October 2022 and 20 May 2024, with the accordo interconfederale of 17 December 2021. The renewal of 2014 had not been read whole before. | corrected | The renewal of 8 September 2014 rewrites arts. 17, 19, 25 and 31 and was in no list of the texts in force: the supplementary hours of a part time have 20%, and the kind was refused.<br>Missing and not signalled: the 10% of the cashier (art. 37), the two funds and the E.A.R. of a firm outside them (30 and 25 a month on 13 months), the net cap of the apprentice at the pay of the qualified worker.<br>The tracks did not say how long the training lasts (2024, p. 4: 5 years, 4 and a half with a diploma, 18 months, 3 years for the impiegati): a clerk kept on at level 2 stayed at 85% of the minimo.<br>Missing and refused or blocked: the injury at 100% of the net, the 16 and the 32 hours of permits, the accrual and the settlement of the ferie, the 10% of the flexible weeks, the two months at 30% of the violence leave.<br>A day of absence was a 26th of the month from a web table: art. 14 pays the hour at 1/173, so a day of the week on five days is 8 hours. |
 
 ## Salary table
 

@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+import calendar
 from decimal import Decimal
 from typing import TYPE_CHECKING
+
+from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 
 if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.absence.insured.rules import MonthPay
 
-__all__ = ["deducted_days"]
+__all__ = ["deducted_days", "month_of_leave"]
 
 _ZERO = Decimal(0)
 
@@ -29,3 +32,26 @@ def deducted_days(pay: MonthPay, days: tuple[date, ...]) -> tuple[Decimal, Decim
     units = min(units, pay.quota.divisor)
     part = pay.chain.prorated(units, pay.quota.divisor)
     return units, part.base + part.seniority + part.absence_total
+
+
+def month_of_leave(pay: MonthPay, days: tuple[date, ...]) -> tuple[Decimal, Decimal]:
+    """Return the units and the pay of ``days``, a whole month being the divisor.
+
+    For a leave measured in months, whose working days of a month make the
+    monthly pay whatever their number.  A weekday holiday is no working day: the
+    month is whole without it.
+
+    Returns:
+        :func:`deducted_days` of ``days``, the divisor and the monthly pay when
+        no other day of the month is payable.
+    """
+    if not days:
+        return deducted_days(pay, days)
+    year, month = days[0].year, days[0].month
+    last = calendar.monthrange(year, month)[1]
+    away = {*days, *load_national_holidays().in_year(year)}
+    rest = (days[0].replace(day=n) for n in range(1, last + 1))
+    if any(pay.deducted(day, day)[0] for day in rest if day not in away):
+        return deducted_days(pay, days)
+    part = pay.chain
+    return pay.quota.divisor, part.base + part.seniority + part.absence_total

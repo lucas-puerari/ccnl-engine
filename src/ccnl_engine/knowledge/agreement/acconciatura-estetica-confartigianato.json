@@ -326,7 +326,152 @@
           "quote": "2 | 1.380,74 | 73,84 | 1454,58"
         }
       }
-    ]
+    ],
+    "health_funds": [
+      {
+        "code": "ebna",
+        "description": "Bilateralità artigiana EBNA, quota fissa (accordo interconfederale 17 dicembre 2021)",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-10-01",
+                "valid_until": null,
+                "value": "11.65"
+              }
+            ]
+          }
+        },
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-10-01",
+                "valid_until": null,
+                "value": "30.0"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_in_pay": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "accordo-interconfederale-artigianato-bilateralita-2021-12-17",
+              "title": "Accordo interconfederale artigianato sulla bilateralità, 17 dicembre 2021 (scansione firmata, copia CNA)",
+              "kind": "associazione",
+              "url": "https://www.cna.it/wp-content/uploads/2022/02/Accordo-interconfederale-Bilateralita-17-dicembre-2021.pdf",
+              "published_on": "2021-12-17",
+              "sha256": "68e8ad7ebba848813d96929ad290445b1933e2c9b4d65d9e07e40ed725912ecc"
+            },
+            "page": "2-3",
+            "section": "Accordo interconfederale, contribuzione alla bilateralità",
+            "quote": "la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad euro 11,65 mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a € 30 lordi mensili per 13 mensilità"
+          },
+          "transformation": "EUR 11.65 a month on 12 months from the employer, in full for part-time workers and apprentices. An employer outside the bilateralità owes the worker EUR 30 a month on 13 months: the renewal of 10 October 2022 prints it at every level (p. 26, read on the page image). The element is pay of the month: 'rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR' (art. 9 point 4 of 2011, p. 14); so it follows the hours of a part-timer and the percentage of an apprentice, and the hour, the thirteenth and the paid absences hold it. The FSBA is Parameters.solidarity_fund. solidarity_rate: INPS 10% (L. 166/1991 art. 9-bis) on the EUR 43.84 a year of the EUR 139.80 that pay for services and the EBR, 10% x 43.84 / 139.80 = 3.1359% of the quota, EUR 0.37 a month, as EBNA states for the artisan firms (\"Contributo di solidarietà\", http://www.ebna.it/wp-content/uploads/2024/11/CONTRIBUTO_DI_SOLIDARIETA-1.pdf, sha256 77c72ce5232dd5ac9da2d3cec642642ee98682f8d9679b312c3575536a14c2eb); the employer's cost only.",
+          "note": "The renewal of 10 October 2022 (p. 2) takes the accordo in: 'si intende integralmente recepito all'interno del CCNL [...] con decorrenza dal 1° ottobre 2022'.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:56:20Z",
+            "effective_from": "2022-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:56:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+          }
+        },
+        "solidarity_rate": "0.031359"
+      },
+      {
+        "code": "sanarti",
+        "description": "SAN.ARTI., assistenza sanitaria integrativa dell'artigianato",
+        "permanent_only": false,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-10-01",
+                "valid_until": null,
+                "value": "10.42"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.1",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-10-01",
+                "valid_until": null,
+                "value": "25.0"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_in_pay": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "acconciatura-rinnovo-2022-10-10",
+              "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 10 ottobre 2022, con le tabelle del 14 ottobre (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+              "published_on": "2022-10-10",
+              "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+            },
+            "page": "3",
+            "section": "Art. 9 bis - Assistenza sanitaria integrativa, SAN.ARTI.",
+            "quote": "sono pertanto iscritti al Fondo - SAN.ARTI. i dipendenti a tempo indeterminato a cui trova applicazione il presente CCNL, ivi compresi gli apprendisti nonché i lavoratori con contratto a tempo determinato di durata almeno pari a 12 mesi [...] Il contributo pari a € 10,42 mensili per 12 mensilità [...] \"Elemento aggiuntivo della retribuzione\" (E.A.R.) pari a 25 € lordi mensili per 13 mensilità così come previsto dal presente CCNL."
+          },
+          "transformation": "EUR 10.42 a month on 12 months from the employer for the permanent workers, apprentices included, and for the fixed terms of at least 12 months at the start, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis). An employer that does not enrol them owes an E.A.R. of EUR 25 a month on 13 months, pay of the month as the one of art. 9. DECLARED READING: the clause says 'così come previsto dal presente CCNL', and the E.A.R. of the bilateralità is 30 from 1 October 2022; the 25 stays because the clause prints it in the same renewal that prints the 30 (p. 26).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:56:20Z",
+            "effective_from": "2022-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:56:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+          }
+        },
+        "minimum_fixed_term_months": 12
+      }
+    ],
+    "apprentice_net_cap": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "confartigianato-benessere-2024-05-20",
+          "title": "Ipotesi di accordo per il rinnovo del CCNL Area Acconciatura ed Estetica, 20 maggio 2024 (scansione firmata)",
+          "kind": "associazione",
+          "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+          "published_on": "2024-05-20",
+          "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+        },
+        "page": "5",
+        "section": "Art. 25, punto 7 - Retribuzione",
+        "quote": "La retribuzione dell'apprendista non potrà superare - per effetto delle minori trattenute contributive - la retribuzione netta del lavoratore non apprendista di analogo livello; la stessa regola si applica al lavoratore ex apprendista che continui a godere del più favorevole regime contributivo per il periodo successivo alla qualificazione."
+      },
+      "transformation": "Read on the page image. The cap binds an apprentice paid the whole tabellare or close to it (the last semester, 100%), and the worker kept on for the twelve months in which the apprentice contributions last (net_cap_after_training). It lowers the pay.",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-25T03:56:20Z",
+        "effective_from": "2024-05-20",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-25T03:56:20Z",
+        "verification_status": "verified",
+        "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+      }
+    },
+    "net_cap_after_training": true
   },
   "levels": [
     {
@@ -487,7 +632,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "INDENNITA_CASSA",
+          "description": "Indennità di cassa, 10% del minimo tabellare (art. 37)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.10",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+                "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+                "kind": "associazione",
+                "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+                "published_on": "2011-10-03",
+                "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+              },
+              "page": "42",
+              "section": "Art. 37 - Indennità di cassa",
+              "quote": "Oltre alla normale retribuzione, al \"cassiere\" verrà corrisposta una indennità mensile di cassa nella misura del 10% del minimo retributivo tabellare nazionale."
+            },
+            "transformation": "10% of the minimo of the level for the role cassiere of Employment.roles: 155.27 a month at level 2 from January 2026, 157.38 from October. No renewal of 2014, 2022 or 2024 touches the article. It is paid every month, so the thirteenth holds it: 'una mensilità di retribuzione globale' (art. 40, p. 44). DECLARED READING: the CCNL prints a net and no gross of the thirteenth; without the allowance it would lose 157.38 a year.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:56:20Z",
+              "effective_from": "2011-10-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:56:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+            }
+          }
+        }
+      ],
       "category": "operaio",
       "provenance": {
         "status": "derived",
@@ -667,7 +858,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "INDENNITA_CASSA",
+          "description": "Indennità di cassa, 10% del minimo tabellare (art. 37)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.10",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+                "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+                "kind": "associazione",
+                "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+                "published_on": "2011-10-03",
+                "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+              },
+              "page": "42",
+              "section": "Art. 37 - Indennità di cassa",
+              "quote": "Oltre alla normale retribuzione, al \"cassiere\" verrà corrisposta una indennità mensile di cassa nella misura del 10% del minimo retributivo tabellare nazionale."
+            },
+            "transformation": "10% of the minimo of the level for the role cassiere of Employment.roles: 155.27 a month at level 2 from January 2026, 157.38 from October. No renewal of 2014, 2022 or 2024 touches the article. It is paid every month, so the thirteenth holds it: 'una mensilità di retribuzione globale' (art. 40, p. 44). DECLARED READING: the CCNL prints a net and no gross of the thirteenth; without the allowance it would lose 157.38 a year.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:56:20Z",
+              "effective_from": "2011-10-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:56:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -864,7 +1101,54 @@
           "effective_from": "2020-01-01"
         },
         "transformation": "Category: art. 13 of the agreement of 20 May 2024 (p. 11) has at this level the hairdressers 'in possesso di qualifica' and also 'gli impiegati con mansioni amministrative [...], il cassiere e l'addetto/addetta alla reception'. The caller states the category. The CCNL of 2011 (art. 13, p. 19) had both too."
-      }
+      },
+      "fixed_allowances": [
+        {
+          "code": "INDENNITA_CASSA",
+          "description": "Indennità di cassa, 10% del minimo tabellare (art. 37)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.10",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+                "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+                "kind": "associazione",
+                "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+                "published_on": "2011-10-03",
+                "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+              },
+              "page": "42",
+              "section": "Art. 37 - Indennità di cassa",
+              "quote": "Oltre alla normale retribuzione, al \"cassiere\" verrà corrisposta una indennità mensile di cassa nella misura del 10% del minimo retributivo tabellare nazionale."
+            },
+            "transformation": "10% of the minimo of the level for the role cassiere of Employment.roles: 155.27 a month at level 2 from January 2026, 157.38 from October. No renewal of 2014, 2022 or 2024 touches the article. It is paid every month, so the thirteenth holds it: 'una mensilità di retribuzione globale' (art. 40, p. 44). DECLARED READING: the CCNL prints a net and no gross of the thirteenth; without the allowance it would lose 157.38 a year.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:56:20Z",
+              "effective_from": "2011-10-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:56:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "1",
@@ -1071,6 +1355,51 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "INDENNITA_CASSA",
+          "description": "Indennità di cassa, 10% del minimo tabellare (art. 37)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.10",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+                "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+                "kind": "associazione",
+                "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+                "published_on": "2011-10-03",
+                "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+              },
+              "page": "42",
+              "section": "Art. 37 - Indennità di cassa",
+              "quote": "Oltre alla normale retribuzione, al \"cassiere\" verrà corrisposta una indennità mensile di cassa nella misura del 10% del minimo retributivo tabellare nazionale."
+            },
+            "transformation": "10% of the minimo of the level for the role cassiere of Employment.roles: 155.27 a month at level 2 from January 2026, 157.38 from October. No renewal of 2014, 2022 or 2024 touches the article. It is paid every month, so the thirteenth holds it: 'una mensilità di retribuzione globale' (art. 40, p. 44). DECLARED READING: the CCNL prints a net and no gross of the thirteenth; without the allowance it would lose 157.38 a year.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:56:20Z",
+              "effective_from": "2011-10-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:56:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1132,7 +1461,8 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "training_months": 60
     },
     {
       "type": "percentage",
@@ -1166,7 +1496,8 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "training_months": 54
     },
     {
       "type": "percentage",
@@ -1190,7 +1521,8 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "training_months": 18
     },
     {
       "type": "percentage",
@@ -1229,7 +1561,8 @@
           "months_until": null,
           "percentage": "0.85"
         }
-      ]
+      ],
+      "training_months": 36
     }
   ],
   "ruleset": {
@@ -1239,7 +1572,7 @@
     "effective_until": null,
     "source": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf",
     "verification_status": "unverified",
-    "source_hash": "e35c347dd7ee9db5d317d7c42cd9f7e2d9b241cd954b19f86b0210240bd455cb",
+    "source_hash": "e59322d2933c3d7ff0f41b3c9ec56366670544773c9e763eac38f43f44895cea",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1422,6 +1755,94 @@
               "verified_at": "2026-12-23T14:01:44Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del part time, maggiorazione forfettaria del 20%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-08",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "acconciatura-rinnovo-2014-09-08",
+                "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 8 settembre 2014 (scansione firmata, copia CNA)",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+                "published_on": "2014-09-08",
+                "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+              },
+              "page": "5",
+              "section": "Nuovo art. 19 - Lavoro a tempo parziale, lett. c)",
+              "quote": "è consentita, con il consenso del lavoratore, che dovrà essere formalizzato con atto scritto, la prestazione di lavoro supplementare fino al raggiungimento del 50% del normale orario di lavoro. Tale lavoro supplementare, verrà compensato, salvo condizioni di miglior favore, con la maggiorazione forfettaria del 20%."
+            },
+            "transformation": "Read on the page image. The hour and 20% of it, on the hourly pay of art. 14 (the month over 173). Until this review the kind 'supplementare' was refused; the same hours stated as overtime were paid at 25%, 43.22 for four of a level 3 in March 2026 and not 41.49. The CCNL of 2011 had 15% (art. 19 lett. c). The hours beyond half of the normal week are not of this clause.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:56:20Z",
+              "effective_from": "2014-09-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:56:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_FLESSIBILITA",
+          "description": "Ore oltre le 40 settimanali in regime di flessibilità, compensate con riposi: 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2011-10-03",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "acconciatura-rinnovo-2014-09-08",
+                "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 8 settembre 2014 (scansione firmata, copia CNA)",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+                "published_on": "2014-09-08",
+                "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+              },
+              "page": "16",
+              "section": "Nuovo art. 17 - Flessibilità orario di lavoro",
+              "quote": "I lavoratori interessati percepiranno la retribuzione relativa all'orario contrattuale settimanale sia nei periodi di superamento che in quelli di corrispondente riduzione dell'orario contrattuale. Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10% da liquidare nei periodi di superamento dei medesimi."
+            },
+            "transformation": "The premium alone: the hours are rested within six months, twelve at most, and the monthly pay does not change. The clause names no base; the premium is on the hourly pay, as every premium of art. 16. Up to 48 hours a week and 180 hours a year, limits the engine does not check.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:56:20Z",
+              "effective_from": "2011-10-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:56:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
             }
           }
         }
@@ -1617,29 +2038,102 @@
             }
           }
         }
-      ]
-    },
-    "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
-      "provenance": {
-        "status": "derived",
-        "location": {
-          "source_document": {
-            "document_id": "acconciatura-estetica-confartigianato",
-            "title": "CCNL Acconciatura ed Estetica — Confartigianato/CNA",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/acconciatura-ed-estetica"
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+              "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+              "kind": "associazione",
+              "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+              "published_on": "2011-10-03",
+              "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+            },
+            "page": "22-23",
+            "section": "Artt. 14 e 16",
+            "quote": "Per la determinazione della retribuzione oraria, a partire dal periodo di paga in corso al 30 giugno 1992, si divide la retribuzione mensile per 173. [...] sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione oraria"
           },
-          "section": "Tabella retributiva — divisore giornaliero 26"
-        },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-06-01"
+          "transformation": "The hour is the monthly pay over 173, no element left out, and the premiums are on that hour: a superminimo and the E.A.R. of a firm outside the funds, 'una quota di retribuzione' (art. 34, p. 40) that 'incide su tutti gli istituti retributivi' (art. 9 point 4, p. 14), are in it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:56:20Z",
+            "effective_from": "2011-10-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:56:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+          }
         }
       }
+    },
+    "absence_rules": {
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "8",
+      "hours_at_hourly_quota": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+            "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+            "kind": "associazione",
+            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "published_on": "2011-10-03",
+            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+          },
+          "page": "22",
+          "section": "Art. 14 - Orario di lavoro",
+          "quote": "L'orario giornaliero di lavoro è di norma di 8 ore [...] Per la determinazione della retribuzione oraria, a partire dal periodo di paga in corso al 30 giugno 1992, si divide la retribuzione mensile per 173."
+        },
+        "transformation": "DECLARED READING: no clause prices a day of absence. Its hours are deducted at the hourly pay, the month over 173: a day of the week on five days is 8 hours, 1/21.625 of the month. 1/26 is printed only for a holiday that falls on a Sunday (art. 28 point 4, p. 37). By it a day of a level 3 in March 2026 (1,472.00) would be 56.62, not 68.07; five days would leave the worker 57.27 more than the hours not worked.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T03:56:20Z",
+          "effective_from": "2011-10-03",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T03:56:20Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+        }
+      },
+      "week_days_methods": [
+        {
+          "days": 6,
+          "method": "by_26",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+                "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+                "kind": "associazione",
+                "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+                "published_on": "2011-10-03",
+                "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+              },
+              "page": "22, 37",
+              "section": "Artt. 14 e 28",
+              "quote": "La durata dell'orario di lavoro è fissata in 40 ore settimanali distribuite su 5 o 6 giorni. [Art. 28 point 4] verranno retribuite con un importo pari a 1/26 della retribuzione mensile."
+            },
+            "transformation": "On six days a day is a sixth of 40 hours, 6.67 of the 173 of the month: 1/25.95, the 1/26 the CCNL prints for a day of holiday.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:56:20Z",
+              "effective_from": "2011-10-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:56:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",
@@ -1654,21 +2148,278 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "acconciatura-estetica-confartigianato",
-            "title": "CCNL Acconciatura ed Estetica — Confartigianato/CNA",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/acconciatura-ed-estetica"
+            "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+            "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+            "kind": "associazione",
+            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "published_on": "2011-10-03",
+            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
           },
-          "section": "Art. 33 — Ferie (20 gg < 5 anni; 22 gg >= 5 anni, su base 5 giorni/settimana)"
+          "page": "39-40",
+          "section": "Art. 33 - Ferie",
+          "quote": "medesime vengono fissate nella misura di n. 28 giorni di calendario, così distribuiti: - 20 giorni lavorativi nell'ipotesi di prestazione settimanale distribuita su cinque giornate (settimana corta); - 24 giorni lavorativi nell'ipotesi di prestazione settimanale distribuita su sei giornate. A partire dal 1° dicembre 2011 il lavoratore che ha un'anzianità di servizio superiore a 5 anni [...] ha diritto ad un periodo di ferie annuali pari a 30 giorni di calendario così distribuiti: - 22 giorni lavorativi [...] settimana corta [...] - 26 giorni lavorativi [...] sei giornate."
         },
+        "transformation": "20 working days on the five-day week, 22 from the end of the fifth year of service.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-06-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T03:56:20Z",
+          "effective_from": "2011-12-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T03:56:20Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+        }
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "24",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "24"
+            },
+            {
+              "service_months_min": 60,
+              "annual_days": "26"
+            }
+          ],
+          "ferie_divisor": "25.95",
+          "permit_hours": [
+            {
+              "bucket": "ex_festivita",
+              "hours": "25.36",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+                    "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+                    "kind": "associazione",
+                    "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+                    "published_on": "2011-10-03",
+                    "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+                  },
+                  "page": "37",
+                  "section": "Art. 28, punto 4",
+                  "quote": "i lavoratori usufruiranno di 4 giorni di riposo compensativo retribuito (8 ore per regime di prestazione su 5 giorni e 6,34 ore per prestazione su 6 giorni, a parità di retribuzione rispetto alle 40 ore)"
+                },
+                "transformation": "4 rests of the 6.34 hours the clause prints for the week on six days, 25.36 hours a year. A sixth of 40 hours is 6.67: the clause prints another figure and it is followed.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T03:56:20Z",
+                  "effective_from": "1991-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T03:56:20Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+                }
+              }
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+                "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+                "kind": "associazione",
+                "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+                "published_on": "2011-10-03",
+                "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+              },
+              "page": "39-40",
+              "section": "Art. 33 - Ferie",
+              "quote": "medesime vengono fissate nella misura di n. 28 giorni di calendario, così distribuiti: - 20 giorni lavorativi nell'ipotesi di prestazione settimanale distribuita su cinque giornate (settimana corta); - 24 giorni lavorativi nell'ipotesi di prestazione settimanale distribuita su sei giornate. A partire dal 1° dicembre 2011 il lavoratore che ha un'anzianità di servizio superiore a 5 anni [...] ha diritto ad un periodo di ferie annuali pari a 30 giorni di calendario così distribuiti: - 22 giorni lavorativi [...] settimana corta [...] - 26 giorni lavorativi [...] sei giornate."
+            },
+            "transformation": "24 and 26 days on six days a week. The divisor of a day: a sixth of 40 hours at 1/173 of the month, 173 / (40 / 6) = 25.95; 24 days are then the same 160 hours as 20 on five days.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:56:20Z",
+              "effective_from": "2011-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:56:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+            }
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "half_or_more",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+              "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+              "kind": "associazione",
+              "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+              "published_on": "2011-10-03",
+              "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+            },
+            "page": "40",
+            "section": "Art. 33 - Ferie",
+            "quote": "spetterà un dodicesimo delle ferie stesse per ogni mese di servizio compiuto. [...] In caso di risoluzione del rapporto di lavoro, spetterà al lavoratore, che non abbia maturato il diritto all'intero periodo di ferie nell'anno di competenza, il compenso delle ferie stesse per tanti dodicesimi per quanti sono i mesi di servizio prestato."
+          },
+          "transformation": "A twelfth of the days for each month of service. DECLARED READING: the clause does not say how a fraction of a month counts; the rule the same CCNL gives for the permits is read, a month served 15 days or more is whole (art. 14, p. 22). With the calendar months served every day alone, who is hired on 2 January would lose a twelfth, and the 20 days are the four weeks of D.Lgs. 66/2003 art. 10.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:56:20Z",
+            "effective_from": "2011-10-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:56:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "16"
+            }
+          ],
+          "month_credit": "half_or_more",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+                "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+                "kind": "associazione",
+                "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+                "published_on": "2011-10-03",
+                "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+              },
+              "page": "22",
+              "section": "Art. 14 - Orario di lavoro",
+              "quote": "ogni lavoratore avrà diritto a permessi retribuiti pari a 16 ore per anno solare. [...] matureranno per le frazioni di anno in dodicesimi considerando un dodicesimo la frazione di mese pari o superiore a 15 giorni."
+            },
+            "transformation": "16 hours a year in twelfths, a month served 15 days or more counting whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:56:20Z",
+              "effective_from": "2011-10-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:56:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+            }
+          }
+        },
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "32"
+            }
+          ],
+          "month_credit": "half_or_more",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+                "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+                "kind": "associazione",
+                "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+                "published_on": "2011-10-03",
+                "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+              },
+              "page": "37",
+              "section": "Art. 28, punto 4",
+              "quote": "A decorrere dal 1º gennaio 1991 i lavoratori usufruiranno di 4 giorni di riposo compensativo retribuito (8 ore per regime di prestazione su 5 giorni e 6,34 ore per prestazione su 6 giorni, a parità di retribuzione rispetto alle 40 ore) in relazione alla soppressione delle festività di cui alla legge n. 54/1977."
+            },
+            "transformation": "4 rests of 8 hours, 32 hours a year on five days a week (25.36 on six, week_days_annual_days). DECLARED READING: the clause does not say how they accrue in a part of a year; the twelfths and the 15 days of the permits of art. 14 are read.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:56:20Z",
+              "effective_from": "2011-10-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:56:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+            }
+          }
+        }
+      ],
+      "permit_deadline": {
+        "carry_until_month": 1,
+        "buckets": [
+          "rol",
+          "ex_festivita"
+        ],
+        "carry_fixed": true,
+        "permits_hourly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+              "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+              "kind": "associazione",
+              "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+              "published_on": "2011-10-03",
+              "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+            },
+            "page": "22, 37",
+            "section": "Artt. 14 e 28, punto 4",
+            "quote": "nel caso essi non siano del tutto o in parte utilizzati saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell'anno successivo. [Art. 28] le stesse verranno retribuite nel periodo di paga immediatamente successivo alla fine dell'anno solare."
+          },
+          "transformation": "The hours of the year not taken are paid with the pay of January, at the hourly pay of that month.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:56:20Z",
+            "effective_from": "2011-10-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:56:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+          }
+        }
+      },
+      "termination": {
+        "ferie_divisor": "21.625",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+              "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+              "kind": "associazione",
+              "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+              "published_on": "2011-10-03",
+              "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+            },
+            "page": "22, 40",
+            "section": "Artt. 14 e 33",
+            "quote": "La retribuzione delle ferie sarà fatta in base alla retribuzione complessiva goduta normalmente dal lavoratore. [Art. 14] Per la determinazione della retribuzione oraria [...] si divide la retribuzione mensile per 173."
+          },
+          "transformation": "DECLARED READING: no clause gives the pay of one day of ferie. The 28 calendar days are four weeks of 40 hours, 20 days of 8 hours, and an hour is 1/173 of the month: 173 / 8 = 21.625. By 1/26, the figure of the Sunday holiday, 20 days would pay 0.77 of a month for four weeks. The permits left are paid by the hour. The CCNL does not say whether these payments enter the TFR base: the policy of the pay item applies.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:56:20Z",
+            "effective_from": "2011-10-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:56:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+          }
         }
       }
     },
@@ -1900,6 +2651,78 @@
           "verified_at": "2026-12-11T20:30:48Z",
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-acconciatura-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          }
+        ],
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "acconciatura-rinnovo-2014-09-08",
+              "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 8 settembre 2014 (scansione firmata, copia CNA)",
+              "kind": "associazione",
+              "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+              "published_on": "2014-09-08",
+              "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+            },
+            "page": "8",
+            "section": "Nuovo art. 31 - Trattamento in caso di infortunio sul lavoro e malattia professionale",
+            "quote": "ad integrazione di quanto percepito dal lavoratore da parte dell'INAIL e fino alla guarigione clinica verrà assicurato al lavoratore stesso un trattamento integrativo a carico dell'azienda, calcolato sulla retribuzione normale di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente un importo pari al 100% della retribuzione."
+          },
+          "transformation": "100% of the net pay from the first day, the three waiting days included, with no last day: 'fino alla guarigione clinica'. The clause does not make the employer advance the INAIL indemnity.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:56:20Z",
+            "effective_from": "2014-09-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:56:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+          }
+        }
+      },
+      "gender_violence": {
+        "employer_months": 2,
+        "employer_rate": "0.30",
+        "of_minimum": true,
+        "no_accrual": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confartigianato-benessere-2024-05-20",
+              "title": "Ipotesi di accordo per il rinnovo del CCNL Area Acconciatura ed Estetica, 20 maggio 2024 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+              "published_on": "2024-05-20",
+              "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+            },
+            "page": "16",
+            "section": "Nuovo art. 61 bis - Congedi per le donne vittime di violenza di genere",
+            "quote": "Come condizione di miglior favore il contratto stabilisce ulteriori 3 mesi di aspettativa di cui 2 retribuiti con una indennità erogata dall'azienda, pari al 30 % della retribuzione tabellare. L'indennità di cui al periodo precedente non ha effetti sugli istituti indiretti e differiti. Terminati i due mesi di aspettativa indennizzata al 30 % la lavoratrice ha diritto ad un ulteriore periodo di aspettativa non retribuito di 30 giorni."
+          },
+          "transformation": "30% of the minimo tabellare for two calendar months from the first day of leave after the 90 working days of the law: the clause makes the third month 30 days, so its months are of the calendar. 447.60 a month at level 3 from October 2026. Those days accrue no ferie, thirteenth or TFR (no_accrual). The third month is not paid.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:56:20Z",
+            "effective_from": "2024-05-20",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:56:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
+          }
         }
       }
     }
@@ -2221,6 +3044,54 @@
         "findings": [
           "Level 1 was reserved to the impiegati and levels 2 and 3 to the operai: a hairdresser of level 1 stated as operaio and a receptionist of level 2 stated as impiegato were refused, and an unstated category was taken for the one of the level.",
           "The allowance of the Responsabile Tecnico was also at level 2 and ran from 1 February 2023: art. 13 has it at level 1 alone, from the signing of 20 May 2024."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-acconciatura-pay-clauses",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses that change a pay: arts. 9, 9 bis, 14, 17, 19, 25 point 7, 28, 31, 33, 37 and 61 bis, on the CCNL of 3 October 2011 and the renewals of 8 September 2014, 10 October 2022 and 20 May 2024, with the accordo interconfederale of 17 December 2021. The renewal of 2014 had not been read whole before.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship[].training_months",
+          "parameters.health_funds",
+          "parameters.apprentice_net_cap",
+          "levels[].fixed_allowances",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.absence_rules",
+          "work_rules.leave_rules",
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+            "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+            "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2022/02/Accordo-interconfederale-Bilateralita-17-dicembre-2021.pdf",
+            "sha256": "68e8ad7ebba848813d96929ad290445b1933e2c9b4d65d9e07e40ed725912ecc"
+          }
+        ],
+        "findings": [
+          "The renewal of 8 September 2014 rewrites arts. 17, 19, 25 and 31 and was in no list of the texts in force: the supplementary hours of a part time have 20%, and the kind was refused.",
+          "Missing and not signalled: the 10% of the cashier (art. 37), the two funds and the E.A.R. of a firm outside them (30 and 25 a month on 13 months), the net cap of the apprentice at the pay of the qualified worker.",
+          "The tracks did not say how long the training lasts (2024, p. 4: 5 years, 4 and a half with a diploma, 18 months, 3 years for the impiegati): a clerk kept on at level 2 stayed at 85% of the minimo.",
+          "Missing and refused or blocked: the injury at 100% of the net, the 16 and the 32 hours of permits, the accrual and the settlement of the ferie, the 10% of the flexible weeks, the two months at 30% of the violence leave.",
+          "A day of absence was a 26th of the month from a web table: art. 14 pays the hour at 1/173, so a day of the week on five days is 8 hours."
         ]
       }
     ]

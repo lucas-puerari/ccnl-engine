@@ -11,11 +11,16 @@
         "section": "Art. 33"
       },
       "discriminant": "five_six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.leave_rules",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "20/22 days are configured for five-day weeks only; add six-day 24/26-day tiers (week_days_annual_days) and a CCNL-specific five- AND six-day entitlement/settlement test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_leave_of_a_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_leave_of_a_year[five-days-past-five-years]",
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_leave_of_a_year[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_leave_of_a_year[six-days-past-five]"
+      ],
+      "remediation": "Recheck Art. 33 (2011, PDF pp. 39-40) when the text changes."
     },
     {
       "id": "annual_leave_termination_accrual",
@@ -26,11 +31,16 @@
         "section": "Art. 33"
       },
       "discriminant": "termination_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.leave_rules",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Annual leave entitlement is configured but the termination quote specifies twelfths of months served; add a CCNL-specific termination settlement test with partial service months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_leave_left_at_the_end[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_leave_left_at_the_end[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_first_month[17-accrued0]",
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_first_month[18-accrued1]"
+      ],
+      "remediation": "Recheck Art. 33 (2011, PDF p. 40) when the text changes. A month of 15 days or more is whole."
     },
     {
       "id": "base_salary_apprentice_group1",
@@ -118,9 +128,13 @@
       "discriminant": "hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#parameters.hourly_divisor",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The configured divisor is 173; add a CCNL-specific 2026 hourly-pay calculation using the monthly minimum and any included allowances."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_acconciatura_pay_text.py::test_the_hours_not_worked[a-day]",
+        "tests/knowledge/ccnl_engine/compensation/test_acconciatura_pay_text.py::test_the_hours_not_worked[a-week]",
+        "tests/knowledge/ccnl_engine/compensation/test_acconciatura_pay_text.py::test_the_hours_not_worked[four-hours-on-six-days]"
+      ],
+      "remediation": "Recheck Art. 14 (2011, PDF p. 22) when the text changes."
     },
     {
       "id": "base_salary_levels_2026",
@@ -161,11 +175,15 @@
         "section": "Tabella E.A.R."
       },
       "discriminant": "ear_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#parameters.health_funds",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add exact bilateral_funds/ear_30 variant and input facts from Tabella E.A.R., then collect a CCNL-specific payroll assertion; current bundle does not represent every stipulated branch."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_funds_or_the_pay_in_their_place[no-ebna]",
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_funds_or_the_pay_in_their_place[neither]",
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_thirteenth_of_a_firm_outside"
+      ],
+      "remediation": "Recheck the accordo interconfederale of 17 December 2021 (PDF pp. 2-3) when it changes."
     },
     {
       "id": "bilateral_funds_employer_contribution",
@@ -176,11 +194,15 @@
         "section": "Art. 9, punto 5"
       },
       "discriminant": "employer_contribution",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#parameters.health_funds",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add fund-specific payroll contributions or employer non-adherence EAR with apprentice/part-time rules and CCNL-specific scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_funds_or_the_pay_in_their_place[both]",
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_solidarity_of_the_two_funds",
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_quotas_of_a_part_time_are_whole"
+      ],
+      "remediation": "The 10.42 of 2010 were replaced by the 11.65 of the accordo interconfederale of 17 December 2021. FSBA is a contribution on the pay, apart from it."
     },
     {
       "id": "bilateral_funds_nonmember_ear",
@@ -191,11 +213,16 @@
         "section": "Art. 9, punto 4"
       },
       "discriminant": "nonmember_ear",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#parameters.health_funds",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add fund-specific payroll contributions or employer non-adherence EAR with apprentice/part-time rules and CCNL-specific scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_elements_of_a_part_time_and_of_an_apprentice[half-time]",
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_elements_of_a_part_time_and_of_an_apprentice[apprentice-at-70]",
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_elements_are_not_in_the_tfr",
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_elements_are_in_the_overtime_hour"
+      ],
+      "remediation": "Recheck Art. 9 point 4 (2011, PDF p. 14) when the text changes. The 25.00 of 2010 are 30.00 since 2022."
     },
     {
       "id": "blood_donation_leave_paid",
@@ -223,9 +250,14 @@
       "discriminant": "cashier",
       "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#levels[*].fixed_allowances",
       "calculation": "src/ccnl_engine: cash_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The only fixed allowance is RESPONSABILE_TECNICO at EUR 100, not the cashier’s 10% of minimum; add a cashier-role percentage allowance and a CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_acconciatura_pay_text.py::test_the_cashier[march]",
+        "tests/knowledge/ccnl_engine/compensation/test_acconciatura_pay_text.py::test_the_cashier[october]",
+        "tests/knowledge/ccnl_engine/compensation/test_acconciatura_pay_text.py::test_the_cashier[thirteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_acconciatura_pay_text.py::test_the_cashier[not-a-cashier]"
+      ],
+      "remediation": "Recheck Art. 37 (2011, PDF p. 42) when the text changes. The caller states the role cassiere."
     },
     {
       "id": "exam_leave_paid",
@@ -262,15 +294,17 @@
       "institute": "flexible_hours",
       "variant": "excess",
       "source": {
-        "document_id": "ccnl-acconciatura-estetica-2010",
+        "document_id": "acconciatura-rinnovo-2014-09-08",
         "section": "Art. 17"
       },
       "discriminant": "excess",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: flexible_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement flexible_hours/excess from Art. 17 and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_acconciatura_extra_hours_text.py::test_eight_hours_of_a_flexible_week"
+      ],
+      "remediation": "Recheck Art. 17 (2014, PDF p. 16) when the text changes. The caller states the hours over the weekly ones; the rest of the later weeks leaves the month unchanged."
     },
     {
       "id": "gender_violence_leave_extra_paid",
@@ -281,11 +315,19 @@
         "section": "Art. 61 bis"
       },
       "discriminant": "extra_paid",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.insured_absence.gender_violence",
       "calculation": "src/ccnl_engine: gender_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement gender_violence_leave/extra_paid from Art. 61 bis and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_acconciatura_absences_text.py::test_two_months_at_thirty_per_cent[august]",
+        "tests/knowledge/ccnl_engine/absence/test_acconciatura_absences_text.py::test_two_months_at_thirty_per_cent[september]",
+        "tests/knowledge/ccnl_engine/absence/test_acconciatura_absences_text.py::test_two_months_at_thirty_per_cent[to-2-october]",
+        "tests/knowledge/ccnl_engine/absence/test_acconciatura_absences_text.py::test_the_two_months_have_no_effect_on_the_rest",
+        "tests/knowledge/ccnl_engine/absence/test_acconciatura_absences_text.py::test_a_day_by_the_hour_at_thirty_per_cent",
+        "tests/knowledge/ccnl_engine/absence/test_acconciatura_absences_text.py::test_the_leave_no_one_pays[the-third-month]",
+        "tests/knowledge/ccnl_engine/absence/test_acconciatura_absences_text.py::test_the_leave_no_one_pays[a-start-not-stated]"
+      ],
+      "remediation": "Recheck Art. 61 bis (2024, PDF p. 16) when the text changes. Two calendar months from the first day after those of the law; the third month is an unpaid absence."
     },
     {
       "id": "gender_violence_leave_statutory_paid",
@@ -296,11 +338,13 @@
         "section": "Art. 61-bis"
       },
       "discriminant": "statutory_paid",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.insured_absence.gender_violence",
       "calculation": "src/ccnl_engine: gender_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement gender_violence_leave/statutory_paid from Art. 61-bis and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_acconciatura_absences_text.py::test_the_month_of_the_ninetieth_day"
+      ],
+      "remediation": "Recheck Art. 61 bis (2024, PDF p. 16) when the text changes."
     },
     {
       "id": "health_fund_employer",
@@ -311,11 +355,16 @@
         "section": "Art. 9 bis"
       },
       "discriminant": "employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#parameters.health_funds",
       "calculation": "src/ccnl_engine: health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add fund-specific payroll contributions or employer non-adherence EAR with apprentice/part-time rules and CCNL-specific scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_funds_or_the_pay_in_their_place[both]",
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_funds_or_the_pay_in_their_place[no-ebna]",
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_fixed_terms_of_twelve_months[ends0-22.07]",
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_fixed_terms_of_twelve_months[ends1-11.65]"
+      ],
+      "remediation": "Recheck Art. 9 bis (2022, PDF p. 3) when the text changes."
     },
     {
       "id": "health_fund_nonmember_ear",
@@ -326,11 +375,14 @@
         "section": "Art. 9 bis"
       },
       "discriminant": "nonmember_ear",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#parameters.health_funds",
       "calculation": "src/ccnl_engine: health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add exact health_fund/nonmember_ear variant and input facts from Art. 9 bis, then collect a CCNL-specific payroll assertion; current bundle does not represent every stipulated branch."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_funds_or_the_pay_in_their_place[no-sanarti]",
+        "tests/knowledge/ccnl_engine/fund/test_acconciatura_funds_text.py::test_the_funds_or_the_pay_in_their_place[neither]"
+      ],
+      "remediation": "Recheck Art. 9 bis (2022, PDF p. 3) when the text changes. The 25.00 are read as pay of every month, thirteenth included."
     },
     {
       "id": "job_sharing_additional",
@@ -499,11 +551,15 @@
         "section": "Art. 28, punto 4"
       },
       "discriminant": "abolished_holidays",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.leave_rules.permits",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/abolished_holidays from Art. 28, punto 4 and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_leave_of_a_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_leave_of_a_year[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_hours_left_are_paid_in_january"
+      ],
+      "remediation": "Recheck Art. 28 point 4 (2011, PDF p. 37) when the text changes."
     },
     {
       "id": "paid_leave_permits_16h",
@@ -514,11 +570,16 @@
         "section": "Art. 14"
       },
       "discriminant": "permits_16h",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.leave_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.leave_rules.permits",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "There is no 16-hour annual permit bucket in leave_rules.permits; add the Art. 14 bucket, accrual and settlement with a CCNL-specific 16-hour test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_leave_of_a_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_leave_of_a_year[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_permits_of_a_part_time",
+        "tests/knowledge/ccnl_engine/leave/test_acconciatura_leave_text.py::test_the_hours_left_are_paid_in_january"
+      ],
+      "remediation": "Recheck Art. 14 (2011, PDF p. 22) when the text changes."
     },
     {
       "id": "parental_leave_benefit_30",
@@ -630,15 +691,17 @@
       "institute": "part_time",
       "variant": "supplementary",
       "source": {
-        "document_id": "ccnl-acconciatura-estetica-2010",
+        "document_id": "acconciatura-rinnovo-2014-09-08",
         "section": "Art. 19, lett. c"
       },
       "discriminant": "supplementary",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/supplementary from Art. 19, lett. c and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_acconciatura_extra_hours_text.py::test_four_supplementary_hours"
+      ],
+      "remediation": "Recheck Art. 19 lett. c (2014, PDF p. 5) when the text changes. The caller states the kind supplementare."
     },
     {
       "id": "paternity_leave_benefit_100",
@@ -1162,15 +1225,17 @@
       "institute": "workplace_injury",
       "variant": "integration",
       "source": {
-        "document_id": "ccnl-acconciatura-estetica-2010",
+        "document_id": "acconciatura-rinnovo-2014-09-08",
         "section": "Art. 31"
       },
       "discriminant": "integration",
-      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/integration from Art. 31 and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_acconciatura_absences_text.py::test_the_injury_reaches_the_whole_net_pay"
+      ],
+      "remediation": "Recheck Art. 31 (2014, PDF p. 8) when the text changes."
     }
   ]
 }
