@@ -63,7 +63,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`scuole-private-agidae`](../contracts/scuole-private-agidae.md) | 50 000 | exploratory | 0 | 28 | 22 | party or official | none | none |
 | [`vigilanza-privata-federdat-gpg`](../contracts/vigilanza-privata-federdat-gpg.md) | 45 000 | exploratory | 0 | 3 | 34 | party or official | none | none |
 | [`autorimesse-ic35`](../contracts/autorimesse-ic35.md) | 41 000 | exploratory | 0 | 37 | 70 | party or official | none | none |
-| [`industria-turistica-federturismo`](../contracts/industria-turistica-federturismo.md) | 40 000 | exploratory | 0 | 5 | 71 | party or official | none | none |
+| [`industria-turistica-federturismo`](../contracts/industria-turistica-federturismo.md) | 40 000 | production | 0 | 5 | 71 | party or official | maintainer | 2027-04-30 |
 | [`portieri-fabbricati-confedilizia`](../contracts/portieri-fabbricati-confedilizia.md) | 40 000 | exploratory | 0 | 5 | 104 | party or official | none | none |
 | [`vigilanza-privata-assiv-sf`](../contracts/vigilanza-privata-assiv-sf.md) | 40 000 | exploratory | 0 | 0 | 66 | party or official | none | none |
 | [`impianti-sportivi-sport`](../contracts/impianti-sportivi-sport.md) | 35 533 | exploratory | 0 | 5 | 52 | party or official | none | none |
@@ -158,7 +158,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`acconciatura-estetica-confartigianato`](../contracts/acconciatura-estetica-confartigianato.md) | 95 000 | exploratory | 0 | 7 | 29 | party or official | none | none |
 | [`legno-lapidei-artigianato-confartigianato`](../contracts/legno-lapidei-artigianato-confartigianato.md) | 95 000 | exploratory | 0 | 3 | 75 | aggregator | none | none |
 | [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 90 000 | exploratory | 0 | 51 | 11 | party or official | maintainer | 2027-01-31 |
-| [`pulizia-artigianato-confartigianato`](../contracts/pulizia-artigianato-confartigianato.md) | 84 505 | reviewed | 0 | 0 | 141 | party or official | maintainer | 2027-01-31 |
+| [`pulizia-artigianato-confartigianato`](../contracts/pulizia-artigianato-confartigianato.md) | 84 505 | production | 0 | 0 | 141 | party or official | maintainer | 2027-02-01 |
 | [`comunicazione-artigianato-confartigianato`](../contracts/comunicazione-artigianato-confartigianato.md) | 60 000 | exploratory | 0 | 10 | 46 | party or official | none | none |
 
 ## agricoltura

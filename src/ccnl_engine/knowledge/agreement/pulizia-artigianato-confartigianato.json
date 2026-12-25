@@ -149,7 +149,7 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "verified_cases": 0,
     "reviews": [
       {
@@ -963,7 +963,8 @@
       }
     ],
     "owner": "maintainer",
-    "review_due": "2027-01-31"
+    "review_due": "2027-02-01",
+    "generated_cases": 1
   },
   "parameters": {
     "hourly_divisor": {
@@ -6337,7 +6338,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "9497a1c14111ada9bb3716d7297068cd9990a29ac911ead3a0c4e02d22effa23",
+    "source_hash": "179a99d096f1dcebc7293dfcf6abf3943d1bfdf6ca9e82819ebf9e7f485062d3",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

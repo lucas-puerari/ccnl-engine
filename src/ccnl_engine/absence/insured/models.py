@@ -35,6 +35,7 @@ from ccnl_engine.absence.insured.permit.models import (
     MedicalPermitRates,
     MedicalPermitRules,
 )
+from ccnl_engine.absence.insured.public.models import EmployerPaidLeave
 from ccnl_engine.absence.insured.recall.models import (
     MilitaryRecallRates,
     MilitaryRecallRules,
@@ -42,6 +43,10 @@ from ccnl_engine.absence.insured.recall.models import (
 from ccnl_engine.absence.insured.violence.models import (
     GenderViolenceRates,
     GenderViolenceRules,
+)
+from ccnl_engine.absence.insured.weather.models import (
+    WageGuaranteeRates,
+    WeatherStopRules,
 )
 from ccnl_engine.provenance.ruleset.models import RulesetIdentity
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
@@ -194,6 +199,7 @@ class InsuredAbsenceRates(BaseModel):
             year of a child (artt. 39-41).
         extraordinary_leave: The INPS indemnity of the extraordinary leave.
         injury: The pay of a temporary inability after a work injury.
+        wage_guarantee: The INPS integration of the hours the weather stops.
         ruleset: Identity of the data file.
     """
 
@@ -210,6 +216,7 @@ class InsuredAbsenceRates(BaseModel):
     nursing_rest: RestPermitRates
     extraordinary_leave: ExtraordinaryLeaveRates
     injury: InjuryRates
+    wage_guarantee: WageGuaranteeRates
     ruleset: RulesetIdentity | None = None
 
 
@@ -236,10 +243,13 @@ class InsuredAbsenceRules(BaseModel):
     D.Lgs. 80/2015, paid by the employer; ``military_recall`` what a recall
     to arms does to the employment; ``medical_permit`` the top-up of the hours
     of L. 106/2025; ``marriage_leave`` the pay of the marriage leave, for a
-    CCNL whose operai INPS owes the allowance to.  ``legacy_section_injury``
+    CCNL whose operai INPS owes the allowance to; ``weather_stop`` the hours a
+    building site stops for the weather.  ``legacy_section_injury``
     replaces ``injury`` for an employer of the legacy section
     (``EmployerProfile.legacy_section_applicable``; Logistica viaggianti:
     art. 77 of section two, art. 63 B 5 bis for the others).
+    ``employer_paid`` the leaves a public administration pays itself, one
+    clause each.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -257,11 +267,16 @@ class InsuredAbsenceRules(BaseModel):
     military_recall: MilitaryRecallRules | None = None
     medical_permit: MedicalPermitRules | None = None
     marriage_leave: MarriageLeaveRules | None = None
+    weather_stop: WeatherStopRules | None = None
+    employer_paid: tuple[EmployerPaidLeave, ...] = ()
 
     @model_validator(mode="after")
     def _check_direct(self) -> Self:
         tops_up = self.maternity or self.paternity or self.gender_violence
         if self.inps_pays_directly is not None and tops_up is not None:
             msg = "no top-up is modelled on an indemnity INPS pays directly"
+            raise ValueError(msg)
+        if len({c.leave for c in self.employer_paid}) < len(self.employer_paid):
+            msg = "employer_paid holds one clause for each leave"
             raise ValueError(msg)
         return self

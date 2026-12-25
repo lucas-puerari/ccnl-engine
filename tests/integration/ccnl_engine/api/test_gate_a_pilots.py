@@ -78,6 +78,10 @@ _FUNDS_PAID: Final = frozenset({
     "sanilog",
     "ebilog",
     "fasc",
+    "ebit",
+    "fontur",
+    "ebna",
+    "sanarti",
 })
 
 #: Blockers of a worker eligible to the renewal regime: the increment paid
@@ -135,12 +139,14 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
         "chimica-farmaceutica-federchimica"
     ),
     "turismo-federalberghi": frozenset(),
+    "industria-turistica-federturismo": frozenset(),
     "pubblici-esercizi-fipe-angem": frozenset(),
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva": frozenset(),
     "terziario-confesercenti": _not_production("terziario-confesercenti"),
     "metalmeccanico-confapi": frozenset(),
     "metalmeccanico-federmeccanica": frozenset(),
     "studi-professionali-confprofessioni": frozenset(),
+    "pulizia-artigianato-confartigianato": frozenset(),
     "commercio-confcommercio": frozenset(),
     "cooperative-sociali": frozenset(),
     "logistica-trasporto-confetra": frozenset(),
@@ -169,9 +175,11 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "aziende-termali-federterme",
     "cooperative-sociali",
     "turismo-federalberghi",
+    "industria-turistica-federturismo",
     "pubblici-esercizi-fipe-angem",
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "studi-professionali-confprofessioni",
+    "pulizia-artigianato-confartigianato",
 })
 #: Pilots whose middle level drops under Milan's threshold once the renewal
 #: increment is taxed at 5% and leaves the IRPEF base.
@@ -225,6 +233,7 @@ _INPS_SECTOR: Final = {
     _DRIVERS: TaxSector.INDUSTRIA,
 }
 _ANCE = "edilizia-ance-impiegati"
+_CRAFT = "pulizia-artigianato-confartigianato"
 
 
 def _base_case(
@@ -269,6 +278,8 @@ def _base_case(
                 ),
                 contractual_funds=_FUNDS_PAID,
                 permit_carryover=False,
+                # A craft firm above fifteen employees: no CIGS of an indotto.
+                cigs_indotto=False if ccnl_id == _CRAFT else None,
             ),
             prior_year=PriorYearTaxFacts(employment_income=income),
             current_year=CurrentYearTaxFacts(

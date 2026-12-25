@@ -215,7 +215,7 @@ def _method(
     rules = None if ccnl.work_rules is None else ccnl.work_rules.absence_rules
     method = None if rules is None else rules.daily_divisor_method
     if _by_the_hour(ccnl, request, levels):
-        _reject("a worker paid by the hour has one monthly total", what)
+        _reject("a worker paid by the hour states them as at_levels hours", what)
     if method is None:
         _reject("the CCNL sets no daily quota whose payable days split the month", what)
     return method

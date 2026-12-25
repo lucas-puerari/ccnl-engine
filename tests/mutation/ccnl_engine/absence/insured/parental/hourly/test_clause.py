@@ -206,11 +206,14 @@ def test_only_an_unrecorded_ccnl_takes_the_limitation() -> None:
 
 
 def test_an_aran_ccnl_makes_the_days_with_its_six_hours() -> None:
-    """Università: 6 hours from 19 January 2024; 4 + 4 + 4 hours are 2 days."""
-    leave = replace(_leave(2, 3, 4), local_hourly_agreement=False)
-    result = _run(leave, ccnl_id="universita-aran", level_code="COLLABORATORE")
-    (item,) = (i for i in result.pay_items if i.kind == "maternity_item")
-    assert item.absence_days == 2
+    """Università: 6 hours from 19 January 2024; 4 + 4 + 4 are 2 days, 4 + 4 none."""
+    ccnl, level = "universita-aran", "COLLABORATORE"
+
+    result = _run(_leave(2, 3, 4), ccnl_id=ccnl, level_code=level)
+
+    assert any(d.reason_code == "public_employer_pays" for d in result.decisions)
+    with pytest.raises(InvalidInputError, match="whole days of leave of 6 hours"):
+        _run(_leave(2, 3), ccnl_id=ccnl, level_code=level)
 
 
 @pytest.mark.parametrize(
