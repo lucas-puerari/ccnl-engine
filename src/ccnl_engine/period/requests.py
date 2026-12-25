@@ -47,6 +47,8 @@ from ccnl_engine.validators import require_decimal, require_instances
 from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from ccnl_engine.calendar.payment.models import PaymentId
     from ccnl_engine.compensation.change.rules import MonthSegment
     from ccnl_engine.compensation.individual.inputs import IndividualElement
@@ -103,8 +105,7 @@ class PeriodCalculationRequest:
             ``earlier_ordinary_hours``; ``paid_holiday_days`` the paid holidays.
         full_time_weekly_hours: Full-time weekly hours, at least ``weekly_hours``;
             ``full_time_week_days`` its days, 5 or 6; ``rota`` a guard's rota.
-        qualifying_shifts: Worker in a rotation of at least 15 ``weekly_shifts``
-            including nights and/or weekends; ``None`` when unknown.
+        qualifying_shifts: Worker in a rotation of 15 ``weekly_shifts``, if known.
         work_pattern: Vertical or mixed part time: weekday hours summing to
             ``weekly_hours`` and the months worked.  A regular or termination run of a
             month not worked posts no monthly pay, and the months not worked accrue no
@@ -124,14 +125,12 @@ class PeriodCalculationRequest:
         commission: Fixed part and averages of a worker paid by commission;
             ``agreed_diaria_*``, ``service_percentage_*``, ``holidays_as_permit``:
             PeriodFacts.
-        category: Worker category declared on the employment.  ``None``
-            takes the one the level fixes, which it must match; required when
-            seniority increments for the level differ by category.
-        withholding_schedule: Withholding slots of the tax year, one per
-            payment, used by the IRPEF projection and conguaglio.  A year
-            or tax-year plan passes the schedule of its payments.  ``None``
-            builds it from the payments closed, this one and
-            ``planned_payments``.
+        category: Worker category; ``None`` takes the one the level fixes, which it
+            must match; required when the seniority of the level differs by category.
+        withholding_schedule: Withholding slots of the tax year, one per payment, used
+            by the IRPEF projection and conguaglio.  A year or tax-year plan passes the
+            schedule of its payments.  ``None`` builds it from the payments closed,
+            this one and ``planned_payments``.
         planned_payments: Payments of the tax year still planned after this one, in
             payment order; ``()`` makes this payment the conguaglio.  ``None`` projects
             the runs of the CCNL standard calendar that follow this run.
@@ -243,6 +242,7 @@ class PeriodCalculationRequest:
     type_b_disadvantaged: bool | None = None
     type_b_detainee: bool | None = None
     service_lodging: ServiceLodging | None = None
+    assigned_tasks: Mapping[str, Decimal] | None = None
     impatriati: ImpatriatiRegime | None = None
 
     def __post_init__(self) -> None:

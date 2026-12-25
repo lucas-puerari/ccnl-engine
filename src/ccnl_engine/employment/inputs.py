@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
@@ -12,16 +13,14 @@ from ccnl_engine.compensation.individual.inputs import (
     IndividualElement,
     check_individual_elements,
 )
+from ccnl_engine.compensation.task.inputs import frozen_tasks
 from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
 from ccnl_engine.contribution.exemption.inputs import (
     ContributionExemption,
     MothersExemption,
 )
 from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.category.models import (
-    WorkerCategory,
-    stated_category,
-)
+from ccnl_engine.employment.category.models import WorkerCategory, stated_category
 from ccnl_engine.employment.contract.types import Contract, Permanent, _role
 from ccnl_engine.employment.fact.inputs import (
     FEATURE,
@@ -40,10 +39,7 @@ from ccnl_engine.employment.rest_day.inputs import Weekday, check_rest_day
 from ccnl_engine.employment.rota.inputs import Rota, check_rota
 from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 from ccnl_engine.employment.week_days.inputs import check_week_days
-from ccnl_engine.pension_fund.inputs import (
-    NoPensionFund,
-    PensionFundEnrolment,
-)
+from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
 from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
     check_personal_withholdings,
@@ -159,6 +155,8 @@ class Employment:
         elastic_clause_allowance: Yearly allowance in place of the clause premiums.
         tax_returns: The 730-4 statements the payslips settle.
         service_lodging: The employer's dwelling the worker lives in; ``None`` unstated.
+        assigned_tasks: Units of each task entrusted in the month (Portieri art. 115),
+            all but one a full-time contract includes, left out by 0; ``None`` unknown.
         impatriati: Request for the impatriati regime (D.Lgs. 209/2023 art. 5).
         contribution_exemption: The exemption of the employer contributions
             (:mod:`~ccnl_engine.contribution.exemption.inputs`); ``mothers_exemption``
@@ -214,6 +212,7 @@ class Employment:
     paid_into_fund_before: bool | None = None
     elastic_clause_allowance: Decimal | None = None
     service_lodging: ServiceLodging | None = None
+    assigned_tasks: Mapping[str, Decimal] | None = None
     impatriati: ImpatriatiRegime | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -280,6 +279,7 @@ class Employment:
             feature=FEATURE,
         )
         object.__setattr__(self, "tax_returns", returns)
+        object.__setattr__(self, "assigned_tasks", frozen_tasks(self.assigned_tasks))
 
     def check_seniority_in(self, year: int, month: int) -> None:
         """Reject a seniority whose recognised service starts after a month.

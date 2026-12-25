@@ -9,9 +9,8 @@
   by the hour, has its 40 hours as full time when the caller states none
   (:mod:`ccnl_engine.employment.full_time.rules`); the convivente one, whose
   monthly table the CCNL gives no rule to proportion, keeps the fact.
-- A national element a provincial element replaces is paid only when the
-  employer states that none is in force (:mod:`._provincial`); unknown,
-  the run leaves it out and names the missing fact.
+- A national element a provincial one replaces is paid only when the employer
+  states that none is in force; unknown, the run leaves it out and says so.
 - An allowance the CCNL restricts to a role is paid only to a worker who
   holds it.  ``Employment.roles`` left ``None`` does not state that the
   worker holds none: when the level has a role-restricted allowance in
@@ -39,6 +38,7 @@ from ccnl_engine.compensation.seasonal.validators import (
     seasonal_rate_excluded_issue,
 )
 from ccnl_engine.compensation.sunday_holiday.issues import sunday_holiday_issues
+from ccnl_engine.compensation.task.issues import task_issues
 from ccnl_engine.compensation.una_tantum.validators import una_tantum_issues
 from ccnl_engine.compensation.welfare.rules import welfare_issue
 from ccnl_engine.decision.models import (
@@ -290,6 +290,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         *sunday_holiday_issues(ctx),
         seasonal_business_issue(ctx),
         *lodging_issues(ctx),
+        *task_issues(ctx),
         cohort_issue(ctx),
         *section_issues(ctx),
         *una_tantum_issues(ctx),

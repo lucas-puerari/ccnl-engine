@@ -227,6 +227,7 @@ class PeriodInput:
             type_b_disadvantaged=employment.type_b_disadvantaged,
             type_b_detainee=employment.type_b_detainee,
             service_lodging=employment.service_lodging,
+            assigned_tasks=employment.assigned_tasks,
             impatriati=employment.impatriati,
             prior_year=self.prior_year,
             current_year=self.current_year,
