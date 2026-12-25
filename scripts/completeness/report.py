@@ -765,6 +765,11 @@ A CCNL whose only remaining limitations are declared residuals
 practice and the signed text found no source and no statutory default)
 is *complete except declared residuals*: no open work is left, but the
 runs those residuals concern stay not payable, so it is not complete.
+A census row in state `refused` is one of them: a clause whose text is not
+held, on which the run stops with an error that names it. The state is
+accepted only for the rows listed in `scripts/completeness/refused.py`, each
+added there after a decision of the maintainer, and only with an `unsourced`
+limitation and a test that expects the run to stop.
 Completeness is not readiness and not external validation, but it bounds
 readiness: a `production` CCNL must be complete or complete except declared
 residuals, and `scripts/completeness/report.py --check` fails one that is

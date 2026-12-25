@@ -6,8 +6,8 @@ two Logistica Confetra), the Autoscuole, the Metalmeccanica Confapi, the
 Terme, the Studi professionali, the Industria turistica, the Pulizia
 artigianato, the Multiservizi of the cooperatives, the Terziario
 Confesercenti, the Informatica Unimatica, the Acconciatura ed estetica, the Area
-comunicazione and the three of domestic work, has a packet for each scenario of the
-minimum set of the validation review, ready to hand to a payroll provider.  Until a
+comunicazione, the Chimica affini Unionchimica and the three of domestic work, has a
+packet for each scenario of the minimum set of the validation review, ready to hand to a payroll provider.  Until a
 provider computes them they are ``engine_provisional``: valid, covering nothing, and
 pinned to what the engine computes today.  A packet a provider
 has computed covers the totals it matched.
@@ -64,6 +64,7 @@ _PILOTS = (
     "pulizia-artigianato-confartigianato",
     "acconciatura-estetica-confartigianato",
     "comunicazione-artigianato-confartigianato",
+    "chimica-affini-pmi-unionchimica",
     "multiservizi-cooperative-confapi",
     "terziario-confesercenti",
     "informatica-pmi-unimatica",
@@ -110,6 +111,7 @@ _PROVIDED = {
     "pulizia-artigianato-confartigianato_ordinary_month": tuple(READER_OF),
     "acconciatura-estetica-confartigianato_ordinary_month": tuple(READER_OF),
     "comunicazione-artigianato-confartigianato_ordinary_month": tuple(READER_OF),
+    "chimica-affini-pmi-unionchimica_ordinary_month": tuple(READER_OF),
     "informatica-pmi-unimatica_ordinary_month": tuple(READER_OF),
     "turismo-federalberghi-alberghi-minori_ordinary_month": tuple(READER_OF),
     "multiservizi-cooperative-confapi_ordinary_month": tuple(READER_OF),

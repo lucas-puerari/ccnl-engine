@@ -330,7 +330,8 @@ classifies it by obligation:
   limitation needs an overtime event);
 - the run date, contract type, level, worker category, run kind and seniority
   fall within its `applies_when` scope (an unknown category or seniority does
-  not rule a run out);
+  not rule a run out; one scoped by `hired_by` concerns only who was hired by
+  that day, or whose `Employment.legacy_pay_element` is `True`);
 - an engine limitation applies only when the run takes its code path, and the
   run records the traversal (an apprentice in a midpoint period of a CCNL
   whose midpoint components are unsourced);

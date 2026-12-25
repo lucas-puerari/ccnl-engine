@@ -45,6 +45,7 @@ decided:
 | `Employment.employment_period` | a full month and full ratei | the employment starts or ends in the year |
 | `Employment.weekly_hours` | full time | part time, unless the days of `WorkPattern` state it |
 | `Employment.qualifying_shifts`, `Employment.weekly_shifts` | no rotation of 15 or more shifts | a CCNL grants PAR hours by rotation (Federmeccanica art. 5) |
+| `Employment.legacy_pay_element` | the hire date decides | the recognised seniority alone reaches back to a day by which the CCNL left an element to who was in service (Chimica affini PMI art. 22, before 6 February 1987) |
 | `SeniorityFact.birth_date` | an adult hire | a CCNL counts increments from an age |
 | `EmploymentPeriod.uninterrupted_service_started_on` | service uninterrupted since the hire | a conventional seniority or a break |
 | `SeniorityFact.career_months` | the service months | a career-gated allowance or loyalty award |
