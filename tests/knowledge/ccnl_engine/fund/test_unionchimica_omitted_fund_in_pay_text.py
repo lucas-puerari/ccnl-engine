@@ -29,7 +29,8 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.events import NoticeIndemnityEvent, OvertimeEvent, SicknessEpisode
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run
+from ccnl_engine.inputs import Apprentice
+from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -131,3 +132,17 @@ def test_the_sick_worker_loses_nothing_of_it() -> None:
     ]
 
     assert treatment[0] - treatment[1] == Decimal("25.00")
+
+
+def test_an_apprentice_has_it_whole() -> None:
+    """The line that cut it for the apprentices is struck through (2019, p. 8)."""
+    result = _run(
+        3,
+        funds=frozenset(),
+        hired=date(2025, 10, 1),
+        apprentice=Apprentice(
+            5, "professionalizzante_C_H", training_ends_on=date(2028, 9, 30)
+        ),
+    )
+
+    assert paid(result, _MONTH + "03-regular") == Decimal("25.00")

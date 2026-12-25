@@ -8,9 +8,9 @@ artigianato, the Multiservizi of the cooperatives, the Terziario
 Confesercenti, the Informatica Unimatica, the Acconciatura ed estetica, the Area
 comunicazione, the Chimica affini Unionchimica and the three of domestic work, has a
 packet for each scenario of the minimum set of the validation review, ready to hand
-to a payroll provider.  Until a provider computes them they are ``engine_provisional``: valid, covering nothing, and
-pinned to what the engine computes today.  A packet a provider
-has computed covers the totals it matched.
+to a payroll provider.  Until a provider computes them they are
+``engine_provisional``: valid, covering nothing, and pinned to what the engine
+computes today.  A packet a provider has computed covers the totals it matched.
 """
 
 from __future__ import annotations

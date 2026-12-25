@@ -113,7 +113,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP. Apprendistato professionalizzante per sotto-inquadramento (D.Lgs. 81/2015). Durata massima 36 mesi, uniforme per tutti i livelli e sub-settori. Struttura: primo periodo (mesi 1-10) a 2 livelli sotto la destinazione; secondo periodo (mesi 11 a fine contratto) a 1 livello sotto la destinazione; al termine dell'apprendistato l'inquadramento finale è riconosciuto. Tre track modellati: professionalizzante_C_H (C-H, schema standard 2→1), professionalizzante_B (destinazione B: capped ad A per assenza di livelli inferiori, periodo unico), professionalizzante_A (destinazione A: resta ad A per tutta la durata). Fonte primaria: schede CNEL B018 direzionelavoro.it (ottobre 2023), voce (g) art. 1 Cap. I. Confermato invariato dal rinnovo 23/02/2026 (Confapi Padova circolare): apprendistato non oggetto di modifica."
+        "text": "APPRENTICESHIP (art. 1, renewal of 26 July 2016, PDF pp. 3-4). 36 months at most. The first level is not lower than two below the level of destination ('non potrà essere inferiore di più di due posizioni organizzative/livelli'), after ten months the next one, at the end the level of destination. The file pays the lowest level the clause allows: a firm that starts the apprentice higher owes the difference as an individual element. A destination of B starts at A, a destination of A stays there: no level is below. The renewals of 2019, 2023 and 2026 do not change it."
       },
       {
         "kind": "info",
@@ -126,7 +126,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati, C and D the qualifica speciale too (art. 11): Employment.category selects the terms, impiegato for a qualifica speciale; without it the notice is not computed. From 1 January 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). An apprentice has one month, during the training and at its end, whoever withdraws. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.",
+        "text": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati, C and D the qualifica speciale too (art. 11): Employment.category selects the terms, impiegato for a qualifica speciale; without it the notice is not computed. From 1 January 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). An apprentice has one month, during the training and at its end, whoever withdraws. The request refuses the other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica).",
         "capability": "termination_notice"
       },
       {
@@ -1518,7 +1518,7 @@
             "quote": "CONTRIBUZIONE calcolata su 'retribuzione TFR': Dal 01.01.2026 Contributo lavoratore / Contributo azienda: Settore Chimico Concia - Accorpati & Settore Gomma Plastica 1,06 1,66; 1,60* 2,00*. * La quota di contribuzione a carico del datore di lavoro è determinata in misura variabile, in funzione dell'aliquota scelta dall'aderente [...] Qualora l'aderente versi un contributo compreso tra l'1,06% e l'1,59%, l'azienda è tenuta a corrispondere una quota pari all'1,66% [...] pari o superiore all'1,60%, il contributo a carico dell'azienda viene elevato all'2,00%."
           },
           "transformation": "Employer 1.66%, 2.00% from an employee rate of 1.60%; worker minimum 1.06%; on the retribuzione TFR. The CCNL Chimica e Affini PMI (Unionchimica) is the chemical sector of the unified Confapi CCNL the Scheda lists.",
-          "note": "Read from the PDF the url serves (sha256 7e9b29394505b6cd14125c88c6f0cc4ba78c14f026b546bb387636e40e42ee15), text layer. valid_from is the first day of the bundled tax year, the rates being in force from 01.01.2026. No human review recorded. Before the file starts: from 1 January 2025 the rate of the firm was 1.56%, the worker 1.06% at least (news of the fund of 9 January 2025, https://www.fondapi.it/comunicazioni/ccnl-unionchimica-aumento-del-contributo-azienda-per-gli-aderenti-fondapi/: 'l’aliquota del contributo azienda al Fondo pensione subirà un incremento dello 0,10% rispetto ai valori precedenti'; the Scheda filed with COVIP on 18 July 2025, https://www.fondapi.it/wp-content/uploads/2024/07/2025_07_I-destinatari-e-i-contributi.pdf, sha256 f44a048d4615173ce68bc65e564fd144adfecd007a7ad52fe4994dc49acb58f2). Up to 31 December 2024 it was 1.46%, derived as 1.56 less 0.10: no table with it was read. No run of this file uses either."
+          "note": "Read from the PDF the url serves (sha256 7e9b29394505b6cd14125c88c6f0cc4ba78c14f026b546bb387636e40e42ee15), text layer; the edition served on 25 December 2026 (sha256 9ebe01690c2934a5d60a456bd9f82d8577046fff9225804d37697029c6e5cf27) prints the same percentages. valid_from is the first day of the bundled tax year, the rates being in force from 01.01.2026. No human review recorded. Before the file starts: from 1 January 2025 the rate of the firm was 1.56%, the worker 1.06% at least (news of the fund of 9 January 2025, https://www.fondapi.it/comunicazioni/ccnl-unionchimica-aumento-del-contributo-azienda-per-gli-aderenti-fondapi/: 'l’aliquota del contributo azienda al Fondo pensione subirà un incremento dello 0,10% rispetto ai valori precedenti'; the Scheda filed with COVIP on 18 July 2025, https://www.fondapi.it/wp-content/uploads/2024/07/2025_07_I-destinatari-e-i-contributi.pdf, sha256 f44a048d4615173ce68bc65e564fd144adfecd007a7ad52fe4994dc49acb58f2). Up to 31 December 2024 it was 1.46%, derived as 1.56 less 0.10: no table with it was read. No run of this file uses either."
         }
       }
     ],
@@ -4175,7 +4175,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "47ef6e11b5a588f19a6d4cfac1a9181a53ed80b2b1c76de8c09c9477dbab1a06",
+    "source_hash": "f15145636b9bea3bc0b9d028247cdf9af2b7645cc12f370d72f5625f9660a689",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
