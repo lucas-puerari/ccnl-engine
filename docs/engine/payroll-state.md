@@ -381,7 +381,9 @@ credits follow one rule (`RecoveryPlan.post`):
 - an excess found by the conguaglio is recovered in full, above 60 EUR too
   (`overpayment_recovered_at_termination`);
 - a plan of the current year or carried from an earlier year posts its
-  whole residual (`settled_at_termination`) and closes.
+  whole residual (`settled_at_termination`) and closes. A plan of the current
+  year whose residual is no longer the excess still paid ends instead, and the
+  run settles the balance: a trattamento integrativo due again is paid.
 
 What the pay cannot cover is not lost: the circolari refer to art. 23 c. 3
 DPR 600/1973, the amount is communicated to the worker. The withholding cap
@@ -406,9 +408,9 @@ installment of every plan the conguaglio opened, with reason
 `installment_posted_adjustment_run`:
 
 - trattamento integrativo and somma esente post the installment on
-  `CREDIT_RECOVERIES`. A somma esente plan runs on only while its residual is the
-  excess still paid: an adjustment that changes the income of the year ends it and
-  settles the balance, e.g. pays the somma due again;
+  `CREDIT_RECOVERIES`. The plan runs on only while its residual is the excess
+  still paid: an adjustment that changes the income of the year ends it and
+  settles the balance, e.g. pays the credit due again;
 - the ulteriore detrazione plan lives inside the IRPEF of N. The adjustment
   run settles the cumulative balance again, so it withholds the balance
   less what is still deferred after its installment. When the balance falls

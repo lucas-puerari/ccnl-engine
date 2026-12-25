@@ -29,7 +29,8 @@ records a decision with capability `trattamento_integrativo_recovery`
 `last_installment_posted`, `installment_posted_adjustment_run` or
 `settled_at_termination`), amount the negative amount of the run.
 
-On the year-end conguaglio the engine compares the annual credit with what
+On the conguaglio, at the end of the year or of the employment and on an
+adjustment run after it, the engine compares the annual credit with what
 the year paid, net of the installments already recovered. A plan opened on
 a mid-year projection runs on only while its residual equals the excess
 still paid; otherwise it ends and the conguaglio settles the balance: it
