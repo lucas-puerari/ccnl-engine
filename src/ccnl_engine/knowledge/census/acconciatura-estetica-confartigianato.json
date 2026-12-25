@@ -372,6 +372,23 @@
       "remediation": "Recheck art. 42 (2011, p. 44)."
     },
     {
+      "id": "disciplinary_deduction_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension",
+      "source": {
+        "document_id": "ccnl-acconciatura-estetica-2010",
+        "section": "Art. 42 d"
+      },
+      "discriminant": "suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/acconciatura-estetica-confartigianato.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_acconciatura_unpaid_leaves_text.py::test_a_disciplinary_suspension_takes_its_days_off"
+      ],
+      "remediation": "Recheck art. 42 d (2011, p. 44): three days at most, which binds the firm and is not checked."
+    },
+    {
       "id": "exam_leave_paid",
       "institute": "exam_leave",
       "variant": "paid",

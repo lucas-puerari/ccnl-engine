@@ -12,7 +12,8 @@ CCNL of 3 October 2011: art. 56 (pp. 49-50), training leave, "non è computabile
 nell'anzianità di servizio".  Three days "retribuiti" for the illness of a relative
 (art. 48) and for a bereavement (art. 49); a day for a gift of blood (art. 51); the
 days of the exams (art. 55); 20 hours a year of training (art. 58); the hours of the
-union officers (art. 8); thirty days for the cures of a disability (art. 53).
+union officers (art. 8); thirty days for the cures of a disability (art. 53).  A
+disciplinary suspension of three days at most, without pay (art. 42 d, p. 44).
 
 By hand, level 3 with three increments, 1,495.25 a month: an hour 8.643064, a day
 69.1445.
@@ -121,3 +122,20 @@ def test_a_paid_leave_keeps_the_month_whole(
 
     assert (_run().period_gross, _off(_run())) == (Decimal("1495.25"), [])
     assert _off(_run(unpaid)) == [Decimal(deducted)]
+
+
+def test_a_disciplinary_suspension_takes_its_days_off() -> None:
+    """Three days, 3 x 69.1445 = 207.43; the thirteenth goes on."""
+    suspension = AbsenceEvent(
+        date(2026, 6, 8),
+        Decimal(24),
+        end_date=date(2026, 6, 10),
+        working_days=3,
+        suspends_accrual=False,
+        no_pay_due=True,
+        reason="disciplinary_suspension",
+    )
+    result = _run(suspension)
+
+    assert _off(result) == [Decimal("207.43")]
+    assert result.extra_months == _run().extra_months

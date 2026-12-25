@@ -351,10 +351,11 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """127 CCNLs have a survey; the census of twenty-two files is closed."""
+    """127 CCNLs have a survey; the census of twenty-three files is closed."""
     built = report.build_report()
 
     assert [row.ccnl_id for row in built.complete] == [
+        "acconciatura-estetica-confartigianato",
         "autoscuole-unasca",
         "aziende-termali-federterme",
         "commercio-confcommercio",
@@ -533,7 +534,7 @@ def test_strict_fails_on_open_work(
     monkeypatch.setattr(report, "OUTPUT", tmp_path / "completeness.md")
 
     assert report.main(["--strict"]) == 1
-    assert "open: 115." in capsys.readouterr().out
+    assert "open: 114." in capsys.readouterr().out
 
 
 def test_check_and_strict_modes(
@@ -550,7 +551,7 @@ def test_check_and_strict_modes(
     assert report.main(["--check"]) == 0
     assert report.main(["--check", "--strict"]) == 1
     assert (
-        "Complete: 22/137 CCNLs; complete except declared residuals: 0; open: 115."
+        "Complete: 23/137 CCNLs; complete except declared residuals: 0; open: 114."
         in capsys.readouterr().out
     )
 

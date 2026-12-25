@@ -932,6 +932,17 @@
       ]
     },
     {
+      "id": "disciplinary_deduction",
+      "variant": "suspension",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 44,
+      "quote": "d) sospensione dal lavoro e della retribuzione fino ad un massimo di tre giorni.",
+      "requirement_ids": [
+        "disciplinary_deduction_suspension"
+      ]
+    },
+    {
       "id": "military_recall",
       "variant": "inps",
       "clause": "Art. 30",
@@ -1112,7 +1123,7 @@
       "text": 0,
       "page": 43,
       "quote": "Il personale nei rapporti di lavoro dipende dal datore di lavoro",
-      "reason": "Workplace conduct and the procedure of the sanctions: no amount but the fine of art. 42, which has a row."
+      "reason": "Workplace conduct and the procedure of the sanctions: the fine and the suspension of art. 42 have a row each."
     },
     {
       "institute": "maternity_general",
@@ -1412,5 +1423,5 @@
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "All the pages of the CCNL of 3 October 2011 and of the signed renewals of 8 September 2014 (22 pages), 10 October 2022 (26) and 20 May 2024 (22), a second time on 25 December 2026 for a pay clause with no row: the three renewals are scans, read by OCR and, for the figures, on the page images. Each renewal names the one before. The accordo interconfederale of 17 December 2021 on the bilateral fund, which the renewal of 2022 takes in, was read for the two funds alone."
+  "perimeter_reason": "All the pages of the CCNL of 3 October 2011 (54) and of the signed renewals of 8 September 2014 (22), 10 October 2022 (26) and 20 May 2024 (22), read a second time on 25 December 2026 for a pay clause with no row: the three renewals are scans, read by OCR and, for the figures, on the page images. The ipotesi of 2011 was read at the first survey alone: the text of 2012 takes it in. Each renewal names the one before. The accordo interconfederale of 17 December 2021 on the bilateral fund, which the renewal of 2022 takes in, was read for the two funds alone."
 }

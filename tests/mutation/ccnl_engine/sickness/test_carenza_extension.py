@@ -128,20 +128,20 @@ def test_without_the_terms_of_a_paid_run_nothing_is_adjusted() -> None:
 def test_a_day_off_not_taken_off_is_not_given_back() -> None:
     """Three days a week from Wednesday 28 January: one day comes back, not three.
 
-    1,472.03 x 24 / 40 over 26 is 33.97; Thursday and Friday were days off, so
-    January took nothing off for them: Wednesday and Saturday, the fourth day,
-    are 67.94, and the four days 135.88.
+    1,472.00 x 24 / 40 / 173 x 8 is 40.84; Thursday and Friday were days off, so
+    January took nothing off for them: Wednesday is 40.84, and the three days
+    122.52.  The Saturday is no day of a week of five.
     """
     january = _run(1, date(2026, 1, 31), PeriodState.zero(), three_days=True)
     march = _run(3, date(2026, 3, 2), january.closing_state, three_days=True)
     (item,) = [i for i in march.pay_items if "_crnz_extension" in i.item_id]
-    assert item.amount == Decimal("33.97")
+    assert item.amount == Decimal("40.84")
     assert item.quantity == Decimal(1)
     (decision,) = [
         d for d in march.decisions if d.reason_code == "sickness_carenza_extension"
     ]
     taken = {k: v for k, v in decision.inputs.items() if k.endswith("_deduction")}
     assert taken == {
-        "previous_deduction": Decimal("67.94"),
-        "current_deduction": Decimal("135.88"),
+        "previous_deduction": Decimal("40.84"),
+        "current_deduction": Decimal("122.52"),
     }
