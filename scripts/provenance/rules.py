@@ -280,6 +280,9 @@ def ccnl_rules(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]:
         yield _rule(file, "raccordo_element", ("base_salary",), record)
     yield from _hourly_rules(file, params.get("hourly_pay"))
     yield from _percentage_rules(file, params.get("service_percentage"))
+    home_work = params.get("home_work")
+    if isinstance(home_work, dict):
+        yield _rule(file, "home_work", ("base_salary",), home_work.get("provenance"))
     yield from _work_rules(file, data.get("work_rules"))
     yield from _leave_rules(file, data.get("work_rules"))
     yield from _subsector_rules(file, data.get("work_rules"))

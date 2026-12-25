@@ -51,6 +51,7 @@ from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
 if TYPE_CHECKING:
     from ccnl_engine.calendar.payment.models import PaymentId
     from ccnl_engine.compensation.change.rules import MonthSegment
+    from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
     from ccnl_engine.compensation.individual.inputs import IndividualElement
     from ccnl_engine.contribution.exemption.inputs import (
         ContributionExemption,
@@ -118,8 +119,9 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             those at the work site; ``None`` means the count is missing, not zero.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
         hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
-        commission: Averages of commissions; as ``agreed_diaria_*``, ``piecework_*``,
-            ``service_percentage_*``, ``holidays_as_permit``: PeriodFacts.
+        commission: Averages of commissions; as ``agreed_diaria_*``, ``home_work``,
+            ``piecework_*``, ``service_percentage_*``, ``holidays_as_permit``:
+            PeriodFacts.
         days_without_commissions: Set by the run, never by a caller.
         category: Worker category declared on the employment; ``None`` takes the one
             the level fixes.  Required when the level's increments differ by it.
@@ -187,6 +189,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     agreed_diaria_days: Decimal | None = None
     shift_premium_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
+    home_work: HomeWorkFacts | None = None
     piecework_hourly_average: Decimal | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None

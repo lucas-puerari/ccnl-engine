@@ -143,6 +143,16 @@ _NOT_EXERCISED: dict[str, str] = {
         "states; tests/mutation/ccnl_engine/working_time/overtime/test_quota.py "
         "exercises the missing fact and the stated status"
     ),
+    **dict.fromkeys(
+        (
+            "OvertimeEvent.third_shift_week",
+            "HolidayWorkEvent.third_shift_week",
+            "NightShiftEvent.third_shift_week",
+        ),
+        "read only by a CCNL with another hour in the week of the third shift; "
+        "tests/mutation/ccnl_engine/working_time/week/shift/test_rules.py "
+        "exercises the notice and the stated week",
+    ),
     "OvertimeEvent.supplementary_hours_before": (
         "read only by part-time supplementary hours of a CCNL whose rate rises "
         "past a yearly share; tests/mutation/ccnl_engine/working_time/overtime/"

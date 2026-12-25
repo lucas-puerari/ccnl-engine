@@ -61,6 +61,10 @@ from ccnl_engine.working_time.supplement.policies import (
 from ccnl_engine.working_time.supplement.sunday.rules import sunday_night_issue
 from ccnl_engine.working_time.tfr.policies import stated_band
 from ccnl_engine.working_time.tfr.rules import TfrShare, tfr_share
+from ccnl_engine.working_time.week.shift.rules import (
+    shift_week_notices,
+    shift_week_terms,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationIssue
@@ -237,6 +241,18 @@ def _with_quota_premium(
 
 
 def resolve_work_event(
+    event: TimeWorkEvent, bands: CCNLOvertimeBands, hourly: HourlyTerms
+) -> WorkResolution:
+    """Return :func:`_priced` at the hour of the week the event states.
+
+    Returns:
+        The resolution, with :func:`shift_week_notices`.
+    """
+    paid = _priced(event, bands, shift_week_terms(event, hourly))
+    return replace(paid, issues=paid.issues + shift_week_notices(event, hourly))
+
+
+def _priced(
     event: TimeWorkEvent, bands: CCNLOvertimeBands, hourly: HourlyTerms
 ) -> WorkResolution:
     """Return ``event`` with every value it is paid with.

@@ -15,6 +15,7 @@ from ccnl_engine.assurance.ruleset.services import run_rulesets
 from ccnl_engine.balance.closing.services import RunOutcome, closing_state
 from ccnl_engine.capability.registry.services import capability_report, case_facts
 from ccnl_engine.compensation.entry.absences import entry_absences
+from ccnl_engine.compensation.home_work.validators import home_work_issues
 from ccnl_engine.compensation.meal.services import meal_benefit_issue
 from ccnl_engine.compensation.proration.holiday import paid_holiday_issue
 from ccnl_engine.compensation.renewal_minimum.services import renewal_minimum
@@ -175,6 +176,7 @@ def _input_issues(
         ctx.proration.issue(),
         paid_holiday_issue(ctx),
         *service_percentage_issues(ctx),
+        *home_work_issues(ctx),
         meal_benefit_issue(ctx),
         *minimum_base_issues(ctx, amounts.minimum_base),
         naspi_issue(ctx),

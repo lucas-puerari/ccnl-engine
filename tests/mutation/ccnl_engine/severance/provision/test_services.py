@@ -50,6 +50,11 @@ _PUBLIC: dict[str, object] = {
     "ccnl_id": "dirigenza-funzioni-centrali-aran",
     "level_code": "SECONDA_FASCIA",
 }
+_HOME_WORKER: dict[str, object] = {
+    "ccnl_id": "comunicazione-artigianato-confartigianato",
+    "level_code": "4",
+    "roles": frozenset({"lavorante_a_domicilio"}),
+}
 _METALMECCANICO: dict[str, object] = {
     "ccnl_id": "metalmeccanico-federmeccanica",
     "level_code": "C3",
@@ -142,3 +147,32 @@ def test_excluded_sector_rejects_the_fondo(contract: dict[str, object]) -> None:
         _run(contract, tfr_treasury_fund=True)
     assert raised.value.field == "Employment.tfr_treasury_fund"
     assert raised.value.feature == "tfr"
+
+
+@pytest.mark.parametrize(
+    ("contract", "whom", "why"),
+    [
+        (
+            _DOMESTIC,
+            "the lavoro-domestico sector",
+            "domestic employers and public administrations are excluded",
+        ),
+        (
+            _PUBLIC,
+            "the pubblica-amministrazione sector",
+            "domestic employers and public administrations are excluded",
+        ),
+        (_HOME_WORKER, "home workers", "the UniEmens document excludes them"),
+    ],
+    ids=["domestic", "public", "home-worker"],
+)
+def test_the_error_says_whom_the_fondo_does_not_cover(
+    contract: dict[str, object], whom: str, why: str
+) -> None:
+    """The worker or the sector, and the reason of each."""
+    with pytest.raises(InvalidInputError) as raised:
+        _run(contract, tfr_treasury_fund=True)
+    assert str(raised.value) == (
+        "Employment.tfr_treasury_fund is True, but the Fondo Tesoreria "
+        f"(L. 296/2006 art. 1 c. 756) does not cover {whom}: {why}"
+    )

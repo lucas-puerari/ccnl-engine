@@ -30,6 +30,12 @@
       "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2",
       "version": "Ipotesi di rinnovo 16 maggio 2022 (CNEL 151664)",
       "signed_on": "2022-05-16"
+    },
+    {
+      "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+      "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700",
+      "version": "Testo coordinato 18 novembre 2024 (CNA)",
+      "signed_on": "2024-11-18"
     }
   ],
   "institutes": [
@@ -552,6 +558,17 @@
     },
     {
       "id": "part_time",
+      "variant": "elastic_added_hours",
+      "clause": "Art. 39",
+      "text": 5,
+      "page": 46,
+      "quote": "la possibilità di variare in\naumento la durata della prestazione lavorativa.",
+      "requirement_ids": [
+        "part_time_elastic_added_hours"
+      ]
+    },
+    {
+      "id": "part_time",
       "variant": "elastic_eight_percent",
       "clause": "Art. 39",
       "text": 0,
@@ -976,7 +993,7 @@
       "text": 0,
       "page": 6,
       "quote": "alle imprese artigiane del Settore della",
-      "reason": "Non-payroll applicability; noncraft PMI categories are out of this ccnl_id."
+      "reason": "Non-payroll applicability. The PMI and the firms that are not artisan, of the Parte II, are the sub-sectors of the same file."
     },
     {
       "institute": "observatory",
@@ -1073,8 +1090,32 @@
       "page": 20,
       "quote": "opzionale e sperimentale da parte delle Imprese Digitali",
       "reason": "An optional section a firm may choose, not the pay of who applies the general part."
+    },
+    {
+      "institute": "renewal_withholding_2025",
+      "clause": "Protocollo sulla quota di partecipazione alle spese per il rinnovo",
+      "text": 5,
+      "page": 9,
+      "quote": "le aziende effettueranno una ritenuta di euro 26 sulla retribuzione del mese di febbraio 2025",
+      "reason": "One withholding of February 2025, not due in 2026-27."
+    },
+    {
+      "institute": "smart_working",
+      "clause": "Art. 39 bis",
+      "text": 5,
+      "page": 47,
+      "quote": "L'adesione al lavoro agile avviene su base volontaria",
+      "reason": "The same pay as the work inside the firm (art. 9 of the clause, p. 50), no amount of its own."
+    },
+    {
+      "institute": "pmi_ad_personam_2011",
+      "clause": "Parte II, modalità di applicazione",
+      "text": 5,
+      "page": 75,
+      "quote": "in forza alla data del 17 gennaio 2011",
+      "reason": "The difference of who worked under another CCNL on 17 January 2011 is an individual element of the worker, which the caller states."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "All 150 pages read. The wage table of 25 November 2024 (CNEL, deposit 198585) is read too."
+  "perimeter_verified": true,
+  "perimeter_reason": "All the 82 pages of the text signed on 18 November 2024, the renewal inside, read on 25 December 2026 for a pay clause with no row: a scan, read by OCR and, for the clauses with a figure, on the page images. The annexes its index names (p. 5: agreements on Fon.Te., telework, safety, FSBA and SAN.ARTI., training profiles, two laws) are not in the copy and were not read. The agreement of 17 December 2021 on the bilateral bodies was read for the two funds alone. The texts of 2018, 2022 and of the renewal alone were read at the first survey; that of 2014 is historical. The tables of 25 November 2024 (CNEL, deposit 198585) and the minutes of 15 July 2026 are read too."
 }

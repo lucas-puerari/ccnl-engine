@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.calendar.services import standard_calendar
 from ccnl_engine.compensation.fixed_term.rules import covers
+from ccnl_engine.compensation.home_work.rules import home_work_clause
 from ccnl_engine.compensation.hourly.inclusive import all_inclusive
 from ccnl_engine.compensation.intermittent.rules import intermittent_clause
 from ccnl_engine.errors import InvalidInputError, OutOfScopeError
@@ -118,8 +119,21 @@ def _reject_folded(
     Raises:
         OutOfScopeError: For a worker paid by the fixed-term pay of the
             CCNL (operai agricoli OTD: in the terzo elemento) or by its
-            intermittent pay (Studi art. 58: with the hours).
+            intermittent pay (Studi art. 58: with the hours), and for a home
+            worker (Comunicazione art. 54: with the tariffs).
     """
+    if home_work_clause(ccnl, request.roles) is not None:
+        msg = f"'{ccnl.meta.ccnl_id}' pays a home worker no {kind.value} of its own"
+        raise OutOfScopeError(
+            msg,
+            reason="extra_month_in_percentage",
+            feature="base_salary",
+            ruleset=ccnl.meta.ccnl_id,
+            remediation=(
+                "Do not run the extra month: the percentage paid with each run "
+                "(home_work.indirect_share) stands for it."
+            ),
+        )
     level = next((lv for lv in ccnl.levels if lv.code == request.level_code), None)
     category = request.category or (None if level is None else level.category)
     if (

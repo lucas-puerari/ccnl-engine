@@ -153,6 +153,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "studi-professionali-confprofessioni": frozenset(),
     "pulizia-artigianato-confartigianato": frozenset(),
     "acconciatura-estetica-confartigianato": frozenset(),
+    "comunicazione-artigianato-confartigianato": frozenset(),
     "informatica-pmi-unimatica": frozenset(),
     "multiservizi-cooperative-confapi": frozenset(),
     "commercio-confcommercio": frozenset(),
@@ -195,6 +196,7 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
 #: Pilots whose middle level drops under Milan's threshold once the renewal
 #: increment is taxed at 5% and leaves the IRPEF base.
 _UNDER_MILAN_THRESHOLD_TAXED: Final = frozenset({
+    "comunicazione-artigianato-confartigianato",
     "informatica-pmi-unimatica",
     "terziario-confesercenti",
     "commercio-confcommercio",
@@ -238,16 +240,19 @@ _CHIMICA = "chimica-farmaceutica-federchimica"
 _TERME = "aziende-termali-federterme"
 _STAFF = "logistica-trasporto-confetra"
 _DRIVERS = "logistica-trasporto-confetra-viaggiante"
+_PRINT = "comunicazione-artigianato-confartigianato"
 #: INPS puts these firms in one sector or another: the employer states it.
 _INPS_SECTOR: Final = {
     _TERME: TaxSector.TERZIARIO,
     _STAFF: TaxSector.TERZIARIO,
     _DRIVERS: TaxSector.INDUSTRIA,
+    _PRINT: TaxSector.ARTIGIANATO,
 }
 _ANCE = "edilizia-ance-impiegati"
 _CRAFT: Final = frozenset({
     "pulizia-artigianato-confartigianato",
     "acconciatura-estetica-confartigianato",
+    _PRINT,
 })
 
 

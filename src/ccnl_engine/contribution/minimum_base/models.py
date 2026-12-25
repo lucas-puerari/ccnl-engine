@@ -183,6 +183,8 @@ class MonthPosition:
             leave left and the pay taxed apart (the notice).
         hourly: The worker is paid the hours worked, so the hours not
             worked may be absences of any kind.
+        by_days: The minimum is on the days the run states, whatever the
+            category (home workers: UniEmens <GiorniRetribuiti>).
         presence_days: Days the worker was present at work in the month,
             ``None`` when not stated.
         apprentice: The worker is an apprentice.
@@ -206,6 +208,7 @@ class MonthPosition:
     unread: MinimumBaseReason | None = None
     end_pay: Decimal = Decimal(0)
     hourly: bool = False
+    by_days: bool = False
     presence_days: int | None = None
     apprentice: bool = False
     category: WorkerCategory | None = None

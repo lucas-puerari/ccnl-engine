@@ -14,9 +14,7 @@ from ccnl_engine.balance.obligation.models import (
     TRATTAMENTO_RECOVERY,
     ULTERIORE_RECOVERY,
 )
-from ccnl_engine.compensation.fixed_term.rules import overtime_tfr
 from ccnl_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
-from ccnl_engine.compensation.hourly.supplementary.rules import supplementary_tfr
 from ccnl_engine.compensation.meal.services import meal_benefit
 from ccnl_engine.compensation.meal.site.rules import site_meal_exempt
 from ccnl_engine.compensation.polling_duty.rules import polling_duty_terms
@@ -50,6 +48,7 @@ from ccnl_engine.period.step.input.terms import (
 )
 from ccnl_engine.regime.requirement.rules import worker_facts_of
 from ccnl_engine.run.models import RunKind
+from ccnl_engine.severance.extra.rules import extra_tfr_quota
 from ccnl_engine.severance.provision.services import tfr_treasury_fund
 from ccnl_engine.sickness.services import sickness_terms
 from ccnl_engine.termination.notice.services import notice_terms
@@ -254,10 +253,7 @@ def amounts_input(
         domestic_hourly_rate=_domestic_rate(ctx),
         eligible_work_days=spell_days(intake.spells),
         fixed_term_in_year=any(s.fixed_term for s in ctx.employment_spells),
-        extra_tfr_quota=overtime_tfr(
-            contract.ccnl, contract.level, request.events, contract.tctx.competence
-        )
-        + supplementary_tfr(ctx),
+        extra_tfr_quota=extra_tfr_quota(ctx),
         period_days=_period_days(ctx),
         fpls_days=fpls_days(ctx),
         recovery_plan=trattamento,

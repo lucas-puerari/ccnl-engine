@@ -29,6 +29,7 @@ from ccnl_engine.calendar.inputs import (
 )
 from ccnl_engine.calendar.models import WorkCalendar
 from ccnl_engine.calendar.payment.models import PaymentId
+from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
 from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
@@ -172,6 +173,7 @@ __all__ = [
     "FundRate",
     "FundRateBase",
     "HigherDuties",
+    "HomeWorkFacts",
     "ImpatriatiRegime",
     "ImportedRatei",
     "InailCoverage",

@@ -233,6 +233,14 @@ def test_the_service_percentage_and_its_fourteenth_are_payable() -> None:
     }
 
 
+def test_the_pay_of_the_home_workers_is_payable() -> None:
+    """Comunicazione art. 54: one clause, one rule."""
+    data = {"parameters": {"home_work": {"provenance": _RECORD}}}
+    found = [r for r in ccnl_rules("x.json", data) if r.path == "home_work"]
+
+    assert [rule.capabilities for rule in found] == [("base_salary",)]
+
+
 def test_the_rise_of_the_hourly_rates_is_payable() -> None:
     """Pubblici esercizi art. 164 c. 4 has its own record."""
     hourly = {"provenance": _RECORD, "subsector_rise": {"provenance": _RECORD}}

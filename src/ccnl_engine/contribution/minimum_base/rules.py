@@ -198,9 +198,9 @@ def _daily_paid(
 ) -> MinimumBase | None:
     """Return the minimum of a full-time worker paid by the day, if one.
 
-    The operai agricoli are declared by the days worked or paid (UniEmens
-    PosAgri ``<NumeroGiornate>``, code O): the minimum is the daily one
-    times the days of presence, whatever the span of the month.
+    The operai agricoli (UniEmens PosAgri ``<NumeroGiornate>``, code O) and the
+    home workers (circ. 6/2026 par. 3.3) are declared by the days worked or paid:
+    the minimum is the daily one times them, whatever the span of the month.
 
     Returns:
         The daily minimum times the days of presence; the bound of the
@@ -208,10 +208,10 @@ def _daily_paid(
         when the days are not stated; ``None`` for any other worker, an
         absence or pay added to the month.
     """
-    if not position.hourly or position.category not in rule.daily_paid_categories:
-        return None
+    daily = position.hourly and position.category in rule.daily_paid_categories
     absent = position.suspended or position.absent.any
-    if absent or position.adds_to_month or position.part_time is not None:
+    beside = absent or position.adds_to_month or position.part_time is not None
+    if beside or not (daily or position.by_days):
         return None
     days = position.presence_days
     if days is None:

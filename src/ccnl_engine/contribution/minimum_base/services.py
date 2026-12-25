@@ -159,6 +159,7 @@ def _position(ctx: RunContext, totals: _EventTotals) -> MonthPosition:
         unread=_unread(ctx, suspensions, totals.covers),
         end_pay=totals.end_inps_base,
         hourly=proration.hourly is not None,
+        by_days=proration.hourly is not None and proration.hourly.by_piece,
         presence_days=request.presence_days,
         apprentice=isinstance(request.contract_type, Apprentice),
         category=ctx.worker_category,

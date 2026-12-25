@@ -61,6 +61,7 @@ def _prorate(
         "roles": None,
         "level_code": "4",
         "service_percentage_pay": None,
+        "home_work": None,
         "ordinary_hours_worked": None,
         "weekly_hours": None,
         "full_time_weekly_hours": None,
@@ -217,6 +218,7 @@ def test_the_rules_take_the_name_of_the_ruleset(rename: Any, name: str) -> None:
         (2026, 6),
         roles=frozenset({"percentualista"}),
         service_percentage_pay=Decimal(1000),
+        home_work=None,
     )
     assert _names(percentage)[0] == (
         f"{name.format('pubblici-esercizi-fipe-angem')}:service_percentage"

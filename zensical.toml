@@ -15,6 +15,7 @@ nav = [
       { "Pay components" = "engine/pay-components.md" },
       { "Employer funds" = "engine/pay-components-funds.md" },
       { "Second level" = "engine/second-level.md" },
+      { "Home work" = "engine/home-work.md" },
     ]},
     { "Work rules" = [
       { "Overtime, absence and leave" = "engine/work-rules.md" },

@@ -369,6 +369,7 @@ derived.
 | [Pay components](pay-components.md) | Part-time, seniority and TFR |
 | [Employer funds](pay-components-funds.md) | Contribution exemptions and contractual funds |
 | [Second level](second-level.md) | Second-level agreements: elements declared by the caller |
+| [Home work](home-work.md) | Workers paid by piecework tariffs, with the percentages of the CCNL |
 | [Fiscal](fiscal.md) | IRPEF flow and withholding |
 | [Fiscal adjustments](fiscal-adjustments.md) | Family and Art. 15 deductions, contribution bases |
 | [Surtax](surtax.md) | Regional and municipal surcharges, their tables and decisions |
