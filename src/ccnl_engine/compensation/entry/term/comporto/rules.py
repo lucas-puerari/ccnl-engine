@@ -8,21 +8,21 @@ from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
     from ccnl_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["with_term_comporto"]
 
 
-def _over_episodes(rules: SicknessRules, days: int) -> SicknessRules:
+def _over_episodes(
+    rules: SicknessRules, cumulation: SicknessCumulation, days: int
+) -> SicknessRules:
     """Return the cumulated ``rules`` with a comporto of ``days``.
 
     Returns:
         A copy that adds to them the days the rules add for a disabled worker.
     """
-    cumulation = rules.cumulation
-    share = None if cumulation is None else cumulation.disabled_comporto_increase
-    if cumulation is None:
-        return rules
+    share = cumulation.disabled_comporto_increase
     if share is not None:
         share *= cumulation.bands[0].comporto_days
         share /= days
@@ -84,7 +84,7 @@ def with_term_comporto(ccnl: CCNL, contract: object) -> CCNL:
     held = (
         _by_window(rules, days, rule.max_months)
         if rules.cumulation is None
-        else _over_episodes(rules, days)
+        else _over_episodes(rules, rules.cumulation, days)
     )
     work = work.model_copy(update={"sickness_rules": held})
     return ccnl.model_copy(update={"work_rules": work})

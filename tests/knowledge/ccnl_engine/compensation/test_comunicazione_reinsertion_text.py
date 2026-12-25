@@ -22,7 +22,11 @@ import pytest
 from ccnl_engine import PayrollEngine
 from ccnl_engine.employment.change.inputs import EmploymentChange
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
+from ccnl_engine.errors import (
+    InvalidInputError,
+    MissingRequiredFactError,
+    UnknownLevelError,
+)
 from ccnl_engine.events import InpsSicknessBase, SicknessEpisode
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -104,6 +108,12 @@ def test_no_term_above_two_years(contract: FixedTerm) -> None:
     assert _pay("4", date(2026, 1, 1), _term(24, date(2027, 12, 31))) == Decimal(
         "1581.74"
     )
+
+
+def test_a_level_the_agreement_does_not_have() -> None:
+    """The level of the duties is checked before the lower one is looked for."""
+    with pytest.raises(UnknownLevelError, match="9Z"):
+        _pay("9Z", date(2026, 1, 1), _term())
 
 
 def test_the_length_is_asked() -> None:
