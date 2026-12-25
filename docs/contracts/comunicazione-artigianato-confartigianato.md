@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 50 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 55 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -81,6 +81,7 @@ termine del periodo di apprendistato al lordo delle ritenute previdenziali. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 49, 63, 69, 70 and 70 bis of the consolidated text and the renewal of 18 November 2024. | corrected | The notice was not encoded; the ICT companies have their own impiegati table (art. 70 bis), now the ict subsector. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Overtime: artt. 27 and 71, PDF p. 28 and 71 (page images) of the coordinated text; art. 27 is the same in the text of 2018, p. 26 (page image). | corrected | Weekday overtime was 25%: art. 27 has 35%.<br>Night overtime was 50%: 45%.<br>Night overtime on a holiday had no rate and was refused: 65%.<br>50% on a holiday matches.<br>The quadri take art. 27 with a notice: art. 71 sends them to the company treatment. |
 | 2026-12-25 | claude-opus-5-6 (ai) | Arts. 25, 26, 32, 43, 59, 60, 62, 64 and 65 of the signed text of 2018, read on the OCR and on the images of pp. 25, 26, 28, 51 and 52; the tables of the verbale of 25 November 2024, read on the images of pp. 2-3. | corrected | Ferie: 20 days (22 after five years) of an aggregator became the 180 hours of art. 32; they accrue, and what is left is paid at the end.<br>The 16 hours of permits and the four days for the abolished holidays were missing.<br>Operaio sick for up to six days: the first three days were paid, the text does not pay them.<br>The hour of the third shift is over 156, not 173.<br>The renewal increments in the minimo are measured on the table of 30 November 2024. |
+| 2026-12-25 | claude-opus-5-6 (ai) | Arts. 30, 39, 44, 60, 62 b), 64 and 65 of the signed text of 2018, art. 30 of the renewal of 2022, arts. 62 and 69 of the renewal of 2024, read on the OCR and on the images of the pages. | corrected | Impiegati: the half pay from the seventh to the tenth month for over six years of service was missing.<br>The top-ups of the work injury and of the compulsory maternity leave were missing.<br>Operai lose the hours of an unpaid absence, not a twenty-sixth a day.<br>The supplementary, elastic and flexible hours were refused. |
 
 ## Salary table
 
