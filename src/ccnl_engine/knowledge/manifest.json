@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi-alberghi-minori",
       "ruleset_version": "2026.2",
-      "source_hash": "f35a51be76b7f332cb1844208070c2aa99de9d91e7bdcb0223ccac3389de60ab",
+      "source_hash": "b7b3b7a2ac62ecacca1ae622ad84dfb8b012d66f6b0f45a40f9b1b11b5e911bf",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-federalberghi-alberghi-minori.json.gz"
