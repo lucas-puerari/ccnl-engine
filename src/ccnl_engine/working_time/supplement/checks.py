@@ -20,6 +20,8 @@ _ZERO = Decimal(0)
 _HOURS_IN_A_MONTH = Decimal(31 * 24)
 #: Turns of a month of 31 days, three a day.
 _SHIFTS_IN_A_MONTH = 31 * 3
+#: The event that a paid day off states too, with no turn worked.
+_SHIFT_EVENT = "ShiftWorkEvent"
 
 
 def check_supplement(
@@ -31,8 +33,6 @@ def check_supplement(
     shifts: object = None,
     service: object = None,
     regular: object = None,
-    *,
-    fewest_shifts: int = 1,
 ) -> None:
     """Reject a supplement event without a date, or with no amount, hours or turns.
 
@@ -60,7 +60,7 @@ def check_supplement(
         shifts,
         f"{event}.shifts",
         feature=feature,
-        minimum=fewest_shifts,
+        minimum=0 if event == _SHIFT_EVENT else 1,
         maximum=_SHIFTS_IN_A_MONTH,
         optional=True,
     )
