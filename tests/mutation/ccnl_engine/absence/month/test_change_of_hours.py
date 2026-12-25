@@ -425,3 +425,33 @@ def test_the_notice_of_a_part_timer_is_of_his_own_days() -> None:
         (message,) = (i.message for i in run.issues if "Saturdays" in i.message)
         assert "hold 5 working days: they deduct 171.32, 6 days" in message
         assert "would deduct 205.58, 34.26 more" in message
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "levels", "days", "expected"),
+    [
+        (_FULL, _HALF, ("Q", "6J"), (1, 14), "1193.92"),
+        (_HALF, _FULL, ("6J", "Q"), (16, 29), "1193.92"),
+        (_HALF, _FULL, ("6J", "Q"), (1, 14), "374.72"),
+        (_FULL, _HALF, ("Q", "6J"), (16, 29), "374.72"),
+    ],
+)
+def test_the_days_worked_keep_the_pay_of_their_level(
+    before: WeeklyHours,
+    after: WeeklyHours,
+    levels: tuple[str, str],
+    days: tuple[int, int],
+    expected: str,
+) -> None:
+    """Logistica, Q at 119.392 a day and 6J at 37.473: ten of one or the other.
+
+    The eleven days left on the other side and the one beside them keep 531.59
+    or 1,350.78 of the 1,725.51 of the month: the limit takes nothing away.  At
+    the mean of the two levels they would keep a hundred more.
+    """
+    event = _in_days(_off(*days, 80), 10)
+    ccnl = ("logistica-trasporto-confetra", levels[1])
+
+    amount = _deducted(before, after, (event,), ccnl, levels[0])[0]
+
+    assert amount == Decimal(expected)

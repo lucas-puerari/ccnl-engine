@@ -15,7 +15,7 @@ from ccnl_engine.absence.decision.rules import absence_decision
 from ccnl_engine.absence.hour.services import hour_notices
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.insured.public.child.rules import other_absence
-from ccnl_engine.absence.month.limit.services import month_limit
+from ccnl_engine.absence.month.limit.services import OnItsDays, month_limit
 from ccnl_engine.absence.month.models import MonthDeduction
 from ccnl_engine.absence.month.policies import five_day_notice
 from ccnl_engine.absence.month.room.rules import held_days
@@ -44,7 +44,7 @@ from ccnl_engine.types import present
 from ccnl_engine.working_time.hourly.components import SENIORITY
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Mapping
+    from collections.abc import Mapping
     from datetime import date
 
     from ccnl_engine.absence.policies import AbsenceQuota
@@ -65,7 +65,6 @@ WHOLE_MONTH_ABSENCE = "whole_month_without_pay"
 REST_OF_MONTH_ABSENCE = "rest_of_month_without_pay"
 _ZERO = Decimal(0)
 type _Derived = dict[int, AbsenceEvent]
-type OnItsDays = Callable[[AbsenceEvent], HourlyTerms]
 
 
 def _whole_month(
@@ -159,6 +158,7 @@ def _by_quota(
         rate=of_run[widest].hourly_rate,
         divided=divided,
         cap=pay,
+        on_its_days=on_its_days,
     )
     limit = most.amount()
     over = total > limit
