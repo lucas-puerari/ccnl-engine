@@ -12,10 +12,12 @@ Saturday: 7 to the 9th, 10 to the 20th, 9 after it.
   17 days of 27 at B1, 56.35 + 32.86 = 89.21;
 - Autoscuole art. 17 c. 5, 4 to 5, 16.01 and 18.59: 32.02;
 - Federmeccanica art. 6, C3 to B1, 29.64 and 32.43: the new amount at once,
-  59.28 x 7 / 26 + 64.86 x 10 / 26 + 59.28 x 9 / 26 = 61.43 in March, 59.28 after.
+  59.28 x 7 / 26 + 64.86 x 10 / 26 + 59.28 x 9 / 26 = 61.43 in March, 59.28 after;
+- Multiservizi art. 22, 4 to 5, "in vigore al momento della maturazione": 72.46 of
+  September 2023 and 74.66 of September 2025, 147.12 in the stretch too.
 
-Turismo art. 158 c. 6, 4 to 3 to 2, 33.05 at level 4: back to 4, or to 3, the two
-increments are of level 4, 66.10.
+Turismo art. 158 c. 6, "siano intervenuti passaggi", 4 to 3 to 2, 33.05 at level 4:
+at 2 as at 3, and back to 4 or to 3, the two increments are of level 4, 66.10.
 """
 
 from __future__ import annotations
@@ -88,8 +90,9 @@ def _year(
         ("noleggio-autobus-conducente-anav", 2021, ("B2", "B1"), "59.14", "59.14"),
         ("autoscuole-unasca", 2021, ("4", "5"), "32.02", "32.02"),
         ("metalmeccanico-federmeccanica", 2021, ("C3", "B1"), "61.43", "59.28"),
+        ("multiservizi-anip", 2021, ("4", "5"), "147.12", "147.12"),
     ],
-    ids=["at-the-next", "fixed", "fixed-to-a-maximum", "at-once"],
+    ids=["at-the-next", "fixed", "fixed-to-a-maximum", "at-once", "own-month"],
 )
 def test_the_return_puts_back_the_increments_of_the_level(
     ccnl: str, since: int, levels: tuple[str, str], march: str, after: str
@@ -144,4 +147,4 @@ def test_a_return_after_two_levels(back_to: str) -> None:
         ((3, 20), back_to),
     )
 
-    assert {months[m] for m in (2, *range(4, 13))} == {Decimal("66.10")}
+    assert set(months.values()) == {Decimal("66.10")}
