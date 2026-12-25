@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2021-09-07 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-25 |
 | **Latest salary tranche** | 2021-11-01 |
 
 ## Review history
@@ -75,6 +75,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The month served in part of the ferie and of the permits: Art. 51, PDF p. 23 (page images). | corrected | Art. 51 counts as a whole month a fraction of more than 15 days 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 18, PDF p. 13 (page image), with artt. 23 and 25, p. 14 to 16 (text layer). | corrected | Night overtime on a holiday was 75%, which the article does not have: 40%, the larger of the two premiums that are not added up.<br>20%, 40% and 30% match the text. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Whether the individual elements of the worker enter the hourly base: artt. 18, 54 and 55, PDF pp. 12, 13 and 25 (page images); art. 19, p. 13 and 14 (text layer). | corrected | Art. 18 pays the hour at the retribuzione di fatto and the premium on the normale retribuzione: in_hourly_base hour_only. A worker with a superminimo was refused on overtime and night service. |
+| 2026-12-25 | claude-opus-5-6 (ai) | The 13th, the 14th and the paid permits in the periods without pay: arts. 24, 51, 62 and 63 (text of 7 September 2021, PDF pp. 16-17, 23 and 25-26). | corrected | April 2026 without pay, level 4: 13th and 14th from 1,017.02 to 932.27; a leave to the 15th costs the same, because fifteen days are not more than fifteen.<br>The same month gives no permit in place of 2.67 hours; a month of optional parental leave too. |
+| 2026-12-25 | gpt-6-sol (ai) | Arts. 24, 51, 62 and 63 (text of 7 September 2021, PDF pp. 16-17, 23 and 25-26), on the text of the pages, without this file nor its answers. The agreement is the one of the farmacie private: one reading for both files. | flagged | Confirmed: eleven twelfths of the 13th and of the 14th for a month without pay, if the absence is one of the causes of the agreement.<br>OPEN: the permits. For a month of unpaid leave or of optional parental leave the reader prefers eleven months, and notes that the note names the causes and writes no sum; twelve would stand if the note only classed the absence. For a part of a month it finds no figure on the page; the file takes art. 51, more than fifteen days.<br>OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.<br>OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say. |
 
 ## Salary table
 

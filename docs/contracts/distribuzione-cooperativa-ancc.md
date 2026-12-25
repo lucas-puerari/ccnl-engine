@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-29 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-25 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -83,6 +83,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Artt. 162 and 164 of the CCNL (2011 text, PDF pp. 182-184; art. 162 in the renewal of 29 March 2024, CNEL p. 61): carenza and sick pay. | corrected | The carenza was paid at 50% (a note of a web summary, '50% gg 1-3, 75% gg 4-21'): art. 164 c. 5 keeps the normal pay for the first three days.<br>The 100% to 180 days in the calendar year is confirmed. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The month served in part of the ferie and of the permits: Art. 181 c. 1, PDF p. 195, and the clause of the permits, PDF p. 153 (page images). | corrected | Art. 181 c. 1 counts as a whole month a fraction of more than 15 days 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 44 note 1 (PDF p. 34) and arts. 75 (p. 43), 80 (pp. 44-45) and 185 (p. 70) of the agreement of 29 March 2024, read on the images of the pages. | confirmed | No amount changes. The text gives two ways to count the levels below the destination: the one in use pays the apprentice more, and the other one is now declared. |
+| 2026-12-25 | claude-opus-5-6 (ai) | The 13th, the 14th and the paid permits in the periods without pay: arts. 115 and 190 (text of 2011, PDF pp. 153 and 202-203). | corrected | April 2026 without pay, level 4: 14th from 1,236.43 to 1,133.39, 13th from 1,271.43 to 1,165.48; a leave to the 15th costs the same, because fifteen days are not more than fifteen.<br>The permits do not change: the clause is for a year cut short by the start or the end of the employment. |
+| 2026-12-25 | gpt-6-sol (ai) | Arts. 115 and 190 (text of 2011, PDF pp. 153 and 202-203), on the text of the pages, without this file nor its answers. | flagged | Confirmed: eleven twelfths of the 13th and of the 14th for a month without pay, if the absence is one of the causes of the agreement.<br>Confirmed for the permits: twelve months, because the clause opens with the start and the end of the employment; the reader gives eleven as the other reading.<br>OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.<br>OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say. |
 
 ## Salary table
 
