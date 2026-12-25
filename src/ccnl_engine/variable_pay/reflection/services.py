@@ -4,15 +4,17 @@ Half of the diaria fissa of an operatore di vendita
 (:mod:`~ccnl_engine.variable_pay.travel.agreed.services`) and the average
 commissions of a worker paid by them
 (:mod:`~ccnl_engine.variable_pay.commission.rules`) are not in the pay chain of
-a month: each institute adds them on its own window.  The tredicesima of a CCNL may
-hold the average shift premiums of its year too
+a month: each institute adds them on its own window.  The normal pay of a CCNL may
+hold the average premiums of the regular shifts too
 (:mod:`~ccnl_engine.variable_pay.shift_premium.rules`).
 """
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.commission.rules import (
     extra_month_commission,
     leave_commission,
@@ -21,6 +23,8 @@ from ccnl_engine.variable_pay.commission.rules import (
 )
 from ccnl_engine.variable_pay.commission.window.rules import Window
 from ccnl_engine.variable_pay.shift_premium.rules import (
+    absence_shift_tfr,
+    monthly_shift_average,
     thirteenth_shift_average,
     with_shift_average,
 )
@@ -28,15 +32,20 @@ from ccnl_engine.variable_pay.travel.agreed import services as diaria
 
 if TYPE_CHECKING:
     from datetime import date
-    from decimal import Decimal
 
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.run.models import RunKind
 
-__all__ = ["absence_pay", "run_commission", "run_month_pay", "run_pay_share"]
+__all__ = [
+    "absence_pay",
+    "run_absence_tfr",
+    "run_commission",
+    "run_holiday_pay",
+    "run_month_pay",
+    "run_pay_share",
+]
 
 
 def run_month_pay(
@@ -77,10 +86,38 @@ def run_commission(ctx: RunContext, window: Window = Window.OTHER) -> Decimal:
     return monthly_commission(ctx.contract.ccnl, ctx.request, window)
 
 
+def _shift_average(ctx: RunContext) -> Decimal:
+    return monthly_shift_average(ctx.contract.ccnl, ctx.request)
+
+
+def run_absence_tfr(ctx: RunContext) -> Decimal:
+    """Return what the TFR base of the run holds of the variable pay of absences.
+
+    Returns:
+        The average shift premiums of the days away; zero on a run that is not
+        the regular one of the month.
+    """
+    if ctx.run_kind is not RunKind.REGULAR:
+        return Decimal(0)
+    competence = ctx.contract.tctx.competence
+    return absence_shift_tfr(ctx.contract.ccnl, ctx.request, competence)
+
+
+def run_holiday_pay(ctx: RunContext) -> Decimal:
+    """Return the monthly variable elements a holiday on a Sunday pays.
+
+    Returns:
+        The average commissions and the average shift premiums.
+    """
+    return run_commission(ctx) + _shift_average(ctx)
+
+
 def run_pay_share(ctx: RunContext, window: Window = Window.OTHER) -> Decimal:
     """Return the monthly variable elements an institute of the run pays.
 
     Returns:
-        The diaria share and the average commissions of ``window``.
+        The diaria share, the average commissions of ``window`` and the average
+        shift premiums.
     """
-    return diaria.run_pay_share(ctx) + run_commission(ctx, window)
+    commission = run_commission(ctx, window)
+    return diaria.run_pay_share(ctx) + commission + _shift_average(ctx)

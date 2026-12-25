@@ -70,6 +70,7 @@ from ccnl_engine.severance.revaluation.services import (
 from ccnl_engine.sickness.month.validators import (
     WITH_UNPAID_ABSENCE,
 )
+from ccnl_engine.variable_pay.reflection.services import run_absence_tfr
 from ccnl_engine.working_time.hourly.services import hourly_terms
 
 if TYPE_CHECKING:
@@ -161,6 +162,7 @@ def run_events(ctx: RunContext) -> RunEvents:
     totals = with_end_pay(ctx, events.totals, (settlement, ratei), (leave, ferie))
     for part in parts:
         totals = part.added_to(totals)
+    totals = replace(totals, tfr_base=totals.tfr_base + run_absence_tfr(ctx))
     return RunEvents(
         totals,
         events.items + tuple(item for part in parts for item in part.items),

@@ -1181,7 +1181,7 @@ def _shift_average(average: Decimal | None) -> PeriodInput:
             roles=frozenset(),
             weekly_shifts=10,
         ),
-        facts=PeriodFacts(thirteenth_shift_average=average),
+        facts=PeriodFacts(shift_premium_average=average),
     )
 
 
@@ -1597,11 +1597,11 @@ def sickness_cases[C](
         "PeriodFacts.agreed_diaria_days": (
             case(_diaria_days(Decimal(2)), _diaria_days(None)),
         ),
-        "PeriodFacts.thirteenth_shift_average": (
+        "PeriodFacts.shift_premium_average": (
             case(
                 _shift_average(Decimal("191.36")),
                 _shift_average(None),
-                "thirteenth_shift_average",
+                "shift_premium_average",
             ),
         ),
         "BoardTakenEvent.live_in_charged": tuple(

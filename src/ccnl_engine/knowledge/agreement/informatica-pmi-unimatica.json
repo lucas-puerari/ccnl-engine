@@ -683,12 +683,12 @@
         "date": "2026-12-25",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The ferie and the permits of the sick days past the comporto (arts. 68, 77 and 40, renewal of 2025 p. 7), the shift premiums in the thirteenth (arts. 114 and 115) and the readings the blind rechecks of the whole file left open.",
+        "scope": "The ferie and the permits of the sick days past the comporto (arts. 68, 77 and 40, renewal of 2025 p. 7), the shift premiums in the thirteenth and in the normal pay (arts. 114 and 115) and the readings the blind rechecks of the whole file left open.",
         "independence": "same_process",
         "checked": [
           "work_rules.sickness_rules",
           "work_rules.apprentice_sickness_rules",
-          "work_rules.thirteenth_shift_premiums",
+          "work_rules.regular_shift_premiums",
           "parameters.accrual_rule"
         ],
         "outcome": "corrected",
@@ -709,8 +709,8 @@
         "findings": [
           "The ferie of an operaio matured whole past the comporto; art. 68 counts the sickness 'nei limiti della conservazione del posto'. What is above the four weeks of the law now stops, 19.5 hours in twelve months.",
           "In the 90 days a certified disability adds, the permits and the ferie above the four weeks matured for every category; the renewal of 2025 stops the seniority of every institute. They now stop.",
-          "The premiums of the shifts not occasional were in no thirteenth. The caller now states their average of the year; without it the run of a worker known to be on shifts says what is missing.",
-          "Three readings are now written with their amounts: an impiegato who leaves in the probation has the twelfths of the thirteenth, the 90 days of the long absences are out of the quarter of a fixed term too, and the shift premiums count in the thirteenth and the ferie alone."
+          "The premiums of the shifts not occasional were in no thirteenth, sickness, injury, maternity, notice or holiday on a Sunday. The caller now states their average; without it the run of a worker known to be on shifts says what is missing.",
+          "Three readings are now written with their amounts: an impiegato who leaves in the probation has the twelfths of the thirteenth, the 90 days of the long absences are out of the quarter of a fixed term too, and the shift premiums count in every institute paid on the normal pay, not in the thirteenth and the ferie alone."
         ]
       }
     ]
@@ -3697,7 +3697,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "3d94d02734187160415122b8daf3c90996ba631c5462d85fbc8f970d7e2d21aa",
+    "source_hash": "64568601ff39220af3d3663ce77961cf349045c056a83c5c057de3294ebe2b8a",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6485,7 +6485,7 @@
           "verified_at": "2026-12-25T02:29:53Z",
           "review_id": "2026-12-25-ai-unimatica-open-rows"
         },
-        "note": "Held by the CCNL signed on 12 April 2006, art. 46, pp. 89-90 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 56, p. 102; no later signed text found changes it. | The premiums of the shifts not occasional count in the thirteenth and in the ferie too (art. 114, p. 174): thirteenth_shift_premiums."
+        "note": "Held by the CCNL signed on 12 April 2006, art. 46, pp. 89-90 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 56, p. 102; no later signed text found changes it. | The premiums of the shifts not occasional count in the thirteenth and in the institutes paid on the normal pay too (arts. 114 and 115, p. 174): regular_shift_premiums."
       }
     },
     "higher_duties": {
@@ -6554,7 +6554,7 @@
         }
       }
     },
-    "thirteenth_shift_premiums": {
+    "regular_shift_premiums": {
       "status": "verified",
       "location": {
         "source_document": {
@@ -6568,7 +6568,7 @@
         "section": "CCNL 12 aprile 2006, art. 103 - Incidenza maggiorazioni turni sugli istituti contrattuali",
         "quote": "Le maggiorazioni per lavori a turno, salvo i casi in cui le stesse siano state corrisposte per prestazioni occasionali, verranno computate sui vari istituti contrattuali come segue: - 13ma mensilità o gratifica natalizia: in base alla media maturata nell'anno"
       },
-      "transformation": "The thirteenth holds the average of the shift premiums the worker was paid in the year: PeriodFacts.thirteenth_shift_average, of which the run pays the twelfths. Eight night shifts of eight hours a month at level 5 with three increments are 191.36. In the ferie the premiums are those of the shifts the worker would have done: the caller states their hours as ShiftWorkEvent. The premium of the Sunday worked with a rest on another day is out ('non viene considerata agli effetti della retribuzione indiretta', art. 104). READING on the other institutes: the article lists where the premiums count, 'come segue', and the list has the thirteenth and the ferie alone; art. 104 names 'maggiorazioni per prestazioni non occasionali in turni di 8 ore consecutive' in the normale retribuzione, on which sickness, injury, maternity, the notice and a holiday on a Sunday are paid. The file follows the list; on the other reading those eight shifts are up to 191.36 more in a month of sickness, injury or notice, and 7.36 in a holiday on a Sunday.",
+      "transformation": "The normal pay holds the average of the premiums the worker was paid for the shifts that are not occasional: PeriodFacts.shift_premium_average, a month. Eight night shifts of eight hours a month at level 5 with three increments are 191.36. The thirteenth holds 'la media maturata nell'anno', of which the run pays the twelfths. In the ferie taken the premiums are those of the shifts the worker would have done: the caller states their hours as ShiftWorkEvent, and so in a permit or a holiday of the week. The premium of the Sunday worked with a rest on another day is out ('non viene considerata agli effetti della retribuzione indiretta', art. 104). READING on the other institutes, the one more favourable to the worker: art. 104 names 'maggiorazioni per prestazioni non occasionali in turni di 8 ore consecutive' in the normale retribuzione 'ai fini del presente CCNL', and art. 103 has the premiums count 'sui vari istituti contrattuali' and says how in two of them, not that they are the only ones. So the average is in the sickness ('normale retribuzione giornaliera di fatto', overtime alone left out, art. 70 of the print, p. 114), the injury ('retribuzione giornaliera normale di fatto', art. 71, p. 115), the maternity ('retribuzione intera', art. 53), the notice (arts. 74 and 82), a holiday on a Sunday (arts. 67 and 76) and the leave left at the end; and in the TFR of the days away (art. 2120 c. 3 c.c.). On the other reading, the list closed, those eight shifts are 191.36 less in a whole month of sickness or injury and in a month of notice, and 7.36 less in a holiday on a Sunday.",
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-6",
