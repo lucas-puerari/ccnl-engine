@@ -27,6 +27,12 @@ and with 4 November where the clause pays it so:
 - Logistica, 1/22: 30.00 / 22 = 1.36, one day.
 - Area Meccanica, operai, a sixth of 40 hours at 1/173: 30.00 x 6.6667 / 173 = 1.16
   a day, two days 2.31.
+
+The premium of regular work holds the element, and its TFR does not: eight hours of
+a holiday paid 155% at Confapi, 8 x 1.55 x 25.00 / 173 = 1.79; eight supplementary
+hours of Pulizia artigianato, whose premium is on the minimo alone, 8 x 30.00 / 173 =
+1.39.  Art. 26 counts those hours in the TFR: ours is that the element in them stays
+out, by the words of its own clause.
 """
 
 from __future__ import annotations
@@ -40,7 +46,12 @@ import pytest
 from ccnl_engine import EmployerProfile, Headcount, PayrollRun
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import NoticeIndemnityEvent
+from ccnl_engine.events import (
+    HolidayWorkEvent,
+    NoticeIndemnityEvent,
+    OvertimeEvent,
+    OvertimeKind,
+)
 from ccnl_engine.inputs import EmploymentPeriod
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 
@@ -51,15 +62,18 @@ pytestmark = pytest.mark.census(
     "metalmeccanico-confapi",
     "logistica-trasporto-confetra",
     "metalmeccanico-artigianato",
+    "pulizia-artigianato-confartigianato",
 )
 
 _CONFAPI = "metalmeccanico-confapi"
 _LOGISTICA = "logistica-trasporto-confetra"
 _MECCANICA = "metalmeccanico-artigianato"
+_PULIZIA = "pulizia-artigianato-confartigianato"
 _FUNDS = {
     _CONFAPI: {"ebm"},
     _LOGISTICA: {"ebna", "sanarti"},
     _MECCANICA: {"ebna", "sanarti"},
+    _PULIZIA: {"ebna", "sanarti"},
 }
 _END = date(2026, 3, 31)
 _ENDED = EmploymentPeriod(
@@ -115,6 +129,44 @@ def test_the_indemnities_of_the_end_leave_it_out_of_the_tfr(
 def _tfr_base(result: PeriodResult) -> Decimal:
     (found,) = (d for d in result.decisions if d.reason_code == "accrued")
     return Decimal(found.inputs["base"])
+
+
+_HOLIDAY = HolidayWorkEvent(date(2026, 6, 2), hours=Decimal(8), regular=True)
+_SUPPLEMENTARY = OvertimeEvent(
+    date(2026, 6, 9), Decimal(8), kind=OvertimeKind.SUPPLEMENTARY
+)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "omitted", "event", "more"),
+    [
+        (_CONFAPI, "ebm", _HOLIDAY, "26.79"),
+        (_PULIZIA, "ebna", _SUPPLEMENTARY, "31.39"),
+    ],
+    ids=["confapi-holiday", "pulizia-supplementary"],
+)
+def test_the_premium_leaves_it_out_of_the_tfr(
+    ccnl_id: str, omitted: str, event: HolidayWorkEvent | OvertimeEvent, more: str
+) -> None:
+    """The month and the hours more, a cent off; none of it in the TFR base."""
+
+    def june(funds: set[str]) -> PeriodResult:
+        return commercio_run(
+            event,
+            month=6,
+            ccnl_id=ccnl_id,
+            level_code="5" if ccnl_id == _PULIZIA else "4",
+            category=WorkerCategory.OPERAIO,
+            employer=EmployerProfile(
+                headcount=Headcount(20), contractual_funds=frozenset(funds)
+            ),
+        )
+
+    outside, inside = june(_FUNDS[ccnl_id] - {omitted}), june(_FUNDS[ccnl_id])
+    added = outside.period_gross - inside.period_gross
+
+    assert abs(added - Decimal(more)) <= Decimal("0.01")
+    assert abs(_tfr_base(outside) - _tfr_base(inside)) <= Decimal("0.01")
 
 
 @pytest.mark.parametrize(
