@@ -31,7 +31,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/acconciatura-estetica-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "e59322d2933c3d7ff0f41b3c9ec56366670544773c9e763eac38f43f44895cea",
+      "source_hash": "795f3192630e7c270fa7b0960ca24a00b870cb4947e9dc248089eecfc82b412f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/acconciatura-estetica-confartigianato.json.gz"

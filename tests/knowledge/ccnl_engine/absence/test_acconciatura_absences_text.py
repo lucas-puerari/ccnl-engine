@@ -108,7 +108,7 @@ def test_two_months_at_thirty_per_cent(
 
 
 def test_the_two_months_have_no_effect_on_the_rest() -> None:
-    """No TFR, no twelfth of the thirteenth nor of the leave in August."""
+    """No TFR nor leave in August; the thirteenth stays at the seven months to July."""
     leave = GenderViolenceLeaveEvent(
         days=_working_days(date(2026, 8, 3), date(2026, 8, 31)),
         days_taken_before=_NINETY,
@@ -117,6 +117,7 @@ def test_the_two_months_have_no_effect_on_the_rest() -> None:
 
     assert amounts(result, "tfr") == [Decimal(0)]
     assert {b.accrued for b in result.leave_balances} == {Decimal(0)}
+    assert [m.months for m in result.extra_months] == [Decimal(7)]
 
 
 def test_the_month_of_the_ninetieth_day() -> None:
