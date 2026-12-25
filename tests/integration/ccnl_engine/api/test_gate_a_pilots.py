@@ -82,6 +82,8 @@ _FUNDS_PAID: Final = frozenset({
     "fontur",
     "ebna",
     "sanarti",
+    "enfea_salute",
+    "bilateralita_confapi",
     "asim",
     "onbsi",
 })
@@ -150,6 +152,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "metalmeccanico-federmeccanica": frozenset(),
     "studi-professionali-confprofessioni": frozenset(),
     "pulizia-artigianato-confartigianato": frozenset(),
+    "informatica-pmi-unimatica": frozenset(),
     "multiservizi-cooperative-confapi": frozenset(),
     "commercio-confcommercio": frozenset(),
     "cooperative-sociali": frozenset(),
@@ -190,6 +193,7 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
 #: Pilots whose middle level drops under Milan's threshold once the renewal
 #: increment is taxed at 5% and leaves the IRPEF base.
 _UNDER_MILAN_THRESHOLD_TAXED: Final = frozenset({
+    "informatica-pmi-unimatica",
     "terziario-confesercenti",
     "commercio-confcommercio",
     "logistica-trasporto-confetra",

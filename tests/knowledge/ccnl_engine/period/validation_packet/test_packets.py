@@ -5,11 +5,11 @@ Pubblici esercizi, the ANCE operai, the Cooperative sociali and the
 two Logistica Confetra), the Autoscuole, the Metalmeccanica Confapi, the
 Terme, the Studi professionali, the Industria turistica, the Pulizia
 artigianato, the Multiservizi of the cooperatives, the Terziario
-Confesercenti and the three of domestic work, has a packet for each scenario
-of the minimum set of the validation review, ready to hand to a payroll
-provider.  Until a provider computes them they are ``engine_provisional``:
-valid, covering nothing, and pinned to what the engine computes today.  A
-packet a provider has computed covers the totals it matched.
+Confesercenti, the Informatica Unimatica and the three of domestic work, has a
+packet for each scenario of the minimum set of the validation review, ready to
+hand to a payroll provider.  Until a provider computes them they are
+``engine_provisional``: valid, covering nothing, and pinned to what the engine
+computes today.  A packet a provider has computed covers the totals it matched.
 """
 
 from __future__ import annotations
@@ -63,6 +63,7 @@ _PILOTS = (
     "pulizia-artigianato-confartigianato",
     "multiservizi-cooperative-confapi",
     "terziario-confesercenti",
+    "informatica-pmi-unimatica",
     "lavoro-domestico-convivente",
     "lavoro-domestico-convivente-orario-ridotto",
     "lavoro-domestico-non-convivente",
@@ -104,6 +105,7 @@ _PROVIDED = {
     "industria-turistica-federturismo_ordinary_month": tuple(READER_OF),
     "industria-turistica-federturismo_ordinary_month_imprese_viaggi": tuple(READER_OF),
     "pulizia-artigianato-confartigianato_ordinary_month": tuple(READER_OF),
+    "informatica-pmi-unimatica_ordinary_month": tuple(READER_OF),
     "turismo-federalberghi-alberghi-minori_ordinary_month": tuple(READER_OF),
     "multiservizi-cooperative-confapi_ordinary_month": tuple(READER_OF),
     "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
