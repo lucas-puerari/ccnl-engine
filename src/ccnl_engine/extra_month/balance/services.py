@@ -119,7 +119,7 @@ def month_window(
         accrue nothing: the state's, the run's and, in a year plan, those
         the plan states on its other runs.
     """
-    request = ctx.request
+    request, ccnl, events = ctx.request, ctx.contract.ccnl, ctx.request.events
     payment_year = (
         month_end.year if month_end.month <= extra.payment_month else month_end.year + 1
     )
@@ -133,16 +133,15 @@ def month_window(
     def days(stated: tuple[date, ...], run: frozenset[date]) -> frozenset[date]:
         return frozenset(d for d in {*stated, *run} if window.start <= d <= month_end)
 
-    plan = request.plan_accrual_days
+    plan, none = request.plan_accrual_days, frozenset[date]()
     non_accruing = days(
         () if before is None else before.non_accruing_days,
-        run_non_accruing_days(request, ctx.contract.ccnl)
-        | (plan.non_accruing if plan else frozenset()),
+        run_non_accruing_days(request, ccnl) | (plan.non_accruing if plan else none),
     )
     own = days(before.kind_non_accruing_days if before else (), _own(ctx, extra))
     unknown = days(
         () if before is None else before.unknown_days,
-        unknown_accrual_days(request.events) | (plan.unknown if plan else frozenset()),
+        unknown_accrual_days(events, ccnl, request) | (plan.unknown if plan else none),
     )
     # An imported window states its ratei up to its day, not the absences
     # behind them: it keeps them, and adds only what the months after it
@@ -156,7 +155,7 @@ def month_window(
             payment_year,
             EmploymentPeriod(first, month_end),
             non_accruing_days=non_accruing | own,
-            rule=month_accrual_rule(ctx.contract.ccnl, ctx.worker_category),
+            rule=month_accrual_rule(ccnl, ctx.worker_category),
             unknown_days=unknown,
             pattern=request.work_pattern,
         ).accrued

@@ -227,8 +227,8 @@ class LeaveRules(BaseModel):
             )
             raise ValueError(msg)
         deadline = self.permit_deadline
-        if deadline is not None and not set(deadline.buckets) <= set(buckets):
-            msg = f"permit_deadline names buckets without permits: {deadline.buckets}"
+        if deadline is not None and not deadline.every_bucket <= set(buckets):
+            msg = f"permit_deadline: no permits of {sorted(deadline.every_bucket)}"
             raise ValueError(msg)
         bank = self.banked_overtime
         if bank is not None and bank.year_end is None and bank.bucket not in buckets:

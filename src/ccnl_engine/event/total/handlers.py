@@ -38,6 +38,7 @@ from ccnl_engine.event.facade import (
     PieceworkEvent,
     PollingDutyEvent,
     PresenceWorkEvent,
+    SeparateWorkEvent,
     ShiftWorkEvent,
     SickLeaveEvent,
     SicknessEpisode,
@@ -59,10 +60,7 @@ if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.decision.models import (
-        CalculationDecision,
-        CalculationIssue,
-    )
+    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
     from ccnl_engine.event.facade import WorkEvent
     from ccnl_engine.event.handlers import EventEffect
     from ccnl_engine.leave.balance.models import LeaveAccount
@@ -76,6 +74,7 @@ if TYPE_CHECKING:
 EVENT_FEATURES: dict[type, str] = {
     OvertimeEvent: "overtime",
     CallBackEvent: "overtime",
+    SeparateWorkEvent: "overtime",
     NightShiftEvent: "night_work",
     HolidayWorkEvent: "holiday_work",
     ShiftWorkEvent: "shift_work",
@@ -133,16 +132,13 @@ def _has_effect(effect: EventEffect) -> bool:
 class _EventTotals:
     """Aggregated INPS/TFR/IRPEF bases, decisions and issues of the events.
 
-    ``executed_features`` are the catalog features of the events whose
-    handler had an effect (see :func:`_has_effect`).  ``separate_irpef_base``
-    is the part of ``irpef_base`` withheld apart (art. 23 c. 2 lett. b) DPR
-    600/1973); ``apart_inps_base`` the part of ``inps_base`` taxed apart (art.
-    17 TUIR), ``apart_arrears`` its arrears.  ``leave`` is the account after it
-    (:func:`~ccnl_engine.leave.services.run_leave`), ``None`` unchanged.
+    ``executed_features`` are the features of the events whose handler had an
+    effect.  ``separate_irpef_base`` is the part of ``irpef_base`` withheld
+    apart; ``apart_inps_base`` the part of ``inps_base`` taxed apart (art. 17
+    TUIR), ``apart_arrears`` its arrears.  ``leave`` is the leave account after.
     ``paid_sick_gap`` is the deduction of the paid sick days less their pay;
-    ``insurer_ratei`` the insurer's part for the extra months, ``insurer_ferie``
-    for the ferie.  ``renewal_taxed`` are the renewal increments taxed at 5%
-    (L. 199/2025 art. 1 c. 7), ``renewal`` the decision on the minimo.
+    ``insurer_ratei`` and ``insurer_ferie`` the insurer's part for those pays.
+    ``renewal_taxed`` are the increments taxed at 5%, ``renewal`` the decision.
     """
 
     inps_base: Decimal
@@ -153,6 +149,7 @@ class _EventTotals:
     fringe_irpef: Decimal
     substitute_base: Decimal
     work_time_cap_used: Decimal = _ZERO
+    figurative_pay: Decimal = _ZERO
     separate_irpef_base: Decimal = _ZERO
     apart_inps_base: Decimal = _ZERO
     apart_arrears: tuple[ApartArrears, ...] = ()
@@ -185,6 +182,7 @@ class _EventAccumulator:
     inps: Decimal = _ZERO
     tfr: Decimal = _ZERO
     irpef: Decimal = _ZERO
+    figurative_pay: Decimal = _ZERO
     separate_irpef: Decimal = _ZERO
     apart_inps: Decimal = _ZERO
     apart_arrears: tuple[ApartArrears, ...] = ()
@@ -223,6 +221,7 @@ class _EventAccumulator:
         self.tfr += result.tfr_delta
         self.work_tfr += result.work_tfr
         self.irpef += result.irpef_delta
+        self.figurative_pay += result.figurative_pay
         self.separate_irpef += result.separate_irpef_delta
         self.apart_inps += result.apart_inps_delta
         self.apart_arrears += result.apart_arrears
@@ -278,6 +277,7 @@ class _EventAccumulator:
             inps_base=self.inps,
             tfr_base=self.tfr,
             irpef_base=self.irpef,
+            figurative_pay=self.figurative_pay,
             fringe_value=self.fringe_value,
             fringe_inps=self.fringe_inps,
             fringe_irpef=self.fringe_irpef,

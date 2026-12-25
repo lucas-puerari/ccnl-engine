@@ -108,6 +108,7 @@ from ccnl_engine.working_time.inputs import (
     OvertimeKind,
     ShiftKind,
 )
+from ccnl_engine.working_time.separate.inputs import SeparateWorkKind, SeparateWorkTime
 from ccnl_engine.working_time.standby.inputs import StandbyKind
 from ccnl_engine.working_time.supplement.employer.inputs import (
     RateUnit,
@@ -208,6 +209,8 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             SenioritySource,
             SeriousIllnessKind,
             SharedWeeklyHours,
+            SeparateWorkKind,
+            SeparateWorkTime,
             ShiftKind,
             ShortfallDeferralRequest,
             StandbyKind,

@@ -6,11 +6,12 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.public.rules import public_payer
 from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.absence.insured.weather.services import weather_terms
 from ccnl_engine.compensation.hourly.absence.rules import absence_terms, contract_week
 from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
-from ccnl_engine.employment.full_time.rules import part_time_ratio
+from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
 from ccnl_engine.sickness.services import sickness_terms
@@ -25,6 +26,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.parental.hourly.models import (
         ParentalHourlyClause,
     )
+    from ccnl_engine.absence.insured.public.rules import PublicPayer
     from ccnl_engine.absence.insured.weather.services import WeatherTerms
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.types import TaxSector
@@ -91,6 +93,7 @@ class InsuredTerms:
         weather: What a weather stop is paid with, ``None`` without the clause.
         injury_by_category: Whether the CCNL pays an injury by category.
         sector: INPS sector the run reads for the employer.
+        public: A public administration, which pays the leaves itself.
     """
 
     employed: tuple[date, date] | None
@@ -123,6 +126,7 @@ class InsuredTerms:
     weather: WeatherTerms | None = None
     injury_by_category: bool = False
     sector: TaxSector | None = None
+    public: PublicPayer | None = None
 
     @property
     def inps_advanced(self) -> bool:
@@ -279,8 +283,9 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         category=sick.category,
         injury_by_category=_injury_by_category(work),
         sector=ccnl.meta.tax_sector,
+        public=public_payer(ctx),
         monthly_payments=sick.monthly_payments,
-        vertical=ctx.request.work_pattern is not None,
+        vertical=is_vertical(ctx.request.work_pattern, ctx.request.full_time_week_days),
         employer=ctx.request.employer,
         paid_by_the_hour=sick.paid_by_the_hour,
         absence=absence_terms(ctx),

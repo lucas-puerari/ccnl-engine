@@ -33,6 +33,11 @@ class ExtraMonthAccrualRule(BaseModel):
             to Saturday instead of calendar days (CCNL Cooperative sociali
             art. 79: "superiore ai 15 giorni lavorativi", the week counted
             on six days by art. 60).
+        unpaid_periods_deducted: The days of an absence without pay accrue
+            nothing, whatever the caller says of the accrual (Turismo art.
+            160 c. 3: "saranno detratti i ratei relativi ai periodi di
+            assenza dal lavoro non retribuiti"); under ``working_days_26``
+            each takes a twenty-sixth off the month.
         provenance: Source of the clause; ``missing`` is not allowed, a
             rule without a source is left out of the data instead.
         valid_from: First day the clause applies, when a renewal changed
@@ -54,6 +59,7 @@ class ExtraMonthAccrualRule(BaseModel):
     min_days: int | None = None
     comparison: AccrualComparison
     working_days: bool = False
+    unpaid_periods_deducted: bool = False
     provenance: RuleProvenance
     valid_from: date | None = None
     previous: ExtraMonthAccrualRule | None = None

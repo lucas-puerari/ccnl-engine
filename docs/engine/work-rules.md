@@ -478,7 +478,13 @@ or `cumulated`: the fractions of the year summed). Under `twenty_sixths` a
 month fraction credits the share of a twelfth its working days served make,
 counted Monday to Saturday over 26 (Turismo art. 225). The days served are
 those of the employment in the month, less the days of the absences with
-`suspends_accrual`. The permit hours of a part-time worker are
+`suspends_accrual`. Where a CCNL leaves the absences without pay out of the
+permits, the bucket says how, whatever `suspends_accrual` states:
+`unpaid_days_unserved` takes every day without any pay out of the days served,
+or a twenty-sixth off the month under that rule (FIPE art. 114, Turismo art.
+111), `absences_by_day` takes their share of the
+working days off the twelfth (Terme art. 18), the days of a parental leave too
+with `parental_by_day` (Logistica art. 9). The permit hours of a part-time worker are
 proportional to the weekly hours; a ramp applies the share in force on the
 last day of the month. What the request cannot tell is not guessed
 silently: a month fraction under a bucket whose rule the text leaves open

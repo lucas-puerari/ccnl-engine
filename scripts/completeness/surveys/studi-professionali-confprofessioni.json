@@ -104,6 +104,17 @@
       ]
     },
     {
+      "id": "annual_leave",
+      "variant": "unpaid_absence",
+      "clause": "Articolo 91",
+      "requirement_ids": [
+        "annual_leave_unpaid_absence"
+      ],
+      "text": 0,
+      "page": 47,
+      "quote": "i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione"
+    },
+    {
       "id": "apprenticeship",
       "variant": "absence_extension",
       "clause": "Articolo 28",
@@ -1070,6 +1081,17 @@
       "requirement_ids": [
         "thirteenth_month_part_time"
       ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Articolo 142",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
+      ],
+      "text": 0,
+      "page": 74,
+      "quote": "saranno detratti i ratei relativi ai"
     },
     {
       "id": "transfer_allowance",

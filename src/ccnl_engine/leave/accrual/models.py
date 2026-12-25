@@ -81,6 +81,10 @@ class AccrualFacts:
         employment: Days of the employment alone, the absences left in;
             ``None`` for :attr:`service`.
         unpaid_share: Share of the working days of the month without pay.
+        parental_share: The same share, the days of a parental leave among
+            the absences.
+        paid: Days of the employment less every day without any pay; ``None``
+            for :attr:`service`.
         hours_ratio: Part-time ratio of the month the days accrued keep,
             ``None`` under a CCNL that does not pay them at it.
     """
@@ -106,6 +110,8 @@ class AccrualFacts:
     festivities: int = 0
     employment: MonthService | None = None
     unpaid_share: Decimal = Decimal(0)
+    parental_share: Decimal = Decimal(0)
+    paid: MonthService | None = None
     hours_ratio: Decimal | None = None
 
     @property

@@ -18,13 +18,51 @@ if TYPE_CHECKING:
 
     from ccnl_engine.events import WorkEvent
 
-__all__ = ["absence_cases"]
+__all__ = ["absence_cases", "child_sickness_cases"]
 
 
 def _day_off(no_pay_due: bool | None) -> AbsenceEvent:
     return AbsenceEvent(
         date(2026, 1, 12), Decimal(8), Decimal("11.86"), no_pay_due=no_pay_due
     )
+
+
+def _sick_child(born: date | None, paid_before: int | None) -> AbsenceEvent:
+    return AbsenceEvent(
+        date(2026, 1, 12),
+        Decimal(36),
+        end_date=date(2026, 1, 16),
+        no_pay_due=False,
+        suspends_accrual=False,
+        reason="child_sickness",
+        child_born_on=born,
+        child_paid_days_before=paid_before,
+    )
+
+
+def child_sickness_cases[C](
+    pair: Callable[[WorkEvent, WorkEvent, str], C],
+) -> Mapping[str, tuple[C, ...]]:
+    """Return the cases of the sickness of a public employee's child.
+
+    Returns:
+        The cases keyed ``Type.field``, built with ``pair``: within the thirty
+        days of the year and past them.
+    """
+    born = date(2025, 6, 1)
+    return {
+        "AbsenceEvent.child_born_on": (
+            pair(_sick_child(born, 0), _sick_child(None, 0), "child_born_on"),
+        ),
+        "AbsenceEvent.child_paid_days_before": tuple(
+            pair(
+                _sick_child(born, before),
+                _sick_child(born, None),
+                "child_paid_days_before",
+            )
+            for before in (0, 30)
+        ),
+    }
 
 
 def absence_cases[C](

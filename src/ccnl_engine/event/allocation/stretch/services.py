@@ -143,7 +143,7 @@ def changed_room(
             for n, (first, chain) in enumerate(chains.stretches)
         )
         quotas = tuple(
-            StretchQuota(first, day_quota(side.insured.pay, side.hourly))
+            StretchQuota(first, day_quota(side.insured.pay))
             for first, side in sides
             if side.insured.pay
         )

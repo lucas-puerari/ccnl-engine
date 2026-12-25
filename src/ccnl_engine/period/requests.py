@@ -85,7 +85,7 @@ class PeriodCalculationRequest:
         opening_state: State entering this period, with the history of the
             employment: :meth:`PeriodState.zero` only for the first run of an
             employment whose start is stated, ``close_tax_year`` for the first
-            of a later tax year; else a ``missing_fact opening_state`` issue.
+            of a later tax year; else a ``missing_fact opening_state``.
         employer: The employer: headcount for INPS rates, activity for regimes.
         contribution_history: Pension history of the IVS massimale; ``None``
             unknown, a ``missing_fact`` blocker when the base crosses it.
@@ -116,7 +116,7 @@ class PeriodCalculationRequest:
             unknown, a ``missing_fact`` blocker when the level pays on seniority.
         roles: Role codes of allowances and former-worker pay; ``None`` unknown.
         fund_opt_ins: Funds whose optional worker share the worker pays, or
-            it joins; ``funds_joined_before``, ``paid_into_fund_before``: Employment.
+            it joins; ``Employment`` documents the other ``funds_*`` fields.
         presence_days: Days present at work in the month, ``site_presence_days``
             those at the work site; ``None`` means the count is missing, not zero.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
@@ -207,6 +207,7 @@ class PeriodCalculationRequest:
     roles: frozenset[str] | None = None
     fund_opt_ins: frozenset[str] | None = None
     funds_joined_before: frozenset[str] | None = None
+    funds_paid_this_year: frozenset[str] | None = None
     paid_into_fund_before: bool | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
