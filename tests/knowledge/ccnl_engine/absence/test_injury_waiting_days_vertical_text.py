@@ -126,8 +126,10 @@ _CASES = {
 _DAYS = {"monday": 8, "tuesday": 9, "wednesday": 10}
 
 
-def _injured(work: _Work, first: date, last: date) -> dict[str, Decimal]:
-    """Run the month of the injury.
+def _injured(
+    work: _Work, first: date, last: date, month: int | None = None
+) -> dict[str, Decimal]:
+    """Run the month of the injury, or the ``month`` stated.
 
     Returns:
         The amount of each item of the injury by its kind.
@@ -135,7 +137,7 @@ def _injured(work: _Work, first: date, last: date) -> dict[str, Decimal]:
     hours = sum(work.pattern.weekday_hours or (), Decimal(0))
     result = run(
         "regular",
-        first.month,
+        month or first.month,
         hired=_HIRED,
         ccnl=work.ccnl,
         period=work.period,
@@ -188,6 +190,21 @@ def test_the_indemnified_days_keep_their_deduction() -> None:
         "abs": Decimal("127.08"),
         "inail": Decimal("119.53"),
         "intg": Decimal("7.55"),
+    }
+
+
+def test_a_whole_month_away_after_an_injury_on_its_eve() -> None:
+    """Hurt on Tuesday 30 June, away to 31 July: 24 of the 26 days of July.
+
+    Wednesday 1 July is paid 60%, Thursday and Friday stay in the pay: 1,101.36
+    less 2 x 42.36 is 1,016.64, and 16.94 are lost.
+    """
+    items = _injured(_CASES[_FIPE][0], date(2026, 6, 30), date(2026, 7, 31), 7)
+    assert items == {
+        "abs": Decimal("1016.64"),
+        "crnz": Decimal("25.42"),
+        "inail": Decimal("836.69"),
+        "intg": Decimal("137.59"),
     }
 
 
