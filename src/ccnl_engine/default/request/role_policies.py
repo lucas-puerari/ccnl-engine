@@ -1,4 +1,4 @@
-"""Default policies for worker roles, former-worker holidays and garnishments."""
+"""Defaults of roles, promotions, former-worker holidays and garnishments."""
 
 from __future__ import annotations
 
@@ -40,6 +40,9 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown whether the worker stands in for one absent who keeps the job: "
         "the time counts towards the level, and the non-blocking "
         "higher_duties_passage_reached notice asks for the fact",
+    ),
+    "SeniorityPromotion.earlier": absence_is_fact(
+        "no promotion before the last one, or an increment matured between them"
     ),
     "SicknessEpisode.thermal_cure": absence_is_fact("an illness, not a cure"),
     "PersonalWithholding.damage": absence_is_fact("no damage the CCNL measures"),

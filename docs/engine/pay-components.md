@@ -207,7 +207,10 @@ promotion; from the next increment every increment takes the amount of the
 new level. The promotion is `SeniorityFact.promotion`, a
 `SeniorityPromotion(effective_on, from_level)`: a `CompetenceYearPlan`
 records it from an `EmploymentChange` of level; state it for a promotion
-before the plan. Federmeccanica art. 6, Confapi art. 41 and Studi art. 134
+before the plan. Two promotions with no increment between them keep the amount
+of the first level: the plan records the chain, and `SeniorityPromotion.earlier`
+states it. Multiservizi art. 22 keeps each increment at the level and at the pay
+table of the month it matured in. Federmeccanica art. 6, Confapi art. 41 and Studi art. 134
 reprice at once, as a CCNL without the clause does.
 
 A worker put on the duties of a higher level for some days goes back to the
@@ -218,6 +221,11 @@ date. During the stretch the rule of the CCNL on a promotion applies. A
 promotion for good followed, in the same plan, by a return for good to the old
 level is read the same way: state the amount kept, if any, in
 `SeniorityFact.earned`.
+A plan holds one year: when the worker is at the higher level on 1 January, state
+the first day of those duties as `SeniorityFact.promotion`, or the return in the
+new year keeps the amounts of the higher level. The non-blocking
+`seniority_kept_from_higher_level` notice names it whenever a worker with
+increments is paid at the amounts of a higher level left.
 
 Every run records a `seniority` decision with one of four reasons:
 
