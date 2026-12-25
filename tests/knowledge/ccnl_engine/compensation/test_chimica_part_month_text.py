@@ -21,7 +21,7 @@ dall'art. 15 punto 5) e quindi per gli stessi non è previsto l'EDR".  The minim
 of category D from July 2027 is 2,098.03 (renewal
 of 15 April 2025, PDF p. 48) and the EDR of D1 is 26.00.  The Fibre and the
 Abrasivi have the minimi of their own tables (Federchimica, July 2026, pp. 1-2):
-E 1,830.87 and 1,735.79, D 1,998.03 and 1,828.44; none was found for July 2027.
+E 1,830.87 and 1,735.79, D 1,998.03 and 1,828.44; none is published for July 2027.
 """
 
 from __future__ import annotations
@@ -40,7 +40,6 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.events import AbsenceEvent
 from ccnl_engine.inputs import (
     Apprentice,
@@ -256,15 +255,26 @@ def test_the_apprentices_of_a_sector_have_its_minimo(
     assert result.period_gross == Decimal(minimo)
 
 
-@pytest.mark.parametrize("sector", ["fibre", "abrasivi"])
-def test_the_apprentices_of_a_sector_stop_in_july_2027(sector: str) -> None:
-    """June 2027 is paid, July has no table."""
+@pytest.mark.parametrize(
+    ("sector", "minimo"),
+    [("fibre", "1998.03"), ("abrasivi", "1828.44")],
+    ids=["fibre", "abrasivi"],
+)
+def test_the_apprentices_of_a_sector_wait_for_july_2027(
+    sector: str, minimo: str
+) -> None:
+    """The minimo of D of July 2026, paid in June 2027 and not payable in July."""
     contract = Apprentice(months_elapsed=30, programme_months=36)
-    paid = _on_the_run(2027, 6, sector, contract_type=contract, roles=frozenset())
+    june, july = (
+        _on_the_run(2027, n, sector, contract_type=contract, roles=frozenset())
+        for n in (6, 7)
+    )
 
-    assert paid.period_gross > 0
-    with pytest.raises(MissingRuleError):
-        _on_the_run(2027, 7, sector, contract_type=contract, roles=frozenset())
+    assert june.period_gross == july.period_gross == Decimal(minimo)
+    assert [
+        [b.detail for b in r.blockers if b.code == "open_limitation"]
+        for r in (june, july)
+    ] == [[], [f"{CCNL}/sector_tables_july_2027"]]
 
 
 def test_an_end_and_an_absence_of_the_same_days_pay_the_same() -> None:

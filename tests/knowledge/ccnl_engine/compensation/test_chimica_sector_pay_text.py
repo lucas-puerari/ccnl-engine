@@ -32,7 +32,6 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -163,7 +162,13 @@ def test_the_ear_of_the_sector(level: str, sector: str | None, ear: list[int]) -
     assert [i.amount for i in items if i.item_id.startswith("allowance_EAR")] == ear
 
 
-def _in_2027(number: int, level: str, sector: str, contract: Permanent) -> PeriodResult:
+def _awaited(result: PeriodResult) -> list[str]:
+    return [b.detail for b in result.blockers if b.code == "open_limitation"]
+
+
+def _in_2027(
+    number: int, level: str, sector: str | None, contract: Permanent
+) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2027, number),
@@ -193,8 +198,16 @@ def _in_2027(number: int, level: str, sector: str, contract: Permanent) -> Perio
     ],
     ids=["abrasivi", "fibre", "lub-d", "lub-f"],
 )
-def test_no_run_is_paid_on_minimi_not_published(level: str, sector: str) -> None:
-    """June 2027 runs; July 2027, when the minimi rise and the EDR starts, stops."""
-    assert _in_2027(6, level, sector, Permanent()).period_gross > 0
-    with pytest.raises(MissingRuleError, match="no base_salary value"):
-        _in_2027(7, level, sector, Permanent())
+def test_no_run_is_payable_on_minimi_not_published(level: str, sector: str) -> None:
+    """The minimi rise and the EDR starts in July 2027: June is paid, July is not."""
+    june, july = (_in_2027(n, level, sector, Permanent()) for n in (6, 7))
+
+    assert _awaited(june) == []
+    assert _awaited(july) == [f"{CCNL}/sector_tables_july_2027"]
+    assert not july.is_payable
+    assert not [i for i in july.pay_items if "EDR" in i.item_id]
+
+
+def test_the_chemical_sector_does_not_wait_for_them() -> None:
+    """D1, July 2027: 2,480.26 and 26.00 of EDR, no table missing."""
+    assert _awaited(_in_2027(7, "D1", None, Permanent())) == []
