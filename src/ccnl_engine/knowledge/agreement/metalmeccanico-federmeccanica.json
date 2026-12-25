@@ -4558,7 +4558,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "e17d394227914ef2253946e5fb4fc93f7f3c6c18993e36373287b6cdbda1e5ff",
+    "source_hash": "7b532c23c37c0af5f520a164d13af5769526d9bc2fd0a8c7d632f3e82c851958",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -10920,7 +10920,7 @@
         "scope": "The conditions of the yearly welfare, on the page images of the signed text (pp. 142-143).",
         "independence": "same_process",
         "checked": [
-          "parameters.health_funds[*]"
+          "parameters.health_funds[flexible_benefits]"
         ],
         "outcome": "corrected",
         "sources": [
@@ -10945,7 +10945,7 @@
         "scope": "The words of the welfare article alone, as text, on thirteen cases, without the data nor our reasoning.",
         "independence": "separate_model",
         "checked": [
-          "parameters.health_funds[*]"
+          "parameters.health_funds[flexible_benefits]"
         ],
         "rechecks": [
           "2026-12-25-ai-metalmeccanico-federmeccanica-welfare-conditions"

@@ -68,10 +68,12 @@ def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
     charged = fund.charged_on(day)
     if charged is None:
         return None
+    paid = ctx.request.funds_paid_this_year or frozenset()
+    given = fund.late_entry_whole and fund.code in paid
     parts = fund.yearly_parts
-    share = Decimal(1) / parts if charged else Decimal(0)
+    share = Decimal(1) / parts if charged and not given else Decimal(0)
     period = ctx.request.employment_period
-    if period is None:
+    if period is None or given:
         return share
     start, end = period.started_on, period.ended_on
     if not fund.enrolment_twelfths:
@@ -92,13 +94,10 @@ def _staff_share(
     """Return the ``share`` of a fund charged whole, after a hiring in the year.
 
     Returns:
-        One in the month a ``late_entry_whole`` fund first owes; zero for one
-        already paid this year and for who a ``prior_year_staff`` fund leaves out.
+        One in the month a ``late_entry_whole`` fund first owes; zero for who a
+        ``prior_year_staff`` fund leaves out.
     """
     day = ctx.contract.tctx.competence
-    paid = ctx.request.funds_paid_this_year or frozenset()
-    if fund.late_entry_whole and fund.code in paid:
-        return Decimal(0)
     if _enters_late(fund, period, day):
         return Decimal(1)
     if fund.prior_year_staff and period.started_on.year == day.year:

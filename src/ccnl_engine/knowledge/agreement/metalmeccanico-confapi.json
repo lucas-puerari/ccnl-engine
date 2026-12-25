@@ -4834,7 +4834,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "3e76a34259ca8d42e2e48084091982d0f1ce773349e71a8f721289abe3b63c12",
+    "source_hash": "c22c0227fc858a4c07aa0576876bb27b44f1ec099f3c755a7cc7bb331f1b64f9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11276,7 +11276,7 @@
         "scope": "The conditions of the yearly welfare in art. 52, on the texts of 2017 and 2026.",
         "independence": "same_process",
         "checked": [
-          "parameters.health_funds[*]"
+          "parameters.health_funds[flexible_benefits]"
         ],
         "outcome": "corrected",
         "sources": [
@@ -11300,7 +11300,7 @@
         "scope": "The words of the welfare article alone, as text, on thirteen cases, without the data nor our reasoning.",
         "independence": "separate_model",
         "checked": [
-          "parameters.health_funds[*]"
+          "parameters.health_funds[flexible_benefits]"
         ],
         "rechecks": [
           "2026-12-25-ai-metalmeccanico-confapi-welfare-conditions"

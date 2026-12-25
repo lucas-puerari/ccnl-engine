@@ -450,8 +450,7 @@ def test_a_bucket_without_a_basis_leaves_the_other_paid(
     left = "11.67 days" if bucket == "ferie" else "10.67 hours"
     assert issue.message == (
         f"{bucket}: {left} left, and the CCNL read gives no basis to value them: "
-        "they are left out and not paid; pay them outside the engine. Any other "
-        "bucket is settled"
+        "they are left out and not paid; pay them outside the engine"
     )
 
 
@@ -495,8 +494,7 @@ def test_the_excess_left_out_is_named() -> None:
     assert issue.message == (
         "ferie: 2.00 days taken beyond the accrual, and no clause read lets the "
         "employer withhold them: they are left out, neither withheld nor set off "
-        "against the leave of the other buckets; check the balance. Any other "
-        "bucket is settled"
+        "against the leave of the other buckets; check the balance"
     )
 
 

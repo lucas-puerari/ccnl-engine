@@ -121,7 +121,7 @@ def _left_out(
     )
     return CalculationIssue(
         code=reason,
-        message=f"{bucket}: {quantity} {why}. Any other bucket is settled",
+        message=f"{bucket}: {quantity} {why}",
         status=CalculationStatus.INCOMPLETE,
         cause=IssueCause.CONDITION if beyond else IssueCause.RULE,
         capability=capability,

@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "3e76a34259ca8d42e2e48084091982d0f1ce773349e71a8f721289abe3b63c12",
+      "source_hash": "c22c0227fc858a4c07aa0576876bb27b44f1ec099f3c755a7cc7bb331f1b64f9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -1530,7 +1530,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-federmeccanica",
       "ruleset_version": "2026.3",
-      "source_hash": "e17d394227914ef2253946e5fb4fc93f7f3c6c18993e36373287b6cdbda1e5ff",
+      "source_hash": "7b532c23c37c0af5f520a164d13af5769526d9bc2fd0a8c7d632f3e82c851958",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-federmeccanica.json.gz"
