@@ -10,6 +10,7 @@ from ccnl_engine.calendar.models import WorkCalendar
 from ccnl_engine.extra_month.entitlement.models import (
     ExtraMonthEntitlement,
 )
+from ccnl_engine.extra_month.schedule.rules import check_accrual_month
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -54,8 +55,18 @@ def effective_calendar(
         accepts it against that standard calendar.  A CCNL whose data start
         within the year so computes the runs from that day, and a run before
         it reports the rule it misses (its base salary), not the calendar.
+        An override that moves the quattordicesima out of the last month its
+        clause accrues it over is refused
+        (:func:`~ccnl_engine.extra_month.schedule.rules.check_accrual_month`).
     """
     first = ccnl.parameters.additional_months.periods[0].valid_from
     as_of = first if first.year == year else date(year, 1, 1)
     standard = standard_calendar(ccnl, year, as_of)
-    return standard if override is None else override.resolve(standard)
+    if override is None:
+        return standard
+    resolved = override.resolve(standard)
+    for extra in resolved.extra_months:
+        check_accrual_month(
+            ccnl, extra.kind, year, extra.payment_month, field="calendar_override"
+        )
+    return resolved

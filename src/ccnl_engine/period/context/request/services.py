@@ -10,6 +10,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.named.rules import with_named_leaves
+from ccnl_engine.absence.named.validators import within_their_clause
 from ccnl_engine.apprenticeship.completion import contribution_contract, training_end
 from ccnl_engine.compensation.duties.rules import split_month
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
@@ -157,14 +158,18 @@ def build_context(
         The run context.
     """
     contract = with_premiums(load_contract(request, repo), request, repo)
-    request = replace(
-        with_contract_full_time(request, contract),
-        events=with_named_leaves(request.events, contract.ccnl),
-    )
-    competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     worker_category = resolve_worker_category(
         contract.ccnl, contract.level, request.category
     )
+    request = replace(
+        with_contract_full_time(request, contract),
+        events=within_their_clause(
+            with_named_leaves(request.events, contract.ccnl),
+            contract.ccnl,
+            worker_category,
+        ),
+    )
+    competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     request, contract, completed = _completed_request(request, contract)
     chain, apprenticeship = net_capped(
         request,

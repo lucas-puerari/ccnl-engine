@@ -8,6 +8,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ccnl_engine.employment.period.causes import TerminationCause
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
@@ -140,6 +141,9 @@ class UnaTantum(BaseModel):
         paid_on_exit: Whether the last month of the employment pays the
             installments still to come (Pulizia artigianato: "anche in caso
             di dimissioni o licenziamento").
+        exit_causes: The ends :attr:`paid_on_exit` is for (Proprietari di
+            fabbricati art. 147 c. 5: "a seguito di licenziamento"), the
+            others leaving the later installments unpaid; empty for every end.
         period_reductions: Whether the clause reduces it for the unpaid
             absences, the part time and the agreed reductions of hours of
             the covered period: the months the worker lost to them are
@@ -176,6 +180,7 @@ class UnaTantum(BaseModel):
     apprentice_share: Decimal | None = Field(default=None, gt=0, le=1)
     part_time_shares: PartTimeShares | None = None
     paid_on_exit: bool = False
+    exit_causes: tuple[TerminationCause, ...] = ()
     period_reductions: bool = False
     whole_in_service: bool = False
     subsectors: tuple[str, ...] = ()
@@ -215,6 +220,9 @@ class UnaTantum(BaseModel):
         )
         if self.whole_in_service and any(conditions):
             msg = "whole_in_service takes no other condition or reduction"
+            raise ValueError(msg)
+        if self.exit_causes and not self.paid_on_exit:
+            msg = "exit_causes say which ends paid_on_exit is for"
             raise ValueError(msg)
         if self.apprentice_share is not None and self.apprentice_pay_level:
             msg = "an apprentice is owed a share or the amount of a lower level"

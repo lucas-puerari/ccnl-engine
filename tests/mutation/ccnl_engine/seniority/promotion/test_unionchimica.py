@@ -16,11 +16,17 @@ import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import WorkerCategory
+from ccnl_engine.inputs import (
+    SeniorityFact,
+    SeniorityPromotion,
+    SenioritySource,
+    WorkerCategory,
+)
 from ccnl_engine.seniority.definitions import PromotionRepricing
 from ccnl_engine.seniority.repricing.rules import promoted_seniority
 
 _RULES = load_ccnl("chimica-affini-pmi-unionchimica").parameters.seniority_increments
+_PROMOTED = date(2024, 9, 1)
 
 
 @pytest.mark.parametrize(
@@ -40,8 +46,8 @@ def test_the_part_left_after_a_promotion(then: int, now: int, amount: str) -> No
     assert promoted_seniority(
         _RULES,
         "D",
-        "C",
-        then,
+        SeniorityPromotion(_PROMOTED, "C"),
+        SeniorityFact(then, _PROMOTED, SenioritySource.EMPLOYER_RECORDS),
         now,
         date(2026, 9, 1),
         worker_category=WorkerCategory.IMPIEGATO,

@@ -313,6 +313,15 @@ it continues for a relapse. The index sets:
 | 21-180 | 66.66% | the same |
 | past the comporto | its band, within its 180 days of sickness a year | the INPS share alone, deducted like the other sick days, no CCNL top-up, `provisional` issue: the comporto ends the CCNL treatment and the protection of the job, not the INPS indemnity (art. 2110 c.c.) |
 
+A waiting day the CCNL does not pay whole takes nothing off on a day without work due:
+with a vertical part time by the week (`Employment.work_pattern`) only the agreed days
+are taken off, each at the quota of the CCNL. In FIPE, three days a week from Monday
+to Wednesday, ill from Thursday to Sunday: nothing off. The indemnified days, the
+quotas over 30 (domestic work: days of the calendar) and a worker without a stated
+pattern keep the days of the week. An illness that starts on a day off has the whole
+INPS rate (circular 182/1997 par. 1); circular 41/2006 par. 6-2 pays less an illness
+that starts in a pause and does not say whether a week has one: a declared reading.
+
 In a hospital stay (`SicknessEpisode.hospital_stays`) INPS pays a worker without
 dependants two fifths of the band until the day before the discharge (INPS circ.
 132/2021 point 2.3). `has_dependants=False` states it; not stated, the band is
@@ -373,6 +382,17 @@ lists it under `inps.sick_pay_supplements` (0.77% of the INPS taxable pay
 for `pubblici_esercizi`, in the terziario tables), and every run adds it to
 the employer contributions as the `sick_pay_supplement_employer` component.
 A year whose table has no supplement for the regime is a data error.
+
+A sector table can set some workers apart: the owners of buildings pay for a
+porter less IVS and no sickness contribution, for a clerk no sickness
+contribution (INPS circ. 194/2014, Tabella 7.20). `meta.insured_groups` of the
+CCNL gives the group of each level, `inps.insured_groups` of the year what the
+group does not pay of the sector rates. INPS pays no sickness to a group
+without the contribution; an apprentice has the rates and the cover of the law.
+
+`sickness_rules.entitlement` says from when such a CCNL pays: after some months
+of service (`service_months`), and which first days of a short illness stay
+unpaid (`short_unpaid_days`).
 
 The beach establishments and the day hotels of Pubblici Esercizi are outside the
 regime: arts. 250 and 266 of the CCNL have INPS at 50% and two thirds, and circ. 71/1985
@@ -514,10 +534,13 @@ The run that closes the employment pays every residual as a
 `leave_settlement_item` (ordinary IRPEF, INPS and TFR base) and decides
 `termination_residual_leave`: final, or provisional when a balance is
 inexact; incomplete with nothing paid when the CCNL accrues no leave
-(`leave_accrual_not_modelled`), gives no basis
-(`termination_basis_not_sourced`, `permit_basis_not_sourced`), a bucket is
+(`leave_accrual_not_modelled`), gives no basis at all
+(`termination_basis_not_sourced`) or imported balances miss the leave
+(`missing_fact leave_balances`). Each bucket is settled on its own: one
 overdrawn (`leave_taken_beyond_accrual`: the recovery is not sourced) or
-imported balances miss the leave (`missing_fact leave_balances`).
+without a basis (`permit_basis_not_sourced`) stays out, with a blocker whose
+message names it and its days or hours, and the others are paid. Its excess is
+not set off against them: no clause read says so.
 
 The hours a worker banks (`OvertimeEvent.banked`) go to the account named by
 `leave_rules.banked_overtime`: a permit bucket, used and paid as its permits
@@ -532,8 +555,8 @@ A CCNL may let the employer withhold the ferie taken beyond the accrual
 (`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7). The
 employer states the choice in `EmploymentPeriod.recover_excess_ferie`: `True`
 withholds the days at the same day of pay, a negative item of the INPS, IRPEF
-and TFR base; `False` leaves them to the worker; not stated, the run settles no
-leave and has a `missing_fact recover_excess_ferie` blocker. A withholding above
+and TFR base; `False` leaves them to the worker; not stated, the ferie stay out
+of the settlement with a `missing_fact recover_excess_ferie` blocker. A withholding above
 the pay of the run raises `OutOfScopeError` (`negative_net`).
 
 | CCNL | Ferie | Permits | Residual at termination |

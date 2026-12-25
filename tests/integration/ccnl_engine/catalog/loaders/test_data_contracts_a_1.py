@@ -289,13 +289,15 @@ class TestLoadChimicaFederchimica:
         assert si.amount_by_level == {}
 
     def test_chimica_apprenticeship_by_category(self) -> None:
-        """One track by halves for every level but F, by categories."""
+        """A track by halves for each table of minimi, F never a destination."""
         ccnl = load_ccnl("chimica-farmaceutica-federchimica")
-        (track,) = ccnl.apprenticeship
-        assert isinstance(track, ApprenticeshipUnderClassification)
-        assert "F" not in track.destination_levels
-        assert len(track.destination_levels) == 14
-        assert set(track.minimum_by_group) == set("ABCDEF")
+        found = {}
+        for track in ccnl.apprenticeship:
+            assert isinstance(track, ApprenticeshipUnderClassification)
+            assert "F" not in track.destination_levels
+            assert set(track.minimum_by_group) == set("ABCDEF")
+            found[track.subsectors] = len(track.destination_levels)
+        assert found == {(): 14, ("fibre",): 14, ("abrasivi",): 11}
 
     def test_chimica_thirteen_months(self) -> None:
         """Contract has 13 monthly salaries per year (tredicesima only)."""

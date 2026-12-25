@@ -10,12 +10,12 @@ from enum import StrEnum
 from ccnl_engine.employment.fact.inputs import FEATURE
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.seniority.earned import EarnedIncrements
+from ccnl_engine.seniority.promotion.inputs import SeniorityPromotion
 from ccnl_engine.validators import (
     parse_enum,
     require_date,
     require_instance,
     require_int,
-    require_str,
 )
 
 __all__ = [
@@ -41,43 +41,6 @@ class SenioritySource(StrEnum):
     EMPLOYER_RECORDS = "employer_records"
     PAYSLIP = "payslip"
     EMPLOYMENT_CONTRACT = "employment_contract"
-
-
-@dataclass(frozen=True, slots=True)
-class SeniorityPromotion:
-    """The last change of level of the worker, for the increments it reprices.
-
-    Some CCNLs reprice the increments matured before a promotion at the
-    amounts of the new level only when the next increment matures
-    (Turismo art. 158 c. 6: "gli importi relativi agli scatti precedenti
-    saranno ricalcolati in base al nuovo valore al momento di maturazione
-    del nuovo scatto"); until then they keep the amount of the level they
-    were matured at.  A :class:`~ccnl_engine.CompetenceYearPlan` derives it
-    from an :class:`~ccnl_engine.inputs.EmploymentChange` of level; state it
-    for a promotion before the plan or for a single run.
-
-    Attributes:
-        effective_on: First day of the new level.
-        from_level: Level code before the change.
-
-    Raises:
-        InvalidInputError: When ``effective_on`` is not a date or
-            ``from_level`` is blank.
-    """
-
-    effective_on: date
-    from_level: str
-
-    def __post_init__(self) -> None:  # noqa: D105
-        require_date(
-            self.effective_on, "SeniorityPromotion.effective_on", feature=FEATURE
-        )
-        require_str(
-            self.from_level,
-            "SeniorityPromotion.from_level",
-            feature=FEATURE,
-            non_blank=True,
-        )
 
 
 @dataclass(frozen=True, slots=True)

@@ -17,7 +17,7 @@ import pytest
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.inputs import WeeklyHours
+from ccnl_engine.employment.fact.inputs import WeeklyHours, WorkPattern
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.errors import InvalidInputError
@@ -109,6 +109,40 @@ def test_the_days_the_state_records_accrue_nothing() -> None:
     assert accrual is not None
     assert accrual.accrued == 11
     assert not accrual.undetermined
+
+
+def test_the_days_that_accrue_nothing_of_this_extra_month_alone() -> None:
+    """August outside the tredicesima alone: eleven ratei of it."""
+    window = _window(kind_non_accruing_days=_AUGUST)
+    accrual = run_accrual(_request(window=window), _COMMERCIO, _DECEMBER)
+    assert accrual is not None
+    assert accrual.accrued == 11
+
+
+def test_the_days_of_the_other_extra_month_take_nothing_off() -> None:
+    """August outside the quattordicesima alone: twelve ratei of the tredicesima."""
+    window = _window(kind=ExtraMonthKind.FOURTEENTH, kind_non_accruing_days=_AUGUST)
+    accrual = run_accrual(_request(window=window), _COMMERCIO, _DECEMBER)
+    assert accrual is not None
+    assert accrual.accrued == 12
+
+
+def test_the_months_the_worker_does_not_work_accrue_nothing() -> None:
+    """A yearly part time from January to September: nine ratei."""
+    pattern = WorkPattern(months=frozenset(range(1, 10)))
+    request = replace(_request(), work_pattern=pattern)
+    accrual = run_accrual(request, _COMMERCIO, _DECEMBER)
+    assert accrual is not None
+    assert accrual.accrued == 9
+
+
+def test_a_quattordicesima_of_july_is_refused_on_the_run() -> None:
+    """Commercio counts it from 1 July to 30 June: the error names the June run."""
+    request = _request(run=PayrollRun.fourteenth(2026, 7))
+    with pytest.raises(InvalidInputError) as raised:
+        run_accrual(request, _COMMERCIO, date(2026, 7, 1))
+    assert "its run is PayrollRun.fourteenth(2026, 6)" in str(raised.value)
+    assert (raised.value.field, raised.value.feature) == ("run", "extra_month")
 
 
 def test_the_days_of_unknown_effect_leave_the_rateo_undetermined() -> None:

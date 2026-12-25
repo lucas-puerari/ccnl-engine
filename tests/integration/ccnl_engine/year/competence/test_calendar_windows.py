@@ -1,11 +1,11 @@
 """The ratei follow the calendar the plan runs on, into the next year.
 
-Commercio level 4, full time, hired on 1 January 2026, with the
-quattordicesima paid in May, June or July in 2026 and 2027 by a calendar
-override.  On 31 December 2026 its window holds the months from the
-month after its payment: 7, 6 or 5.  The quattordicesima of 2027, opened
-on the closing state of 2026, stored and read back, pays twelve twelfths
-whatever the month.
+Alimentari PMI level 4, full time, hired on 1 January 2026, whose clause
+(art. 49) names no accrual period, with the quattordicesima paid in May, June
+or July in 2026 and 2027 by a calendar override.  On 31 December 2026 its
+window holds the months from the month after its payment: 7, 6 or 5.  The
+quattordicesima of 2027, opened on the closing state of 2026, stored and read
+back, pays twelve twelfths whatever the month.
 """
 
 from __future__ import annotations
@@ -33,7 +33,8 @@ def _plan(calendar_year: int, month: int) -> CompetenceYearPlan:
         reason=CalendarOverrideReason.PAYMENT_MONTH,
         note=f"quattordicesima paid in month {month}",
     )
-    return replace(year(commercio_l4()), year=calendar_year, calendar_override=override)
+    worker = replace(commercio_l4(), ccnl_id="alimentari-pmi-unionalimentari")
+    return replace(year(worker), year=calendar_year, calendar_override=override)
 
 
 def _fourteenth(results: tuple[PeriodResult, ...]) -> PeriodResult:

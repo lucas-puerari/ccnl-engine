@@ -111,7 +111,17 @@
       {
         "kind": "info",
         "capability": "leave",
-        "text": "LEAVE (artt. 19, 41, 42 of the 2011 text): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 40 hours a year of reduced time (art. 42). At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The ex festività are compensatory permits for the abolished holidays worked (art. 41): not a bank, not accrued; the day of leave for one of them worked and the daily quota for one that falls on the weekly rest are not computed. The renewal of 2025, not signed by ANIP, does not touch arts. 41 and 42."
+        "text": "LEAVE (artt. 19, 41, 42 of the 2011 text): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 40 hours a year of reduced time (art. 42), in twelfths with the same count of the month, our reading. At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The ex festività are compensatory permits for the abolished holidays worked (art. 41): not a bank, not accrued. The day of rest for one of them worked leaves the month whole; when it is not taken in the year the clause owes a daily quota, a 22nd of the globale (a 26th on six days), which the caller states as a BonusEvent. One that falls on the weekly rest day, the Sunday included (19 March 2028), pays the quota by itself (work_rules.sunday_holidays.ccnl_days): the clause sends it to comma 3, which names the holidays of letters b) and c) alone, and the run follows the sending, the reading that favours the worker; on the other nothing is owed, 59.25 less at level 2 in March 2026. The renewal of 2025, not signed by ANIP, does not touch arts. 41 and 42."
+      },
+      {
+        "kind": "info",
+        "capability": "leave",
+        "text": "LEAVES (arts. 35, 36, 37 and 61; CNEL 105782 pp. 54, 56, 77): the monthly pay holds the paid days, so the caller states no absence for them: a day for a birth; three for a bereavement (parent, child, sibling, spouse), of five when it happens out of the province; the rest of the shift in which the news comes; 15 working days for a marriage, 15 calendar days for who was hired from 1 June 2001 (INPS owes a marriage allowance in industry and craft alone, so the firms of this file, of the terziario, bear it all); two days for each university exam, 5, 8 and 10 for the three school diplomas; the union leaders of the firm 10 hours a month over 200 employees, two and a half hours a year for each employee up to 200. The two days unpaid of a bereavement out of the province are an AbsenceEvent. The hours of study are a StudyPermitEvent."
+      },
+      {
+        "kind": "info",
+        "capability": "overtime",
+        "text": "BANK OF THE HOURS (art. 31, 2021 text p. 48): the premium of the banked hours is paid with the month of the work, the hours go to an account of their own. They are rested as leave of that account; those of a year still there are paid with the pay of June of the next year at the hour in force then, a reading: the clause gives six months to rest and twelve to be paid from each hour. The hours of January to May are so paid up to five months late. An hour is 7.53 on both days at level 2, no raise being known."
       },
       {
         "kind": "simplification",
@@ -172,7 +182,7 @@
       },
       {
         "kind": "simplification",
-        "text": "IPCA CONSUNTIVO: art. 73 (CNEL 139292 p. 34) makes the July 2025 table provisional: in June 2025, \"indipendentemente dalla ultrattività\", the parties check the IPCA net of imported energy of 2021-2024 against the 3.9% of the renewal, and \"gli importi contenuti nella tabella 1 luglio 2025 verranno coerentemente modificati\". The 3.9% is the sum of the ISTAT forecast of 4 June 2021 (0.5, 1.0, 1.2, 1.2); the actual rates are 0.7, 6.6, 6.9 and 1.3, 15.5 in all (ISTAT, communication of 12 June 2025). By the printed formula (3.9 : 45.75 = 15.5 : X, where 45.75 is 3.9% of the 1,173.17 of level 2 before the renewal) the balance is 136.08 a month at level 2, on the other levels by the scale 100-220 of art. 73 (p. 32). The file pays the table as printed, without the balance: no verbale of the check was found as of 2026-12-24, and the renewal of 13 June 2025, which folds the recovery into its own increases, is not signed by ANIP. Arts. 73-bis and 73-ter (pp. 34-36) add a rise from July 2025 on the forecast of 2025 (2.0%) and from July 2026 on the actual rate, for the years the contract goes on without a \"disdetta\": whether one was given is not known, and the actual rate of 2025 (1.9%) is below the forecast.",
+        "text": "IPCA CONSUNTIVO: art. 73 (CNEL 139292 p. 34) makes the July 2025 table provisional: in June 2025, \"indipendentemente dalla ultrattività\", the parties check the IPCA net of imported energy of 2021-2024 against the 3.9% of the renewal, and \"gli importi contenuti nella tabella 1 luglio 2025 verranno coerentemente modificati\". The 3.9% is the sum of the ISTAT forecast of 4 June 2021 (0.5, 1.0, 1.2, 1.2); the actual rates are 0.7, 6.6, 6.9 and 1.3, 15.5 in all (ISTAT, communication of 12 June 2025). By the printed formula (3.9 : 45.75 = 15.5 : X, where 45.75 is 3.9% of the 1,173.17 of level 2 before the renewal) the balance is 136.08 a month at level 2, on the other levels by the scale 100-220 of art. 73 (p. 32). The file pays the table as printed, without the balance: no verbale of the check was found as of 2026-12-24, and the renewal of 13 June 2025, which folds the recovery into its own increases, is not signed by ANIP. Arts. 73-bis and 73-ter (pp. 34-36) add a rise from July 2025 on the forecast of 2025 (2.0%) and from July 2026 on the actual rate, for the years the contract goes on without a \"disdetta\": whether one was given is not known, so no rise is paid. On the forecasts of ISTAT the rise of 2025 would be 2.0% of 1,293.17 at level 2, 25.86 a month, and that of 2026 2.4%, about 31.66, more if the balance enters the base. The check of 2025 gives nothing: its actual rate is 1.9%, a tenth below the forecast (ISTAT, 15 June 2026), and art. 73-bis raises nothing on a negative difference.",
         "capability": "base_salary",
         "monetary_impact": "unknown",
         "limitation": {
@@ -203,6 +213,11 @@
               "url": "https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf",
               "sha256": "95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f",
               "title": "ISTAT, 12 June 2025: IPCA net of imported energy, actual 2021-2024 (0.7, 6.6, 6.9, 1.3), forecast of 4 June 2021 (0.5, 1.0, 1.2, 1.2) and forecast of 2025 (2.0)."
+            },
+            {
+              "url": "https://www.istat.it/wp-content/uploads/2026/06/Comunicazione-Ipca-nei-15-giugno-2026.pdf",
+              "sha256": "b702630655934790af6429422736ff786724e6e2c3d76f2158703cace8b5e16e",
+              "title": "ISTAT, 15 June 2026: IPCA net of imported energy, actual 2025 1.9%, 'inferiore' to the forecast of 12 June 2025, and forecast of 2026 (2.4)."
             }
           ]
         }
@@ -214,12 +229,12 @@
       },
       {
         "kind": "info",
-        "text": "SICKNESS (CNEL 139292 art. 51, pp. 22-24): operai 100% of the net global pay from the first day to day 180 and 50% of the gross global pay to day 270 (gross_basis); impiegati non in prova (after_probation) 100% for five months and 50% for seven; the quadri as the impiegati (art. 10, Quadri, point 7), so from day 151 to day 180 INPS alone, where the operai have the whole pay; rolling comporto of 12 months in 36, read as 365 days, the five months whole as 150. The impiegati base 'dell'intera retribuzione (stipendio e contingenza)' is read as the whole pay, the parenthesis naming its main items: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The operai 'primo giorno lavorativo di assenza' is the first sick day the engine pays. The impiegati integration is not due for an illness from 'eventi gravemente colposi imputabili all'impiegato': a rare finding of the employer, which the run does not presume (worker-favourable); the INPS indemnity stays due in any case.",
+        "text": "SICKNESS (CNEL 139292 art. 51, pp. 22-24): operai 100% of the net global pay from the first day to day 180 and 50% of the gross global pay to day 270 (gross_basis); impiegati non in prova (after_probation) 100% for five months and 50% for seven; the quadri as the impiegati (art. 10, Quadri, point 7), so from day 151 to day 180 INPS alone, where the operai have the whole pay; rolling comporto of 12 months in 36, read as 365 days, the five months whole as 150. The impiegati base 'dell'intera retribuzione (stipendio e contingenza)' is read as the whole pay, the parenthesis naming its main items: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The operai 'primo giorno lavorativo di assenza' is the first sick day the engine pays. The impiegati integration is not due for an illness from 'eventi gravemente colposi imputabili all'impiegato': a rare finding of the employer, which the run does not presume (worker-favourable); the INPS indemnity stays due in any case. A check of INPS that does not find the worker (CNEL 139292, p. 23: 'decade dal diritto all’integrazione da parte dell’azienda per lo stesso periodo per il quale l’INPS non erogherà l’indennità') takes the employer's part away for the first ten days of the illness, those INPS pays nothing for (D.L. 463/1983 art. 5 c. 14), and not after: INPS pays half on the later days (SicknessEpisode.missed_check_on). 'Per lo stesso periodo' is read as those days alone, the reading that favours the worker; on the other the worker loses the whole of the employer's part, 184.95 more in an illness from 9 to 27 March 2026 of an operaio of level 2.",
         "capability": "sickness"
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (Allegato 8, accordo 19 luglio 2012, pp. 119-123 of the 2021 compiled CCNL): the tracks describe the printed maximum terms (term_months 24, 30, 30, 36, 36, 36); the destination 2par115 has the track of the second level, which it belongs to (art. 10): level I for 24 months, a reading the text does not state. A contract that states a shorter term (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII; both titles 18 months less, maintainer decision of 2026-12-07, general criterion: worker-favourable reading) moves the halves with it: months_elapsed scales to the printed term. An absence over 30 days extends the term by its length: Apprentice.months_elapsed counts the months of service, so the absence does not advance the track.",
+        "text": "APPRENTICESHIP (Allegato 8, accordo 19 luglio 2012, pp. 119-123 of the 2021 compiled CCNL): the tracks describe the printed maximum terms (term_months 24, 30, 30, 36, 36, 36); the destination 2par115 has the track of the second level, which it belongs to (art. 10): level I for 24 months, a reading the text does not state. A contract that states a shorter term (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII; both titles 18 months less, maintainer decision of 2026-12-07, general criterion: worker-favourable reading) moves the halves with it: months_elapsed scales to the printed term. An absence over 30 days extends the term by its length: Apprentice.months_elapsed counts the months of service, so the absence does not advance the track. SICKNESS OF AN APPRENTICE: Allegato 8 says only 'Si applica quanto previsto dalla legge n. 296/2006, articolo 1, comma 773' (p. 123), the INPS cover, and gives for the rest 'lo stesso trattamento normativo' of the qualified workers (p. 122). The run tops the indemnity up as art. 51 does for them, the reading that favours the worker; on the other the INPS indemnity is all.",
         "capability": "base_salary"
       },
       {
@@ -239,7 +254,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE (art. 57 of the CCNL of 31 May 2011, CNEL 105782, kept by the ANIP renewal of 8 June 2021): operai 15 days on dismissal, 7 on resignation; impiegati and quadri by level and service (up to 5, up to 10, over 10 years), resignation half of the dismissal term, a half day rounded down (maintainer criterion of 2026-12-06); from the middle or the end of the month. The recipient's right to end the notice early, its counting in the seniority and the job-search leave are not modelled."
+        "text": "TERMINATION NOTICE (art. 57 of the CCNL of 31 May 2011, CNEL 105782, kept by the ANIP renewal of 8 June 2021): operai 15 days on dismissal, 7 on resignation; impiegati and quadri by level and service (up to 5, up to 10, over 10 years), resignation half of the dismissal term, a half day rounded down (maintainer criterion of 2026-12-06); from the middle or the end of the month. The recipient's right to end the notice early, its counting in the seniority and the job-search leave are not modelled. The indemnity is the globale with a twelfth of the 13th and of the 14th: art. 57 names the 'retribuzione globale' alone, and art. 2121 c.c. counts 'ogni altro compenso di carattere continuativo'. Fifteen days at level 2 without seniority are 760.38; on the words of art. 57 alone 651.75."
       },
       {
         "kind": "info",
@@ -254,6 +269,11 @@
       {
         "kind": "info",
         "text": "CATEGORIES (art. 10, PDF pp. 22-33): levels II to VI name 'Impiegati' and 'Operai', so Employment.category states the worker's: notice, sickness and seniority go by it. Level I, 2par115 and 4par125 are operai only, VII impiegati. A run with a seniority and no category is refused: the scatti differ by category."
+      },
+      {
+        "kind": "info",
+        "text": "OTHER CLAUSES THE CALLER STATES (pages of the text of 2021): higher duties for some days, at the pay of the level (art. 17, p. 41), are the terms of those days, MonthSegment. A leave without pay is an AbsenceEvent: short permits (art. 35, p. 53), the four months after the job is no longer kept (art. 51, p. 64), the licence withdrawn (art. 44, p. 60), the therapy for an addiction (art. 50, p. 63), a public or union office (art. 61, p. 73). The notice is owed as to a dismissed worker on a death (art. 56, p. 68), a closure or a bankruptcy (art. 58, p. 70) and to who resigns for a pay late over fifteen days (art. 18, p. 41), a transfer refused (art. 29, p. 46) or a stop of over eight days (art. 34, p. 53): a resignation with just_cause. Ten days of absence without reason end the employment and the firm keeps the indemnity of a dismissal (art. 48 C, p. 62), fifteen days for an operaio: a PersonalWithholding of that sum, the resignation withholding seven. Refunds of costs (arts. 24, 27, 29 and 30), the interest on a late pay (art. 18) and the price of a uniform not given back (art. 26) pass through no payslip rule. The sums left to a local agreement (own vehicle, high mountains, distance, airports: art. 24, pp. 43-45) are an IndividualElement.",
+        "capability": "base_salary"
       }
     ]
   },
@@ -810,6 +830,37 @@
         }
       }
     },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "pay_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-k511-105782",
+            "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "published_on": "2011-05-31",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          "page": "41",
+          "section": "Art. 21 - Quattordicesima mensilità",
+          "quote": "L’impresa corrisponderà entro il 15 luglio una 14° mensilità pari a una retribuzione globale mensile. [...] Il periodo di riferimento è fissato dal 1° luglio al 30 giugno."
+        },
+        "transformation": "The period the clause names. It names no day of the pay the quattordicesima equals: read as that in force on the day of the payment, July when it is paid in July (declared reading, the one more favourable to the worker after a rise on 1 July).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2021-07-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-multiservizi-anip-fourteenth-accrual"
+        }
+      }
+    },
     "health_funds": [
       {
         "code": "asim",
@@ -840,27 +891,71 @@
         "reduced_up_to_weekly_hours": "28",
         "solidarity_rate": "0.1",
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "cnel-multiservizi-105782",
-              "title": "CCNL Multiservizi (servizi integrati / multiservizi), testo depositato al CNEL, accordo 105782",
-              "kind": "cnel",
-              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
-              "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              "document_id": "filcams-multiservizi-2021",
+              "title": "CCNL Multiservizi, testo coordinato dell’8 giugno 2021 (Filcams CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+              "published_on": "2021-06-08",
+              "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
             },
-            "page": "84",
-            "section": "Articolo 69 - Assistenza sanitaria integrativa",
-            "quote": "la copertura sanitaria integrativa di tutti i lavoratori a tempo indeterminato in forza a tale data cui si applica il presente c.c.n.l, e che non abbiano già una forma di assistenza sanitaria integrativa [...] Dall’1 luglio 2013 si riconosce un contributo a carico dell’impresa pari a € 4,00 mensili per i lavoratori fino a 28 ore settimanali; Dall’1 luglio 2013 si riconosce un contributo a carico dell’impresa pari a € 6,00 mensili per i lavoratori sopra le 28 ore settimanali."
+            "page": "80",
+            "section": "Art. 69 - Assistenza sanitaria integrativa, punto 2",
+            "quote": "per ogni lavoratore dipendente in forza con rapporto di lavoro a tempo indeterminato, non in prova, ivi compresi i lavoratori con contratto di apprendistato, è stabilito a carico del datore di lavoro la seguente contribuzione: a. dall’1 luglio 2013 si riconosce un contributo a carico dell’impresa pari a € 4,00 mensili per i lavoratori con orario medio settimanale fino a 28 ore; b. dall’1 luglio 2013 si riconosce un contributo a carico dell’impresa pari a € 6,00 mensili peri lavoratori con orario medio settimanale sopra le 28 ore."
           },
-          "transformation": "6 EUR a month of the employer, 4 EUR for a worker of at most 28 hours a week, for the permanent workers the employer enrols (contractual_funds); a health fund, so the employer share owes the 10% INPS solidarity contribution (L. 166/1991 art. 9-bis). The one-off 0.50 EUR of 2012 and a worker share are not in the clause.",
+          "transformation": "6 euro a month of the employer, 4 for a worker of at most 28 hours a week, for the permanent workers and the apprentices the employer enrols (contractual_funds). OUR READING: the first line leaves out who is \"in prova\", the last one owes the share \"con riferimento alla data in cui interviene l’instaurazione del rapporto di lavoro\". The file charges it from the hire, month by month: who passes the probation costs the same as with arrears at its end, who leaves in it 6.00 a month more than with the first line alone, 4.00 up to 28 hours. Employer cost only. The month of a hiring that leaves 15 days or fewer is charged whole, where the point owes none. The INPS solidarity contribution of 10% (L. 166/1991 art. 9-bis) comes on top: \"al netto del contributo di solidarietà\". The second model reads the first line alone: nothing in the probation, and nothing for the month of a hiring on the 20th.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-01T15:34:10Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T23:32:59Z",
             "effective_from": "2013-07-01",
-            "verification_status": "unverified"
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T02:16:42Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-multiservizi-anip-leaves"
           }
+        },
+        "apprentices_permanent": true,
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2013-07-01",
+                "valid_until": null,
+                "value": "0.50",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "filcams-multiservizi-2021",
+                      "title": "CCNL Multiservizi, testo coordinato dell’8 giugno 2021 (Filcams CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+                      "published_on": "2021-06-08",
+                      "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+                    },
+                    "page": "80",
+                    "section": "Art. 69 - Assistenza sanitaria integrativa, punto 2, c",
+                    "quote": "Per le iscrizioni successive a settembre 2012 la quota una tantum a titolo di iscrizione da versare è pari a € 0,50 per ciascun lavoratore nuovo iscritto. [...] Non sono previste riduzioni per i dipendenti assunti a tempo parziale. Il contributo una tantum non deve essere versato per i lavoratori già iscritti interessati da procedure di cambio appalto."
+                  },
+                  "transformation": "The employer alone, once, in the month of hiring, full time and part time alike; a worker an earlier firm enrolled owes none again (Employment.funds_joined_before).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T23:32:59Z",
+                    "effective_from": "2013-07-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T23:32:59Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-multiservizi-anip-leaves"
+                  }
+                }
+              }
+            ]
+          },
+          "first_only": true
         }
       },
       {
@@ -7933,7 +8028,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "eb3072dab3dddf5ec44bfed52608858974c303b0c5bc7fd104450b76d382135a",
+    "source_hash": "92ecb389983db432f9fc6745e657650c159b829f6eaec93b2dc8edab3b6659ee",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -8479,6 +8574,51 @@
             "transformation": "Night work on a holiday takes the holiday 50% alone, since the higher percentage absorbs the lower one (20% or 30% of night work); on the hourly tabellare plus contingenza, monthly divisor 173. The monthly pay holds the holidays not worked (art. 41), so the hours worked on one are paid on top of it, once, at the global hourly pay, as L. 260/1949 art. 5 c. 3 says too (\"la retribuzione per le ore di lavoro effettivamente prestate, con la maggiorazione per il lavoro festivo\"); the percentage is added to them."
           },
           "base_of_premium": true
+        },
+        {
+          "code": "MS_RIPOSO_SPOSTATO",
+          "description": "Riposo compensativo spostato in un giorno non previsto dal turno almeno 6 giorni prima (art. 40)",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-06-01",
+                "valid_until": null,
+                "value": 0.07
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "riposo_spostato",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "59",
+              "section": "Art. 40 - Riposo settimanale",
+              "quote": "il lavoratore avrà diritto a un’indennità pari al 7% della retribuzione base di una giornata lavorativa."
+            },
+            "transformation": "7% of the daily quota (art. 19: 1/22 on five days, 1/26 on six) of tabellare and contingenza (art. 18, retribuzione base), once for each rest moved with less than 6 days of notice, stated with service riposo_spostato on the day worked in place of the rest. The hours are ordinary work of the month.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T23:06:26Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T23:06:26Z",
+              "review_id": "2026-12-24-ai-multiservizi-anip-events"
+            }
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -8570,7 +8710,35 @@
             }
           }
         }
-      ]
+      ],
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "filcams-multiservizi-2021",
+            "title": "CCNL Multiservizi, testo coordinato dell’8 giugno 2021 (Filcams CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "published_on": "2021-06-08",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          },
+          "page": "48",
+          "section": "Art. 31 - Orario di lavoro multiperiodale e banca ore",
+          "quote": "Ciascun lavoratore può far confluire in una \"banca individuale delle ore\" le ore di lavoro eccedenti la 45° ora, che, su richiesta dell'interessato, saranno recuperate sotto forma di riposi compensativi, fatte salve le relative maggiorazioni che verranno corrisposte con la retribuzione afferente il mese successivo a quello in cui tali prestazioni sono state effettuate."
+        },
+        "transformation": "The whole premium of the hours a worker banks (OvertimeEvent.banked), the hour itself taken as rest. The premium is paid in the run of the month of the event: a firm that pays it the month after states the event there. That the hours are past the 45th of the week, and the choice in writing by January, are of the caller.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T23:36:55Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T23:36:55Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-multiservizi-anip-leaves"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_22",
@@ -8665,7 +8833,51 @@
             "transformation": "A stated five-day full-time week uses 22, the same as the ordinary default; a six-day week uses 26."
           }
         }
-      ]
+      ],
+      "reasons": [
+        {
+          "reason": "work_interruption_unannounced",
+          "shares": [
+            {
+              "valid_from": "2021-06-01",
+              "share": "0.70",
+              "base": "minimo_tabellare"
+            }
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "longest_days": 1,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "53",
+              "section": "Art. 34 n. 2 - Interruzioni e sospensioni di lavoro",
+              "quote": "per le ore perdute, per le quali gli operai non vengono trattenuti a disposizione, non essendo stati preavvisati in termine utile in relazione alla prevedibilità dell’evento, sarà corrisposto per la prima giornata di sospensione il 70% della retribuzione tabellare;"
+            },
+            "transformation": "The hours an operaio loses on the first day of a suspension not warned of in time deduct the whole pay less 70% of the tabellare alone (art. 18: the amount of the table, without contingenza). The hours at the disposal of the firm (n. 1) stay paid: no absence. Those warned of in time (n. 3) and the days after the first are an absence without a reason. An event of an impiegato, or longer than a day, is refused. OUR READING: a whole day lost is a 22nd both of the pay taken off and of the tabellare given back, 34.46 less at level 2 in March 2026. Counted as eight hours over 173 on both sides, nearer to \"ore perdute\", it would be 35.06, less for the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T23:06:26Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T23:06:26Z",
+              "review_id": "2026-12-24-ai-multiservizi-anip-events"
+            }
+          }
+        }
+      ],
+      "hours_at_hourly_quota": true
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -8768,7 +8980,7 @@
               "hours": "40"
             }
           ],
-          "month_credit": null,
+          "month_credit": "more_than_half",
           "provenance": {
             "status": "verified",
             "location": {
@@ -8784,7 +8996,7 @@
               "section": "Art. 42 (riduzione dell'orario)",
               "quote": "A partire dal 1° gennaio 1986 l’orario di lavoro è ridotto di 40 ore annue, di norma attraverso il riconoscimento di corrispondenti giornate di riposo"
             },
-            "transformation": "40 hours a year of reduced working time; the text does not say how a month fraction counts. The ex festività are compensatory permits for the abolished holidays actually worked (art. 41), not a yearly bank: not accrued.",
+            "transformation": "40 hours a year of reduced working time; by twelfths. The clause has no rule for a month worked in part. OUR READING: a month of more than 15 days counts whole, one of 15 or fewer does not (month_credit), the rule the same art. 42 has for the ferie. Who leaves on 20 March 2026 at level 2 has 25.12 for the month; by the days worked it would be 16.20, and nothing if a part month gave none. Who leaves on the 13th has nothing for the month. The ex festività are compensatory permits for the abolished holidays actually worked (art. 41), not a yearly bank: not accrued.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -8826,6 +9038,39 @@
             "effective_from": "2021-06-01"
           },
           "note": "The 2021 renewal does not amend arts. 19, 41 or 42; the union summary of the 2025 renewal (72 hours of permits, rateo from 16 days) was not read in a primary text."
+        }
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "pay_month": 6,
+        "carry_years": 1,
+        "in_tfr": false,
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "filcams-multiservizi-2021",
+              "title": "CCNL Multiservizi, testo coordinato dell’8 giugno 2021 (Filcams CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+              "published_on": "2021-06-08",
+              "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+            },
+            "page": "48",
+            "section": "Art. 31 - Orario di lavoro multiperiodale e banca ore",
+            "quote": "i riposi di cui al comma precedente potranno essere goduti entro 6 mesi successivi a quello di effettuazione della prestazione [...] Qualora eccezionalmente e per esigenze tecniche e produttive sia impossibile il recupero con riposo compensativo, entro 12 mesi, delle ore così accumulate, l'importo corrispondente verrà liquidato al lavoratore interessato sulla base della retribuzione oraria in vigore a quella data."
+          },
+          "transformation": "OUR READING: the hours of a year not rested are paid with the pay of June of the next one, at the hour in force that day. The clause counts six and twelve months from each hour, the account closes by the year: June is the first month in which every hour has had its six months of rest. The hours worked from January to May are paid up to five months after the twelve of the clause: An hour is 7.53 on both days at level 2, no raise being known. The December of the same year would keep the twelve months and take away the rest of the hours worked from July on. A firm may pay them earlier, taking them out of the balance it states; at the end of the employment, a change of contractor included, those left are paid. Out of the TFR like every overtime (art. 55).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T02:16:42Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T02:16:42Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-multiservizi-anip-bank-comporto"
+          }
         }
       }
     },
@@ -8884,9 +9129,43 @@
         {
           "seniority_months_from": 0,
           "window_months": 36,
-          "comporto_days": 365
+          "comporto_days": 365,
+          "fixed_term_share": {
+            "divisor": 3,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-multiservizi-139292",
+                  "title": "CCNL Multiservizi, ipotesi di rinnovo 8 giugno 2021 (archivio CNEL, accordo 139292)",
+                  "kind": "cnel",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+                  "published_on": "2021-06-08",
+                  "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+                },
+                "page": "10",
+                "section": "Art. 11",
+                "quote": "la conservazione del posto per i lavoratori assenti con contratto a termine è limitata ad un periodo massimo pari ad un terzo della durata del contratto iniziale, non si estende oltre la scadenza del termine apposto al contratto e comunque non può superare la durata prevista per i lavoratori a tempo indeterminato."
+              },
+              "transformation": "The comporto of a fixed-term contract: a third of its planned length in months of 30 days, a fraction as a whole day, at most that of a permanent one. Past it the run posts the INPS indemnity alone, as past every comporto of the file. Art. 11 limits \"la conservazione del posto\". Art. 51 then says for every worker: \"Ove ciò non avvenga e l’impresa non proceda al licenziamento, il rapporto rimane sospeso, salvo la decorrenza dell’anzianità\" (CNEL 139292 p. 22), so past the limit no pay is owed; \"fino al 180° giorno\" (p. 24) is the longest treatment of the operai, within the job kept. The other reading, the pay of the operai to day 180 while the contract goes on, gives 340.65 in March to an operaio of level 2 ill since 1 January on a contract of six months, 0 here; the second model preferred it, without quoting the suspension.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-25T02:16:42Z",
+                "verification_status": "verified",
+                "effective_from": "2021-06-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-25T02:16:42Z",
+                "review_id": "2026-12-25-ai-multiservizi-anip-bank-comporto"
+              }
+            }
+          }
         }
-      ]
+      ],
+      "owed": {
+        "missed_check_days": 10,
+        "missed_check_share": "0"
+      }
     },
     "insured_absence": {
       "maternity": {
@@ -8953,6 +9232,66 @@
             "review_id": "2026-12-23-ai-multiservizi-anip-work-injury-pay"
           }
         }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "0.7",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-multiservizi-139292",
+              "title": "CCNL Multiservizi, ipotesi di rinnovo 8 giugno 2021 (archivio CNEL, accordo 139292)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+              "published_on": "2021-06-08",
+              "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+            },
+            "page": "25",
+            "section": "Art. 52-bis",
+            "quote": "Sussistendo le condizioni di cui al comma 1 dell’art. 24 del d.lgs. citato e a richiesta della lavoratrice, il congedo di cui al comma 1 sarà prorogato per ulteriori 90 giorni con diritto al pagamento di un’indennità pari al 70 % della retribuzione corrente."
+          },
+          "transformation": "The 90 days after the statutory ones INPS pays, at 70% of the current pay, on the worker's request: the caller passes them in the event only when asked. The 100% is of the renewal of 13 June 2025 (CNEL 234754), which ANIP did not sign. The leave counts for seniority, ferie, permits, 13th, 14th and TFR.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T23:06:26Z",
+            "verification_status": "verified",
+            "effective_from": "2021-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T23:06:26Z",
+            "review_id": "2026-12-24-ai-multiservizi-anip-events"
+          }
+        }
+      },
+      "military_recall": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-k511-105782",
+              "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+              "published_on": "2011-05-31",
+              "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+            },
+            "page": "62",
+            "section": "Art. 43 - Servizio militare e servizio civile",
+            "quote": "Il servizio militare (chiamata o richiamo alle armi) non risolve il rapporto di lavoro"
+          },
+          "transformation": "The article gives no pay and keeps the 'diverse disposizioni di leggi speciali più favorevoli al lavoratore': the law alone, the employer advancing the indemnity of INPS for every category (L. 153/1969 art. 12 c. 4 d).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:32:24Z",
+            "effective_from": "2021-07-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:32:24Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-multiservizi-anip-whole-perimeter"
+          }
+        }
       }
     },
     "sickness_rules_by_category": {
@@ -8977,7 +9316,37 @@
           {
             "seniority_months_from": 0,
             "window_months": 36,
-            "comporto_days": 365
+            "comporto_days": 365,
+            "fixed_term_share": {
+              "divisor": 3,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-multiservizi-139292",
+                    "title": "CCNL Multiservizi, ipotesi di rinnovo 8 giugno 2021 (archivio CNEL, accordo 139292)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+                    "published_on": "2021-06-08",
+                    "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+                  },
+                  "page": "10",
+                  "section": "Art. 11",
+                  "quote": "la conservazione del posto per i lavoratori assenti con contratto a termine è limitata ad un periodo massimo pari ad un terzo della durata del contratto iniziale, non si estende oltre la scadenza del termine apposto al contratto e comunque non può superare la durata prevista per i lavoratori a tempo indeterminato."
+                },
+                "transformation": "The comporto of a fixed-term contract: a third of its planned length in months of 30 days, a fraction as a whole day, at most that of a permanent one. Past it the run posts the INPS indemnity alone, as past every comporto of the file. Art. 11 limits \"la conservazione del posto\". Art. 51 then says for every worker: \"Ove ciò non avvenga e l’impresa non proceda al licenziamento, il rapporto rimane sospeso, salvo la decorrenza dell’anzianità\" (CNEL 139292 p. 22), so past the limit no pay is owed; \"fino al 180° giorno\" (p. 24) is the longest treatment of the operai, within the job kept. The other reading, the pay of the operai to day 180 while the contract goes on, gives 340.65 in March to an operaio of level 2 ill since 1 January on a contract of six months, 0 here; the second model preferred it, without quoting the suspension.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T02:16:42Z",
+                  "verification_status": "verified",
+                  "effective_from": "2021-06-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T02:16:42Z",
+                  "review_id": "2026-12-25-ai-multiservizi-anip-bank-comporto"
+                }
+              }
+            }
           }
         ],
         "provenance": {
@@ -9008,7 +9377,11 @@
           },
           "note": "The clause restricts this treatment to impiegati not on probation and excludes illness caused by their serious fault; these conditions are not represented. The engine's global daily pay includes components beyond stipendio and contingenza."
         },
-        "after_probation": true
+        "after_probation": true,
+        "owed": {
+          "missed_check_days": 10,
+          "missed_check_share": "0"
+        }
       },
       "quadro": {
         "carenza_integration_rate": "1",
@@ -9031,7 +9404,37 @@
           {
             "seniority_months_from": 0,
             "window_months": 36,
-            "comporto_days": 365
+            "comporto_days": 365,
+            "fixed_term_share": {
+              "divisor": 3,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-multiservizi-139292",
+                    "title": "CCNL Multiservizi, ipotesi di rinnovo 8 giugno 2021 (archivio CNEL, accordo 139292)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+                    "published_on": "2021-06-08",
+                    "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+                  },
+                  "page": "10",
+                  "section": "Art. 11",
+                  "quote": "la conservazione del posto per i lavoratori assenti con contratto a termine è limitata ad un periodo massimo pari ad un terzo della durata del contratto iniziale, non si estende oltre la scadenza del termine apposto al contratto e comunque non può superare la durata prevista per i lavoratori a tempo indeterminato."
+                },
+                "transformation": "The comporto of a fixed-term contract: a third of its planned length in months of 30 days, a fraction as a whole day, at most that of a permanent one. Past it the run posts the INPS indemnity alone, as past every comporto of the file. Art. 11 limits \"la conservazione del posto\". Art. 51 then says for every worker: \"Ove ciò non avvenga e l’impresa non proceda al licenziamento, il rapporto rimane sospeso, salvo la decorrenza dell’anzianità\" (CNEL 139292 p. 22), so past the limit no pay is owed; \"fino al 180° giorno\" (p. 24) is the longest treatment of the operai, within the job kept. The other reading, the pay of the operai to day 180 while the contract goes on, gives 340.65 in March to an operaio of level 2 ill since 1 January on a contract of six months, 0 here; the second model preferred it, without quoting the suspension.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T02:16:42Z",
+                  "verification_status": "verified",
+                  "effective_from": "2021-06-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T02:16:42Z",
+                  "review_id": "2026-12-25-ai-multiservizi-anip-bank-comporto"
+                }
+              }
+            }
           }
         ],
         "provenance": {
@@ -9061,7 +9464,11 @@
             "review_id": "2026-12-24-ai-multiservizi-anip-whole-text"
           }
         },
-        "after_probation": true
+        "after_probation": true,
+        "owed": {
+          "missed_check_days": 10,
+          "missed_check_share": "0"
+        }
       }
     },
     "parental_hourly": {
@@ -9146,17 +9553,26 @@
           },
           "page": "58",
           "section": "Art. 41 - Ricorrenze festive",
-          "quote": "Soltanto nel caso in cui le ricorrenze festive di cui alle lett. b) e c) cadano in giornata di riposo settimanale (art. 40) spetta, in aggiunta al normale trattamento economico, un importo pari alle quote giornaliere degli elementi della retribuzione globale mensile. [...] Per quanto riguarda la festività civile (4 novembre) la cui celebrazione ha luogo nella prima domenica di novembre, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica"
+          "quote": "Soltanto nel caso in cui le ricorrenze festive di cui alle lett. b) e c) cadano in giornata di riposo settimanale (art. 40) spetta, in aggiunta al normale trattamento economico, un importo pari alle quote giornaliere degli elementi della retribuzione globale mensile. [...] Per quanto riguarda la festività civile (4 novembre) la cui celebrazione ha luogo nella prima domenica di novembre, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica [...] Nel caso di coincidenza delle 4 festività religiose con il riposo settimanale di cui all’art. 40 al lavoratore non spetterà alcun permesso compensativo, ma beneficerà del trattamento previsto al comma 3 del presente articolo."
         },
-        "transformation": "Letter b): 25 April, 1 May, 2 June 'salvo le eventuali sostituzioni o aggiunte che intervenissero per disposizioni di carattere generale', so 4 October as restored by law; letter c): 1 and 6 January, Easter, Easter Monday, 15 August, 1 November, 8 December, 25 and 26 December and the patron. Paid when they fall on the weekly rest day of art. 40 (the Sunday or the compensatory day), with 4 November on the first Sunday of November. The same text is in art. 41 of the CCNL of 31 May 2011 (CNEL 105782, PDF p. 60, sha256 e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7).",
+        "transformation": "Letter b): 25 April, 1 May, 2 June 'salvo le eventuali sostituzioni o aggiunte che intervenissero per disposizioni di carattere generale', so 4 October as restored by law; letter c): 1 and 6 January, Easter, Easter Monday, 15 August, 1 November, 8 December, 25 and 26 December and the patron. Paid when they fall on the weekly rest day of art. 40 (the Sunday or the compensatory day), with 4 November on the first Sunday of November. The same text is in art. 41 of the CCNL of 31 May 2011 (CNEL 105782, PDF p. 60, sha256 e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7). The four religious holidays are those L. 54/1977 art. 1 took away and no later law gave back (the Epiphany, D.P.R. 792/1985): 19 March, the Ascension, Corpus Domini and 29 June, on their day of the calendar. 29 June, the patron saint of Rome, is paid once. 1 November 2026 is All Saints and the Sunday of 4 November: the clause names both and the run pays a quota for each, 118.50 at level 2, the reading that favours the worker.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-16T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T03:32:24Z",
           "effective_from": "2021-06-08",
-          "verification_status": "unverified"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T03:32:24Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-multiservizi-anip-whole-perimeter"
         }
-      }
+      },
+      "ccnl_days": [
+        "03-19",
+        "ascension",
+        "corpus_domini",
+        "06-29"
+      ]
     },
     "notice": {
       "bands": [
@@ -9775,6 +10191,142 @@
           "review_id": "2026-12-24-ai-multiservizi-anip-whole-text"
         }
       }
+    },
+    "probation_exit": {
+      "longest_months": 6,
+      "dismissal_only": true,
+      "first_months_by_level": {
+        "7": 2,
+        "6": 1
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-k511-105782",
+            "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "published_on": "2011-05-31",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          "page": "19",
+          "section": "Art. 8 - Periodo di prova",
+          "quote": "Qualora il licenziamento avvenga oltre i termini predetti, al lavoratore sarà corrisposta la retribuzione fino a metà o alla fine del mese in corso, a seconda che la risoluzione avvenga entro la prima o la seconda quindicina del mese stesso."
+        },
+        "transformation": "A dismissal in the probation by the 15th is paid to the 15th, after it to the end of the month. A resignation, and a dismissal in the first two months at level 7 and in the first one at level 6, pay the days served. The clause gives no such first term to the other levels: they have the half or the end of the month from the first day, 'al lavoratore' naming everyone. The other reading, the days served for the levels with no term, is not in the words. The longest probation is six months, for the quadri.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T23:06:26Z",
+          "verification_status": "verified",
+          "effective_from": "2021-06-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T23:06:26Z",
+          "review_id": "2026-12-24-ai-multiservizi-anip-events"
+        }
+      }
+    },
+    "travel_allowance": {
+      "relocation_months": {
+        "alone": "0.3333333333333333333333333333",
+        "family": "0.6666666666666666666666666667",
+        "superminimi": true,
+        "member_hours": "1",
+        "divisor": "15",
+        "tfr_base": "none"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-k511-105782",
+            "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "published_on": "2011-05-31",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          "page": "46",
+          "section": "Art. 29 - Trasferimenti",
+          "quote": "È dovuta inoltre la indennità nella misura di 1/3 della retribuzione globale mensile al lavoratore celibe senza conviventi a carico, e nella misura di 2/3 della retribuzione globale mensile, oltre a 1/15 della stessa per ogni familiare a carico che con lui si trasferisca, al lavoratore con famiglia."
+        },
+        "transformation": "A transfer pays a third of the month of global pay (art. 18: the superminimi in it), two thirds with a family and a fifteenth for each dependant who moves along; none to who asks for the transfer. Out of the TFR base: paid once, it is not in the closed list of art. 55. Half exempt within art. 51 c. 7 TUIR. The clause of a lease ended early is a refund the caller states.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T23:06:26Z",
+          "verification_status": "verified",
+          "effective_from": "2021-06-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T23:06:26Z",
+          "review_id": "2026-12-24-ai-multiservizi-anip-events"
+        }
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-multiservizi-105782",
+              "title": "CCNL Multiservizi, testo del 31 maggio 2011 depositato al CNEL, accordo 105782",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+              "published_on": "2011-05-31",
+              "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+            },
+            "page": "56",
+            "section": "Art. 36 - Diritto allo studio",
+            "quote": "I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro capite per triennio, utilizzabili anche in un solo anno, sempre che il corso al quale il lavoratore interessato intende partecipare si svolga per un numero di ore doppio di quelle richieste come permesso retribuito."
+          },
+          "transformation": "150 paid hours in three years for each permanent worker out of the probation, whole for a part-timer, whom the clause does not reduce. The course twice as long, the pool of the firm (10 hours a year for each employee) and the 2% absent together are of the firm.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T23:32:59Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T23:32:59Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-multiservizi-anip-leaves"
+          }
+        }
+      }
+    },
+    "paid_training": {
+      "apprentices_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "filcams-multiservizi-2021",
+            "title": "CCNL Multiservizi, testo coordinato dell’8 giugno 2021 (Filcams CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "published_on": "2021-06-08",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          },
+          "page": "122",
+          "section": "Allegato 8, accordo 19 luglio 2012, Formazione",
+          "quote": "La formazione si svolgerà, di norma, durante l’orario di lavoro e, qualora non sia possibile, sarà retribuita con retribuzione normale ordinaria ai sensi del presente articolo."
+        },
+        "transformation": "The hours of training of an apprentice outside the shift are paid at the plain hour, with no premium; those within the shift (at least 80 a year with the firm, Allegato 8; 120 in art. 11) leave the month whole.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T23:32:59Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T23:32:59Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-multiservizi-anip-leaves"
+        }
+      }
     }
   },
   "verification": {
@@ -10048,6 +10600,10 @@
         "findings": [
           "The 2021 ANIP-signed part-time amendment governs supplementary hours in 2026; elastic hours remain a limitation.",
           "The 2011 art. 38 continues to set ordinary holiday and night rates, on base pay, with non-cumulation not automatically enforced."
+        ],
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]"
         ]
       },
       {
@@ -10144,6 +10700,11 @@
           "Verified all ten configured level bases against the page 90 table and the 1% shares and twelve payments against pp. 69-70.",
           "The printed Q and 7 illustrative 1% amounts (12.28) differ from 1% of the printed 1222.75 base (12.23); applied the stated percentage and base, not the inconsistent illustrative amount.",
           "Association-dependent fund choice and six-month calendar-year fixed-term eligibility remain open."
+        ],
+        "checked": [
+          "parameters.employer_funds[*].rate",
+          "parameters.employer_funds[*].employee_min_rate",
+          "parameters.employer_funds[*].fixed_base_by_level"
         ]
       },
       {
@@ -10541,6 +11102,248 @@
           "TFR: the overtime is out and the continuous night work is in; the EDR is not in the list, which it reads as closed. The file keeps the EDR in and says so.",
           "45 hours: art. 19 favours the pay x 45/40, the text does not settle it. Twelve months: the text does not say how many days.",
           "IPCA: 181.83 less 45.75 is 136.08 at level 2; the check of the parties is asked, a new agreement is not. It did not have p. 81, with the scale to the other levels."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-multiservizi-anip-events",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 8, 11, 29, 34 and 40 and 52-bis: the pay of the events the file did not compute, on the text of 31 May 2011 (CNEL 105782) and that of 8 June 2021 (CNEL 139292, art. 11 p. 10, art. 52-bis p. 25).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.probation_exit",
+          "work_rules.travel_allowance.relocation_months",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.absence_rules.reasons",
+          "work_rules.sickness_rules.comporto_windows",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.absence_rules.hours_at_hourly_quota"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          }
+        ],
+        "findings": [
+          "The 90 further days of the leave for gender violence, at 70% of the pay (art. 52-bis), were not in the file and a run with them was refused.",
+          "A dismissal in the probation is paid to the 15th or to the end of the month (art. 8); the file paid the days served.",
+          "The allowance of a transfer (art. 29) was not in the file: a third of the month, two thirds and a fifteenth for each dependant with a family.",
+          "The 7% of the day for a rest moved with short notice (art. 40) was not in the file.",
+          "The first day of a suspension not warned of in time is paid 70% of the tabellare to the operai (art. 34 n. 2); it could only be deducted whole.",
+          "The comporto of a fixed-term contract is a third of its length (art. 11); the file gave it the 365 days of a permanent one, with the pay of the firm to the end.",
+          "An absence of hours is deducted at the hourly quota (art. 19: 'il divisore mensile è 173'); a run with one was refused without a rate."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-multiservizi-anip-leaves",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 31, 35, 36, 37, 61 and 69 and Allegato 8: the bank of the hours, the paid leaves, the study permits, the training of the apprentices and the health fund.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.study_permits",
+          "work_rules.paid_training",
+          "parameters.health_funds[asim]",
+          "work_rules.time_supplements.overtime_bank_share"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          }
+        ],
+        "findings": [
+          "Art. 36: the 150 hours of the study permits were not in the file, so a run with them was refused.",
+          "Allegato 8: the training of an apprentice outside the shift is paid at the plain hour; the file had no rule and refused it.",
+          "Art. 69: the apprentices are enrolled in ASIM and the 0.50 of a new enrolment is owed; the file left both out.",
+          "Art. 31: the overtime a worker banks was refused; its premium is now paid whole."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-multiservizi-anip-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, its pay, Art. 21 - Quattordicesima mensilità, p. 41 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused.",
+          "The clause names no day of the pay the quattordicesima equals ('in atto al 30 giugno' and the like are not in it): the pay of July, when it is paid from 1 July, is a declared reading. The engine took that of June."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-multiservizi-anip-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the text layer of p. 41 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-multiservizi-anip-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          }
+        ],
+        "findings": [
+          "MATCH: the clause names the twelve months, 1 July to 30 June.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "Not settled by the clause: it gives no day of the pay the quattordicesima equals. Its own reading is the pay at the payment, with low confidence; the file declares the same."
+        ]
+      },
+      {
+        "id": "2026-12-25-pi-multiservizi-anip-events-leaves",
+        "date": "2026-12-25",
+        "scope": "Fourteen questions on the clauses of the events and of the leaves of the compiled text, asked without the answers of the file.",
+        "checked": [
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.probation_exit",
+          "work_rules.travel_allowance.relocation_months",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.absence_rules.hours_at_hourly_quota",
+          "work_rules.study_permits",
+          "work_rules.paid_training"
+        ],
+        "outcome": "confirmed",
+        "findings": [
+          "Same amounts: 207.38 for five days of violence leave past the ninetieth, 434.50 and 1,129.70 for a transfer, 4.11 for a rest day moved, 22.60 for three hours of absence, 75.35 for ten hours of a union leader, 150 hours of study whole for a part-timer.",
+          "Probation: the half month, or the whole one, as in the file. It does not say how to count the days before the hiring: half a month would be 651.75, the file pays the working days to the 15th, 592.50 for who was hired on 2 March."
+        ],
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "separate_model",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-multiservizi-anip-bank-comporto",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 31, the month in which the banked hours not rested are paid, and arts. 11 and 51, the pay of a fixed term past a third of its length.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.sickness_rules.comporto_windows"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          }
+        ],
+        "findings": [
+          "The hours of the bank were in no account, so those not rested were never paid. They are paid with June of the next year, a reading declared in the rule.",
+          "Art. 51 suspends the relation past the limit of the job kept, for every worker: the end of the pay of a fixed term at a third of its length rests on that sentence, now quoted."
+        ]
+      },
+      {
+        "id": "2026-12-25-pi-multiservizi-anip-differences",
+        "date": "2026-12-25",
+        "scope": "The bank of the hours, the sick pay of a fixed term past the job kept, the ASIM share in the probation and the 70% of a day lost without notice, asked without the answers of the file. The points where the reader differs or finds the text silent: the file keeps its reading and declares the other.",
+        "checked": [
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.sickness_rules.comporto_windows",
+          "parameters.health_funds[asim]",
+          "work_rules.absence_rules.reasons"
+        ],
+        "outcome": "flagged",
+        "findings": [
+          "Bank: the premium at once, the hours rested within six months and paid within twelve at the hour in force; the text names no month of payment.",
+          "Fixed term: the job is kept two months of a contract of six. The pay of the operai would go on to day 180 while the contract lasts: no sentence on the operai ties it to the limit. It did not quote the suspension of art. 51. For the impiegati the pay ends with the limit.",
+          "ASIM: 6.00, 4.00 and the 0.50 of a new member. Nothing in the probation and nothing for the month of a hiring on the 20th: the file charges both.",
+          "Day without notice: 24.79 as a 22nd of the tabellare, or 25.22 as eight hours, which it finds closer to the words \"ore perdute\". The file takes the day off as a 22nd and gives back 24.79."
+        ],
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "separate_model",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-multiservizi-anip-whole-perimeter",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Every article and annex of the text of 2021 read whole for a pay clause with no rule, and compared with the signed texts of 2011 and 2021.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays",
+          "work_rules.sickness_rules.owed",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          },
+          {
+            "url": "https://www.istat.it/wp-content/uploads/2026/06/Comunicazione-Ipca-nei-15-giugno-2026.pdf",
+            "sha256": "b702630655934790af6429422736ff786724e6e2c3d76f2158703cace8b5e16e"
+          }
+        ],
+        "findings": [
+          "Art. 41 (2021 text, p. 58): one of the four religious holidays that falls on the weekly rest day is paid like the others, a 22nd of the globale; the run paid nothing. It reaches who rests on a Thursday (19 March, 14 May and 4 June 2026) or on a Monday (29 June 2026), and who rests on a Sunday when 19 March or 29 June is one: none in 2026 and 2027, then 19 March 2028.",
+          "Art. 51: a check that does not find the worker takes the employer's part of the first ten days away; the run refused the case.",
+          "Art. 43: a recall to arms has the indemnity of the law; the run had no rule for it.",
+          "The clauses with no value of their own are listed in a note: higher duties, leaves without pay, resignations that owe the notice, penalties, refunds, sums of local agreements.",
+          "The 2021 text the union put together agrees word by word with the signed texts of 31 May 2011 and 8 June 2021, but for the updated references to the laws, the abrogated arts. 13 and 14, the amounts of art. 10 for the parameters 115 and 125, and art. 69, whose long wording (accord of 2014) is only there.",
+          "Art. 73-bis: the check of June 2026 on 2025 gives no rise: actual 1.9%, below the forecast of 2.0%.",
+          "Art. 42, the 40 hours of reduced time: the text has no rule for a month worked in part, and the file left it open, so the end of an employment begun or ended inside a month was an estimate. READING: a month over 15 days counts whole, as for the ferie of the same article, 25.12 at level 2 for who leaves on 20 March 2026. A second model (gpt-6-sol), without our answer, found the text silent and chose no monthly reading."
         ]
       }
     ]

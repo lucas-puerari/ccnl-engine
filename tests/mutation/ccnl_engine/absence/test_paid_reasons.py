@@ -38,17 +38,23 @@ def _paid() -> tuple[AbsenceReason, ...]:
 @pytest.mark.parametrize(
     ("reason", "day", "share"),
     [
-        ("child_sickness", date(2026, 12, 31), Decimal(0)),
+        ("child_sickness", date(2026, 12, 31), None),
         ("child_sickness", date(2027, 1, 1), Decimal("0.5")),
         ("child_sickness", date(2027, 12, 31), Decimal("0.5")),
         ("child_sickness", date(2028, 1, 1), Decimal("0.8")),
-        ("other", date(2028, 1, 1), Decimal(0)),
-        (None, date(2028, 1, 1), Decimal(0)),
+        ("other", date(2028, 1, 1), None),
+        (None, date(2028, 1, 1), None),
     ],
 )
-def test_the_share_of_the_day(reason: str | None, day: date, share: Decimal) -> None:
+def test_the_share_of_the_day(
+    reason: str | None, day: date, share: Decimal | None
+) -> None:
     """50% in 2027, 80% from 2028, nothing before or for another reason."""
-    assert paid_share(_paid(), reason, day) == share
+    found = paid_share(_paid(), reason, day)
+
+    assert (None if found is None else (found.share, found.base)) == (
+        None if share is None else (share, None)
+    )
 
 
 @pytest.mark.parametrize(
@@ -93,6 +99,21 @@ def test_the_shares_increase_in_date() -> None:
     data["shares"] = list(reversed(data["shares"]))
     with pytest.raises(ValidationError, match="increase in date"):
         AbsenceReason.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    "limits",
+    [{"categories": ("operaio",)}, {"longest_days": 1}],
+    ids=["categories", "days"],
+)
+def test_the_limits_are_of_the_shares(limits: dict[str, object]) -> None:
+    """An unpaid leave has no share to limit; a paid one takes them."""
+    data = {**_paid()[0].model_dump(), **limits}
+    assert AbsenceReason.model_validate(data).shares
+
+    unpaid = {**data, "shares": (), "suspends_accrual": True}
+    with pytest.raises(ValidationError, match="for a reason with shares"):
+        AbsenceReason.model_validate(unpaid)
 
 
 @pytest.mark.parametrize(

@@ -8,6 +8,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ccnl_engine.sickness.integration.contract.models import ContractShareComporto
 from ccnl_engine.sickness.window.rules import (
     day_after_months,
     months_after,
@@ -215,6 +216,8 @@ class ComportoWindow(ComportoBand):
         apprentice: The comporto of an apprentice
             (``SicknessWorker.apprentice``) over the same window, if the CCNL
             sets its own.
+        fixed_term_share: The comporto of a fixed-term contract at most, as a
+            part of its planned length, if the CCNL sets one.
     """
 
     comporto_days: int = Field(ge=1)
@@ -226,6 +229,7 @@ class ComportoWindow(ComportoBand):
     cases_left_out: ComportoCases | None = None
     exclusions: ComportoExclusions | None = None
     apprentice: ApprenticeWindow | None = None
+    fixed_term_share: ContractShareComporto | None = None
 
     def first_day(self, day: date, spans: Sequence[tuple[date, date]] = ()) -> date:
         """Return the first day of the window that holds ``day``.

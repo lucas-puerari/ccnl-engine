@@ -11,6 +11,55 @@
       "related": []
     },
     "tax_sector": "terziario",
+    "insured_groups": {
+      "by_level": {
+        "A1": "fabbricati_portieri",
+        "A2": "fabbricati_portieri",
+        "A3": "fabbricati_portieri",
+        "A4": "fabbricati_portieri",
+        "A5": "fabbricati_portieri",
+        "A6": "fabbricati_portieri",
+        "A7": "fabbricati_portieri",
+        "A8": "fabbricati_portieri",
+        "A9": "fabbricati_portieri",
+        "C1": "fabbricati_impiegati",
+        "C2": "fabbricati_impiegati",
+        "C3": "fabbricati_impiegati",
+        "C4": "fabbricati_impiegati",
+        "C4_PRIMO_IMPIEGO": "fabbricati_impiegati",
+        "D1": "fabbricati_portieri",
+        "D2": "fabbricati_impiegati",
+        "D3": "fabbricati_impiegati",
+        "D4": "fabbricati_impiegati"
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "portieri-ipotesi-2025",
+            "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+            "kind": "altro",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "published_on": "2025-10-30",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          "page": "69",
+          "section": "Art. 110 c. 2 - Iscrizione enti previdenziali ed assicurativi",
+          "quote": "Agli effetti delle contribuzioni INPS, vanno considerati assimilati: a) ai portieri, i lavoratori di cui al profilo professionale D1); b) agli impiegati, i lavoratori di cui ai profili professionali D2), D3) e D4)."
+        },
+        "transformation": "Profiles A are the porters and C the office staff (art. 18); D1 goes with the porters, D2, D3 and D4 with the office staff. Profiles B, the operai e pulitori of INPS Tabella 7.20, pay the rates of the sector and are not listed.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T03:14:38Z",
+          "effective_from": "2025-11-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T03:18:35Z",
+          "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off"
+        }
+      }
+    },
     "signatories": [
       "Confedilizia",
       "FILCAMS-CGIL",
@@ -100,7 +149,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS: uses 2026-terziario.json (same tax_sector as commercio-confcommercio and turismo-federalberghi)."
+        "text": "INPS: the rates of the terziario (CSC 7.06.01), less what the porters and the office staff do not pay: the levels are meta.insured_groups, the shares inps.insured_groups of the contribution file. An apprentice pays the rates of the law, whatever the group. CARRIED OVER FROM 2014: the IVS of the porters (A1 to A9 and D1), 32.30% and 8.84% of it the worker's, is that of INPS circ. 194/2014, allegato 1, Tabella 7.20; no later INPS table of the CSC was found. To be confirmed on an independent payroll or on a real F24 of a condominium with a porter. A first comparison takes a profile B, whose rates are those of the sector table of the year."
       },
       {
         "kind": "info",
@@ -125,6 +174,10 @@
         "kind": "info",
         "text": "TERMINATION NOTICE: arts. 132, 135, 137 and 139 by profile, lodging and service, for either cause, from the next day (the start on the 1st or 16th is optional). The elimination of the porterage (art. 133, 12 months for profile A) is the dismissal ground closure. Not modelled: the doubled notice within one year of a transfer of the building or the formation of a condominium (art. 143 c. 4), and the employer's need of the worker's consent to pay the notice in lieu.",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "info",
+        "text": "SICKNESS OF PROFILES A, C AND D (art. 106, PDF pp. 67-68), what the caller decides: the causes of c. 7 (cosmetic treatment, alcohol and drugs, listed sports, races, wilful crimes) are owed no indemnity, so such an illness is not stated as a sickness of the run; the loss of the indemnity at a missed check (art. 105 c. 6) is not computed and blocks; the indemnity of a part time follows the contractual hours, not the average of the six months before (c. 2)."
       }
     ]
   },
@@ -737,7 +790,214 @@
         },
         "note": "Quote read by OCR of a scanned PDF."
       }
-    }
+    },
+    "una_tantum": [
+      {
+        "code": "UT_2025",
+        "covers_from": "2023-01-01",
+        "covers_until": "2025-10-31",
+        "paid_on_exit": true,
+        "exit_causes": [
+          "dismissal"
+        ],
+        "installments": [
+          {
+            "paid_in": "2025-11-01",
+            "amounts": {
+              "A1": "456.26",
+              "A2": "456.26",
+              "A3": "500.00",
+              "A4": "500.00",
+              "A5": "456.26",
+              "A6": "478.10",
+              "A7": "478.10",
+              "A8": "500.79",
+              "A9": "500.79",
+              "B1": "558.77",
+              "B2": "531.24",
+              "B3": "530.32",
+              "B4": "493.75",
+              "B5": "465.13",
+              "C1": "822.51",
+              "C2": "754.26",
+              "C3": "660.60",
+              "C4": "556.38",
+              "C4_PRIMO_IMPIEGO": "474.69",
+              "D1": "529.64",
+              "D2": "529.15",
+              "D3": "529.15",
+              "D4": "529.15"
+            }
+          },
+          {
+            "paid_in": "2026-06-01",
+            "amounts": {
+              "A1": "456.26",
+              "A2": "456.26",
+              "A3": "500.00",
+              "A4": "500.00",
+              "A5": "456.26",
+              "A6": "478.10",
+              "A7": "478.10",
+              "A8": "500.79",
+              "A9": "500.79",
+              "B1": "558.77",
+              "B2": "531.24",
+              "B3": "530.32",
+              "B4": "493.75",
+              "B5": "465.13",
+              "C1": "822.51",
+              "C2": "754.26",
+              "C3": "660.60",
+              "C4": "556.38",
+              "C4_PRIMO_IMPIEGO": "474.69",
+              "D1": "529.64",
+              "D2": "529.15",
+              "D3": "529.15",
+              "D4": "529.15"
+            }
+          },
+          {
+            "paid_in": "2027-06-01",
+            "amounts": {
+              "A1": "456.26",
+              "A2": "456.26",
+              "A3": "500.00",
+              "A4": "500.00",
+              "A5": "456.26",
+              "A6": "478.10",
+              "A7": "478.10",
+              "A8": "500.79",
+              "A9": "500.79",
+              "B1": "558.77",
+              "B2": "531.24",
+              "B3": "530.32",
+              "B4": "493.75",
+              "B5": "465.13",
+              "C1": "822.51",
+              "C2": "754.26",
+              "C3": "660.60",
+              "C4": "556.38",
+              "C4_PRIMO_IMPIEGO": "474.69",
+              "D1": "529.64",
+              "D2": "529.15",
+              "D3": "529.15",
+              "D4": "529.15"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "13, 85",
+            "section": "Tabella E - Una tantum per vacanza contrattuale; art. 147 cc. 4 e 5",
+            "quote": "A ristoro del periodo di vacanza contrattuale [...] ai lavoratori verrà corrisposto un importo economico una tantum secondo quanto indicato, per ciascun profilo professionale, nella tabella E) [...]. Detti importi [...] vengono corrisposti ai lavoratori in forza in ciascuna data di scadenza, in n. 3 rate di pari importo, unitamente alla retribuzione dei mesi di novembre 2025, giugno 2026 e giugno 2027. Tali importi non sono utili ai fini del calcolo del TFR e non concorrono alla maturazione di altri istituti contrattuali diretti e/o indiretti. 5. Ai lavoratori che hanno lavorato nel periodo 01/01/2023 - 31/10/2025 e che cesseranno il proprio rapporto di lavoro a seguito di licenziamento nel periodo 01/11/2025 - 30/06/2027, sarà comunque dovuta l’intera somma a titolo di una tantum di cui alla Tabella E), con eventuale saldo ancora dovuto da liquidarsi unitamente alle competenze tutte di fine rapporto."
+          },
+          "transformation": "Table E states the total and each of the three installments: the installments are read. A worker hired after 31 October 2025 is owed none. An apprentice is owed the whole amount of the level: no clause reduces it. A dismissed worker takes the installments still to come with the last pay; a resignation, a death, an agreed end and the end of a fixed term do not (a fixed term ended early by a dismissal states it). 'L'intera somma' is read as all the installments, each still in proportion to the months and the hours of c. 4: read as the whole table amount whatever the service, a worker hired within the period would take more.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:18:35Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:18:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+            "effective_from": "2025-11-01"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-ipotesi-2025",
+                "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                "kind": "altro",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "published_on": "2025-10-30",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "85",
+              "section": "Art. 147 c. 4 - Tabelle retributive",
+              "quote": "Gli importi indicati verranno riproporzionati sulla base della permanenza in servizio di ciascun lavoratore nel periodo 01/01/2023 - 31/10/2025 e sulla base dell'orario di lavoro contrattuale tenuto da ciascun lavoratore nello stesso periodo."
+            },
+            "transformation": "The months of service in the 34 from January 2023 to October 2025. The text does not say what makes a month: one with 15 days of service counts whole. It names no absence, so none reduces it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:18:35Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:18:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+              "effective_from": "2025-11-01"
+            }
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-ipotesi-2025",
+                "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                "kind": "altro",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "published_on": "2025-10-30",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "85",
+              "section": "Art. 147 c. 4 - Tabelle retributive",
+              "quote": "Gli importi indicati verranno riproporzionati sulla base della permanenza in servizio di ciascun lavoratore nel periodo 01/01/2023 - 31/10/2025 e sulla base dell'orario di lavoro contrattuale tenuto da ciascun lavoratore nello stesso periodo."
+            },
+            "transformation": "In proportion to the contractual hours over the full time. The clause looks at the hours of the covered period: those of the run stand for them, so a worker whose hours changed since has the amount of the hours of today.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:18:35Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:18:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+              "effective_from": "2025-11-01"
+            }
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-ipotesi-2025",
+                "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                "kind": "altro",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "published_on": "2025-10-30",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "85",
+              "section": "Art. 147 c. 4 - Tabelle retributive",
+              "quote": "A ristoro del periodo di vacanza contrattuale, durante il quale ha prodotto i suoi effetti il CCNL scaduto il 31.12.2022 [...] nel periodo 01/01/2023 - 31/10/2025"
+            },
+            "transformation": "It pays for months of earlier years: arrears taxed apart (art. 17 c. 1 lett. b TUIR).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T03:18:35Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T03:18:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+              "effective_from": "2025-11-01"
+            }
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -5135,7 +5395,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "7eab8a0a4a759bfd7abfab70a29366b7d60da2b3ea1ba4f36937e0998d2c3f70",
+    "source_hash": "701953cf7a83278bb77176aafe62e07d3e80b2fa317520e978945ed196ded46d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5690,28 +5950,220 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "0",
-      "full_pay_integration_rate": "0.6",
+      "carenza_integration_rate": "0.65",
+      "full_pay_integration_rate": "0.75",
+      "day_bands": [
+        {
+          "day_from": 4,
+          "day_until": 21,
+          "integration_rate": "0.65"
+        },
+        {
+          "day_from": 21,
+          "integration_rate": "0.75"
+        }
+      ],
+      "entitlement": {
+        "service_months": 3,
+        "short_unpaid_days": 2
+      },
+      "carenza_min_days": 8,
+      "comporto_calendar_year": true,
       "max_duration_days": 180,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-portieri-custodi-2025",
-            "title": "CCNL Portieri e Custodi (Confedilizia) 2025",
-            "kind": "tabella_retributiva",
-            "url": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/"
+            "document_id": "portieri-ipotesi-2025",
+            "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+            "kind": "altro",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "published_on": "2025-10-30",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
           },
-          "section": "Art. malattia — carenza 2 giorni (0%); gg3-20: 60%, gg21-60: 68%, gg61-180: 73%"
+          "page": "67-69",
+          "section": "Art. 106 cc. 1, 3 e 5 - Indennità economiche; art. 105 c. 7; art. 107; art. 108 c. 1",
+          "quote": "Durante il periodo di malattia, il datore di lavoro corrisponderà al lavoratore interessato una indennità giornaliera (con esclusione della giornata di riposo settimanale), nelle seguenti misure: a) fino al 20° giorno: una indennità pari al 65% della retribuzione media globale lorda giornaliera [...] con un minimo di € 28,00. In caso di malattia di durata continuativa non superiore ai 14 giorni l'indennità giornaliera di cui sopra decorrerà dal 3° giorno di malattia. [...] Per gli eventi morbosi contratti successivamente all'1/1/2022, il periodo di carenza sarà indennizzato per le malattie di durata superiore a 8 giorni. I primi tre giorni di malattia sono comunque compresi, e quindi computati, nel limite dei 180 giorni [...], ancorché restino esclusi dalla indennità. b) dal 21° giorno di malattia, compreso, in poi: un'indennità pari al 75% [...] con un minimo di € 31,00. [...] 5. Per i lavoratori di nuova assunzione, il diritto alla corresponsione dell'indennità giornaliera prevista dal presente articolo decorre dal 1° giorno successivo al terzo mese dell'assunzione."
         },
+        "transformation": "Profiles A, C and D, whom INPS does not cover (art. 108 c. 1): the employer pays the whole indemnity on the gross daily pay of art. 107 (the month without the extra months, by the divisor of the absences). Days 1 and 2 are unpaid in an illness of up to 8 days and paid from 9 on. Day 3 is paid in both: 'decorrerà dal 3° giorno' and 'i primi tre giorni [...] restino esclusi' disagree, and the reading more favourable to the worker is taken; the other pays one day less (A3: 34.48). Nothing is owed before the day after the third month from the hire, and an illness under way is paid from that day. The minimums of 28 and 31 euro a day are of an indemnity measured on the gross pay, so gross, and go down with a part time (c. 2): no table of the agreement reaches them (the lowest, A1, pays 31.01 at 65% and 35.78 at 75%, an apprentice of D1 at 80% 28.80). An apprentice, whom INPS insures (L. 296/2006 art. 1 c. 773), has the indemnity of INPS and from the employer the rest up to these rates: art. 108 c. 1 gives the lack of cover as the reason of art. 106 and says nothing of the apprentices (arts. 35-36 neither), so the reading better for the worker is taken. The refund the employer asks of the Cassa Portieri (c. 8, on a regulation of art. 11 not held) is not a fact of the payslip.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-10-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T03:18:35Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T03:18:35Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+          "effective_from": "2025-11-01"
+        }
+      }
+    },
+    "sickness_rules_by_level": {
+      "B1": {
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "comporto_calendar_year": true,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "67-69",
+            "section": "Art. 108 c. 2 - Campo di applicazione; art. 105 c. 7",
+            "quote": "2. La stessa normativa non si applica ai lavoratori con profili professionali B), dell'art. 18, in quanto essi già fruiscono dell'indennità economica di malattia da parte dell'Istituto competente per legge."
+          },
+          "transformation": "Profiles B have the INPS indemnity alone (50% from day 4 to day 20, 66.66% from day 21), advanced by the employer: the agreement adds nothing and leaves the three waiting days unpaid. The post is kept for the 180 days of art. 105 c. 7, which names every worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:18:35Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:18:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+            "effective_from": "2025-11-01"
+          }
         }
       },
-      "comporto_calendar_year": true
+      "B2": {
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "comporto_calendar_year": true,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "67-69",
+            "section": "Art. 108 c. 2 - Campo di applicazione; art. 105 c. 7",
+            "quote": "2. La stessa normativa non si applica ai lavoratori con profili professionali B), dell'art. 18, in quanto essi già fruiscono dell'indennità economica di malattia da parte dell'Istituto competente per legge."
+          },
+          "transformation": "Profiles B have the INPS indemnity alone (50% from day 4 to day 20, 66.66% from day 21), advanced by the employer: the agreement adds nothing and leaves the three waiting days unpaid. The post is kept for the 180 days of art. 105 c. 7, which names every worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:18:35Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:18:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+            "effective_from": "2025-11-01"
+          }
+        }
+      },
+      "B3": {
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "comporto_calendar_year": true,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "67-69",
+            "section": "Art. 108 c. 2 - Campo di applicazione; art. 105 c. 7",
+            "quote": "2. La stessa normativa non si applica ai lavoratori con profili professionali B), dell'art. 18, in quanto essi già fruiscono dell'indennità economica di malattia da parte dell'Istituto competente per legge."
+          },
+          "transformation": "Profiles B have the INPS indemnity alone (50% from day 4 to day 20, 66.66% from day 21), advanced by the employer: the agreement adds nothing and leaves the three waiting days unpaid. The post is kept for the 180 days of art. 105 c. 7, which names every worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:18:35Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:18:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+            "effective_from": "2025-11-01"
+          }
+        }
+      },
+      "B4": {
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "comporto_calendar_year": true,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "67-69",
+            "section": "Art. 108 c. 2 - Campo di applicazione; art. 105 c. 7",
+            "quote": "2. La stessa normativa non si applica ai lavoratori con profili professionali B), dell'art. 18, in quanto essi già fruiscono dell'indennità economica di malattia da parte dell'Istituto competente per legge."
+          },
+          "transformation": "Profiles B have the INPS indemnity alone (50% from day 4 to day 20, 66.66% from day 21), advanced by the employer: the agreement adds nothing and leaves the three waiting days unpaid. The post is kept for the 180 days of art. 105 c. 7, which names every worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:18:35Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:18:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+            "effective_from": "2025-11-01"
+          }
+        }
+      },
+      "B5": {
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "comporto_calendar_year": true,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "67-69",
+            "section": "Art. 108 c. 2 - Campo di applicazione; art. 105 c. 7",
+            "quote": "2. La stessa normativa non si applica ai lavoratori con profili professionali B), dell'art. 18, in quanto essi già fruiscono dell'indennità economica di malattia da parte dell'Istituto competente per legge."
+          },
+          "transformation": "Profiles B have the INPS indemnity alone (50% from day 4 to day 20, 66.66% from day 21), advanced by the employer: the agreement adds nothing and leaves the three waiting days unpaid. The post is kept for the 180 days of art. 105 c. 7, which names every worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T03:18:35Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T03:18:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+            "effective_from": "2025-11-01"
+          }
+        }
+      }
     },
     "parental_hourly": {
       "provenance": {
@@ -6466,6 +6918,36 @@
           "RISCALDAMENTO_SOSTITUTIVA: It stays in a month wholly without pay (owed_without_pay): a porter on unpaid leave may still live in the unheated lodging. The clause on the lodging in an unpaid leave has not been read (the document is a scan); if the lodging is not kept, that month pays none of the 33.96.",
           "ALLOGGIO_PROVA: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 123.31. The document is a scan: its clause on unpaid leave was not looked for.",
           "ALLOGGIO_SOSTITUTO_VANO: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 11.50 a room. The energy the employer states for the same substitute (Employment.service_lodging.energy_substitute) follows the rooms. The document is a scan: its clause on unpaid leave was not looked for."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 104-108, 110 and 147 and Table E of the agreement of 30 October 2025, on the page images of pp. 13 and 67 and the OCR of the others; INPS circ. 194/2014 allegato 1, Tabella 7.20.",
+        "independence": "same_process",
+        "checked": [
+          "meta.insured_groups",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_level",
+          "parameters.una_tantum"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2014/12/Circolare_3410/Allegati/1456_Circolare-numero-194-del-30-12-2014_Allegato-n-1.pdf",
+            "sha256": "f89b56c2036cb85a4a4b8e8cc9df92aec7696f069543088f3f600e0b81722184"
+          }
+        ],
+        "findings": [
+          "INPS: the file paid every worker the rates of the cleaners. A porter (A, D1) pays 8.84% instead of 9.19% and the employer 0.35 and 2.44 points less; for the office staff (C, D2, D3, D4) the employer owes no 2.44 of sickness. The porters' 32.30% rests on the INPS table of 2014: no later one of the CSC was found.",
+          "Sickness: 65% to day 20 and 75% from day 21, the first two days paid from an illness of 9 days, nothing in the first three months; the file had 60% and no waiting day. Profiles B have the INPS indemnity alone.",
+          "One-off: the installments of June 2026 and June 2027 were missing. Table E read on the page image: 16 rows, each installment a third of its total to the cent."
         ]
       }
     ]

@@ -13,8 +13,10 @@ from ccnl_engine.compensation.entry.absences import known_absences
 from ccnl_engine.compensation.entry.step.rules import category_step
 from ccnl_engine.compensation.entry.transition import require_effective_salary
 from ccnl_engine.compensation.fixed_term.rules import with_fixed_term_tfr
+from ccnl_engine.compensation.payment_day.rules import with_pay_day
 from ccnl_engine.contribution.cigo.activity import with_activity_cigo
 from ccnl_engine.contribution.fpls.rules import with_fpls_discontinuity
+from ccnl_engine.contribution.insured_group.models import with_insured_group
 from ccnl_engine.contribution.rate.rules import with_employer_facts
 from ccnl_engine.contribution.special_fund.models import with_special_fund
 from ccnl_engine.employer.option.rules import check_options
@@ -29,15 +31,12 @@ from ccnl_engine.fund.solidarity.models import (
 from ccnl_engine.period.context.agreement.elements import with_pay_elements
 from ccnl_engine.period.context.agreement.hire_day import from_the_hire_day
 from ccnl_engine.period.context.agreement.sector import with_employer_sector
+from ccnl_engine.period.context.agreement.week.services import with_worker_week
 from ccnl_engine.period.context.agreement.worker.rules import with_worker_pay
 from ccnl_engine.sickness.counting.rules import with_window_counting
 from ccnl_engine.sickness.variant import rules as sickness_variant
 from ccnl_engine.types import present
-from ccnl_engine.working_time.flat_pay.rules import flat_pay_divisor
-from ccnl_engine.working_time.rota.rules import with_rota
 from ccnl_engine.working_time.subsector.rules import with_subsector
-from ccnl_engine.working_time.week import rules as week
-from ccnl_engine.working_time.week.role.rules import with_role_week
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL, TaxSector
@@ -77,10 +76,8 @@ _CONTRIBUTION_FIELDS = (
 class RunContract:
     """CCNL, level, dates and yearly rules of a run.
 
-    ``provincial_unknown`` and ``premium_unknown`` mark elements awaiting
-    employer replacement facts, ``option_unstated`` the elements left to an
-    employer option not stated. ``sector_unknown`` marks INPS alternatives.
-    ``territorial_gap`` and ``territorial_unpriced`` mark a provincial table not
+    The ``*_unknown`` fields wait for a fact of the employer, ``option_unstated``
+    for an option not stated; the ``territorial_*`` ones mark a provincial table not
     applied, ``by_category`` the CCNL of each category a premium may ask for.
     """
 
@@ -125,25 +122,8 @@ def load_contract(
         InvalidInputError: On an expired level or an option of another CCNL.
     """
     period_id = request.period_id
-    base = week.with_level_divisor(
-        resolve_ccnl(repo, request.ccnl_id), request.level_code, request.category
-    )
-    ccnl = with_rota(
-        week.with_week_days(
-            week.with_week_divisor(
-                with_role_week(
-                    flat_pay_divisor(base, request.weekly_hours, request.level_code),
-                    request.full_time_weekly_hours,
-                    request.held_roles,
-                ),
-                request.full_time_weekly_hours,
-                _category(base, request),
-                request.level_code,
-            ),
-            request.full_time_week_days,
-        ),
-        request.rota,
-    )
+    base = resolve_ccnl(repo, request.ccnl_id)
+    ccnl = with_worker_week(base, request, _category(base, request))
     check_options(ccnl.meta.ccnl_id, ccnl.parameters.employer_options, request.employer)
     ccnl, sector_unknown = with_employer_sector(ccnl, request.employer.inps_sector)
     ccnl = with_window_counting(
@@ -168,12 +148,16 @@ def load_contract(
         selected_level = ccnl.level_by_code(request.level_code)
     except ValueError:
         raise UnknownLevelError(request.level_code, ccnl.meta.ccnl_id) from None
-    tctx = from_the_hire_day(
-        TemporalContext.from_period(
-            period_id.year, period_id.month, request.payment_date
+    tctx = with_pay_day(
+        from_the_hire_day(
+            TemporalContext.from_period(
+                period_id.year, period_id.month, request.payment_date
+            ),
+            selected_level,
+            request.employment_period,
         ),
-        selected_level,
-        request.employment_period,
+        ccnl,
+        request.run,
     )
     if not level_in_force(selected_level, tctx.competence):
         msg = (
@@ -187,7 +171,7 @@ def load_contract(
     elements = with_pay_elements(
         ccnl,
         request,
-        tctx.competence,
+        tctx.pay,
         () if family is None else repo.load_territorial_tables(family),
         _category(ccnl, request),
     )
@@ -237,7 +221,10 @@ def load_contract(
     )
     if year_rules.inps is not None:
         inps = with_employer_facts(
-            year_rules.inps.for_public_fund(ccnl.meta.public_pension_fund),
+            with_insured_group(
+                year_rules.inps.for_public_fund(ccnl.meta.public_pension_fund),
+                ccnl.meta.insured_group(level.code),
+            ),
             request.employer,
             headcount,
         )

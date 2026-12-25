@@ -244,7 +244,7 @@ def individual_element_decisions(ctx: RunContext) -> tuple[CalculationDecision, 
     if not elements:
         return ()
     contract = ctx.contract
-    day = contract.tctx.competence
+    day = contract.tctx.pay
     ccnl = contract.ccnl
     ruleset = ccnl.ruleset
     decisions = []

@@ -18,7 +18,6 @@ from ccnl_engine.sickness.cumulation.pay_count import PayCountRules
 from ccnl_engine.sickness.cumulation.vertical.models import VerticalLimits
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.integration.band.models import (
-    ContractShareComporto,
     SicknessSeniorityBand,
     SicknessTermBand,
 )
@@ -27,6 +26,7 @@ from ccnl_engine.sickness.integration.condition.models import (
     SeriousIllnessRule,
     ShortAbsenceReduction,
 )
+from ccnl_engine.sickness.integration.contract.models import ContractShareComporto
 from ccnl_engine.sickness.integration.proportion.models import ContractProportion
 
 __all__ = ["SicknessCumulation"]
