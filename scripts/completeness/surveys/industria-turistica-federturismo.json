@@ -1810,6 +1810,17 @@
       ]
     },
     {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Art. 116; Art. 117",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
+      ],
+      "text": 1,
+      "page": 123,
+      "quote": "saranno detratti i ratei relativi ai periodi di"
+    },
+    {
       "id": "training_fund",
       "variant": "quadrifor",
       "clause": "Articolo 102",

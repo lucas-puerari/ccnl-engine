@@ -1623,6 +1623,17 @@
       "quote": "non maturano per i periodi di assenza del lavoratore senza diritto alla"
     },
     {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Art. 160 comma 3 (2024); Art. 161 comma 5 (2024)",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
+      ],
+      "text": 2,
+      "page": 45,
+      "quote": "saranno detratti i ratei relativi"
+    },
+    {
       "id": "night_work",
       "variant": "open_air_night_role",
       "clause": "Art. 267; art. 269 comma 2",
