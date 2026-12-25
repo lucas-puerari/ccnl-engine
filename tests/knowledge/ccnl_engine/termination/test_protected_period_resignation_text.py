@@ -22,7 +22,8 @@ own bands the same way: DMO Federdistribuzione art. 183, Industria turistica
 (renewal of 21 December 2024, p. 33, c. 5; art. 138: 45 days), AGIDAE allegato 6,
 Studi professionali art. 110, Terziario Confesercenti art. 200 and Turismo
 Confesercenti 2018 art. 178 (hotels, travel agencies and the general part
-share one notice table).
+share one notice table), and Pulizia artigianato art. 45 (2014, p. 28): two months
+of a level 3 impiegato, from 16 March to 15 May.
 """
 
 from __future__ import annotations
@@ -121,6 +122,7 @@ def test_outside_the_protected_period_the_worker_owes_the_notice() -> None:
     [
         ("dmo-federdistribuzione", "II", "60", Decimal(2)),
         ("industria-turistica-federturismo", "C2", "45", Decimal("1.5")),
+        ("pulizia-artigianato-confartigianato", "3", "61", Decimal(2)),
         ("scuole-private-agidae", "L4", "61", Decimal(2)),
         ("studi-professionali-confprofessioni", "3S", "50", Decimal(50) / 30),
         ("terziario-confesercenti", "V", "45", Decimal("1.5")),
@@ -129,6 +131,7 @@ def test_outside_the_protected_period_the_worker_owes_the_notice() -> None:
     ids=[
         "dmo-federdistribuzione",
         "industria-turistica-federturismo",
+        "pulizia-artigianato-confartigianato",
         "scuole-private-agidae",
         "studi-professionali-confprofessioni",
         "terziario-confesercenti",

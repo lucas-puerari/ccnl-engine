@@ -145,7 +145,10 @@ _PULIZIA = "pulizia-artigianato-confartigianato"
 
 @pytest.mark.parametrize(
     ("period", "paid"),
-    [(PeriodId(2026, 12), {}), (PeriodId(2027, 9), {"ex": Decimal(32)})],
+    [
+        (PeriodId(2026, 12), {"rol": Decimal(16) / 12}),
+        (PeriodId(2027, 9), {"ex": Decimal(32)}),
+    ],
 )
 def test_pulizia_carries_the_ex_festivita_to_september(
     period: PeriodId, paid: dict[str, Decimal]
@@ -153,7 +156,8 @@ def test_pulizia_carries_the_ex_festivita_to_september(
     """Art. 23: used by 30 September of the next year, else paid; no choice.
 
     Without the employer's choice the 2026 hours are kept in December and
-    paid with the September 2027 pay.
+    paid with the September 2027 pay.  The permits of art. 21, of which the
+    run knows the twelfth of December, are paid in their year.
     """
     hours = Decimal(352) if period.year == 2026 else Decimal(384)
     result = _run(

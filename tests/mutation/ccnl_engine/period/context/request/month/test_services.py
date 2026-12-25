@@ -66,6 +66,27 @@ def test_the_month_of_the_end_pays_each_stretch(end: date, gross: Decimal) -> No
     assert _gross(_ending(end)) == gross
 
 
+@pytest.mark.parametrize(
+    ("ended", "level_attained"),
+    [(date(2026, 1, 13), False), (date(2026, 1, 14), False), (date(2026, 1, 15), True)],
+    ids=["before-the-end", "with-the-training", "a-day-after"],
+)
+def test_an_employment_that_ends_with_the_training(
+    ended: date, *, level_attained: bool
+) -> None:
+    """No day at the level attained unless the employment goes on."""
+    worker = replace(
+        _WORKER,
+        contract_type=_ending(date(2026, 1, 14)),
+        employment_period=EmploymentPeriod(date(2023, 1, 1), ended),
+    )
+    result = _ENGINE.calculate_period(period(worker, 1))
+    apprentice = replace(worker, contract_type=_ending(date(2026, 1, 31)))
+    whole = _ENGINE.calculate_period(period(apprentice, 1))
+
+    assert (result.period_gross > whole.period_gross) is level_attained
+
+
 def test_a_month_after_the_end_is_not_split() -> None:
     """February after a January end: the qualified pay."""
     assert _gross(_ending(date(2026, 1, 14)), month=2) == _gross(Permanent(), month=2)

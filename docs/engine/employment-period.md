@@ -118,7 +118,14 @@ employment dates and never from the runs already closed:
   records the `day_units` accrued beyond the whole months. A threshold
   can count working days instead of calendar days (`working_days`: Monday to
   Saturday, Cooperative sociali art. 79, "superiore ai 15 giorni
-  lavorativi"). The rule is stored only for
+  lavorativi"). `unpaid_periods_deducted` marks a clause that takes the
+  periods without pay off the extra months (Turismo art. 160 c. 3: "saranno
+  detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti"):
+  the days of an `AbsenceEvent` absent whole accrue nothing, whatever its
+  `suspends_accrual`, an absence of some hours leaves the day served (one worth a
+  day or more that does not fill the days it covers is still asked), and under
+  `working_days_26` each day absent takes a twenty-sixth off the month, in
+  February as in July. The rule is stored only for
   the 66 CCNLs whose signed text was read, with the article and the quote
   (status `assumed` until a named reviewer checks it). The other CCNLs use
   the engine default, at least 15 days, recorded as a `missing` rule: a run

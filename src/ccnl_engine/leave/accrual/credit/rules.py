@@ -61,7 +61,7 @@ def month_credit(
 def paid_month_credit(
     rule: MonthCredit | None, employment: MonthService, paid: MonthService, before: int
 ) -> tuple[Decimal, bool, int]:
-    """Return the credit of a month whose days without any pay mature nothing.
+    """Return the credit of a month whose days absent mature nothing.
 
     Under the twenty-sixths rule each day absent takes a twenty-sixth off the
     month: a month of 24 or of 27 working days loses no more and no less than

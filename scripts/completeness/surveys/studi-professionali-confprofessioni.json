@@ -1083,6 +1083,17 @@
       ]
     },
     {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Articolo 142",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
+      ],
+      "text": 0,
+      "page": 74,
+      "quote": "saranno detratti i ratei relativi ai"
+    },
+    {
       "id": "transfer_allowance",
       "variant": "family_and_nonfamily",
       "clause": "Articolo 116",
