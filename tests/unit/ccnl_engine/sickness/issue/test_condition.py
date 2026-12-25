@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.sickness.cumulation.worker import SicknessWorker
 from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from ccnl_engine.sickness.integration.entitlement.models import SicknessEntitlement
@@ -125,9 +125,9 @@ def test_the_hire_is_asked_by_a_ccnl_that_pays_after_a_service() -> None:
     three = SicknessEntitlement(service_months=3)
     paid, unpaid = _segment(SickDayKind.CARENZA), _segment(SickDayKind.CARENZA, "0")
     (issue,) = condition_issues(_EPISODE, _service_terms(three, None), (paid,))
-    assert (issue.code, issue.fact, issue.capability, issue.status) == (
+    assert (issue.code, issue.cause, issue.capability, issue.status) == (
         "sickness_service_unknown",
-        "employment_period",
+        IssueCause.CONDITION,
         "sickness",
         CalculationStatus.PROVISIONAL,
     )

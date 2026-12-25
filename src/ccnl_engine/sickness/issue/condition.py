@@ -80,8 +80,8 @@ def condition_issues(
                 "service; state the hire (EmploymentPeriod.started_on), the "
                 "treatment is paid meanwhile",
                 CalculationStatus.PROVISIONAL,
-                fact="employment_period",
                 capability=CAPABILITY,
+                cause=IssueCause.CONDITION,
             )
         )
     if (

@@ -24,8 +24,8 @@ from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 _ZERO, _RATE, _STAY = Decimal(0), Decimal("0.65"), Decimal("0.60")
 _MONDAY = date(2026, 3, 2)
-_WITHIN = CcnlDay(rate=_RATE, beyond_comporto=False)
-_BEYOND = CcnlDay(rate=_RATE, beyond_comporto=True)
+_WITHIN = CcnlDay(beyond_comporto=False, rate=_RATE, carenza_rate=_RATE)
+_BEYOND = CcnlDay(beyond_comporto=True, rate=_RATE, carenza_rate=_RATE)
 _THREE_MONTHS = SicknessEntitlement(service_months=3)
 
 
