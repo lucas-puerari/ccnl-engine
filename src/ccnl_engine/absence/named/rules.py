@@ -37,7 +37,6 @@ if TYPE_CHECKING:
 
 __all__ = [
     "LEAVE_IN_SENIORITY",
-    "deducted_reason_path",
     "leave_seniority_issue",
     "paid_share_of",
     "suspending_leave",
@@ -155,22 +154,6 @@ def paid_share_of(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
         return paid.share
     part = terms.base(day, FIELD, FEATURE, paid.base)
     return paid.share * part.monthly / pay_divided(event, terms, rules).monthly
-
-
-def deducted_reason_path(event: AbsenceEvent, terms: HourlyTerms) -> tuple[str, ...]:
-    """Return the path of an absence deducted although it states its reason.
-
-    A CCNL that pays the absences of a reason in full, which no
-    ``AbsenceRules.reasons`` can say yet, declares the path as a limitation
-    (Comparto Sanità art. 44 c. 4: the sickness of a child).
-
-    Returns:
-        ``<ccnl_id>/<reason>_deducted`` for a stated reason without a share
-        of its own; nothing for the other absences.
-    """
-    if terms.ccnl is None or event.reason is None or paid_share_of(event, terms):
-        return ()
-    return (f"{terms.ccnl.meta.ccnl_id}/{event.reason}_deducted",)
 
 
 def unpaid_part(event: AbsenceEvent, terms: HourlyTerms, rate: Decimal) -> AbsenceEvent:
