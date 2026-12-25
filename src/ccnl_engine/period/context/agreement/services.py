@@ -15,6 +15,7 @@ from ccnl_engine.compensation.entry.transition import require_effective_salary
 from ccnl_engine.compensation.fixed_term.rules import with_fixed_term_tfr
 from ccnl_engine.contribution.cigo.activity import with_activity_cigo
 from ccnl_engine.contribution.fpls.rules import with_fpls_discontinuity
+from ccnl_engine.contribution.insured_group.models import with_insured_group
 from ccnl_engine.contribution.rate.rules import with_employer_facts
 from ccnl_engine.contribution.special_fund.models import with_special_fund
 from ccnl_engine.employer.option.rules import check_options
@@ -232,7 +233,10 @@ def load_contract(
     )
     if year_rules.inps is not None:
         inps = with_employer_facts(
-            year_rules.inps.for_public_fund(ccnl.meta.public_pension_fund),
+            with_insured_group(
+                year_rules.inps.for_public_fund(ccnl.meta.public_pension_fund),
+                ccnl.meta.insured_group(level.code),
+            ),
             request.employer,
             headcount,
         )

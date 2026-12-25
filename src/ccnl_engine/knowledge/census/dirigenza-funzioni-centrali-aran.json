@@ -416,11 +416,14 @@
         "section": "Congedi dei genitori c. 4"
       },
       "discriminant": "first_30_days_under_three",
-      "rule": "ccnl/dirigenza-funzioni-centrali-aran:child_sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "child_sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track 30 fully paid days per year per child under three across parents; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-child-sickness]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[dirigenza-funzioni-centrali-aran]"
+      ],
+      "remediation": "Recheck Art. 15 c. 4 (congedi dei genitori), CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023 (PDF p. 24)."
     },
     {
       "id": "complex_structure_allowance_healthcare",
@@ -536,11 +539,14 @@
         "section": "Congedi dei genitori c. 2"
       },
       "discriminant": "full_fixed_position",
-      "rule": "ccnl/dirigenza-funzioni-centrali-aran:maternity_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Ensure full fixed salary incl. position and evaluated result remuneration during maternity/paternity, test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-paternity]"
+      ],
+      "remediation": "Recheck Art. 15 c. 2 (congedi dei genitori), CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023 (PDF p. 23)."
     },
     {
       "id": "meal_voucher_healthcare_remote",
@@ -724,7 +730,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "8 training/exam days, 3 bereavement, 3 personal, 15 marriage at full pay including coordination but excluding attendance/overtime; test."
+      "remediation": "Art. 18 (PDF p. 24). The fifteen days of marriage are paid by work_rules.insured_absence.employer_paid. Missing: the eight days of exams and training, three of bereavement and three of personal reasons, with their limits."
     },
     {
       "id": "parental_leave_first_30_days",
@@ -735,11 +741,14 @@
         "section": "Congedi dei genitori c. 3"
       },
       "discriminant": "first_30_days",
-      "rule": "ccnl/dirigenza-funzioni-centrali-aran:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track shared 30 days fully paid across parents, count leave and service; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-parental]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[dirigenza-funzioni-centrali-aran]"
+      ],
+      "remediation": "Recheck Art. 15 c. 3 (congedi dei genitori), CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023 (PDF p. 23)."
     },
     {
       "id": "performance_bonus_top_evaluation",
@@ -1545,11 +1554,14 @@
         "section": "Congedi per le donne vittime di violenza cc. 1-4"
       },
       "discriminant": "ninety_days_paid",
-      "rule": "ccnl/dirigenza-funzioni-centrali-aran:violence_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay up to 90 working days over three years at maternity rate, preserve leave/thirteenth/seniority; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-violence]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[dirigenza-funzioni-centrali-aran]"
+      ],
+      "remediation": "Recheck Congedi per le donne vittime di violenza, c. 3, CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023 (PDF p. 25)."
     },
     {
       "id": "working_time_healthcare_38_hours",

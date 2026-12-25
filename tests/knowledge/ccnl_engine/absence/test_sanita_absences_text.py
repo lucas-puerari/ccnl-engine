@@ -92,26 +92,30 @@ def test_an_injury_keeps_the_whole_pay() -> None:
 
 
 @pytest.mark.parametrize(
-    ("day_hours", "whole", "indemnity"),
-    [("7.2", 5, "331.96"), ("6", 6, "398.36")],
+    ("day_hours", "whole", "lost"),
+    [("7.2", 5, "0"), ("6", 6, "17.68")],
     ids=["five-day-week", "six-day-week"],
 )
 def test_the_days_of_parental_leave_by_the_hour(
-    day_hours: str, whole: int, indemnity: str
+    day_hours: str, whole: int, lost: str
 ) -> None:
     """A week of 36 hours is five days of a five-day week, six of a six-day one.
 
-    The statutory 80% of 2,298.21 x 13/12 / 30, 82.9909 a day, for each of them.
+    Five of the thirty days of the whole pay are left (art. 44 c. 3): the sixth
+    day has 80% and loses 20% of 6 x 2,298.21 / 156 = 88.39.
     """
     hours = Decimal(day_hours)
     leave = HourlyParentalLeaveEvent(
         tuple(LeaveHours(_WEEK[0] + timedelta(days=n), hours) for n in range(whole)),
         date(2025, 6, 1),
-        ParentalLeaveTaken(0, 0, 0),
+        ParentalLeaveTaken(25, 25, 0),
         hours,
+        topped_up_days_before=Decimal(25),
+        protection_ended_on=date(2025, 9, 1),
     )
+    result = run(3, leave)
 
-    assert paid(run(3, leave), "_evt0_inps") == Decimal(indemnity)
+    assert paid(result, "_abs") - paid(result, "_own") == Decimal(lost)
 
 
 def test_the_150_hours_of_study() -> None:

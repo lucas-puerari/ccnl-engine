@@ -7,11 +7,19 @@ azienda pari al 50% della normale retribuzione" from 1 January 2027, 80%
 from 1 January 2028.  An ``AbsenceEvent`` of that reason deducts the pay of
 its hours less that share.
 
+Multiservizi art. 34 point 2: the hours an operaio loses on the first day of a
+suspension not warned of in time are paid "il 70% della retribuzione tabellare",
+so the share is of that element alone, the deduction of the whole pay.
+
 Autoscuole art. 23 E-F: an unpaid leave "senza decorrenza di anzianità".  An
 ``AbsenceEvent`` of that reason suspends the accrual
 (:mod:`ccnl_engine.absence.named.rules`).  Past the leave of art. 23 A the
 employment "rimane sospeso, salvo la decorrenza dell'anzianità agli effetti
 del preavviso e del T.F.R." (c. 11): the TFR accrues on the pay deducted.
+
+Comparto Sanità 2022-2024 art. 57: a strike takes off "la retribuzione di cui al
+comma 2, lett. b)", the pay of the overtime hour, and not the whole monthly pay
+an unpaid day takes off (``AbsenceRules.base_excluded``).
 """
 
 from __future__ import annotations
@@ -23,7 +31,9 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 
 __all__ = ["AbsenceReason", "PaidShare", "paid_share"]
 
@@ -34,12 +44,14 @@ class PaidShare(BaseModel):
     Attributes:
         valid_from: First day of the absence the share holds for.
         share: Share of the normal pay paid, above 0 and below 1.
+        base: The monthly elements the share is of, when not the whole pay.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     valid_from: date
     share: Decimal = Field(gt=Decimal(0), lt=Decimal(1))
+    base: HourlyBaseMethod | None = None
 
 
 class AbsenceReason(BaseModel):
@@ -53,6 +65,11 @@ class AbsenceReason(BaseModel):
             institute, the ratei and the ferie among them.
         tfr_accrues: Whether the TFR accrues all the same, on the pay the
             days deduct.
+        categories: The worker categories the shares are for; empty for all.
+        longest_days: Calendar days of one absence the shares cover, when the
+            clause pays the first ones alone.
+        hourly_base: Whether the days divide the pay of the hourly base,
+            where the clause on the other absences names more elements.
         provenance: The clause.
     """
 
@@ -62,15 +79,25 @@ class AbsenceReason(BaseModel):
     shares: tuple[PaidShare, ...] = ()
     suspends_accrual: bool = False
     tfr_accrues: bool = False
+    categories: tuple[WorkerCategory, ...] = ()
+    longest_days: int | None = Field(default=None, ge=1)
+    hourly_base: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _one_effect(self) -> Self:
-        if bool(self.shares) == self.suspends_accrual:
-            msg = "an absence reason has shares or suspends the accrual, one of the two"
+        effects = (bool(self.shares), self.suspends_accrual, self.hourly_base)
+        if sum(effects) != 1:
+            msg = (
+                "an absence reason has shares, suspends the accrual or divides the "
+                "hourly base, one of the three"
+            )
             raise ValueError(msg)
         if self.tfr_accrues and not self.suspends_accrual:
             msg = "tfr_accrues is for a reason that suspends the accrual"
+            raise ValueError(msg)
+        if not self.shares and (self.categories or self.longest_days):
+            msg = "categories and longest_days are for a reason with shares"
             raise ValueError(msg)
         days = [s.valid_from for s in self.shares]
         if any(b <= a for a, b in itertools.pairwise(days)):
@@ -81,14 +108,14 @@ class AbsenceReason(BaseModel):
 
 def paid_share(
     paid: tuple[AbsenceReason, ...], reason: str | None, day: date
-) -> Decimal:
+) -> PaidShare | None:
     """Return the share of the pay of an absence of ``reason`` on ``day``.
 
     Returns:
-        The share in force on ``day`` for the reason; zero for an absence
+        The share in force on ``day`` for the reason; ``None`` for an absence
         without a reason, of a reason the CCNL does not pay, or before its
         first share.
     """
     rule = next((p for p in paid if p.reason == reason), None)
     shares = [] if rule is None else [s for s in rule.shares if s.valid_from <= day]
-    return shares[-1].share if shares else Decimal(0)
+    return shares[-1] if shares else None

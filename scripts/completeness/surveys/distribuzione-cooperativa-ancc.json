@@ -341,6 +341,14 @@
       ]
     },
     {
+      "id": "paid_leave",
+      "variant": "unpaid_absence",
+      "clause": "Art. 115",
+      "requirement_ids": [
+        "paid_leave_unpaid_absence"
+      ]
+    },
+    {
       "id": "parental_leave",
       "variant": "current_inps",
       "clause": "Art. 170",
@@ -800,6 +808,14 @@
       "quote": "lavoratori in 40 ore settimanali con applicazione del divisore co",
       "requirement_ids": [
         "working_hours_small_coops_40"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Art. 190",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
       ]
     }
   ],

@@ -24,6 +24,7 @@ from ccnl_engine.sickness.cumulation.rules import (
     CumulativeTreatment,
     SicknessWorker,
 )
+from ccnl_engine.sickness.cumulation.vertical.rules import with_vertical_limits
 from ccnl_engine.sickness.cumulation.year.contract_length.rules import for_contract
 from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
 from ccnl_engine.sickness.day.episode_extension import full_from_first_day
@@ -134,6 +135,7 @@ class SickPayRules:
             return None
         if self.fixed_term:
             cumulation = cumulation.in_proportion(self.worker.contract_months)
+        cumulation = with_vertical_limits(cumulation, self.worker)
         return CumulativeTreatment(
             self.ccnl, cumulation, episode, history.earlier(episode), self.worker
         )
@@ -259,12 +261,15 @@ def _unpaid_carenza_from(ccnl: SicknessRules, length: int) -> int | None:
         length: Calendar days of the episode past its first day.
 
     Returns:
-        The episode index up to which the carenza is unpaid: every waiting
-        day under ``carenza_min_days``, the first under
+        The episode index up to which the carenza is unpaid: under
+        ``carenza_min_days`` every waiting day, or those of
+        ``SicknessEntitlement.short_unpaid_days``; the first under
         ``carenza_first_day_min_days``; ``None`` when all are paid.
     """
     if ccnl.carenza_min_days is not None and length < ccnl.carenza_min_days:
-        return _EVERY_DAY
+        entitlement = ccnl.entitlement
+        unpaid = None if entitlement is None else entitlement.short_unpaid_days
+        return unpaid or _EVERY_DAY
     first = ccnl.carenza_first_day_min_days
     if first is not None and length < first:
         return 1

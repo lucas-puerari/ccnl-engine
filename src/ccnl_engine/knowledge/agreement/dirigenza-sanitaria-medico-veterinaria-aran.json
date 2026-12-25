@@ -2404,13 +2404,13 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "10142eeb40b1a11c8aa46f21df0e5555307eaaa87f3502c95a9d38b79d8d08b8",
+    "source_hash": "7ed5aae3b21c62ee2833d1cdb0516651949edc8cb4de42e245422d879531aa28",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2898,29 +2898,67 @@
             }
           }
         }
-      ]
-    },
-    "absence_rules": {
-      "daily_divisor_method": "by_hourly",
-      "daily_hours": "7.6",
-      "provenance": {
-        "status": "derived",
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-area-sanita-2022-2024",
-            "title": "CCNL Area Sanità 2022-2024",
+            "document_id": "ccnl-area-sanita-2019-2021",
+            "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024 (ARAN)",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "published_on": "2024-01-23",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
           },
-          "section": "Art. 28 CCNL 23.01.2024 — Orario di lavoro (7h36'/giorno su 5 giorni)"
+          "page": "96",
+          "section": "Art. 59 cc. 4-5",
+          "quote": "4. La retribuzione oraria si ottiene dividendo le corrispondenti retribuzioni mensili di cui al comma 2 per 156. 5. Le clausole contrattuali indicano di volta in volta a quale base retributiva debba farsi riferimento per calcolare la retribuzione giornaliera ed oraria."
         },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:53:19Z",
+          "verification_status": "verified",
+          "effective_from": "2024-01-24",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:53:19Z",
+          "review_id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-day-without-pay"
         }
       }
+    },
+    "absence_rules": {
+      "daily_divisor_method": "by_26",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-sanita-2019-2021",
+            "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024 (ARAN)",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "published_on": "2024-01-23",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          "page": "96",
+          "section": "Art. 59 c. 3 (retribuzione giornaliera)",
+          "quote": "La retribuzione giornaliera si ottiene dividendo le corrispondenti retribuzioni mensili di cui al comma 2 per 26."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:53:19Z",
+          "verification_status": "verified",
+          "effective_from": "2024-01-24",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:53:19Z",
+          "review_id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-day-without-pay"
+        },
+        "transformation": "A day without pay takes off the monthly pay over 26, an hour over 156 (c. 4). Art. 27 c. 15 (PDF p. 50) sends the hours not made up to this article: \"si opera la proporzionale decurtazione della retribuzione e del trattamento economico accessorio, come determinato dall'art. 59\", so both the pay and the accessory pay of the month are divided. C. 5 leaves the base to each clause and none names that of a whole day: the whole monthly pay is our reading. The CCNL of 27 February 2026 does not replace the article (its art. 3 c. 1, PDF p. 7, keeps the clauses it does not replace).",
+        "note": "Our reading: a month worked in part follows the same day, though art. 59 names neither a hire nor an exit. Net pay of a hire on 16 March 2026: 1,841.87 here, 1,977.54 with the hours the file took before (7.6 a day over 156)."
+      },
+      "hours_at_hourly_quota": true,
+      "base_excluded": []
     },
     "leave_rules": {
       "default_annual_days": "28",
@@ -3254,6 +3292,261 @@
           }
         }
       }
+    },
+    "insured_absence": {
+      "employer_paid": [
+        {
+          "leave": "maternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "published_on": "2024-01-23",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "69",
+              "section": "Art. 41 c. 2 (congedi dei genitori)",
+              "quote": "Nel periodo di congedo per maternità e per paternità di cui agli artt. 16, 17, 27-bis e 28 del D.Lgs. n. 151 del 2001, alla dirigente o al dirigente spetta la retribuzione di cui all’art. 59, comma 2, lett. c) (Retribuzione e sue definizioni) inclusi i ratei di tredicesima ove maturati."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-employer-paid-leaves"
+            },
+            "transformation": "The pay of the days stays as it is, with every contribution: the administration pays it, not INPS (D.Lgs. 151/2001 art. 2 c. 2). The pay tied to the presence is not in it, and the performance premium follows the local agreement. It is the pay of art. 59 c. 2 lett. c)."
+          }
+        },
+        {
+          "leave": "paternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "published_on": "2024-01-23",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "69",
+              "section": "Art. 41 c. 2 (congedi dei genitori)",
+              "quote": "Nel periodo di congedo per maternità e per paternità di cui agli artt. 16, 17, 27-bis e 28 del D.Lgs. n. 151 del 2001, alla dirigente o al dirigente spetta la retribuzione di cui all’art. 59, comma 2, lett. c) (Retribuzione e sue definizioni) inclusi i ratei di tredicesima ove maturati."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-employer-paid-leaves"
+            },
+            "transformation": "The days of the leave of the father are paid as they are; the leave of art. 28 D.Lgs. 151/2001 is a maternity leave of the father. It is the pay of art. 59 c. 2 lett. c)."
+          }
+        },
+        {
+          "leave": "parental_leave",
+          "share": "1",
+          "max_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "published_on": "2024-01-23",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "69",
+              "section": "Art. 41 c. 3 (congedi dei genitori)",
+              "quote": "Nell’ambito del congedo parentale previsto, per ciascun figlio, dall’art. 32, comma 1 del D.Lgs. n. 151 del 2001, per le lavoratrici madri o in alternativa per i lavoratori padri, i primi trenta giorni, computati complessivamente per entrambi i genitori e fruibili anche frazionatamente, non riducono le ferie, i riposi di cui al D.Lgs. 151 del 2001 e sono valutati ai fini dell’anzianità di servizio nonché della maturazione della tredicesima mensilità e sono retribuiti per intero secondo quanto previsto dal comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-employer-paid-leaves"
+            },
+            "transformation": "Thirty calendar days for each child, of the two parents together (ParentalLeaveEvent.topped_up_days_before holds those already paid). They are days of the leave of art. 32, so they take the place of the first month the law pays at 80% and do not add to it. The later days have the share of art. 34 D.Lgs. 151/2001 of the pay they lose, which the administration pays (INPS circ. 40/2016 par. 1). The holidays between two periods count (c. 5)."
+          }
+        },
+        {
+          "leave": "child_sickness",
+          "share": "1",
+          "max_days": 30,
+          "child_age_years": 3,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "published_on": "2024-01-23",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "70",
+              "section": "Art. 41 c. 4 (congedi dei genitori)",
+              "quote": "Successivamente al congedo per maternità o di paternità, di cui al comma 2 e fino al terzo anno di vita del bambino (congedo per la malattia del figlio), nei casi previsti dall’art. 47 del D. Lgs. n. 151 del 2001, alle lavoratrici madri ed ai lavoratori padri sono riconosciuti trenta giorni per ciascun anno, computati complessivamente per entrambi i genitori, di assenza retribuita secondo le modalità di cui al comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-employer-paid-leaves"
+            },
+            "transformation": "An AbsenceEvent of reason child_sickness before the third birthday of the child, within the thirty calendar days of the year of the two parents together, takes nothing off the month. The days past them, and those of an older child, have no pay (D.Lgs. 151/2001 artt. 47 and 48)."
+          }
+        },
+        {
+          "leave": "gender_violence_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "published_on": "2024-01-23",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "61",
+              "section": "Art. 36 c. 3 (congedi per le donne vittime di violenza)",
+              "quote": "Il trattamento economico spettante alla dirigente è quello previsto per il congedo di maternità, dall’art. 41 (Congedi dei genitori)."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-employer-paid-leaves"
+            },
+            "transformation": "The days, or their halves by the hour, are paid as the maternity leave: the whole pay with every contribution. Ninety working days (c. 1), the length of the law."
+          }
+        },
+        {
+          "leave": "disability_permits",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "published_on": "2024-01-23",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "60",
+              "section": "Art. 35 c. 1 (assenze previste da particolari disposizioni di legge)",
+              "quote": "Il dirigente ha diritto, ove ne ricorrano le condizioni, ad assentarsi per fruire dei tre giorni di cui all' art. 33, comma 3, della Legge 5 febbraio 1992, n. 104. Tali assenze sono utili ai fini della maturazione delle ferie e della tredicesima mensilità e possono essere fruite anche ad ore per un totale di 18 ore mensili."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-employer-paid-leaves"
+            },
+            "transformation": "The three days, or their hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution."
+          }
+        },
+        {
+          "leave": "marriage_leave",
+          "share": "1",
+          "max_days": 15,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "published_on": "2024-01-23",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "59",
+              "section": "Art. 33 cc. 2 and 4 (assenze giornaliere retribuite)",
+              "quote": "2. Il dirigente ha altresì diritto ad assentarsi per 15 giorni consecutivi in occasione di matrimonio [...] Durante i predetti periodi al dirigente spetta l’intera retribuzione di cui all’art. 59, comma 2, lett. c) Retribuzione e sue definizioni)."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:44Z",
+              "review_id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-marriage-and-medical-hours"
+            },
+            "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The pay for overtime and that tied to the presence are left out by the text; they are of the events of the month. The pay is that of art. 59 c. 2 lett. c): the fixed elements, the position and the result. Named as in force by the CCNL of 27 February 2026 (PDF p. 14, c. 8)."
+          }
+        },
+        {
+          "leave": "medical_permit",
+          "share": "1",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "l-106-2025-art2",
+                "title": "L. 18 luglio 2025 n. 106, art. 2 (Normattiva)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+                "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+              },
+              "page": "art. 2",
+              "section": "Art. 2 cc. 1-2 L. 106/2025",
+              "quote": "Per le ore di permesso aggiuntive di cui al comma 1 si applica la disciplina prevista per i casi di gravi patologie richiedenti terapie salvavita e ai lavoratori compete un'indennità economica determinata nelle misure e secondo le regole previste dalla normativa vigente in materia di malattia."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:44Z",
+              "review_id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-marriage-and-medical-hours"
+            },
+            "transformation": "Our reading: the hours are paid whole. C. 2 gives them the rules of the life-saving therapies, and art. 39 c. 1 of the CCNL of 23 January 2024 (PDF p. 68: \"all’intero trattamento economico\") pays whole the days of those. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds. Limit: the ten hours are counted within one event; those of other events and other months of the year are not, so the caller keeps the count."
+          }
+        }
+      ]
     }
   },
   "verification": {
@@ -3638,6 +3931,75 @@
         ],
         "findings": [
           "The advance of the 2025-2027 renewal, 0.6% of the tabellare from April 2025 and 1% from July 2025, was not in the file."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-employer-paid-leaves",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Leaves the administration pays itself: CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN), Art. 41 c. 2 (congedi dei genitori); CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN), Art. 41 c. 2 (congedi dei genitori); CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN), Art. 41 c. 3 (congedi dei genitori); CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN), Art. 41 c. 4 (congedi dei genitori); CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN), Art. 36 c. 3 (congedi per le donne vittime di violenza); CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN), Art. 35 c. 1 (assenze previste da particolari disposizioni di legge).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          }
+        ],
+        "findings": [
+          "The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-day-without-pay",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The pay of a day and of an hour without pay: CCNL Area Sanità 23.1.2024 arts. 27 and 59.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          }
+        ],
+        "findings": [
+          "The day was 7.6 hours at 1/156 of the monthly pay (4.87%), from the working time of art. 27: art. 59 c. 3 prints 1/26 (3.85%).",
+          "The hourly base was minimo_tabellare without a source: art. 59 cc. 4-5 divide the monthly pay by 156, as the file of the other managers of the same agreement records."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-marriage-and-medical-hours",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN), Art. 33 cc. 2 and 4 (assenze giornaliere retribuite); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+            "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+          }
+        ],
+        "findings": [
+          "Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading."
         ]
       }
     ]

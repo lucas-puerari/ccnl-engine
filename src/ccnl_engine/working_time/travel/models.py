@@ -227,17 +227,27 @@ class CcnlTravelAllowance(BaseModel):
     host_element: str | None = None
     provenance: RuleProvenance | None = None
 
-    @model_validator(mode="after")
-    def _bands_or_quotas(self) -> Self:
-        kinds = (
+    @property
+    def _daily_kinds(self) -> int:
+        """How many ways of paying the day of a trasferta are stated."""
+        return sum((
             bool(self.bands),
             self.quotas is not None,
             self.daily_share is not None,
             self.expense_share is not None,
             self.meal_day is not None,
-        )
-        alone = self.travel_hours_share or self.relocation_share
-        if sum(kinds) != 1 and (any(kinds) or alone is None):
+        ))
+
+    @property
+    def transfers_alone(self) -> bool:
+        """Whether the CCNL pays the transfers and nothing for a trasferta."""
+        return not self._daily_kinds and self.travel_hours_share is None
+
+    @model_validator(mode="after")
+    def _bands_or_quotas(self) -> Self:
+        kinds = self._daily_kinds
+        relocation = self.relocation_share or self.relocation_months
+        if kinds > 1 or (self.transfers_alone and relocation is None):
             msg = "bands, quotas, meal days, a daily or expense share: exactly one"
             raise ValueError(msg)
         return self

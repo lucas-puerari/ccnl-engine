@@ -99,6 +99,8 @@ class _AmountsInput:
     :attr:`additional_month` run.  ``event_apart_inps_base`` is the part
     of ``event_inps_base`` taxed apart (art. 17 TUIR): its employee
     contributions are no deduction of the ordinary taxable.
+    ``event_figurative_pay`` is the pay a public employee lost in a leave, in
+    the base of the credit and life insurance contributions.
     ``recovery_plan`` is the installment recovery opened in this tax year,
     if one is running, ``ulteriore_plan`` the ulteriore detrazione plan
     opened by a conguaglio of this tax year.  ``installment_run`` tells
@@ -162,6 +164,7 @@ class _AmountsInput:
     fpls_days: Decimal | None = None
     event_separate_base: Decimal = Decimal(0)
     event_apart_inps_base: Decimal = Decimal(0)
+    event_figurative_pay: Decimal = Decimal(0)
     recovery_plan: RecoveryPlan | None = None
     ulteriore_plan: RecoveryPlan | None = None
     installment_run: InstallmentRun = field(default_factory=InstallmentRun)

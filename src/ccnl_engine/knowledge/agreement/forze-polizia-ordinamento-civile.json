@@ -7035,7 +7035,7 @@
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
     "verification_status": "unverified",
-    "source_hash": "80a61c0db9223015ad89359655a4c167a1afa926d9d0a6b4161dc1fdc3e0f967",
+    "source_hash": "070697c46b34d8cdda6da8230847476f36e8bd2682bb14c37d57df9c0398cccb",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -16189,25 +16189,22 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
+      "daily_divisor_method": "by_30",
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-forze-polizia-civile-2025",
-            "title": "CCNL Forze di Polizia ad Ordinamento Civile (ARAN) 2025",
-            "kind": "tabella_retributiva",
-            "url": "https://nazionale.autonomidipolizia.it/wp-content/uploads/2024/12/ipotesi-accordo-18-12-2024.pdf"
+            "document_id": "dpr-737-1981",
+            "title": "D.P.R. 25 ottobre 1981, n. 737 - sanzioni disciplinari per il personale dell'Amministrazione di pubblica sicurezza",
+            "kind": "dpr",
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1981-10-25;737",
+            "published_on": "1981-12-14"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "section": "Art. 4 (pena pecuniaria)",
+          "quote": "La pena pecuniaria consiste nella riduzione in misura non superiore a cinque trentesimi di una mensilità dello stipendio e degli altri assegni a carattere fisso e continuativo."
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-01-01"
-        }
+        "transformation": "The decrees that receive the agreements of the police (D.P.R. 39/2018, 57/2022 and 53/2025) do not say what a day without pay takes off. The day takes 1/30, the part of a monthly pay in which art. 4 counts a reduction of it, over the pay and the fixed allowances; art. 364 R.D. 827/1924, for the fixed payments of the State: \"Nel computo delle rate i mesi si calcolano tutti di trenta giorni\". Neither names an absence, so the value is a reading. The file had 1/26 without a source.",
+        "note": "Open point: an ordinary absence stays refused without a rate, since no text prices a day of absence. Art. 364 R.D. 827/1924 counts every month of the State's fixed payments as thirty days, but it is about closing a payment, not about an absence. With the 1/26 the file had, a hire on 16 March 2026 is 848.85 net and an exit on 13 March 938.09; with 1/30 they are 797.62 and 951.83."
       }
     },
     "leave_rules": {
@@ -16369,6 +16366,192 @@
           "review_id": "2026-12-05-ai-forze-polizia-ordinamento-civile-travel"
         }
       }
+    },
+    "insured_absence": {
+      "employer_paid": [
+        {
+          "leave": "maternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-39-2018-art8",
+                "title": "D.P.R. 15 marzo 2018 n. 39, art. 8 (Normattiva, testo vigente al 24/12/2026)",
+                "kind": "dpr",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2018-03-15;39~art8",
+                "sha256": "7ab1987ce587aa7a5647f0b39ef4f08c5b91a2bd888a5291841f3565d12d084e"
+              },
+              "page": "art. 8",
+              "section": "Art. 8 c. 7 (congedo parentale)",
+              "quote": "Al personale collocato in congedo di maternità o di paternità è attribuito il trattamento economico ordinario nella misura intera."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2018-05-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-employer-paid-leaves"
+            },
+            "transformation": "The pay of the days stays as it is, with every contribution: the administration pays it, not INPS (D.Lgs. 151/2001 art. 2 c. 2). The pay tied to the presence is not in it, and the performance premium follows the local agreement."
+          }
+        },
+        {
+          "leave": "paternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-39-2018-art8",
+                "title": "D.P.R. 15 marzo 2018 n. 39, art. 8 (Normattiva, testo vigente al 24/12/2026)",
+                "kind": "dpr",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2018-03-15;39~art8",
+                "sha256": "7ab1987ce587aa7a5647f0b39ef4f08c5b91a2bd888a5291841f3565d12d084e"
+              },
+              "page": "art. 8",
+              "section": "Art. 8 c. 7 (congedo parentale)",
+              "quote": "Al personale collocato in congedo di maternità o di paternità è attribuito il trattamento economico ordinario nella misura intera."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2018-05-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-employer-paid-leaves"
+            },
+            "transformation": "The days of the leave of the father are paid as they are; the leave of art. 28 D.Lgs. 151/2001 is a maternity leave of the father."
+          }
+        },
+        {
+          "leave": "gender_violence_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-57-2022-gu",
+                "title": "D.P.R. 20 aprile 2022 n. 57 (GU S.O. 21 del 31/05/2022)",
+                "kind": "dpr",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+                "published_on": "2022-05-31",
+                "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+              },
+              "page": "43",
+              "section": "Art. 25 c. 3 (congedo straordinario per donne vittime di violenza di genere)",
+              "quote": "Durante il periodo di congedo, alla dipendente è attribuito il trattamento economico fisso e continuativo nella misura intera."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-employer-paid-leaves"
+            },
+            "transformation": "The days, or their halves by the hour, are paid as the maternity leave: the whole pay with every contribution. Ninety days (c. 1); the engine counts the working days of the law."
+          }
+        },
+        {
+          "leave": "disability_permits",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "legge-104-1992-art33",
+                "title": "L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;104~art33",
+                "sha256": "6bd752dc31395051445668f14afa7712087cdd00a2972fa64259f8ef5574db40"
+              },
+              "page": "art. 33",
+              "section": "Art. 33 c. 3 L. 104/1992",
+              "quote": "ha diritto a fruire di tre giorni di permesso mensile retribuito coperto da contribuzione figurativa, anche in maniera continuativa"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2022-08-13",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-employer-paid-leaves"
+            },
+            "transformation": "The three days, or their hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution. The law speaks of the employee \"pubblico o privato\"."
+          }
+        },
+        {
+          "leave": "marriage_leave",
+          "share": "1",
+          "max_days": 15,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-3-1957-art40",
+                "title": "D.P.R. 10 gennaio 1957 n. 3, art. 40 (Normattiva, testo vigente al 24/12/2026)",
+                "kind": "dpr",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1957-01-10;3~art40",
+                "sha256": "648037e330609878e5056d9f63e2b6200b52e6c77de0c1505e5c196a50a7a17e"
+              },
+              "page": "art. 40",
+              "section": "Art. 40 c. 1 D.P.R. 3/1957",
+              "quote": "spettano al pubblico dipendente tutti gli assegni escluse le indennità per servizi e funzioni di carattere speciale e per prestazioni di lavoro straordinario."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
+              "verification_status": "verified",
+              "effective_from": "1996-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:44Z",
+              "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-marriage-and-medical-hours"
+            },
+            "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The leave is the congedo straordinario of art. 37 c. 2 (\"Nel caso di matrimonio l'impiegato ha diritto a 15 giorni di congedo straordinario\"), which art. 15 D.P.R. 395/1995 keeps for the police. The first day of a congedo straordinario loses a third (c. 1), but not in the cases of art. 37 c. 2: art. 3 c. 40 L. 537/1993, in the text of art. 22 c. 23 L. 724/1994. Limit: the congedo straordinario is of forty-five days a year in all, and the engine does not count them: the caller keeps the count. Limit: the allowances for special services left out by the text stay in the month when the caller states them."
+          }
+        },
+        {
+          "leave": "medical_permit",
+          "share": "1",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "l-106-2025-art2",
+                "title": "L. 18 luglio 2025 n. 106, art. 2 (Normattiva)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+                "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+              },
+              "page": "art. 2",
+              "section": "Art. 2 cc. 1-2 L. 106/2025",
+              "quote": "Per le ore di permesso aggiuntive di cui al comma 1 si applica la disciplina prevista per i casi di gravi patologie richiedenti terapie salvavita e ai lavoratori compete un'indennità economica determinata nelle misure e secondo le regole previste dalla normativa vigente in materia di malattia."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:44Z",
+              "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-marriage-and-medical-hours"
+            },
+            "transformation": "Our reading: the hours are paid whole. C. 1 gives them to every employee of a public employer and c. 2 gives them the rules of the life-saving therapies. No clause of the police on those was found; art. 71 c. 1 D.L. 112/2008 only takes them out of the cut of the pay in sickness. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds. Limit: the ten hours are counted within one event; those of other events and other months of the year are not, so the caller keeps the count."
+          }
+        }
+      ]
     }
   },
   "verification": {
@@ -16532,6 +16715,85 @@
           "work_rules.time_supplements",
           "work_rules.sickness_rules",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-forze-polizia-ordinamento-civile-employer-paid-leaves",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Leaves the administration pays itself: D.P.R. 15 marzo 2018 n. 39, art. 8 (Normattiva, testo vigente al 24/12/2026), Art. 8 c. 7 (congedo parentale); D.P.R. 15 marzo 2018 n. 39, art. 8 (Normattiva, testo vigente al 24/12/2026), Art. 8 c. 7 (congedo parentale); D.P.R. 20 aprile 2022 n. 57 (GU S.O. 21 del 31/05/2022), Art. 25 c. 3 (congedo straordinario per donne vittime di violenza di genere); L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026), Art. 33 c. 3 L. 104/1992.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2018-03-15;39~art8",
+            "sha256": "7ab1987ce587aa7a5647f0b39ef4f08c5b91a2bd888a5291841f3565d12d084e"
+          },
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+            "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;104~art33",
+            "sha256": "6bd752dc31395051445668f14afa7712087cdd00a2972fa64259f8ef5574db40"
+          }
+        ],
+        "findings": [
+          "The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-forze-polizia-day-without-pay",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What a day without pay takes off: the decrees of the police searched for a daily pay, then the rules of the State on the parts of a monthly pay.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1981-10-25;737",
+            "sha256": "71015289eac741f913cda10ba6fa5dd3ef67a4bcfbbd3084392727cd98d7ac2a"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1924-05-23;827~art364",
+            "sha256": "f3928fd221163575a088c4a2996e5e1723f456b01543668c0818977110c88fce"
+          }
+        ],
+        "findings": [
+          "The divisor was 26 with no clause behind it; both rules of the State count thirtieths. No text names a day of absence: the record stays derived."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-forze-polizia-ordinamento-civile-marriage-and-medical-hours",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: D.P.R. 10 gennaio 1957 n. 3, art. 40 (Normattiva, testo vigente al 24/12/2026), Art. 40 c. 1 D.P.R. 3/1957; L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1957-01-10;3~art40",
+            "sha256": "648037e330609878e5056d9f63e2b6200b52e6c77de0c1505e5c196a50a7a17e"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+            "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+          }
+        ],
+        "findings": [
+          "Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading."
         ]
       }
     ]

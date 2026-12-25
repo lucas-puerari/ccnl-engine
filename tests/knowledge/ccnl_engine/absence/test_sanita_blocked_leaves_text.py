@@ -1,19 +1,9 @@
-"""Comparto Sanità: the leaves the ente pays whole block a run that pays them short.
+"""Comparto Sanità: a life-saving therapy blocks a run that pays it short.
 
-CCNL 27.10.2025 (pages of the PDF):
-
-- Art. 39 c. 1 (p. 57): the three days a month of L. 104/1992.
-- Art. 41 cc. 1 and 3 (pp. 61-62): the days of life-saving therapies are out of the
-  comporto with "l'intero trattamento economico".
-- Art. 44 cc. 2-4 (p. 64): "l'intera retribuzione" in the leave for maternity and
-  paternity, in the first thirty days of parental leave, in thirty days a year of
-  sickness of a child.
-
-CCNL 2.11.2022 art. 53 c. 3 (p. 77): the leave of the victims of violence is paid
-as the maternity.
-
-The engine pays an INPS indemnity, an unpaid absence or the reduced sick pay in
-their place: each of these runs has a blocker of its own and is not payable.
+CCNL 27.10.2025 art. 41 cc. 1 and 3 (PDF pp. 61-62): the days of life-saving
+therapies are out of the comporto with "l'intero trattamento economico".  The
+engine counts them, so past the ninth month it pays the reduced sick pay in
+their place: that run has a blocker of its own and is not payable.
 """
 
 from __future__ import annotations
@@ -26,15 +16,6 @@ import pytest
 
 from ccnl_engine.events import (
     AbsenceEvent,
-    DisabilityPermitEvent,
-    GenderViolenceLeaveEvent,
-    HourlyParentalLeaveEvent,
-    InpsSicknessBase,
-    LeaveHours,
-    MaternityLeaveEvent,
-    ParentalLeaveEvent,
-    ParentalLeaveTaken,
-    PaternityLeaveEvent,
     SicknessEpisode,
 )
 from tests.knowledge.ccnl_engine.sanita_cases import run
@@ -45,9 +26,6 @@ if TYPE_CHECKING:
 
 pytestmark = pytest.mark.census("sanita-aran")
 
-_BASE = InpsSicknessBase(Decimal("2298.21"), Decimal("174.27"))
-_BORN = date(2025, 6, 1)
-_NONE_TAKEN = ParentalLeaveTaken(0, 0, 0)
 _WEEK = tuple(date(2026, 3, day) for day in range(2, 7))
 _MARCH = tuple(date(2026, 3, day) for day in range(1, 32))
 
@@ -66,7 +44,7 @@ def _blockers(result: PeriodResult) -> set[str]:
     return found - {"renewal_2025_2027_not_modelled"}
 
 
-def _absence(reason: str | None) -> AbsenceEvent:
+def _absence() -> AbsenceEvent:
     return AbsenceEvent(
         _WEEK[0],
         Decimal(36),
@@ -74,7 +52,6 @@ def _absence(reason: str | None) -> AbsenceEvent:
         working_days=5,
         no_pay_due=False,
         suspends_accrual=False,
-        reason=reason,
     )
 
 
@@ -86,60 +63,21 @@ def _sick(days_before: int, therapies: tuple[date, ...]) -> SicknessEpisode:
 
 
 @pytest.mark.parametrize(
-    ("event", "variant"),
-    [
-        (MaternityLeaveEvent(_MARCH[0], _MARCH[-1], _BASE), "maternity_paid_by_ente"),
-        (PaternityLeaveEvent(_WEEK, _BASE), "paternity_paid_by_ente"),
-        (
-            ParentalLeaveEvent(
-                _WEEK[0], _WEEK[-1], _BORN, _NONE_TAKEN, parental_base_pay=_BASE
-            ),
-            "parental_paid_by_ente",
-        ),
-        (
-            HourlyParentalLeaveEvent(
-                tuple(LeaveHours(day, Decimal("3.6")) for day in _WEEK[:2]),
-                _BORN,
-                _NONE_TAKEN,
-                Decimal("7.2"),
-                parental_base_pay=_BASE,
-            ),
-            "parental_paid_by_ente",
-        ),
-        (
-            GenderViolenceLeaveEvent(days=_WEEK, violence_base_pay=_BASE),
-            "violence_leave_paid_by_ente",
-        ),
-        (DisabilityPermitEvent(_WEEK[:3]), "disability_permits_paid_by_ente"),
-        (_absence("child_sickness"), "child_sickness_deducted"),
-        (_sick(270, _MARCH[:10]), "life_saving_therapy_counted"),
-        (_sick(540, _MARCH), "life_saving_therapy_counted"),
-    ],
-    ids=[
-        "maternity",
-        "paternity",
-        "parental",
-        "parental-by-the-hour",
-        "violence",
-        "law-104",
-        "child-sickness",
-        "therapy-at-90",
-        "therapy-past-the-comporto",
-    ],
+    "event",
+    [_sick(270, _MARCH[:10]), _sick(540, _MARCH)],
+    ids=["therapy-at-90", "therapy-past-the-comporto"],
 )
-def test_a_leave_the_ente_pays_whole_blocks_the_run(
-    event: WorkEvent, variant: str
-) -> None:
+def test_a_therapy_paid_short_blocks_the_run(event: WorkEvent) -> None:
     """The run names the limitation and cannot be paid."""
     result = run(3, event)
 
-    assert _blockers(result) == {variant}
+    assert _blockers(result) == {"life_saving_therapy_counted"}
     assert result.assurance.payability.value == "not_payable"
 
 
 @pytest.mark.parametrize(
     "event",
-    [_absence(None), _sick(270, ()), _sick(0, _MARCH)],
+    [_absence(), _sick(270, ()), _sick(0, _MARCH)],
     ids=["unpaid-absence", "sickness-at-90", "therapy-in-the-first-nine-months"],
 )
 def test_a_run_the_text_pays_so_is_not_blocked(event: WorkEvent) -> None:

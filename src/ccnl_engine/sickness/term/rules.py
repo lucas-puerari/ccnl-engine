@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.base.models import RegimeDailyBase
     from ccnl_engine.sickness.cure.models import ThermalCure
     from ccnl_engine.sickness.day.models import SickPayRules
+    from ccnl_engine.sickness.notice.models import NoticeSickness
     from ccnl_engine.sickness.short.models import ShortSicknessDeductions
 
 __all__ = ["DailyQuota", "SicknessTerms"]
@@ -37,12 +38,16 @@ class DailyQuota:
         daily_hours: Hours of one payable day, ``by_hourly`` only.
         rest_day: ``date.weekday()`` of the weekly rest of the worker, the
             day of the week without a quota.
+        days_off: Weekdays a vertical part time does not work, on which a
+            waiting day takes nothing off
+            (:func:`~ccnl_engine.sickness.term.pattern.rules.with_days_off`).
     """
 
     method: DailyDivisorMethod
     divisor: Decimal
     daily_hours: Decimal | None = None
     rest_day: int = SUNDAY
+    days_off: frozenset[int] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -106,6 +111,8 @@ class SicknessTerms:
         category_holidays: Holidays some categories are paid in full, when
             the one of the worker is not known.
         thermal_cure: The clause on the thermal cures, if the CCNL has one.
+        notice_sickness: The clause on an illness of the notice, if any.
+        notice_due: Whether the employment ends by an act that opens a notice.
     """
 
     employed: tuple[date, date] | None = None
@@ -135,3 +142,5 @@ class SicknessTerms:
     agreed_share: Decimal = Decimal(0)
     category_holidays: frozenset[date] = frozenset()
     thermal_cure: ThermalCure | None = None
+    notice_sickness: NoticeSickness | None = None
+    notice_due: bool = False

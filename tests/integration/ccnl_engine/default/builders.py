@@ -73,6 +73,7 @@ from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from tests.integration.ccnl_engine.default.event.builders import (
     absence_cases,
+    child_sickness_cases,
 )
 from tests.integration.ccnl_engine.default.fact.builders import (
     employer_cases,
@@ -316,6 +317,26 @@ def _employment_pair(
     true: Employment, default: Employment, names: str | None = None
 ) -> DefaultCase:
     return DefaultCase(_january(true), _january(default), names)
+
+
+def _nurse_pair(
+    true: WorkEvent, default: WorkEvent, names: str | None = None
+) -> DefaultCase:
+    """Return the January runs of a nurse, whose ente pays the leaves itself.
+
+    Returns:
+        The runs with ``true`` and with ``default``.
+    """
+    nurse = replace(
+        CONCIA_D2,
+        ccnl_id="sanita-aran",
+        level_code="PROFESSIONISTI",
+        category=WorkerCategory.IMPIEGATO,
+        roles=frozenset({"infermiere"}),
+    )
+    return DefaultCase(
+        _january(nurse, events=(true,)), _january(nurse, events=(default,)), names
+    )
 
 
 def _event_pair(
@@ -1210,6 +1231,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
         DefaultCase(_pharmacist(career), _pharmacist(None)) for career in (0, 200)
     ),
     **absence_cases(_event_pair),
+    **child_sickness_cases(_nurse_pair),
     **fixed_term_cases(_employment_pair),
     **pension_cases(_employment_pair, _january, DefaultCase),
     **employer_cases(_january, DefaultCase),

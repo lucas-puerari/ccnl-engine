@@ -4,11 +4,8 @@ A worker promoted on a day other than the first of a month is paid the
 level before for the days before the promotion and the new level from it
 (Commercio and Terziario art. 118, DMO art. 102: "Il lavoratore promosso a
 livello superiore ha diritto alla retribuzione contrattuale del nuovo
-livello").  No text read says how the month is split: the engine shares the
-monthly pay of the run between the two levels by the payable days of the
-CCNL daily quota (its unpaid-absence rule) on each side of the promotion,
-so the two stretches always make one month of the employed days, and the
-chain of the run is the one of each level times its share.
+livello").  No text read says how the month is split: the engine shares it by
+the payable days of the CCNL daily quota on each side of the promotion.
 """
 
 from __future__ import annotations
@@ -32,6 +29,7 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.allowance.models import Allowance
     from ccnl_engine.employment.fact.inputs import WeeklyHours
     from ccnl_engine.period.requests import PeriodCalculationRequest
+    from ccnl_engine.seniority.inputs import SeniorityFact
 
 __all__ = [
     "MonthChange",
@@ -70,11 +68,13 @@ class MonthSegment:
         starts_on: First day of the terms.
         level_code: Level in force from it.
         weekly_hours: Weekly hours in force from it, ``None`` for full time.
+        seniority: Seniority on it, ``None`` for that of the run.
     """
 
     starts_on: date
     level_code: str
     weekly_hours: WeeklyHours | None = None
+    seniority: SeniorityFact | None = None
 
 
 def segment_shares(
@@ -215,7 +215,7 @@ def _method(
     rules = None if ccnl.work_rules is None else ccnl.work_rules.absence_rules
     method = None if rules is None else rules.daily_divisor_method
     if _by_the_hour(ccnl, request, levels):
-        _reject("a worker paid by the hour has one monthly total", what)
+        _reject("a worker paid by the hour states them as at_levels hours", what)
     if method is None:
         _reject("the CCNL sets no daily quota whose payable days split the month", what)
     return method

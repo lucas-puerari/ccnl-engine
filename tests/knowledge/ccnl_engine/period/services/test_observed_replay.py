@@ -313,6 +313,7 @@ def _request(inputs: dict[str, Any]) -> PeriodInput:
         employment=_employment(inputs),
         employer=EmployerProfile(
             headcount=Headcount(int(inputs["headcount"])),
+            subsector=inputs.get("subsector"),
             inail_rate=(
                 None
                 if "inail_rate" not in inputs
@@ -360,6 +361,7 @@ _EVERY_INPUT: dict[str, Any] = {
     "year": 2026,
     "month": 12,
     "headcount": 20,
+    "subsector": "imprese_viaggi_turismo",
     "inail_rate": "12.50",
     "contract_type": "fixed_term",
     "category": "impiegato",

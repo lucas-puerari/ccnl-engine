@@ -7,9 +7,16 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.inputs import FixedTerm, NaspiExclusion, Permanent
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.inputs import (
+    Apprentice,
+    FixedTerm,
+    NaspiExclusion,
+    Permanent,
+    WorkerCategory,
+)
 from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from ccnl_engine.sickness.indemnity.services import fixed_term_rule
+from ccnl_engine.sickness.indemnity.services import fixed_term_rule, inps_cover
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -44,3 +51,63 @@ def test_a_seasonal_contract_cites_who_pays_it(
     assert rates.fixed_term is not None
     texts = {_FIXED: rates.fixed_term.provenance, _SEASONAL: rates.seasonal}
     assert rules == {name: texts[name] for name in names}
+
+
+_OPERAIO, _QUADRO = WorkerCategory.OPERAIO, WorkerCategory.QUADRO
+_COMMERCIO = "commercio-confcommercio"
+_ARTIGIANATO = "metalmeccanico-artigianato"
+_NO_RATES = SimpleNamespace(inps=None)
+_SECTOR = SimpleNamespace(inps=SimpleNamespace(insured_group=None))
+_INSURED = SimpleNamespace(
+    inps=SimpleNamespace(insured_group=SimpleNamespace(sickness_insured=True))
+)
+_NOT_INSURED = SimpleNamespace(
+    inps=SimpleNamespace(insured_group=SimpleNamespace(sickness_insured=False))
+)
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "category", "contract", "rates", "covered"),
+    [
+        (_COMMERCIO, _OPERAIO, Permanent(), _NO_RATES, True),
+        (_COMMERCIO, _OPERAIO, Permanent(), _SECTOR, True),
+        (_COMMERCIO, _OPERAIO, Permanent(), _INSURED, True),
+        (_COMMERCIO, _OPERAIO, Permanent(), _NOT_INSURED, False),
+        (_COMMERCIO, _OPERAIO, FixedTerm(), _NOT_INSURED, False),
+        # L. 296/2006 art. 1 c. 773: an apprentice pays and has the cover.
+        (_COMMERCIO, _OPERAIO, Apprentice(3), _NOT_INSURED, True),
+        # Without the group, the table: by sector, category, contract, CCNL.
+        (_COMMERCIO, WorkerCategory.DIRIGENTE, Permanent(), _SECTOR, False),
+        (_ARTIGIANATO, _QUADRO, Permanent(), _SECTOR, False),
+        (_ARTIGIANATO, _QUADRO, Apprentice(3), _SECTOR, True),
+        ("esercizi-cinematografici-anec", _QUADRO, Permanent(), _SECTOR, True),
+    ],
+)
+def test_who_inps_covers(
+    ccnl: str,
+    category: WorkerCategory,
+    contract: object,
+    rates: SimpleNamespace,
+    covered: bool,
+) -> None:
+    """A group without the contribution has no indemnity, an apprentice has."""
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            contract=SimpleNamespace(ccnl=load_ccnl(ccnl), year_rules=rates),
+            request=SimpleNamespace(contract_type=contract),
+        ),
+    )
+    assert inps_cover(ctx, load_sick_pay_rates(), category) is covered
+
+
+def test_a_category_not_stated_leaves_the_cover_open() -> None:
+    """The table tells the workers of the craft firms apart by category."""
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            contract=SimpleNamespace(ccnl=load_ccnl(_ARTIGIANATO), year_rules=_SECTOR),
+            request=SimpleNamespace(contract_type=Permanent()),
+        ),
+    )
+    assert inps_cover(ctx, load_sick_pay_rates(), None) is None

@@ -206,7 +206,8 @@ paid (the "retribuzione in atto" of the CCNLs), so a promotion raises the
 whole rateo; a change of hours does not: each stretch of the rateo is paid at
 the hours it was accrued at. A change of level is recorded on the seniority
 as its last promotion, for a CCNL that reprices the earlier increments only
-at the next one ([Pay components](pay-components.md)).
+at the next one, and the return to the level it left takes it away
+([Pay components](pay-components.md)).
 
 ```python
 from datetime import date
@@ -375,5 +376,6 @@ derived.
 | [Domestic work](domestic-work.md) | Flat per-hour contributions, non-withholding employer |
 | [Work rules](work-rules.md) | Overtime, absence, leave and sickness |
 | [Other events](work-rules-events.md) | Maternity, injury, termination, INAIL, unpaid absences |
+| [Leaves of a public employee](work-rules-public-leaves.md) | Maternity, parental leave, marriage, permits and violence leave paid by the administration |
 | [Events with their own tax](work-rules-taxed-events.md) | Fringe benefits, substitute taxes, renewal arrears |
 | [Next-year state](payroll-state-next-year.md) | Carryovers, garnishments and ledger |

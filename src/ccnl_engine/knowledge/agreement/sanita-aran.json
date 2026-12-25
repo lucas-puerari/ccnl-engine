@@ -5079,90 +5079,6 @@
       },
       {
         "kind": "simplification",
-        "text": "MATERNITY LEAVE. The ente pays the whole pay with every contribution (CCNL 27.10.2025 art. 44 c. 2, PDF p. 64). The run pays the INPS indemnity of the private sector, free of contributions: a nurse on leave for the whole of March 2026 has 2,070.18 in place of 2,298.21.",
-        "capability": "maternity_leave",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "maternity_paid_by_ente",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
-          "status": "open"
-        }
-      },
-      {
-        "kind": "simplification",
-        "text": "PATERNITY LEAVE. The ente pays the whole pay with every contribution (CCNL 27.10.2025 art. 44 c. 2, PDF p. 64). The run pays the INPS indemnity, free of contributions: five days of a nurse have 417.38 in place of 441.95.",
-        "capability": "paternity_leave",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "paternity_paid_by_ente",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
-          "status": "open"
-        }
-      },
-      {
-        "kind": "simplification",
-        "text": "PARENTAL LEAVE. The first thirty days have the whole pay (CCNL 27.10.2025 art. 44 c. 3, PDF p. 64), paid by the ente with every contribution. The run pays the INPS indemnity, free of contributions: the first week of a nurse has 333.90 in place of 441.95. The later days are paid as an INPS indemnity too.",
-        "capability": "parental_leave",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "parental_paid_by_ente",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
-          "status": "open"
-        }
-      },
-      {
-        "kind": "simplification",
-        "text": "LEAVE OF THE VICTIMS OF VIOLENCE. The pay is that of the maternity leave (CCNL 2.11.2022 art. 53 c. 3, PDF p. 77), paid by the ente with every contribution. The run pays the INPS indemnity, free of contributions: five days of a nurse have 417.38 in place of 441.95.",
-        "capability": "gender_violence_leave",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "violence_leave_paid_by_ente",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
-          "status": "open"
-        }
-      },
-      {
-        "kind": "simplification",
-        "text": "PERMITS OF L. 104/1992. The three days a month are paid by the ente (CCNL 27.10.2025 art. 39 c. 1, PDF p. 57), with every contribution. The run pays them as an INPS indemnity: the gross is right, but no contribution is withheld, and three days of a nurse have 18.59 of net too much.",
-        "capability": "disability_permits",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "disability_permits_paid_by_ente",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
-          "status": "open"
-        }
-      },
-      {
-        "kind": "simplification",
-        "text": "SICKNESS OF A CHILD. Thirty days a year up to the third year of the child have the whole pay (CCNL 27.10.2025 art. 44 c. 4, PDF p. 64). An AbsenceEvent of reason child_sickness is deducted as an unpaid absence: a week of a nurse loses 399.34 that is due. Without the reason the run cannot tell it from an unpaid absence.",
-        "capability": "absence",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "child_sickness_deducted",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "remediation": "Allow an absence reason the employer pays in full, and list child_sickness with it.",
-          "status": "open"
-        }
-      },
-      {
-        "kind": "simplification",
         "text": "LIFE-SAVING THERAPY. The days of the therapies, of the hospital stays and of their side effects are out of the comporto and have the whole pay (CCNL 27.10.2025 art. 41 cc. 1 and 3, PDF pp. 61-62). The run counts them as sickness: past the ninth month a nurse has 229.82 a month less, past the twelfth 1,149.10 less. In the first nine months, when every day is paid in full, the pay is right.",
         "capability": "sickness",
         "monetary_impact": "yes",
@@ -5184,7 +5100,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
     "verification_status": "unverified",
-    "source_hash": "ba74142e85d4723ff41687c7bce858ec02887e2f16356120a014db7f56bfe668",
+    "source_hash": "da2e3f1ff551c0a72cb5900d44421228607cc5df4e276c7602ae330e35c2f665",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6047,9 +5963,43 @@
           "verified_at": "2026-10-12T08:35:16Z",
           "review_id": "2026-10-12-ai"
         },
-        "transformation": "The hours not worked are deducted at the hourly pay: art. 57 c. 1 (PDF p. 84) for a strike shorter than the day, 'la trattenuta per ogni ora è pari alla retribuzione di cui all’art. 59, comma 2, lett. b) (Retribuzione e sue definizioni) diviso 156', with one hour as the least the employer counts."
+        "transformation": "A day without pay takes off the whole monthly pay of art. 59 c. 2 lett. c) over 26, an hour over 156 (cc. 3-4: \"le corrispondenti retribuzioni mensili\"). The article does not say which of its notions an unpaid day divides: art. 57 names lett. b) for the strike alone, and a whole month without pay loses every element. Our reading; the other takes off 8.52 a day less for a nurse. A strike has the reason strike."
       },
-      "hours_at_hourly_quota": true
+      "hours_at_hourly_quota": true,
+      "base_excluded": [],
+      "reasons": [
+        {
+          "reason": "strike",
+          "hourly_base": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "84",
+              "section": "Art. 57 cc. 1-2 (trattenute in caso di sciopero)",
+              "quote": "Per gli scioperi di durata pari all’intera giornata lavorativa, ai sensi del comma 3 dell’art. 59 (Retribuzione e sue definizioni), la trattenuta è pari alla retribuzione di cui al comma 2, lett. b) del medesimo articolo, diviso 26."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:54:40Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:54:40Z",
+              "review_id": "2026-12-24-ai-sanita-aran-absence-base"
+            },
+            "transformation": "An AbsenceEvent of reason strike takes off the tabellare and the differenziali alone (lett. b), over 26 a day and over 156 an hour. Without the reason it is an unpaid day and takes off the whole monthly pay."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "28",
@@ -6513,7 +6463,260 @@
           },
           "transformation": "The whole monthly pay from the day after the injury to the clinical recovery. The employer pays it on the payslip: INAIL insures the worker of an azienda or ente and refunds its indemnity, which is therefore advanced and topped up. The 18 months of the comporto, and 18 more in the most serious cases, are not checked."
         }
-      }
+      },
+      "employer_paid": [
+        {
+          "leave": "maternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "64",
+              "section": "Art. 44 c. 2 (congedi dei genitori)",
+              "quote": "Nel periodo di congedo per maternità e per paternità di cui agli artt. 16, 17, 27-bis e 28 del D. Lgs. n. 151 del 2001, alla lavoratrice o al lavoratore spetta l’intera retribuzione di cui all’art. 59, comma 2, lett. c) (Retribuzione e sue definizioni)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:38:17Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:38:17Z",
+              "review_id": "2026-12-24-ai-sanita-aran-employer-paid-leaves"
+            },
+            "transformation": "The pay of the days stays as it is, with every contribution: the ente pays it, not INPS (D.Lgs. 151/2001 art. 2 c. 2). It is the pay of art. 59 c. 2 lett. c), the fixed elements; the allowances tied to the presence are not in it, and the performance premium follows the local agreement. A fixed-term worker has the same treatment (art. 51 c. 1)."
+          }
+        },
+        {
+          "leave": "paternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "64",
+              "section": "Art. 44 c. 2 (congedi dei genitori)",
+              "quote": "Nel periodo di congedo per maternità e per paternità di cui agli artt. 16, 17, 27-bis e 28 del D. Lgs. n. 151 del 2001, alla lavoratrice o al lavoratore spetta l’intera retribuzione di cui all’art. 59, comma 2, lett. c) (Retribuzione e sue definizioni)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:38:17Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:38:17Z",
+              "review_id": "2026-12-24-ai-sanita-aran-employer-paid-leaves"
+            },
+            "transformation": "The ten days of art. 27-bis D.Lgs. 151/2001, twenty for a multiple birth, are paid as they are; the leave of art. 28 is a maternity leave of the father."
+          }
+        },
+        {
+          "leave": "parental_leave",
+          "share": "1",
+          "max_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "64",
+              "section": "Art. 44 c. 3 (congedi dei genitori)",
+              "quote": "i primi trenta giorni, computati complessivamente per entrambi i genitori e fruibili anche frazionatamente, non riducono le ferie, i riposi di cui al D. Lgs. 151 del 2001 e sono valutati ai fini dell’anzianità di servizio nonché della maturazione della tredicesima mensilità e sono retribuiti per intero secondo quanto previsto dal comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:38:17Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:38:17Z",
+              "review_id": "2026-12-24-ai-sanita-aran-employer-paid-leaves"
+            },
+            "transformation": "Thirty calendar days for each child, of the two parents together (ParentalLeaveEvent.topped_up_days_before holds those already paid), the holidays between two periods counted (c. 5). They are days of the leave of art. 32 (\"Nell’ambito del congedo parentale previsto\"), so they take the place of the first month the law pays at 80% and do not add to it. The later days have the share of art. 34 D.Lgs. 151/2001 of the pay they lose, which the ente pays (INPS circ. 40/2016 par. 1). The whole leave accrues the tredicesima (c. 2). An hour of leave counts for its part of a day (art. 45)."
+          }
+        },
+        {
+          "leave": "child_sickness",
+          "share": "1",
+          "max_days": 30,
+          "child_age_years": 3,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "64",
+              "section": "Art. 44 c. 4 (congedi dei genitori)",
+              "quote": "Successivamente al congedo per maternità o di paternità, di cui al comma 2 e fino al terzo anno di vita del bambino (congedo per la malattia del figlio), nei casi previsti dall’art. 47 del D. Lgs. n. 151 del 2001, alle lavoratrici madri ed ai lavoratori padri sono riconosciuti trenta giorni per ciascun anno, computati complessivamente per entrambi i genitori, di assenza retribuita secondo le modalità di cui al comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:38:17Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:38:17Z",
+              "review_id": "2026-12-24-ai-sanita-aran-employer-paid-leaves"
+            },
+            "transformation": "An AbsenceEvent of reason child_sickness before the third birthday of the child, within the thirty calendar days of the year of the two parents together, takes nothing off the month. The days past them, and those of an older child, have no pay (D.Lgs. 151/2001 artt. 47 and 48)."
+          }
+        },
+        {
+          "leave": "gender_violence_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "77",
+              "section": "Art. 53 c. 3 (congedi per le donne vittime di violenza)",
+              "quote": "Il trattamento economico spettante alla lavoratrice è quello previsto per il congedo di maternità, dall’art. 60 (Congedi dei genitori)."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:38:17Z",
+              "verification_status": "verified",
+              "effective_from": "2022-11-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:38:17Z",
+              "review_id": "2026-12-24-ai-sanita-aran-employer-paid-leaves"
+            },
+            "transformation": "The ninety working days, or their halves by the hour (c. 5), are paid as the maternity leave: the whole pay with every contribution."
+          }
+        },
+        {
+          "leave": "disability_permits",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "57",
+              "section": "Art. 39 c. 1 (permessi previsti da particolari disposizioni di legge)",
+              "quote": "I dipendenti hanno diritto, ove ne ricorrano le condizioni, a fruire dei tre giorni di permesso di cui all' art. 33, comma 3, della legge 5 febbraio 1992, n. 104. Tali permessi sono utili ai fini della maturazione delle ferie e della tredicesima mensilità e possono essere fruiti anche ad ore per un totale di 18 ore mensili."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T20:38:17Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T20:38:17Z",
+              "review_id": "2026-12-24-ai-sanita-aran-employer-paid-leaves"
+            },
+            "transformation": "The three days, or the eighteen hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution."
+          }
+        },
+        {
+          "leave": "marriage_leave",
+          "share": "1",
+          "max_days": 15,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "74",
+              "section": "Art. 50 cc. 2 and 4 (permessi giornalieri retribuiti)",
+              "quote": "2. Il dipendente ha altresì diritto ad un permesso di 15 giorni consecutivi in occasione di matrimonio [...] Durante i predetti periodi al dipendente spetta l’intera retribuzione di cui all’art. 94, comma 2, lett. c) (Retribuzione e sue definizioni)."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
+              "verification_status": "verified",
+              "effective_from": "2022-11-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:44Z",
+              "review_id": "2026-12-24-ai-sanita-aran-marriage-and-medical-hours"
+            },
+            "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The pay for overtime and that tied to the presence are left out by the text; they are of the events of the month. The pay is now that of art. 59 c. 2 lett. c) of the CCNL of 27 October 2025 (PDF p. 87), which replaced art. 94 and holds the allowances paid for twelve months, that of the nurses among them: art. 60 c. 2 takes them off the 13th from that same pay. The same agreement still names the leave for a fixed-term worker (PDF p. 74)."
+          }
+        },
+        {
+          "leave": "medical_permit",
+          "share": "1",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "l-106-2025-art2",
+                "title": "L. 18 luglio 2025 n. 106, art. 2 (Normattiva)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+                "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+              },
+              "page": "art. 2",
+              "section": "Art. 2 cc. 1-2 L. 106/2025",
+              "quote": "Per le ore di permesso aggiuntive di cui al comma 1 si applica la disciplina prevista per i casi di gravi patologie richiedenti terapie salvavita e ai lavoratori compete un'indennità economica determinata nelle misure e secondo le regole previste dalla normativa vigente in materia di malattia."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:44Z",
+              "review_id": "2026-12-24-ai-sanita-aran-marriage-and-medical-hours"
+            },
+            "transformation": "Our reading: the hours are paid whole. C. 2 gives them the rules of the life-saving therapies, and art. 41 c. 1 of the CCNL of 27 October 2025 (PDF p. 61: \"all’intero trattamento economico\") pays whole the days of those. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds. Limit: the ten hours are counted within one event; those of other events and other months of the year are not, so the caller keeps the count."
+          }
+        }
+      ]
     },
     "standby_rules": {
       "in_tfr_base": false,
@@ -6852,6 +7055,78 @@
           "A work injury had the statutory pay alone (the 60% of the waiting days, nothing after them) in place of the whole pay (art. 42 c. 1).",
           "The file held no notice for a resignation, no standby pay, no supplementary hours, no ferie accrual, and refused the overtime and the strike of a worker with a differenziale.",
           "The overtime was paid to the elevata qualificazione too, whose position allowance absorbs it (art. 26 c. 9). It was paid to the holders of an incarico di elevata complessità as well, over the 5,000 a year that absorb it (CCNL 27.10.2025 art. 23 c. 6)."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-sanita-aran-employer-paid-leaves",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Leaves the ente pays itself: CCNL 27.10.2025 arts. 39 c. 1, 44, 45, 51 c. 1, 59, 60 and CCNL 2.11.2022 art. 53, with D.Lgs. 151/2001 arts. 2, 22, 27-bis, 32, 34, 35, 42, 47, 57.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+            "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          }
+        ],
+        "findings": [
+          "The maternity, the paternity, the first thirty days of parental leave, the violence leave and the permits of L. 104/1992 had the INPS indemnity of the private sector, free of contributions, in place of the ordinary pay of the ente: a nurse on leave for March 2026 had 2,070.18 in place of 2,298.21.",
+          "Thirty days a year of the sickness of a child were deducted as an unpaid absence: 399.34 a week."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-sanita-aran-absence-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The pay an unpaid absence divides, apart from that of a strike: CCNL 27.10.2025 arts. 57 and 59.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          }
+        ],
+        "findings": [
+          "An unpaid day took off the tabellare alone, the base art. 57 names for the strike: a nurse lost 79.87 in place of 88.39 a day."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-sanita-aran-marriage-and-medical-hours",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL Comparto Sanità 2019-2021, 2 novembre 2022, Art. 50 cc. 2 and 4 (permessi giornalieri retribuiti); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+            "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+            "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+          }
+        ],
+        "findings": [
+          "Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading."
         ]
       }
     ],

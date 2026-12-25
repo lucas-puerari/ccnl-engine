@@ -105,17 +105,15 @@ def test_the_ferie_taken_in_excess_at_the_end(
         d for d in result.decisions if d.capability == "termination_residual_leave"
     )
     assert (decision.status, decision.reason_code) == (CalculationStatus.FINAL, reason)
-    base = Decimal("1509.81") + sum(ferie.values()) + Decimal("118.42")
-    assert result.period_gross - base == _closing(None).period_gross - Decimal(
-        "1509.81"
-    )
+    withheld = result.period_gross - _closing(None).period_gross
+    assert withheld == sum(ferie.values())
 
 
 @pytest.mark.census("autoscuole-unasca")
-def test_an_unstated_recovery_settles_nothing() -> None:
-    """The run names the missing choice of the employer and pays no leave."""
+def test_an_unstated_recovery_leaves_the_ferie_out() -> None:
+    """The run names the missing choice of the employer and pays the hours."""
     result = _closing(None)
-    assert _leave(result) == {}
+    assert _leave(result) == {"leave_ex_festivita": Decimal("118.42")}
     (issue,) = (i for i in result.issues if i.fact == "recover_excess_ferie")
     assert (issue.status, issue.blocks) == (CalculationStatus.INCOMPLETE, True)
 
