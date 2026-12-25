@@ -11,11 +11,20 @@
         "section": "Art. 32"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.leave_rules.default_annual_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.leave_rules",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Replace 20/22 days with the signed 180 hours/year; test this CCNL’s 2026–27 accrual and settlement. The existing tests do not establish the corrected signed rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_leave_left_at_the_end[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_leave_left_at_the_end[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[15-days]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[16-days]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[operaio]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[ten-years]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "apprenticeship_administrative",
@@ -133,9 +142,12 @@
       "discriminant": "hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.hourly_divisor",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_leave_left_at_the_end[five-days]",
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_every_hour_of_a_week_of_36[173]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "base_salary_internship",
@@ -176,11 +188,15 @@
         "section": "Art. 60"
       },
       "discriminant": "third_shift_divisor",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 156 divisor appears only in bundle provenance, not in a computed rate: add a 36-hour third-shift divisor, select it in the hourly engine path, and collect a CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_every_hour_of_a_week_of_36[156]",
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_shifts[third-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_shifts[third-operaio]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "bilateral_funds_ebna_monthly",
@@ -273,7 +289,7 @@
       "calculation": "src/ccnl_engine: function_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Correct zero before August 2026: Art. 71 awards €51.65 since 1990; the existing August-start test asserts the conflicting zero. Add a pre-August signed-text test. The existing tests do not establish the corrected signed rule."
+      "remediation": "The nota a verbale of 15 July 2026 (p. 2) shows the 51.65 as an item of its own from 1 August 2026 and says 'nulla è dovuto a titolo di arretrati o conguagli' for the earlier periods: zero is the signed rule. Add a test of a month before August that names it."
     },
     {
       "id": "health_fund_monthly_contribution",
@@ -404,11 +420,17 @@
         "section": "Art. 59"
       },
       "discriminant": "ex_festivities",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.leave_rules.permits[1]",
       "calculation": "src/ccnl_engine: leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the leave_ex_festivities clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_leave_left_at_the_end[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_leave_left_at_the_end[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[operaio]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[six-days]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "leave_exams",
@@ -464,11 +486,16 @@
         "section": "Art. 25"
       },
       "discriminant": "rol",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.leave_rules.permits[0]",
       "calculation": "src/ccnl_engine: leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the leave_rol clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_leave_left_at_the_end[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_permits_of_the_year_before_are_paid_in_january",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_comunicazione_leave_text.py::test_the_year_of_leave[operaio]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "leave_study",
@@ -714,9 +741,30 @@
       "discriminant": "first_second_six_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands[6]",
       "calculation": "src/ccnl_engine: shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_shifts[first-and-second-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_shifts[first-and-second-operaio]"
+      ],
+      "remediation": "Recheck at the next renewal."
+    },
+    {
+      "id": "shift_work_second_after_22_twentyfour_percent",
+      "institute": "shift_work",
+      "variant": "second_after_22_twentyfour_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 26"
+      },
+      "discriminant": "second_after_22_twentyfour_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands[8]",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_shifts[second-after-22-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_shifts[second-after-22-operaio]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "shift_work_third_twentyfour_percent",
@@ -729,9 +777,12 @@
       "discriminant": "third_twentyfour_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands[7]",
       "calculation": "src/ccnl_engine: shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_shifts[third-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_shift_text.py::test_the_shifts[third-operaio]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sickness_disability_extra_ninety_days",
@@ -787,11 +838,18 @@
         "section": "Art. 62"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add operai-specific day bands and INPS integration instead of the undifferentiated 180-day rule; add a CCNL-specific test. The existing tests do not establish the corrected signed rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_nothing_past_the_180th_day",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_sickness_of_an_operaio[25-april]",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_sickness_of_an_operaio[seven-days]",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_sickness_of_an_operaio[six-days]",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_sickness_of_an_operaio[three-days]",
+        "tests/knowledge/ccnl_engine/sickness/test_comunicazione_sickness_text.py::test_the_sickness_of_an_operaio[twelve-days]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "solidarity_fund_ordinary",
@@ -802,11 +860,15 @@
         "section": "Art. 17"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.solidarity_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.solidarity_funds",
       "calculation": "src/ccnl_engine: solidarity_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_comunicazione_sector.py::test_the_contributions_by_sector[artigianato]",
+        "tests/knowledge/ccnl_engine/contribution/test_comunicazione_sector.py::test_the_contributions_by_sector[industria]",
+        "tests/knowledge/ccnl_engine/contribution/test_comunicazione_sector.py::test_the_contributions_by_sector[terziario]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sunday_holiday_holiday_fortyfive_percent",
@@ -834,9 +896,12 @@
       "discriminant": "impiegati_sunday_26th",
       "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.sunday_holidays",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/calendar/test_comunicazione_holidays_text.py::test_a_holiday_on_a_sunday[impiegato-october]",
+        "tests/knowledge/ccnl_engine/calendar/test_comunicazione_holidays_text.py::test_a_holiday_on_a_sunday[impiegato]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sunday_holiday_operai_sunday_sixth",
@@ -849,9 +914,12 @@
       "discriminant": "operai_sunday_sixth",
       "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.sunday_holidays.by_category.operaio",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/calendar/test_comunicazione_holidays_text.py::test_a_holiday_on_a_sunday[operaio-october]",
+        "tests/knowledge/ccnl_engine/calendar/test_comunicazione_holidays_text.py::test_a_holiday_on_a_sunday[operaio]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sunday_holiday_rest_elsewhere_ten_percent",
