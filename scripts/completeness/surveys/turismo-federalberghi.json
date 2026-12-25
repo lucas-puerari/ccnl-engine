@@ -1536,6 +1536,17 @@
     },
     {
       "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 228 comma 5",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ],
+      "text": 0,
+      "page": 184,
+      "quote": "eccedente i detti tre giomi l'intero periodo di carenza sarà a carico del datore di lavoro"
+    },
+    {
+      "id": "sickness",
       "variant": "seasonal_paid_by_inps",
       "clause": "Art. 228 comma 1 lettera a",
       "requirement_ids": [

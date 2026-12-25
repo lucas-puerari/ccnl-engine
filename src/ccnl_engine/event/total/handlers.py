@@ -48,6 +48,7 @@ from ccnl_engine.event.facade import (
     TfrAdvanceEvent,
     TrainingHoursEvent,
     TravelAllowanceEvent,
+    WeatherStopEvent,
     WelfareEvent,
     WorkInjuryEvent,
 )
@@ -87,6 +88,7 @@ EVENT_FEATURES: dict[type, str] = {
     PaternityLeaveEvent: "paternity_leave",
     GenderViolenceLeaveEvent: "gender_violence_leave",
     MilitaryRecallEvent: "military_recall",
+    WeatherStopEvent: "weather_stop",
     ParentalLeaveEvent: "parental_leave",
     DisabilityPermitEvent: "disability_permits",
     NursingRestEvent: "nursing_rests",
@@ -134,9 +136,8 @@ class _EventTotals:
     effect.  ``separate_irpef_base`` is the part of ``irpef_base`` withheld
     apart; ``apart_inps_base`` the part of ``inps_base`` taxed apart (art. 17
     TUIR), ``apart_arrears`` its arrears.  ``leave`` is the leave account after.
-    ``paid_sick_gap`` is the deduction of the sick days the CCNL pays less
-    what is paid for them; ``insurer_ratei`` and ``insurer_ferie`` the parts
-    of the insurer indemnities for the extra months and the ferie.
+    ``paid_sick_gap`` is the deduction of the paid sick days less their pay;
+    ``insurer_ratei`` and ``insurer_ferie`` the insurer's part for those pays.
     ``renewal_taxed`` are the increments taxed at 5%, ``renewal`` the decision.
     """
 

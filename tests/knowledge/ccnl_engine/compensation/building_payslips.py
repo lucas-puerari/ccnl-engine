@@ -19,6 +19,7 @@ from ccnl_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     EmploymentSector,
+    LevelHours,
     NoPensionFund,
     PaidHolidayDays,
     Permanent,
@@ -45,8 +46,11 @@ def building_payslip(
     worker: str,
     month: int = 3,
     *,
+    year: int = 2026,
     run: PayrollRun | None = None,
     hours: int | None = None,
+    at_levels: tuple[LevelHours, ...] = (),
+    contributable: ContributableHours | None = None,
     events: tuple[WorkEvent, ...] = (),
     elements: tuple[SecondLevelElement, ...] = (),
     province: str | None = None,
@@ -59,8 +63,10 @@ def building_payslip(
     """Return the payslip of ``worker``: CCNL, level, category, then any role.
 
     Hired on 1 May 2025 unless ``hired`` (up to ``ended``), with 25,000 of
-    employment income in 2025; ``hours`` are the
-    ones worked by an operaio and ``holidays`` the ones paid to him, ``province``
+    employment income in the year before ``year``; ``hours`` are the
+    ones worked by an operaio, ``at_levels`` those of them on the duties of a
+    higher level, ``contributable`` those the contributions are on when they
+    differ, and ``holidays`` the ones paid to him, ``province``
     that of the work; ``weekly`` the hours of a part time, on a week of 40;
     ``individual`` the elements of the worker alone.
 
@@ -70,8 +76,8 @@ def building_payslip(
     ccnl_id, level, category, *roles = worker.split()
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=run or PayrollRun.regular(2026, month),
-            payment_date=date(2026, month, 27),
+            run=run or PayrollRun.regular(year, month),
+            payment_date=date(year, month, 27),
             employment=Employment(
                 ccnl_id=ccnl_id,
                 individual_elements=individual,
@@ -96,14 +102,17 @@ def building_payslip(
             facts=PeriodFacts(
                 events=events,
                 ordinary_hours_worked=(
-                    None if hours is None else ContributableHours(Decimal(hours))
+                    None
+                    if hours is None
+                    else ContributableHours(Decimal(hours), at_levels=at_levels)
                 ),
+                contributable_hours=contributable,
                 work_province=province,
                 paid_holiday_days=(
                     None if holidays is None else PaidHolidayDays(holidays)
                 ),
             ),
-            opening_state=fresh_tax_year(2026),
+            opening_state=fresh_tax_year(year),
             prior_year=PriorYearTaxFacts(employment_income=Decimal(25_000)),
         )
     )

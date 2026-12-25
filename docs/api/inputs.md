@@ -48,6 +48,8 @@ state types.
 
 ::: ccnl_engine.inputs.ContributableHours
 
+::: ccnl_engine.inputs.LevelHours
+
 ::: ccnl_engine.inputs.PaidHolidayDays
 
 ::: ccnl_engine.inputs.SecondLevelAgreement
