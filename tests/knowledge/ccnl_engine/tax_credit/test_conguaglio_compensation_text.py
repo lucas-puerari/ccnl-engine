@@ -69,7 +69,7 @@ _ADJUSTMENT = PayrollRun.adjustment(2026, 12)
 _ALONE = CurrentYearTaxFacts.employment_only(2026, date(2026, 12, 1))
 
 
-def _hours(weekly: int) -> dict[str, WeeklyHours]:
+def _hours(weekly: int) -> dict[str, Any]:
     return {
         "weekly_hours": WeeklyHours(Decimal(weekly)),
         "full_time_weekly_hours": WeeklyHours(Decimal(40)),
