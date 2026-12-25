@@ -220,12 +220,19 @@ def _panificazione(province: str | None) -> PeriodInput:
     return replace(run, facts=replace(run.facts, work_province=province))
 
 
-def _portieri(lodging: ServiceLodging | None) -> PeriodInput:
+#: The lifts of the building with the on-call duty a full-time contract includes.
+_ON_CALL = {"on_call": Decimal(1), "lifts": Decimal(2)}
+
+
+def _portieri(
+    lodging: ServiceLodging | None, tasks: dict[str, Decimal] | None = None
+) -> PeriodInput:
     """Build the January run of a Portieri A2 with a service lodging.
 
     The lodging stated in full adds its fringe benefit; one left out, or
     without its rendita or expenses, adds the non-blocking notice
-    ``service_lodging``, no blocker.
+    ``service_lodging``, no blocker.  So does the notice of the tasks left
+    unstated.
 
     Returns:
         The run with every other fact explicit.
@@ -236,6 +243,7 @@ def _portieri(lodging: ServiceLodging | None) -> PeriodInput:
         level_code="A2",
         category=None,
         service_lodging=lodging,
+        assigned_tasks=tasks,
     )
     return _january(employment)
 
@@ -1053,6 +1061,9 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
     ),
     "Employment.work_pattern": (
         DefaultCase(_domestic(_MONDAY_TO_FRIDAY), _domestic(None)),
+    ),
+    "Employment.assigned_tasks": (
+        DefaultCase(_portieri(_LODGING, _ON_CALL), _portieri(_LODGING)),
     ),
     "Employment.service_lodging": (DefaultCase(_portieri(_LODGING), _portieri(None)),),
     "ServiceLodging.cadastral_income": (
