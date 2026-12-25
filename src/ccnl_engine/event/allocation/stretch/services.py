@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING, cast
 from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
 from ccnl_engine.absence.month.room.models import StretchQuota
 from ccnl_engine.absence.month.room.quota.rules import day_quota
-from ccnl_engine.absence.month.room.rules import PAID_SUSPENSIONS
+from ccnl_engine.absence.month.room.rules import PAID_SUSPENSIONS, quota_days
 from ccnl_engine.absence.month.room.services import month_room, rest_deductions
 from ccnl_engine.absence.month.services import month_deductions
 from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
@@ -201,7 +201,9 @@ def on_its_days(
     days: tuple[date, ...] = (event.event_date,)
     if part is not None:
         days = (part.first,)
-    elif isinstance(event, (AbsenceEvent, PollingDutyEvent)):
+    elif isinstance(event, AbsenceEvent):
+        days = quota_days(event, ctx.hourly)
+    elif isinstance(event, PollingDutyEvent):
         days = event.days
     of_days = ctx.stretched.terms_of(*ctx.stretched.chains.over(days))
     run = ctx.hourly

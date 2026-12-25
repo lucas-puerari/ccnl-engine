@@ -315,3 +315,32 @@ def test_ten_days_before_the_change_are_ten_halves() -> None:
     event = _in_days(_off(1, 14, 40), 10)
 
     assert _deducted(_HALF, _FULL, (event,), _STUDI)[0] == Decimal("306.81")
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "days", "up", "down"),
+    [
+        (_COMMERCIO, 5, "308.37", "205.58"),
+        (_LOGISTICA, 4, "309.73", "221.23"),
+    ],
+)
+def test_a_sunday_of_the_absence_weighs_on_no_side(
+    ccnl: tuple[str, str], days: int, up: str, down: str
+) -> None:
+    """Wednesday 15 to Monday 20 April: one day before the change, the rest after.
+
+    Commercio 4 counts four after it, the Saturday too: 34.263 + 4 x 68.526, or
+    68.526 + 4 x 34.263.  Logistica 3 three: 44.246 + 3 x 88.493, or 88.493 + 3 x
+    44.246.
+    """
+    event = _in_days(_off(15, 20, 8 * days), days)
+
+    assert _deducted(_HALF, _FULL, (event,), ccnl)[0] == Decimal(up)
+    assert _deducted(_FULL, _HALF, (event,), ccnl)[0] == Decimal(down)
+
+
+def test_a_day_the_divisor_does_not_count_has_its_own_hours() -> None:
+    """Commercio 4, Sunday 19 April alone, stated as a day: 34.26 at 20 hours."""
+    event = _in_days(_off(19, 19, 4), 1)
+
+    assert _deducted(_FULL, _HALF, (event,), _COMMERCIO)[0] == Decimal("34.26")
