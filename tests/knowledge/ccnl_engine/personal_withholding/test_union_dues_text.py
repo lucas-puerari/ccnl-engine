@@ -152,7 +152,7 @@ def test_the_dues_of_the_ccnl_come_off_the_net(
     """The monthly payslip, then the extra month the CCNL counts or not."""
     plain = _run(ccnl_id, level, start=None, category=category)
     delegated = _run(ccnl_id, level, category=category)
-    extra_run = getattr(PayrollRun, extra)(year=2026, payment_month=7)
+    extra_run = getattr(PayrollRun, extra)(year=2026, payment_month=6)
 
     assert _dues(plain) == Decimal(0)
     assert _dues(delegated) == Decimal(dues)

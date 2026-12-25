@@ -65,16 +65,16 @@ def _salary_rules(ctx: RunContext) -> tuple[Rule, ...]:
         months in force, the accrual rule that decided a rateo, the
         partial-month or hourly rules and the percentages on the hours.
     """
-    ccnl, level = ctx.contract.ccnl, ctx.contract.level
-    day = ctx.contract.tctx.competence
+    ccnl, level, tctx = ctx.contract.ccnl, ctx.contract.level, ctx.contract.tctx
     name = _name(ccnl.ruleset, f"ccnl/{ccnl.meta.ccnl_id}")
     prefix = f"{name}:levels[{level.code}]"
+    months = ccnl.parameters.additional_months.period_at(tctx.competence)
     rules: list[Rule] = [
         (
             f"{prefix}.base_salary[{period.valid_from}]",
             period.provenance or level.provenance,
         )
-        for period in _in_force(level.base_salary.period_at(day))
+        for period in _in_force(level.base_salary.period_at(tctx.pay))
     ]
     rules.extend(
         (f"{prefix}.fixed_allowances[{a.code}]", a.provenance or level.provenance)
@@ -82,7 +82,7 @@ def _salary_rules(ctx: RunContext) -> tuple[Rule, ...]:
     )
     rules.extend(
         (f"{name}:additional_months[{period.valid_from}]", period.provenance)
-        for period in _in_force(ccnl.parameters.additional_months.period_at(day))
+        for period in _in_force(months)
     )
     rules.extend(accrual_rules(ctx))
     rules.extend(ctx.proration.rules)

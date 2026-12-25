@@ -285,6 +285,35 @@
         "note": "Rule of the renewal in force from 1 July 2024; before it the CCNL counted a fraction of at least 15 days as a month. The rule is stored once, for the windows from 2025. CNEL archive API: the response is JSON with the file in base64; the sha256 is of the decoded file. Scanned text, read by OCR and checked on the page image."
       }
     },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "rinnovo-2024.pdf",
+            "title": "Art. Quattordicesima mensilità (artt. 225 e 269), comma 2",
+            "kind": "associazione",
+            "url": "https://www.redigo.info/wp-content/uploads/2024/07/H058_ipotesi-di-accordo-22072024.pdf",
+            "sha256": "729f75a3a1aeec93d085444dd096b409c8b609b3073eb5ce4c5e42c4e772050f"
+          },
+          "page": "84",
+          "section": "Quattordicesima mensilità (artt. 225 e 269 CCNL 4 marzo 2010) cc. 3-4",
+          "quote": "solo nel caso che abbiano prestato servizio nella stessa azienda per i dodici mesi precedenti il 1° luglio."
+        },
+        "transformation": "The twelve months before 1 July, the day of the payment or the one the clause counts from: 1 July to 30 June.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2024-07-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-turismo-confesercenti-fourteenth-accrual"
+        }
+      }
+    },
     "apprentice_net_cap": {
       "status": "derived",
       "location": {
@@ -17416,7 +17445,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
     "verification_status": "unverified",
-    "source_hash": "5dac6f4a618343b4afe39d2f94ae181e1236528444ab4e98e712d8723ab387f8",
+    "source_hash": "a51b3b74c5f8d112120fa115ce4186381385918e582ba92860126fcefa9604dd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -20478,6 +20507,52 @@
         ],
         "findings": [
           "Missing: Fondo ASTER, 12.00 a month and 15.00 from January 2027, the fee at the hiring, the 16.00 of an employer that does not pay it."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-turismo-confesercenti-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Quattordicesima mensilità (artt. 225 e 269 CCNL 4 marzo 2010) cc. 3-4, p. 84 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.redigo.info/wp-content/uploads/2024/07/H058_ipotesi-di-accordo-22072024.pdf",
+            "sha256": "729f75a3a1aeec93d085444dd096b409c8b609b3073eb5ce4c5e42c4e772050f"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-turismo-confesercenti-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the text layer of p. 84 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-turismo-confesercenti-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.redigo.info/wp-content/uploads/2024/07/H058_ipotesi-di-accordo-22072024.pdf",
+            "sha256": "729f75a3a1aeec93d085444dd096b409c8b609b3073eb5ce4c5e42c4e772050f"
+          }
+        ],
+        "findings": [
+          "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
         ]
       }
     ]
