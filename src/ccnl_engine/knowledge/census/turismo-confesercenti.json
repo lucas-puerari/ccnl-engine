@@ -1965,12 +1965,12 @@
       "discriminant": "aster_unpaid_sixteen_fourteen_months",
       "rule": "ccnl/turismo-confesercenti:health_fund",
       "calculation": "health_fund",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_element_of_an_employer_that_does_not_pay",
         "tests/knowledge/ccnl_engine/fund/test_turismo_confesercenti_aster_text.py::test_the_element_is_paid_with_the_thirteenth"
       ],
-      "remediation": "Recheck the linked tests against art. 169 (CNEL 246905, pp. 123-125) when the text changes."
+      "remediation": "OPEN: the element is pay of the month, and the file does not say whether the elements of the worker's own enter the hour of overtime (work_rules.time_supplements.individual_elements): the overtime of a firm outside the fund is refused. Read the articles on the overtime and on the hour of pay, then state it with a test."
     },
     {
       "id": "health_fund_quadri_2026",

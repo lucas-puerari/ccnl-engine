@@ -91,6 +91,9 @@ def fund_rate_base(ctx: RunContext, fund: ContractualFund, *, ratei: bool) -> De
     seniority and every cash allowance but the ``unlisted_allowances``, with
     the ratei of the extra months a termination settles and the months of a
     probation the fund goes back over (Logistica art. 66, FASC).
+    ``inps_pay``: every element of the run in its INPS base, overtime,
+    bonuses and settled ratei included (Portieri art. 6 c. 6: "quella di cui
+    all'imponibile previdenziale, omnicomprensiva").
 
     Returns:
         The base, not rounded.
@@ -99,6 +102,8 @@ def fund_rate_base(ctx: RunContext, fund: ContractualFund, *, ratei: bool) -> De
     if fund.rate_base == "monthly_pay":
         hourly = sum((p.amount for p in run_percentages(ctx)), Decimal(0))
         return chain.base + chain.seniority + chain.allowances_total + hourly
+    if fund.rate_base == "inps_pay":
+        return ctx.inps_pay
     if fund.rate_base == "listed_pay":
         return _listed_pay(ctx, fund)
     base = chain.base + _counted(ctx, fund, chain)

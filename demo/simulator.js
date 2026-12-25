@@ -139,14 +139,13 @@ const EXAMPLES = [
   },
 ];
 
-function renderExamples() {
-  document.getElementById("example-list").innerHTML = EXAMPLES.map(ex =>
-    `<button type="button" class="example-chip" data-example="${ex.key}"` +
-    ` aria-pressed="${ex === _lastExample}">${esc(t(`example.${ex.key}.title`))}</button>`).join("");
-}
+// The worker and the employer in the form are those of an example, not of
+// the visitor: they go away with its CCNL.
+let _exampleFacts = false;
 
 function runExample(ex) {
   fillForm(ex.params);
+  _exampleFacts = true;
   compute(ex);
 }
 
@@ -161,6 +160,35 @@ function linkedExample() {
 function nameExample(example) {
   const query = example ? `?example=${example.key}` : "";
   history.replaceState(null, "", window.location.pathname + query);
+}
+
+// Leave blank what an example said of its worker and employer.
+function dropExampleFacts() {
+  if (!_exampleFacts) return;
+  _exampleFacts = false;
+  document.getElementById("sel-contract").value = "permanent";
+  setPartTime(100);
+  for (const id of ["inp-apprentice-months", "inp-seniority", "inp-employees", "sel-work-province"]) {
+    document.getElementById(id).value = "";
+  }
+  document.getElementById("chk-ivs").checked = false;
+  _combos["sel-regione"].set("");
+  _combos["sel-comune"].set("");
+}
+
+// From an example to an empty form, for the case of the visitor.
+function startOwnCase() {
+  dropExampleFacts();
+  _combos["sel-ccnl"].set("");
+  refreshLevels(document.getElementById("sel-level"), "");
+  refreshCcnl("");
+  updateApprentice("");
+  _lastResult = _lastParams = _lastExample = null;
+  nameExample(null);
+  document.getElementById("calc-btn").disabled = true;
+  for (const id of ["results", "stale-banner", "btn-own", "error-box", "err-form"]) show(id, false);
+  show("results-empty", true);
+  document.getElementById("sel-ccnl-input").focus();
 }
 
 // Put every parameter of a scenario in the form, so that what the form shows
@@ -179,10 +207,10 @@ function fillForm(p) {
   if (p.subsector !== undefined) document.getElementById("sel-subsector").value = p.subsector;
   document.getElementById("sel-contract").value = p.contract;
   setPartTime(p.part_time_pct ?? 100);
-  document.getElementById("inp-apprentice-months").value = String(p.apprentice_months ?? 0);
+  document.getElementById("inp-apprentice-months").value = String(p.apprentice_months ?? "");
   document.getElementById("inp-seniority").value =
     p.seniority_months === null || p.seniority_months === undefined ? "" : String(p.seniority_months);
-  document.getElementById("inp-employees").value = String(p.headcount ?? 50);
+  document.getElementById("inp-employees").value = String(p.headcount ?? "");
   if (p.full_time_hours) document.getElementById("inp-fulltime").value = String(p.full_time_hours);
   document.getElementById("chk-ivs").checked = Boolean(p.first_enrolled_after_1995);
   _combos["sel-regione"].set(p.regione || "");
@@ -333,18 +361,28 @@ function updateApprentice(track) {
   show("div-apprentice-track", tracks.length > 1 || tracks.some(t => t.named));
 }
 
+// The size the engine is given when the visitor states none: it needs one
+// for the INPS rates, and the result says it is assumed.
+const ASSUMED_HEADCOUNT = 50;
+
+function numberOrNull(id) {
+  const text = document.getElementById(id).value.trim();
+  return text === "" ? null : parseInt(text, 10);
+}
+
 function readForm() {
-  const seniority = document.getElementById("inp-seniority").value.trim();
+  const headcount = numberOrNull("inp-employees");
   return {
     ccnl: selectedCcnl(),
     level: document.getElementById("sel-level").value,
     contract: document.getElementById("sel-contract").value,
     category: _form.household ? "" : document.getElementById("sel-category").value,
     part_time_pct: parseFloat(document.getElementById("inp-parttime-pct").value),
-    apprentice_months: parseInt(document.getElementById("inp-apprentice-months").value, 10) || 0,
+    apprentice_months: numberOrNull("inp-apprentice-months"),
     track: document.getElementById("sel-apprentice-track").value,
-    seniority_months: seniority === "" ? null : parseInt(seniority, 10),
-    headcount: _form.household ? 1 : parseInt(document.getElementById("inp-employees").value, 10),
+    seniority_months: numberOrNull("inp-seniority"),
+    headcount: _form.household ? 1 : headcount ?? ASSUMED_HEADCOUNT,
+    headcount_assumed: !_form.household && headcount === null,
     full_time_hours: parseInt(document.getElementById("inp-fulltime").value, 10) || _form.full_time_hours,
     first_enrolled_after_1995: document.getElementById("chk-ivs").checked,
     regione: _form.household ? "" : document.getElementById("sel-regione").value,
@@ -360,6 +398,9 @@ function formError(params) {
   if (!params.ccnl || !params.level) return t("form.error.level");
   if (!document.getElementById("subsector-field").hidden && !params.subsector) {
     return t("form.error.subsector");
+  }
+  if (params.contract === "apprentice" && !(params.apprentice_months >= 0 && params.apprentice_months !== null)) {
+    return t("form.error.apprentice_months");
   }
   if (!(params.headcount >= 1)) return t("form.error.headcount");
   if (params.seniority_months !== null && !(params.seniority_months >= 0)) return t("form.error.seniority");
@@ -416,7 +457,7 @@ function compute(example) {
   _lastParams = params;
   _lastExample = example || null;
   renderResult(r, _lastExample);
-  renderExamples();
+  show("btn-own", _exampleFacts);
   nameExample(_lastExample);
   show("results-empty", false);
   show("results", true);
@@ -487,6 +528,7 @@ function renderScenario(r) {
     t(`contract.${r.contract}`) + pt,
     t("results.year", { year: r.year }),
   ];
+  if (_lastParams.headcount_assumed) items.push(t("results.headcount_assumed", { n: ASSUMED_HEADCOUNT }));
   document.getElementById("scenario-strip").innerHTML =
     items.map(v => `<span class="s-chip"><span class="val">${esc(v)}</span></span>`).join("");
 }
@@ -737,6 +779,7 @@ function wireForm() {
   slider.addEventListener("input", () => setPartTime(slider.value));
   document.getElementById("inp-parttime-pct").addEventListener("change", e => setPartTime(e.target.value));
   document.getElementById("sel-ccnl").addEventListener("change", () => {
+    dropExampleFacts();
     refreshLevels(document.getElementById("sel-level"), selectedCcnl());
     refreshCcnl(selectedCcnl());
     document.getElementById("calc-btn").disabled = !document.getElementById("sel-level").value;
@@ -753,10 +796,7 @@ function wireForm() {
   document.getElementById("sel-subsector").addEventListener("change", () => updateApprentice(""));
   document.getElementById("sel-contract").addEventListener("change", () => updateApprentice(""));
   document.getElementById("calc-btn").addEventListener("click", () => compute(null));
-  document.getElementById("example-list").addEventListener("click", e => {
-    const example = EXAMPLES.find(ex => ex.key === e.target.dataset.example);
-    if (example) runExample(example);
-  });
+  document.getElementById("btn-own").addEventListener("click", startOwnCase);
   document.getElementById("btn-download").addEventListener("click", downloadResult);
   document.getElementById("btn-copy").addEventListener("click", copySnippet);
   // A change after a calculation makes the shown result stale.
@@ -774,7 +814,6 @@ function prepareSimulator() {
 // Redraw what this script wrote, without touching what the visitor chose.
 function redrawSimulator() {
   for (const combo of Object.values(_combos)) combo.refresh();
-  renderExamples();
   relabelLevels();
   renderTier();
   if (_pyodide) refreshWorkProvince(selectedCcnl());

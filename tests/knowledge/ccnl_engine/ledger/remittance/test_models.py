@@ -63,6 +63,7 @@ def test_run_reports_withholding_and_credits_on_separate_lines() -> None:
     assert result.period_net == (
         _account(result, "cash_earnings")
         - _account(result, "employee_contributions")
+        - _account(result, "bilateral_fund_employee")
         - remitted(result, "1001")
         + remitted(result, "1701")
         + remitted(result, "1704")

@@ -74,12 +74,12 @@
     },
     {
       "output": "employer_contributions",
-      "value": "461.93",
+      "value": "461.95",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "Provider 460.43 computed on a rate row taken from the INPS circular the engine reads, not on a provider row: not independent. The engine adds 1.50, the 10% INPS solidarity contribution on the 14.99 the employer owes the pension fund for every worker."
+      "explanation": "Provider 460.43 computed on a rate row taken from the INPS circular the engine reads, not on a provider row: not independent. The engine adds 1.52, the 10% INPS solidarity contribution on the 15.15 the employer owes the pension fund for every worker."
     },
     {
       "output": "tax",
@@ -110,19 +110,20 @@
     },
     {
       "output": "employer_cost",
-      "value": "2111.33",
+      "value": "2111.51",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "The provider stores no employer cost, and its INPS is not independent."
+      "explanation": "The provider stores no employer cost, and its INPS is not independent. The pension fund share is 1% of 1514.81, the pay with the 16.00 in place of the Fondo EST: 0.16 and its 10% more than without."
     }
   ],
   "review": {
     "reviewer": "claude-opus-5-6",
-    "date": "2026-12-23",
+    "date": "2026-12-25",
     "owner": "maintainer",
-    "review_by": "2027-06-23"
+    "review_by": "2027-06-25",
+    "rewritten_because": "the element of an omitted fund is pay of the month, by the words of its clause"
   },
   "versions": {
     "engine": "0.6.0",

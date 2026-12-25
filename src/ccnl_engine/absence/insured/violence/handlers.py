@@ -38,6 +38,7 @@ from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.absence.insured.violence.inputs import FEATURE
 from ccnl_engine.absence.insured.violence.rules import agreed_pay, split_leave
+from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -166,6 +167,7 @@ def _handle_gender_violence_leave(
             FEATURE, terms, span, pay, modelled=True, advanced=terms.inps_advanced
         )
     ]
+    effect.cover = day_cover(pay)
     effect.issues = issues
     effect.limitations = base.limitations
     return effect
