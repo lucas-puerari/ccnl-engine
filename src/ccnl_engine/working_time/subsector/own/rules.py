@@ -85,6 +85,7 @@ def own_work_rules(
         "commission_pay": rules.commission_pay,
         "commission_guarantee": rules.commission_guarantee,
         "absence_rules": absence,
+        "absence_rules_by_category": {} if absence else None,
         "leave_rules": leave,
     }
     update: dict[str, object] = {k: v for k, v in own.items() if v is not None}

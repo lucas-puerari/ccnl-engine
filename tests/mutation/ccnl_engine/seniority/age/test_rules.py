@@ -6,8 +6,9 @@ from datetime import date
 
 import pytest
 
+from ccnl_engine.inputs import WorkerCategory
 from ccnl_engine.seniority.age.models import SeniorityAge
-from ccnl_engine.seniority.age.rules import _birthday, months_from_age
+from ccnl_engine.seniority.age.rules import _birthday, age_rule, months_from_age
 
 _RULE = SeniorityAge(age=18, hired_from=date(1986, 6, 1))
 _MARCH = date(2026, 3, 1)
@@ -50,3 +51,31 @@ def test_the_months_count_from_the_birthday_of_the_age(
 ) -> None:
     """The rule, the birth and a hire covered by it; then the fewer months."""
     assert months_from_age(months, rule, birth, hired, _MARCH) == expected
+
+
+_IMPIEGATI = SeniorityAge(
+    age=20,
+    hired_from=date(1990, 7, 1),
+    categories=(WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO),
+)
+
+
+@pytest.mark.parametrize(
+    ("rule", "category", "expected"),
+    [
+        (None, WorkerCategory.IMPIEGATO, None),
+        (_RULE, None, _RULE),
+        (_RULE, WorkerCategory.OPERAIO, _RULE),
+        (_IMPIEGATI, WorkerCategory.QUADRO, _IMPIEGATI),
+        (_IMPIEGATI, WorkerCategory.OPERAIO, None),
+        (_IMPIEGATI, None, None),
+    ],
+    ids=["none", "all-unknown", "all", "listed", "other", "listed-unknown"],
+)
+def test_the_rule_is_of_its_categories(
+    rule: SeniorityAge | None,
+    category: WorkerCategory | None,
+    expected: SeniorityAge | None,
+) -> None:
+    """An age some workers alone have never lowers the pay of the others."""
+    assert age_rule(rule, category) == expected

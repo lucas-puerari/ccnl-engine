@@ -210,14 +210,13 @@ class TestLoadComunicazioneArtigianatoConfartigianato:
     def test_comunicazione_artigianato_confartigianato_allowances_structure(
         self,
     ) -> None:
-        """Level 1A has 1 function allowance; all other levels have none."""
+        """The cash handling at every level, the function allowance at 1A alone."""
         ccnl = load_ccnl("comunicazione-artigianato-confartigianato")
-        for lv in ccnl.levels:
-            if lv.code == "1A":
-                assert len(lv.fixed_allowances) == 1
-                assert lv.fixed_allowances[0].code == "IND_FUN"
-            else:
-                assert lv.fixed_allowances == ()
+        found = {lv.code: [a.code for a in lv.fixed_allowances] for lv in ccnl.levels}
+
+        quadri = found.pop("1A")
+        assert sorted(quadri) == ["CASH_HANDLING", "IND_FUN"]
+        assert set(map(tuple, found.values())) == {("CASH_HANDLING",)}
 
     def test_comunicazione_artigianato_confartigianato_tax_sector(self) -> None:
         """Contract declares ARTIGIANATO tax sector."""

@@ -135,3 +135,18 @@ def _convalescence_issue(
         status=CalculationStatus.PROVISIONAL,
         fact="convalescence",
     )
+
+
+def stays_issue(
+    episode: SicknessEpisode, report: CumulationReport, terms: SicknessTerms
+) -> CalculationIssue | None:
+    """Return the issue of :func:`hospital_issue` for a CCNL with a clause.
+
+    Returns:
+        ``None`` for a CCNL read and found without a clause on hospital stays
+        (``SicknessCumulation.no_hospital_clause``): a stay changes nothing.
+    """
+    cumulation = None if terms.rules is None else terms.rules.ccnl.cumulation
+    if cumulation is not None and cumulation.no_hospital_clause is not None:
+        return None
+    return hospital_issue(episode, report, terms)

@@ -102,7 +102,8 @@ class FixedTerm:
             a sickness episode such a CCNL scales raises
             ``MissingRequiredFactError``, or has a ``missing_fact`` blocker
             where the CCNL scales the days in direct proportion
-            (Federmeccanica Titolo I art. 4).
+            (Federmeccanica Titolo I art. 4).  With ``entry_pay`` it is the
+            length first agreed, without the extensions, and needed.
         term_ends_on: Last day of the term agreed in the contract ("termine
             del periodo di ingaggio"), its extensions included, for the
             surcharge of the days past it (D.Lgs. 81/2015 art. 22) and for a
@@ -113,12 +114,17 @@ class FixedTerm:
             ``missing_fact`` blocker, a run of such a raise raises
             ``MissingRequiredFactError``.
 
+        entry_pay: Whether the contract is one of reinsertion the CCNL places
+            below the level of its duties (Comunicazione artigianato art. 38
+            bis: two levels in the first half, one in the second).  The caller
+            states the level of the duties.
+
     Raises:
         InvalidInputError: When ``renewals`` or ``qualifying_years`` is not
             a non-negative int, ``planned_months`` not a positive int,
             ``term_ends_on`` not a date,
-            ``naspi_exclusion`` names no exclusion or ``peak_period`` is not
-            a bool.
+            ``naspi_exclusion`` names no exclusion or ``peak_period`` or
+            ``entry_pay`` is not a bool.
     """
 
     renewals: int | None = None
@@ -127,6 +133,7 @@ class FixedTerm:
     peak_period: bool | None = None
     planned_months: int | None = None
     term_ends_on: date | None = None
+    entry_pay: bool = False
     type: Literal["fixed_term"] = field(default="fixed_term", init=False)
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -159,6 +166,7 @@ class FixedTerm:
                 feature=_FEATURE,
             )
             object.__setattr__(self, "naspi_exclusion", exclusion)
+        require_bool(self.entry_pay, "FixedTerm.entry_pay", feature=_FEATURE)
         if self.peak_period is not None:
             require_bool(self.peak_period, "FixedTerm.peak_period", feature=_FEATURE)
 

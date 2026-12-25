@@ -97,7 +97,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY: EUR 10.00 from 2025-01-01. New clause introduced by Nov 2024 rinnovo ('Migliorata la norma relativa agli apprendisti che andranno a maturare gli scatti di anzianita'). Amount EUR 10.00 from CNA Ancona official communication. Zero before Jan 2025."
+        "text": "APPRENTICE SENIORITY (art. 36 n. 19, renewal of 18 November 2024, PDF p. 12): EUR 10.00 every two years, counted from 1 January 2025 for who was in training on that day, and the amounts of the level once kept on. The months of an apprenticeship before 2025 mature no increment (art. 36 n. 16 of 2018, p. 37): for a worker kept on and given as Permanent, state in SeniorityFact the service without them."
       },
       {
         "kind": "info",
@@ -116,7 +116,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "PMI NON ARTIGIANE: the verbale integrativo of 25 November 2024 (pp. 2-3) has a table of the 'Imprese artigiane' and one of the 'PMI', 7.00 higher at level 4 from November 2026. An employer that is not artisan states EmployerProfile.subsector 'pmi' and is paid the PMI table (levels base_salary_by_subsector); the micro-imprese non artigiane, which the CCNL puts in the same Parte II ('alle micro-imprese non artigiane così come definite dalle normative vigenti'), take it too, the higher table (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). An employer stating no sub-sector is paid the artisan table."
+        "text": "PMI NON ARTIGIANE: the verbale integrativo of 25 November 2024 (pp. 2-3) has a table of the 'Imprese artigiane' and one of the 'PMI', 7.00 higher at level 4 from November 2026. An employer that is not artisan states EmployerProfile.subsector 'pmi' ('pmi_ict' when it is an ICT firm) and is paid the PMI table (levels base_salary_by_subsector); the micro-imprese non artigiane, which the CCNL puts in the same Parte II ('alle micro-imprese non artigiane così come definite dalle normative vigenti'), take it too, the higher table (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). An artisan firm states 'artigianato', or 'ict'; one stating no sub-sector pays the artisan table, with a notice."
       },
       {
         "kind": "simplification",
@@ -138,7 +138,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (art. 36 Parte I, art. 3 Parte II, renewal 18 November 2024): each row of the table is a track (artigiane groups 1-3 with their 'figure a 2/3 anni', impiegati amministrativi, PMI); the caller picks the track with Apprentice.track where a level has several. The last percentage of each track holds past its semesters on purpose: art. 6-bis prolongs the apprenticeship by every suspension of at least 30 days and counts the suspension towards the pay progression (renewal p. 8), so an apprentice may be past the table; the caller ends the apprenticeship (Apprentice) at its end. Level 6 is not apprenticeable."
+        "text": "APPRENTICESHIP (art. 36 Parte I, art. 3 Parte II, renewal 18 November 2024): each row of the table is a track (artigiane groups 1-3 with their 'figure a 2/3 anni', impiegati amministrativi, PMI); the caller picks the track with Apprentice.track where a level has several. The training ends after the months of the track, and the worker kept on has the pay of the level from the next day. Art. 6-bis (renewal p. 8) prolongs it by the suspensions of at least 30 days in all, and a school title may shorten it by a year (pp. 7-8): the caller then states Apprentice.training_ends_on. Level 6 is not apprenticeable."
       },
       {
         "kind": "simplification",
@@ -179,7 +179,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: operai art. 63 in working days from the next Monday; impiegati art. 70 by level and service from the next 1st or 15th, the ICT companies art. 70 bis (Employer.subsector ict, asked of every employer); sickness and injury suspend the notice. Levels 2 to 6 hold operai and impiegati: Employment.category is asked. A closure gives the operai of 5 and 6 four weeks; a closure in bankruptcy, which art. 49 excludes, is not told apart. The apprentice's notice, which sickness does not suspend, is not distinguished.",
+        "text": "TERMINATION NOTICE: operai art. 63 in working days from the next Monday; impiegati art. 70 by level and service from the next 1st or 15th, the ICT companies art. 70 bis (EmployerProfile.subsector 'ict' or 'pmi_ict', against 'artigianato' or 'pmi'; asked for an impiegato alone); sickness and injury suspend the notice. Levels 2 to 6 hold operai and impiegati: Employment.category is asked. A closure gives the operai of 5 and 6 four weeks; a closure in bankruptcy, which art. 49 excludes, is not told apart. The apprentice's notice, which sickness does not suspend, is not distinguished.",
         "capability": "termination_notice"
       }
     ]
@@ -312,21 +312,72 @@
         ]
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "comunicazione-artigianato",
-            "title": "comunicazione-artigianato",
-            "kind": "tabella_retributiva",
-            "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+            "document_id": "ccnl-area-comunicazione-2018",
+            "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
           },
-          "section": "Scatti di anzianità"
+          "page": "50 and 55",
+          "section": "Articolo 58 (operai) and Articolo 67 (impiegati) Aumenti periodici di anzianità",
+          "quote": "sarà corrisposto per ogni biennio e fino ad un massimo di 5 bienni un aumento in cifra fissa differenziata per ciascun livello retributivo. [...] seguono iter professionali predeterminati ai sensi dell'art. 24, l'anzianità utile ai fini della maturazione degli aumenti periodici decorre dal 1° giorno del mese successivo a quello in cui il lavoratore avrà completato il proprio iter professionale."
         },
+        "transformation": "Five increments of two years. The service counts after the predetermined path of art. 24: 12 months at level 6 and 24 at level 5 (12 for who comes from the apprenticeship). The run does not know at which level the worker was hired: the roles iter_dal_livello_6, iter_dal_livello_5 and iter_dal_livello_5_ex_apprendista leave 36, 24 and 12 months out; without one the service counts from the hire. At a promotion the matured increments take the amount of the new level. APPRENTICES: art. 36 n. 16 of 2018 (PDF p. 37) counts the training as service 'ad esclusione degli aumenti periodici di anzianità'; the renewal of 2024 drops those words (p. 11) and its n. 19 (p. 12) counts from 1 January 2025 who was in training on that day. So no month of training before 2025 matures an increment, also for who was qualified before: level 4, hired on 1 December 2019 and qualified after five years, has 0.00 in March 2026. OTHER READING: the words of 2024 also for the past, 37.95.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T04:24:47Z",
+          "effective_from": "2018-02-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:24:47Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+      },
+      "counted_after": {
+        "iter_dal_livello_6": 36,
+        "iter_dal_livello_5": 24,
+        "iter_dal_livello_5_ex_apprendista": 12
+      },
+      "apprentice_counted_from": "2025-01-01",
+      "former_training_excluded": true,
+      "counted_from_age": {
+        "age": 20,
+        "hired_from": "1990-07-01",
+        "categories": [
+          "impiegato",
+          "quadro"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "55",
+            "section": "Articolo 67 Aumenti periodici di anzianità",
+            "quote": "L'anzianità utile per la maturazione degli aumenti decorre dal compimento del 20° anno di età."
+          },
+          "transformation": "Impiegati and quadri: art. 58, of the operai, has no such clause. It is read of who was hired from 1 July 1990, when the increments of today started. It needs the date of birth: without it the service counts from the hire.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:24:47Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:24:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
         }
       }
     },
@@ -388,7 +439,7 @@
             "section": "Art. 3 Aliquote contributive",
             "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
           },
-          "transformation": "Art. 3 c. 1 (from 1 January 2023): 0.60% of the INPS taxable pay up to 15 employees, 1.00% above, three quarters employer and one quarter worker; art. 1: employers of the artigianato (CSC 4, code 7B) are bound to FSBA, so every employee of the CCNL is charged, fixed terms included. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the employer headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
+          "transformation": "Art. 3 c. 1 (from 1 January 2023): 0.60% of the INPS taxable pay up to 15 employees, 1.00% above, three quarters employer and one quarter worker; art. 1: employers of the artigianato (CSC 4, code 7B) are bound to FSBA, so every employee of an artisan firm is charged, fixed terms included; art. 17 of the CCNL gives the fund to the firms outside title I of D.Lgs. 148/2015 alone (sectors). Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the employer headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -441,6 +492,16 @@
             "5bis": "1518.97",
             "5": "1452.30",
             "6": "1367.60"
+          },
+          "pmi_ict": {
+            "1A": "2333.72",
+            "1B": "2033.99",
+            "2": "1908.13",
+            "3": "1789.61",
+            "4": "1660.56",
+            "5bis": "1518.97",
+            "5": "1452.30",
+            "6": "1367.60"
           }
         },
         "minimum_before_source": {
@@ -456,7 +517,203 @@
           "quote": "4 € 1.648,56 [...] [PMI] 4 € 1.660,56"
         }
       }
-    ]
+    ],
+    "health_funds": [
+      {
+        "code": "ebna",
+        "description": "Bilateralità artigiana EBNA, quota fissa (accordo interconfederale 17 dicembre 2021)",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "11.65"
+              }
+            ]
+          }
+        },
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "30.0"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "solidarity_rate": "0.031359",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "accordo-interconfederale-artigianato-bilateralita-2021-12-17",
+              "title": "Accordo interconfederale artigianato sulla bilateralità, 17 dicembre 2021 (scansione firmata, copia CNA)",
+              "kind": "associazione",
+              "url": "https://www.cna.it/wp-content/uploads/2022/02/Accordo-interconfederale-Bilateralita-17-dicembre-2021.pdf",
+              "sha256": "68e8ad7ebba848813d96929ad290445b1933e2c9b4d65d9e07e40ed725912ecc"
+            },
+            "page": "2-4",
+            "section": "Accordo interconfederale, contribuzione alla bilateralità; Tabella, Imprese artigiane e Imprese non artigiane",
+            "quote": "la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad euro 11,65 mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese rientranti nel campo di applicazione del titolo I del D.lgs. 148/2015 che applicano i CCNL sottoscritti dalle categorie delle parti in epigrafe, sono tenute al versamento dei 139,80 € annui (11,65 euro per 12 mensilità) [...] le imprese non aderenti alla Bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a € 30 lordi mensili per 13 mensilità"
+          },
+          "transformation": "EUR 11.65 a month on 12 months from every employer of the CCNL, artisan or not, whole for part-timers and apprentices. One that does not pay it owes the worker EUR 30 on 13 months, out of the TFR, in proportion to the hours of a part-timer and to the percentage of an apprentice (art. 17 n. 4 of the CCNL, 2018, PDF p. 13). solidarity_rate: the INPS 10% on the EUR 43.84 a year that pay for services, as EBNA states for the artisan firms, EUR 0.37 a month; for the others the table gives 67.66 a year to them, EUR 0.56: the difference, EUR 0.19 a month of the employer's cost, is not modelled. The same n. 4: 'rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR'. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it. It is whole in the six months of art. 37: n. 4 lowers it for part-timers and apprentices alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:55:41Z",
+            "effective_from": "2022-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:55:41Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+          },
+          "note": "The renewal of 16 May 2022 (CNEL deposit 151664, PDF p. 2) takes the accordo in 'con decorrenza dal 1° giugno 2022'. Scanned PDF, read on the page images."
+        },
+        "alternative_in_pay": true
+      },
+      {
+        "code": "sanarti",
+        "description": "SAN.ARTI., assistenza sanitaria integrativa dell'artigianato",
+        "permanent_only": false,
+        "minimum_fixed_term_months": 12,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "10.42"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.1",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "25.0"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "15-16",
+            "section": "Art. 18 Assistenza sanitaria integrativa - SAN.ARTI.",
+            "quote": "è attivato un contributo a carico dell'azienda pari a 10,42 euro mensili per 12 mensilità. A decorrere dal 1° giugno 2014, sono iscritti al Fondo anche i lavoratori a tempo determinato se il rapporto ha una durata iniziale almeno pari a 12 mesi [...] La mancata iscrizione al suddetto fondo sanitario, SAN.ARTI. determina l'obbligo per il datore di lavoro di erogare un importo forfetario [...] pari a 25€ lordi mensili per 13 mensilità così come previsto dal presente CCNL."
+          },
+          "transformation": "EUR 10.42 a month on 12 months from the employer, artisan or PMI, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis). An employer that does not enrol the worker owes EUR 25 on 13 months. DECLARED READING: 25 as printed; the element of art. 17, which the clause recalls with 'così come previsto dal presente CCNL', is 30 from 1 June 2022, but no renewal touches art. 18. OUR READING, the one more favourable to the worker: the clause names the 'elemento aggiuntivo della retribuzione (E.A.R.)' and adds 'così come previsto dal presente CCNL', so it has the effects art. 17 n. 4 gives to that element, 'su tutti gli istituti retributivi di legge e contrattuali [...] escluso il TFR'. alternative_in_pay: the element is pay of the month. On the other reading it is a sum apart: without SAN.ARTI. alone, ten hours of overtime at level 4 are 141.13 in place of 143.08.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:55:41Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:55:41Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        },
+        "alternative_in_pay": true
+      }
+    ],
+    "employer_funds": [
+      {
+        "code": "FONTE",
+        "description": "Fon.Te., fondo pensione complementare, per gli iscritti dell'artigianato già di Artifond",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2018-02-27",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2018-02-27",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "49",
+            "section": "Articolo 55 Previdenza complementare",
+            "quote": "La contribuzione al Fondo con riferimento alla retribuzione tabellare è così determinata: - TFR nelle misure previste dalla contrattazione collettiva e dalle norme di legge; - 1% a carico del lavoratore; - 1% a carico dell'impresa."
+          },
+          "transformation": "For the workers enrolled in the fund, on the tabellare of the level alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:24:47Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:24:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      }
+    ],
+    "net_cap_after_training": true,
+    "apprentice_net_cap": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "rinnovo-area-comunicazione-2024-11-18",
+          "title": "Accordo di rinnovo CCNL Area Comunicazione, 18 novembre 2024, firmato (FISTel-CISL)",
+          "kind": "associazione",
+          "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+          "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+        },
+        "page": "8",
+        "section": "Art. 36, punto 7 - Retribuzione",
+        "quote": "La retribuzione dell'apprendista non potrà superare - per effetto delle minori trattenute contributive - la retribuzione netta del lavoratore non apprendista di analogo livello; la stessa regola si applica al lavoratore ex apprendista che continui a godere del più favorevole regime contributivo per il periodo successivo alla qualificazione."
+      },
+      "transformation": "The cap binds the semesters at 100% (the fifth year of the first two groups, the fourth of the third) and the worker kept on for the twelve months in which the apprentice contributions last. Check of the net at level 4 in March 2026: 1,808.56 less 9.19% is 1,642.35, and 1,744.22 less 5.84% is 1,642.36, the cent of the rounding. The same words are in the texts of 2018 (PDF pp. 34-35) and 2022 (p. 6).",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-25T04:24:47Z",
+        "effective_from": "2018-02-27",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-25T04:24:47Z",
+        "verification_status": "verified",
+        "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+      },
+      "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+    }
   },
   "levels": [
     {
@@ -591,7 +848,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "CASH_HANDLING",
+          "description": "Indennità di maneggio denaro of the impiegati, 7% of the base pay",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "56",
+              "section": "Articolo 68 Indennità di maneggio denaro - Cauzione",
+              "quote": "L'impiegato la cui normale mansione consista nel maneggio di denaro, per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 7% della retribuzione base del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "7% of the conglobated minimum of the level when the caller states the role maneggio_denaro: the clause is of the impiegati alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:24:47Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:24:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -739,8 +1042,170 @@
               }
             }
           ]
+        },
+        "pmi_ict": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1425.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "6 € 1.367,60 € 1.425,25 € 1.462,31 € 1.499,37 € 1.538,08"
+                },
+                "transformation": "Level 6 of the PMI non artigiane from 2024-12-01: 1425.25 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1462.31",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "6 € 1.367,60 € 1.425,25 € 1.462,31 € 1.499,37 € 1.538,08"
+                },
+                "transformation": "Level 6 of the PMI non artigiane from 2025-07-01: 1462.31 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1499.37",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "6 € 1.367,60 € 1.425,25 € 1.462,31 € 1.499,37 € 1.538,08"
+                },
+                "transformation": "Level 6 of the PMI non artigiane from 2026-03-01: 1499.37 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "1538.08",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "6 € 1.367,60 € 1.425,25 € 1.462,31 € 1.499,37 € 1.538,08"
+                },
+                "transformation": "Level 6 of the PMI non artigiane from 2026-11-01: 1538.08 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "5",
+          "after_months": 12,
+          "condition": "not employed in cleaning or in common manual labour",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "25",
+              "section": "Articolo 24, Livello 6°",
+              "quote": "La permanenza a questo livello dei lavoratori viene fissata in 12 mesi, trascorso tale periodo - ad eccezione degli addetti alle pulizie, ed ai lavoratori di manovalanza comune, - i lavoratori passano automaticamente al 5° livello di inquadramento."
+            },
+            "transformation": "The level stays the caller's fact: a run past the twelve months gives a notice.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:24:47Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:24:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        }
+      ]
     },
     {
       "code": "5",
@@ -874,7 +1339,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "CASH_HANDLING",
+          "description": "Indennità di maneggio denaro of the impiegati, 7% of the base pay",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "56",
+              "section": "Articolo 68 Indennità di maneggio denaro - Cauzione",
+              "quote": "L'impiegato la cui normale mansione consista nel maneggio di denaro, per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 7% della retribuzione base del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "7% of the conglobated minimum of the level when the caller states the role maneggio_denaro: the clause is of the impiegati alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:24:47Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:24:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1022,8 +1533,170 @@
               }
             }
           ]
+        },
+        "pmi_ict": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1513.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 € 1.452,30 € 1.513,52 € 1.552,88 € 1.592,24 € 1.633,35"
+                },
+                "transformation": "Level 5 of the PMI non artigiane from 2024-12-01: 1513.52 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1552.88",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 € 1.452,30 € 1.513,52 € 1.552,88 € 1.592,24 € 1.633,35"
+                },
+                "transformation": "Level 5 of the PMI non artigiane from 2025-07-01: 1552.88 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1592.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 € 1.452,30 € 1.513,52 € 1.552,88 € 1.592,24 € 1.633,35"
+                },
+                "transformation": "Level 5 of the PMI non artigiane from 2026-03-01: 1592.24 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "1633.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 € 1.452,30 € 1.513,52 € 1.552,88 € 1.592,24 € 1.633,35"
+                },
+                "transformation": "Level 5 of the PMI non artigiane from 2026-11-01: 1633.35 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "5bis",
+          "after_months": 24,
+          "condition": "not employed in the warehouse or in simple and generic complementary work; 12 months for one who comes from the apprenticeship",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "24",
+              "section": "Articolo 24, Livello 5°",
+              "quote": "La permanenza a questo livello dei lavoratori, viene fissata in 24 mesi e ridotta a 12 per quelli provenienti dall'apprendistato - ad eccezione degli addetti al magazzino e/o dei lavoratori che svolgono semplici e generiche operazioni complementari - trascorso tale periodo, lavoratori saranno inquadrati automaticamente al livello 5° bis."
+            },
+            "transformation": "The level stays the caller's fact: a run past the 24 months gives a notice.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:24:47Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:24:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        }
+      ]
     },
     {
       "code": "5bis",
@@ -1157,7 +1830,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "CASH_HANDLING",
+          "description": "Indennità di maneggio denaro of the impiegati, 7% of the base pay",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "56",
+              "section": "Articolo 68 Indennità di maneggio denaro - Cauzione",
+              "quote": "L'impiegato la cui normale mansione consista nel maneggio di denaro, per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 7% della retribuzione base del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "7% of the conglobated minimum of the level when the caller states the role maneggio_denaro: the clause is of the impiegati alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:24:47Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:24:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1179,6 +1898,134 @@
       },
       "base_salary_by_subsector": {
         "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1583.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 BIS € 1.518,97 € 1.583,00 € 1.624,16 € 1.665,32 € 1.708,31"
+                },
+                "transformation": "Level 5 BIS of the PMI non artigiane from 2024-12-01: 1583.00 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1624.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 BIS € 1.518,97 € 1.583,00 € 1.624,16 € 1.665,32 € 1.708,31"
+                },
+                "transformation": "Level 5 BIS of the PMI non artigiane from 2025-07-01: 1624.16 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1665.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 BIS € 1.518,97 € 1.583,00 € 1.624,16 € 1.665,32 € 1.708,31"
+                },
+                "transformation": "Level 5 BIS of the PMI non artigiane from 2026-03-01: 1665.32 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "1708.31",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 BIS € 1.518,97 € 1.583,00 € 1.624,16 € 1.665,32 € 1.708,31"
+                },
+                "transformation": "Level 5 BIS of the PMI non artigiane from 2026-11-01: 1708.31 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        },
+        "pmi_ict": {
           "periods": [
             {
               "valid_from": "2024-12-01",
@@ -1440,7 +2287,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "CASH_HANDLING",
+          "description": "Indennità di maneggio denaro of the impiegati, 7% of the base pay",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "56",
+              "section": "Articolo 68 Indennità di maneggio denaro - Cauzione",
+              "quote": "L'impiegato la cui normale mansione consista nel maneggio di denaro, per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 7% della retribuzione base del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "7% of the conglobated minimum of the level when the caller states the role maneggio_denaro: the clause is of the impiegati alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:24:47Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:24:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1462,6 +2355,134 @@
       },
       "base_salary_by_subsector": {
         "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1730.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "4 € 1.660,56 € 1.730,56 € 1.775,56 € 1.820,56 € 1.867,56"
+                },
+                "transformation": "Level 4 of the PMI non artigiane from 2024-12-01: 1730.56 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1775.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "4 € 1.660,56 € 1.730,56 € 1.775,56 € 1.820,56 € 1.867,56"
+                },
+                "transformation": "Level 4 of the PMI non artigiane from 2025-07-01: 1775.56 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1820.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "4 € 1.660,56 € 1.730,56 € 1.775,56 € 1.820,56 € 1.867,56"
+                },
+                "transformation": "Level 4 of the PMI non artigiane from 2026-03-01: 1820.56 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "1867.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "4 € 1.660,56 € 1.730,56 € 1.775,56 € 1.820,56 € 1.867,56"
+                },
+                "transformation": "Level 4 of the PMI non artigiane from 2026-11-01: 1867.56 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        },
+        "pmi_ict": {
           "periods": [
             {
               "valid_from": "2024-12-01",
@@ -1723,7 +2744,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "CASH_HANDLING",
+          "description": "Indennità di maneggio denaro of the impiegati, 7% of the base pay",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "56",
+              "section": "Articolo 68 Indennità di maneggio denaro - Cauzione",
+              "quote": "L'impiegato la cui normale mansione consista nel maneggio di denaro, per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 7% della retribuzione base del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "7% of the conglobated minimum of the level when the caller states the role maneggio_denaro: the clause is of the impiegati alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:24:47Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:24:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1745,6 +2812,134 @@
       },
       "base_salary_by_subsector": {
         "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1865.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "3 € 1.789,61 € 1.865,05 € 1.913,55 € 1.962,05 € 2.012,70"
+                },
+                "transformation": "Level 3 of the PMI non artigiane from 2024-12-01: 1865.05 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1913.55",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "3 € 1.789,61 € 1.865,05 € 1.913,55 € 1.962,05 € 2.012,70"
+                },
+                "transformation": "Level 3 of the PMI non artigiane from 2025-07-01: 1913.55 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1962.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "3 € 1.789,61 € 1.865,05 € 1.913,55 € 1.962,05 € 2.012,70"
+                },
+                "transformation": "Level 3 of the PMI non artigiane from 2026-03-01: 1962.05 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "2012.70",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "3 € 1.789,61 € 1.865,05 € 1.913,55 € 1.962,05 € 2.012,70"
+                },
+                "transformation": "Level 3 of the PMI non artigiane from 2026-11-01: 2012.70 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        },
+        "pmi_ict": {
           "periods": [
             {
               "valid_from": "2024-12-01",
@@ -2006,7 +3201,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "CASH_HANDLING",
+          "description": "Indennità di maneggio denaro of the impiegati, 7% of the base pay",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "56",
+              "section": "Articolo 68 Indennità di maneggio denaro - Cauzione",
+              "quote": "L'impiegato la cui normale mansione consista nel maneggio di denaro, per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 7% della retribuzione base del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "7% of the conglobated minimum of the level when the caller states the role maneggio_denaro: the clause is of the impiegati alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:24:47Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:24:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -2028,6 +3269,134 @@
       },
       "base_salary_by_subsector": {
         "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1988.57",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "2 € 1.908,13 € 1.988,57 € 2.040,28 € 2.091,99 € 2.146,00"
+                },
+                "transformation": "Level 2 of the PMI non artigiane from 2024-12-01: 1988.57 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "2040.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "2 € 1.908,13 € 1.988,57 € 2.040,28 € 2.091,99 € 2.146,00"
+                },
+                "transformation": "Level 2 of the PMI non artigiane from 2025-07-01: 2040.28 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "2091.99",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "2 € 1.908,13 € 1.988,57 € 2.040,28 € 2.091,99 € 2.146,00"
+                },
+                "transformation": "Level 2 of the PMI non artigiane from 2026-03-01: 2091.99 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "2146.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "2 € 1.908,13 € 1.988,57 € 2.040,28 € 2.091,99 € 2.146,00"
+                },
+                "transformation": "Level 2 of the PMI non artigiane from 2026-11-01: 2146.00 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        },
+        "pmi_ict": {
           "periods": [
             {
               "valid_from": "2024-12-01",
@@ -2289,7 +3658,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "CASH_HANDLING",
+          "description": "Indennità di maneggio denaro of the impiegati, 7% of the base pay",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "56",
+              "section": "Articolo 68 Indennità di maneggio denaro - Cauzione",
+              "quote": "L'impiegato la cui normale mansione consista nel maneggio di denaro, per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 7% della retribuzione base del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "7% of the conglobated minimum of the level when the caller states the role maneggio_denaro: the clause is of the impiegati alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:24:47Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:24:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -2311,6 +3726,134 @@
       },
       "base_salary_by_subsector": {
         "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "2119.73",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 B € 2.033,99 € 2.119,73 € 2.174,85 € 2.229,97 € 2.287,54"
+                },
+                "transformation": "Level 1 B of the PMI non artigiane from 2024-12-01: 2119.73 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "2174.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 B € 2.033,99 € 2.119,73 € 2.174,85 € 2.229,97 € 2.287,54"
+                },
+                "transformation": "Level 1 B of the PMI non artigiane from 2025-07-01: 2174.85 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "2229.97",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 B € 2.033,99 € 2.119,73 € 2.174,85 € 2.229,97 € 2.287,54"
+                },
+                "transformation": "Level 1 B of the PMI non artigiane from 2026-03-01: 2229.97 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "2287.54",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 B € 2.033,99 € 2.119,73 € 2.174,85 € 2.229,97 € 2.287,54"
+                },
+                "transformation": "Level 1 B of the PMI non artigiane from 2026-11-01: 2287.54 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        },
+        "pmi_ict": {
           "periods": [
             {
               "valid_from": "2024-12-01",
@@ -2663,6 +4206,51 @@
           "absorbed_by_individual_excess": true,
           "absorbed_by_absorbable_only": true,
           "absorbed_share": "0.5"
+        },
+        {
+          "code": "CASH_HANDLING",
+          "description": "Indennità di maneggio denaro of the impiegati, 7% of the base pay",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "56",
+              "section": "Articolo 68 Indennità di maneggio denaro - Cauzione",
+              "quote": "L'impiegato la cui normale mansione consista nel maneggio di denaro, per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 7% della retribuzione base del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "7% of the conglobated minimum of the level when the caller states the role maneggio_denaro: the clause is of the impiegati alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:24:47Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:24:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
         }
       ],
       "category": "quadro",
@@ -2686,6 +4274,134 @@
       },
       "base_salary_by_subsector": {
         "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "2432.10",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 A € 2.333,72 € 2.432,10 € 2.495,34 € 2.558,58 € 2.624,63"
+                },
+                "transformation": "Level 1 A of the PMI non artigiane from 2024-12-01: 2432.10 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "2495.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 A € 2.333,72 € 2.432,10 € 2.495,34 € 2.558,58 € 2.624,63"
+                },
+                "transformation": "Level 1 A of the PMI non artigiane from 2025-07-01: 2495.34 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "2558.58",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 A € 2.333,72 € 2.432,10 € 2.495,34 € 2.558,58 € 2.624,63"
+                },
+                "transformation": "Level 1 A of the PMI non artigiane from 2026-03-01: 2558.58 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "2624.63",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 A € 2.333,72 € 2.432,10 € 2.495,34 € 2.558,58 € 2.624,63"
+                },
+                "transformation": "Level 1 A of the PMI non artigiane from 2026-11-01: 2624.63 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        },
+        "pmi_ict": {
           "periods": [
             {
               "valid_from": "2024-12-01",
@@ -2867,7 +4583,7 @@
           "section": "Art. 36 Parte I, art. 3 Parte II",
           "quote": "1° 60% 60% 70% 70% 85% 85% 90% 90% 100% 100%"
         },
-        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. The last printed percentage holds open-ended: the end of the apprenticeship at its maximum duration is not modelled. Percentages in force from the signature, 18 November 2024.",
+        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. training_months is the longest duration of point 6 (PDF p. 7): the worker kept on has the whole pay of the level from the next month. Percentages in force from the signature, 18 November 2024.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2878,7 +4594,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-comunicazione-artigianato-apprenticeship"
         }
-      }
+      },
+      "training_months": 60
     },
     {
       "type": "percentage",
@@ -2928,7 +4645,7 @@
           "section": "Art. 36 Parte I, art. 3 Parte II",
           "quote": "2° 60% 60% 70% 70% 85% 85% 90% 90% 100% 100%"
         },
-        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. The last printed percentage holds open-ended: the end of the apprenticeship at its maximum duration is not modelled. Percentages in force from the signature, 18 November 2024.",
+        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. training_months is the longest duration of point 6 (PDF p. 7): the worker kept on has the whole pay of the level from the next month. Percentages in force from the signature, 18 November 2024.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2939,7 +4656,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-comunicazione-artigianato-apprenticeship"
         }
-      }
+      },
+      "training_months": 60
     },
     {
       "type": "percentage",
@@ -2978,7 +4696,7 @@
           "section": "Art. 36 Parte I, art. 3 Parte II",
           "quote": "2° (Figure a 3 anni) 60% 60% 75% 75% 90% 90%"
         },
-        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. The last printed percentage holds open-ended: the end of the apprenticeship at its maximum duration is not modelled. Percentages in force from the signature, 18 November 2024.",
+        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. training_months is the longest duration of point 6 (PDF p. 7): the worker kept on has the whole pay of the level from the next month. Percentages in force from the signature, 18 November 2024.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2989,7 +4707,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-comunicazione-artigianato-apprenticeship"
         }
-      }
+      },
+      "training_months": 36
     },
     {
       "type": "percentage",
@@ -3033,7 +4752,7 @@
           "section": "Art. 36 Parte I, art. 3 Parte II",
           "quote": "3° 60% 60% 70% 70% 90% 90% 100% 100%"
         },
-        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. The last printed percentage holds open-ended: the end of the apprenticeship at its maximum duration is not modelled. Percentages in force from the signature, 18 November 2024.",
+        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. training_months is the longest duration of point 6 (PDF p. 7): the worker kept on has the whole pay of the level from the next month. Percentages in force from the signature, 18 November 2024.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3044,7 +4763,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-comunicazione-artigianato-apprenticeship"
         }
-      }
+      },
+      "training_months": 48
     },
     {
       "type": "percentage",
@@ -3088,7 +4808,7 @@
           "section": "Art. 36 Parte I, art. 3 Parte II",
           "quote": "3° (Figure a 2 anni) 60% 80% 85% 95%"
         },
-        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. The last printed percentage holds open-ended: the end of the apprenticeship at its maximum duration is not modelled. Percentages in force from the signature, 18 November 2024.",
+        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. training_months is the longest duration of point 6 (PDF p. 7): the worker kept on has the whole pay of the level from the next month. Percentages in force from the signature, 18 November 2024.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3099,7 +4819,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-comunicazione-artigianato-apprenticeship"
         }
-      }
+      },
+      "training_months": 24
     },
     {
       "type": "percentage",
@@ -3144,7 +4865,7 @@
           "section": "Art. 36 Parte I, art. 3 Parte II",
           "quote": "Impiegati amministrativi 60% 60% 70% 70% 90% 90%"
         },
-        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. The last printed percentage holds open-ended: the end of the apprenticeship at its maximum duration is not modelled. Percentages in force from the signature, 18 November 2024.",
+        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. training_months is the longest duration of point 6 (PDF p. 7): the worker kept on has the whole pay of the level from the next month. Percentages in force from the signature, 18 November 2024.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3155,7 +4876,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-comunicazione-artigianato-apprenticeship"
         }
-      }
+      },
+      "training_months": 36
     },
     {
       "type": "percentage",
@@ -3200,7 +4922,7 @@
           "section": "Art. 36 Parte I, art. 3 Parte II",
           "quote": "1°a, 1°b, 2°, 3°, 4°, 5°bis, 5 60% 60% 80% 80% 90% 90%"
         },
-        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. The last printed percentage holds open-ended: the end of the apprenticeship at its maximum duration is not modelled. Percentages in force from the signature, 18 November 2024.",
+        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. training_months is the longest duration of point 6 (PDF p. 7): the worker kept on has the whole pay of the level from the next month. Percentages in force from the signature, 18 November 2024.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3211,7 +4933,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-comunicazione-artigianato-apprenticeship"
         }
-      }
+      },
+      "training_months": 36
     },
     {
       "type": "percentage",
@@ -3255,7 +4978,7 @@
           "section": "Art. 36 Parte I, art. 3 Parte II",
           "quote": "Livello 5 - figure a 2 anni 60% 80% 85% 95%"
         },
-        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. The last printed percentage holds open-ended: the end of the apprenticeship at its maximum duration is not modelled. Percentages in force from the signature, 18 November 2024.",
+        "transformation": "Semesters I-X of the table as months 0-6 ... 54-60; two equal semesters joined. training_months is the longest duration of point 6 (PDF p. 7): the worker kept on has the whole pay of the level from the next month. Percentages in force from the signature, 18 November 2024.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3266,7 +4989,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-comunicazione-artigianato-apprenticeship"
         }
-      }
+      },
+      "training_months": 24
     },
     {
       "type": "percentage",
@@ -3328,7 +5052,8 @@
           "review_id": "2026-11-15-ai-comunicazione-artigianato-confartigianato-previgente-apprenticeship"
         },
         "transformation": "Percentages by semester of the table of art. 36 par. 7 (read on the page image), for apprentices hired before 16 May 2022; the caller selects this track with Apprentice.track."
-      }
+      },
+      "training_months": 60
     },
     {
       "type": "percentage",
@@ -3388,7 +5113,8 @@
           "review_id": "2026-11-15-ai-comunicazione-artigianato-confartigianato-previgente-apprenticeship"
         },
         "transformation": "Percentages by semester of the table of art. 36 par. 7 (read on the page image), for apprentices hired before 16 May 2022; the caller selects this track with Apprentice.track."
-      }
+      },
+      "training_months": 60
     },
     {
       "type": "percentage",
@@ -3437,7 +5163,8 @@
           "review_id": "2026-11-15-ai-comunicazione-artigianato-confartigianato-previgente-apprenticeship"
         },
         "transformation": "Percentages by semester of the table of art. 36 par. 7 (read on the page image), for apprentices hired before 16 May 2022; the caller selects this track with Apprentice.track."
-      }
+      },
+      "training_months": 36
     },
     {
       "type": "percentage",
@@ -3491,7 +5218,8 @@
           "review_id": "2026-11-15-ai-comunicazione-artigianato-confartigianato-previgente-apprenticeship"
         },
         "transformation": "Percentages by semester of the table of art. 36 par. 7 (read on the page image), for apprentices hired before 16 May 2022; the caller selects this track with Apprentice.track."
-      }
+      },
+      "training_months": 48
     },
     {
       "type": "percentage",
@@ -3545,7 +5273,8 @@
           "review_id": "2026-11-15-ai-comunicazione-artigianato-confartigianato-previgente-apprenticeship"
         },
         "transformation": "Percentages by semester of the table of art. 36 par. 7 (read on the page image), for apprentices hired before 16 May 2022; the caller selects this track with Apprentice.track."
-      }
+      },
+      "training_months": 24
     },
     {
       "type": "percentage",
@@ -3600,7 +5329,8 @@
           "review_id": "2026-11-15-ai-comunicazione-artigianato-confartigianato-previgente-apprenticeship"
         },
         "transformation": "Percentages by semester of the table of art. 36 par. 7 (read on the page image), for apprentices hired before 16 May 2022; the caller selects this track with Apprentice.track."
-      }
+      },
+      "training_months": 36
     }
   ],
   "ruleset": {
@@ -3610,7 +5340,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "977c0f6951fa2227c684db46d8abd7798b45a530e23d78799f6c6d44164f7453",
+    "source_hash": "e886740d636eb7ebf62f809b11437a6e932cf5cbe2c9ebd6e501458c077f7037",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4022,6 +5752,139 @@
             "1A"
           ],
           "exception": "a quadro with a company treatment for overtime, to which art. 71 refers"
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del part-time: 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "41",
+              "section": "Art. 39 Lavoro a tempo parziale",
+              "quote": "è consentita, con il consenso del lavoratore, la prestazione di lavoro supplementare fino al raggiungimento del 50% del normale orario di lavoro annuo. Tale lavoro supplementare, verrà compensato, salvo condizioni di miglior favore, con la maggiorazione del 10%."
+            },
+            "transformation": "10% on the hour of the monthly pay over 173. In a part time of type B, on the days of full time, the hours past the day are of art. 27: they are stated as overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:03:32Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:03:32Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part time: ore spostate per clausola elastica, 8%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.08"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "41",
+              "section": "Art. 39 Lavoro a tempo parziale",
+              "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva dell'8%."
+            },
+            "transformation": "8% of the hour for each hour worked at another time. The hours the clause adds ('variare in aumento la durata') have no premium in the text: none is computed.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:03:32Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:03:32Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        },
+        {
+          "code": "OT_FLESSIBILITA",
+          "description": "Ore oltre l'orario contrattuale in regime di flessibilità, compensate con riposi: 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "28",
+              "section": "Articolo 30 Flessibilità dell'orario di lavoro",
+              "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10% da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi. Tale maggiorazione non è cumulabile con quanto previsto dall'art. 27."
+            },
+            "transformation": "The hours are paid back with rest: the premium alone, 10% of the hour, in the month they are worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:03:32Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:03:32Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -4455,27 +6318,162 @@
             "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
           }
         }
-      ]
+      ],
+      "multiweek_excess": {
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2022-05-16",
+              "valid_until": null,
+              "value": "0.10"
+            }
+          ]
+        },
+        "threshold_hours": 144,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "rinnovo-area-comunicazione-2022-05-16",
+              "title": "Ipotesi di accordo per il rinnovo del CCNL Area Comunicazione, 16 maggio 2022 (CNEL, deposito 151664)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+              "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2"
+            },
+            "page": "8",
+            "section": "Art. 30 Flessibilità dell'orario di lavoro",
+            "quote": "Per le ore eccedenti le 144 ore annue e fino alle 160 ore annue verrà corrisposta la maggiorazione del 20% da calcolarsi sulla retribuzione di fatto"
+          },
+          "transformation": "From the 145th hour of the year the 10% becomes 20%: ten points more.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
+            "effective_from": "2022-05-16",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:03:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      },
+      "overtime_bank_share": "0",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-comunicazione-2018",
+            "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          "page": "27",
+          "section": "Articolo 28 Banca ore",
+          "quote": "possibile recuperare tutte le ore di lavoro supplementare e straordinario svolto compresa la traduzione in termini di quantità orarie delle relative maggiorazioni spettanti secondo le modalità di cui al suddetto art. 27, purché tale volontà risulti da un atto sottoscritto tra l'impresa ed il lavoratore."
+        },
+        "transformation": "The premium becomes hours of rest: nothing of it is paid with the month.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T04:24:47Z",
+          "effective_from": "2018-02-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:24:47Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "26, 52, 54",
+            "section": "Artt. 27, 60 e 65",
+            "quote": "maggiorazioni percentuali da calcolarsi sulla retribuzione oraria [...] La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173 [...] Per il computo della retribuzione normale oraria si dividerà la retribuzione mensile per 173"
+          },
+          "transformation": "The superminimo and the other elements of the worker are in the hour and in the maggiorazione: arts. 60 and 65 divide the whole retribuzione mensile, and no clause leaves an element out. Without it ten hours of overtime of a level 4 with a superminimo of EUR 100 would be 141.13 in place of 148.93.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:55:41Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:55:41Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "comunicazione-artigianato-confartigianato",
-            "title": "CCNL Comunicazione Artigianato (Confartigianato/CNA)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/comunicazione-artigianato"
+            "document_id": "ccnl-area-comunicazione-2018",
+            "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
           },
-          "section": "Divisore giornaliero 26 (artigianato)"
+          "page": "54",
+          "section": "Articolo 64 (impiegati), penultimate paragraphs; Articolo 65 (impiegati)",
+          "quote": "Nel caso in cui le festività sopra elencate cadano di domenica, sarà dovuto, oltre alla normale retribuzione mensile, un ventiseiesimo della retribuzione stessa."
         },
+        "transformation": "Impiegati and quadri: the text prices one day, a holiday on a Sunday, at a twenty-sixth of the month, and the hour at 1/173 (art. 65). DECLARED READING: a day not worked and not paid takes a twenty-sixth too, 69.56 for a level 4 in March 2026, and an hour 10.45; eight hours of 1/173 would be 83.63 a day.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T04:03:32Z",
+          "effective_from": "2018-02-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:03:32Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+      },
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "54",
+            "section": "Articolo 65 Determinazione della retribuzione oraria (impiegati)",
+            "quote": "Per il computo della retribuzione normale oraria si dividerà la retribuzione mensile per 173"
+          },
+          "transformation": "DECLARED READING: no clause prices the hours of a late arrival or of a short leave. Each is deducted at the hour of art. 65, the month over 173, 10.45 for a level 4 in March 2026. No clause stops the hours of a date at the day: that they do, at the twenty-sixth of 69.56, is our reading, the one more favourable to the worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:03:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
         }
       }
     },
@@ -4640,7 +6638,40 @@
               "review_id": "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift"
             },
             "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
-          }
+          },
+          "extra_hours": [
+            {
+              "role": "flessibilita_oltre_40",
+              "hours": "8",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-comunicazione-2018",
+                    "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                    "kind": "associazione",
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                    "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+                  },
+                  "page": "28",
+                  "section": "Articolo 30 Flessibilità dell'orario di lavoro",
+                  "quote": "Qualora venga attuato dal singolo lavoratore un regime di flessibilità superiore alle 40 ore, allo stesso lavoratore, per l'anno in cui viene effettuata la flessibilità, vengono riconosciute 8 ore di permessi retribuiti aggiuntivi."
+                },
+                "transformation": "8 hours a year more for the worker of a flexible week over 40 hours: the role flessibilita_oltre_40 states it.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T04:03:32Z",
+                  "effective_from": "2018-02-27",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T04:03:32Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+                },
+                "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+              }
+            }
+          ]
         },
         {
           "bucket": "ex_festivita",
@@ -4743,37 +6774,135 @@
           },
           "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
         }
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "hours_credited": {
+          "weekday": "1.404",
+          "night": "1.508",
+          "holiday": "1.56",
+          "night_holiday": "1.716",
+          "supplementare": "1.144"
+        },
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "27-28",
+            "section": "Articolo 28 Banca ore",
+            "quote": "possibile recuperare tutte le ore di lavoro supplementare e straordinario svolto compresa la traduzione in termini di quantità orarie delle relative maggiorazioni [...] ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente. Trascorso il periodo di 12 mesi, al lavoratore verrà liquidato l'importo corrispondente alle ore eventualmente ancora non recuperate, al valore della retribuzione oraria vigente al momento della erogazione."
+          },
+          "transformation": "An hour of overtime at 35% is 1.35 hours, with 4% more 1.404; 1.508 at 45%, 1.56 at 50%, 1.716 at 65%, 1.144 for a supplementary hour at 10%. DECLARED READING: the account is by calendar year, so the hours left are paid with the December pay, always inside the twelve months of the clause.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:24:47Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:24:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
       }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
-      "provenance": {
-        "status": "derived",
-        "location": {
-          "source_document": {
-            "document_id": "comunicazione-artigianato-confartigianato",
-            "title": "CCNL Comunicazione Artigianato (Confartigianato/CNA)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/comunicazione-artigianato"
+      "after_probation": true,
+      "cumulation": {
+        "window_years": 2,
+        "reset_after_days": 1,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 180,
+            "comporto_days": 365,
+            "window_months": 21,
+            "full_pay_months": 6,
+            "comporto_months": 12
           },
-          "section": "Malattia — integrazione al 100% per 180 giorni (standard artigianato)"
-        },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          {
+            "seniority_months_from": 72,
+            "full_pay_days": 180,
+            "comporto_days": 365,
+            "window_months": 21,
+            "full_pay_months": 6,
+            "comporto_months": 12,
+            "treatment_months": 10,
+            "steps": [
+              {
+                "day_from": 181,
+                "day_until": 301,
+                "integration_rate": "0.5"
+              }
+            ]
+          }
+        ],
+        "disabled_comporto_increase": "0.2459",
+        "no_hospital_clause": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "rinnovo-area-comunicazione-2024-11-18",
+              "title": "Accordo di rinnovo CCNL Area Comunicazione, 18 novembre 2024, firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+              "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+            },
+            "page": "17-18",
+            "section": "Articolo 62, last paragraph; Articolo 69 Malattia ed infortunio",
+            "quote": "l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione per 6 mesi e della metà di essa per altri 4 mesi."
+          },
+          "transformation": "No clause gives a hospital stay another pay or another count: a word search (ospedal, ricover, degenz, day hospital) of the OCR of the text of 2018 and of the renewals of 2022 and 2024 finds one line alone, in art. 43 of 2018, on the hospital structures that certify a serious illness for the unpaid leave after the comporto. Arts. 43, 62 and 69 read on the page images. A day of a stay is paid and counted as any other.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
+            "effective_from": "2024-11-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:03:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
         }
       },
-      "comporto_windows": [
-        {
-          "seniority_months_from": 0,
-          "window_months": 21,
-          "comporto_days": 365
-        }
-      ]
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "rinnovo-area-comunicazione-2024-11-18",
+            "title": "Accordo di rinnovo CCNL Area Comunicazione, 18 novembre 2024, firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+            "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+          },
+          "page": "18",
+          "section": "Articolo 69 Malattia ed infortunio",
+          "quote": "1) per anzianità di servizio fino a 6 anni: conservazione del posto per mesi 12 e l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione per 6 mesi. 2) per anzianità di servizio oltre i 6 anni: conservazione del posto per 12 mesi e l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione per 6 mesi e della metà di essa per altri 4 mesi. [...] Resta fermo quanto previsto dall'art. 43. Comma 2."
+        },
+        "transformation": "Impiegati and quadri past the probation: the whole pay from the first day for six calendar months, whatever INPS pays, then nothing up to six years of service and half of the pay for four months more over six. The service is the one of the first day of the sickness. DECLARED READING: the months are of each illness, since the clause speaks of the single 'interruzione del servizio'; counted over the 21 months of art. 43, a second illness would find them partly used. The place is kept 12 months, of one illness or of several in 21 months. The 90 days more of a worker with a certified disability (renewal of 2024, art. 62, p. 17) are written in the article of the operai on the comporto 'di cui al presente articolo', which is the one of art. 43 for everybody: they are given to the impiegati too, without pay: 0.2459 of the comporto, rounded up, is 90 days on 365 and on 366.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T04:03:32Z",
+          "effective_from": "2024-11-18",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:03:32Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+      }
     },
     "parental_hourly": {
       "regulated": true,
@@ -4974,7 +7103,8 @@
           ],
           "days": 50,
           "working_days": true,
-          "starts": "monday"
+          "starts": "monday",
+          "month_working_days": "21.625"
         },
         {
           "levels": [
@@ -4989,7 +7119,8 @@
           ],
           "days": 40,
           "working_days": true,
-          "starts": "monday"
+          "starts": "monday",
+          "month_working_days": "21.625"
         },
         {
           "levels": [
@@ -5004,7 +7135,8 @@
           ],
           "days": 30,
           "working_days": true,
-          "starts": "monday"
+          "starts": "monday",
+          "month_working_days": "21.625"
         },
         {
           "levels": [
@@ -5019,7 +7151,8 @@
           ],
           "days": 25,
           "working_days": true,
-          "starts": "monday"
+          "starts": "monday",
+          "month_working_days": "21.625"
         },
         {
           "levels": [
@@ -5035,7 +7168,8 @@
           ],
           "days": 20,
           "working_days": true,
-          "starts": "monday"
+          "starts": "monday",
+          "month_working_days": "21.625"
         },
         {
           "levels": [
@@ -5193,7 +7327,7 @@
           "section": "Artt. 49, 63, 69 e 70 - Preavviso",
           "quote": "I termini di disdetta decorrono dal 1° al 15° di ciascun mese."
         },
-        "transformation": "Art. 70, impiegati, for either cause, up to 5 years of service, up to 10 and beyond: 1A and 1B 2 1/2, 3 1/2, 4 1/2 months; 2 and 3 1 1/2, 2, 2 1/2; 4 to 6 1, 1 1/2, 2. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th.",
+        "transformation": "Art. 70, impiegati, for either cause, up to 5 years of service, up to 10 and beyond: 1A and 1B 2 1/2, 3 1/2, 4 1/2 months; 2 and 3 1 1/2, 2, 2 1/2; 4 to 6 1, 1 1/2, 2. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th. The pay of an operaio not given his notice is of 'le ore lavorative mancanti al compimento del preavviso' (art. 63), an hour being the month over 173 (art. 60): eight hours a day are 21.625 days a month, not 22: 30 days of a level 4 hired in 2020 are EUR 2,775.10 in March 2026, not 2,727.80.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5206,6 +7340,7 @@
       }
     },
     "subsector_rules": {
+      "artigianato": {},
       "ict": {
         "notice": {
           "bands": [
@@ -5239,7 +7374,8 @@
               ],
               "days": 50,
               "working_days": true,
-              "starts": "monday"
+              "starts": "monday",
+              "month_working_days": "21.625"
             },
             {
               "levels": [
@@ -5254,7 +7390,8 @@
               ],
               "days": 40,
               "working_days": true,
-              "starts": "monday"
+              "starts": "monday",
+              "month_working_days": "21.625"
             },
             {
               "levels": [
@@ -5269,7 +7406,8 @@
               ],
               "days": 30,
               "working_days": true,
-              "starts": "monday"
+              "starts": "monday",
+              "month_working_days": "21.625"
             },
             {
               "levels": [
@@ -5284,7 +7422,8 @@
               ],
               "days": 25,
               "working_days": true,
-              "starts": "monday"
+              "starts": "monday",
+              "month_working_days": "21.625"
             },
             {
               "levels": [
@@ -5300,7 +7439,8 @@
               ],
               "days": 20,
               "working_days": true,
-              "starts": "monday"
+              "starts": "monday",
+              "month_working_days": "21.625"
             },
             {
               "levels": [
@@ -5448,26 +7588,300 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-area-comunicazione-consolidato-2024",
-                "title": "CCNL Area Comunicazione artigianato, testo coordinato del 18 novembre 2024",
-                "kind": "associazione",
-                "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
-                "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
+                "document_id": "rinnovo-area-comunicazione-2022-05-16",
+                "title": "Ipotesi di accordo per il rinnovo del CCNL Area Comunicazione, 16 maggio 2022 (CNEL, deposito 151664)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+                "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2"
               },
-              "page": "57, 64-65, 69-70",
-              "section": "Art. 70 bis - Preavviso nel settore ICT",
-              "quote": "In caso di dimissioni e licenziamento dei soli lavoratori dipendenti non in prova delle imprese operanti nel settore dell'ICT il periodo di preavviso dovuto ex art. 70 è stabilito nella seguente misura:"
+              "page": "9",
+              "section": "Norme speciali per le imprese dell'ICT - Preavviso (art. 70 bis of the consolidated text)",
+              "quote": "In caso di dimissioni e licenziamento dei soli lavoratori dipendenti non in prova delle imprese operanti nel settore dell'ICT il periodo di preavviso dovuto ex art. 70 è stabilito nella seguente misura: A) Per gli impiegati che non hanno superato i 5 anni di servizio: 1) 3 mesi e 20 gg per gli impiegati dei livelli 1° A e 1° B; 2) 2 mesi e 7 gg per gli impiegati dei livelli 2° e 3°; 3) 1 mese e 15 gg per gli impiegati dei livelli 4°, 5° bis, 5° e 6°."
             },
-            "transformation": "Art. 70 bis, impiegati of ICT companies: 1A and 1B 3 months 20 days, 5 months, 6 months 20 days; 2 and 3 2 months 7 days, 3 months, 3 months 20 days; 4 to 6 1 1/2, 2 1/2, 3 months; the rest of art. 70 applies. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th.",
+            "transformation": "Art. 70 bis, impiegati of ICT companies: 1A and 1B 3 months 20 days, 5 months, 6 months 20 days; 2 and 3 2 months 7 days, 3 months, 3 months 20 days; 4 to 6 1 1/2, 2 1/2, 3 months; the rest of art. 70 applies. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th. The pay of an operaio not given his notice is of 'le ore lavorative mancanti al compimento del preavviso' (art. 63), an hour being the month over 173 (art. 60): eight hours a day are 21.625 days a month, not 22: 30 days of a level 4 hired in 2020 are EUR 2,775.10 in March 2026, not 2,727.80.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-17T00:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-17T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T05:06:30Z",
+              "effective_from": "2022-05-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T05:06:30Z",
               "verification_status": "verified",
-              "review_id": "2026-12-16-ai-comunicazione-notice"
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        }
+      },
+      "pmi_ict": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "5",
+                "6"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "grounds": [
+                "closure"
+              ],
+              "days": 28,
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 50,
+              "working_days": true,
+              "starts": "monday",
+              "month_working_days": "21.625"
+            },
+            {
+              "levels": [
+                "3"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 40,
+              "working_days": true,
+              "starts": "monday",
+              "month_working_days": "21.625"
+            },
+            {
+              "levels": [
+                "4"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 30,
+              "working_days": true,
+              "starts": "monday",
+              "month_working_days": "21.625"
+            },
+            {
+              "levels": [
+                "5bis"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 25,
+              "working_days": true,
+              "starts": "monday",
+              "month_working_days": "21.625"
+            },
+            {
+              "levels": [
+                "5",
+                "6"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 20,
+              "working_days": true,
+              "starts": "monday",
+              "month_working_days": "21.625"
+            },
+            {
+              "levels": [
+                "1A",
+                "1B"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 3,
+              "days": 20
+            },
+            {
+              "levels": [
+                "1A",
+                "1B"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 5
+            },
+            {
+              "levels": [
+                "1A",
+                "1B"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "months": 6,
+              "days": 20
+            },
+            {
+              "levels": [
+                "2",
+                "3"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 2,
+              "days": 7
+            },
+            {
+              "levels": [
+                "2",
+                "3"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 3
+            },
+            {
+              "levels": [
+                "2",
+                "3"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "months": 3,
+              "days": 20
+            },
+            {
+              "levels": [
+                "4",
+                "5bis",
+                "5",
+                "6"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 1,
+              "days": 15
+            },
+            {
+              "levels": [
+                "4",
+                "5bis",
+                "5",
+                "6"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 2,
+              "days": 15
+            },
+            {
+              "levels": [
+                "4",
+                "5bis",
+                "5",
+                "6"
+              ],
+              "categories": [
+                "impiegato"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "months": 3
             }
+          ],
+          "starts": "first_or_fifteenth",
+          "suspended_by": [
+            "sickness",
+            "injury"
+          ],
+          "tfr_base": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rinnovo-area-comunicazione-2022-05-16",
+                "title": "Ipotesi di accordo per il rinnovo del CCNL Area Comunicazione, 16 maggio 2022 (CNEL, deposito 151664)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+                "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2"
+              },
+              "page": "9",
+              "section": "Norme speciali per le imprese dell'ICT - Preavviso (art. 70 bis of the consolidated text)",
+              "quote": "In caso di dimissioni e licenziamento dei soli lavoratori dipendenti non in prova delle imprese operanti nel settore dell'ICT il periodo di preavviso dovuto ex art. 70 è stabilito nella seguente misura: A) Per gli impiegati che non hanno superato i 5 anni di servizio: 1) 3 mesi e 20 gg per gli impiegati dei livelli 1° A e 1° B; 2) 2 mesi e 7 gg per gli impiegati dei livelli 2° e 3°; 3) 1 mese e 15 gg per gli impiegati dei livelli 4°, 5° bis, 5° e 6°."
+            },
+            "transformation": "Art. 70 bis, impiegati of ICT companies: 1A and 1B 3 months 20 days, 5 months, 6 months 20 days; 2 and 3 2 months 7 days, 3 months, 3 months 20 days; 4 to 6 1 1/2, 2 1/2, 3 months; the rest of art. 70 applies. Operai (art. 63): 2nd level 50, 3rd 40, 4th 30, 5th bis 25, 5th and 6th 20 working days, from the first day of the next working week (Monday). Art. 49: a dismissal on the cessation, transfer, transformation or liquidation of the company (not bankruptcy) has four weeks: 28 days for the operai of 5 and 6, more than 20 working days; the other operai keep their longer term. Art. 69 (reprinted by the renewal of 2024): sickness and injury suspend the notice within the job protection. The impiegati notice runs 'dal 1° al 15° di ciascun mese', read as the next 1st or 15th. The pay of an operaio not given his notice is of 'le ore lavorative mancanti al compimento del preavviso' (art. 63), an hour being the month over 173 (art. 60): eight hours a day are 21.625 days a month, not 22: 30 days of a level 4 hired in 2020 are EUR 2,775.10 in March 2026, not 2,727.80.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T05:06:30Z",
+              "effective_from": "2022-05-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T05:06:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
           }
         }
       }
@@ -5497,6 +7911,8 @@
           }
         ],
         "max_duration_days": 365,
+        "disabled_comporto_days": 455,
+        "daily_divisor_method": "by_26",
         "holiday": {
           "rate": "1",
           "excluded_days": [
@@ -5545,7 +7961,7 @@
             "section": "Articolo 62 Trattamento economico per malattie ed infortuni, lett. a); Articolo 43 (pp. 42-43)",
             "quote": "Al lavoratore assente per malattia verrà corrisposta una integrazione a quanto il lavoratore percepisce, in forza delle disposizioni legislative, fino al raggiungimento della paga globale di fatto. Questo dal 4º al 180º giorno. Se la malattia - o l'infortunio - hanno una durata certificata superiore ai 6 giorni, il trattamento economico di cui al 1° comma decorre dal 1º giorno. [Art. 43] nell'arco di 21 mesi si raggiungerà il limite predetto anche con più malattie"
           },
-          "transformation": "Operai (and the apprentices for an operaio qualification, art. 36 point 12): topped up to the whole pay from the 4th to the 180th day; the first three days are paid only when the sickness lasts more than 6 days (carenza_min_days 6), so a sickness of 3 days pays nothing and one of 7 pays from the first. Nothing after day 180. The top-up is on the gross pay ('paga globale di fatto'): the share of INPS is taken off as it is. The job is kept for 12 months (365 days) of one illness, or of several in 21 months. The file paid the waiting days of every sickness.",
+          "transformation": "Operai (and the apprentices for an operaio qualification, art. 36 point 12): topped up to the whole pay from the 4th to the 180th day; the first three days are paid only when the sickness lasts more than 6 days (carenza_min_days 6), so a sickness of 3 days pays nothing and one of 7 pays from the first. Nothing after day 180. The top-up is on the gross pay ('paga globale di fatto'): the share of INPS is taken off as it is. The job is kept for 12 months (365 days) of one illness, or of several in 21 months. The file paid the waiting days of every sickness. The day of the sickness is a twenty-sixth of the month, that of the INPS indemnity. The place of a worker with a certified disability is kept 90 days more (renewal of 18 November 2024, art. 62, p. 17).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -5558,6 +7974,471 @@
           },
           "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image. The renewals of 2022 and 2024 do not amend the clause."
         }
+      }
+    },
+    "absence_rules_by_category": {
+      "operaio": {
+        "daily_divisor_method": "by_hourly",
+        "daily_hours": "8",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "52",
+            "section": "Articolo 60 Determinazione della retribuzione oraria (operai); Articolo 25 (p. 25)",
+            "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173."
+          },
+          "transformation": "Operai: the pay is by the hour, so the hours not worked and not paid are taken off at 1/173 each, eight a day on five days: 83.63 for a day of a level 4 in March 2026. DECLARED READING: the text has no clause on the unpaid absence; at a twenty-sixth, the day of the impiegati, it would be 69.56.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:03:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        },
+        "hours": {
+          "method": "up_to_day",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "52",
+              "section": "Articolo 60 Determinazione della retribuzione oraria (operai)",
+              "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173."
+            },
+            "transformation": "The hour is the month over 173, 10.45 for a level 4 in March 2026. A day is eight of those hours, 83.63, and the hours of one date never take more.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T04:03:32Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T04:03:32Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+          }
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "52",
+            "section": "Articolo 62, lett. b) Infortuni sul lavoro e malattie professionali",
+            "quote": "2) Gli spetta altresì l'integrazione - a partire dal 1° giorno - fino a raggiungere la paga globale di fatto. 3) Su richiesta del dipendente, il datore di lavoro potrà anticipare ai singoli periodi di paga anche il trattamento economico dovuto dagli Istituti mutualistici."
+          },
+          "transformation": "Operai (and the apprentices for an operaio qualification): the whole gross pay from the first day until the INAIL indemnity ends. The employer 'potrà anticipare' the indemnity: it is not bound to, so INAIL pays it and the payslip has the top-up alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:03:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "integration_whole_leave": true,
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "43",
+            "section": "Art. 44 Tutela della maternità",
+            "quote": "Durante il periodo di assenza obbligatoria dal lavoro di cui al comma precedente alle lavoratrici sarà corrisposta una integrazione del trattamento corrisposto dall'Istituto assicuratore fino a garantire il 100% della retribuzione di fatto netta."
+          },
+          "transformation": "The top-up to the whole net pay for the compulsory leave, whatever its length: the INPS indemnity, free of contributions, is grossed up by the worker's rate before it is set against the pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:03:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "44",
+            "section": "Articolo 45 Congedo matrimoniale",
+            "quote": "un periodo di congedo della durata di 15 giorni consecutivi di calendario. Durante il periodo di congedo per gli impiegati decorrerà la normale retribuzione di fatto mensile; gli operai e gli apprendisti hanno diritto al pagamento di quanto avrebbero percepito durante il congedo. Per questi ultimi il trattamento economico di cui sopra è corrisposto dall'azienda in via anticipata ed è comprensivo dell'assegno INPS."
+          },
+          "transformation": "The pay runs on unchanged. The allowance INPS owes the operai is inside it: the employer advances and offsets it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:24:47Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:24:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      },
+      "military_recall": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "42",
+            "section": "Articolo 42 Servizio militare",
+            "quote": "Il richiamo alle armi non risolve il rapporto di lavoro ed il tempo trascorso in servizio è computato agli effetti dell'anzianità."
+          },
+          "transformation": "The law alone: the employer advances the indemnity of INPS for every category.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:24:47Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:24:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      }
+    },
+    "injury_rules_by_category": {
+      "impiegato": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 10,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "rinnovo-area-comunicazione-2024-11-18",
+              "title": "Accordo di rinnovo CCNL Area Comunicazione, 18 novembre 2024, firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+              "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+            },
+            "page": "18",
+            "section": "Articolo 69 Malattia ed infortunio",
+            "quote": "Nel caso di interruzione del servizio dovuta a malattia od infortunio non determinato da eventi gravemente colposi imputabili all'impiegato, verrà accordato all'impiegato non in prova il seguente trattamento: 2) per anzianità di servizio oltre i 6 anni: conservazione del posto per 12 mesi e l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione per 6 mesi e della metà di essa per altri 4 mesi."
+          },
+          "transformation": "Impiegati and quadri past the probation: the whole pay for six months, then nothing up to six years of service and half of it for four months more over six. DECLARED READING: 'infortunio' is the work injury too, since a later paragraph equates to the sickness 'anche' the injuries outside the work; read of these alone, the injured impiegato would have INAIL and the days of the law only.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
+            "effective_from": "2024-11-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:03:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      },
+      "quadro": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 10,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "rinnovo-area-comunicazione-2024-11-18",
+              "title": "Accordo di rinnovo CCNL Area Comunicazione, 18 novembre 2024, firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+              "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+            },
+            "page": "18",
+            "section": "Articolo 69 Malattia ed infortunio",
+            "quote": "Nel caso di interruzione del servizio dovuta a malattia od infortunio non determinato da eventi gravemente colposi imputabili all'impiegato, verrà accordato all'impiegato non in prova il seguente trattamento: 2) per anzianità di servizio oltre i 6 anni: conservazione del posto per 12 mesi e l'integrazione economica del trattamento erogato ai lavoratori dagli istituti assicurativi preposti fino al 100% della retribuzione per 6 mesi e della metà di essa per altri 4 mesi."
+          },
+          "transformation": "Impiegati and quadri past the probation: the whole pay for six months, then nothing up to six years of service and half of it for four months more over six. DECLARED READING: 'infortunio' is the work injury too, since a later paragraph equates to the sickness 'anche' the injuries outside the work; read of these alone, the injured impiegato would have INAIL and the days of the law only.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:03:32Z",
+            "effective_from": "2024-11-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:03:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      }
+    },
+    "notice_sickness": {
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-comunicazione-2018",
+            "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          "page": "52 and 56",
+          "section": "Articolo 62, lett. b), punto 4 (operai); Articolo 69 (impiegati, p. 56)",
+          "quote": "4) In caso di malattia del lavoratore durante il periodo di preavviso, il datore di lavoro [...] corrisponderà la normale retribuzione per le ore lavorative mancanti al compimento di quanto è dovuto, per i giorni stessi, dall'INPS."
+        },
+        "transformation": "An illness in the notice is paid whole from the first day, also when it lasts six days or less. Art. 69 gives the impiegati 'uguali diritti [...] in periodo di preavviso e sino alla scadenza del periodo stesso': the whole pay too, INPS paying them nothing in an artisan firm.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T04:24:47Z",
+          "effective_from": "2018-02-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:24:47Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "1A",
+          "1B",
+          "2",
+          "3",
+          "4",
+          "5bis",
+          "5",
+          "6"
+        ],
+        "hours": "3",
+        "of_minimum": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "rinnovo-area-comunicazione-2024-11-18",
+              "title": "Accordo di rinnovo CCNL Area Comunicazione, 18 novembre 2024, firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+              "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+            },
+            "page": "15",
+            "section": "Articolo 46 Disciplina del lavoro",
+            "quote": "- multa sino a tre ore di lavoro normale;"
+          },
+          "transformation": "Three hours of the normal pay, over 173.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:24:47Z",
+            "effective_from": "2024-11-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:24:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      }
+    ],
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-comunicazione-2018",
+              "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+              "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+            },
+            "page": "10",
+            "section": "Art. 10 Diritto allo studio",
+            "quote": "Il lavoratore potrà richiedere permessi retribuiti per un massimo di 150 ore in un triennio, usufruibili anche in un solo anno, sempreché il corso al quale il lavoratore intende partecipare si svolga per un numero di ore doppio a quelle richieste come permesso retribuito."
+          },
+          "transformation": "For firms with more than five employees, within the hours of the firm (ten a year for each worker), which the run does not know.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T04:24:47Z",
+            "effective_from": "2018-02-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T04:24:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+        }
+      }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2018-02-27",
+            "valid_until": null,
+            "value": "0.01"
+          }
+        ]
+      },
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-comunicazione-2018",
+            "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          "page": "10",
+          "section": "Articolo 9 Versamento contributi sindacali",
+          "quote": "la trattenuta mensile in percentuale nella misura dell'1% sui salari base contrattuali e sull'indennità di contingenza. Tale trattenuta verrà rapportata su un numero convenzionale di 173 ore mensili."
+        },
+        "transformation": "1% of the monthly minimum (173 hours) on the monthly payslips, from the month of the delegation the caller states. DECLARED READING: twelve payments, since the withholding is 'mensile'; with the tredicesima they would be thirteen, EUR 18.49 more a year for a level 4.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T04:24:47Z",
+          "effective_from": "2018-02-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:24:47Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       }
     }
   },
@@ -6014,7 +8895,207 @@
           "The hour of the third shift is over 156, not 173.",
           "The renewal increments in the minimo are measured on the table of 30 November 2024."
         ]
+      },
+      {
+        "id": "2026-12-25-ai-comunicazione-artigianato-absence-part-time",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 30, 39, 44, 60, 62 b), 64 and 65 of the signed text of 2018, art. 30 of the renewal of 2022, arts. 62 and 69 of the renewal of 2024, read on the OCR and on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules_by_category",
+          "work_rules.injury_rules_by_category",
+          "work_rules.insured_absence",
+          "work_rules.time_supplements",
+          "work_rules.leave_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+            "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2"
+          },
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+            "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+          }
+        ],
+        "findings": [
+          "Impiegati: the half pay from the seventh to the tenth month for over six years of service was missing.",
+          "The top-ups of the work injury and of the compulsory maternity leave were missing.",
+          "Operai lose the hours of an unpaid absence, not a twenty-sixth a day.",
+          "The supplementary, elastic and flexible hours were refused."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 9, 10, 17, 18, 24, 28, 36, 42, 45, 55, 58, 67 and 68 of the signed text of 2018, art. 46 of the renewal of 2024 and the agreement on the bilateral bodies of 17 December 2021, read on the OCR and on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "parameters.employer_funds",
+          "parameters.seniority_increments",
+          "work_rules.leave_rules",
+          "work_rules.insured_absence",
+          "work_rules.study_permits",
+          "work_rules.union_dues",
+          "work_rules.fine_caps",
+          "levels",
+          "apprenticeship",
+          "parameters.apprentice_net_cap",
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+            "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2022/02/Accordo-interconfederale-Bilateralita-17-dicembre-2021.pdf",
+            "sha256": "68e8ad7ebba848813d96929ad290445b1933e2c9b4d65d9e07e40ed725912ecc"
+          }
+        ],
+        "findings": [
+          "The contributions to EBNA, SAN.ARTI. and Fon.Te. and the pay owed in their place were missing.",
+          "The increments counted the months of training before 1 January 2025.",
+          "The passages from level 6 to 5 and from 5 to 5bis gave no notice.",
+          "The apprentice at 100% was paid more than the net pay of a qualified worker, and the last percentage held after the end of the training.",
+          "The pay owed in place of the two funds is pay of the month, out of the TFR: art. 17 n. 4 says so of the EBNA element, and art. 18 is read the same way. The superminimo is in the hour: the file did not say so and refused the overtime of a worker who has one."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 35 bis, 38 bis, 53, 63, 66 and 70 of the signed text of 2018 and the special rules on the ICT firms of the renewal of 2022, read on the OCR and on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "fixed_term_entry_pay",
+          "work_rules.subsector_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+            "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2"
+          }
+        ],
+        "findings": [
+          "The fixed term of reinsertion of art. 38 bis was missing: its workers were paid at the level of the duties.",
+          "No artisan firm outside the ICT could state its notice, and a PMI of the ICT had no value for its table and its notice together."
+        ]
       }
     ]
+  },
+  "entry_pay": {
+    "periods": [
+      {
+        "months_from": 0,
+        "months_until": 6,
+        "levels_below": 0,
+        "percentage": "0.80"
+      }
+    ],
+    "excluded_levels": [
+      "1A",
+      "1B",
+      "2",
+      "3",
+      "4",
+      "5bis",
+      "6"
+    ],
+    "provenance": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-area-comunicazione-2018",
+          "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+          "kind": "associazione",
+          "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+          "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+        },
+        "page": "38",
+        "section": "Articolo 37 Tirocinio",
+        "quote": "I lavoratori assunti ai sensi dell'art. 22, L. n. 56/1987 percepiranno per un periodo di sei mesi un trattamento economico pari all'80% della retribuzione globale, al lordo delle ritenute previdenziali, prevista dal presente c.c.n.l. per il lavoratore inquadrato nel 5° livello."
+      },
+      "transformation": "80% of the minimum of level 5 for the first six months of a hire the employer states (Permanent.entry_pay); in them the pay of the level has no other element.",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-25T04:24:47Z",
+        "effective_from": "2018-02-27",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-25T04:24:47Z",
+        "verification_status": "verified",
+        "review_id": "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other"
+      },
+      "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+    }
+  },
+  "fixed_term_entry_pay": {
+    "levels_below": [
+      2,
+      1
+    ],
+    "max_months": 24,
+    "comporto": [
+      {
+        "months_until": 12,
+        "days": 120
+      },
+      {
+        "months_until": 24,
+        "days": 150
+      }
+    ],
+    "provenance": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-area-comunicazione-2018",
+          "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+          "kind": "associazione",
+          "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+          "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+        },
+        "page": "40",
+        "section": "Articolo 38 bis Contratto a termine per il reinserimento al lavoro",
+        "quote": "4) durante il rapporto di lavoro la categoria di inquadramento sarà così determinata: prima metà del periodo: inferiore di due livelli rispetto a quello spettante per le mansioni per il cui svolgimento è stato stipulato il contratto; seconda metà del periodo: inferiore di un livello [...] fino a 120 giorni nel caso di rapporto di lavoro fino a 12 mesi e fino a 150 giorni nel caso di rapporto di lavoro di durata fino a 24 mesi."
+      },
+      "transformation": "For a fixed term of at most 24 months, extensions included, that the employer states (FixedTerm.entry_pay, with the level of the duties and the agreed months). The whole classification is lower, with the 'trattamento economico e normativo': a level 4 is paid as a level 5 (EUR 1,581.74 in March 2026) and then as a level 5bis (1,654.35), not 1,808.56. No level is excluded: a level 5 loses one level in both halves, a level 6 none. The job is kept for 120 or 150 sick days in all, in place of the 12 months of art. 43, with the pay of arts. 62 and 69 and the 90 days more of a certified disability. DECLARED READINGS: (1) half of an odd term is rounded down, so the level goes up earlier: 15 months are 7 and 8; at seven months and a half a level 4 has EUR 36.31 less. (2) an extension leaves the halves of the term first agreed, so nobody goes back down; with the halves of the extended term, a term of 12 months made 18 goes up three months later, EUR 217.83 less for a level 4 at the pay of March 2026.",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-25T05:06:30Z",
+        "effective_from": "2018-02-27",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-25T05:06:30Z",
+        "verification_status": "verified",
+        "review_id": "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows"
+      },
+      "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
+    }
   }
 }
