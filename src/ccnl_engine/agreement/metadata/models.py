@@ -95,6 +95,21 @@ class OtherSubsector(BaseModel):
     provenance: RuleProvenance
 
 
+class InsuredGroupLevels(BaseModel):
+    """The groups of workers INPS sets apart in the sector, by level.
+
+    Attributes:
+        by_level: Group of the INPS rates (``inps.insured_groups`` of the
+            year) by level code; a level not listed pays the sector rates.
+        provenance: The clause or the INPS rule that places the levels.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    by_level: dict[str, str] = Field(min_length=1)
+    provenance: RuleProvenance
+
+
 class CCNLValidity(BaseModel):
     """Contractual validity window of the modelled agreement."""
 
@@ -148,6 +163,9 @@ class CCNLMeta(BaseModel):
             ``tax_sector``, the core activity of the CCNL, with a notice that
             does not block the run (Igiene ambientale: the collection of
             waste, industria); ``False`` leaves a ``missing_fact`` blocker.
+        insured_groups: The levels whose workers INPS charges other rates
+            than those of the sector (the porters and the office staff of
+            the owners of buildings); ``None`` when none does.
         territorial_family: Family of the provincial tables of the CCNL
             (``knowledge/territorial/<family>/``), selected by
             ``PeriodFacts.work_province``; ``None`` when the CCNL has none.
@@ -185,6 +203,7 @@ class CCNLMeta(BaseModel):
     public_life_insurance: bool | None = None
     inps_sectors: frozenset[TaxSector] | None = Field(None, min_length=2)
     inps_sector_default: bool = False
+    insured_groups: InsuredGroupLevels | None = None
     territorial_family: str | None = Field(None, pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")
     territorial_coverage: Literal["every_province", "listed_provinces"] = (
         "every_province"
@@ -192,6 +211,15 @@ class CCNLMeta(BaseModel):
     cigo_activities: frozenset[EmployerActivity] = frozenset()
     cigo_provenance: RuleProvenance | None = None
     other_subsectors: tuple[OtherSubsector, ...] = ()
+
+    def insured_group(self, level_code: str) -> str | None:
+        """Return the INPS group of the workers of ``level_code``.
+
+        Returns:
+            Its id, ``None`` for a level that pays the rates of the sector.
+        """
+        groups = self.insured_groups
+        return None if groups is None else groups.by_level.get(level_code)
 
     @property
     def withholding_agent(self) -> bool:

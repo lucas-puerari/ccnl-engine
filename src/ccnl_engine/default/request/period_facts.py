@@ -120,6 +120,17 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "none of them, with a provisional agreed_diaria_days notice that does "
         "not block; a level without an agreed diaria rejects days",
     ),
+    "PeriodFacts.shift_premium_average": requires_fact(
+        "base_salary",
+        "facts.shift_premium_average",
+        _PERIOD_REPORTED,
+        "unknown average monthly premium of the regular shifts: a CCNL whose "
+        "normal pay holds it (Unimatica arts. 114 and 115) pays none in the "
+        "tredicesima, its ratei, the sickness, injury, maternity, notice, "
+        "holidays on a Sunday and residual leave, with a missing_fact "
+        "shift_premium_average blocker for a worker whose shifts are known not to "
+        "be occasional; zero is none; a CCNL without the clause rejects an average",
+    ),
     "PeriodFacts.piecework_hourly_average": requires_fact(
         "piecework",
         "facts.piecework_hourly_average",

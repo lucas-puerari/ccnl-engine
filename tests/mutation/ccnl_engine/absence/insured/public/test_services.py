@@ -10,9 +10,11 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from ccnl_engine.absence.insured.public import services
 from ccnl_engine.absence.insured.public.handlers import by_payer
 from ccnl_engine.absence.insured.public.rules import PublicPay, PublicPayer
 from ccnl_engine.absence.insured.public.services import post_public_leave
+from ccnl_engine.absence.payer.models import DayCover
 from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.events import (
     AbsenceEvent,
@@ -32,6 +34,7 @@ from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 from tests.mutation.ccnl_engine.absence.insured.public.builders import context
 
 if TYPE_CHECKING:
+    from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.event.handlers import _EventHandlerCtx
     from ccnl_engine.events import WorkEvent
 
@@ -108,6 +111,37 @@ def test_without_a_clause_nothing_is_posted(
     assert (issue.status.value, str(issue.cause)) == ("incomplete", "rule")
     assert result.period_net == worked.period_net
     assert len(result.pay_items) == len(worked.pay_items)
+
+
+@pytest.mark.parametrize(
+    ("deduction", "paid", "cover"),
+    [
+        (100, 100, "employer"),
+        (100, 30, "employer"),
+        (0, 0, "employer"),
+        (100, 0, "nobody"),
+    ],
+    ids=["whole", "reduced", "hours-paid-whole", "unpaid"],
+)
+def test_no_insurer_pays_the_days_of_a_public_leave(
+    deduction: int, paid: int, cover: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The administration pays them, or nobody: the month keeps its minimum."""
+    monkeypatch.setattr(services, "post_lines", lambda _lines, _ctx: EventEffect())
+    terms = SimpleNamespace(
+        pay=None, public=None, rule="insured_absence", rule_version="2026.1"
+    )
+
+    effect = post_public_leave(
+        "parental_leave",
+        PublicPay(Decimal(1), Decimal(deduction), Decimal(paid), Decimal(1)),
+        (_WEEK[0], _WEEK[0]),
+        None,
+        cast("InsuredTerms", terms),
+        cast("_EventHandlerCtx", None),
+    )
+
+    assert effect.cover is DayCover(cover)
 
 
 def test_the_extraordinary_leave_asks_no_clause(

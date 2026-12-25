@@ -23,8 +23,9 @@ if TYPE_CHECKING:
     from decimal import Decimal
 
     from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.seniority.inputs import EarnedIncrements
+    from ccnl_engine.seniority.inputs import EarnedIncrements, SeniorityFact
     from ccnl_engine.seniority.models import SeniorityIncrements
+    from ccnl_engine.seniority.promotion.inputs import SeniorityPromotion
 
 __all__ = ["earned_seniority", "promoted_seniority"]
 
@@ -108,8 +109,8 @@ def earned_seniority(
 def promoted_seniority(
     increments: SeniorityIncrements,
     level_code: str,
-    from_level: str,
-    months_then: int,
+    promotion: SeniorityPromotion | None,
+    seniority: SeniorityFact,
     months_now: int,
     as_of: date,
     *,
@@ -120,15 +121,17 @@ def promoted_seniority(
     """Return the seniority of a worker promoted since the last increment.
 
     The CCNL reprices the increments matured before the promotion only when
-    the next one matures: until then they keep the amount of
-    ``from_level``; from it every increment takes the amount of the level
-    of the run.
+    the next one matures: until then they keep the amount they had on
+    ``promotion.from_level``, itself the one of the level before when an
+    earlier promotion led there with no increment since; from it every
+    increment takes the amount of the level of the run.
 
     Args:
         increments: Seniority rules of the CCNL.
         level_code: Level of the run.
-        from_level: Level before the promotion.
-        months_then: Months of service on the promotion date.
+        promotion: The promotion that led to it; ``None`` prices every
+            increment at ``level_code``.
+        seniority: The recognised seniority, for the months on a promotion.
         months_now: Months of service on the run.
         as_of: Date the CCNL amounts are read at.
         worker_category: Category of the worker.
@@ -136,29 +139,23 @@ def promoted_seniority(
         months_at_change: Months on the eve of a cadence change, if any.
 
     Returns:
-        The increments matured on the promotion at the amounts of
-        ``from_level`` while no increment matured since, else every
-        increment at the amounts of ``level_code`` or, when the CCNL keeps
-        them fixed, the matured ones at ``from_level`` and the later ones
-        at ``level_code``, up to the maximum of ``level_code`` when the
-        CCNL counts the amount kept in fractions of its increment.
+        The increments matured on the promotion at the amount they had
+        while no increment matured since, else every increment at the
+        amounts of ``level_code`` or, when the CCNL keeps them fixed, the
+        matured ones as they were and the later ones at ``level_code``, up
+        to the maximum of ``level_code`` when the CCNL counts the amount
+        kept in fractions of its increment.
     """
-    then = _resolve_seniority_count(
-        increments,
-        from_level,
-        None,
-        months_then,
-        worker_category=worker_category,
-        months_at_change=months_at_change,
-    )
-    now = _resolve_seniority_count(
-        increments,
-        level_code,
-        None,
-        months_now,
-        worker_category=worker_category,
-        months_at_change=months_at_change,
-    )
+
+    def matured(level: str, months: int) -> int:
+        return _resolve_seniority_count(
+            increments,
+            level,
+            None,
+            months,
+            worker_category=worker_category,
+            months_at_change=months_at_change,
+        )
 
     def priced(level: str, count: int) -> Decimal:
         return _seniority_amount(
@@ -173,17 +170,27 @@ def promoted_seniority(
         )
 
     rule = increments.on_promotion
-    if rule is not None and rule.up_to_maximum:
-        cadence = increments.cadence_months
-        later = months_now // cadence - months_then // cadence
-        most = seniority_maximum(increments, level_code, worker_category)
-        kept = priced(from_level, then)
-        return max(
-            kept, min(kept + priced(level_code, 1) * later, priced(level_code, most))
-        )
-    if now <= then:
-        return priced(from_level, then)
-    if rule is not None and rule.kept_fixed:
-        kept = priced(from_level, then)
-        return money(kept + priced(level_code, now) - priced(level_code, then))
-    return priced(level_code, now)
+
+    def held(level: str, passage: SeniorityPromotion | None, months: int) -> Decimal:
+        if passage is None:
+            return priced(level, matured(level, months))
+        months_then = seniority.months_at(passage.effective_on)
+        kept = held(passage.from_level, passage.earlier, months_then)
+        if rule is not None and rule.up_to_maximum:
+            most_then = seniority_maximum(
+                increments, passage.from_level, worker_category
+            )
+            full = matured(passage.from_level, months_then) == most_then
+            start = months_then if rule.full_restarts_cadence and full else 0
+            cadence = increments.cadence_months
+            later = (months - start) // cadence - (months_then - start) // cadence
+            most = seniority_maximum(increments, level, worker_category)
+            return max(kept, min(kept + priced(level, 1) * later, priced(level, most)))
+        then, now = matured(passage.from_level, months_then), matured(level, months)
+        if now <= then:
+            return kept
+        if rule is not None and rule.kept_fixed:
+            return money(kept + priced(level, now) - priced(level, then))
+        return priced(level, now)
+
+    return held(level_code, promotion, months_now)

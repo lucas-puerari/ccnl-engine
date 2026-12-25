@@ -82,7 +82,7 @@ def _page(terms: InsuredTerms) -> tuple[str | None, str | None]:
         ("edilizia-ance", "1", ("70", "52-53")),
         ("impianti-sportivi-sport", "IV", ("84-85", "84-85")),
         ("laterizi-industria-f021", "A", ("10", None)),
-        ("acconciatura-estetica-confartigianato", "3", (None, None)),
+        ("concia-unic", "D2", (None, None)),
     ],
     ids=["both", "injury_only", "maternity_only", "none"],
 )

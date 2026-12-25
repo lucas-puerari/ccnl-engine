@@ -129,6 +129,7 @@ def _ccnl_terms(
     exclude: bool = False,
     convalescence: int | None = None,
     pay_count: bool = False,
+    comporto: bool | None = None,
     year_cap_exempts_stays: bool = False,
 ) -> SicknessTerms:
     cumulation = SimpleNamespace(
@@ -137,6 +138,11 @@ def _ccnl_terms(
         hospital_excluded_from_counts=exclude,
         convalescence_max_days=convalescence,
         pay_count=object() if pay_count else None,
+        hospital_comporto=None
+        if comporto is None
+        else SimpleNamespace(pay_as_other_days=comporto),
+        extra_months_within_comporto=False,
+        leave_past_comporto=None,
     )
     rules = SimpleNamespace(
         ccnl=SimpleNamespace(
@@ -243,3 +249,31 @@ def test_a_pay_count_on_hospital_stays_asks_for_them() -> None:
     terms = _ccnl_terms(serious=False, hospital=False, pay_count=True)
     (issue,) = cumulation_issues(_EPISODE, _REDUCED, terms)
     assert (issue.code, issue.fact) == (HOSPITAL_STAY_UNKNOWN, "hospital_stays")
+
+
+@pytest.mark.parametrize(
+    ("as_other_days", "reduced", "reach", "codes"),
+    [
+        (True, True, False, []),
+        (True, False, True, [HOSPITAL_STAY_UNKNOWN]),
+        (False, True, False, [HOSPITAL_STAY]),
+        (False, False, True, []),
+    ],
+)
+def test_stays_paid_as_other_days_matter_past_the_comporto(
+    as_other_days: bool, reduced: bool, reach: bool, codes: list[str]
+) -> None:
+    """Unionchimica: a reduced day asks nothing, a day past the comporto does."""
+    report = replace(_QUIET, reduced=reduced, stays_reach=reach)
+    terms = _ccnl_terms(serious=False, hospital=False, comporto=as_other_days)
+    issues = cumulation_issues(_EPISODE, report, terms)
+
+    assert [i.code for i in issues] == codes
+    if as_other_days and issues:
+        (issue,) = issues
+        assert (issue.fact, issue.capability, issue.status) == (
+            "hospital_stays",
+            "sickness",
+            CalculationStatus.PROVISIONAL,
+        )
+        assert issue.message.startswith("sickness episode 'a': days are past the")

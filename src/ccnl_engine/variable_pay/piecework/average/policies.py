@@ -12,10 +12,16 @@ if TYPE_CHECKING:
 __all__ = ["profit_between"]
 
 
-def profit_between(profit: Mapping[date, Decimal], first: date, last: date) -> Decimal:
+def profit_between(
+    profit: Mapping[date, Decimal],
+    first: date,
+    last: date,
+    off: frozenset[date] = frozenset(),
+) -> Decimal:
     """Return the average profit of the days from ``first`` to ``last``.
 
     Returns:
-        The sum of ``profit`` over the days it holds, not rounded.
+        The sum of ``profit`` over the days it holds but those ``off``, not rounded.
     """
-    return sum((v for day, v in profit.items() if first <= day <= last), Decimal(0))
+    days = (d for d in profit if first <= d <= last and d not in off)
+    return sum((profit[d] for d in days), Decimal(0))

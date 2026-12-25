@@ -55,6 +55,7 @@ def _rules(
             ccnl=SimpleNamespace(
                 after_probation=True,
                 hospital_employer_share=None,
+                entitlement=None,
                 owed=SimpleNamespace(
                     missed_check_days=lost_days,
                     missed_check_share=Decimal("0.4"),

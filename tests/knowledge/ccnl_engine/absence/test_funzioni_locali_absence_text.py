@@ -63,24 +63,29 @@ def _off(hours: str, days: int | None, reason: str | None) -> Decimal:
 
 @pytest.mark.parametrize(
     ("hours", "days", "off"),
-    [("7.2", 1, "78.91"), ("36", 5, "394.56"), ("2", None, "26.30")],
-    ids=["a-day", "a-week", "two-hours"],
+    [
+        ("7.2", 1, "78.91"),
+        ("36", 5, "394.56"),
+        ("2", None, "26.30"),
+        ("7.2", None, "78.91"),
+    ],
+    ids=["a-day", "a-week", "two-hours", "a-day-in-hours"],
 )
 def test_an_unpaid_absence_takes_off_the_whole_pay(
     hours: str, days: int | None, off: str
 ) -> None:
-    """2,051.69 / 26 is 78.91 a day, / 156 is 13.1519 an hour."""
+    """2,051.69 / 26 is 78.91 a day, / 156 is 13.1519 an hour, up to the day."""
     assert _run().period_gross == Decimal("2051.69")
     assert _off(hours, days, None) == Decimal(off)
 
 
 @pytest.mark.parametrize(
     ("hours", "days", "off"),
-    [("7.2", 1, "77.68"), ("2", None, "25.89")],
-    ids=["a-day", "two-hours"],
+    [("7.2", 1, "77.68"), ("2", None, "25.89"), ("7", None, "90.62")],
+    ids=["a-day", "two-hours", "seven-hours"],
 )
 def test_a_strike_leaves_the_comparto_allowance(
     hours: str, days: int | None, off: str
 ) -> None:
-    """2,019.63 / 26 is 77.68 a day, / 156 is 12.9464 an hour."""
+    """2,019.63 / 26 is 77.68 a day, / 156 is 12.9464 for each hour of a short one."""
     assert _off(hours, days, "strike") == Decimal(off)

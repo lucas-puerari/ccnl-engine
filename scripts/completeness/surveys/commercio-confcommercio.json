@@ -142,6 +142,17 @@
       ]
     },
     {
+      "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 191",
+      "text": 0,
+      "page": 209,
+      "quote": "100% (cento per cento) per primi tre giorni",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "assistance_contribution",
       "variant": "apprentice",
       "clause": "Art. 57",
@@ -667,6 +678,17 @@
       "quote": "Il lavoratore deve dare immediata notizia di qualsiasi infortunio, anche di lieve entità, al proprio datore di lavoro; quando il lavo- ratore abbia trascurato di ottemperare all’obbligo predetto e il da- t",
       "requirement_ids": [
         "workplace_injury_all"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 193",
+      "text": 0,
+      "page": 211,
+      "quote": "60% (sessanta per cento) per i primi tre giorni",
+      "requirement_ids": [
+        "workplace_injury_waiting_days_vertical"
       ]
     },
     {

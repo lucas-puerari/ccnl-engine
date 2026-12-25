@@ -32,6 +32,7 @@ from ccnl_engine.sickness.cumulation.hospital_issues import (
     HOSPITAL_STAY_UNKNOWN,
     hospital_issue,
 )
+from ccnl_engine.sickness.cumulation.past.rules import still_accrued
 from ccnl_engine.sickness.cumulation.year.count import unsummed
 
 if TYPE_CHECKING:
@@ -77,7 +78,7 @@ _PROVISIONAL, _RULE = CalculationStatus.PROVISIONAL, IssueCause.RULE
 
 
 def _messages(
-    episode: SicknessEpisode, report: CumulationReport
+    episode: SicknessEpisode, report: CumulationReport, terms: SicknessTerms
 ) -> tuple[tuple[bool, str, str, str | None], ...]:
     """Return each condition with its issue code, message and fact.
 
@@ -85,6 +86,7 @@ def _messages(
         ``(holds, code, message, fact)`` per condition.
     """
     name = f"sickness episode '{episode.episode_id}'"
+    still = still_accrued(None if terms.rules is None else terms.rules.ccnl.cumulation)
     return (
         (
             report.history_reach,
@@ -134,8 +136,8 @@ def _messages(
             (
                 f"{name}: a certified disability keeps days past the comporto "
                 "without pay, and the CCNL stops the seniority of those days "
-                "for every institute; the run goes on accruing ratei, ferie, "
-                "TFR and seniority on them"
+                f"for every institute; the run {still} and "
+                "seniority on them"
             ),
             None,
         ),
@@ -195,7 +197,7 @@ def cumulation_issues(
     """
     issues = [
         CalculationIssue(code, message, _PROVISIONAL, None, fact, "sickness", _RULE)
-        for holds, code, message, fact in _messages(episode, report)
+        for holds, code, message, fact in _messages(episode, report, terms)
         if holds
     ]
     serious = _serious_issue(episode, report, terms)

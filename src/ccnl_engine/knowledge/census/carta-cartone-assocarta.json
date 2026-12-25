@@ -1492,11 +1492,14 @@
         "section": "Art. 70"
       },
       "discriminant": "following_six_months_half_net",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.sickness_rules",
+      "rule": "work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has 0.50 reduced integration rate; collect a specific text-based test including INPS noncumulation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]",
+        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[operaio-with-inps]"
+      ],
+      "remediation": "Recheck half of the pay past day 180, on the days INPS does not pay."
     },
     {
       "id": "sickness_hospital_saving_therapy_exclusion",
@@ -1507,11 +1510,14 @@
         "section": "Art. 70"
       },
       "discriminant": "hospital_saving_therapy_exclusion",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.sickness_rules",
+      "rule": "work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude hospital stays, day hospital, specified saving therapies and qualifying absences over a month (up to 90 days)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[one-long-illness]",
+        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[in-hospital]"
+      ],
+      "remediation": "Recheck the hospital stays, the stated therapy days and the first 90 days of the absences over 30 days out of both counts (READING: whatever the illness)."
     },
     {
       "id": "sickness_impiegati_during_notice",
@@ -1567,11 +1573,13 @@
         "section": "Art. 70"
       },
       "discriminant": "short_events_double_after_four",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.sickness_rules",
+      "rule": "work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement double-counting of sick leaves of at most three days after four exempt events in the 36-month window."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[short-absences]"
+      ],
+      "remediation": "Recheck the absences of up to 3 days twice from the fifth (READING: the four events are the first four short ones)."
     },
     {
       "id": "study_leave_student_forty_hours_annual",

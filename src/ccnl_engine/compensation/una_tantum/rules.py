@@ -64,7 +64,12 @@ if TYPE_CHECKING:
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.run.models import RunKind
 
-__all__ = ["reductions_missing", "subsector_missing", "una_tantum_events"]
+__all__ = [
+    "owed_months",
+    "reductions_missing",
+    "subsector_missing",
+    "una_tantum_events",
+]
 
 _HALF_MONTH = 15
 _ZERO = Decimal(0)
@@ -114,11 +119,11 @@ def _arrears(
     """Return ``amount`` as the arrears of the earlier years and of the year.
 
     Returns:
-        One event for the share of the served months of earlier years, with
-        the deductions the worker declared not used in them (art. 21 c. 4
-        TUIR), and one for the rest, each only when above zero; the rest
-        refers to the last served month, or to the payment month when
-        earlier.
+        Events out of the TFR base (:class:`~.models.UnaTantum`): one for the
+        share of the served months of earlier years, with the deductions the
+        worker declared not used in them (art. 21 c. 4 TUIR), and one for the
+        rest, each only when above zero; the rest refers to the last served
+        month, or to the payment month when earlier.
     """
     tax_year = request.payment_date.year
     earlier = [m for m in served if m[0] < tax_year]
@@ -128,13 +133,18 @@ def _arrears(
         year, month = earlier[-1]
         unused = request.prior_year.arrears_unused_deductions
         period = PeriodId(year, month)
-        event = ArrearsEvent(paid, before, reference_period=period)
+        event = ArrearsEvent(paid, before, reference_period=period, in_tfr_base=False)
         events.append(replace(event, unused_deductions=unused))
     if amount - before:
         # An advance paid before its period ends refers to the payment month.
         year, month = min(served[-1], (paid.year, paid.month))
         events.append(
-            ArrearsEvent(paid, amount - before, reference_period=PeriodId(year, month))
+            ArrearsEvent(
+                paid,
+                amount - before,
+                reference_period=PeriodId(year, month),
+                in_tfr_base=False,
+            )
         )
     return tuple(events)
 
@@ -179,7 +189,7 @@ def _whole(
     )
 
 
-def _owed_months(
+def owed_months(
     request: PeriodCalculationRequest, una: UnaTantum
 ) -> list[tuple[int, int]]:
     """Return the months of the covered period the worker is owed ``una`` for.
@@ -210,7 +220,7 @@ def _installment(
         The arrears of its earlier years and of its year, none when the
         employment is not eligible or served no month of the period.
     """
-    served = _owed_months(request, una)
+    served = owed_months(request, una)
     if not served:
         return ()
     months = Decimal(len(served))
@@ -265,7 +275,7 @@ def reductions_missing(
         stated.
     """
     return request.una_tantum_reduced_months is None and any(
-        una.period_reductions and _owed_months(request, una) for una in met
+        una.period_reductions and owed_months(request, una) for una in met
     )
 
 
@@ -279,7 +289,7 @@ def subsector_missing(
         each sub-sector and ``EmployerProfile.subsector`` is not stated.
     """
     return any(
-        _owed_months(request, una)
+        owed_months(request, una)
         and any(subsector_unknown(request, i) for i in una.installments)
         for una in met
     )

@@ -23,7 +23,9 @@ own bands the same way: DMO Federdistribuzione art. 183, Industria turistica
 Studi professionali art. 110, Terziario Confesercenti art. 200 and Turismo
 Confesercenti 2018 art. 178 (hotels, travel agencies and the general part
 share one notice table), and Pulizia artigianato art. 45 (2014, p. 28): two months
-of a level 3 impiegato, from 16 March to 15 May.
+of a level 3 impiegato, from 16 March to 15 May; Acconciatura art. 32 (2022, pp.
+20-21): twenty working days of a month of twenty-six, the week not being
+stated.
 """
 
 from __future__ import annotations
@@ -120,6 +122,7 @@ def test_outside_the_protected_period_the_worker_owes_the_notice() -> None:
 @pytest.mark.parametrize(
     ("ccnl", "level", "days", "months"),
     [
+        ("acconciatura-estetica-confartigianato", "3", "20", Decimal(20) / 26),
         ("dmo-federdistribuzione", "II", "60", Decimal(2)),
         ("industria-turistica-federturismo", "C2", "45", Decimal("1.5")),
         ("pulizia-artigianato-confartigianato", "3", "61", Decimal(2)),
@@ -129,6 +132,7 @@ def test_outside_the_protected_period_the_worker_owes_the_notice() -> None:
         ("turismo-confesercenti", "3", "61", Decimal(2)),
     ],
     ids=[
+        "acconciatura-estetica-confartigianato",
         "dmo-federdistribuzione",
         "industria-turistica-federturismo",
         "pulizia-artigianato-confartigianato",

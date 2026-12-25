@@ -29,7 +29,8 @@ records a decision with capability `trattamento_integrativo_recovery`
 `last_installment_posted`, `installment_posted_adjustment_run` or
 `settled_at_termination`), amount the negative amount of the run.
 
-On the year-end conguaglio the engine compares the annual credit with what
+On the conguaglio, at the end of the year or of the employment and on an
+adjustment run after it, the engine compares the annual credit with what
 the year paid, net of the installments already recovered. A plan opened on
 a mid-year projection runs on only while its residual equals the excess
 still paid; otherwise it ends and the conguaglio settles the balance: it
@@ -100,22 +101,33 @@ more, and what was recognized is found not due at the conguaglio. On the
 last withholding slot:
 
 - the account settles on the annual due;
-- an excess up to 60 EUR stays in the conguaglio IRPEF;
+- an excess is set against the somma esente the run pays, and a somma esente
+  not due against the deduction the run gives (AdE circ. 4/E/2025 par. 1.2, pp.
+  17-18: "effettuando la compensazione tra le somme a debito e quelle a
+  credito"). Both amounts are on the payslip whole; only the rest can be put
+  off;
+- a rest up to 60 EUR stays in the conguaglio IRPEF. The 60 EUR are of the two
+  credits together ("anche complessivamente considerato", p. 17): 40 EUR of one
+  and 50 EUR of the other, both not due, go in installments;
 - above 60 EUR the conguaglio IRPEF keeps the first of ten equal
-  installments and the other nine are deferred: they open a recovery
+  installments of the rest and the other nine are deferred: they open a recovery
   obligation of kind `ulteriore_detrazione_lavoro`, posted by the
   adjustment runs of the year and from the first run of the next tax year
   as a credit recovery line
   (`ulteriore_detrazione_lavoro_recovery_{N}_{run_id}`, account
   `CREDIT_RECOVERIES`), like the other c. 7 recoveries. The line is
   uncoded: it recovers IRPEF of year N after its conguaglio, and no
-  codice tributo for it is verified.
+  codice tributo for it is verified;
+- the nine installments are at most the net IRPEF of the year, surtaxes apart.
+  No source has the case: the engine reads that an agent gives back no more IRPEF
+  than it withheld. A year of long illness whose tax is nil defers nothing.
 
 The run records a decision with capability
 `ulteriore_detrazione_lavoro_recovery` (`overpayment_recovered`,
 `overpayment_recovery_opened` or `overpayment_recovered_at_termination`,
 amount the negative excess, `inputs["deferred"]`
-the part left to the installments), and the invariant
+the part left to the installments and `inputs["compensated"]` the part set
+against the somma esente), and the invariant
 `irpef_annual_reconciliation` counts the deferred installments with the
 IRPEF withheld.
 
@@ -129,9 +141,12 @@ Metalmeccanico C3 at 33 of 40 hours in 2026 is projected at about 20,950 EUR
 of taxable income, so the twelve months recognize 1,000 EUR times their
 days over 365 (84.93 for 31 days, 82.19 for 30, 76.71 for February),
 999.98 EUR before the conguaglio. 144 absence hours on the tredicesima
-bring the final income to 19,639.09 EUR: the deduction is not due, 100.00
-EUR are recovered on the conguaglio and nine installments (899.98 EUR) are
-deferred to 2027.
+bring the final income to 19,829.55 EUR: the deduction is not due and a somma
+esente of 951.82 EUR (4.8%) is. The conguaglio pays the 951.82 and recovers the
+999.98: the difference, 48.16 EUR, is under 60 and nothing is deferred. The same
+worker full time with a bonus of 20,000 EUR ends at 44,113.10: no somma esente
+is due, 100.00 EUR are recovered on the conguaglio and nine installments
+(899.98 EUR) are deferred to 2027.
 
 When the employment ends in the tax year no payslip follows the
 conguaglio at the cessation: the whole excess stays in its IRPEF

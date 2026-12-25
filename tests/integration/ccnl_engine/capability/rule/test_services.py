@@ -51,7 +51,7 @@ def _ctx(
         contract=SimpleNamespace(
             ccnl=_CCNL,
             level=level,
-            tctx=SimpleNamespace(competence=competence),
+            tctx=SimpleNamespace(competence=competence, pay=competence),
             year_rules=load_year_rules(_YEAR, sector, 50),
         ),
         chain=SimpleNamespace(allowances=((a, None) for a in level.fixed_allowances)),

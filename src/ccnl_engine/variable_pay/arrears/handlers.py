@@ -40,13 +40,17 @@ from ccnl_engine.event.handlers import (
 from ccnl_engine.irpef.separate.rules import separate_tax_rule
 from ccnl_engine.ledger.models import AccountKind, PostingIntent
 from ccnl_engine.pay_item.facade import ContractRenewalArrears
-from ccnl_engine.pay_item.services import _require_resolution
+from ccnl_engine.pay_item.services import (
+    _require_resolution,
+    _treatment_from_resolution,
+)
 from ccnl_engine.variable_pay.arrears.models import ApartArrears
 
 if TYPE_CHECKING:
     from ccnl_engine.run.types import PeriodId
 
 _CAPABILITY = "contract_renewal_arrears"
+_ZERO = Decimal(0)
 #: Reason of arrears of an earlier tax year: separate taxation.
 SEPARATE_TAXATION = "separate_taxation"
 #: Reason of arrears of the tax year of the run: ordinary IRPEF.
@@ -171,8 +175,8 @@ def _termination_award(
     """Return a sum paid once because of the termination, taxed apart.
 
     Returns:
-        The sum in the INPS and TFR bases, taxed at the caller's rate of the
-        TFR; without the rate, an incomplete decision and issue.
+        The sum in the INPS base, taxed at the caller's rate of the TFR;
+        without the rate, an incomplete decision and issue.
     """
     rate = event.separate_tax_rate
     issues = []
@@ -193,7 +197,6 @@ def _termination_award(
     return EventEffect(
         inps_delta=event.amount,
         apart_inps_delta=event.amount,
-        tfr_delta=event.amount,
         apart_arrears=(apart.at_rate(rate, "caller", final=True),),
         issues=issues,
     )
@@ -233,11 +236,12 @@ def _handle_arrears(event: ArrearsEvent, ctx: _EventHandlerCtx) -> EventEffect:
     CASH_EARNINGS and left to the separate tax; an unstated year also
     raises a ``missing_fact`` issue.
     Arrears of the tax year of the run are posted to CASH_EARNINGS and
-    enter the IRPEF base of the run.
+    enter the IRPEF base of the run.  All enter its TFR base, except those of
+    an item the CCNL leaves out of it (``ArrearsEvent.in_tfr_base``).
 
     Returns:
-        Handler result with the arrears item, its postings, the INPS base
-        it adds and its taxation decision.
+        Handler result with the arrears item, its postings, the INPS and TFR
+        bases it adds and its taxation decision.
     """
     gross = event.amount
     tax_year = ctx.tax_year
@@ -264,11 +268,14 @@ def _handle_arrears(event: ArrearsEvent, ctx: _EventHandlerCtx) -> EventEffect:
             policy_decision_id=arrears_resolution.policy_id,
         )
     ]
+    included = _treatment_from_resolution(arrears_resolution).tfr and event.in_tfr_base
+    tfr = gross if included else _ZERO
     if reason == ORDINARY_TAXATION:
         return EventEffect(
             items=[item],
             intents=intents,
             inps_delta=gross,
+            tfr_delta=tfr,
             irpef_delta=gross,
             decisions=[_decision(reason, event, tax_year, gross)],
         )
@@ -281,4 +288,5 @@ def _handle_arrears(event: ArrearsEvent, ctx: _EventHandlerCtx) -> EventEffect:
         decision=_decision(reason, event, tax_year),
     )
     rule = _termination_award if reason == TERMINATION_AWARD else _apart
-    return replace(rule(event, ctx, apart), items=[item], intents=intents)
+    effect = rule(event, ctx, apart)
+    return replace(effect, items=[item], intents=intents, tfr_delta=tfr)

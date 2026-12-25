@@ -84,6 +84,16 @@ class PeriodFacts:
             serious illness in the family or for a marriage; not the days
             inside another absence.  ``None`` is unknown: a regular run with
             an average pays none, with a notice; zero states none.
+        shift_premium_average: Average monthly premium of the shifts that are
+            not occasional (Unimatica arts. 114 and 115): for the tredicesima
+            over the months of the year that mature it, for an absence over the
+            months worked before it.  Leave out the premium of a Sunday worked
+            with a rest on another day (art. 115).  The tredicesima and its
+            ratei, the sickness, injury and maternity, the notice, a holiday on a
+            Sunday and the residual leave hold it; zero is none.  ``None`` is
+            unknown: a ``missing_fact`` blocker there for a worker on shifts
+            (``Employment.weekly_shifts``, ``qualifying_shifts``, a shift of the
+            run), else none is paid.
         service_percentage_pay: Gross percentage of service received in the
             month by a worker the CCNL pays by it (Pubblici esercizi arts.
             166-179, role ``percentualista``), overtime and holidays
@@ -163,6 +173,7 @@ class PeriodFacts:
     commission: CommissionFacts | None = None
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
+    shift_premium_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     piecework_hourly_average: Decimal | None = None
     presence_days: int | None = None
@@ -213,6 +224,7 @@ class PeriodFacts:
         for name in (
             "agreed_diaria_average",
             "agreed_diaria_days",
+            "shift_premium_average",
             "service_percentage_pay",
             "piecework_hourly_average",
         ):

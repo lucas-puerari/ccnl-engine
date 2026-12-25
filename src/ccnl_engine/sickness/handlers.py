@@ -291,7 +291,7 @@ def _handle_sickness_episode(
     effect.counted_units = sum(pay.units, _ZERO)
     effect.sick_days = pay.sick_days
     effect.paid_sick_gap = pay.paid_gap
-    effect.insurer_ratei = pay.insurer_ratei
+    effect.insurer_ratei, effect.cover = pay.insurer_ratei, pay.cover
     effect.inps_delta, effect.tfr_delta, effect.irpef_delta = deltas
     _post_percentages(effect, event, terms, _absence_days(pay), ctx)
     return effect

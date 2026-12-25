@@ -17,6 +17,7 @@ from ccnl_engine.irpef.results import TaxComputation
 from ccnl_engine.irpef.rules import DAYS_IN_YEAR
 from ccnl_engine.irpef.trace.results import (
     annual_items,
+    somma_esente_balance,
     somma_esente_items,
 )
 from ccnl_engine.tax_credit.foreign.rules import foreign_tax_credit
@@ -85,6 +86,8 @@ def compute_tax(
     ulteriore_account: CreditAccount | None = None,
     run: InstallmentRun = _ORDINARY_RUN,
     ulteriore_plan: RecoveryPlan | None = None,
+    somma_paid: Decimal | None = None,
+    postponed_irpef: Decimal = _ZERO,
     foreign_taxes: tuple[ForeignTaxPaid, ...] = (),
     fixed_term: bool = False,
     external_income: Decimal = _ZERO,
@@ -103,15 +106,8 @@ def compute_tax(
     6. ``trattamento_integrativo``: Art. 1 D.L. 3/2020 / L. 207/2024.
     7. ``somma_esente``: L. 207/2024 low-income bonus (if configured).
 
-    The art. 16-ter c. 5-bis TUIR reduction is not among them: it lowers
-    only deductions the payroll does not compute (see
-    :mod:`~ccnl_engine.irpef.net.rules`).
-
     The period withholding (``ordinary_tax``) is
-    :func:`~ccnl_engine.irpef.net.rules.run_withholding`: before the last slot
-    the IRPEF of the pay period (art. 23 c. 2 DPR 600/1973), with its share of
-    the annual deductions; the last slot settles the balance, negative for a
-    refund.
+    :func:`~ccnl_engine.irpef.net.rules.run_withholding`, negative for a refund.
 
     Args:
         taxable: Annual IRPEF taxable base (gross - employee INPS).
@@ -142,6 +138,9 @@ def compute_tax(
             settled; an adjustment run posts the next installment.
         ulteriore_plan: Ulteriore detrazione plan opened by a conguaglio of
             this tax year, whose next installment the run posts.
+        somma_paid: Somma esente the worker had this year, net of the
+            recovered, ``None`` when the run does not settle it.
+        postponed_irpef: Part of ``opening_irpef_withheld`` put off on request.
         foreign_taxes: Foreign taxes paid, credited on the annual IRPEF
             (:mod:`~ccnl_engine.tax_credit.foreign.rules`).  The
             caller passes them on the conguaglio only.
@@ -149,12 +148,10 @@ def compute_tax(
             minimum of the art. 13 deduction is then 1,380 EUR instead of
             690 (c. 1 lett. a) TUIR), proportioned to the days on the
             projection and on the conguaglio alike.
-        external_income: Reddito complessivo of the tax year beyond this
-            employment, stated by the worker: the art. 13 TUIR deduction,
-            the trattamento integrativo (D.L. 3/2020 art. 1 c. 1), the
-            somma esente and the ulteriore detrazione (L. 207/2024 art. 1
-            c. 4, 6 and 9) all read it; zero when none is known.
-        art15: Art. 15 TUIR deduction of the conguaglio, zero otherwise.
+        external_income: Reddito complessivo beyond this employment the worker
+            states, zero when none is known: art. 13 TUIR, D.L. 3/2020 art. 1
+            c. 1 and L. 207/2024 art. 1 c. 4, 6 and 9 read it.
+        art15: Art. 15 TUIR deduction of the conguaglio, zero before it.
         substitute_income: Pay of the year under a substitute tax, which only
             the test of the trattamento integrativo counts.
 
@@ -178,6 +175,7 @@ def compute_tax(
         substitute_income=substitute_income,
     )
     remaining = remaining_slots
+    somma = somma_esente_items(taxable, rules, days, external_income, period)
     ordinary_tax, ulteriore = withhold_with_ulteriore(
         annual,
         remaining,
@@ -187,6 +185,8 @@ def compute_tax(
         ulteriore_account=ulteriore_account,
         run=run,
         running_plan=ulteriore_plan,
+        somma=somma_esente_balance(somma, somma_paid),
+        limit=annual.net - postponed_irpef,
     )
     if ulteriore is not None:
         decisions.extend(ulteriore.decisions(rules))
@@ -197,7 +197,7 @@ def compute_tax(
     )
     components.extend(tratt_items)
     decisions.extend(tratt_decisions)
-    components.extend(somma_esente_items(taxable, rules, days, external_income, period))
+    components.extend(somma)
 
     return TaxResolution(
         TaxComputation(

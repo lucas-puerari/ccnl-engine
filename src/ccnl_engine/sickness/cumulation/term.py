@@ -1,4 +1,4 @@
-"""The short-contract bands, the disability and the therapy cap of a comporto.
+"""The short-contract bands and caps, the disability and the therapy of a comporto.
 
 Chimica art. 40 B-C (text of 2006) and art. 31 B (renewal of 2025):
 
@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import replace
+from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -30,7 +31,7 @@ from ccnl_engine.sickness.cumulation import events
 from ccnl_engine.sickness.cumulation import limits as lim
 from ccnl_engine.sickness.cumulation.exclusions import excluded_days
 from ccnl_engine.sickness.history import relapse_chain
-from ccnl_engine.sickness.window.rules import window_start
+from ccnl_engine.sickness.window.rules import months_after, window_start
 
 if TYPE_CHECKING:
     from datetime import date
@@ -44,6 +45,7 @@ if TYPE_CHECKING:
 __all__ = [
     "band_of",
     "calendar_band",
+    "capped",
     "disabled_limit",
     "therapy_day",
     "therapy_left_out",
@@ -182,3 +184,37 @@ def therapy_day(
     if treatment.chain_days(day) - stays <= treatment.comporto_limit():
         return ccnl_day
     return replace(ccnl_day, rate=Decimal(0), carenza_rate=Decimal(0))
+
+
+def capped(cumulation: SicknessCumulation, worker: SicknessWorker, limit: int) -> int:
+    """Return the comporto ``limit`` under the caps of the worker's contract.
+
+    Returns:
+        At most the cap of a fixed-term contract, or the comporto of the
+        programme for an apprentice.
+    """
+    if worker.fixed_term:
+        limit = min(limit, _fixed_term_cap(cumulation, worker) or limit)
+    limits = cumulation.chain_limits
+    if limits is None or not worker.apprentice:
+        return limit
+    days = limits.apprentice_days(worker.programme_months)
+    return limit if days is None else min(limit, days)
+
+
+def _fixed_term_cap(
+    cumulation: SicknessCumulation, worker: SicknessWorker
+) -> int | None:
+    """Return the most days a fixed-term contract keeps the job.
+
+    Returns:
+        ``SicknessCumulation.fixed_term_cap``; for a part of the contract and
+        counts in working days, that part of its working days.
+    """
+    months, hired = worker.contract_months, worker.hired_on
+    days = cumulation.fixed_term_cap(months)
+    share = cumulation.fixed_term_comporto_share
+    if share is None or months is None or hired is None or not cumulation.working_days:
+        return days
+    end = months_after(hired, share.counted(months)) - timedelta(days=1)
+    return share.part(lim.counter(cumulation, worker)(hired, end))

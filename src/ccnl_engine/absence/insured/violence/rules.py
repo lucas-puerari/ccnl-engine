@@ -4,8 +4,9 @@ The days are counted in halves, in order, after ``days_taken_before``: a
 whole day is two halves, an hourly day one.  The first 90 days are the
 statutory ones INPS pays (art. 24 D.Lgs. 80/2015; circ. 65/2016 par. 1);
 the days a CCNL adds (:class:`GenderViolenceRules`) follow them, paid by
-the employer.  A whole day that crosses the end of the statutory days is
-half of each.  A day past both is refused: no one pays it.
+the employer: a number of working days, or every day of a number of calendar
+months from the first of them.  A whole day that crosses the end of the
+statutory days is half of each.  A day past both is refused: no one pays it.
 
 The pay share of an agreed diaria (Commercio, operatori di vendita art. 11) is
 the employer's on every day: whether INPS refunds it on its own is not clear
@@ -14,12 +15,13 @@ from art. 24 c. 4, which pays the "voci fisse e continuative".
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NoReturn
 
 from ccnl_engine.absence.insured.violence.inputs import FEATURE
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.sickness.window.rules import day_after_months
 
 if TYPE_CHECKING:
     from datetime import date
@@ -29,7 +31,13 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
     from ccnl_engine.absence.insured.violence.models import GenderViolenceRules
 
-__all__ = ["DayShare", "agreed_pay", "split_leave", "unaccrued_leave"]
+__all__ = [
+    "DayShare",
+    "agreed_pay",
+    "clause_pay",
+    "split_leave",
+    "unaccrued_leave",
+]
 
 _ZERO = Decimal(0)
 _HALF = Decimal("0.5")
@@ -57,6 +65,77 @@ class DayShare:
         return self.inps + self.employer
 
 
+def _refuse(
+    event: GenderViolenceLeaveEvent, day: date, statutory: int, added: str
+) -> NoReturn:
+    """Refuse a ``day`` no one pays, naming the days that were counted.
+
+    Raises:
+        InvalidInputError: Always.
+    """
+    msg = (
+        f"GenderViolenceLeaveEvent: the leave on {day} is past the "
+        f"{statutory} days INPS pays and the {added} the CCNL adds, "
+        f"counting {event.days_taken_before} taken before: no one pays it"
+    )
+    raise InvalidInputError(msg, field="GenderViolenceLeaveEvent.days", feature=FEATURE)
+
+
+def _check_start(
+    event: GenderViolenceLeaveEvent, statutory: int, rules: GenderViolenceRules | None
+) -> None:
+    """Refuse a leave whose months past the statutory days began before it.
+
+    Raises:
+        InvalidInputError: When the CCNL adds months and days of them were
+            taken in an earlier event: their first day is not known.
+    """
+    if rules is None or rules.employer_months is None:
+        return
+    if event.days_taken_before > statutory:
+        field = "GenderViolenceLeaveEvent.days_taken_before"
+        msg = (
+            f"{field}: the CCNL adds {rules.added} from the first day of leave after "
+            f"the {statutory} INPS pays; state every day after them in one event"
+        )
+        raise InvalidInputError(msg, field=field, feature=FEATURE)
+
+
+def _counted(event: GenderViolenceLeaveEvent) -> list[tuple[date, Decimal, Decimal]]:
+    """Count the days of the leave in order.
+
+    Returns:
+        Each day, what it counts (a half by the hour) and the days before it.
+    """
+    hourly = {item.day for item in event.hours}
+    count = event.days_taken_before
+    counted: list[tuple[date, Decimal, Decimal]] = []
+    for day in event.all_days:
+        size = _HALF if day in hourly else Decimal(1)
+        counted.append((day, size, count))
+        count += size
+    return counted
+
+
+def _added_end(
+    counted: list[tuple[date, Decimal, Decimal]],
+    limit: Decimal,
+    rules: GenderViolenceRules | None,
+) -> tuple[Decimal, date | None]:
+    """Return where the time the CCNL adds ends.
+
+    Returns:
+        The count of days it ends at, without an end for a CCNL that adds
+        months, and the day after those months, ``None`` when it adds none or
+        the leave does not reach them.
+    """
+    if rules is None or rules.employer_months is None:
+        return limit + (0 if rules is None else rules.employer_days or 0), None
+    first = next((day for day, _, before in counted if before >= limit), None)
+    until = None if first is None else day_after_months(first, rules.employer_months)
+    return Decimal("Infinity"), until
+
+
 def split_leave(
     event: GenderViolenceLeaveEvent,
     statutory: int,
@@ -65,33 +144,34 @@ def split_leave(
     """Return each day of the leave with the part INPS and the employer pay.
 
     Returns:
-        One share per day, in order.
-
-    Raises:
-        InvalidInputError: When a day is past the statutory days and the
-            days the CCNL adds: the first run the leave touches refuses it.
+        One share per day, in order.  A day past the statutory days and the
+        days or the months the CCNL adds is refused by the first run the leave
+        touches (:func:`_refuse`).
     """
+    _check_start(event, statutory, rules)
     limit = Decimal(statutory)
-    added = Decimal(0 if rules is None else rules.employer_days)
-    hourly = {item.day for item in event.hours}
-    count = event.days_taken_before
+    counted = _counted(event)
+    end, until = _added_end(counted, limit, rules)
     shares: list[DayShare] = []
-    for day in event.all_days:
-        size = _HALF if day in hourly else Decimal(1)
-        inps = max(min(count + size, limit) - count, _ZERO)
-        employer = max(min(count + size, limit + added) - max(count, limit), _ZERO)
-        if inps + employer < size:
-            msg = (
-                f"GenderViolenceLeaveEvent: the leave on {day} is past the "
-                f"{statutory} days INPS pays and the {added} the CCNL adds, "
-                f"counting {event.days_taken_before} taken before: no one pays it"
-            )
-            raise InvalidInputError(
-                msg, field="GenderViolenceLeaveEvent.days", feature=FEATURE
-            )
-        shares.append(DayShare(day, day in hourly, inps, employer))
-        count += size
+    for day, size, before in counted:
+        inps = max(min(before + size, limit) - before, _ZERO)
+        employer = max(min(before + size, end) - max(before, limit), _ZERO)
+        if inps + employer < size or (until is not None and day >= until):
+            _refuse(event, day, statutory, "0" if rules is None else rules.added)
+        shares.append(DayShare(day, size == _HALF, inps, employer))
     return tuple(shares)
+
+
+def clause_pay(pay: MonthPay, rules: GenderViolenceRules) -> MonthPay:
+    """Return the pay the rate of the CCNL is of.
+
+    Returns:
+        ``pay``, or its minimo tabellare alone for a clause ``of_minimum``.
+    """
+    if not rules.of_minimum:
+        return pay
+    chain = replace(pay.chain, seniority=_ZERO, allowances=())
+    return replace(pay, chain=chain, agreed_share=_ZERO, piecework={})
 
 
 def agreed_pay(

@@ -541,7 +541,10 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_does_not_adhere_owes_the_ear_once"
+        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_does_not_adhere_owes_the_ear_once",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[metalmeccanico-confapi-ebm-150.21]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[metalmeccanico-confapi-ebm-25.00-12.50]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[metalmeccanico-confapi-ebm-6.25-0]"
       ],
       "remediation": "Recheck 25 a month for 13 months from a firm that does not adhere."
     },
@@ -558,9 +561,14 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_does_not_adhere_owes_the_ear_once"
+        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_does_not_adhere_owes_the_ear_once",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[metalmeccanico-confapi-ebm-150.21]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[metalmeccanico-confapi-ebm-25.00-12.50]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[metalmeccanico-confapi-ebm-6.25-0]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[metalmeccanico-confapi-ebm-False-34.43-0.17]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[metalmeccanico-confapi-ebm-True-88.60-0.44]"
       ],
-      "remediation": "Recheck 25 a month for 13 months, by the hours of a part time and out of the TFR."
+      "remediation": "Recheck p. 131 point 2: 25 a month, pay of the month, and in the 13th, by the hours of a part time and out of the TFR."
     },
     {
       "id": "bilateral_funds_observatory_contribution",
@@ -2971,7 +2979,7 @@
       "variant": "flexible_benefits",
       "source": {
         "document_id": "unionmeccanica-renewal-2026-06-04",
-        "section": "Art. 52, 2021 p. 16; 2026 p. 24"
+        "section": "Art. 52, 2017 p. 126; 2021 PDF p. 12; 2026 p. 24"
       },
       "discriminant": "flexible_benefits",
       "rule": "parameters.health_funds",
@@ -2984,9 +2992,25 @@
         "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[february-2027]",
         "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[february]",
         "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[june-2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[part-time]"
+        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[part-time]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_a_month_of_unpaid_leave_is_charged_with_a_notice[metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_the_welfare_named_as_paid_is_left_out[metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-april-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-february-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-past-the-year-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-to-march-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-from-january-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-six-months-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-two-months-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[two-months-of-an-older-term-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[gone-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[hired-and-gone-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[after-prova-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[april-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[february-metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[january-metalmeccanico-confapi]"
       ],
-      "remediation": "Recheck 200 in February and 250 by 1 June from 2028. No signed text at hand names 2025, 2026 and 2027 (a union flyer prints the common declaration of 17 January 2025 for 2025): declared reading, the 200 goes on; other reading, 200 a year less."
+      "remediation": "Recheck 200 in February and 250 by 1 June from 2028. No signed text at hand names 2025, 2026 and 2027 (a union flyer prints the common declaration of 17 January 2025 for 2025): declared reading, the 200 goes on; other reading, 200 a year less. The three months of a fixed term are read on the contract; other reading, once worked. Who leaves past the probation before the month charged has it in the month of the end; other reading, none. Two terms that reach three months together, or a term extended to them later, need a WelfareEvent. In an unpaid leave of a whole month it is charged with a notice: 0 if the leave lasts the year."
     },
     {
       "id": "worker_category_apprentice_duration",

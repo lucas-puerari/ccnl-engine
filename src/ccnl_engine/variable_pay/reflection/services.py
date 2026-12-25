@@ -4,7 +4,9 @@ Half of the diaria fissa of an operatore di vendita
 (:mod:`~ccnl_engine.variable_pay.travel.agreed.services`) and the average
 commissions of a worker paid by them
 (:mod:`~ccnl_engine.variable_pay.commission.rules`) are not in the pay chain of
-a month: each institute adds them on its own window.
+a month: each institute adds them on its own window.  The normal pay of a CCNL may
+hold the average premiums of the regular shifts too
+(:mod:`~ccnl_engine.variable_pay.shift_premium.rules`).
 """
 
 from __future__ import annotations
@@ -12,6 +14,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.commission.rules import (
     extra_month_commission,
     leave_commission,
@@ -22,6 +25,11 @@ from ccnl_engine.variable_pay.commission.window.rules import (
     Window,
     suspension_average,
 )
+from ccnl_engine.variable_pay.shift_premium.rules import (
+    monthly_shift_average,
+    thirteenth_shift_average,
+    with_shift_average,
+)
 from ccnl_engine.variable_pay.travel.agreed import services as diaria
 
 if TYPE_CHECKING:
@@ -31,11 +39,11 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.run.models import RunKind
 
 __all__ = [
     "absence_pay",
     "run_commission",
+    "run_holiday_pay",
     "run_month_pay",
     "run_pay_share",
     "suspension_share",
@@ -51,6 +59,7 @@ def run_month_pay(
         ``chain`` itself on a regular month, which pays the elements as such.
     """
     paid = diaria.run_month_pay(chain, ccnl, request, kind)
+    paid = with_shift_average(paid, thirteenth_shift_average(ccnl, request, kind.value))
     return with_commission(paid, extra_month_commission(ccnl, request, kind.value))
 
 
@@ -79,21 +88,41 @@ def run_commission(ctx: RunContext, window: Window = Window.OTHER) -> Decimal:
     return monthly_commission(ctx.contract.ccnl, ctx.request, window)
 
 
+def _shift_average(ctx: RunContext) -> Decimal:
+    return monthly_shift_average(ctx.contract.ccnl, ctx.request)
+
+
+def run_holiday_pay(ctx: RunContext) -> Decimal:
+    """Return the monthly variable elements a holiday on a Sunday pays.
+
+    Returns:
+        The average commissions and the average shift premiums.
+    """
+    return run_commission(ctx) + _shift_average(ctx)
+
+
 def run_pay_share(ctx: RunContext, window: Window = Window.OTHER) -> Decimal:
     """Return the monthly variable elements an institute of the run pays.
 
     Returns:
-        The diaria share and the average commissions of ``window``.
+        The diaria share, the average commissions of ``window`` and the average
+        shift premiums.
     """
-    return diaria.run_pay_share(ctx) + run_commission(ctx, window)
+    commission = run_commission(ctx, window)
+    return diaria.run_pay_share(ctx) + commission + _shift_average(ctx)
 
 
 def suspension_share(ctx: RunContext) -> Decimal:
     """Return the monthly variable elements the TFR of a suspension holds.
 
+    The one source of what art. 2120 c. 3 c.c. adds to the base for the days away:
+    :func:`~ccnl_engine.variable_pay.reflection.policies.suspension_tfr` takes the
+    part of the days.
+
     Returns:
-        The diaria share and the average commissions, also of a worker whose
-        absences are paid without them (Alimentaristi cooperative art. 57).
+        The diaria share, the average shift premiums and the average commissions,
+        also of a worker whose absences are paid without them (Alimentaristi
+        cooperative art. 57).
     """
-    average = suspension_average(ctx.contract.ccnl, ctx.request)
-    return diaria.run_pay_share(ctx) + (average or Decimal(0))
+    average = suspension_average(ctx.contract.ccnl, ctx.request) or Decimal(0)
+    return diaria.run_pay_share(ctx) + average + _shift_average(ctx)

@@ -8,6 +8,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ccnl_engine.sickness.integration.contract.models import ContractShareComporto
 from ccnl_engine.sickness.window.rules import (
     day_after_months,
     months_after,
@@ -43,6 +44,12 @@ class HospitalComportoRule(BaseModel):
             of the window (Chimica art. 31 B, renewal of 2025: "Nel caso di
             unico evento morboso continuativo [...] fino a un massimo di 40
             giorni complessivi").
+        pay_as_other_days: Whether the clause pays a day of a stay as any
+            other day of the count, so that a stay changes the pay past the
+            comporto alone (Unionchimica art. 45 B: the whole pay, 2/3 and a
+            half by the days of illness, then "qualora il periodo di
+            conservazione del posto [...] venisse superato per cause di
+            degenze ospedaliere [...] 50%").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -50,6 +57,7 @@ class HospitalComportoRule(BaseModel):
     more_than_days: int = Field(ge=0)
     max_days: int = Field(ge=1)
     per_event: bool = False
+    pay_as_other_days: bool = False
 
 
 class ComportoExclusions(BaseModel):
@@ -208,6 +216,8 @@ class ComportoWindow(ComportoBand):
         apprentice: The comporto of an apprentice
             (``SicknessWorker.apprentice``) over the same window, if the CCNL
             sets its own.
+        fixed_term_share: The comporto of a fixed-term contract at most, as a
+            part of its planned length, if the CCNL sets one.
     """
 
     comporto_days: int = Field(ge=1)
@@ -219,6 +229,7 @@ class ComportoWindow(ComportoBand):
     cases_left_out: ComportoCases | None = None
     exclusions: ComportoExclusions | None = None
     apprentice: ApprenticeWindow | None = None
+    fixed_term_share: ContractShareComporto | None = None
 
     def first_day(self, day: date, spans: Sequence[tuple[date, date]] = ()) -> date:
         """Return the first day of the window that holds ``day``.

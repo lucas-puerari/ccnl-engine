@@ -195,8 +195,8 @@ class TestWorkInjury:
         Waiting period 11-13 March: 1660.69 * 3 / 26 * 0.60 = 114.97.
         INAIL from 14 March, 18 calendar days: daily base 1660.69 / 172 *
         40 / 6 x 14 / 12 = 75.0958; 18 x 0.60 x the unrounded base = 811.03,
-        advanced.  The base
-        of the month is not fully indemnified: its minimum is undetermined.
+        advanced.  A month INAIL
+        pays some days of has no minimum (INPS circ. 6/2026 par. 1).
         """
         result = _run(
             _TURISMO, WorkInjuryEvent(date(2026, 3, 10), date(2026, 3, 31)), 3
@@ -207,7 +207,7 @@ class TestWorkInjury:
             "crnz": (Decimal("114.97"), Decimal(3)),
             "inail": (Decimal("811.03"), Decimal(18)),
         }
-        assert _minimum_reason(result) == "absence_in_month"
+        assert _minimum_reason(result) == "insurer_benefit_paid"
 
     def test_turismo_leaves_inail_to_a_fixed_term_worker(self) -> None:
         """June, days 83-112 after the injury: INAIL pays the worker itself.

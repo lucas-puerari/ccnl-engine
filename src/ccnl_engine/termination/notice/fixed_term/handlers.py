@@ -275,7 +275,7 @@ def _post(
         items=[item],
         intents=[intent],
         inps_delta=inps,
-        tfr_delta=amount if treatment.tfr else _ZERO,
+        tfr_delta=terms.in_tfr(amount) if treatment.tfr else _ZERO,
         apart_inps_delta=inps,
         decisions=[
             _decision(terms, rule, "fixed_term_end_indemnity_due", amount, inputs)

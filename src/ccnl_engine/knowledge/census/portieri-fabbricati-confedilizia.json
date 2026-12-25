@@ -333,11 +333,18 @@
         "section": "Art. 6"
       },
       "discriminant": "a_c_d_vs_b",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:contractual_assistance_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.health_funds",
       "calculation": "contractual_assistance_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker 0.40%, employer 1.70% for A/C/D or 0.40% B on applicable 13-month gross basis."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_assistance_contribution_by_profile[A3-operaio-shares0]",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_assistance_contribution_by_profile[B4-operaio-shares1]",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_contribution_follows_the_pay_in_the_inps_base[overtime]",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_contribution_follows_the_pay_in_the_inps_base[sickness]",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_thirteenth_owes_the_contribution_and_not_the_health_fund",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_last_month_counts_the_ratei_and_the_one_off_not_the_tfr"
+      ],
+      "remediation": "Recheck the linked tests against art. 6 cc. 2 and 6 (PDF pp. 16-17) when the rates change."
     },
     {
       "id": "death_benefit_housing_release",
@@ -363,11 +370,13 @@
         "section": "Tabella A-bis"
       },
       "discriminant": "a1_a2_a5_extra_stairs",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €2.94 extra stairs for A1/A2/A5."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[stairs-4-amounts2]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a1_a2_a5_intercom",
@@ -378,11 +387,13 @@
         "section": "Tabella A-bis"
       },
       "discriminant": "a1_a2_a5_intercom",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €1.99 per intercom for A1/A2/A5."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[intercom_switchboards-2-amounts3]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a1_a2_a5_lifts",
@@ -393,11 +404,13 @@
         "section": "Tabella A-bis"
       },
       "discriminant": "a1_a2_a5_lifts",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €2.31 per lift for A1/A2/A5."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[lifts-3-amounts1]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a1_a2_a5_rooms",
@@ -408,11 +421,13 @@
         "section": "Tabella A-bis"
       },
       "discriminant": "a1_a2_a5_rooms",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €0.88 room rate for A1/A2/A5."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[cadastral_rooms-126-amounts0]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a1_a2_a5_second_entrance",
@@ -423,11 +438,13 @@
         "section": "Tabella A-bis"
       },
       "discriminant": "a1_a2_a5_second_entrance",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €48.19 second entrance and €24.09 each further entrance for A1/A2/A5."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[entrances-4-amounts5]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a3_a4_extra_stairs",
@@ -438,11 +455,13 @@
         "section": "Tabella A"
       },
       "discriminant": "a3_a4_extra_stairs",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €3.24 extra stairs for A3/A4 and A8/A9."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[stairs-4-amounts2]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a3_a4_intercom",
@@ -453,11 +472,13 @@
         "section": "Tabella A"
       },
       "discriminant": "a3_a4_intercom",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €2.19 per intercom for A3/A4 and A8/A9."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[intercom_switchboards-2-amounts3]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a3_a4_lifts",
@@ -468,11 +489,13 @@
         "section": "Tabella A"
       },
       "discriminant": "a3_a4_lifts",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €2.54 each lift for A3/A4 and A8/A9; profile-specific rate for other A."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[lifts-3-amounts1]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a3_a4_rooms",
@@ -483,11 +506,13 @@
         "section": "Tabella A"
       },
       "discriminant": "a3_a4_rooms",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €0.97 per ten rooms/fraction beyond 50 for A3/A4."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[cadastral_rooms-126-amounts0]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a3_a4_second_entrance",
@@ -498,11 +523,13 @@
         "section": "Tabella A"
       },
       "discriminant": "a3_a4_second_entrance",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €53.53 second entrance and €26.76 further entrance for A3/A4."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[entrances-4-amounts5]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a6_a7_extra_stairs",
@@ -513,11 +540,13 @@
         "section": "Tabella A-ter"
       },
       "discriminant": "a6_a7_extra_stairs",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €3.10 extra stairs for A6/A7."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[stairs-4-amounts2]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a6_a7_intercom",
@@ -528,11 +557,13 @@
         "section": "Tabella A-ter"
       },
       "discriminant": "a6_a7_intercom",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €2.10 per intercom for A6/A7; CE-MU OCR wrongly read €2.40, but the inspected scan and CNEL agree on €2.10."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[intercom_switchboards-2-amounts3]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a6_a7_lifts",
@@ -543,11 +574,13 @@
         "section": "Tabella A-ter"
       },
       "discriminant": "a6_a7_lifts",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €2.43 per lift for A6/A7."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[lifts-3-amounts1]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a6_a7_rooms",
@@ -558,11 +591,13 @@
         "section": "Tabella A-ter"
       },
       "discriminant": "a6_a7_rooms",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €0.93 room rate for A6/A7."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[cadastral_rooms-126-amounts0]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a6_a7_second_entrance",
@@ -573,11 +608,13 @@
         "section": "Tabella A-ter"
       },
       "discriminant": "a6_a7_second_entrance",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €51.04 second entrance and €25.52 further entrance for A6/A7."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[entrances-4-amounts5]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a8_a9_heating_boiler_coal",
@@ -588,11 +625,14 @@
         "section": "Tabella A-quater"
       },
       "discriminant": "a8_a9_heating_boiler_coal",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement distinct €48.29 for A8/A9 coal boiler."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_coal-1-48.29]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_coal-2-72.44]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a8_a9_rooms",
@@ -603,11 +643,13 @@
         "section": "Tabella A-quater"
       },
       "discriminant": "a8_a9_rooms",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €0.96 room rate for A8/A9."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[cadastral_rooms-126-amounts0]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_a8_a9_second_entrance",
@@ -618,11 +660,13 @@
         "section": "Tabella A-quater"
       },
       "discriminant": "a8_a9_second_entrance",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €53.90 second entrance and €26.95 each further entrance for A8/A9."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[entrances-4-amounts5]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_d1_commercial",
@@ -633,11 +677,13 @@
         "section": "Tabella D"
       },
       "discriminant": "d1_commercial",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement monthly €58.64 allowance for D1 at commercial buildings."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D1-commercial_building-1-58.64]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_d3_mail_and_keys",
@@ -648,11 +694,14 @@
         "section": "Tabella D"
       },
       "discriminant": "d3_mail_and_keys",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement D3 mail and key service pay by unit."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D3-registered_mail_offices-30-26.40]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D3-flats_with_keys-2-30.00]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_heating_boiler_coal",
@@ -663,11 +712,14 @@
         "section": "Tabella A"
       },
       "discriminant": "heating_boiler_coal",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €48.34 during heating operation for coal boiler, eligible porter profiles."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-boilers_coal-1-48.34]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A1-boilers_coal-2-72.51]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_keys_each_apartment",
@@ -678,11 +730,13 @@
         "section": "Tabella D"
       },
       "discriminant": "keys_each_apartment",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €15 monthly for each serviced rental apartment, A and D3."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D3-flats_with_keys-2-30.00]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_opening_closing_on_call",
@@ -693,11 +747,14 @@
         "section": "Art. 43, comma 7; Art. 46, comma 8"
       },
       "discriminant": "opening_closing_on_call",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €6.26 per opening/closing and €12.52 on-call monthly for housed porters."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_gate_is_paid_to_a_porter_with_lodging",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_on_call_duty_is_part_of_the_full_time_contract"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "fixed_allowances_porter_building_tasks",
@@ -708,11 +765,37 @@
         "section": "Tabelle A–A-quater"
       },
       "discriminant": "porter_building_tasks",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement building-based per-room, lift, stairs, intercom, cleaning, boiler, collection, mail, key and entrance allowances per A profile."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-cadastral_rooms-56-0.97]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-floors_cleaned-9-15.92]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A5-yard_square_metres-426-8.73]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A5-yard_square_metres-425-7.76]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-green_square_metres-250-4.85]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-green_square_metres_machine_watered-250-2.43]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A6-sums_collected-12345.60-61.73]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-boilers_gas_oil-2-45.96]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_gas_oil-2-45.92]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-boilers_gas-2-26.33]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_gas-2-26.30]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-boilers_hot_water-3-14.15]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A6-registered_mail_homes-30-18.90]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[B5-mail_and_parcels_homes-30-33.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A1-mail_and_parcels_offices-30-42.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-lifts_rescue-1-3.13]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-lifts_rescue-2-4.38]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A1-lifts_rescue-3-5.64]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A8-lifts_rescue-4-6.89]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A3-lifts_rescue-7-8.14]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_each_profile_has_its_column[office_flats-2-amounts4]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_what_the_tables_leave_out_is_within_the_salary",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_a_part_time_keeps_whole_the_tasks_of_article_121",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_thirteenth_counts_the_continuous_tasks",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_hourly_pay_counts_the_continuous_tasks"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "flexible_clause_allowance_part_time_five_percent",
@@ -755,11 +838,15 @@
         "section": "Art. 113"
       },
       "discriminant": "employer_2027_increase",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement employer €6 monthly, adding €6 from February 2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_health_fund_doubles_in_february_2027[2026-12-shares0]",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_health_fund_doubles_in_february_2027[2027-1-shares1]",
+        "tests/knowledge/ccnl_engine/fund/test_portieri_funds_text.py::test_the_health_fund_doubles_in_february_2027[2027-2-shares2]"
+      ],
+      "remediation": "Recheck the linked test against art. 113 c. 2 (PDF p. 71) when the amounts change; the parties meet by December 2026 to verify the fund (c. 3)."
     },
     {
       "id": "marriage_leave_fifteen_days",
@@ -849,11 +936,16 @@
         "section": "Art. 147; Tabella E"
       },
       "discriminant": "june_2026_2027",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:one_off_contract_vacancy",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.una_tantum",
       "calculation": "one_off_contract_vacancy",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement June 2026 and June 2027 installments per profile, 2023–2025 service and hours prorating and termination payout."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_june_pays_the_installment[A3-operaio-500.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_june_pays_the_installment[C1-impiegato-822.51]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_the_months_of_service[hired1-191.18]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_a_part_time_has_its_share"
+      ],
+      "remediation": "Recheck the linked tests against art. 147 c. 4 and Table E (PDF pp. 85 and 13) when the text changes."
     },
     {
       "id": "one_off_contract_vacancy_termination_accelerated",
@@ -864,11 +956,14 @@
         "section": "Art. 147, comma 5"
       },
       "discriminant": "termination_accelerated",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:one_off_contract_vacancy",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.una_tantum",
       "calculation": "one_off_contract_vacancy",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay unpaid 2026/27 installments at dismissal where work in 2023–2025 qualifies."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_only_a_dismissal_pays_the_balance",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_una_tantum_text.py::test_an_exit_without_a_cause_asks_for_it"
+      ],
+      "remediation": "Recheck the linked tests against art. 147 c. 5 (PDF p. 85: \"a seguito di licenziamento [...] sarà comunque dovuta l’intera somma\") when the text changes."
     },
     {
       "id": "overtime_a_with_housing_daytime",
@@ -1090,9 +1185,14 @@
       "discriminant": "a_c_d_daily_rates",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Existing engine sickness path reads 0.6, not the signed 65% through day 20 (minimum €28) and 75% thereafter (minimum €31). Correct bundle and engine tiers, then add an exact A/C/D CCNL sickness-pay test including minima and part-time scaling."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_employer_pays_a_porter[25-779.84]",
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_clerks_and_profile_d_have_the_same[C4-impiegato-115.46]",
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_clerks_and_profile_d_have_the_same[D1-operaio-109.50]",
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_no_table_reaches_the_minimums"
+      ],
+      "remediation": "Recheck the linked tests against art. 106 c. 1 (PDF p. 67: \"65% della retribuzione media globale lorda giornaliera [...] con un minimo di € 28,00\"; \"75% [...] con un minimo di € 31,00\") when the tables change: the minimums are not computed, no table reaches them."
     },
     {
       "id": "sickness_b_inps",
@@ -1103,11 +1203,13 @@
         "section": "Art. 108"
       },
       "discriminant": "b_inps",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules_by_level",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement B-profile statutory INPS sickness separately from A/C/D employer pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_cleaners_have_the_inps_indemnity_alone[5]"
+      ],
+      "remediation": "Recheck the linked test against art. 108 c. 2 (PDF p. 69: \"non si applica ai lavoratori con profili professionali B)\") when the text changes."
     },
     {
       "id": "sickness_new_hire_three_month_wait",
@@ -1118,11 +1220,13 @@
         "section": "Art. 106, comma 5"
       },
       "discriminant": "new_hire_three_month_wait",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules.entitlement",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement entitlement only after three months of service."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_nothing_in_the_first_three_months"
+      ],
+      "remediation": "Recheck the linked test against art. 106 c. 5 (PDF p. 68: \"decorre dal 1° giorno successivo al terzo mese dell'assunzione\") when the text changes."
     },
     {
       "id": "sickness_waiting_period_post_2022",
@@ -1133,11 +1237,15 @@
         "section": "Art. 106, comma 1"
       },
       "discriminant": "waiting_period_post_2022",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules.carenza_integration_rate",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules.carenza_min_days",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Current engine uses a flat zero carenza rate, without the post-2022 >8-day threshold or day-one payment. Add the duration-dependent bundle rule and an exact CCNL test of both a short and a >8-day spell."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_employer_pays_a_porter[8-172.41]",
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_the_employer_pays_a_porter[9-275.86]",
+        "tests/knowledge/ccnl_engine/sickness/test_portieri_sickness_text.py::test_a_certificate_extended_in_the_next_month"
+      ],
+      "remediation": "Recheck the linked tests against art. 106 c. 1 lett. a (PDF p. 67: \"decorrerà dal 3° giorno di malattia\"; \"il periodo di carenza sarà indennizzato per le malattie di durata superiore a 8 giorni\") when the text changes."
     },
     {
       "id": "sunday_holiday_holiday_on_rest_day",
@@ -1388,11 +1496,16 @@
         "section": "Art. 118"
       },
       "discriminant": "a_b_d3_four_services",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:waste_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.task_allowances",
       "calculation": "waste_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €0.50 bag, €0.50 bin wash, €1.00 near or €1.50 island per eligible property unit."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[B1-waste_bags-30-15.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A6-waste_bins_washed-30-15.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[D3-waste_moved_nearby-30-30.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_building_tasks_text.py::test_the_units_of_a_task_pay_the_amount_of_the_table[A1-waste_moved_to_island-30-45.00]"
+      ],
+      "remediation": "Recheck the linked tests against the tables of art. 147 (PDF pp. 2-9, 12, 13) and arts. 115, 118 and 121 when the amounts change."
     },
     {
       "id": "workplace_injury_inail_advance_2026",

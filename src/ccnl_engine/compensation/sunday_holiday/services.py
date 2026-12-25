@@ -23,6 +23,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.element.indemnity import in_tfr, outside_tfr
 from ccnl_engine.compensation.hourly.base import holidays_by_the_hour
 from ccnl_engine.compensation.sunday_holiday.ccnl_days import clause_days
 from ccnl_engine.compensation.sunday_holiday.permit.rules import permit_days
@@ -44,7 +45,7 @@ from ccnl_engine.compensation.sunday_holiday.rules import (
 from ccnl_engine.compensation.sunday_holiday.suspension.rules import owed_days
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.reflection.services import run_commission
+from ccnl_engine.variable_pay.reflection.services import run_holiday_pay
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
@@ -106,8 +107,8 @@ def _paid(
         share of a twelfth of the annual pay when it sets one.
     """
     excluded = frozenset() if clause is None else clause.excluded
-    commission = run_commission(ctx)
-    monthly = monthly_pay(ctx.regular_chain, excluded) + commission
+    variable = run_holiday_pay(ctx)
+    monthly = monthly_pay(ctx.regular_chain, excluded) + variable
     inputs: dict[str, Decimal | str] = {
         "days": ",".join(d.isoformat() for d in days),
         **({"half_days": ",".join(d.isoformat() for d in half)} if half else {}),
@@ -116,7 +117,7 @@ def _paid(
     }
     chains = ctx.month_chains
     dated = [*days, *half] if chains.stretches else ()
-    pays = {d: monthly_pay(chains.on(d), excluded) + commission for d in dated}
+    pays = {d: monthly_pay(chains.on(d), excluded) + variable for d in dated}
     inputs |= {f"monthly_{d.isoformat()}": pays[d] for d in sorted(pays)}
     halves = sum((pays.get(d, monthly) for d in half), Decimal(0))
     paid = sum((pays.get(d, monthly) for d in days), halves / 2)
@@ -129,7 +130,7 @@ def _paid(
         inputs |= {"yearly_payments": payments, "annual_share": share}
     amount = money(paid / by)
     source = _section(clause, "L. 260/1949 art. 5")
-    return posted(
+    found = posted(
         ctx,
         (
             "sunday_holiday",
@@ -140,6 +141,19 @@ def _paid(
         "ccnl_clause" if clause is not None else "statutory",
         inputs,
     )
+    return _less_outside(ctx, found, monthly)
+
+
+def _less_outside(
+    ctx: RunContext, found: SundayHoliday, monthly: Decimal
+) -> SundayHoliday:
+    """Return the quota with its part on the elements the TFR leaves out.
+
+    Returns:
+        ``found``, measured on ``monthly``, with ``outside_tfr`` set.
+    """
+    left = in_tfr(found.amount, monthly, outside_tfr(ctx.regular_chain))
+    return replace(found, outside_tfr=found.amount - left)
 
 
 def _ex_november_fourth(
@@ -170,6 +184,7 @@ def _ex_november_fourth(
         "ex_november_fourth",
         {"monthly": monthly, "hours": ex.hours, "hourly_divisor": ex.hourly_divisor},
     )
+    found = _less_outside(ctx, found, monthly)
     if _whole_year(ctx):
         return found
     return replace(found, limitations=frozenset({CLAUSE_LIMITATION}))
@@ -227,7 +242,10 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         d
         for code, d in found
         if code in (STATUTORY if clause is None else clause.holidays_on(d))
-    ] + clause_days(ctx, clause, () if clause is None else clause.ccnl_days)
+    ]
+    # One quota for a day that is also a holiday already paid: 29 June in Rome.
+    of_ccnl = clause_days(ctx, clause, () if clause is None else clause.ccnl_days)
+    days += [d for d in of_ccnl if d not in days]
     half = clause_days(ctx, clause, () if clause is None else clause.half_days)
     by = divisor(rules, clause)
     if clause is not None and (clause.hours or clause.week_hours_divisor):

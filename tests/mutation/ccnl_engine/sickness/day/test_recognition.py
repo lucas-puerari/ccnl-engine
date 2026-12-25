@@ -318,6 +318,20 @@ def test_a_holiday_is_paid_whole_in_a_denied_illness(
     )
 
 
+@pytest.mark.parametrize(
+    ("cover", "worker"),
+    [(False, _ONE), (None, _ZERO), (True, _ZERO)],
+    ids=["not-insured", "not-known", "insured"],
+)
+def test_a_worker_inps_does_not_insure_has_nothing_denied(
+    cover: bool | None, worker: Decimal
+) -> None:
+    """The impiegati of the industry: the fourth day stays paid."""
+    rules = replace(_rules(_CONDITIONAL), inps_cover=cover, inps_denied=True)
+    day = _Day(SickDayKind.INDEMNIFIED, _ZERO, _ONE)
+    assert denied_day(day, 4, _WEDNESDAY, rules).worker_rate == worker
+
+
 def test_a_ccnl_without_the_clause_keeps_the_employer_part() -> None:
     """The holiday and the first day change nothing there."""
     rules = replace(_rules(), holidays=frozenset({_WEDNESDAY}), inps_denied=True)

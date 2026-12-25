@@ -30,6 +30,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.employment.fact.inputs import WorkPattern
+    from ccnl_engine.employment.inputs import Employment
     from ccnl_engine.period.context.agreement.services import RunContract
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
@@ -50,7 +51,9 @@ def _ratio(weekly: WeeklyHours | None, full: WeeklyHours | None) -> Decimal | No
     return Decimal(weekly.value) / Decimal(full.value)
 
 
-def part_time_ratio(request: PeriodCalculationRequest) -> Decimal | None:
+def part_time_ratio(
+    request: PeriodCalculationRequest | Employment,
+) -> Decimal | None:
     """Return the weekly over the full-time hours of a part-time worker.
 
     Returns:

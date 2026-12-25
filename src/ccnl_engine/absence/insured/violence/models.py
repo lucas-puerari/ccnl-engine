@@ -16,9 +16,9 @@ corrente".
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import Annotated
+from typing import Annotated, Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -51,8 +51,16 @@ class GenderViolenceRules(BaseModel):
 
     Attributes:
         employer_days: Working days the employer pays after the statutory
-            ones.
+            ones; ``None`` for a CCNL that measures them in months.
+        employer_months: Calendar months the employer pays, from the first day
+            of leave after the statutory ones (Acconciatura art. 61 bis:
+            "ulteriori 3 mesi di aspettativa di cui 2 retribuiti"); a whole
+            month of leave is a whole month of pay, a part month its days at
+            the daily quota of the CCNL.  Exactly one of the two is set.
         employer_rate: _Share of the pay of each such day the employer pays.
+        of_minimum: Whether that share is of the minimo tabellare alone
+            (Acconciatura art. 61 bis: "pari al 30 % della retribuzione
+            tabellare") and not of the whole pay.
         no_accrual: Whether those days accrue no ferie, extra months or TFR
             (Pulizia artigianato art. 12 bis: the indemnity "non ha effetti
             sugli istituti indiretti e differiti").
@@ -61,7 +69,23 @@ class GenderViolenceRules(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    employer_days: int = Field(ge=1)
+    employer_days: int | None = Field(default=None, ge=1)
+    employer_months: int | None = Field(default=None, ge=1)
     employer_rate: _Share
+    of_minimum: bool = False
     no_accrual: bool = False
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _one_measure(self) -> Self:
+        if (self.employer_days is None) == (self.employer_months is None):
+            msg = "gender_violence needs either employer_days or employer_months"
+            raise ValueError(msg)
+        return self
+
+    @property
+    def added(self) -> str:
+        """The time the CCNL adds, in words."""
+        if self.employer_months is None:
+            return f"{self.employer_days}"
+        return f"{self.employer_months} months"

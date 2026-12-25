@@ -52,7 +52,7 @@
   "outputs": [
     {
       "output": "employer_contributions",
-      "value": "456.84",
+      "value": "456.88",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -68,7 +68,7 @@
     },
     {
       "output": "employer_cost",
-      "value": "2128.73",
+      "value": "2129.17",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -77,9 +77,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-6",
-    "date": "2026-12-23",
+    "date": "2026-12-25",
     "owner": "maintainer",
-    "review_by": "2027-06-23"
+    "review_by": "2027-06-25",
+    "rewritten_because": "the element of an omitted fund is pay of the month, by the words of its clause"
   },
   "versions": {
     "engine": "0.6.0",

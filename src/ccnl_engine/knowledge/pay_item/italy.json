@@ -127,9 +127,9 @@
     "effective_until": null,
     "tax": "unknown",
     "contribution": "included",
-    "tfr": "excluded",
+    "tfr": "included",
     "cost": "employee_cash",
-    "legal_basis": "Art. 17 c.1 lett. b) TUIR"
+    "legal_basis": "Art. 17 c.1 lett. b) TUIR; TFR: art. 2120 c. 2 c.c., every sum paid for the employment and not occasional, unless the CCNL says otherwise"
   },
   {
     "policy_id": "it/earning/productivity_bonus",

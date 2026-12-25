@@ -870,6 +870,17 @@
     },
     {
       "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 190 comma 3 lettera b",
+      "text": 0,
+      "page": 134,
+      "quote": "(periodo di carenza) qualora la durata della malattia superi i cinque giorni",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "job_preservation",
       "clause": "Articolo 194",
       "text": 0,
@@ -1262,6 +1273,17 @@
       "quote": "sessanta per cento della normale retribuzione giornaliera per i tre giorni",
       "requirement_ids": [
         "workplace_injury_waiting_period"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 191 comma 3",
+      "text": 0,
+      "page": 134,
+      "quote": "sessanta per cento della normale retribuzione giornaliera per i tre giorni",
+      "requirement_ids": [
+        "workplace_injury_waiting_days_vertical"
       ]
     },
     {

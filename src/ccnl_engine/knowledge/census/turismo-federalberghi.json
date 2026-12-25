@@ -346,7 +346,8 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_ebnt_nonpayment_owes_060_percent_edr"
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_ebnt_nonpayment_owes_060_percent_edr",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[turismo-federalberghi-ebnt-9.96]"
       ],
       "remediation": "Recheck the linked test against Art. 23 commi 3–4 (2024) when the text changes"
     },
@@ -789,7 +790,10 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_fast_nonpayment_owes_14_euros_per_month"
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_fast_nonpayment_owes_14_euros_per_month",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[turismo-federalberghi-fast-10-131.57]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[turismo-federalberghi-fast-14.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[turismo-federalberghi-fast-3.50-10.50]"
       ],
       "remediation": "Recheck the linked test against Art. 163 comma 10 when the text changes"
     },
@@ -2225,6 +2229,27 @@
       "remediation": "Recheck the linked test against art. 228 c. 1 a) (2010 text, p. 184) and D.L. 663/1979 art. 1 c. 6 when they change; other fixed-term workers are still advanced the indemnity"
     },
     {
+      "id": "sickness_waiting_days_vertical",
+      "institute": "sickness",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 228"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-whole-week]"
+      ],
+      "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
+    },
+    {
       "id": "sub_sector_alpine_huts",
       "institute": "sub_sector",
       "variant": "alpine_huts",
@@ -2814,6 +2839,25 @@
         "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_first_three_injury_days_pay_60_percent"
       ],
       "remediation": "Recheck the linked test against Art. 170 comma 3 when the text changes"
+    },
+    {
+      "id": "work_injury_waiting_days_vertical",
+      "institute": "work_injury",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 170 comma 3"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "work_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-wednesday]"
+      ],
+      "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     },
     {
       "id": "working_time_average_flexibility",

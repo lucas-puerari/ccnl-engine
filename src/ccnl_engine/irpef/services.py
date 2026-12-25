@@ -228,6 +228,8 @@ def withhold_irpef(inp: _AmountsInput, taxable: _Taxable, pdr: Decimal) -> _Irpe
         ulteriore_account=opening.ulteriore_detrazione,
         run=inp.installment_run,
         ulteriore_plan=inp.ulteriore_plan,
+        somma_paid=opening.somma_esente.net + inp.prior.somma_esente,
+        postponed_irpef=inp.deferred_irpef,
         foreign_taxes=inp.foreign_taxes if inp.conguaglio else (),
         fixed_term=inp.fixed_term_in_year,
         external_income=_external_income(inp),

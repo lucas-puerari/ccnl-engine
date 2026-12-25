@@ -52,8 +52,13 @@ _SUNDAY = 6
 _WINDOWS = {"thirteenth": Window.THIRTEENTH, "fourteenth": Window.FOURTEENTH}
 
 
-def with_commission(chain: MonthlyPayChain, amount: Decimal) -> MonthlyPayChain:
-    """Return ``chain`` paying ``amount`` of commissions as an allowance.
+def with_commission(
+    chain: MonthlyPayChain,
+    amount: Decimal,
+    code: str = COMMISSION_AVERAGE,
+    description: str = "average commissions (istituti riflessi)",
+) -> MonthlyPayChain:
+    """Return ``chain`` paying the average ``amount`` as an allowance.
 
     Returns:
         ``chain`` itself for a zero amount.
@@ -61,8 +66,8 @@ def with_commission(chain: MonthlyPayChain, amount: Decimal) -> MonthlyPayChain:
     if not amount:
         return chain
     added = Allowance(
-        code=COMMISSION_AVERAGE,
-        description="average commissions (istituti riflessi)",
+        code=code,
+        description=description,
         monthly=TimeSeries(
             periods=(
                 ValidityPeriod(valid_from=date.min, valid_until=None, value=amount),

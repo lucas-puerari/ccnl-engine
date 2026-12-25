@@ -211,22 +211,23 @@ def _march(opening: PeriodState) -> PeriodInput:
 def _with_current_plan(plan: RecoveryPlan) -> PeriodState:
     """Return the state after February with a 2026 plan of ``plan.kind``.
 
-    The credit account records the 300 EUR paid and the installments
-    already recovered, so the recovery stays within what was recognized.
+    The credit account records what March finds due and the plan, less the
+    installments already recovered: the residual is the excess still paid.
 
     Returns:
         The state to open the March run with.
     """
     february = _q1_without_plan().period_results[1].closing_state
     ytd = february.cash
+    due = _q1_without_plan().period_results[-1].closing_state.cash
     posted = plan.installment_amount * plan.installments_posted
     if plan.kind == TRATTAMENTO_RECOVERY:
         ytd = replace(
             ytd,
             trattamento=replace(
                 ytd.trattamento,
-                recognized=ytd.trattamento.recognized + Decimal(300),
-                recovered=ytd.trattamento.recovered + posted,
+                recognized=due.trattamento.net + plan.original_amount,
+                recovered=posted,
             ),
         )
     else:
@@ -234,8 +235,8 @@ def _with_current_plan(plan: RecoveryPlan) -> PeriodState:
             ytd,
             somma_esente=replace(
                 ytd.somma_esente,
-                recognized=ytd.somma_esente.recognized + Decimal(300),
-                recovered=ytd.somma_esente.recovered + posted,
+                recognized=due.somma_esente.net + plan.original_amount,
+                recovered=posted,
             ),
         )
     obligations = EmploymentObligations(

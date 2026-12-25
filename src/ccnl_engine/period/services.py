@@ -38,8 +38,8 @@ from ccnl_engine.period.step.services import (
     run_amounts,
     run_decisions,
     run_events,
-    run_tfr_settlement,
 )
+from ccnl_engine.period.step.severance.services import run_tfr_settlement
 from ccnl_engine.personal_withholding.fine.services import fine_due
 from ccnl_engine.surtax.jurisdiction.services import with_domicile_region
 from ccnl_engine.termination.notice.debt.services import owed_by_worker
@@ -107,7 +107,10 @@ def calculate_period(
     events = run_tfr_settlement(ctx, events, amounts)
     events = run_employer_charges(ctx, events, amounts)
     decisions = run_decisions(ctx, events.totals, amounts)
-    recoveries = run_credits(ctx, amounts.tax_computation)
+    ulteriore = amounts.amounts.ulteriore
+    recoveries = run_credits(
+        ctx, amounts.tax_computation, None if ulteriore is None else ulteriore.balance
+    )
     posted = post_run(
         ctx,
         amounts.amounts,

@@ -188,8 +188,8 @@
       "text_evidence": "amounts by level from 1 November 2022 and from 1 December 2024: verbale of 2 November 2022, p. 4"
     },
     {
-      "limit": "INPS minimum base in a month not paid in full: the engine refuses it when the pay is under the minimum, at levels 4, 5 and 6 for one unpaid day, a hire inside the month, a sickness of two weeks and the last month of a year plan, at level 3 in a long sickness only",
-      "text_evidence": "58,13 EUR a day: INPS circ. 6 of 30 January 2026, p. 3; a full month, 26 days, is 1.511,38 EUR: INAIL circ. 25 of 28 May 2026, p. 9"
+      "limit": "INPS minimum base in a month not paid in full: the program was run on a full month only; the engine counts the minimum on the days paid, which is our reading",
+      "text_evidence": "58,13 EUR a day: INPS circ. 6 of 30 January 2026, p. 3; a full month, 26 days, is 1.511,38 EUR: INAIL circ. 25 of 28 May 2026, p. 9; the days paid: same circular, p. 7; six days a week: UniEMENS technical document 4.33 of 29 September 2026, pp. 55-56"
     },
     {
       "limit": "INAIL premium: neither side computes it",

@@ -11,6 +11,7 @@ from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
 from ccnl_engine.employer.inputs import EmployerProfile
 from ccnl_engine.employment.category.models import roles_with_category
+from ccnl_engine.employment.entrusted.inputs import EntrustedWork
 from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.employment.fact.inputs import (
     PublicEndOfService,
@@ -25,6 +26,7 @@ from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.employment.rota.inputs import Rota
 from ccnl_engine.employment.week_days.inputs import check_week_days
+from ccnl_engine.employment.withheld.inputs import WithheldSums
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
@@ -55,21 +57,17 @@ if TYPE_CHECKING:
         MothersExemption,
     )
     from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.duties.inputs import HigherDuties
-    from ccnl_engine.employment.lodging.inputs import ServiceLodging
     from ccnl_engine.event.facade import WorkEvent
     from ccnl_engine.extra_month.days import PlanAccrualDays
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.family.inputs import FamilyComposition
     from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
-    from ccnl_engine.personal_withholding.inputs import PersonalWithholding
     from ccnl_engine.run.models import PayrollRun, PayrollRunId
-    from ccnl_engine.withholding.assistance.inputs import Form730Settlement
     from ccnl_engine.withholding.schedule.models import WithholdingSchedule
 
 
 @dataclass(frozen=True)
-class PeriodCalculationRequest:
+class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     """Input for a single period-first payroll calculation.
 
     Attributes:
@@ -82,8 +80,7 @@ class PeriodCalculationRequest:
             and is propagated to every ledger entry and pay item.
         ccnl_id: Slug (``metalmeccanico-federmeccanica``) or CNEL code (``E042``).
         level_code: Contractual level code, e.g. ``C3``.
-        level_started_on: Date the worker entered the level, if known;
-            ``higher_duties`` his periods on the duties of a higher one.
+        level_started_on: Date the worker entered the level, if known.
         opening_state: State entering this period, with the history of the
             employment: :meth:`PeriodState.zero` only for the first run of an
             employment whose start is stated, ``close_tax_year`` for the first
@@ -104,8 +101,7 @@ class PeriodCalculationRequest:
             ``earlier_ordinary_hours``; ``paid_holiday_days`` the paid holidays.
         full_time_weekly_hours: Full-time weekly hours, at least ``weekly_hours``;
             ``full_time_week_days`` its days, 5 or 6; ``rota`` a guard's rota.
-        qualifying_shifts: Worker in a rotation of at least 15 ``weekly_shifts``
-            including nights and/or weekends; ``None`` when unknown.
+        qualifying_shifts: Worker in a rotation of 15 ``weekly_shifts``, if known.
         work_pattern: Vertical or mixed part time: weekday hours summing to
             ``weekly_hours`` and the months worked.  A regular or termination run of a
             month not worked posts no monthly pay, and the months not worked accrue no
@@ -127,10 +123,10 @@ class PeriodCalculationRequest:
         days_without_commissions: Set by the run, never by a caller.
         category: Worker category declared on the employment; ``None`` takes the one
             the level fixes.  Required when the level's increments differ by it.
-        withholding_schedule: Withholding slots of the tax year, one per
-            payment, used by the IRPEF projection and conguaglio.  A year or
-            tax-year plan passes the schedule of its payments.  ``None`` builds
-            it from the payments closed, this one and ``planned_payments``.
+        withholding_schedule: Withholding slots of the tax year, one per payment, used
+            by the IRPEF projection and conguaglio.  A year or tax-year plan passes the
+            schedule of its payments.  ``None`` builds it from the payments closed,
+            this one and ``planned_payments``.
         planned_payments: Payments of the tax year still planned after this one, in
             payment order; ``()`` makes this payment the conguaglio.  ``None`` projects
             the runs of the CCNL standard calendar that follow this run.
@@ -161,9 +157,7 @@ class PeriodCalculationRequest:
         prior_extra_month_amount: Extra monthly pay at entry; ``Employment``.
         erc_amount: Annual ERC of the CCNL grafici editoriali, if known;
             ``public_end_of_service`` the regime of a public employee.
-        union_dues_from: First month of the union delegation, of ``union_dues_amount``.
-        tax_returns: The 730-4 statements the payslips settle; the exemptions
-            of the contributions and the other employment facts as on
+        contribution_exemption: As the other employment facts, on
             :class:`~ccnl_engine.employment.inputs.Employment`.
     """
 
@@ -191,6 +185,7 @@ class PeriodCalculationRequest:
     days_without_commissions: frozenset[date] = frozenset()
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
+    shift_premium_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     piecework_hourly_average: Decimal | None = None
     full_time_weekly_hours: WeeklyHours | None = None
@@ -202,7 +197,6 @@ class PeriodCalculationRequest:
     weekly_rest_day: Weekday = Weekday.SUNDAY
     employment_period: EmploymentPeriod | None = None
     level_started_on: date | None = None
-    higher_duties: tuple[HigherDuties, ...] = ()
     seniority: SeniorityFact | None = None
     roles: frozenset[str] | None = None
     fund_opt_ins: frozenset[str] | None = None
@@ -234,15 +228,10 @@ class PeriodCalculationRequest:
     una_tantum_reduced_months: Decimal | None = None
     elastic_clause_allowance: Decimal | None = None
     public_end_of_service: PublicEndOfService | None = None
-    personal_withholdings: tuple[PersonalWithholding, ...] = ()
-    union_dues_from: date | None = None
-    union_dues_amount: Decimal | None = None
-    tax_returns: tuple[Form730Settlement, ...] = ()
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None
     type_b_disadvantaged: bool | None = None
     type_b_detainee: bool | None = None
-    service_lodging: ServiceLodging | None = None
     impatriati: ImpatriatiRegime | None = None
 
     def __post_init__(self) -> None:

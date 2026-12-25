@@ -12,7 +12,9 @@ from ccnl_engine.employment.full_time.rules import part_time_ratio
 if TYPE_CHECKING:
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.employment.fact.inputs import WorkPattern
+    from ccnl_engine.employment.inputs import Employment
     from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.seniority.inputs import SeniorityFact
 
 
@@ -88,33 +90,55 @@ def disabled_of(roles: frozenset[str] | None) -> bool | None:
     return None if roles is None else DISABLED in roles
 
 
-def worker_of(ctx: RunContext) -> SicknessWorker:
-    """Return the facts of the worker a cumulated treatment is counted with.
+def worker_facts(
+    worker: PeriodCalculationRequest | Employment,
+    holidays: NationalHolidays,
+    known_from: date | None = None,
+) -> SicknessWorker:
+    """Return the facts of ``worker`` a cumulated treatment is counted with.
+
+    Args:
+        worker: Who states the seniority, the employment, the contract, the
+            week and the roles.
+        holidays: National holidays.
+        known_from: First day the recorded episodes are complete from.
 
     Returns:
         The seniority, the employment, the known sickness history, the
         probation, the week, the holidays, the disability and the planned
         length of a fixed-term or apprenticeship contract.
     """
-    request = ctx.request
-    period = request.employment_period
-    contract = request.contract_type
-    hours = request.weekly_hours
+    period = worker.employment_period
+    contract = worker.contract_type
+    hours = worker.weekly_hours
     return SicknessWorker(
-        seniority=request.seniority,
+        seniority=worker.seniority,
         hired_on=None if period is None else period.started_on,
-        known_from=ctx.opening.accrual.sickness_known_from,
+        known_from=known_from,
         fixed_term=contract.type == "fixed_term",
         probation_until=None if period is None else period.probation_until,
         apprentice=contract.type == "apprentice",
         programme_months=getattr(contract, "programme_months", None),
-        week_days=request.full_time_week_days,
-        holidays=ctx.repo.load_national_holidays(),
-        disabled=disabled_of(request.roles),
+        week_days=worker.full_time_week_days,
+        holidays=holidays,
+        disabled=disabled_of(worker.roles),
         contract_months=getattr(
             contract, "planned_months", getattr(contract, "programme_months", None)
         ),
-        work_pattern=request.work_pattern,
+        work_pattern=worker.work_pattern,
         weekly_hours=None if hours is None else hours.value,
-        hours_share=part_time_ratio(request) or Decimal(1),
+        hours_share=part_time_ratio(worker) or Decimal(1),
+    )
+
+
+def worker_of(ctx: RunContext) -> SicknessWorker:
+    """Return the :func:`worker_facts` of the run.
+
+    Returns:
+        Those of its request, its holidays and its recorded history.
+    """
+    return worker_facts(
+        ctx.request,
+        ctx.repo.load_national_holidays(),
+        ctx.opening.accrual.sickness_known_from,
     )

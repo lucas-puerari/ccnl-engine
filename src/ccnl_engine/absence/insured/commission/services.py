@@ -20,6 +20,7 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.count.rules import counted_from
 from ccnl_engine.absence.insured.injury_integration import tops_up, worker_rules
 from ccnl_engine.absence.insured.maternity.rules import top_up_of_category
 from ccnl_engine.absence.insured.maternity_base import maternity_daily_base
@@ -139,8 +140,9 @@ def _maternity_days(event: MaternityLeaveEvent, terms: InsuredTerms) -> Iterator
     """
     if _computable(event.maternity_base_pay, terms):
         return
-    rules, _ = top_up_of_category(terms.rules, terms.category)
-    end = None if rules is None else rules.integration_end(event.started_on)
+    since = counted_from(event)
+    rules, _ = top_up_of_category(terms.rules, terms.category, since, event.started_on)
+    end = None if rules is None else rules.integration_end(since)
     if rules is not None and end is not None and rules.next_integration_rate:
         end = rules.next_integration_end(end)
     for day in _span(event.started_on, event.ended_on):

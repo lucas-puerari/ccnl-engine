@@ -290,11 +290,22 @@
         "section": "Art. 35"
       },
       "discriminant": "monthly_by_parameter",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:cash_handling",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#levels[*].fixed_allowances",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 35 (monthly_by_parameter; cited: ha diritto ad un'indennità di cassa). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_neither_is_in_the_tfr",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[A]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[B]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[C]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[D]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[E]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[F]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[G]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[H]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_yearly_amount_enters_no_other_pay"
+      ],
+      "remediation": "Levels B to H, with the role 'maneggio_denaro'. Recheck the linked tests against the clause (PDF pp. 189-190) when the text changes."
     },
     {
       "id": "fixed_allowances_polyvalence_company",
@@ -368,11 +379,16 @@
         "section": "Art. 16"
       },
       "discriminant": "night_guardian_10_percent",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 16 (night_guardian_10_percent; cited: si riconosce una maggiorazione del 10% da calcolare sulla paga oraria di fatto.). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_night_of_a_guardian[guardian]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_night_of_a_guardian[other-worker]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_night_of_a_holiday_or_a_sunday[guardian-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_night_of_a_holiday_or_a_sunday[guardian-sunday]"
+      ],
+      "remediation": "The caller states the role guardiano for who guards at night alone, and one event for the hours of a night on a holiday or a Sunday. Recheck the linked tests against the clauses (PDF pp. 136-137 and 140) when the text changes."
     },
     {
       "id": "night_work_night_shift_34_percent",
@@ -460,11 +476,17 @@
         "section": "Art. 16"
       },
       "discriminant": "discontinuous_48_60_10_percent",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.long_week_overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 16 (discontinuous_48_60_10_percent; cited: con quote orarie maggiorate del 10% se comprese fra questo limite e le 60 ore). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_hour_past_the_normal_week[both]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_hour_past_the_normal_week[eleventh-of-the-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_hour_past_the_normal_week[past-48]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_hour_past_the_normal_week[past-60]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_hour_past_the_normal_week[within-48]"
+      ],
+      "remediation": "Recheck the linked tests against the clause (PDF pp. 136-137) when the text changes."
     },
     {
       "id": "overtime_exceed_2026_jan_apr",
@@ -815,11 +837,22 @@
         "section": "Art. 32"
       },
       "discriminant": "absence_of_company_award_2019",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:production_bonus",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#levels[*].fixed_allowances",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 32 (absence_of_company_award_2019; cited: SETTORE CHIMICA — CONCIA E SETTORI ACCORPATI). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_a_company_premium_takes_the_yearly_amount_away",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[A]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[B]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[C]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[D]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[E]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[F]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[G]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[H]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_yearly_amount_enters_no_other_pay"
+      ],
+      "remediation": "Level D at 149.00 and the payment by the twelfth are our readings, in the notes of the rule. Recheck the linked tests against the clause (PDF pp. 12-13) when the text changes."
     },
     {
       "id": "seniority_apprentice_no_accrual",
@@ -845,11 +878,15 @@
         "section": "Art. 29"
       },
       "discriminant": "promotion_preserves_steps",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#parameters.seniority_increments.on_promotion",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 29 (promotion_preserves_steps; cited: il lavoratore manterrà  l'importo degli scatti maturati). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_unionchimica_promotion_text.py::test_the_scatti_kept_on_a_promotion[five-after-24-months]",
+        "tests/knowledge/ccnl_engine/seniority/test_unionchimica_promotion_text.py::test_the_scatti_kept_on_a_promotion[five-before-24-months]",
+        "tests/knowledge/ccnl_engine/seniority/test_unionchimica_promotion_text.py::test_the_scatti_kept_on_a_promotion[two-and-one]"
+      ],
+      "remediation": "The number of increments kept is not rounded to two decimals: some cents on the last one, in the note of the rule. Recheck the linked tests against the clause (PDF p. 178) when the text changes."
     },
     {
       "id": "sickness_apprentice",
@@ -894,11 +931,29 @@
         "section": "Art. 3"
       },
       "discriminant": "fixed_term_quarter_max_six_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.cumulation.fixed_term_comporto_share",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_fixed_term_text.py::test_the_pay_ends_with_a_quarter_of_the_contract[permanent]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_fixed_term_text.py::test_the_pay_ends_with_a_quarter_of_the_contract[three-months]"
+      ],
+      "remediation": "A quarter of the working days of the contract. Recheck the linked tests against the clause (PDF p. 11) when the text changes."
+    },
+    {
+      "id": "sickness_fixed_term_within_the_inps_days",
+      "institute": "sickness",
+      "variant": "fixed_term_within_the_inps_days",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 45 B"
+      },
+      "discriminant": "fixed_term_within_the_inps_days",
       "rule": "ccnl/chimica-affini-pmi-unionchimica:sickness",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 3 (fixed_term_quarter_max_six_months; cited: è pari a un quarto della durata del contratto, fino a un massimo di 6 mesi di). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "remediation": "The engine ends the pay of a fixed-term worker with the days INPS pays; no test on this CCNL yet."
     },
     {
       "id": "sickness_hospital_extension_half_pay",
@@ -913,9 +968,33 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_hospital_text.py::test_a_stay_lengthens_the_half_pay[five-days]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_hospital_text.py::test_a_stay_lengthens_the_half_pay[no-stay]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_hospital_text.py::test_a_stay_lengthens_the_half_pay[not-stated]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_hospital_text.py::test_a_stay_within_the_comporto_keeps_the_rate[at-home]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_hospital_text.py::test_a_stay_within_the_comporto_keeps_the_rate[in-hospital]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_hospital_text.py::test_a_stay_within_the_comporto_keeps_the_rate[not-stated]",
         "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_hospital_stay_past_215_keeps_the_job_at_half_pay"
       ],
-      "remediation": "Bundle max_days 65 and reduced_integration_rate 0.5 match Art. 45 B; collected scenario checks 50% beyond comporto."
+      "remediation": "Within the comporto a stay has the rate of its day. Recheck the linked tests against the clause (PDF pp. 208-209) when the text changes."
+    },
+    {
+      "id": "sickness_hospital_no_dependants_two_fifths",
+      "institute": "sickness",
+      "variant": "hospital_no_dependants_two_fifths",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 45 B"
+      },
+      "discriminant": "hospital_no_dependants_two_fifths",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.integration_follows_indemnity",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_hospital_text.py::test_the_firm_does_not_make_up_the_two_fifths[none]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_hospital_text.py::test_the_firm_does_not_make_up_the_two_fifths[with]"
+      ],
+      "remediation": "The firm pays the same amount with dependants and without. Recheck the linked tests against the clause (PDF p. 209) when the text changes."
     },
     {
       "id": "sickness_life_saving_therapy_out_of_comporto",
@@ -933,6 +1012,24 @@
         "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_life_saving_therapy_day_leaves_the_comporto_count"
       ],
       "remediation": "The renewal of 2013 (p. 6) has the same clause. The days are stated by the caller. Recheck the linked tests against the clause (PDF p. 11) when the text changes."
+    },
+    {
+      "id": "sickness_missed_check_loses_the_whole_pay",
+      "institute": "sickness",
+      "variant": "missed_check_loses_the_whole_pay",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 45 B"
+      },
+      "discriminant": "missed_check_loses_the_whole_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.owed",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_hospital_text.py::test_when_the_firm_owes_nothing[impiegato-missed]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_hospital_text.py::test_when_the_firm_owes_nothing[operaio-missed]"
+      ],
+      "remediation": "The caller states the check (SicknessEpisode.missed_check_on). Recheck the linked tests against the clause (PDF p. 209) when the text changes."
     },
     {
       "id": "sickness_probation",
@@ -955,6 +1052,24 @@
       "remediation": "In the probation INPS alone pays. Recheck the linked tests against the clause (PDF p. 209) when the text changes."
     },
     {
+      "id": "sickness_recognised_by_inps_alone",
+      "institute": "sickness",
+      "variant": "recognised_by_inps_alone",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 45 B"
+      },
+      "discriminant": "recognised_by_inps_alone",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.waiting_days_follow_indemnity",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_hospital_text.py::test_when_the_firm_owes_nothing[impiegato-denied]",
+        "tests/knowledge/ccnl_engine/sickness/test_unionchimica_hospital_text.py::test_when_the_firm_owes_nothing[operaio-denied]"
+      ],
+      "remediation": "Nothing of the firm for an illness INPS denies to a worker it insures; an impiegato keeps the treatment. Recheck the linked tests against the clause (PDF p. 209) when the text changes."
+    },
+    {
       "id": "sickness_restart_after_four_months",
       "institute": "sickness",
       "variant": "restart_after_four_months",
@@ -971,6 +1086,21 @@
         "tests/knowledge/ccnl_engine/sickness/test_unionchimica_restart_text.py::test_the_full_pay_starts_anew_after_four_months[within-four-months]"
       ],
       "remediation": "The restart 12 months after the full pay ended is in the same rule. Page 6 of the renewal ties an additional treatment to a fund: our reading is in the note of the rule. Recheck the linked tests against the clause (PDF p. 7) when the text changes."
+    },
+    {
+      "id": "sickness_wage_guarantee_80_percent",
+      "institute": "sickness",
+      "variant": "wage_guarantee_80_percent",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 45 B"
+      },
+      "discriminant": "wage_guarantee_80_percent",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "An illness in a CIG that reduces or suspends the hours: 80% of the percentages of the clause. No rule in the engine."
     },
     {
       "id": "sickness_working_day_bands",
@@ -1247,6 +1377,21 @@
       "remediation": "Two levels below then one are encoded and read by apprenticeship/ladder; collect CCNL-specific category progression tests."
     },
     {
+      "id": "worker_category_discontinuous_concia",
+      "institute": "worker_category",
+      "variant": "discontinuous_concia",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 16"
+      },
+      "discriminant": "discontinuous_concia",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For the concia art. 16 refers to annex 10 of the CCNL of 5 October 2006, to be printed with this one, which is not held. Find the annex, then encode its week, its hours and its rates."
+    },
+    {
       "id": "worker_category_discontinuous_occupations",
       "institute": "worker_category",
       "variant": "discontinuous_occupations",
@@ -1255,11 +1400,18 @@
         "section": "Art. 16"
       },
       "discriminant": "discontinuous_occupations",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.role_week",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 16 (discontinuous_occupations; cited: Per i lavoratori addetti a lavori discontinui o a mansioni di semplice attesa o custodia). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_month_follows_the_week[45]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_month_follows_the_week[48]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_month_follows_the_week[half-of-48]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_month_follows_the_week[no-week]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_month_follows_the_week[other-worker]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_discontinuous_text.py::test_the_thirteenth_and_a_holiday_follow_the_week"
+      ],
+      "remediation": "The caller states the level, the role discontinuo and the week. Recheck the linked tests against the clause (PDF pp. 136-137) when the text changes."
     },
     {
       "id": "worker_category_higher_duties",
@@ -1270,11 +1422,17 @@
         "section": "Art. 8"
       },
       "discriminant": "higher_duties",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#levels[*].base_salary",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 8 (higher_duties; cited: dopo 45 giorni di effettivo servizio). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_higher_duties_text.py::test_the_days_are_paid_at_the_higher_level",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_higher_duties_text.py::test_the_ferie_of_the_stretch",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_higher_duties_text.py::test_the_thirteenth_is_on_the_pay_when_it_is_paid[ended]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_higher_duties_text.py::test_the_thirteenth_is_on_the_pay_when_it_is_paid[going-on]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_higher_duties_text.py::test_what_the_worker_has_of_his_own_stays"
+      ],
+      "remediation": "No notice when the level is acquired: the caller states the new level after 45 days of actual service (operai and intermedi) or three months (impiegati and quadri), and the days in place of an absent worker do not count. Recheck the linked tests against the clause (PDF p. 44) when the text changes."
     },
     {
       "id": "worker_category_level_a_b_profiles",
@@ -1382,11 +1540,19 @@
         "section": "Art. 1, Infortunio"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Art. 1, Infortunio (apprentice; cited: Nei caso di infortunio sul lavoro o malattia professionale l'azienda integrerà). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_injury_apprentice_text.py::test_a_long_injury[past-the-91st-day]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_injury_apprentice_text.py::test_a_long_injury[past-the-last-band]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_injury_apprentice_text.py::test_the_firm_reaches_the_net_of_the_qualified_worker[level-a]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_injury_apprentice_text.py::test_the_firm_reaches_the_net_of_the_qualified_worker[paid-as-b]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_injury_apprentice_text.py::test_the_firm_reaches_the_net_of_the_qualified_worker[paid-as-c]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_injury_apprentice_text.py::test_the_firm_reaches_the_net_of_the_qualified_worker[qualified]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_injury_apprentice_text.py::test_the_tfr_stays_on_the_pay_of_the_training"
+      ],
+      "remediation": "Recheck the linked tests against the clause (26 July 2016, p. 4; text of 2009, PDF p. 23) when the text changes."
     },
     {
       "id": "workplace_injury_reinsertion_60_percent",
