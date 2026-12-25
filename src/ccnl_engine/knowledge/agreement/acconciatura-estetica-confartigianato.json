@@ -471,7 +471,59 @@
         "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
       }
     },
-    "net_cap_after_training": true
+    "net_cap_after_training": true,
+    "employer_funds": [
+      {
+        "code": "FONTE",
+        "description": "Fon.Te., fondo pensione complementare, per gli iscritti dell'artigianato già di Artifond",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2011-10-03",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2011-10-03",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+              "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+              "kind": "associazione",
+              "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+              "published_on": "2011-10-03",
+              "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+            },
+            "page": "54",
+            "section": "Art. 67 - Previdenza complementare",
+            "quote": "La contribuzione al Fondo con riferimento alla retribuzione tabellare è così determinata: - TFR nelle misure previste dalla contrattazione collettiva e dalle norme di legge; - 1% a carico del lavoratore; - 1% a carico dell'impresa."
+          },
+          "transformation": "For the workers enrolled in the fund, on the tabellare of the level alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:08:32Z",
+            "effective_from": "2011-10-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:08:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -1572,7 +1624,7 @@
     "effective_until": null,
     "source": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf",
     "verification_status": "unverified",
-    "source_hash": "66b5b952c18df3ffd48d692af3cb85239843af9f68aab455597f41b47f9f333e",
+    "source_hash": "3b5d90462485c87114ee2ce4c1191bb62b1d462f522292f535a494373ce01c8d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1845,6 +1897,186 @@
               "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
             }
           }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part time: ore spostate per clausola elastica, 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-08",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "acconciatura-rinnovo-2014-09-08",
+                "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 8 settembre 2014 (scansione firmata, copia CNA)",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+                "published_on": "2014-09-08",
+                "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+              },
+              "page": "4-5",
+              "section": "Nuovo art. 19 - Lavoro a tempo parziale, lett. b)",
+              "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva del 10% calcolata sulla retribuzione oraria del lavoratore. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15%. [...] Le maggiorazioni retributive di cui al presente punto B) sono comprensive dell'incidenza su tutti gli istituti contrattuali e di legge."
+            },
+            "transformation": "The premium on the hourly pay of art. 14, out of the TFR ('comprensive dell'incidenza su tutti gli istituti'). The hours moved are inside the monthly pay: the premium alone is added. LIMIT: the 3% and 4% of the hours moved in up to 24 weekends a year and the 3% of July and August (points 1 and 2) have no kind of their own: such hours stated as moved are paid at 10%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T05:08:32Z",
+              "effective_from": "2014-09-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T05:08:32Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE_BREVE",
+          "description": "Part time: ore spostate per clausola elastica con preavviso ridotto per emergenza, 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-08",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione_breve_preavviso"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "acconciatura-rinnovo-2014-09-08",
+                "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 8 settembre 2014 (scansione firmata, copia CNA)",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+                "published_on": "2014-09-08",
+                "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+              },
+              "page": "4-5",
+              "section": "Nuovo art. 19 - Lavoro a tempo parziale, lett. b)",
+              "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva del 10% calcolata sulla retribuzione oraria del lavoratore. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15%. [...] Le maggiorazioni retributive di cui al presente punto B) sono comprensive dell'incidenza su tutti gli istituti contrattuali e di legge."
+            },
+            "transformation": "The premium on the hourly pay of art. 14, out of the TFR ('comprensive dell'incidenza su tutti gli istituti'). The hours moved are inside the monthly pay: the premium alone is added.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T05:08:32Z",
+              "effective_from": "2014-09-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T05:08:32Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Part time: ore aggiunte per clausola elastica, 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-08",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "acconciatura-rinnovo-2014-09-08",
+                "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 8 settembre 2014 (scansione firmata, copia CNA)",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+                "published_on": "2014-09-08",
+                "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+              },
+              "page": "4-5",
+              "section": "Nuovo art. 19 - Lavoro a tempo parziale, lett. b)",
+              "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva del 10% calcolata sulla retribuzione oraria del lavoratore. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15%. [...] Le maggiorazioni retributive di cui al presente punto B) sono comprensive dell'incidenza su tutti gli istituti contrattuali e di legge."
+            },
+            "transformation": "The premium on the hourly pay of art. 14, out of the TFR ('comprensive dell'incidenza su tutti gli istituti'). The hours added are paid, with the premium. DECLARED READING: the clause prints the premium for the 'variazioni della collocazione temporale'; the hours added take it too, since lett. b) treats the two changes together and gives no other rate. Without it ten hours would be paid with no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T05:08:32Z",
+              "effective_from": "2014-09-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T05:08:32Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO_BREVE",
+          "description": "Part time: ore aggiunte per clausola elastica con preavviso ridotto per emergenza, 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-08",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento_breve_preavviso"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "acconciatura-rinnovo-2014-09-08",
+                "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 8 settembre 2014 (scansione firmata, copia CNA)",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+                "published_on": "2014-09-08",
+                "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+              },
+              "page": "4-5",
+              "section": "Nuovo art. 19 - Lavoro a tempo parziale, lett. b)",
+              "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva del 10% calcolata sulla retribuzione oraria del lavoratore. In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15%. [...] Le maggiorazioni retributive di cui al presente punto B) sono comprensive dell'incidenza su tutti gli istituti contrattuali e di legge."
+            },
+            "transformation": "The premium on the hourly pay of art. 14, out of the TFR ('comprensive dell'incidenza su tutti gli istituti'). The hours added are paid, with the premium. DECLARED READING: the clause prints the premium for the 'variazioni della collocazione temporale'; the hours added take it too, since lett. b) treats the two changes together and gives no other rate. Without it ten hours would be paid with no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T05:08:32Z",
+              "effective_from": "2014-09-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T05:08:32Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+            }
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -2067,6 +2299,34 @@
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
           }
+        }
+      },
+      "overtime_bank_share": "0",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+            "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+            "kind": "associazione",
+            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "published_on": "2011-10-03",
+            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+          },
+          "page": "24",
+          "section": "Art. 18 - Banca ore individuale",
+          "quote": "il recupero delle ore di straordinario svolte, compresa la eventuale traduzione in termini di quantità oraria delle maggiorazioni spettanti secondo le modalità di cui al precedente articolo, può avvenire per l'intero ammontare delle ore straordinarie prestate"
+        },
+        "transformation": "The whole premium goes into the bank as hours (hours_credited): nothing is paid in the month.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T05:08:32Z",
+          "effective_from": "2011-10-03",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T05:08:32Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-other-clauses"
         }
       }
     },
@@ -2421,6 +2681,44 @@
             "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
           }
         }
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "hours_credited": {
+          "weekday": "1.25",
+          "night": "1.50",
+          "holiday": "1.50",
+          "sunday": "1.50",
+          "night_holiday": "1.50",
+          "night_sunday": "1.50"
+        },
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+              "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+              "kind": "associazione",
+              "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+              "published_on": "2011-10-03",
+              "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+            },
+            "page": "24",
+            "section": "Art. 18 - Banca ore individuale",
+            "quote": "il recupero delle ore di straordinario svolte, compresa la eventuale traduzione in termini di quantità oraria delle maggiorazioni spettanti [...] può avvenire per l'intero ammontare delle ore straordinarie prestate e della suddetta quantificazione oraria della corrispondente maggiorazione [...] Trascorso il periodo dei 12 mesi, al lavoratore verrà liquidato l'importo corrispondente al monte-ore eventualmente non ancora recuperato a quella data: tale importo va calcolato sulla base della paga oraria in atto al momento della liquidazione."
+          },
+          "transformation": "An hour of overtime at 25% is 1.25 hours, at 50% 1.50. DECLARED READINGS. The premium is always turned into hours ('eventuale' leaves it to the written agreement of the parties): an hour banked without it would cost the worker the premium. The account is by calendar year, so the hours left are paid with the December pay, always inside the twelve months of the clause.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:08:32Z",
+            "effective_from": "2011-10-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:08:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+          }
+        }
       }
     },
     "sickness_rules": {
@@ -2440,12 +2738,16 @@
         {
           "seniority_months_from": 0,
           "window_months": 24,
-          "comporto_days": 274
+          "comporto_days": 274,
+          "serious_comporto_days": 639,
+          "vertical_agreed_share": "0.5"
         },
         {
           "seniority_months_from": 60,
           "window_months": 24,
-          "comporto_days": 365
+          "comporto_days": 365,
+          "serious_comporto_days": 730,
+          "vertical_agreed_share": "0.5"
         }
       ],
       "provenance": {
@@ -2463,7 +2765,7 @@
           "section": "Articolo 26 - Trattamento in caso di malattia ed infortunio (modifiche)",
           "quote": "In caso di interruzione del servizio per malattia ed infortunio non sul lavoro, il lavoratore non in prova ha diritto alla conservazione del posto secondo i seguenti termini: - mesi 9 per anzianità fino a 5 anni; - mesi 12 per anzianità oltre i 5 anni. In caso di più assenze, i periodi di conservazione del posto suindicato si intendono riferiti ad un arco temporale pari a 24 mesi. [...] calcolato sulla normale retribuzione di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente i seguenti importi: - in caso di malattia o infortunio non sul lavoro superiore a 8 giorni, le aziende garantiranno ai lavoratori un'integrazione economica fino al raggiungimento del 100% a partire dal 1º giorno e fino al 180º giorno; - in caso di malattia di durata inferiore o pari a 8 giorni viene riconosciuta al lavoratore una integrazione economica a carico dell'azienda fino al raggiungimento del 100% della retribuzione a partire dal 4º giorno."
         },
-        "transformation": "Each illness is integrated to 100% of the net pay from day 1 to day 180 when it lasts more than 8 days, from day 4 otherwise (carenza_min_days 8); from day 181 (the seventh month of 30 days) the integration target is 0. Comporto: 9 months (274 days, months of 365/12 days) up to 5 years of seniority and 12 months (365 days) above, the sick days summed over the 24 months that end on the day ('un arco temporale pari a 24 mesi'); the band from 60 months reads 'oltre i 5 anni' as five completed years. The signed renewal of 8 September 2014 rewrites the article as new art. 31 with the same terms (pay from 1 December 2011). Read on 2026-10-31.",
+        "transformation": "Each illness is integrated to 100% of the net pay from day 1 to day 180 when it lasts more than 8 days, from day 4 otherwise (carenza_min_days 8); from day 181 (the seventh month of 30 days) the integration target is 0. Comporto: 9 months (274 days, months of 365/12 days) up to 5 years of seniority and 12 months (365 days) above, the sick days summed over the 24 months that end on the day ('un arco temporale pari a 24 mesi'); the band from 60 months reads 'oltre i 5 anni' as five completed years. The signed renewal of 8 September 2014 rewrites the article as new art. 31 with the same terms (pay from 1 December 2011). Read on 2026-10-31. Serious illness (2014, p. 8): 'un prolungamento del periodo di comporto per ulteriori 12 mesi in un periodo di 24 mesi consecutivi senza oneri aggiuntivi per l'azienda', 639 and 730 days in the 24 months (SicknessEpisode.serious_illness). Vertical or mixed part time (art. 20 of 2011, p. 26): 'non superiore alla metà delle giornate lavorative concordate fra le parti in un anno solare', half of the days agreed in the 365 days that end on the sick day.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2641,7 +2943,7 @@
           "section": "Art. 38 - Preavviso",
           "quote": "Il licenziamento del dipendente non in prova o le sue dimissioni devono essere formalizzati secondo le modalità previste dalla normativa vigente all'altra parte con un preavviso di: livello 1° 20 giorni lavorativi livello 2°: 20 giorni lavorativi livello 3°: 20 giorni lavorativi livello 4°: 15 giorni lavorativi I termini di preavviso decorrono da qualsiasi giorno del mese."
         },
-        "transformation": "The days are working days of the worker (Monday to Friday on a five-day week, Monday to Saturday otherwise, holidays excluded), from the day after the act; the indemnity is the pay of the calendar period the notice covers.",
+        "transformation": "The days are working days of the worker (Monday to Friday on a five-day week, Monday to Saturday otherwise, holidays excluded), from the day after the act; the indemnity is the pay of the calendar period the notice covers. End of the apprenticeship (art. 25 point 14 of 2024, p. 9): 'ciascuna delle parti può recedere dal contratto ai sensi di quanto disposto dall'articolo 2118 del codice civile, con preavviso decorrente dal termine del suddetto periodo'. The point sets no length: it is that of art. 38 for the level, from the day after the training. The resignation of an apprentice before the end owes the notice of art. 38 too (norme finali, p. 9). Resignation in the protected period of a parent (art. 32 of 2022, pp. 20-21): 'hanno diritto all'indennità sostitutiva del preavviso'.",
         "note": "Scanned page: the quote is read from the OCR of the page.",
         "extraction": {
           "method": "ai",
@@ -2652,7 +2954,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-acconciatura-notice"
         }
-      }
+      },
+      "apprentice_end_by_level": true
     },
     "insured_absence": {
       "injury": {
@@ -2723,6 +3026,224 @@
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-acconciatura-pay-clauses"
           }
+        }
+      },
+      "maternity": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "acconciatura-rinnovo-2022-10-10",
+              "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 10 ottobre 2022, con le tabelle del 14 ottobre (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+              "published_on": "2022-10-10",
+              "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+            },
+            "page": "18",
+            "section": "Art. 32 - Tutela della Maternità e Paternità, Congedo di maternità e paternità",
+            "quote": "I periodi di congedo di maternità devono essere computati nell'anzianità di servizio a tutti gli effetti contrattualmente previsti, compresi quelli relativi alla tredicesima mensilità, alle ferie ed al trattamento di fine rapporto. Durante il periodo di congedo di maternità o di paternità [...] la lavoratrice/ore ha diritto ad una indennità, calcolata secondo quanto previsto dall'art. 23 del d. lgs 151/2001, pari all'80% della retribuzione, posta a carico dell'Inps [...] e anticipata dal datore di lavoro"
+          },
+          "transformation": "The employer advances the INPS indemnity and adds nothing: the clause names no share of its own. The leave counts for the tredicesima, the ferie and the TFR. No clause tops up a holiday in the leave.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:08:32Z",
+            "effective_from": "2022-10-10",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:08:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+          }
+        }
+      },
+      "parental_none": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "acconciatura-rinnovo-2022-10-10",
+            "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 10 ottobre 2022, con le tabelle del 14 ottobre (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+            "published_on": "2022-10-10",
+            "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+          },
+          "page": "19-20",
+          "section": "Art. 32 - Congedo Parentale",
+          "quote": "Per i periodi di congedo parentale alla lavoratrice ed al lavoratore è dovuta una indennità, calcolata secondo quanto previsto dall'art. 23 del d. lgs 151/2001, pari al 30% della retribuzione, posta a carico dell'INPS [...] e anticipata dal datore di lavoro [...] I periodi di congedo parentale sono computati nell'anzianità di servizio e non comportano riduzione di ferie, riposi e delle mensilità supplementari."
+        },
+        "transformation": "The INPS indemnity alone; a month the law pays at 80% is paid at 80%.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T05:08:32Z",
+          "effective_from": "2022-10-10",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T05:08:32Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+        }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "acconciatura-rinnovo-2022-10-10",
+              "title": "Accordo di rinnovo del CCNL Acconciatura ed Estetica, 10 ottobre 2022, con le tabelle del 14 ottobre (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+              "published_on": "2022-10-10",
+              "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+            },
+            "page": "21",
+            "section": "Art. 44 - Congedo matrimoniale/Unioni civili",
+            "quote": "Il dipendente che contrae matrimonio e/o unione civile, che abbia superato il periodo di prova, ha diritto ad un congedo retribuito straordinario di 15 giorni consecutivi. L'assegno relativo, nella misura della normale retribuzione, sarà corrisposto ai lavoratori interessati da parte delle rispettive aziende, per conto dell'Istituto Nazionale della Previdenza Sociale, che ne rimborserà l'importo secondo le vigenti disposizioni"
+          },
+          "transformation": "The pay runs on unchanged. INPS owes the operai of craft seven days of it, which the employer advances and offsets; the rest is ordinary pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:08:32Z",
+            "effective_from": "2022-10-10",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:08:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+          }
+        }
+      },
+      "military_recall": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+              "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+              "kind": "associazione",
+              "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+              "published_on": "2011-10-03",
+              "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+            },
+            "page": "38",
+            "section": "Art. 30 - Servizio militare",
+            "quote": "Il richiamo alle armi non risolve il rapporto di lavoro e il lavoratore ha diritto, oltre che alla conservazione del posto, al trattamento previsto dalle disposizioni in vigore all'atto del richiamo alle armi."
+          },
+          "transformation": "The law alone: the employer advances the indemnity of INPS for every category.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:08:32Z",
+            "effective_from": "2011-10-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:08:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+          }
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+              "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+              "kind": "associazione",
+              "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+              "published_on": "2011-10-03",
+              "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+            },
+            "page": "44",
+            "section": "Art. 42 - Norme e provvedimenti disciplinari",
+            "quote": "c) multa fino ad un massimo di tre ore di retribuzione;"
+          },
+          "transformation": "Three hours of the hourly pay of art. 14, the month over 173: 25.93 for a level 3 with three increments in March 2026.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:08:32Z",
+            "effective_from": "2011-10-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:08:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+          }
+        }
+      }
+    ],
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+              "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+              "kind": "associazione",
+              "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+              "published_on": "2011-10-03",
+              "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+            },
+            "page": "26, 49",
+            "section": "Artt. 20 e 54",
+            "quote": "ogni lavoratore avente diritto può usufruire di un massimo di 150 ore retribuite ogni 3 anni, godibili anche in un solo anno e sempre che il corso in oggetto abbia durata almeno doppia del numero di ore richiesto come permesso retribuito. [Art. 20] Il numero di ore annuo dei permessi retribuiti spettanti al lavoratore a tempo parziale si determina utilizzando i criteri previsti primo comma del presente articolo."
+          },
+          "transformation": "One worker every three years in firms of 5 to 9, two from 10, three from 15 and so on: a quota the run does not know. The apprentices who must attend the courses of their training are left out.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:08:32Z",
+            "effective_from": "2011-10-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:08:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-acconciatura-other-clauses"
+          }
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-acconciatura-estetica-2011-10-03-stesura",
+            "title": "CCNL per i dipendenti dalle imprese di acconciatura, estetica, tricologia non curativa, tatuaggio, piercing e centri benessere, 3 ottobre 2011, stesura del 7 maggio 2012 (copia UILTuCS)",
+            "kind": "associazione",
+            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "published_on": "2011-10-03",
+            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+          },
+          "page": "43",
+          "section": "Art. 39 - Trattamento di fine rapporto",
+          "quote": "A partire dal 1º gennaio 1990 si corrisponderà il t.f.r. nella misura di 30/30."
+        },
+        "transformation": "The clause measures the TFR on the 'retribuzione globale di fatto' and leaves no element out, so art. 2120 c. 2 c.c. decides: the overtime and the premiums count when they are not occasional.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T05:08:32Z",
+          "effective_from": "2011-10-03",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T05:08:32Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-25-ai-acconciatura-other-clauses"
         }
       }
     }
@@ -3144,6 +3665,49 @@
           "OPEN: a day of absence. Art. 14 gives the hour alone; the reader finds eight hours at 1/173 better grounded than 1/26, as the file does. Half a month of the violence leave would be 220.80 for the reader; the file counts its days at the daily quota.",
           "OPEN: eight hours worked on a weekday holiday, 1.35 beside the monthly pay for the reader; the part of a starter in the 32 hours of compensatory rest, whose twelfths the text does not state.",
           "Read again after the report: its 12.65 for the bilateral fund is an error of the text layer. The page image of the agreement of 17 December 2021 has 11.65, as the file."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-acconciatura-other-clauses",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses left after the ones that change a pay: arts. 12, 18, 19 lett. b, 20, 25 points 13 and 14, 30, 31, 32, 39, 42, 44, 54 and 67, on the same four texts.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence",
+          "work_rules.notice",
+          "work_rules.fine_caps",
+          "work_rules.study_permits",
+          "work_rules.supplement_tfr",
+          "work_rules.leave_rules",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.sickness_rules",
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+            "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+            "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+          }
+        ],
+        "findings": [
+          "Missing, with a notice of a clause not modelled: the maternity and the parental leave at the INPS indemnity alone, the marriage leave with the seven days INPS owes to the operai, the recall to arms.",
+          "Missing and refused: the overtime put in the bank of hours, the hours of a part time moved or added under an elastic clause (10% and 15%), the notice at the end of an apprenticeship.",
+          "Missing and not signalled: the twelve months more of comporto of a serious illness, the comporto of a vertical part time, the cap of the fine at three hours, the 150 hours of study, the 1% a side of Fon.Te."
         ]
       }
     ]
