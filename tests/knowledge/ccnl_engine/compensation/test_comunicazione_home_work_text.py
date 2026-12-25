@@ -107,7 +107,8 @@ def test_the_seniority_adds_nothing_to_the_tariffs() -> None:
 def test_the_elements_in_place_of_the_funds() -> None:
     """30.00 and 25.00 whole, in the 22% and in the 3%, out of the 7.4%.
 
-    1,055.00 x 22% and x 3%; the 0.50% is on 1,318.75: 74.00 - 6.59.
+    1,055.00 x 22% and x 3%; the 0.50% is on the INPS base, 1,318.75 to the
+    euro: 74.00 - 6.60.
     """
     result = _home("1000", funds=NO_FUND)
 
@@ -117,7 +118,7 @@ def test_the_elements_in_place_of_the_funds() -> None:
         "sanarti_element": Decimal("25.00"),
         "home_work_indirect": Decimal("232.10"),
         "home_work_expenses": Decimal("31.65"),
-        "tfr": Decimal("67.41"),
+        "tfr": Decimal("67.40"),
     }
     assert "home_work_fund_elements" in issues(result)
     assert "home_work_fund_elements" not in issues(_home("1000"))
