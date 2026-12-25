@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.named.rules import with_named_leaves
 from ccnl_engine.absence.named.validators import within_their_clause
 from ccnl_engine.apprenticeship.completion import contribution_contract, training_end
+from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.compensation.duties.rules import split_month
 from ccnl_engine.compensation.entry.term.rules import on_term_level
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
@@ -43,6 +44,7 @@ from ccnl_engine.period.context.request.duties.services import (
 )
 from ccnl_engine.period.context.request.month.services import month_chains
 from ccnl_engine.period.context.request.net_cap.services import net_capped
+from ccnl_engine.period.context.request.qualified.services import qualified_chain
 from ccnl_engine.period.context.services import RunContext
 from ccnl_engine.period.payslip.services import resolve_payment
 from ccnl_engine.seniority.freeze.rules import frozen_training
@@ -157,7 +159,7 @@ def build_context(
     Returns:
         The run context.
     """
-    request = on_term_level(request, repo)
+    request = on_term_level(request, resolve_ccnl(repo, request.ccnl_id))
     contract = with_premiums(load_contract(request, repo), request, repo)
     worker_category = resolve_worker_category(
         contract.ccnl, contract.level, request.category
@@ -290,6 +292,7 @@ def build_context(
                 settlements=settlements,
                 full_time_chain=full_time,
                 month_chains=month,
+                qualified_chain=qualified_chain(request, contract, worker_category),
             ),
             completed,
         )

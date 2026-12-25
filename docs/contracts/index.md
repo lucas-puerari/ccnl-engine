@@ -3,7 +3,7 @@
 
 # CCNL Coverage
 
-**18 production, 9 reviewed, 110 exploratory.**
+**21 production, 9 reviewed, 107 exploratory.**
 Only a `production` contract is paid in `operational` mode; the others
 are for simulation (see
 [Readiness](../trust/reading-a-result.md#simulation-and-operational-modes)).
@@ -131,7 +131,7 @@ on unverified sources, or be well sourced and not cleared for production.
 
 | # | CNEL | CCNL | Sector | Workers (~)[^3] | Renewal | Core | Limits | Sources (v / d / a / m) | Readiness | Ext[^4] |
 |---|---|---|---|---:|:---:|:---:|---|---|:---:|:---:|
-| 1 | H515 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | acconciatura ed estetica | ~95k | — | ✅ | — | 29 / 7 / 0 / 0 | 🧪 | ⚙️ |
+| 1 | H515 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | acconciatura ed estetica | ~95k | — | ✅ | — | 50 / 2 / 0 / 0 | 🧪 | ⚙️ |
 | 2 | I481 | [CCNL Agenzie Marittime Raccomandatarie, Agenzie Aeree e Mediatori Marittimi](agenzie-marittime-i481.md) | Agenzie marittime e aeree | ~5k | 2024 | ✅ | — | 13 / 32 / 0 / 0 | 🧪 | ⚙️ |
 | 3 | H052 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | Turismo (agenzie di viaggio) | ~25k | 2024 | ✅ | — | 64 / 9 / 0 / 0 | 🧪 | ⚙️ |
 | 4 | E016 | [CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)](alimentaristi-cooperative-e016.md) | industria alimentare — cooperative di produzione e lavoro | ~15k | 2024 | ✅ | — | 63 / 28 / 0 / 0 | 🧪 | ⚙️ |
@@ -156,7 +156,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 23 | F032 | [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | industria del cemento calce e gesso | ~25k | — | ✅ | — | 68 / 31 / 0 / 0 | 🧪 | ⚙️ |
 | 24 | B122 | [CCNL Ceramica Industria (Confindustria) - Ceramica sanitaria e stoviglieria](ceramica-sanitaria-stoviglieria-confindustria.md) | ceramica | ~23k | — | ✅ | — | 73 / 14 / 0 / 0 | 🧪 | ⚙️ |
 | 25 | B122 | [CCNL Ceramica Industria (Confindustria-Assopiastrelle)](ceramica-industria-confindustria.md) | ceramica | ~23k | — | ✅ | — | 64 / 9 / 0 / 0 | 🧪 | ⚙️ |
-| 26 | B018 | [CCNL Chimica e Affini PMI — Unionchimica Confapi](chimica-affini-pmi-unionchimica.md) | chimica | ~56k | 2026 | ✅ | termination_notice | 64 / 7 / 0 / 0 | 🧪 | ⚙️ |
+| 26 | B018 | [CCNL Chimica e Affini PMI — Unionchimica Confapi](chimica-affini-pmi-unionchimica.md) | chimica | ~56k | 2026 | ✅ | termination_notice | 85 / 6 / 0 / 0 | 🧪 | ⚙️ |
 | 27 | S005 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | ~250k | 2026 | ✅ | — | 52 / 5 / 0 / 0 | 🔍 | 🤖 |
 | 28 | S105 | [CCNL Comparto Funzioni Locali 2022-2024 — ARAN](funzioni-locali-aran.md) | Pubblica Amministrazione | ~400k | 2026 | ✅ | — | 22 / 21 / 0 / 0 | 🔍 | 🤖 |
 | 29 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | Pubblica Amministrazione | ~1,2M | 2026 | ✅ | termination_notice | 60 / 45 / 0 / 0 | 🧪 | ⚙️ |
@@ -165,7 +165,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 32 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | Pubblica Amministrazione | ~1,2M | 2026 | ✅ | — | 22 / 9 / 0 / 0 | 🧪 | ⚙️ |
 | 33 | S305 | [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | Pubblica Amministrazione | ~1,2M | 2026 | ✅ | — | 4 / 6 / 0 / 0 | 🧪 | ⚙️ |
 | 34 | S205 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | Pubblica Amministrazione | ~580k | 2025 | ⚠️ | base_salary, sickness | 78 / 26 / 0 / 0 | 🔍 | 🤖 |
-| 35 | G029 | [CCNL Comunicazione, Informatica e Servizi Innovativi PMI — Settore Informatico](informatica-pmi-unimatica.md) | informatica-servizi-innovativi | ~20k | — | ✅ | — | 75 / 2 / 0 / 0 | 🧪 | ⚙️ |
+| 35 | G029 | [CCNL Comunicazione, Informatica e Servizi Innovativi PMI — Settore Informatico](informatica-pmi-unimatica.md) | informatica-servizi-innovativi | ~20k | — | ✅ | — | 87 / 1 / 0 / 0 | 🏁 | 🤖 |
 | 36 | A141 | [CCNL Consorzi Agrari (ASSOCAP-FLAI-FAI-UILA)](consorzi-agrari-assocap.md) | Agricoltura | ~2k | 2023 | ✅ | — | 48 / 18 / 0 / 0 | 🧪 | ⚙️ |
 | 37 | A131 | [CCNL Consorzi di Bonifica (SNEBI-FLAI-FAI-FILBI)](consorzi-di-bonifica-snebi.md) | Agricoltura | ~4k | 2025 | ✅ | — | 61 / 9 / 0 / 0 | 🧪 | ⚙️ |
 | 38 | T151 | [CCNL Cooperative Sociali (Confcooperative/Legacoop/AGCI)](cooperative-sociali.md) | servizi socio-assistenziali | ~380k | — | ✅ | — | 80 / 59 / 0 / 0 | 🏁 | 🤖 |
@@ -232,7 +232,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 99 | T231 | [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | istruzione privata laica | ~25k | — | ✅ | — | 45 / 67 / 0 / 0 | 🧪 | ⚙️ |
 | 100 | K721 | [CCNL Servizi Postali in Appalto (ASSOPOSTE)](servizi-postali-appalto-fise.md) | Servizi postali in appalto e recapito | ~1k | 2023 | ✅ | — | 37 / 26 / 0 / 0 | 🧪 | ⚙️ |
 | 101 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (ANIP-Confindustria)](multiservizi-anip.md) | multiservizi | ~580k | — | ⚠️ | base_salary | 143 / 16 / 0 / 0 | 🧪 | ⚙️ |
-| 102 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (Legacoop, Confcooperative, AGCI, Unionservizi Confapi)](multiservizi-cooperative-confapi.md) | multiservizi | — | — | ⚠️ | base_salary | 173 / 24 / 0 / 0 | 🧪 | ⚙️ |
+| 102 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (Legacoop, Confcooperative, AGCI, Unionservizi Confapi)](multiservizi-cooperative-confapi.md) | multiservizi | — | — | ⚠️ | base_salary | 173 / 24 / 0 / 0 | 🏁 | 🤖 |
 | 103 | A181 | [CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Impiegati)](sistemazioni-idraulico-forestali-impiegati.md) | sistemazioni idraulico-forestali e idraulico-agrarie — impiegati | ~430 (impiegati subset) | 2025 | ✅ | termination_notice | 33 / 2 / 0 / 0 | 🧪 | ⚙️ |
 | 104 | A181 | [CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Operai OTI)](sistemazioni-idraulico-forestali-operai.md) | sistemazioni idraulico-forestali e idraulico-agrarie — operai a tempo indeterminato | ~430 (operai OTI subset) | 2025 | ✅ | — | 30 / 2 / 0 / 0 | 🧪 | ⚙️ |
 | 105 | K411 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | telecomunicazioni | ~110k | 2025 | ✅ | — | 29 / 40 / 0 / 0 | 🧪 | ⚙️ |
@@ -243,7 +243,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 110 | I911 | [CCNL Trasporto a Fune (Funivie Terrestri ed Aeree) - ANEF](funivie-anef.md) | Trasporto a fune | ~15k | 2025 | ✅ | — | 43 / 12 / 0 / 0 | 🧪 | ⚙️ |
 | 111 | H058 | [CCNL Turismo (Assoturismo-Confesercenti)](turismo-confesercenti.md) | turismo — alberghi, campeggi, pubblici esercizi, agenzie di viaggi | — | 2024 | ✅ | — | 63 / 7 / 0 / 0 | 🧪 | ⚙️ |
 | 112 | H052 | [CCNL Turismo — Federalberghi/Faita](turismo-federalberghi.md) | Turismo | ~220k | 2024 | ✅ | — | 85 / 2 / 0 / 0 | 🏁 | 🤖 |
-| 113 | H052 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | Turismo | ~220k | 2024 | ⚠️ | base_salary | 75 / 2 / 0 / 0 | 🧪 | ⚙️ |
+| 113 | H052 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | Turismo | ~220k | 2024 | ⚠️ | base_salary | 75 / 2 / 0 / 0 | 🏁 | 🤖 |
 | 114 | B132 | [CCNL Vetro (Industrie) — Settori Meccanizzati (Prime Lavorazioni)](vetro-meccanizzato-assovetro.md) | vetro industria — settori meccanizzati | ~28k | 2026 | ✅ | termination_notice | 411 / 1 / 0 / 0 | 🧪 | 🟡 |
 | 115 | HV51 | [CCNL Vigilanza Privata e Servizi Fiduciari FEDERDAT — GPG](vigilanza-privata-federdat-gpg.md) | vigilanza privata — guardie particolari giurate (GPG) | ~45k | 2026 | ✅ | — | 34 / 3 / 0 / 0 | 🧪 | ⚙️ |
 | 116 | HV51 | [CCNL Vigilanza Privata e Servizi Fiduciari FEDERDAT — SF](vigilanza-privata-federdat-sf.md) | vigilanza privata — servizi fiduciari (SF) | — | 2026 | ✅ | — | 31 / 0 / 0 / 0 | 🧪 | ⚙️ |

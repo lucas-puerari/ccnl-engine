@@ -12,7 +12,7 @@ from pydantic import ValidationError
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.sickness.integration.band.models import ContractShareComporto
+from ccnl_engine.sickness.integration.contract.models import ContractShareComporto
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.integration.cumulation import SicknessCumulation

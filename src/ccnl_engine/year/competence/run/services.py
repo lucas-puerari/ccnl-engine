@@ -6,6 +6,7 @@ from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.named.rules import with_named_leaves
+from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.calendar.schedule.models import PayrollSchedule
 from ccnl_engine.employment.category.models import parse_worker_category
 from ccnl_engine.employment.change.services import hours_ratio, month_segments
@@ -31,6 +32,7 @@ from ccnl_engine.extra_month.qualification.services import (
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.period.inputs import PeriodInput
 from ccnl_engine.period.request.opening_state import with_other_employers
+from ccnl_engine.sickness.cumulation.worker import worker_facts
 from ccnl_engine.sickness.variant.rules import with_sickness_variant
 from ccnl_engine.year.competence.run.accrual.rules import plan_unpaid_days
 from ccnl_engine.year.competence.run.accrual.services import PlanRatei
@@ -172,11 +174,10 @@ def plan_year(
         worker.contract_type,
         worker.level_code,
     )
+    kind = worker_facts(worker, load_national_holidays())
     unpaid, unknown = plan_unpaid_days(plan, schedule.runs, own_rules)
     non_accruing = (
-        non_accruing_days(events, own_rules, worker.seniority, recorded)
-        | unpaid
-        | stated
+        non_accruing_days(events, own_rules, kind, recorded) | unpaid | stated
     )
     unknown_days = unknown | unstated
     kind_days = kind_non_accruing(parental, events)

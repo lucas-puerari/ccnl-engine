@@ -530,9 +530,11 @@
         "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_an_absence_without_pay[a-day]",
         "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_hour_of_a_late_start",
         "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_hour_does_not_change_with_the_week[full]",
-        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_superminimo_is_in_the_hour[element1-25.98]"
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_superminimo_is_in_the_hour[element1-25.98]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[studi-professionali-confprofessioni-cadiprof-121.32]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[studi-professionali-confprofessioni-ebipro-121.32]"
       ],
-      "remediation": "Recheck art. 137 (PDF pp. 122-123) when the text changes. DECLARED: the 43 EUR of an employer outside the bilateral system stay out of the quotas (about 0.25 EUR an hour)."
+      "remediation": "Recheck art. 137 (PDF pp. 122-123) when the text changes. The 43 EUR of an employer outside the bilateral system are in the quotas of the hour and of the day."
     },
     {
       "id": "base_salary_employer_suspension",
@@ -924,7 +926,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/test_studi_funds.py::test_an_employer_in_the_bilateral_system_pays_both_funds",
-        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_enrolment_at_cadiprof[month-after]"
+        "tests/knowledge/ccnl_engine/fund/test_studi_bilateral_text.py::test_the_enrolment_at_cadiprof[month-after]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[studi-professionali-confprofessioni-cadiprof-43.00-43.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[studi-professionali-confprofessioni-cadiprof-43.00-43.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[studi-professionali-confprofessioni-cadiprof-10.75-32.25]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[studi-professionali-confprofessioni-ebipro-43.00-43.00]"
       ],
       "remediation": "Recheck art. 13 (PDF pp. 30-31) when the text changes."
     },
@@ -2274,6 +2280,25 @@
         "tests/knowledge/ccnl_engine/absence/test_studi_injury_text.py::test_the_top_up_reaches_the_average_daily_pay_of_inail[june-past-day-90]"
       ],
       "remediation": "Recheck art. 123 (PDF p. 118) when the text changes. The day of the injury is paid with the month, whole."
+    },
+    {
+      "id": "workplace_injury_waiting_days_vertical",
+      "institute": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 123"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[studi-professionali-confprofessioni-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[studi-professionali-confprofessioni-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[studi-professionali-confprofessioni-wednesday]"
+      ],
+      "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     }
   ]
 }

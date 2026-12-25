@@ -343,7 +343,8 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[parameters.health_funds]"
+        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[parameters.health_funds]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[turismo-federalberghi-alberghi-minori-ebnt-9.92]"
       ],
       "remediation": "Recheck the linked test against Art. 23 commi 3–4 (2024) when the text changes"
     },
@@ -778,7 +779,10 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[parameters.health_funds]"
+        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[parameters.health_funds]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[turismo-federalberghi-alberghi-minori-fast-10-131.06]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[turismo-federalberghi-alberghi-minori-fast-14.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[turismo-federalberghi-alberghi-minori-fast-3.50-10.50]"
       ],
       "remediation": "Recheck the linked test against Art. 163 comma 10 when the text changes"
     },

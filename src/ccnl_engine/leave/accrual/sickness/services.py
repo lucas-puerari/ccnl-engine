@@ -1,0 +1,63 @@
+"""The sick days of a run that mature less leave than a day of service.
+
+The four weeks of ferie of the law mature in any sickness; a CCNL may stop what it
+adds to them, and its permits, past the comporto
+(:class:`~ccnl_engine.sickness.comporto.leave.models.LeavePastComporto`).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+from ccnl_engine.sickness.cumulation.past.rules import days_past_comporto
+from ccnl_engine.sickness.cumulation.worker import worker_of
+
+if TYPE_CHECKING:
+    from datetime import date
+
+    from ccnl_engine.period.context.services import RunContext
+
+__all__ = ["LeaveCut", "leave_cut"]
+
+
+@dataclass(frozen=True)
+class LeaveCut:
+    """The sick days that stop a part of the leave.
+
+    Attributes:
+        ferie: Days that mature the four weeks of the law alone.
+        permits: Days that mature no permit.
+        known: Whether the category that decides the ferie is stated.
+    """
+
+    ferie: frozenset[date] = frozenset()
+    permits: frozenset[date] = frozenset()
+    known: bool = True
+
+
+def leave_cut(ctx: RunContext) -> LeaveCut:
+    """Return the sick days of the month of the run that stop a part of the leave.
+
+    Returns:
+        Those past the comporto, by the clause of the CCNL; none without it.
+        With the category not stated the ferie go on, and the cut says so.
+    """
+    work = ctx.contract.ccnl.work_rules
+    rules = None if work is None else work.sickness_rules
+    cumulation = None if rules is None else rules.cumulation
+    clause = None if cumulation is None else cumulation.leave_past_comporto
+    if rules is None or cumulation is None or clause is None:
+        return LeaveCut()
+    recorded = ctx.opening.accrual.sickness_episodes
+    past = days_past_comporto(
+        ctx.request.events, recorded, rules, cumulation, worker_of(ctx)
+    )
+    month = (ctx.request.period_id.year, ctx.request.period_id.month)
+    late = frozenset(day for day in past.every if (day.year, day.month) == month)
+    added = late & past.disability if clause.disability_days else frozenset()
+    category = ctx.worker_category
+    if category in clause.ferie_categories:
+        return LeaveCut(ferie=late, permits=added)
+    known = category is not None or not clause.ferie_categories or late == added
+    return LeaveCut(ferie=added, permits=added, known=known)

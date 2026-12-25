@@ -684,6 +684,61 @@
       ]
     },
     {
+      "id": "sickness",
+      "variant": "hospital_no_dependants_two_fifths",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 209,
+      "quote": "corrisponde i 2/5 delle normali indennità",
+      "requirement_ids": [
+        "sickness_hospital_no_dependants_two_fifths"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "recognised_by_inps_alone",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 209,
+      "quote": "è subordinato al riconoscimento",
+      "requirement_ids": [
+        "sickness_recognised_by_inps_alone"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "missed_check_loses_the_whole_pay",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 209,
+      "quote": "questi perderà il trattamento economico a carico",
+      "requirement_ids": [
+        "sickness_missed_check_loses_the_whole_pay"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "wage_guarantee_80_percent",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 209,
+      "quote": "fino a raggiungere l'80% delle percentuali di retribuzione",
+      "requirement_ids": [
+        "sickness_wage_guarantee_80_percent"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_within_the_inps_days",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 209,
+      "quote": "limitato al periodo indennizzato dall'INPS",
+      "requirement_ids": [
+        "sickness_fixed_term_within_the_inps_days"
+      ]
+    },
+    {
       "id": "sunday_holiday",
       "variant": "rest_day_short_notice",
       "clause": "Art. 12",
@@ -934,6 +989,17 @@
       "quote": "La distinzione tra quadri, impiegati, qualifiche speciali ed operai viene mantenuta",
       "requirement_ids": [
         "worker_category_quadri_impiegati_speciali_operai"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "discontinuous_concia",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 136,
+      "quote": "da riportare in sede di stampa del ccnl",
+      "requirement_ids": [
+        "worker_category_discontinuous_concia"
       ]
     },
     {

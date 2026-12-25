@@ -114,9 +114,9 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "PriorYearTaxFacts.net_income_biennio (art. 21 TUIR)"
     ),
     "ArrearsEvent.on_termination": absence_is_fact(
-        "not stated: renewal arrears, taxed by the year they refer to (art. "
-        "17 c. 1 lett. b TUIR), not a sum paid once because of the termination"
+        "renewal arrears, taxed by their year, not a sum paid once at the end"
     ),
+    "ArrearsEvent.in_tfr_base": absence_is_fact("in the TFR base (art. 2120 c.c.)"),
     "ArrearsEvent.unused_deductions": requires_fact(
         "contract_renewal_arrears",
         "event.unused_deductions",

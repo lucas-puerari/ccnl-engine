@@ -97,3 +97,16 @@ def test_a_day_before_the_month_takes_the_terms_before_the_change() -> None:
 
     assert _CHANGED.over((before,)) == _CHANGED.over((date(2026, 11, 1),))
     assert _CHANGED.over((before, date(2026, 11, 16)))[1].base == Decimal(15)
+
+
+def test_the_hours_weigh_the_full_time_pay_alone() -> None:
+    """Three days of four hours and one of eight: 10 and 20 mean 12.50 by day.
+
+    By the hour 100 and 200 mean 140: twelve hours of twenty at the first.
+    """
+    days = tuple(date(2026, 11, d) for d in (13, 16, 14, 15))
+
+    found = _CHANGED.over(days, tuple(Decimal(h) for h in (4, 8, 4, 4)))
+
+    assert found[0] == 1
+    assert (found[1].base, found[2].base) == (Decimal("12.5"), Decimal(140))

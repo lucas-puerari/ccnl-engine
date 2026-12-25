@@ -1,9 +1,9 @@
 """What an unpaid absence deducts, and of how many a monthly pay is made.
 
 Days for a daily rule, hours for ``by_hourly`` and for an absence of less
-than a day: at the hourly quota when the rule says so, over the hours of the
-full-time schedule in the month under ``by_month_hours`` (Tessile SMI art. 45:
-"retribuzione mensile / ore lavorative del mese").
+than a day: at the hourly quota, but under ``by_month_hours`` over the hours of
+the full-time schedule in the month (Tessile SMI art. 45: "retribuzione mensile
+/ ore lavorative del mese").
 """
 
 from __future__ import annotations
@@ -74,17 +74,12 @@ def _hour_units(
         ``None`` for the hourly quota, or the input left out.
     """
     named = _named(terms, rules.daily_divisor_method)
-    if rules.daily_divisor_method is DailyDivisorMethod.BY_MONTH_HOURS:
-        day = rules.hours_of_day(
-            terms.full_time_weekly_hours, terms.full_time_week_days
-        )
-        if day is None:
-            return Unstated(
-                "Employment.full_time_weekly_hours",
-                f"{named} the hours of a full-time week of five days are not known",
-            )
-        return event.hours, day * month_working_days(event.event_date)
-    if rules.hours_at_hourly_quota:
+    if rules.daily_divisor_method is not DailyDivisorMethod.BY_MONTH_HOURS:
         return event.hours, None
-    field = "AbsenceEvent.working_days"
-    return Unstated(field, f"{named} {field} is not stated")
+    day = rules.hours_of_day(terms.full_time_weekly_hours, terms.full_time_week_days)
+    if day is None:
+        return Unstated(
+            "Employment.full_time_weekly_hours",
+            f"{named} the hours of a full-time week of five days are not known",
+        )
+    return event.hours, day * month_working_days(event.event_date)

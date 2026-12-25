@@ -328,13 +328,14 @@ def test_a_maternity_leave_across_the_change() -> None:
 
 @pytest.mark.parametrize(
     ("day", "expected"),
-    [(10, ("50.87", "13.27", "88.48")), (20, ("56.57", "14.76", "98.39"))],
+    [(10, ("50.87", "13.27", "71.46")), (20, ("56.57", "14.76", "79.47"))],
 )
 def test_the_hours_of_a_day_at_its_level(day: int, expected: tuple[str, ...]) -> None:
     """Level 4 to the 15th and level 3 from the 16th.
 
     Four hours of overtime at 115%, the 15% of eight night hours and eight
-    hours of absence, at 11.059524 or 12.298988 an hour.
+    hours of absence, at 11.059524 or 12.298988 an hour: the eight stop at the
+    day, 168 of them / 26 = 71.46 or 79.47.
     """
     found = [
         _of(_run(_PROMOTED, event), "0")[0]

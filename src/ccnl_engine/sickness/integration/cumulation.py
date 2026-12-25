@@ -10,6 +10,7 @@ from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.comporto.chain import ChainComporto
 from ccnl_engine.sickness.comporto.disability import DisabilityExtension
+from ccnl_engine.sickness.comporto.leave.models import LeavePastComporto
 from ccnl_engine.sickness.comporto.models import HospitalComportoRule
 from ccnl_engine.sickness.comporto.prolonged import ProlongedComporto
 from ccnl_engine.sickness.cumulation.doubling.models import ShortAbsenceDoubling
@@ -18,7 +19,6 @@ from ccnl_engine.sickness.cumulation.pay_count import PayCountRules
 from ccnl_engine.sickness.cumulation.vertical.models import VerticalLimits
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.integration.band.models import (
-    ContractShareComporto,
     SicknessSeniorityBand,
     SicknessTermBand,
 )
@@ -27,6 +27,7 @@ from ccnl_engine.sickness.integration.condition.models import (
     SeriousIllnessRule,
     ShortAbsenceReduction,
 )
+from ccnl_engine.sickness.integration.contract.models import ContractShareComporto
 from ccnl_engine.sickness.integration.proportion.models import ContractProportion
 
 __all__ = ["SicknessCumulation"]
@@ -59,9 +60,8 @@ class SicknessCumulation(BaseModel):
             the CCNL has one.
         hospital_comporto: Hospital stays left out of the comporto, if the
             CCNL says so.
-        no_hospital_clause: Source of the articles read, when the CCNL has no
-            clause on hospital stays: a day of a stay is then paid and counted
-            as any other (Comunicazione artigianato art. 69).
+        no_hospital_clause: The articles read, when no clause is on hospital
+            stays: such a day is as any other (Comunicazione art. 69).
         hospital_excluded_from_counts: Whether hospital days are excluded
             from both the rolling sick-pay count and the comporto count.
         convalescence_max_days: Days of the certified continuous
@@ -142,6 +142,8 @@ class SicknessCumulation(BaseModel):
             for the sick days within the comporto (Lavoro domestico art. 39
             c. 3: "nei limiti del periodo di conservazione del posto";
             Commercio, protocol of the operatori di vendita, art. 17).
+        leave_past_comporto: The leave that stops on the sick days past the
+            comporto, if any (Unimatica art. 68).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -182,6 +184,7 @@ class SicknessCumulation(BaseModel):
     exhausted_restart_stay_days: int | None = Field(default=None, ge=1)
     reduced_uncovered_only: bool = False
     extra_months_within_comporto: bool = False
+    leave_past_comporto: LeavePastComporto | None = None
 
     @property
     def scales_term(self) -> bool:
@@ -248,9 +251,7 @@ class SicknessCumulation(BaseModel):
     @model_validator(mode="after")
     def _no_clause_or_a_rule(self) -> Self:
         read = self.no_hospital_clause
-        if read is None:
-            return self
-        if read.location is None:
+        if read is not None and read.location is None:
             msg = "no_hospital_clause names the articles read"
             raise ValueError(msg)
         rules = (
@@ -260,7 +261,7 @@ class SicknessCumulation(BaseModel):
             self.hospital_restart_day,
             self.exhausted_restart_stay_days,
         )
-        if any(rules):
+        if read is not None and any(rules):
             msg = "no_hospital_clause goes with no rule on hospital stays"
             raise ValueError(msg)
         return self

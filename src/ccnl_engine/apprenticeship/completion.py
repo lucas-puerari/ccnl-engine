@@ -22,6 +22,7 @@ from ccnl_engine.errors import MissingRequiredFactError
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.inputs import FixedTerm
     from ccnl_engine.period.context.services import RunContext
@@ -119,14 +120,24 @@ def training_end(
             ),
         )
     end = _add_months(hired_on, track.training_months) - timedelta(days=1)
-    return end + timedelta(
-        days=sum(
-            days
-            for days in apprentice.suspension_days or ()
-            if track.suspension_extension_over_days is not None
-            and days > track.suspension_extension_over_days
-        )
-    )
+    return end + timedelta(days=_extension(track, apprentice.suspension_days or ()))
+
+
+def _extension(
+    track: ApprenticeshipPercentage | ApprenticeshipUnderClassification,
+    suspensions: tuple[int, ...],
+) -> int:
+    """Return the days the suspensions add to the training.
+
+    Returns:
+        The whole length of each one over the days of the track, when they reach
+        together its total; zero without the rule.
+    """
+    over = track.suspension_extension_over_days
+    if over is None:
+        return 0
+    counted = sum(days for days in suspensions if days > over)
+    return counted if counted >= (track.suspension_extension_total_days or 0) else 0
 
 
 def completed_contract(

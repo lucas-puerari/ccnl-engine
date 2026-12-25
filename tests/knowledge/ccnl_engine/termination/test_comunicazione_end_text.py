@@ -35,7 +35,7 @@ from tests.knowledge.ccnl_engine.termination.builders import (
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
 
-pytestmark = pytest.mark.census(CCNL_ID)
+pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 _Q = WorkerCategory.QUADRO

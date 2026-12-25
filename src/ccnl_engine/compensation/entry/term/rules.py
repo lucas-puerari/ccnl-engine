@@ -19,7 +19,6 @@ from dataclasses import replace
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.compensation.change.rules import MonthSegment
 from ccnl_engine.compensation.entry.service import months_later
 from ccnl_engine.compensation.ladder.rules import level_below, levels_for
@@ -35,7 +34,6 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.entry.term.models import FixedTermEntryPay
     from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.repository import KnowledgeRepository
 
 __all__ = ["on_term_level", "part_starts"]
 
@@ -108,7 +106,7 @@ def _agreed(
 
 
 def on_term_level(
-    request: PeriodCalculationRequest, repo: KnowledgeRepository
+    request: PeriodCalculationRequest, ccnl: CCNL
 ) -> PeriodCalculationRequest:
     """Return ``request`` at the level the fixed term is placed at.
 
@@ -120,7 +118,6 @@ def on_term_level(
     contract = request.contract_type
     if not isinstance(contract, FixedTerm) or not contract.entry_pay:
         return request
-    ccnl = resolve_ccnl(repo, request.ccnl_id)
     rule = _clause(ccnl)
     starts = part_starts(rule, *_agreed(rule, request, contract))
     ladder = levels_for(ccnl.levels, request.employer.subsector)

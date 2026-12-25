@@ -1359,7 +1359,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
     "verification_status": "unverified",
-    "source_hash": "ffb9bf2811b172513128e74ce1938f5e138bdc77260be2b5d765f84a13499dd3",
+    "source_hash": "a69fbf21ae209d8795448cf33459280ed38cd81ae40b72ed973b7b31a5775ba2",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1892,7 +1892,6 @@
         "transformation": "A day without pay takes off the whole monthly pay over 26, the indennità di comparto in it. C. 4 divides \"la corrispondente retribuzione mensile\" and does not say which notion of c. 2 an unpaid day takes; but the pay that corresponds to a whole month not worked is all of it, and where the parties meant less they said so: art. 83 names lett. c) for the strike alone. So the text is read as lett. d), as in Comparto Sanità art. 59; the other takes off 0.87 to 1.40 a day less in 2026. An hour is that pay over 156 (c. 3)."
       },
       "base_excluded": [],
-      "hours_at_hourly_quota": true,
       "reasons": [
         {
           "reason": "strike",
@@ -1925,7 +1924,40 @@
             "transformation": "An AbsenceEvent of reason strike divides the pay of art. 74 c. 2 lett. c) (p. 95), which leaves the indennità di comparto to lett. d). The article is on strikes shorter than a day; a strike of a day takes the same pay over 26, our reading."
           }
         }
-      ]
+      ],
+      "hours": {
+        "method": "up_to_day",
+        "each_hour_reasons": [
+          "strike"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-locali-2019-2021",
+              "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "95, 103",
+            "section": "Art. 74 c. 3 (retribuzione oraria); art. 83 c. 1",
+            "quote": "La retribuzione oraria si ottiene dividendo la corrispondente retribuzione mensile per 156."
+          },
+          "transformation": "An hour without pay is the monthly pay over 156. No clause stops the hours of a date at the day (art. 74 c. 4, over 26): that they do is our reading, the one more favourable to the worker. Level ISTRUTTORI, 2,051.69 a month, March 2026: 13.15 for one hour, 39.46 for three, 78.91 for a day of 7 hours and 12 minutes, the 1/26; 94.69 with each hour whatever the day costs, the other reading. A strike shorter than the day has its own clause, art. 83 c. 1 (p. 103): 'la trattenuta per ogni ora', so each hour of it has its price and the day is no limit. A strike of the whole day is stated in working days. Seven hours of strike are 90.62.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T02:49:00Z",
+            "effective_from": "2022-11-16",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T02:49:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-funzioni-locali-aran-absence-hour"
+          }
+        }
+      }
     },
     "leave_rules": {
       "default_annual_days": "28",
@@ -2719,6 +2751,28 @@
         ],
         "findings": [
           "Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-funzioni-locali-aran-absence-hour",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the hours of an unpaid absence on one date stop at the day, and the hours of a strike: the articles on the hour, the day and the strike shorter than the day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+            "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+          }
+        ],
+        "findings": [
+          "The hours of one date had no limit: 7 hours and 12 minutes took off 94.69 where the day is 78.91. They stop at the day, our reading.",
+          "The strike shorter than the day keeps the price of each hour, as its clause says."
         ]
       }
     ],

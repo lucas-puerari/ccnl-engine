@@ -331,7 +331,8 @@
       "calculation": "src/ccnl_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/test_autoscuole_funds.py::test_unpaid_funds_owe_their_elements"
+        "tests/mutation/ccnl_engine/fund/test_autoscuole_funds.py::test_unpaid_funds_owe_their_elements",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_element_of_the_ente_stays_apart"
       ],
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
     },
@@ -487,7 +488,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/test_autoscuole_funds.py::test_unpaid_funds_owe_their_elements",
-        "tests/mutation/ccnl_engine/fund/test_autoscuole_funds.py::test_only_the_fondo_est_element_is_due_on_the_fourteenth"
+        "tests/mutation/ccnl_engine/fund/test_autoscuole_funds.py::test_only_the_fondo_est_element_is_due_on_the_fourteenth",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[autoscuole-unasca-fondo_est-2-20.27]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[autoscuole-unasca-fondo_est-16.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[autoscuole-unasca-fondo_est-4.00-12.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_three_waiting_days_of_illness_hold_it[autoscuole-unasca-fondo_est-204.30]"
       ],
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
     },
@@ -1519,6 +1524,25 @@
         "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ratei_text.py::test_the_ratei_of_inail_not_stated"
       ],
       "remediation": "Recheck art. 23 D c. 5 (p. 25) on a renewal. The caller states the daily pay of the 13th and 14th in the INAIL base."
+    },
+    {
+      "id": "workplace_injury_waiting_days_vertical",
+      "institute": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "autoscuole-unasca-ccnl-2023",
+        "section": "Art. 23 D"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine/absence/insured/injury_pay.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[autoscuole-unasca-probation-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[autoscuole-unasca-probation-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[autoscuole-unasca-probation-wednesday]"
+      ],
+      "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     }
   ]
 }

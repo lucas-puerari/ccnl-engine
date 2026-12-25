@@ -33,6 +33,7 @@ from ccnl_engine.balance.obligation.models import (
 )
 from ccnl_engine.employment.fact.inputs import WeeklyHours
 from ccnl_engine.event.facade import AbsenceEvent, BonusEvent, OvertimeEvent
+from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.period.inputs import PeriodFacts, PeriodInput
 from ccnl_engine.period.services import bundled_policies, bundled_repository
@@ -166,10 +167,10 @@ def test_adjustment_posts_the_second_ulteriore_installment() -> None:
 def _absence_year() -> CompetenceYearResult:
     """C3 at 33 of 40 hours; 144 absence hours on the tredicesima.
 
-    The final income of 19,639.09 EUR removes the ulteriore detrazione: the
-    conguaglio opens a plan.  The adjustment run pays 600.00 of overtime
-    and takes the income back above 20,000 EUR, so the deduction is due
-    again.
+    The final income of 19,829.55 EUR removes the ulteriore detrazione and gives
+    a somma esente of 951.82 in its place, so the conguaglio puts nothing off.
+    The adjustment run pays 600.00 of overtime and takes the income back above
+    20,000 EUR: the deduction is due again and the somma is not.
 
     Returns:
         The year result.
@@ -191,10 +192,11 @@ def _absence_year() -> CompetenceYearResult:
     )
 
 
-def test_adjustment_restoring_the_deduction_closes_the_plan() -> None:
-    """Nothing is left to recover: the cumulative balance settles the year."""
-    opened = _plan_of(_absence_year().period_results[-1], ULTERIORE_RECOVERY)
-    assert opened is not None
+def test_adjustment_restoring_the_deduction_recovers_the_somma() -> None:
+    """951.82 of somma less 1,000.00 of deduction: nothing is put off."""
+    conguaglio = _absence_year().period_results[-1].closing_state.cash
+    assert conguaglio.obligations.recoveries == ()
+    assert conguaglio.somma_esente.net == Decimal("951.82")
     employment = year_plan(
         2026,
         _CCNL,
@@ -212,6 +214,58 @@ def test_adjustment_restoring_the_deduction_closes_the_plan() -> None:
             opening_state=_absence_year().period_results[-1].closing_state,
         )
     )
+    ytd = result.closing_state.cash
+    assert ytd.obligations.recoveries == ()
+    assert ytd.ulteriore_detrazione.net == Decimal(1000)
+    assert ytd.somma_esente.net == _ZERO
+    assert ytd.tax.irpef == net_irpef(ytd.earnings.taxable)
+
+
+def test_adjustment_restoring_the_deduction_closes_the_plan() -> None:
+    """A rent stated and then corrected: the deduction is due again, no plan left.
+
+    33 hours, 41,458.73 of reddito complessivo with 20,000 EUR of rent stated in
+    December: 999.98 not due.  Without the rent the balance settles the year.
+    """
+    plan = year_plan(
+        2026,
+        _CCNL,
+        "C3",
+        weekly_hours=WeeklyHours(Decimal(33)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+    year = calculate_competence_year(
+        plan, repo=bundled_repository(), resolver=bundled_policies()
+    )
+    alone = CurrentYearTaxFacts.employment_only(2026, date(2026, 12, 1))
+
+    def december(
+        run: PayrollRun,
+        facts: PeriodFacts,
+        opening: PeriodState,
+        income: CurrentYearTaxFacts,
+    ) -> PeriodResult:
+        return PayrollEngine().calculate_period(
+            PeriodInput(
+                run=run,
+                payment_date=date(2026, 12, 30),
+                employment=plan.employment,
+                employer=EMPLOYER_50,
+                facts=facts,
+                opening_state=opening,
+                current_year=income,
+            )
+        )
+
+    thirteenth = december(
+        PayrollRun.thirteenth(2026, 12),
+        PeriodFacts(),
+        year.period_results[-2].closing_state,
+        replace(alone, other_income=Decimal(20000)),
+    )
+    result = december(_ADJUSTMENT, _ADJUSTMENT_FACTS, thirteenth.closing_state, alone)
+
+    assert _plan_of(thirteenth, ULTERIORE_RECOVERY) is not None
     assert _plan_of(result, ULTERIORE_RECOVERY) is None
     ytd = result.closing_state.cash
     assert ytd.tax.irpef == net_irpef(ytd.earnings.taxable)
@@ -222,8 +276,8 @@ def test_adjustment_restoring_the_deduction_closes_the_plan() -> None:
 def _with_plan(year: CompetenceYearResult, plan: RecoveryPlan) -> PeriodState:
     """Return the year-end state with a 2026 plan the conguaglio opened.
 
-    The account records 300 EUR paid and the first installment recovered,
-    so the recovery stays within what was recognized.
+    The account records the amount of the plan paid and the first installment
+    recovered, so the residual is the excess still paid.
 
     Returns:
         The state to open the adjustment run with.
@@ -234,7 +288,7 @@ def _with_plan(year: CompetenceYearResult, plan: RecoveryPlan) -> PeriodState:
     account = getattr(ytd, name)
     account = replace(
         account,
-        recognized=account.recognized + Decimal(300),
+        recognized=account.recognized + plan.original_amount,
         recovered=account.recovered + plan.installment_amount,
     )
     obligations = EmploymentObligations(

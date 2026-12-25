@@ -108,7 +108,8 @@ class Apprentice:
         suspension_days: Length of each continuous sickness, injury or other
             qualifying suspension. An empty tuple explicitly states none;
             ``None`` means unknown. A CCNL with a threshold extends the end
-            by the whole length of each event above that threshold.
+            by the whole length of each event above that threshold; it may ask
+            that they reach a total (Acconciatura: 60 days).
         hours: Hours of the month by kind, for a first- or third-level
             apprentice; on an extra-month run, the hours of the period the
             ratei accrue over.  ``None`` when not stated.

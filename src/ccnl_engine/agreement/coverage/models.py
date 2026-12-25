@@ -194,6 +194,8 @@ class CCNLWorkRules(BaseModel):
     ``presence_work`` the work asked for in a night of presence (art. 11 c. 2);
     ``piecework`` the profit guaranteed to a worker paid by piecework;
     ``crew_cover`` the pay of an absent member shared by the crew;
+    ``regular_shift_premiums`` the clause that puts the average premiums of the
+    regular shifts in the normal pay (Unimatica arts. 114 and 115);
     ``higher_duties`` the difference owed for the duties of a higher level.
     """
 
@@ -256,6 +258,7 @@ class CCNLWorkRules(BaseModel):
     presence_work: PresenceWork | None = None
     piecework: PieceworkRules | None = None
     crew_cover: CrewCover | None = None
+    regular_shift_premiums: RuleProvenance | None = None
     higher_duties: HigherDutiesPay | None = None
 
 

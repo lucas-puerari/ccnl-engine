@@ -39,7 +39,7 @@ from tests.knowledge.ccnl_engine.comunicazione_cases import (
 )
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
-pytestmark = pytest.mark.census(CCNL_ID)
+pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 _Q = WorkerCategory.QUADRO

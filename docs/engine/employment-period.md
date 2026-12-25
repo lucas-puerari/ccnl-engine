@@ -165,6 +165,18 @@ employment dates and never from the runs already closed:
 - the days of a sickness past the months the post is kept for accrue no extra
   month where the CCNL says so (`SicknessCumulation.extra_months_within_comporto`;
   Commercio, operatori di vendita, protocol art. 17);
+- past the comporto a CCNL can stop a part of the leave too
+  (`SicknessCumulation.leave_past_comporto`; Informatica Unimatica, art. 58): the
+  ferie of the categories it names go on at the four weeks of the law alone, 20
+  days a year on a five-day week, and in the days a certified disability adds the
+  permits stop as well;
+- where the normal pay holds the premiums of the regular shifts
+  (`WorkRules.regular_shift_premiums`; Informatica Unimatica, arts. 114 and 115),
+  the caller states their monthly average in `PeriodFacts.shift_premium_average`:
+  it is in the tredicesima and its ratei, in the sickness, injury and maternity and
+  the TFR of those days, in the notice, in a holiday on a Sunday and in the leave
+  left at the end. Unstated for a worker on shifts, a run that pays one of these
+  reports a `missing_fact` blocker `shift_premium_average_unknown`;
 - when the employment ends before an extra month's payment month, the ratei
   accrued up to the termination are paid on the last regular run as
   `extra_month_earning` items (ordinary IRPEF, INPS and TFR base). A

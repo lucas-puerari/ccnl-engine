@@ -34,7 +34,7 @@ from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, yea
 from tests.knowledge.ccnl_engine.comunicazione_cases import CCNL_ID, artisan, issues
 from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
 
-pytestmark = pytest.mark.census(CCNL_ID)
+pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 
 _RUN = "_2026-03-regular"
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO

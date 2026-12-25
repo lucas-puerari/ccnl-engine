@@ -87,6 +87,13 @@ class AccrualFacts:
             for :attr:`service`.
         paid_no_parental: The same days, those of a parental leave taken off
             too; ``None`` for :attr:`service`.
+        ferie_service: The days served that mature the ferie above the four
+            weeks of the law, in a month with sick days past the comporto that
+            mature those alone; ``None`` for :attr:`service`.
+        permit_service: The days served that mature the permits, in a month with
+            sick days that do not, by its month rule; ``None`` for
+            :attr:`service`.
+        week_days: Working days of the full-time week.
         hours_ratio: Part-time ratio of the month the days accrued keep,
             ``None`` under a CCNL that does not pay them at it.
     """
@@ -115,6 +122,9 @@ class AccrualFacts:
     parental_share: Decimal = Decimal(0)
     paid: MonthService | None = None
     paid_no_parental: MonthService | None = None
+    ferie_service: MonthService | None = None
+    permit_service: MonthService | None = None
+    week_days: int = 5
     hours_ratio: Decimal | None = None
 
     @property

@@ -127,6 +127,17 @@
       "quote": "pari al sessanta per cento della normale"
     },
     {
+      "id": "work_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 170 comma 3",
+      "requirement_ids": [
+        "work_injury_waiting_days_vertical"
+      ],
+      "text": 0,
+      "page": 149,
+      "quote": "pari al sessanta per cento della normale"
+    },
+    {
       "id": "health_funds",
       "variant": "historical_quas_quadro",
       "clause": "Art. 144",

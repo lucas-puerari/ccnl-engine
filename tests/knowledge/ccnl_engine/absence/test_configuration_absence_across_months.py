@@ -116,21 +116,18 @@ def test_the_deduction_leaves_the_rest_of_the_month_in_the_inps_base() -> None:
         assert bases == {_D(755)}
 
 
-def test_a_month_with_unpaid_days_leaves_the_inps_minimum_open() -> None:
-    """The daily minimum of 58.13 (INPS circ. 6/2026) over 26 days is 1,511.38.
+def test_the_pay_of_each_month_is_above_the_inps_minimum_of_its_days() -> None:
+    """The base of 755 is above every possible minimum of the days paid.
 
-    A base of 755 is below it; how many days or weeks of the month carry
-    the minimum once 15 days are unpaid (11 paid days, or the weeks they
-    touch: up to 3 x 6 = 18 days in March, 1,046.34) the engine does not
-    fix, so the contributions are undetermined: a blocker on the worker
-    contribution, in both months.
+    Beside two whole weeks, twelve days, each month has three days of a week:
+    Thursday 12 to Saturday 14 February, two or three; Monday 16 to Wednesday
+    18 March, three or four.  At most 12 days are left in February and 11 in
+    March: 12 x 58.13 = 697.56 and 639.43 (INPS circ. 6/2026).
     """
     for run_id in ("2026-02-regular", "2026-03-regular"):
         result = _run(run_id)
-        assert not result.is_payable
-        assert ("inps_minimum_base_undetermined", "inps_employee") in {
-            (i.code, i.capability) for i in result.issues if i.blocks
-        }
+        assert result.is_payable
+        assert not [i for i in result.issues if i.code.startswith("inps_minimum")]
 
 
 def test_the_months_around_the_leave_pay_in_full() -> None:

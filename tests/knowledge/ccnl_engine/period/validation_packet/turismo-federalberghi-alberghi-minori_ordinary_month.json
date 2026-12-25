@@ -1,0 +1,217 @@
+{
+  "_description": "turismo-federalberghi-alberghi-minori level 5, 2026: Ordinary month, full time, on the pay table and the INPS row of an independent payroll program, synthetic data.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/turismo-federalberghi-alberghi-minori/5-2026-03-own-table",
+    "kind": "provider_output",
+    "sha256": "424fceca50dd9f688dd4e12d7a804ef1776fb2619e49153e97d78e287a1bb8d5"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 103 (CNEL H052, Aziende alberghiere, campeggi e villaggi turistici minori), level 5, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-25",
+    "independence": "Independent software with its own pay table, INPS row and tax tables, not derived from ccnl-engine: no amount was typed. Its table of the small hotels stops at 1 October 2015; its divisors, 26 and 172, and its 14 payments a year are its own. Its 1430.65 is the row of level 5, October 2015, of the table of the hotels with one and two stars in the renewal of 18 January 2014 (p. 18). INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "turismo-federalberghi-alberghi-minori",
+    "level_code": "5",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "provincial_pay_element": false,
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1551.24",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1430.65, its own table of 1 October 2015, equal to the column of October 2015 of the table of the hotels with one and two stars (renewal of 18 January 2014, art. 152 c. 2, p. 18). The 120.59 more are the later increases of the signed tables: 16.42 to 1447.07 from 1 April 2016 (same table), 66.66 to 1513.73 from 1 July 2024 and 37.51 to 1551.24 from 1 June 2025 (art. 152 c. 2, agreement of 5 July 2024, p. 43)."
+    },
+    {
+      "output": "gross",
+      "value": "1574.55",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1430.65, one daily line 55.025 x 26, none of it entered by us. The 143.90 more are the 120.59 of the increases since October 2015 and the two elements of an employer that pays no fund, which the program does not hold: 9.31 for the bilateral body (EBNT, art. 23 c. 3, p. 13, 0.60% of 1551.24) and 14.00 for the health fund (FAST, art. 163 c. 10, p. 48)."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "153.67",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 142.19 = 1511 x 9.41%, engine 153.67 = 1575 x 9.75667%. The program raises the base from 1430.65 to 1511, the minimum of 26 days at 58.13 (INPS circ. 6/2026); the pay in force is above it. On the base: 64 x 9.41% = 6.02. On the rate: 1575 x 0.34667% = 5.46, later than the 2019 row of the program, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015): FIS, art. 29 c. 8, 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1); CIGS above fifteen employees, art. 23 c. 1-bis, 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "474.28",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 444.39 = 1511 x 29.41%, engine 474.28 = 1575 x 30.11333%. The program raises the base from 1430.65 to 1511, the minimum of 26 days at 58.13 (INPS circ. 6/2026); the pay in force is above it. On the base: 64 x 29.41% = 18.82. On the rate: 1575 x 0.70333% = 11.08, later than the 2019 row of the program, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015): FIS, art. 29 c. 8, 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1); CIGS above fifteen employees, art. 23 c. 1-bis, 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'. 0.01 is rounding. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "71.46",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 57.51, worked out on its own pay with its own scale, against 71.46 (66.25 of IRPEF + 5.21 of substitute tax). Four causes. (1) -0.82: the program counts in the income of the year the pay less 9.41% of 1430.65, not the 142.19 it withholds on the INPS minimum, so its work deduction is lower. (2) +11.42: 39.73 more of ordinary pay, 16.42 of the increase of April 2016 and the 9.31 and 14.00 of the two elements, less the INPS at 9.41% on the base of 1575. (3) -1.86: the 5.46 of INPS at the rates in force from 2022. (4) +5.21: the 104.17 of the renewal of 5 July 2024 (1551.24 less 1447.07) pays 5% and is out of the IRPEF base and of the income of the year (L. 199/2025 art. 1 c. 7), due with 30,000 of employment income in 2025."
+    },
+    {
+      "output": "net",
+      "value": "1412.62",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1303.53 = 1430.65 - 142.19 - 57.51 + 72.58, engine 1412.62 = 1574.55 - 153.67 - 71.46 + 63.20. The 109.09 more is 143.90 of gross less 11.48 of contributions, 13.95 of tax and 9.38 in the last term, the somma esente of art. 1 c. 4 L. 207/2024, 4.8% on both sides: 10.73 because the program pays a twelfth of the year on 14 payments and the engine the month, as AdE circ. 4/E of 16 May 2025, pp. 14-15 ('riconosce la somma spettante applicando tale percentuale al reddito effettivamente corrisposto mensilmente'), less 1.35 on the higher taxable pay of the month."
+    },
+    {
+      "output": "tfr",
+      "value": "108.75",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 98.42 = 1430.65 / 13.5 - 0.5% x 1511, engine 108.75 = 1574.55 / 13.5 - 0.5% x 1575. The 10.33 more is 143.90 / 13.5 = 10.66 less 0.5% x 64 = 0.32. 0.01 is rounding."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2157.58",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 1973.46 = gross 1430.65 + INPS 444.39 + TFR 98.42: the sum is ours, of three totals of the program, none of them typed. Engine 2157.58. The 184.12 is 143.90 of gross + 29.89 of INPS + 10.33 of TFR."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-25",
+    "owner": "maintainer",
+    "review_by": "2027-06-25"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "1430.65",
+      "gross": "1430.65",
+      "employee_contributions": "142.19",
+      "employer_contributions": "444.39",
+      "tax": "57.51",
+      "net": "1303.53",
+      "tfr": "98.42",
+      "employer_cost": "1973.46"
+    },
+    "pending": [],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no fund elements, INAIL or pension fund in the provider payslip"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-25",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Each difference is explained to the cent by the increases from April 2016 to June 2025, the two fund elements, the INPS minimum of 2026, the rates of D.Lgs. 148/2015 and the 5% of L. 199/2025",
+    "artifact_sha256": "424fceca50dd9f688dd4e12d7a804ef1776fb2619e49153e97d78e287a1bb8d5",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "limits": [
+    {
+      "limit": "pay since October 2015: the table of the program stops there, so the increases of April 2016, July 2024 and June 2025 are proved by the signed tables alone",
+      "text_evidence": "level 5: 1.447,07 in the renewal of 18 January 2014, art. 152 c. 2, PDF p. 18; 1.513,73 and 1.551,24 in the agreement of 5 July 2024, art. 152 c. 2, PDF p. 43"
+    },
+    {
+      "limit": "levels other than 5, not run",
+      "text_evidence": "ten levels in the same two tables, PDF p. 18 and p. 43, read by a second model on the page images"
+    },
+    {
+      "limit": "cook, waiter and barman of level 5: the reduced pay is not theirs, so they take the file of the other hotels",
+      "text_evidence": "agreement of 5 July 2024, art. 152 c. 2, PDF p. 43"
+    },
+    {
+      "limit": "seniority increments: the worker of the case has none",
+      "text_evidence": "six, one every three years, with the amounts by level: art. 158 of the CCNL of 20 February 2010, PDF pp. 140-141"
+    },
+    {
+      "limit": "overtime, holidays, absences, sickness, extra months and the end of the employment, not run",
+      "text_evidence": "the clauses of the census, each with a test on amounts worked out by hand; no other program computed them"
+    },
+    {
+      "limit": "INAIL premium: neither side computes it",
+      "text_evidence": "none: the rate is a fact of the employer's INAIL position, and the engine asks for it"
+    },
+    {
+      "limit": "employer cost as a total of the program: the 1,973.46 is our sum of its gross, INPS and TFR",
+      "text_evidence": "what the sum leaves out: nothing in this case, since the employer pays no fund and no INAIL is on either side"
+    },
+    {
+      "limit": "a part-timer hired or leaving inside the month, below the INPS minimum: the amounts are shown and not released for payment, since the hours of the minimum have two counts. Levels 6 and 7, and 6s when the employer pays the two funds",
+      "text_evidence": "INPS circ. 6/2026 par. 1 and D.Lgs. 81/2015 art. 11 c. 1: neither says how the hours of a part month are counted"
+    },
+    {
+      "limit": "a sickness of up to three days, below the INPS minimum: the amounts are shown and not released for payment, since nobody pays some of those days. Levels 6s, 6 and 7, and 5 when the employer pays the two funds",
+      "text_evidence": "INPS circ. 6/2026 par. 1 and D.L. 463/1983 art. 7 c. 1: neither says how a day of sickness paid by nobody is counted"
+    }
+  ]
+}

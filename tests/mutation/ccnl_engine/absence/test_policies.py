@@ -9,13 +9,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine.absence.decision.rules import absence_decision
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.paid import AbsenceReason
-from ccnl_engine.absence.policies import absence_decision, resolve_absence
+from ccnl_engine.absence.policies import resolve_absence
 from ccnl_engine.absence.tfr.rules import tfr_beside_deduction
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
+from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.event.facade import AbsenceEvent
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
@@ -29,18 +30,11 @@ _DAY = date(2026, 3, 16)
 _CHAIN = MonthlyPayChain(base=Decimal("1680.00"), seniority=Decimal(0), allowances=())
 
 
-def _with_method(
-    method: DailyDivisorMethod, *, hours_at_hourly_quota: bool = False
-) -> CCNL:
+def _with_method(method: DailyDivisorMethod) -> CCNL:
     rules = _COMMERCIO.work_rules
     assert rules is not None
     assert rules.absence_rules is not None
-    absence = rules.absence_rules.model_copy(
-        update={
-            "daily_divisor_method": method,
-            "hours_at_hourly_quota": hours_at_hourly_quota,
-        }
-    )
+    absence = rules.absence_rules.model_copy(update={"daily_divisor_method": method})
     work = rules.model_copy(update={"absence_rules": absence})
     return _COMMERCIO.model_copy(update={"work_rules": work})
 
@@ -66,20 +60,13 @@ def test_an_hourly_rule_deducts_the_hours() -> None:
     assert quota.divisor == Decimal(168)
 
 
-def test_a_daily_rule_needs_the_working_days() -> None:
-    """by_26 without working_days: the caller states the rate."""
-    with pytest.raises(InvalidInputError, match="working_days is not stated") as error:
-        resolve_absence(_absence(), _terms(_with_method(DailyDivisorMethod.BY_26)))
-
-    assert error.value.field == "AbsenceEvent.working_days"
-
-
 @pytest.mark.parametrize("part_time", [False, True])
-def test_a_daily_rule_may_deduct_hours_at_the_hourly_quota(part_time: bool) -> None:
-    """by_26 deducting hours at the hourly quota: 4 h x 1680 / 168."""
-    ccnl = _with_method(DailyDivisorMethod.BY_26, hours_at_hourly_quota=True)
+def test_a_daily_rule_deducts_hours_at_the_hourly_quota(part_time: bool) -> None:
+    """by_26 without working_days: 4 h x 1680 / 168."""
+    ccnl = _with_method(DailyDivisorMethod.BY_26)
 
-    quota = resolve_absence(_absence(), _terms(ccnl, part_time=part_time))
+    terms = _terms(ccnl, part_time=part_time, month_chain=_CHAIN)
+    quota = resolve_absence(_absence(), terms)
 
     assert (quota.amount, quota.divisor, quota.units) == (
         Decimal("40.00"),
@@ -91,7 +78,7 @@ def test_a_daily_rule_may_deduct_hours_at_the_hourly_quota(part_time: bool) -> N
 
 def test_the_hourly_quota_leaves_stated_days_at_the_daily_quota() -> None:
     """Stated working days keep the 26th: 1 day x 1680 / 26."""
-    ccnl = _with_method(DailyDivisorMethod.BY_26, hours_at_hourly_quota=True)
+    ccnl = _with_method(DailyDivisorMethod.BY_26)
 
     quota = resolve_absence(_absence(working_days=1), _terms(ccnl))
 

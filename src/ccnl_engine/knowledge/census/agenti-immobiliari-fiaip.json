@@ -444,11 +444,11 @@
       "discriminant": "no_qsc",
       "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.health_funds",
       "calculation": "equalisation_element",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/health/test_services_agenti_immobiliari.py::test_unpaid_qsc_owes_the_worker_two_point_four_percent"
       ],
-      "remediation": "Rivalutare il test al prossimo rinnovo."
+      "remediation": "OPEN: art. 11 d says that the 2.40% 'incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti e il TFR'. It is a sum apart: the hour, the sickness, the notice and the leave left do not hold it. The element in the pay is measured on the minimo; this one is on the whole retribuzione mensile di fatto, which the pay chain does not know yet."
     },
     {
       "id": "flexible_hours_part_time_15_percent",

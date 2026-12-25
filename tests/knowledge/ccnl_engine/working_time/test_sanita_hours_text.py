@@ -161,13 +161,23 @@ def test_a_strike_of_a_day() -> None:
         ("36", 5, None, "441.96"),
         ("2", None, None, "29.46"),
         ("72", 10, "disciplinary_suspension", "883.93"),
+        ("7.2", None, None, "88.39"),
     ],
-    ids=["a-day", "a-week", "two-hours", "a-suspension-of-ten-days"],
+    ids=[
+        "a-day",
+        "a-week",
+        "two-hours",
+        "a-suspension-of-ten-days",
+        "a-day-in-hours",
+    ],
 )
 def test_an_unpaid_absence_takes_off_the_whole_pay(
     hours: str, days: int | None, reason: str | None, withheld: str
 ) -> None:
-    """Art. 59 cc. 2-4: 2,298.21 of lett. c), over 26 a day and 156 an hour."""
+    """Art. 59 cc. 2-4: 2,298.21 of lett. c), over 26 a day and 156 an hour.
+
+    The hours of a date stop at the day, our reading.
+    """
     absence = AbsenceEvent(
         _DAY,
         Decimal(hours),
@@ -181,13 +191,16 @@ def test_an_unpaid_absence_takes_off_the_whole_pay(
     assert paid(run(3, absence), "_evt0") == Decimal(withheld)
 
 
-def test_a_strike_of_two_hours() -> None:
-    """2,076.58 / 156 is 13.3114 an hour, without the rateo of the overtime."""
+@pytest.mark.parametrize(
+    ("hours", "withheld"), [(2, "26.62"), (7, "93.18")], ids=["two", "seven"]
+)
+def test_a_strike_of_some_hours(hours: int, withheld: str) -> None:
+    """2,076.58 / 156 is 13.3114 for each hour, without the rateo of the overtime."""
     strike = AbsenceEvent(
-        _DAY, Decimal(2), no_pay_due=True, suspends_accrual=False, reason="strike"
+        _DAY, Decimal(hours), no_pay_due=True, suspends_accrual=False, reason="strike"
     )
 
-    assert paid(run(3, strike), "_evt0") == Decimal("26.62")
+    assert paid(run(3, strike), "_evt0") == Decimal(withheld)
 
 
 @pytest.mark.parametrize(

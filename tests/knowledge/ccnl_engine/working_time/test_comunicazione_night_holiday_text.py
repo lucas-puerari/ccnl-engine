@@ -19,13 +19,13 @@ import pytest
 
 from ccnl_engine.events import HolidayWorkEvent, HolidayWorkKind, NightShiftEvent
 from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.comunicazione_cases import CCNL_ID, artisan
+from tests.knowledge.ccnl_engine.comunicazione_cases import artisan
 from tests.knowledge.ccnl_engine.employment.builders import amounts
 
 if TYPE_CHECKING:
     from ccnl_engine.events import WorkEvent
 
-pytestmark = pytest.mark.census(CCNL_ID)
+pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 
 _K = HolidayWorkKind
 _EIGHT = Decimal(8)

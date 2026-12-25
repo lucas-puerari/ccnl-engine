@@ -5319,7 +5319,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "90938c8776f78e17bc72d00d9d8e78b94388a22ddb426fc3b7a3528aaa31ecba",
+    "source_hash": "0ee7ff21f40d610a7354d4ce8789db1ca772e7b79b0b907929a6f0dc8c9559ce",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6475,7 +6475,36 @@
         },
         "transformation": "A late arrival, an absence of hours: art. 220 (PDF p. 62), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 194, the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 193, as art. 219 deducts 'tante quote giornaliere della retribuzione di fatto'. Each day of absence deducts 1/26 in a month of 27 working days too: art. 193 (PDF p. 58) sets the quota 'in tutti i casi', with 'l’equivalenza di trattamento sia per le trattenute sia per il pagamento delle giornate lavorative' (Chiarimento a verbale). Art. 219 c. 3 (PDF p. 62) deducts 'tante quote giornaliere della retribuzione di fatto di cui all’art. 191 quante sono le giornate di assenza' for the unjustified absences: that it holds for the others is our reading. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.). The other reading deducts 26/26 for 26 days of absence out of 27 and pays nothing for the day worked."
       },
-      "hours_at_hourly_quota": true,
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+              "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+              "kind": "associazione",
+              "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "published_on": "2025-09-29",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+            },
+            "page": "62, 58",
+            "section": "Art. 220; art. 194 - Quota oraria",
+            "quote": "sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo"
+          },
+          "transformation": "A late arrival is an absence of hours, 'spettanze corrispondenti al ritardo': the hour of art. 194 (p. 58), 1/168 for the 40-hour week. That every other unpaid absence of some hours takes it is our reading. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker. Level IV, 1,823.00 a month, April 2026: 10.85 for one hour, 32.55 for three, 70.12 for 8, the 1/26; 86.81 with each hour whatever the day costs, the other reading.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:55:00Z",
+            "effective_from": "2023-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-dmo-federdistribuzione-absence-hour"
+          }
+        }
+      },
       "quota_per_absent_day": true
     },
     "leave_rules": {
@@ -10685,6 +10714,28 @@
           "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
           "A second reading it gives: 'suddetta data' may be the 30 June of the pay instead of the 1 July of the payment, and the twelve months are July to June on both.",
           "Difference on the count, outside the months checked: from this page alone ('mesi interi di servizio prestato') it leaves March out and gives 3/12 to the worker hired on 17 March 2026; the file counts March, 4/12, on the rule of the fractions of 15 days (p. 56), which it was not shown."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dmo-federdistribuzione-absence-hour",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What an unpaid absence of some hours deducts, read on the page of the signed text: the price of the hour, and whether a clause stops the hours of a date at the day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "An absence of eight hours of one date without AbsenceEvent.working_days stops at the 1/26: 70.12 at level IV in April 2026, not 86.81.",
+          "Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule."
         ]
       },
       {
