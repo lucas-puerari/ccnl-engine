@@ -1,1 +1,1 @@
-"""The sub-sector a run is priced as when the employer states none."""
+"""The ``employment.fact.section`` domain (package marker, no code)."""

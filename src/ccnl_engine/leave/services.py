@@ -90,7 +90,9 @@ def leave_terms(ctx: RunContext) -> LeaveTerms:
     request = ctx.request
     spec = service_percentage(ctx.contract.ccnl, request.roles, request.level_code)
     apart = frozenset() if spec is None else frozenset({LeaveBucket.GIORNATE_PERMESSO})
-    return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version, ratio, apart)
+    rules = leave_rules(ctx)
+    held = None if rules is None else rules.for_roles(request.roles)
+    return LeaveTerms(held, bands.ruleset, bands.version, ratio, apart)
 
 
 def _monthly_pay(ctx: RunContext, chain: MonthlyPayChain) -> Decimal:

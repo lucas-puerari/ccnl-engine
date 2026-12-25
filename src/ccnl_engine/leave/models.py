@@ -3,7 +3,8 @@
 The ferie days of a year (:class:`LeaveRules`) are read by every CCNL file.
 A CCNL read for the accrual also states how the days accrue by month
 (:class:`FerieAccrual`), the hours of each permit bucket (:class:`PermitRules`)
-and the basis of the indemnity at the end (:class:`LeaveTermination`).
+and the basis of the indemnity at the end
+(:class:`~ccnl_engine.leave.settlement.basis.models.LeaveTermination`).
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from ccnl_engine.leave.deadline.models import PermitDeadline  # noqa: TC001
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits  # noqa: TC001
 from ccnl_engine.leave.hours.models import PeriodHours  # noqa: TC001
 from ccnl_engine.leave.permit.models import PermitRules  # noqa: TC001
+from ccnl_engine.leave.settlement.basis.models import LeaveTermination  # noqa: TC001
 from ccnl_engine.leave.types import LeaveBucket, MonthCredit
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
@@ -27,7 +29,6 @@ __all__ = [
     "FerieAccrual",
     "LeaveEntitlementTier",
     "LeaveRules",
-    "LeaveTermination",
     "RotaLeave",
     "WeekDaysLeave",
     "WeekDaysPermit",
@@ -91,38 +92,6 @@ class FerieAccrual(BaseModel):
     settlement_step: Decimal | None = Field(default=None, gt=_ZERO)
     operaio_service_share: Decimal | None = Field(default=None, ge=_ZERO, lt=_ONE)
     provenance: RuleProvenance | None = None
-
-
-class LeaveTermination(BaseModel):
-    """Basis of the indemnity for the leave left at the end of the employment.
-
-    Attributes:
-        ferie_divisor: Divisor of the monthly pay that gives the indemnity
-            of one day of ferie (Commercio Art. 159: twenty-six); ``None``
-            when the text read gives none: the ferie left are not paid.
-        permits_hourly: Whether the hours of the permit buckets left are
-            paid at the hourly quota of the monthly pay (the monthly pay
-            over the hourly divisor of the CCNL).  ``False`` when the text
-            read gives no basis for them: they are not paid.
-        ferie_in_tfr: Whether the indemnity of the ferie enters the TFR base
-            by the CCNL (Commercio art. 253 leaves it out, not the permits);
-            ``None`` follows the policy of the pay item.
-        permits_in_tfr: The same for the permits left, past a deadline too (ANCE
-            impiegati art. 72); a bank of hours follows its own ``in_tfr``.
-        provenance: Source of the basis.
-        excess_recovery: The clause that lets the employer withhold the ferie
-            taken beyond the accrual at the end (Autoscuole art. 22 c. 7:
-            "avrà diritto di trattenere"); ``None`` when the text has none.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    ferie_divisor: Decimal | None = Field(default=None, gt=_ZERO)
-    permits_hourly: bool
-    ferie_in_tfr: bool | None = None
-    permits_in_tfr: bool | None = None
-    provenance: RuleProvenance | None = None
-    excess_recovery: RuleProvenance | None = None
 
 
 class WeekDaysPermit(BaseModel):
@@ -298,3 +267,14 @@ class LeaveRules(BaseModel):
         if bank is not None and bucket is bank.bucket:
             rule = bank.in_tfr
         return policy if rule is None else rule
+
+    def for_roles(self, roles: frozenset[str] | None) -> LeaveRules:
+        """Return the rules with the basis of the indemnity of ``roles``.
+
+        Returns:
+            Itself when no role held has a divisor of its own.
+        """
+        basis = None if self.termination is None else self.termination.of_roles(roles)
+        if basis is self.termination:
+            return self
+        return self.model_copy(update={"termination": basis})

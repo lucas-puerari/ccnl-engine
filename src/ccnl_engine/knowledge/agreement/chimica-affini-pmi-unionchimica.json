@@ -4151,7 +4151,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "18554ee3eccfd29ce340cf64771ee948080d8d29f6f3282defb3bf27fd8d5fa3",
+    "source_hash": "74fe85943708c5255f5356dfce9a292b281dc28cea7fd4e065ea88af8b1e6141",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -5877,6 +5877,10 @@
       ],
       "termination": {
         "ferie_divisor": "23.33333333",
+        "ferie_divisor_by_role": {
+          "turno_3x7": "21.875",
+          "turno_2x7": "21.875"
+        },
         "permits_hourly": true,
         "ferie_in_tfr": false,
         "permits_in_tfr": false,
@@ -5894,7 +5898,7 @@
             "section": "Art. 21 - Ferie, Chimica - Concia e Settori accorpati, nota a verbale; arts. 12, 24 and 63",
             "quote": "NOTA A VERBALE La settimana è pari all'orario medio settimanale. La giornata è pari ad un quinto dell'orario medio settimanale. Le giornate di ferie godute dai lavoratori, vengono detratte dal monte-ore ferie complessivamente spettante, in relazione al numero di ore che si sarebbero dovute prestare in tali giornate."
           },
-          "transformation": "The ferie are an account of hours: a day is a fifth of the average week of 37 hours and 30 minutes (art. 12 A1 and A2, p. 116), 7.5 hours, and an hour is the monthly pay over 175 (art. 24, p. 160): 175 / 7.5 = 23.3333. Art. 24 also prints a daily pay of 1/25: it is the day of a week of six days, and five weekdays of it would pay four weeks 20/25 of a month, less than the hours owed. The nota a verbale of art. 21 is the special rule. The shift workers of art. 12 A3 (3x7 and 2x7) have a week of 40 hours, so a day of 8 hours, 21.875: the engine has one divisor and pays them 6.25% less, a known gap. 'Il pagamento della relativa indennità sostitutiva potrà avvenire solo in caso di risoluzione del rapporto di lavoro' (p. 150). Out of the TFR base: art. 63 (p. 266) lists the pay 'esclusivamente' and does not name it. The 16 hours of the shifts 3x5 and 3x6 (art. 12 A2) left are paid at the hourly pay, 1/175.",
+          "transformation": "The ferie are an account of hours: a day is a fifth of the average week of 37 hours and 30 minutes (art. 12 A1 and A2, p. 116), 7.5 hours, and an hour is the monthly pay over 175 (art. 24, p. 160): 175 / 7.5 = 23.3333. Art. 24 also prints a daily pay of 1/25: it is the day of a week of six days, and five weekdays of it would pay four weeks 20/25 of a month, less than the hours owed. The nota a verbale of art. 21 is the special rule. The shift workers of art. 12 A3 (3x7 and 2x7) have a week of 40 hours, so a day of 8 hours and 175 / 8 = 21.875 (ferie_divisor_by_role): a day is a fifth of the average week, and theirs is of 40 hours 'al lordo delle riduzioni sotto concordate' (art. 12 A3, p. 116). Reading declared, the more favourable to the worker: net of the reductions their year is 231 days of 8 hours, 35.4 hours a week. 'Il pagamento della relativa indennità sostitutiva potrà avvenire solo in caso di risoluzione del rapporto di lavoro' (p. 150). Out of the TFR base: art. 63 (p. 266) lists the pay 'esclusivamente' and does not name it. The 16 hours of the shifts 3x5 and 3x6 (art. 12 A2) left are paid at the hourly pay, 1/175.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -6055,6 +6059,10 @@
         ],
         "termination": {
           "ferie_divisor": "23.33333333",
+          "ferie_divisor_by_role": {
+            "turno_3x7": "21.875",
+            "turno_2x7": "21.875"
+          },
           "permits_hourly": true,
           "ferie_in_tfr": false,
           "permits_in_tfr": false,
@@ -6072,7 +6080,7 @@
               "section": "Art. 21 - Ferie, Chimica - Concia e Settori accorpati, nota a verbale; arts. 12, 24 and 63",
               "quote": "NOTA A VERBALE La settimana è pari all'orario medio settimanale. La giornata è pari ad un quinto dell'orario medio settimanale. Le giornate di ferie godute dai lavoratori, vengono detratte dal monte-ore ferie complessivamente spettante, in relazione al numero di ore che si sarebbero dovute prestare in tali giornate."
             },
-            "transformation": "The ferie are an account of hours: a day is a fifth of the average week of 37 hours and 30 minutes (art. 12 A1 and A2, p. 116), 7.5 hours, and an hour is the monthly pay over 175 (art. 24, p. 160): 175 / 7.5 = 23.3333. Art. 24 also prints a daily pay of 1/25: it is the day of a week of six days, and five weekdays of it would pay four weeks 20/25 of a month, less than the hours owed. The nota a verbale of art. 21 is the special rule. The shift workers of art. 12 A3 (3x7 and 2x7) have a week of 40 hours, so a day of 8 hours, 21.875: the engine has one divisor and pays them 6.25% less, a known gap. 'Il pagamento della relativa indennità sostitutiva potrà avvenire solo in caso di risoluzione del rapporto di lavoro' (p. 150). Out of the TFR base: art. 63 (p. 266) lists the pay 'esclusivamente' and does not name it. The 16 hours of the shifts 3x5 and 3x6 (art. 12 A2) left are paid at the hourly pay, 1/175.",
+            "transformation": "The ferie are an account of hours: a day is a fifth of the average week of 37 hours and 30 minutes (art. 12 A1 and A2, p. 116), 7.5 hours, and an hour is the monthly pay over 175 (art. 24, p. 160): 175 / 7.5 = 23.3333. Art. 24 also prints a daily pay of 1/25: it is the day of a week of six days, and five weekdays of it would pay four weeks 20/25 of a month, less than the hours owed. The nota a verbale of art. 21 is the special rule. The shift workers of art. 12 A3 (3x7 and 2x7) have a week of 40 hours, so a day of 8 hours and 175 / 8 = 21.875 (ferie_divisor_by_role): a day is a fifth of the average week, and theirs is of 40 hours 'al lordo delle riduzioni sotto concordate' (art. 12 A3, p. 116). Reading declared, the more favourable to the worker: net of the reductions their year is 231 days of 8 hours, 35.4 hours a week. 'Il pagamento della relativa indennità sostitutiva potrà avvenire solo in caso di risoluzione del rapporto di lavoro' (p. 150). Out of the TFR base: art. 63 (p. 266) lists the pay 'esclusivamente' and does not name it. The 16 hours of the shifts 3x5 and 3x6 (art. 12 A2) left are paid at the hourly pay, 1/175.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",

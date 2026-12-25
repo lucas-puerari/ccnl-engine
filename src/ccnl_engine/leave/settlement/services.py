@@ -3,7 +3,8 @@
 D.Lgs. 66/2003 art. 10 c. 2 forbids paying the four weeks of ferie in place
 of the time off "salvo il caso di risoluzione del rapporto di lavoro": the
 run that closes the employment pays every residual of the account, at the
-basis of the CCNL (:class:`~ccnl_engine.leave.models.LeaveTermination`),
+basis of the CCNL
+(:class:`~ccnl_engine.leave.settlement.basis.models.LeaveTermination`),
 as a ``leave_settlement_item`` (ordinary IRPEF, INPS and TFR base, policy
 ``it/leave/settlement``) and settles the balances: a later run pays nothing.
 

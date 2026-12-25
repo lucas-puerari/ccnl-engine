@@ -21,10 +21,10 @@ from ccnl_engine.leave.handlers import LeaveTerms
 from ccnl_engine.leave.models import (
     FerieAccrual,
     LeaveRules,
-    LeaveTermination,
 )
 from ccnl_engine.leave.permit.models import PermitHours, PermitRules
 from ccnl_engine.leave.services import RunLeave
+from ccnl_engine.leave.settlement.basis.models import LeaveTermination
 from ccnl_engine.leave.settlement.models import SettlementTerms
 from ccnl_engine.leave.settlement.services import settle_leave
 from ccnl_engine.leave.types import LeaveBucket

@@ -22,7 +22,7 @@ _NO_DECISION = "refused without a decision of the maintainer"
 _NO_LIMITATION = "refused without an unsourced limitation of the CCNL"
 _NO_STOP = "refused without a scenario that stops"
 
-_TESTS = '''
+_TESTS = """
 import pytest
 
 def test_stops():
@@ -44,7 +44,7 @@ class TestGroup:
     def test_stops(self):
         with pytest.raises(ValueError, match="annex 10"):
             run()
-'''
+"""
 
 
 def _row(**fields: object) -> Requirement:
