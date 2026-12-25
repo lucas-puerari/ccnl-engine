@@ -9,6 +9,7 @@ A leave without a clause posts nothing and has an ``incomplete`` issue.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
@@ -66,6 +67,12 @@ type _PublicHandler = Callable[
 
 _ZERO = Decimal(0)
 _HALF = Decimal("0.5")
+#: The clause that pays each permit.
+_PERMIT_CLAUSE = {
+    InsuredPermitKind.DISABILITY: PublicLeave.DISABILITY_PERMITS,
+    InsuredPermitKind.MEDICAL: PublicLeave.MEDICAL,
+    InsuredPermitKind.MARRIAGE: PublicLeave.MARRIAGE,
+}
 
 
 def by_payer(private: _Handler, public: _PublicHandler) -> _Handler:
@@ -127,25 +134,25 @@ def _hours(
     share: Decimal,
     ctx: _EventHandlerCtx,
     where: tuple[str, str],
-) -> tuple[Decimal, Decimal, Decimal, list[CalculationIssue]]:
+) -> tuple[PublicPay, list[CalculationIssue]]:
     """Return the hours of leave in ``span``, their pay and what is paid of it.
 
     Returns:
-        The hours, the deduction, the pay and no issue; or nothing and the
-        issue of an hourly base that cannot be derived, which hours paid
-        whole do not need.
+        The pay of the hours and no issue; without an hourly base the hours
+        with no amount, and the issue: a notice for hours paid whole, which
+        do not need it.
     """
     taken = tuple(item for item in hours if span[0] <= item.day <= span[1])
     deduction = hours_pay(taken, span, ctx.hourly, *where, whole=True)
     count = sum((item.hours for item in taken), _ZERO)
     if isinstance(deduction, CalculationIssue):
-        return (
-            (count if share == 1 else _ZERO),
-            _ZERO,
-            _ZERO,
-            unpriced(deduction, share),
+        whole = share == 1
+        units = count if whole else _ZERO
+        pay = PublicPay(
+            units, _ZERO, _ZERO, _ZERO, unpriced=count, unpriced_whole=whole
         )
-    return count, deduction, money(deduction * share), []
+        return pay, unpriced(deduction, share, count)
+    return PublicPay(count, deduction, money(deduction * share), _ZERO), []
 
 
 def handle_public_permit(
@@ -157,13 +164,20 @@ def handle_public_permit(
     """Pay the days and hours of permit in the month.
 
     Returns:
-        The effect of the permits; that of an unread clause for the hours of
-        L. 106/2025 and a marriage leave INPS would pay.
+        The effect of the permits.
+
+    Raises:
+        InvalidInputError: When a marriage leave spans more calendar days than
+            its clause gives.
     """
-    clause = payer.clause(PublicLeave.DISABILITY_PERMITS)
+    clause = payer.clause(_PERMIT_CLAUSE[event.kind])
     span = _span(event, terms, PERMITS)
-    if clause is None or event.kind is not InsuredPermitKind.DISABILITY:
+    if clause is None:
         return clause_unread(PERMITS)
+    if clause.max_days and (event.days[-1] - event.days[0]).days >= clause.max_days:
+        name = "DisabilityPermitEvent.days"
+        msg = f"{name}: a marriage leave is of {clause.max_days} consecutive days"
+        raise InvalidInputError(msg, field=name, feature=PERMITS)
     if terms.pay is None:
         return no_quota(PERMITS)
     days = event.days_within(*span)
@@ -179,7 +193,7 @@ def handle_public_permit(
 
 def _days_and_hours(
     whole: tuple[Decimal, Decimal, Decimal, Decimal],
-    hourly: tuple[Decimal, Decimal, Decimal, list[CalculationIssue]],
+    hourly: tuple[PublicPay, list[CalculationIssue]],
     leave: tuple[str, tuple[date, date], EmployerPaidLeave],
     terms: InsuredTerms,
     ctx: _EventHandlerCtx,
@@ -188,7 +202,7 @@ def _days_and_hours(
 
     Args:
         whole: Units, deduction, pay and number of the whole days.
-        hourly: Hours, deduction and pay of the hours, with their issues.
+        hourly: The pay of the hours, with their issues.
         leave: Capability, days and clause of the leave.
         terms: The terms of the run.
         ctx: The context of the handler.
@@ -198,12 +212,18 @@ def _days_and_hours(
     """
     capability, span, clause = leave
     units, deduction, paid, days = whole
-    hours, hour_deduction, hour_paid, issues = hourly
-    pay = PublicPay(units + hours, deduction + hour_deduction, paid + hour_paid, days)
+    hours, issues = hourly
+    pay = replace(
+        hours,
+        units=units + hours.units,
+        deduction=deduction + hours.deduction,
+        paid=paid + hours.paid,
+        days=days,
+    )
     effect = post_public_leave(
         capability, pay, span, clause.provenance.location, terms, ctx
     )
-    effect.issues = [*issues]
+    effect.issues += issues
     return effect
 
 

@@ -90,5 +90,5 @@ def handle_public_extraordinary(
     effect = post_public_leave(
         EXTRAORDINARY, pay, span, source, terms, ctx, path="insured_absence"
     )
-    effect.issues = issues
+    effect.issues += issues
     return effect
