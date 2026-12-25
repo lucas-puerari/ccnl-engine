@@ -1165,10 +1165,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_vertical_sickness_text.py::test_the_days_agreed_set_the_pay[eleven-illnesses]",
-        "tests/knowledge/ccnl_engine/sickness/test_unimatica_vertical_sickness_text.py::test_the_days_agreed_set_the_pay[six-illnesses]"
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_vertical_sickness_text.py::test_the_days_agreed_set_the_pay[six-illnesses]",
+        "tests/knowledge/ccnl_engine/sickness/test_unimatica_vertical_sickness_text.py::test_the_days_agreed_set_the_pay[thirteen-illnesses]"
       ],
-      "remediation": "Recheck the table of art. 27 (signed text p. 26) against the article on sickness at the next renewal: it still has fifteen months, the article twelve. The caller states the days in Employment.work_pattern."
+      "remediation": "Recheck the table of art. 27 (signed text p. 26) at the next renewal: it still converts 120 days at a half and fifteen months of comporto, the article has six months and twelve. READING: the half lasts the six months. The caller states the days in Employment.work_pattern. The money of the absence is spread evenly on the weekdays, not on the days agreed: 145.77 where three agreed days of eleven at a half are 135.16."
     },
     {
       "id": "sunday_holiday_discontinuous_sunday",
@@ -1448,6 +1448,21 @@
         "tests/knowledge/ccnl_engine/leave/test_unimatica_year_text.py::test_the_thirteenth[fifteen-days-of-march-operaio]"
       ],
       "remediation": "Recheck a twelfth for each month and for a part of more than 15 days."
+    },
+    {
+      "id": "thirteenth_month_sickness_past_comporto",
+      "institute": "thirteenth_month",
+      "variant": "sickness_past_comporto",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Artt. 64 and 72, pp. 78 and 81"
+      },
+      "discriminant": "sickness_past_comporto",
+      "rule": "parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The sick days count for the 13th and the gratifica natalizia 'nei limiti della conservazione del posto' (signed text pp. 78 and 81): those past the comporto accrue nothing. The engine counts them all."
     },
     {
       "id": "travel_allowance_day_trip",

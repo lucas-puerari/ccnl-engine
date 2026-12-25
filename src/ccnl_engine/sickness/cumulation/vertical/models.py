@@ -5,7 +5,7 @@ Unimatica-Confapi art. 27, declaration on record (text signed on 9 July
 tipo verticale il periodo di conservazione del posto di lavoro in caso di
 malattia [...] è trasformato in giornate lavorative per n° 325 gg. in caso di
 prestazione su 5 gg., e di 390 gg. in caso di prestazione su 6 gg.", with 129
-or 154 days in place of 180 and 86 or 103 in place of 120 for the pay, all
+or 154 days in place of 180 for the whole pay, all
 "riproporzionando le durate predette attraverso l'applicazione della
 percentuale di rapporto tra l'orario di lavoro individuale e l'orario di
 lavoro pieno".

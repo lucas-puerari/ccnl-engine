@@ -605,9 +605,38 @@
         ],
         "findings": [
           "The stretch of a month at the higher level paid the difference between the two levels to who has increments too (51.11 for nine weekdays of 22 from level 6 to 5 with three increments, March 2026); the clause owes the difference from the pay the worker has (34.62).",
-          "The sick days of a vertical part-timer were counted by the calendar against 180 and 365; the text counts the days agreed against 129, 86 and 325, in proportion to the hours.",
+          "The sick days of a vertical part-timer were counted by the calendar against 180 and 365; the text counts the days agreed against 129 whole, 129 at a half and 325 of comporto, in proportion to the hours.",
           "An illness of the notice was paid as any other: up to the net pay, half past the 180 days; the text owes the normal pay less the INPS indemnity.",
           "Seventeen clauses rested on the printed edition of 2021 alone; each is now cited from the signed text that holds it (2018, 2013, 2010) or from the CCNL of 2006 as printed by the union, with the edition as proof that it is still in the text. The Enfea Salute contribution and the 15% of the Sunday of the discontinuous workers stay on the printed edition: the first comes from an agreement of 25 October 2018 not found, while the signed renewal of Unionchimica of 2019 recites one of the same day with the same terms; the second is 14.54% in the text signed in 2018."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-unimatica-open-rows-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind recheck by a separate model of the higher duties, the sickness of a vertical part time and of the notice, on the text of the pages without signatures or names, and a list of every clause on money in the articles of the printed edition not read before; it had neither the values nor the readings of the file.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.higher_duties",
+          "work_rules.sickness_rules",
+          "work_rules.notice_sickness"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          }
+        ],
+        "findings": [
+          "Same amounts: 34.62, 50.78 and nothing for the nine days of higher duties; 77.4 days whole and 195 of comporto for three days of five, 77 and 195 for three of six; 1,651.98 for the notice of an impiegato, whatever the days sick before.",
+          "It leaves open what the file declares as a reading: the half pay of a vertical part time for 86 days or for six months, the overtime, the thirteenth and the TFR on the difference of the higher duties, the INPS indemnity set against the gross pay in the notice.",
+          "No clause on money without a row or an exclusion in the articles it listed."
         ]
       }
     ]
@@ -831,7 +860,7 @@
           "extraction_timestamp": "2026-10-18T11:00:00Z",
           "effective_from": "2025-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T02:20:15Z",
+          "verified_at": "2026-12-25T02:29:53Z",
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-unimatica-open-rows"
         },
@@ -941,7 +970,7 @@
             "effective_from": "2019-01-01",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T02:20:15Z",
+            "verified_at": "2026-12-25T02:29:53Z",
             "review_id": "2026-12-25-ai-unimatica-open-rows"
           }
         }
@@ -1001,7 +1030,7 @@
             "quote": "18,00 euro annui (1,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende prive del Rappresentante dei Lavoratori per la Sicurezza territoriale; [...] 6,00 euro annui (0,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende con il RLS [...] 6,00 euro annui [...] per ciascun lavoratore a tempo pieno [...] 3,00 euro annui (0,25 euro mensili per 12 mensilità) per ciascun lavoratore part-time fino a 20 ore [...] 28,00 euro annui (2,33 euro mensili per 12 mensilità) per ciascun lavoratore [...] 8,00 euro annui (0,66 euro mensili per 12 mensilità) [...] 12,00 euro annui (1,00 euro mensile per 12 mensilità)"
           },
           "transformation": "Point 5: 18 + 6 + 28 + 8 + 12 = 72 euro a year without an RLS, 6 + 6 + 28 + 8 + 12 = 60 with one, 3 less for a part-timer up to 20 hours; a twelfth a month (the monthly amounts printed, 5.99 and 4.99, are rounded). The employer names `bilateralita_confapi_rls` when the firm has its own RLS, `bilateralita_confapi` otherwise. Points 3 and 4: the firm that names neither pays 25.00 a month for thirteen months, 'incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR': pay of the worker like the minimo, in proportion to the hours and to the percentage of an apprentice, out of the TFR.",
-          "note": "Held by the renewal agreed on 2 July 2013 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same words, art. 7, pp. 21-23; no later signed text found changes it. | Held by the renewal agreed on 2 July 2013 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same words, art. 7, pp. 21-23; no later signed text found changes it.",
+          "note": "Held by the renewal agreed on 2 July 2013 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 7, pp. 21-23; no later signed text found changes it. | Held by the renewal agreed on 2 July 2013 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same words, art. 7, pp. 21-23; no later signed text found changes it.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1009,7 +1038,7 @@
             "effective_from": "2013-07-29",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T02:20:15Z",
+            "verified_at": "2026-12-25T02:29:53Z",
             "review_id": "2026-12-25-ai-unimatica-open-rows"
           }
         }
@@ -1069,7 +1098,7 @@
             "quote": "18,00 euro annui (1,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende prive del Rappresentante dei Lavoratori per la Sicurezza territoriale; [...] 6,00 euro annui (0,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende con il RLS [...] 6,00 euro annui [...] per ciascun lavoratore a tempo pieno [...] 3,00 euro annui (0,25 euro mensili per 12 mensilità) per ciascun lavoratore part-time fino a 20 ore [...] 28,00 euro annui (2,33 euro mensili per 12 mensilità) per ciascun lavoratore [...] 8,00 euro annui (0,66 euro mensili per 12 mensilità) [...] 12,00 euro annui (1,00 euro mensile per 12 mensilità)"
           },
           "transformation": "Point 5: 18 + 6 + 28 + 8 + 12 = 72 euro a year without an RLS, 6 + 6 + 28 + 8 + 12 = 60 with one, 3 less for a part-timer up to 20 hours; a twelfth a month (the monthly amounts printed, 5.99 and 4.99, are rounded). The employer names `bilateralita_confapi_rls` when the firm has its own RLS, `bilateralita_confapi` otherwise. Points 3 and 4: the firm that names neither pays 25.00 a month for thirteen months, 'incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR': pay of the worker like the minimo, in proportion to the hours and to the percentage of an apprentice, out of the TFR.",
-          "note": "Held by the renewal agreed on 2 July 2013 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same words, art. 7, pp. 21-23; no later signed text found changes it. | Held by the renewal agreed on 2 July 2013 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same words, art. 7, pp. 21-23; no later signed text found changes it.",
+          "note": "Held by the renewal agreed on 2 July 2013 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 7, pp. 21-23; no later signed text found changes it. | Held by the renewal agreed on 2 July 2013 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same words, art. 7, pp. 21-23; no later signed text found changes it.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1077,7 +1106,7 @@
             "effective_from": "2013-07-29",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T02:20:15Z",
+            "verified_at": "2026-12-25T02:29:53Z",
             "review_id": "2026-12-25-ai-unimatica-open-rows"
           }
         }
@@ -1121,7 +1150,7 @@
             "quote": "In via paritetica, il contributo a FONDAPI viene elevato, con decorrenza dall'01.01.2011, dall'1% all'1,2%."
           },
           "transformation": "1.2% of the employer and 1.2% at least of the worker who enrols. The base is the pay of the TFR: the article does not name it, the fund does: 'Aliquota stabilita dal CCNL [...] calcolata su \"Retribuzione TFR\"', 1.20% each, for this CCNL (Fondapi, Nota informativa, 'I destinatari e i contributi', p. 5, deposited at COVIP on 30 October 2026, https://www.fondapi.it/documenti/i-destinatari-e-i-contributi, sha256 9ebe01690c2934a5d60a456bd9f82d8577046fff9225804d37697029c6e5cf27).",
-          "note": "Held by the renewal agreed on 16 September 2010 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same words, art. 59, p. 103; no later signed text found changes it. | Held by the renewal agreed on 16 September 2010 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same words, art. 59, p. 103; no later signed text found changes it.",
+          "note": "Held by the renewal agreed on 16 September 2010 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 59, p. 103; no later signed text found changes it. | Held by the renewal agreed on 16 September 2010 (ipotesi, scan of the signed copy), kept in the printed edition of 9 March 2021 with the same words, art. 59, p. 103; no later signed text found changes it.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1129,7 +1158,7 @@
             "effective_from": "2011-01-01",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T02:20:15Z",
+            "verified_at": "2026-12-25T02:29:53Z",
             "review_id": "2026-12-25-ai-unimatica-open-rows"
           }
         },
@@ -1167,7 +1196,7 @@
               "quote": "La quota di iscrizione al Fondo è fissata in € 11,36 complessive per ciascun iscritto, suddivisa in parti eguali tra lavoratore e impresa, da versarsi al momento della iscrizione"
             },
             "transformation": "5.68 of the employer and 5.68 of the worker, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on).",
-            "note": "Held by the CCNL signed on 12 April 2006, art. 49, p. 91 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 59, p. 104; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 49, p. 91 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 59, p. 104; no later signed text found changes it.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 49, p. 91 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 59, p. 104; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 49, p. 91 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 59, p. 104; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1175,7 +1204,7 @@
               "effective_from": "2011-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           }
@@ -1322,7 +1351,7 @@
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1330,7 +1359,7 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
@@ -1494,7 +1523,7 @@
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1502,7 +1531,7 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
@@ -1666,7 +1695,7 @@
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1674,7 +1703,7 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
@@ -1838,7 +1867,7 @@
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1846,7 +1875,7 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
@@ -2010,7 +2039,7 @@
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2018,7 +2047,7 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
@@ -2182,7 +2211,7 @@
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2190,7 +2219,7 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
@@ -2354,7 +2383,7 @@
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2362,7 +2391,7 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
@@ -2526,7 +2555,7 @@
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2534,7 +2563,7 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
@@ -2698,7 +2727,7 @@
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2706,7 +2735,7 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
@@ -2870,7 +2899,7 @@
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2878,7 +2907,7 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
@@ -3042,7 +3071,7 @@
               "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
             },
             "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. Twelve payments and out of the hourly pay: art. 115 (p. 174) leaves the 'indennità di cassa' out of the 'normale retribuzione', which measures both. It stays in the TFR (art. 2120 c.c.) and in the notice indemnity (art. 2121 c.c.). The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
-            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
+            "note": "Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 83, pp. 125-126; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 72, p. 117 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 83, pp. 125-126; no later signed text found changes it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3050,7 +3079,7 @@
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
           },
@@ -3196,7 +3225,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "a4d5f1edec9eacbddcd9005f6cefb72d7856e1d4bfc6103df98d004a0945423e",
+    "source_hash": "7b9bf8122239afad84af8972e3282d8179d9e9e4ded256e93ec8fde8430c0ff4",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4608,13 +4637,13 @@
             {
               "week_days": 5,
               "full_pay_days": 129,
-              "reduced_days": 86,
+              "reduced_days": 129,
               "comporto_days": 325
             },
             {
               "week_days": 6,
               "full_pay_days": 154,
-              "reduced_days": 103,
+              "reduced_days": 154,
               "comporto_days": 390
             }
           ],
@@ -4632,15 +4661,15 @@
               "section": "Art. 27 Lavoro a tempo parziale, dichiarazione a verbale",
               "quote": "il periodo di conservazione del posto di lavoro in caso di malattia o di infortunio non sul lavoro è trasformato in giornate lavorative per n° 325 gg. in caso di prestazione su 5 gg., e di 390 gg. in caso di prestazione su 6 gg."
             },
-            "transformation": "A vertical or mixed part time is counted in the days it agreed to work: whole pay for 129 days (154 on six days a week), half for the next 86 (103), the job kept for 325 (390), each times the hours of the worker over those of the full time, over the same 36 months.",
-            "note": "The table and the article on sickness of the same signed text (pp. 74-76) do not match: 325 days of five a week are fifteen months and 86 days are 120 of the calendar, where the article keeps the job twelve months and pays a half for six. READING: the table is the rule for the vertical part time and holds as printed; on the article it would be 261 days and 131 at a half. READING on the rest: the months of the year worked count in the proportion; holidays are no agreed days; the 90 days a disability adds and the quarter of a fixed term take the rate of the table (129 for 180); the 90 days of the long absences left out stay days of the calendar, of which only those agreed are counted. Same words in the printed edition, art. 29, pp. 49-50.",
+            "transformation": "A vertical or mixed part time is counted in the days it agreed to work: whole pay for 129 days (154 on six days a week), half for the next 129 (154), the six months of the article at the measure the table gives 180 days, the job kept for 325 (390), each times the hours of the worker over those of the full time, over the same 36 months.",
+            "note": "The table and the article on sickness of the same signed text (pp. 74-76) do not match: the table still converts 120 days at a half (86, or 103) and fifteen months of comporto (325, or 390), where the article now pays a half for six months and keeps the job for twelve. READING: whole pay and comporto as the table prints them; for the half pay the six months of the article, 129 (154) days, as the table converts 'i valori contrattualmente previsti', and a part time has no less than a full time in proportion (art. 7 D.Lgs. 81/2015). On the 86 days as printed, after 127 agreed days of a worker of three days in five at level 5 the 23 days of June 2026 would be paid 58.31 instead of 495.59. READING on the rest: the months of the year worked count in the proportion; holidays are no agreed days; the 90 days a disability adds and the quarter of a fixed term take the rate of the table (129 for 180); the 90 days of the long absences left out stay days of the calendar, of which only those agreed are counted. LIMIT: the agreed days set the treatment, the money of the absence is spread evenly on the weekdays, as for every part time: three agreed days of eleven at a half are 135.16 of the 991.18, the run pays the five weekdays of that week at a half, 145.77. Same words in the printed edition, art. 29, pp. 49-50.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T02:20:15Z",
+              "extraction_timestamp": "2026-12-25T02:29:53Z",
               "effective_from": "2018-08-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
@@ -4716,7 +4745,7 @@
           "effective_from": "2021-03-09",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T02:20:15Z",
+          "verified_at": "2026-12-25T02:29:53Z",
           "review_id": "2026-12-25-ai-unimatica-open-rows"
         }
       }
@@ -4798,14 +4827,14 @@
             "quote": "Durante il periodo di astensione obbligatoria dal lavoro di cui sopra, le lavoratrici hanno diritto alla retribuzione intera, con deduzione di quanto percepiscono allo stesso titolo dall'INPS."
           },
           "transformation": "The whole pay for the whole compulsory leave, less the INPS indemnity; the clause measures the pay without saying netta.",
-          "note": "Held by the CCNL signed on 12 April 2006, art. 43, p. 87 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 53, p. 100; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 43, p. 87 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 53, p. 100; no later signed text found changes it.",
+          "note": "Held by the CCNL signed on 12 April 2006, art. 43, p. 87 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 53, p. 100; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 43, p. 87 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 53, p. 100; no later signed text found changes it.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
             "extraction_timestamp": "2026-12-24T21:51:21Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T02:20:15Z",
+            "verified_at": "2026-12-25T02:29:53Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-unimatica-open-rows"
           }
@@ -5266,13 +5295,13 @@
             {
               "week_days": 5,
               "full_pay_days": 129,
-              "reduced_days": 86,
+              "reduced_days": 129,
               "comporto_days": 325
             },
             {
               "week_days": 6,
               "full_pay_days": 154,
-              "reduced_days": 103,
+              "reduced_days": 154,
               "comporto_days": 390
             }
           ],
@@ -5290,15 +5319,15 @@
               "section": "Art. 27 Lavoro a tempo parziale, dichiarazione a verbale",
               "quote": "il periodo di conservazione del posto di lavoro in caso di malattia o di infortunio non sul lavoro è trasformato in giornate lavorative per n° 325 gg. in caso di prestazione su 5 gg., e di 390 gg. in caso di prestazione su 6 gg."
             },
-            "transformation": "A vertical or mixed part time is counted in the days it agreed to work: whole pay for 129 days (154 on six days a week), half for the next 86 (103), the job kept for 325 (390), each times the hours of the worker over those of the full time, over the same 36 months.",
-            "note": "The table and the article on sickness of the same signed text (pp. 74-76) do not match: 325 days of five a week are fifteen months and 86 days are 120 of the calendar, where the article keeps the job twelve months and pays a half for six. READING: the table is the rule for the vertical part time and holds as printed; on the article it would be 261 days and 131 at a half. READING on the rest: the months of the year worked count in the proportion; holidays are no agreed days; the 90 days a disability adds and the quarter of a fixed term take the rate of the table (129 for 180); the 90 days of the long absences left out stay days of the calendar, of which only those agreed are counted. Same words in the printed edition, art. 29, pp. 49-50.",
+            "transformation": "A vertical or mixed part time is counted in the days it agreed to work: whole pay for 129 days (154 on six days a week), half for the next 129 (154), the six months of the article at the measure the table gives 180 days, the job kept for 325 (390), each times the hours of the worker over those of the full time, over the same 36 months.",
+            "note": "The table and the article on sickness of the same signed text (pp. 74-76) do not match: the table still converts 120 days at a half (86, or 103) and fifteen months of comporto (325, or 390), where the article now pays a half for six months and keeps the job for twelve. READING: whole pay and comporto as the table prints them; for the half pay the six months of the article, 129 (154) days, as the table converts 'i valori contrattualmente previsti', and a part time has no less than a full time in proportion (art. 7 D.Lgs. 81/2015). On the 86 days as printed, after 127 agreed days of a worker of three days in five at level 5 the 23 days of June 2026 would be paid 58.31 instead of 495.59. READING on the rest: the months of the year worked count in the proportion; holidays are no agreed days; the 90 days a disability adds and the quarter of a fixed term take the rate of the table (129 for 180); the 90 days of the long absences left out stay days of the calendar, of which only those agreed are counted. LIMIT: the agreed days set the treatment, the money of the absence is spread evenly on the weekdays, as for every part time: three agreed days of eleven at a half are 135.16 of the 991.18, the run pays the five weekdays of that week at a half, 145.77. Same words in the printed edition, art. 29, pp. 49-50.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-25T02:20:15Z",
+              "extraction_timestamp": "2026-12-25T02:29:53Z",
               "effective_from": "2018-08-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "verification_status": "verified",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             }
@@ -5450,7 +5479,7 @@
               "effective_from": "2018-07-09",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             },
             "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
@@ -5490,7 +5519,7 @@
               "effective_from": "2018-07-09",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             },
             "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
@@ -5530,7 +5559,7 @@
               "effective_from": "2018-07-09",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             },
             "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
@@ -5570,7 +5599,7 @@
               "effective_from": "2018-07-09",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             },
             "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
@@ -5610,7 +5639,7 @@
               "effective_from": "2018-07-09",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             },
             "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
@@ -5650,7 +5679,7 @@
               "effective_from": "2018-07-09",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-25T02:20:15Z",
+              "verified_at": "2026-12-25T02:29:53Z",
               "review_id": "2026-12-25-ai-unimatica-open-rows"
             },
             "note": "Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165. | Held by the text signed on 9 July 2018; the order of the columns, from the call answered from afar by day to the one on site on a holiday, is that of the page and of the printed edition of 2021, art. 98, p. 165."
@@ -5742,10 +5771,10 @@
           "effective_from": "2021-03-09",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T02:20:15Z",
+          "verified_at": "2026-12-25T02:29:53Z",
           "review_id": "2026-12-25-ai-unimatica-open-rows"
         },
-        "note": "Held by the CCNL signed on 12 April 2006, art. 16, p. 19 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 21, p. 40; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 16, p. 19 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 21, p. 40; no later signed text found changes it."
+        "note": "Held by the CCNL signed on 12 April 2006, art. 16, p. 19 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 21, p. 40; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 16, p. 19 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 21, p. 40; no later signed text found changes it."
       }
     },
     "fine_caps": [
@@ -5786,10 +5815,10 @@
             "effective_from": "2021-03-09",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T02:20:15Z",
+            "verified_at": "2026-12-25T02:29:53Z",
             "review_id": "2026-12-25-ai-unimatica-open-rows"
           },
-          "note": "Held by the CCNL signed on 12 April 2006, art. 51, p. 93 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 61, p. 105; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 51, p. 93 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 61, p. 105; no later signed text found changes it."
+          "note": "Held by the CCNL signed on 12 April 2006, art. 51, p. 93 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 61, p. 105; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 51, p. 93 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 61, p. 105; no later signed text found changes it."
         }
       }
     ],
@@ -5820,10 +5849,10 @@
             "effective_from": "2021-03-09",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T02:20:15Z",
+            "verified_at": "2026-12-25T02:29:53Z",
             "review_id": "2026-12-25-ai-unimatica-open-rows"
           },
-          "note": "Held by the CCNL signed on 12 April 2006, art. 40, p. 84 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 50, p. 96; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 40, p. 84 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 50, p. 96; no later signed text found changes it."
+          "note": "Held by the CCNL signed on 12 April 2006, art. 40, p. 84 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 50, p. 96; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 40, p. 84 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 50, p. 96; no later signed text found changes it."
         }
       },
       "exam_preparation": {
@@ -5852,10 +5881,10 @@
             "effective_from": "2021-03-09",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T02:20:15Z",
+            "verified_at": "2026-12-25T02:29:53Z",
             "review_id": "2026-12-25-ai-unimatica-open-rows"
           },
-          "note": "Held by the CCNL signed on 12 April 2006, art. 41, p. 85 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 51, p. 97; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 41, p. 85 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 51, p. 97; no later signed text found changes it."
+          "note": "Held by the CCNL signed on 12 April 2006, art. 41, p. 85 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 51, p. 97; no later signed text found changes it. | Held by the CCNL signed on 12 April 2006, art. 41, p. 85 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 51, p. 97; no later signed text found changes it."
         }
       }
     },
@@ -5884,10 +5913,10 @@
           "effective_from": "2021-03-09",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T02:20:15Z",
+          "verified_at": "2026-12-25T02:29:53Z",
           "review_id": "2026-12-25-ai-unimatica-open-rows"
         },
-        "note": "Held by the CCNL signed on 12 April 2006, art. 46, pp. 89-90 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same words, art. 56, p. 102; no later signed text found changes it. | The premiums of the shifts not occasional also count in the thirteenth 'in base alla media maturata nell'anno' and in the ferie as if at work (art. 114, p. 174): the run of the thirteenth has no input for that average, and the shift hours a worker on ferie would have done are stated as ShiftWorkEvent."
+        "note": "Held by the CCNL signed on 12 April 2006, art. 46, pp. 89-90 (the union's printed copy), kept in the printed edition of 9 March 2021 with the same terms, art. 56, p. 102; no later signed text found changes it. | The premiums of the shifts not occasional also count in the thirteenth 'in base alla media maturata nell'anno' and in the ferie as if at work (art. 114, p. 174): the run of the thirteenth has no input for that average, and the shift hours a worker on ferie would have done are stated as ShiftWorkEvent."
       }
     },
     "higher_duties": {
@@ -5918,10 +5947,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T02:20:15Z",
+          "extraction_timestamp": "2026-12-25T02:29:53Z",
           "effective_from": "2018-07-09",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T02:20:15Z",
+          "verified_at": "2026-12-25T02:29:53Z",
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-unimatica-open-rows"
         }
@@ -5947,10 +5976,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-25T02:20:15Z",
+          "extraction_timestamp": "2026-12-25T02:29:53Z",
           "effective_from": "2018-08-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-25T02:20:15Z",
+          "verified_at": "2026-12-25T02:29:53Z",
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-unimatica-open-rows"
         }

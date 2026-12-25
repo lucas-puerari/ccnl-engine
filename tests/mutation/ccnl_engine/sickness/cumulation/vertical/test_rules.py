@@ -1,8 +1,9 @@
 """Unimatica-Confapi art. 27: the sickness limits of a vertical part time.
 
 Text signed on 9 July 2018, p. 26: 129 days of a week of five in place of 180
-and 86 in place of 120, 154 and 103 of a week of six, 325 and 390 of comporto,
-in proportion to the hours of the worker over those of the full time.
+and 154 of a week of six, as many again at a half for the six months of the
+article (a reading), 325 and 390 of comporto, in proportion to
+the hours of the worker over those of the full time.
 """
 
 from __future__ import annotations
@@ -69,12 +70,12 @@ def _worker(
 @pytest.mark.parametrize(
     ("worker", "limits"),
     [
-        pytest.param(_worker(), (77, 130, 195), id="three-days-of-five"),
-        pytest.param(_worker(4, None, "0.8"), (103, 173, 260), id="week-not-stated"),
-        pytest.param(_worker(3, 6, "0.5"), (77, 129, 195), id="three-days-of-six"),
+        pytest.param(_worker(), (77, 155, 195), id="three-days-of-five"),
+        pytest.param(_worker(4, None, "0.8"), (103, 207, 260), id="week-not-stated"),
+        pytest.param(_worker(3, 6, "0.5"), (77, 155, 195), id="three-days-of-six"),
         pytest.param(
             _worker(5, 5, "1", frozenset({1, 2, 3, 4, 5, 6})),
-            (64, 108, 162),
+            (64, 130, 162),
             id="six-months-of-the-year",
         ),
         pytest.param(_worker(1, 5, "0.001"), (1, 2, 1), id="at-least-a-day"),
