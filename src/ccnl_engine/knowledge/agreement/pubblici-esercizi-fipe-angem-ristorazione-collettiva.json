@@ -4353,7 +4353,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "deb71ae40e34a6786a7a33c25ccdf8511f524b80112348a6f64e23f3096e7701",
+    "source_hash": "c61ea1104bfa7fe58cf9d237481d8641625d54a76bbbb3b5d85a2ec982bfaa5d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5341,7 +5341,7 @@
           "model": "claude-opus-5-6"
         },
         "transformation": "Art. 190 c. 3: INPS pays the indemnity at 80% (regime pubblici_esercizi of sickness/indemnity/rates.json) and the CCNL adds no top-up, so the target is 0.8; the employer pays the normal pay for the three days of carenza only when the sickness lasts more than five days (carenza_min_days 5). Art. 194: 180 days a year, from 1 January to 31 December, the absences of several illnesses of the year summed ('Ove il lavoratore si ammali o si infortuni più volte nel corso dell'anno i relativi periodi di assenza sono cumulabili'): comporto_calendar_year. Art. 190 c. 3 a) has the indemnity advanced to permanent staff: a seasonal worker is paid by INPS (D.L. 663/1979 art. 1 c. 6), the waiting days staying with the employer.",
-        "note": "The clause names no other fixed-term worker: the indemnity is advanced to them, since D.L. 663/1979 art. 1 has the employer advance it and c. 6 takes out the seasonal ones only."
+        "note": "The clause names no other fixed-term worker: the indemnity is advanced to them, since D.L. 663/1979 art. 1 has the employer advance it and c. 6 takes out the seasonal ones only. READING, vertical part time by the week (Employment.work_pattern): of the waiting days the CCNL does not pay whole only those agreed as days of work are taken off, at the quota of the CCNL, since a day without work due has no pay to lose. Three days a week, Monday to Wednesday, 24 hours of 40, level 3, ill from Thursday to Sunday: nothing off, against 127.08 on the days of the calendar (124.06 in the ristorazione collettiva). From the fourth day the indemnity stands on every day INPS counts, worked or not (circular INPS 182 of 4 August 1997, par. 1: a week with 'giornate di totale inattivita'' is 'equiparabile [...] al part time orizzontale'). OPEN: circular INPS 41 of 13 March 2006, par. 6-2, on the part time 'verticale e misto', pays 'in misura ridotta' an illness that starts in a pause; it does not name the week, nor the circular of 1997. Taken, the first: an illness that starts on a day off of the week has the whole rate; other reading, the lower rate of who is out of work."
       },
       "carenza_min_days": 5,
       "inps_regime": "pubblici_esercizi",

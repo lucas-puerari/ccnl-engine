@@ -51,6 +51,12 @@ gross, net and employer cost according to its treatment; see
 
 ::: ccnl_engine.events.CallBackEvent
 
+::: ccnl_engine.events.SeparateWorkEvent
+
+::: ccnl_engine.events.SeparateWorkKind
+
+::: ccnl_engine.events.SeparateWorkTime
+
 ::: ccnl_engine.events.PieceworkEvent
 
 ::: ccnl_engine.events.AbsentTeammateEvent
@@ -119,6 +125,10 @@ disability, or certified life-saving therapy related to either condition.
 ::: ccnl_engine.events.TfrAdvanceEvent
 
 ::: ccnl_engine.events.TravelAllowanceEvent
+
+::: ccnl_engine.events.WeatherStopDay
+
+::: ccnl_engine.events.WeatherStopEvent
 
 ::: ccnl_engine.events.WelfareEvent
 

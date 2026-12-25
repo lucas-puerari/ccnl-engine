@@ -14,7 +14,6 @@ import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.absence.paid import AbsenceReason, paid_share
-from ccnl_engine.absence.policies import deducted_reason_path
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
@@ -27,7 +26,6 @@ from ccnl_engine.period.services import (
     calculate_period,
 )
 from ccnl_engine.run.types import PeriodId
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 
 def _paid() -> tuple[AbsenceReason, ...]:
@@ -40,17 +38,23 @@ def _paid() -> tuple[AbsenceReason, ...]:
 @pytest.mark.parametrize(
     ("reason", "day", "share"),
     [
-        ("child_sickness", date(2026, 12, 31), Decimal(0)),
+        ("child_sickness", date(2026, 12, 31), None),
         ("child_sickness", date(2027, 1, 1), Decimal("0.5")),
         ("child_sickness", date(2027, 12, 31), Decimal("0.5")),
         ("child_sickness", date(2028, 1, 1), Decimal("0.8")),
-        ("other", date(2028, 1, 1), Decimal(0)),
-        (None, date(2028, 1, 1), Decimal(0)),
+        ("other", date(2028, 1, 1), None),
+        (None, date(2028, 1, 1), None),
     ],
 )
-def test_the_share_of_the_day(reason: str | None, day: date, share: Decimal) -> None:
+def test_the_share_of_the_day(
+    reason: str | None, day: date, share: Decimal | None
+) -> None:
     """50% in 2027, 80% from 2028, nothing before or for another reason."""
-    assert paid_share(_paid(), reason, day) == share
+    found = paid_share(_paid(), reason, day)
+
+    assert (None if found is None else (found.share, found.base)) == (
+        None if share is None else (share, None)
+    )
 
 
 @pytest.mark.parametrize(
@@ -98,24 +102,39 @@ def test_the_shares_increase_in_date() -> None:
 
 
 @pytest.mark.parametrize(
-    ("ccnl_id", "reason", "day", "path"),
-    [
-        (
-            "sanita-aran",
-            "child_sickness",
-            date(2026, 3, 2),
-            ("sanita-aran/child_sickness_deducted",),
-        ),
-        ("sanita-aran", None, date(2026, 3, 2), ()),
-        ("metalmeccanico-confapi", "child_sickness", date(2027, 3, 1), ()),
-    ],
-    ids=["no-share", "no-reason", "share"],
+    "limits",
+    [{"categories": ("operaio",)}, {"longest_days": 1}],
+    ids=["categories", "days"],
 )
-def test_the_path_of_a_reason_deducted_whole(
-    ccnl_id: str, reason: str | None, day: date, path: tuple[str, ...]
-) -> None:
-    """Reported for a stated reason the CCNL has no share for."""
-    event = AbsenceEvent(day, Decimal(8), reason=reason)
+def test_the_limits_are_of_the_shares(limits: dict[str, object]) -> None:
+    """An unpaid leave has no share to limit; a paid one takes them."""
+    data = {**_paid()[0].model_dump(), **limits}
+    assert AbsenceReason.model_validate(data).shares
 
-    assert deducted_reason_path(event, HourlyTerms(ccnl=load_ccnl(ccnl_id))) == path
-    assert deducted_reason_path(event, HourlyTerms()) == ()
+    unpaid = {**data, "shares": (), "suspends_accrual": True}
+    with pytest.raises(ValidationError, match="for a reason with shares"):
+        AbsenceReason.model_validate(unpaid)
+
+
+@pytest.mark.parametrize(
+    "effects",
+    [
+        {"shares": []},
+        {"hourly_base": True},
+        {"shares": [], "hourly_base": True, "suspends_accrual": True},
+    ],
+    ids=["none", "shares-and-base", "accrual-and-base"],
+)
+def test_a_reason_has_one_effect(effects: dict[str, object]) -> None:
+    """Shares, the accrual suspended, or the pay of the hourly base."""
+    data = {**_paid()[0].model_dump(), **effects}
+
+    with pytest.raises(ValidationError, match="one of the three"):
+        AbsenceReason.model_validate(data)
+
+
+def test_a_reason_of_the_hourly_base_alone_is_valid() -> None:
+    """The strike of Comparto Sanità has no share of the pay."""
+    data = {**_paid()[0].model_dump(), "shares": [], "hourly_base": True}
+
+    assert AbsenceReason.model_validate(data).hourly_base

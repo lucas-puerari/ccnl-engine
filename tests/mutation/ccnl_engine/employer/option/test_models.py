@@ -27,7 +27,7 @@ def _option(*choices: str, default: str | None = None) -> EmployerOption:
 
 
 def test_the_engine_knows_the_patron_permits_option() -> None:
-    """Logistica arts. 38, 60 and 66, art. 43 G, TPL 2024, tourism art. 331."""
+    """Logistica 38, 60 and 66, 43 G, TPL 2024, tourism 331, Chimica art. 50."""
     assert dict(KNOWN_OPTIONS) == {
         "fund_association_share": frozenset({"due", "not_due"}),
         PATRON_PERMITS: frozenset({"holiday", "permits"}),
@@ -44,6 +44,7 @@ def test_the_engine_knows_the_patron_permits_option() -> None:
             "no_agreement",
             "special_transport",
         }),
+        "oil_sector": frozenset({"gpl", "lubricants"}),
     }
     assert (PATRON_PERMITS, PATRON_HOLIDAY, PATRON_REPLACED) == (
         "patron_permits",

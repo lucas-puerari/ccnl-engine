@@ -20,6 +20,7 @@ from ccnl_engine.agreement.coverage.basis import CapabilityBasis
 from ccnl_engine.agreement.types import NoteKind
 from ccnl_engine.compensation.board.live_in.models import LiveInBoardShares
 from ccnl_engine.compensation.board.price.models import BoardPrices
+from ccnl_engine.compensation.duties.models import HigherDutiesPay
 from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
 from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
@@ -43,6 +44,7 @@ from ccnl_engine.severance.advance.models import TfrAdvanceRule
 from ccnl_engine.severance.settlement.interest.models import LateTfrInterest
 from ccnl_engine.sickness.cure.models import ThermalCure
 from ccnl_engine.sickness.integration.models import SicknessRules
+from ccnl_engine.sickness.notice.models import NoticeSickness
 from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.variable_pay.commission.models import (
     CommissionGuarantee,
@@ -55,6 +57,7 @@ from ccnl_engine.working_time.availability.models import IntermittentAvailabilit
 from ccnl_engine.working_time.call_back.models import CallBack
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.presence.models import PresenceWork
+from ccnl_engine.working_time.separate.models import SeparateWork
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.subsector.models import SubsectorRules
 from ccnl_engine.working_time.tfr.models import SupplementTfrRule
@@ -172,13 +175,15 @@ class CCNLWorkRules(BaseModel):
     233); ``fine_caps`` the caps of the disciplinary fines of some levels,
     ``absence_fine_cap`` that of the fine for an unjustified absence by its days;
     ``damage_charge`` what the worker is charged for a damage;
-    ``thermal_cure`` the sick pay of a cycle of thermal cures;
+    ``thermal_cure`` the sick pay of a cycle of thermal cures,
+    ``notice_sickness`` that of an illness of the notice;
     ``monthly_extra_months`` the clause on the 13th and 14th paid by the month;
     ``union_dues`` the share of the base salary withheld on a signed
     delegation; ``hire_cohorts`` the rules the workers hired by a day keep
     (Commercio, agenzie di scommesse protocol arts. 5, 6 and 9);
     ``paid_training`` the training outside the shift paid out of the working
     time; ``call_back`` the hours a sudden call after the working time adds;
+    ``separate_work`` the premiums of the work apart from the normal hours;
     ``probation_exit`` the pay past the last day of an employment ended in
     probation; ``fixed_term_probation`` the longest probation of a fixed term;
     ``study_permits`` the hours of the paid study permits (Commercio
@@ -186,7 +191,8 @@ class CCNLWorkRules(BaseModel):
     may ask for (Lavoro domestico art. 41 c. 2);
     ``presence_work`` the work asked for in a night of presence (art. 11 c. 2);
     ``piecework`` the profit guaranteed to a worker paid by piecework;
-    ``crew_cover`` the pay of an absent member shared by the crew.
+    ``crew_cover`` the pay of an absent member shared by the crew;
+    ``higher_duties`` the difference owed for the duties of a higher level.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -232,10 +238,12 @@ class CCNLWorkRules(BaseModel):
     absence_fine_cap: AbsenceFineCap | None = None
     damage_charge: DamageCharge | None = None
     thermal_cure: ThermalCure | None = None
+    notice_sickness: NoticeSickness | None = None
     monthly_extra_months: RuleProvenance | None = None
     union_dues: UnionDues | None = None
     paid_training: PaidTraining | None = None
     call_back: CallBack | None = None
+    separate_work: SeparateWork | None = None
     study_permits: StudyPermits | None = None
     probation_exit: ProbationExitPay | None = None
     fixed_term_probation: FixedTermProbation | None = None
@@ -243,6 +251,7 @@ class CCNLWorkRules(BaseModel):
     presence_work: PresenceWork | None = None
     piecework: PieceworkRules | None = None
     crew_cover: CrewCover | None = None
+    higher_duties: HigherDutiesPay | None = None
 
 
 class CCNLCoverage(BaseModel):

@@ -34,7 +34,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_autoscuole_excess_text.py::test_the_ferie_taken_in_excess_at_the_end[recovered]",
         "tests/knowledge/ccnl_engine/leave/test_autoscuole_excess_text.py::test_the_ferie_taken_in_excess_at_the_end[waived]",
-        "tests/knowledge/ccnl_engine/leave/test_autoscuole_excess_text.py::test_an_unstated_recovery_settles_nothing"
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_excess_text.py::test_an_unstated_recovery_leaves_the_ferie_out"
       ],
       "remediation": "Recheck art. 22 c. 7 (p. 22) on a renewal. The employer states EmploymentPeriod.recover_excess_ferie. The permits of art. 12 taken in excess are not named: they stay unsettled."
     },
@@ -1127,6 +1127,27 @@
         "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ordinary.py::test_the_days_of_tuberculosis_stay_out_of_the_counts"
       ],
       "remediation": "Recheck art. 23 A c. 8 on a renewal. The caller states the days in SicknessEpisode.excluded_comporto_days."
+    },
+    {
+      "id": "sickness_waiting_days_vertical",
+      "institute": "sickness",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "autoscuole-unasca-ccnl-2023",
+        "section": "Art. 23 D c. 1"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[autoscuole-unasca-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[autoscuole-unasca-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[autoscuole-unasca-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[autoscuole-unasca-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[autoscuole-unasca-whole-week]"
+      ],
+      "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
     },
     {
       "id": "sunday_holiday_compensatory_sunday",

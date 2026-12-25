@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-07-01 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -66,6 +66,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | claude-opus-5-5 (ai) | Fondo Espero scheda 'I destinatari e i contributi' (PDF p. 1 and 3), read on the page image. | corrected | Added Fondo Espero for the AFAM staff, 1% + 1%. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 16 of the CCNL of 16 February 2005 (PDF p. 27): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause is not reproduced with a clause on the pay of the indemnity: the rateo rests on the civil code. The amount does not change. |
 | 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Not verifiable: the only text at hand, the ARAN collection of 2017, gives the terms (art. 16) and names the indemnity (art. 11 c. 4) but no pay for it, no debt of the worker and no TFR rule. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Leaves the administration pays itself: CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 150 c. 2 (congedi dei genitori); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 150 c. 2 (congedi dei genitori); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 150 c. 3 (congedi dei genitori); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 150 c. 4 (congedi dei genitori); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 17 c. 3 (congedi per le donne vittime di violenza); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 169 c. 1 (permessi previsti da particolari disposizioni di legge). | corrected | The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL AFAM 2002-2005, 16 febbraio 2005, Art. 10 cc. 3 and 5 (permessi retribuiti); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025. | corrected | Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading. |
 
 ## Salary table
 

@@ -34,6 +34,7 @@ from ccnl_engine.absence.insured.permit.inputs import (
 from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
+from ccnl_engine.absence.insured.weather.inputs import WeatherStopDay, WeatherStopEvent
 from ccnl_engine.compensation.board.inputs import BoardLodgingEvent
 from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
@@ -75,6 +76,11 @@ from ccnl_engine.working_time.inputs import (
     ShiftWorkEvent,
 )
 from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
+from ccnl_engine.working_time.separate.inputs import (
+    SeparateWorkEvent,
+    SeparateWorkKind,
+    SeparateWorkTime,
+)
 from ccnl_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
 from ccnl_engine.working_time.training.inputs import TrainingHoursEvent
 
@@ -119,6 +125,9 @@ __all__ = [
     "PieceworkEvent",
     "PollingDutyEvent",
     "PresenceWorkEvent",
+    "SeparateWorkEvent",
+    "SeparateWorkKind",
+    "SeparateWorkTime",
     "ShiftKind",
     "ShiftWorkEvent",
     "SickLeaveEvent",
@@ -131,6 +140,8 @@ __all__ = [
     "TfrAdvanceEvent",
     "TrainingHoursEvent",
     "TravelAllowanceEvent",
+    "WeatherStopDay",
+    "WeatherStopEvent",
     "WelfareEvent",
     "WorkEvent",
     "WorkInjuryEvent",

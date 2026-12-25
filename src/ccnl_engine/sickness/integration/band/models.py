@@ -234,7 +234,9 @@ class ContractShareComporto(BaseModel):
 
     Autoscuole art. 41 c. 14: "complessivamente pari ad un terzo della durata
     del contratto a termine con un minimo di 60 giorni"; the pay of the
-    company "cessa alla scadenza del periodo di comporto".
+    company "cessa alla scadenza del periodo di comporto".  Multiservizi art.
+    11: "un periodo massimo pari ad un terzo della durata del contratto
+    iniziale", without a minimum.
 
     Attributes:
         divisor: The part, as the number the length is divided by (3).
@@ -245,7 +247,7 @@ class ContractShareComporto(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     divisor: int = Field(ge=1)
-    minimum_days: int = Field(ge=1)
+    minimum_days: int = Field(default=1, ge=1)
     provenance: RuleProvenance
 
     def days(self, months: int) -> int:

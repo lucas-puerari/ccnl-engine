@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted, touched
-from ccnl_engine.absence.month.policies import day_quota, hours_left
+from ccnl_engine.absence.month.policies import day_quota, days_out, hours_left
 from ccnl_engine.absence.part_time.hours.rules import days_worked, own_week
 from ccnl_engine.absence.policies import day_base
 from ccnl_engine.types import present
@@ -25,7 +25,11 @@ __all__ = ["month_limit"]
 
 
 def _day_of(
-    terms: HourlyTerms, rules: AbsenceRules, day: date, rate: Decimal
+    terms: HourlyTerms,
+    rules: AbsenceRules,
+    widest: AbsenceEvent,
+    day: date,
+    rate: Decimal,
 ) -> tuple[Decimal | None, Decimal]:
     """Return the hours of a day of the worker and what it is paid.
 
@@ -42,11 +46,11 @@ def _day_of(
         return hours, hours * rate
     if terms.hours_changes:
         whole = day_quota(
-            day_base(day, replace(terms, part_time=False), rules), rules, day
+            day_base(widest, replace(terms, part_time=False), rules), rules, day
         )
         return None, whole * terms.day_share
     if week is None or not terms.vertical:
-        return None, day_quota(day_base(day, terms, rules), rules, day)
+        return None, day_quota(day_base(widest, terms, rules), rules, day)
     hours = sum(week, Decimal(0)) / sum(1 for h in week if h)
     return hours, hours * rate
 
@@ -59,6 +63,7 @@ def month_limit(
     month: tuple[date, ...],
     absent: frozenset[date],
     *,
+    widest: AbsenceEvent,
     rate: Decimal,
     divided: Decimal,
     cap: Decimal,
@@ -72,7 +77,9 @@ def month_limit(
         rules: The verified absence rule of the CCNL.
         month: The days of the employed span of the month.
         absent: The days the absences of the month hold whole.
-        rate: What an hour of absence deducts.
+        widest: The absence whose quota divides the most pay: a strike can
+            divide less than the others, and the month pays them all.
+        rate: What an hour of ``widest`` deducts.
         divided: Pay of the run the quotas divide.
         cap: Pay of the run.
 
@@ -83,7 +90,7 @@ def month_limit(
     """
     method = rules.daily_divisor_method
     first = next(iter(absences)).event_date
-    hours, quota = _day_of(terms, rules, first, rate)
+    hours, quota = _day_of(terms, rules, widest, first, rate)
 
     def count(days: Iterable[date]) -> Decimal | int:
         return days_worked(days, terms, method, hours)
@@ -112,4 +119,5 @@ def month_limit(
         per_day=rules.quota_per_absent_day,
         cap=cap,
         one=one,
+        out=days_out(terms, method),
     )

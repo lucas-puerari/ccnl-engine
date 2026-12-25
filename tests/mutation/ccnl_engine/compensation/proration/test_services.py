@@ -26,8 +26,8 @@ from ccnl_engine.compensation.proration.results import (
 from ccnl_engine.compensation.proration.services import run_proration
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     WeeklyHours,
     WorkPattern,
 )
@@ -44,7 +44,7 @@ if TYPE_CHECKING:
     from ccnl_engine.run.models import PayrollRunId
 
 _FEDERMECCANICA = "metalmeccanico-federmeccanica"
-_SANITA = "dirigenza-sanitaria-area-sanita-aran"
+_LAPIDEI = "lapidei-industria"
 _EDILIZIA = "edilizia-ance"
 _CHAIN = MonthlyPayChain(
     base=Decimal("2158.26"), seniority=Decimal("0.00"), allowances=()
@@ -114,7 +114,7 @@ def test_termination_run_closing_the_month_is_prorated() -> None:
 
 @pytest.mark.parametrize(
     ("ccnl_id", "sunday", "monday"),
-    [(_FEDERMECCANICA, 14, 13), (_SANITA, 12, 11)],
+    [(_FEDERMECCANICA, 14, 13), (_LAPIDEI, 12, 11)],
 )
 def test_the_days_are_those_of_the_week_of_the_worker(
     ccnl_id: str, sunday: int, monday: int
@@ -241,31 +241,31 @@ def test_ccnl_without_rule_pays_nothing_and_raises_an_issue() -> None:
 
 
 def test_hourly_rule_reads_the_hourly_divisor() -> None:
-    """16-30 April 2026: 11 weekdays of 7.6 hours over 165 monthly hours."""
+    """16-30 April 2026: 11 weekdays of 8 hours over 174 monthly hours."""
     proration = run_proration(
-        _request(date(2026, 4, 16), month=4), load_ccnl(_SANITA), RunKind.REGULAR
+        _request(date(2026, 4, 16), month=4), load_ccnl(_LAPIDEI), RunKind.REGULAR
     )
 
     assert proration.proration is not None
     assert proration.proration.method is DailyDivisorMethod.BY_HOURLY
-    assert proration.proration.units == Decimal("83.6")
+    assert proration.proration.units == Decimal(88)
     assert [rule for rule, _ in proration.rules] == [
-        "ccnl/dirigenza-sanitaria-area-sanita-aran:work_rules.absence_rules",
-        "ccnl/dirigenza-sanitaria-area-sanita-aran:hourly_divisor[2019-12-19]",
+        "ccnl/lapidei-industria:work_rules.absence_rules",
+        "ccnl/lapidei-industria:hourly_divisor[2022-12-31]",
     ]
 
 
 def test_hourly_rule_before_the_divisor_series_is_missing() -> None:
-    """The hourly divisor starts on 19 December 2019: no quota before it."""
+    """The hourly divisor starts on 31 December 2022: no quota before it."""
     proration = run_proration(
-        _request(date(2019, 6, 16), year=2019, month=6),
-        load_ccnl(_SANITA),
+        _request(date(2022, 6, 16), year=2022, month=6),
+        load_ccnl(_LAPIDEI),
         RunKind.REGULAR,
     )
 
     assert proration.reason == RULE_MISSING
     assert proration.rules[-1] == (
-        "ccnl/dirigenza-sanitaria-area-sanita-aran:hourly_divisor",
+        "ccnl/lapidei-industria:hourly_divisor",
         None,
     )
 

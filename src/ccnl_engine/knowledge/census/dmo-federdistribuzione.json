@@ -849,6 +849,23 @@
       "remediation": "Recheck the linked tests against art. 15 bis (PDF p. 15) when the text changes."
     },
     {
+      "id": "leave_permits_after_day_180_of_injury",
+      "institute": "leave_permits",
+      "variant": "after_day_180_of_injury",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 172"
+      },
+      "discriminant": "after_day_180_of_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.insured_absence.injury.extra_months_until",
+      "calculation": "leave_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_the_permits_stop_after_day_180_of_an_injury[dmo-federdistribuzione]"
+      ],
+      "remediation": "The ferie of the law and the TFR go on: maintainer criterion. Recheck the linked tests against the clause (PDF p. 53) when the text changes."
+    },
+    {
       "id": "leave_permits_apprentice_ramp",
       "institute": "leave_permits",
       "variant": "apprentice_ramp",
@@ -995,6 +1012,24 @@
         "tests/knowledge/ccnl_engine/leave/test_dmo_permits_text.py::test_the_hours_of_a_year[small-half]"
       ],
       "remediation": "Recheck the linked tests against art. 141 c. 8 (PDF p. 45) when the text changes."
+    },
+    {
+      "id": "leave_permits_unpaid_absence",
+      "institute": "leave_permits",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 141"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
+      "calculation": "leave_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[dmo-operatori-di-vendita]"
+      ],
+      "remediation": "The days without any pay are not served. Recheck the linked tests against the clause (PDF p. 45) when the text changes."
     },
     {
       "id": "marriage_leave_general",
@@ -2230,6 +2265,24 @@
         "tests/knowledge/ccnl_engine/employment/test_dmo_sales_operators_text.py::test_an_illness_leaves_the_extra_months_whole[thirteenth]"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 18 (PDF p. 75) when the text changes."
+    },
+    {
+      "id": "thirteenth_month_unpaid_periods",
+      "institute": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Artt. 204-205"
+      },
+      "discriminant": "unpaid_periods",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[dmo-operatori-di-vendita]"
+      ],
+      "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 59) when the text changes."
     },
     {
       "id": "transfer_allowance_family",

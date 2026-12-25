@@ -165,11 +165,11 @@ class TestLoadInformaticaPmiUnimatica:
         val = ccnl.parameters.hourly_divisor.value_at(date(2026, 1, 1))
         assert val == Decimal(169)
 
-    def test_informatica_pmi_unimatica_no_fixed_allowances(self) -> None:
-        """All 11 levels have no fixed allowances (conglobated model)."""
+    def test_informatica_pmi_unimatica_only_the_cash_allowance(self) -> None:
+        """All 11 levels have the allowance of the cash handlers alone."""
         ccnl = load_ccnl("informatica-pmi-unimatica")
         for lv in ccnl.levels:
-            assert lv.fixed_allowances == (), lv.code
+            assert [a.code for a in lv.fixed_allowances] == ["MANEGGIO_DENARO"], lv.code
 
     def test_informatica_pmi_unimatica_tax_sector(self) -> None:
         """Contract declares INDUSTRIA tax sector (Confapi)."""

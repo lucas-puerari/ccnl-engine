@@ -623,6 +623,7 @@
     "accrual_rule": {
       "min_days": 15,
       "comparison": "at_least",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -637,7 +638,7 @@
           "section": "Art. 161, comma 1; artt. 175–176",
           "quote": "Ad eccezione degli effetti derivanti dalla normativa sugli scatti di anzianità, le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
         },
-        "transformation": "A month counts whole when its fraction is at least 15 days.",
+        "transformation": "A month counts whole when its fraction is at least 15 days. Art. 175 (renewal of 2025, PDF p. 30; text of 2022, p. 110): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi in cui non sia stata corrisposta dal datore di lavoro la retribuzione per una delle cause previste dal presente contratto'; art. 176 (p. 110) sends the quattordicesima to 'le analoghe norme' on the tredicesima. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. A month keeps its twelfth with fifteen days paid or more (art. 161).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -2816,7 +2817,7 @@
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "e9e8961e4ac0a7b4f0dd9888ff11b4fc1d8a62bb7fe9e3caf3c52c4f40aaf405",
+    "source_hash": "e848555c40a0aebd71f98fe78fe4a5fce372640ad71c2b791eabcf7cc41649a6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3379,6 +3380,8 @@
             }
           ],
           "month_credit": "half_or_more",
+          "unpaid_days_unserved": true,
+          "parental_leave_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3404,7 +3407,7 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-permits"
             },
-            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 161 (PDF p. 104): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 119, repeated in the renewal of 28 July 2025, PDF p. 26, sha256 e197c24e..., PDF p. 86) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 161 (PDF p. 104): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 119, repeated in the renewal of 28 July 2025, PDF p. 26, sha256 e197c24e..., PDF p. 86) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Art. 119 (renewal of 2025, PDF p. 26; text of 2022, p. 86): 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione secondo norma di legge e di contratto'; the declaration names 'la gravidanza e il puerperio, l'assenza facoltativa post-partum, il richiamo alle armi, i permessi e le aspettative non retribuiti anche se indennizzati'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served. READING: the days of the optional parental leave are left out too (parental_leave_unserved). Art. 34 c. 5 D.Lgs. 151/2001 counts them for the 'riposi' 'salvo quanto diversamente previsto dalla contrattazione collettiva'; that wording is of D.Lgs. 105/2022, in force from 13 August 2022: the text of 9 March 2022 is older, the renewal of 28 July 2025 (p. 26) writes the declaration again. By the other reading, the rule of the law, a month of the leave would mature 2.67 hours, and 6 more with four years of service: for who leaves on 30 April 2026, hired in 2020, level 4, 26.70 and 60.08 euro. READING: the month of the compulsory maternity is kept although the declaration names it, because art. 22 of the same decree counts it 'a tutti gli effetti' and leaves nothing to the agreement; by the words of the declaration it would lose the same hours. OPEN: the same declaration leaves out the sickness and the injury 'limitatamente ai periodi durante i quali non è posta a carico del datore di lavoro alcuna integrazione retributiva'. The file keeps those months, as before."
           }
         },
         {
@@ -3462,6 +3465,8 @@
               }
             }
           },
+          "unpaid_days_unserved": true,
+          "parental_leave_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3487,7 +3492,7 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-permits"
             },
-            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 161 (PDF p. 104): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 119, repeated in the renewal of 28 July 2025, PDF p. 26, sha256 e197c24e..., PDF p. 86) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 161 (PDF p. 104): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 119, repeated in the renewal of 28 July 2025, PDF p. 26, sha256 e197c24e..., PDF p. 86) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Art. 119 (renewal of 2025, PDF p. 26; text of 2022, p. 86): 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione secondo norma di legge e di contratto'; the declaration names 'la gravidanza e il puerperio, l'assenza facoltativa post-partum, il richiamo alle armi, i permessi e le aspettative non retribuiti anche se indennizzati'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served. READING: the days of the optional parental leave are left out too (parental_leave_unserved). Art. 34 c. 5 D.Lgs. 151/2001 counts them for the 'riposi' 'salvo quanto diversamente previsto dalla contrattazione collettiva'; that wording is of D.Lgs. 105/2022, in force from 13 August 2022: the text of 9 March 2022 is older, the renewal of 28 July 2025 (p. 26) writes the declaration again. By the other reading, the rule of the law, a month of the leave would mature 2.67 hours, and 6 more with four years of service: for who leaves on 30 April 2026, hired in 2020, level 4, 26.70 and 60.08 euro. READING: the month of the compulsory maternity is kept although the declaration names it, because art. 22 of the same decree counts it 'a tutti gli effetti' and leaves nothing to the agreement; by the words of the declaration it would lose the same hours. OPEN: the same declaration leaves out the sickness and the injury 'limitatamente ai periodi durante i quali non è posta a carico del datore di lavoro alcuna integrazione retributiva'. The file keeps those months, as before."
           }
         }
       ],
@@ -5132,6 +5137,66 @@
           "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
           "A second reading it gives: 'suddetta data' may be the 30 June of the pay instead of the 1 July of the payment, and the twelve months are July to June on both.",
           "Difference on the count, outside the months checked: from this page alone ('mesi interi di servizio prestato') it leaves March out and gives 3/12 to the worker hired on 17 March 2026; the file counts March, 4/12, on the rule of the fractions of 15 days (p. 104), which it was not shown."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-ced-assoced-unpaid-periods",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th, the 14th and the paid permits in the periods without pay: arts. 119, 161, 175 and 176 (renewal of 28 July 2025, PDF pp. 26 and 30; text of 9 March 2022, pp. 86, 104 and 110).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+            "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+          },
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 13th and 14th from 1,774.51 to 1,626.63; fifteen days paid keep the twelfth.",
+          "The same month gives no permit in place of 2.67 hours; a month of optional parental leave too."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-ced-assoced-unpaid-periods-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 119, 161, 175 and 176 (renewal of 28 July 2025, PDF pp. 26 and 30; text of 9 March 2022, pp. 86, 104 and 110), on the text of the pages, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-ced-assoced-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+            "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+          },
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths of the 13th and of the 14th for a month without pay and for a leave from the 1st to the 16th of April, nothing lost for a leave to the 15th nor for a day; the words decide, not a choice of the parties.",
+          "Confirmed: a month of unpaid leave and a month of optional parental leave mature no permit. For a leave to the 15th the reader takes the month kept with art. 161 before it, the month lost on the page of art. 119 alone.",
+          "OPEN: the compulsory maternity. By the words of the page its month matures no permit; the reader notes, as its own knowledge, that art. 22 of D.Lgs. 151/2001 leaves no such room to the agreement. The file keeps the month.",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.",
+          "OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say."
         ]
       }
     ]

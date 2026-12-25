@@ -2070,7 +2070,7 @@
       "calculation": "child_sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for child_sickness_afam_under_three established in the school-only bundle/engine. Implement Art. 150 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "The staff of this section has its own file, afam-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "child_sickness_research_under_three",
@@ -2085,7 +2085,7 @@
       "calculation": "child_sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for child_sickness_research_under_three established in the school-only bundle/engine. Implement Art. 132 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "The staff of this section has its own file, enti-ricerca-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "child_sickness_under_three",
@@ -2096,11 +2096,14 @@
         "section": "Art. 34"
       },
       "discriminant": "under_three",
-      "rule": "ccnl/istruzione-ricerca-aran:child_sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "child_sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for child_sickness_under_three established in the school-only bundle/engine. Implement Art. 34 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-child-sickness]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[istruzione-ricerca-aran]"
+      ],
+      "remediation": "Recheck Art. 34 c. 4 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 55)."
     },
     {
       "id": "direction_allowance_dsga_school",
@@ -2130,7 +2133,7 @@
       "calculation": "disability_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for disability_leave_afam_staff established in the school-only bundle/engine. Implement Art. 169 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "The staff of this section has its own file, afam-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "disability_leave_ata",
@@ -2141,11 +2144,14 @@
         "section": "Art. 68"
       },
       "discriminant": "ata",
-      "rule": "ccnl/istruzione-ricerca-aran:disability_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "disability_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for disability_leave_ata established in the school-only bundle/engine. Implement Art. 68 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_permits_of_the_school_staff_who_do_not_teach[law-104]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_permits_of_the_school_staff_who_do_not_teach[law-104-by-the-hour]"
+      ],
+      "remediation": "Recheck Art. 68 c. 1 (permessi previsti da particolari disposizioni di legge), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 86)."
     },
     {
       "id": "disability_leave_research",
@@ -2160,7 +2166,7 @@
       "calculation": "disability_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for disability_leave_research established in the school-only bundle/engine. Implement Art. 129 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "The staff of this section has its own file, enti-ricerca-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "disability_leave_school",
@@ -2171,11 +2177,13 @@
         "section": "Art. 15"
       },
       "discriminant": "school",
-      "rule": "ccnl/istruzione-ricerca-aran:disability_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "disability_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for disability_leave_school established in the school-only bundle/engine. Implement Art. 15 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-law-104]"
+      ],
+      "remediation": "Recheck CCNL Scuola 29 November 2007 art. 15 c. 6 (PDF p. 26): the three days \"sono retribuiti\"."
     },
     {
       "id": "disability_leave_university",
@@ -2190,7 +2198,7 @@
       "calculation": "disability_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for disability_leave_university established in the school-only bundle/engine. Implement Art. 99 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "The staff of this section has its own file, universita-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "disciplinary_deduction_ata_four_hour_fine",
@@ -2786,11 +2794,14 @@
         "section": "Art. 35"
       },
       "discriminant": "fixed_term",
-      "rule": "ccnl/istruzione-ricerca-aran:marriage_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "marriage_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for marriage_leave_fixed_term established in the school-only bundle/engine. Implement Art. 35 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[istruzione-ricerca-aran]",
+        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[istruzione-ricerca-aran]"
+      ],
+      "remediation": "Recheck Art. 15 cc. 3 and 5 (permessi retribuiti), CCNL Comparto Scuola 2006-2009, 29 novembre 2007 (PDF p. 26)."
     },
     {
       "id": "marriage_leave_research",
@@ -2805,7 +2816,7 @@
       "calculation": "marriage_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for marriage_leave_research established in the school-only bundle/engine. Implement Art. 127 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "The staff of this section has its own file, enti-ricerca-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "marriage_leave_school",
@@ -2816,11 +2827,14 @@
         "section": "Art. 15"
       },
       "discriminant": "school",
-      "rule": "ccnl/istruzione-ricerca-aran:marriage_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "marriage_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for marriage_leave_school established in the school-only bundle/engine. Implement Art. 15 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[istruzione-ricerca-aran]",
+        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[istruzione-ricerca-aran]"
+      ],
+      "remediation": "Recheck Art. 15 cc. 3 and 5 (permessi retribuiti), CCNL Comparto Scuola 2006-2009, 29 novembre 2007 (PDF p. 26)."
     },
     {
       "id": "marriage_leave_university",
@@ -2835,7 +2849,7 @@
       "calculation": "marriage_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for marriage_leave_university established in the school-only bundle/engine. Implement Art. 97 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "The staff of this section has its own file, universita-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "maternity_leave_afam",
@@ -2850,7 +2864,7 @@
       "calculation": "maternity_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for maternity_leave_afam established in the school-only bundle/engine. Implement Art. 150 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "The staff of this section has its own file, afam-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "maternity_leave_research",
@@ -2865,7 +2879,7 @@
       "calculation": "maternity_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for maternity_leave_research established in the school-only bundle/engine. Implement Art. 132 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "The staff of this section has its own file, enti-ricerca-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "maternity_leave_school",
@@ -2876,11 +2890,14 @@
         "section": "Art. 34"
       },
       "discriminant": "school",
-      "rule": "ccnl/istruzione-ricerca-aran:maternity_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for maternity_leave_school established in the school-only bundle/engine. Implement Art. 34 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-paternity]"
+      ],
+      "remediation": "Recheck Art. 34 c. 2 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 54)."
     },
     {
       "id": "maternity_leave_university_vertical",
@@ -3600,7 +3617,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for parental_leave_afam_first_thirty established in the school-only bundle/engine. Implement Art. 150 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "The staff of this section has its own file, afam-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "parental_leave_first_thirty",
@@ -3611,11 +3628,14 @@
         "section": "Art. 34"
       },
       "discriminant": "first_thirty",
-      "rule": "ccnl/istruzione-ricerca-aran:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for parental_leave_first_thirty established in the school-only bundle/engine. Implement Art. 34 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-parental]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[istruzione-ricerca-aran]"
+      ],
+      "remediation": "Recheck Art. 34 c. 3 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 55)."
     },
     {
       "id": "parental_leave_research_first_thirty",
@@ -3630,7 +3650,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for parental_leave_research_first_thirty established in the school-only bundle/engine. Implement Art. 132 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "The staff of this section has its own file, enti-ricerca-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "parental_leave_research_hourly",
@@ -3660,7 +3680,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for parental_leave_university_first_thirty established in the school-only bundle/engine. Implement Art. 102 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "The staff of this section has its own file, universita-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "parental_leave_university_hourly",
@@ -5216,11 +5236,14 @@
         "section": "Art. 17"
       },
       "discriminant": "paid_maternity",
-      "rule": "ccnl/istruzione-ricerca-aran:violence_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for violence_leave_paid_maternity established in the school-only bundle/engine. Implement Art. 17 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-violence]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[istruzione-ricerca-aran]"
+      ],
+      "remediation": "Recheck Art. 17 c. 3 (congedi per le donne vittime di violenza), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 28)."
     },
     {
       "id": "welfare_research",

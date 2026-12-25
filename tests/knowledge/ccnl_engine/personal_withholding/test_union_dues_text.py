@@ -1,4 +1,4 @@
-"""Union dues withheld on a signed delegation, as eight CCNLs set them.
+"""Union dues withheld on a signed delegation, as the CCNLs set them.
 
 - FIPE art. 53 c. 1 (CCNL of 8 February 2018, p. 56): "non sarà inferiore
   all'1% della paga base e contingenza in atto al primo gennaio di ciascun
@@ -33,7 +33,8 @@ July 2026, a delegation from January:
 - Tessile SMI operaio level 3: 1% of 1853.17 = 18.53, also on the
   tredicesima;
 - Multiservizi operaio level 3: 1% of 843.55 + 515.42 of contingenza =
-  13.59, also on the quattordicesima; the EDR is out of the base.
+  13.59, also on the quattordicesima; the EDR is out of the base; in the
+  cooperatives 924.74 since May 2026, 14.40.
 The dues come off the net only: the gross and the taxes do not change.
 """
 
@@ -119,6 +120,14 @@ _IMP = WorkerCategory.IMPIEGATO
         ),
         ("tessile-smi", "3", _OP, "thirteenth", "18.53", "18.53"),
         ("multiservizi-anip", "3", _OP, "fourteenth", "13.59", "13.59"),
+        (
+            "multiservizi-cooperative-confapi",
+            "3",
+            _OP,
+            "fourteenth",
+            "14.40",
+            "14.40",
+        ),
     ],
     ids=[
         "pubblici-esercizi-fipe-angem",
@@ -129,6 +138,7 @@ _IMP = WorkerCategory.IMPIEGATO
         "logistica-trasporto-confetra-viaggiante",
         "tessile-smi",
         "multiservizi-anip",
+        "multiservizi-cooperative-confapi",
     ],
 )
 def test_the_dues_of_the_ccnl_come_off_the_net(

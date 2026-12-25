@@ -5,7 +5,8 @@ The fields of :class:`~ccnl_engine.events.PaternityLeaveEvent`,
 :class:`~ccnl_engine.events.FlexibilityWeekEvent`,
 :class:`~ccnl_engine.events.MilitaryRecallEvent`,
 :class:`~ccnl_engine.events.PollingDutyEvent` and
-:class:`~ccnl_engine.events.StudyPermitEvent`.
+:class:`~ccnl_engine.events.StudyPermitEvent`, and the two of
+:class:`~ccnl_engine.events.AbsenceEvent` on the sickness of a child.
 """
 
 from __future__ import annotations
@@ -23,6 +24,20 @@ __all__ = ["LEAVE_DEFAULTS"]
 
 #: Classification of each defaulted field of these events.
 LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
+    "AbsenceEvent.child_born_on": requires_fact(
+        "absence",
+        "event.child_born_on",
+        FactEnforcement.REPORTED,
+        "the sickness of the child of a public employee, which the agreement "
+        "pays up to a birthday; any other absence does not read it",
+    ),
+    "AbsenceEvent.child_paid_days_before": requires_fact(
+        "absence",
+        "event.child_paid_days_before",
+        FactEnforcement.REPORTED,
+        "the days of the year already paid for that child; any other absence "
+        "does not read them",
+    ),
     "PaternityLeaveEvent.paternity_base_pay": requires_fact(
         "paternity_leave",
         "event.paternity_base_pay",
@@ -58,6 +73,16 @@ LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown pay of the month before a medical permit: the indemnity is "
         "computed on the pay of the run, with a missing_fact permit_base_pay "
         "blocker",
+    ),
+    "WeatherStopDay.on_site": requires_fact(
+        "weather_stop",
+        "event.days[].on_site",
+        FactEnforcement.REPORTED,
+        "unknown hours on the site: the rest of the pay the employer owes for a "
+        "long stop is not paid, with a missing_fact on_site blocker",
+    ),
+    "WeatherStopEvent.pending_hours": absence_is_fact(
+        "no hour of integration of earlier months waits for INPS"
     ),
     "MilitaryRecallEvent.military_pay": requires_fact(
         "military_recall",

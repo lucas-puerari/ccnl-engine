@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from ccnl_engine.compensation.models import Allowance
+from ccnl_engine.fund.health.alternative.rules import one_per_group
 from ccnl_engine.fund.health.coverage.rules import covers_worker
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.types import present
@@ -64,17 +65,21 @@ def with_fund_elements(
 
     Returns:
         ``ccnl`` itself when the employer states no funds (a missing fact of
-        the run) or omits none whose element is pay; else a copy.
+        the run) or omits none whose element is pay; else a copy.  The ways of
+        a group owe one element, and none when the employer pays one of them.
     """
     stated = request.employer.contractual_funds
     if stated is None:
         return ccnl
-    omitted = tuple(
+    covered = tuple(
         fund
         for fund in ccnl.parameters.health_funds
-        if fund.alternative_in_pay
-        and fund.code not in stated
-        and covers_worker(fund, request, category, request.level_code, day)
+        if covers_worker(fund, request, category, request.level_code, day)
+    )
+    omitted = tuple(
+        fund
+        for fund in one_per_group(covered, stated)
+        if fund.alternative_in_pay and fund.code not in stated
     )
     if not omitted:
         return ccnl

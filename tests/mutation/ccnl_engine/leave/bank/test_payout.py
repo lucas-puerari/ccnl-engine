@@ -149,7 +149,9 @@ def test_hours_rested_beyond_the_bank_are_not_paid() -> None:
     assert paid.items == ()
     assert paid.decision.status is CalculationStatus.INCOMPLETE
     assert paid.decision.reason_code == "leave_taken_beyond_accrual"
-    assert paid.issues == ()
+    (issue,) = paid.issues
+    assert (issue.code, issue.capability) == ("leave_taken_beyond_accrual", "leave")
+    assert issue.message.startswith("banca_ore: 1.00 hours taken beyond the accrual")
 
 
 def test_the_own_account_is_a_bucket_of_the_rules() -> None:

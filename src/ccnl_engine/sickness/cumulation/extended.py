@@ -13,6 +13,7 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
+from ccnl_engine.sickness.cumulation.doubling.rules import doubled_window_days
 from ccnl_engine.sickness.cumulation.pay_count import (
     doubled_short_days,
     excluded_pay_days,
@@ -20,9 +21,12 @@ from ccnl_engine.sickness.cumulation.pay_count import (
 from ccnl_engine.sickness.cumulation.term import disabled_limit
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Sequence
     from datetime import date
 
     from ccnl_engine.sickness.cumulation.rules import CcnlDay, CumulativeTreatment
+    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+    from ccnl_engine.sickness.models import SicknessEpisode
 
 __all__ = [
     "disability_day",
@@ -31,6 +35,7 @@ __all__ = [
     "full_pay_days",
     "pay_count",
     "pay_excluded",
+    "sick_days",
 ]
 
 
@@ -170,3 +175,21 @@ def disability_unknown(treatment: CumulativeTreatment, day: date) -> bool:
     limit = treatment.comporto_limit()
     grown = disabled_limit(treatment.cumulation, True, limit)
     return limit < treatment.comporto_count(day) <= grown
+
+
+def sick_days(
+    cumulation: SicknessCumulation,
+    episodes: Sequence[SicknessEpisode],
+    first: date,
+    last: date,
+    days: Callable[[date, date], int],
+) -> int:
+    """Return the sick days from ``first`` to ``last``, measured by ``days``.
+
+    Returns:
+        The days of the episodes, those of the short absences the CCNL counts
+        twice added once more.
+    """
+    spans = (e.within(first, last) for e in episodes)
+    doubled = doubled_window_days(cumulation.short_doubled, episodes, first, last, days)
+    return sum(days(*span) for span in spans if span is not None) + doubled
