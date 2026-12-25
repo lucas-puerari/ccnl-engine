@@ -63,7 +63,7 @@ def hourly_leave(
     every_absence = {
         **credit,
         "absences_by_day": False,
-        "parental_by_day": False,
+        "parental_leave_unserved": False,
         "unpaid_days_unserved": False,
     }
     ferie = leave.ferie_accrual

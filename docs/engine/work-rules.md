@@ -483,8 +483,9 @@ permits, the bucket says how, whatever `suspends_accrual` states:
 `unpaid_days_unserved` takes every day without any pay out of the days served,
 or a twenty-sixth off the month under that rule (FIPE art. 114, Turismo art.
 111), `absences_by_day` takes their share of the
-working days off the twelfth (Terme art. 18), the days of a parental leave too
-with `parental_by_day` (Logistica art. 9). The permit hours of a part-time worker are
+working days off the twelfth (Terme art. 18). With `parental_leave_unserved` the
+days of a parental leave are absent too, by the same measure (Logistica art. 9,
+CED art. 119). The permit hours of a part-time worker are
 proportional to the weekly hours; a ramp applies the share in force on the
 last day of the month. What the request cannot tell is not guessed
 silently: a month fraction under a bucket whose rule the text leaves open
