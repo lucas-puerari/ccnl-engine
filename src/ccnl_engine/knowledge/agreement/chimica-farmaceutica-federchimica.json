@@ -265,7 +265,7 @@
       },
       {
         "kind": "simplification",
-        "text": "OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. No table is published from July 2027 (renewal of 15 April 2025, PDF p. 47: 'saranno diffusi non appena definiti'): the minimi of the three sectors end on 30 June 2027 and a run from July stops there; the EDR of the sectors, which starts on the same day, is to be added with them. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica is not a sector of this CCNL: the signed renewals of 13 June 2022 and 15 April 2025 (p. 1) cover 'L'INDUSTRIA CHIMICA, CHIMICO-FARMACEUTICA, DELLE FIBRE CHIMICHE E DEI SETTORI ABRASIVI, LUBRIFICANTI E GPL'; ceramics workers fall under the Confindustria Ceramica CCNL (ceramica-industria-confindustria, ceramica-sanitaria-stoviglieria-confindustria in the bundle). For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. The Abrasivi hourly divisor 173 (2006 text) and the Lubrificanti/GPL quattordicesima are modelled (subsector_rules).",
+        "text": "OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. No table is published from July 2027 (renewal of 15 April 2025, PDF p. 47: 'saranno diffusi non appena definiti'): the minimi of July 2026 stay in force in the file and a run of the three sectors from July 2027 is not payable (limitation sector_tables_july_2027); the EDR of the sectors, which starts on the same day, is to be added with them. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica is not a sector of this CCNL: the signed renewals of 13 June 2022 and 15 April 2025 (p. 1) cover 'L'INDUSTRIA CHIMICA, CHIMICO-FARMACEUTICA, DELLE FIBRE CHIMICHE E DEI SETTORI ABRASIVI, LUBRIFICANTI E GPL'; ceramics workers fall under the Confindustria Ceramica CCNL (ceramica-industria-confindustria, ceramica-sanitaria-stoviglieria-confindustria in the bundle). For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. The Abrasivi hourly divisor 173 (2006 text) and the Lubrificanti/GPL quattordicesima are modelled (subsector_rules).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -341,6 +341,30 @@
         "kind": "info",
         "capability": "termination_notice",
         "text": "TERMINATION NOTICE (art. 41 of the coordinated text of 19 July 2018, unchanged by the renewals of 2022 and 2025): operai 15 days; qualifiche speciali (role qualifica_speciale) of category D (C in the Abrasivi) 1, 1.5, 2 months and of category E 1, 1, 1.5; quadri and impiegati A-B 2, 3, 4 months, C-D 1.5, 2, 3, E-F 1, 1.5, 2, up to 5, 10, over 10 years; resignation at half (22.5 days rounded down to 22); from the next 16th or 1st; indemnity in the TFR base. Lubrificanti e GPL: their own chapter XVII table (subsector lubrificanti), 4 service bands up to over 15 years, operai 3 or 2 months. EmployerProfile.subsector is 'chimica' for a chemical, chemical-pharmaceutical employer: the notice needs it stated, the Lubrificanti e GPL having their own."
+      },
+      {
+        "kind": "simplification",
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "text": "FIBRE, ABRASIVI, LUBRIFICANTI E GPL FROM JULY 2027: the renewal of 15 April 2025 (PDF p. 47) raises the minimi and starts the EDR on 1 July 2027, and leaves the tables of the three sectors to a later publication ('saranno diffusi non appena definiti'). The minimi here are those of July 2026 and no EDR is paid, so a pay from July 2027 is too low.",
+        "limitation": {
+          "variant": "sector_tables_july_2027",
+          "applies_when": {
+            "trigger": "run",
+            "subsectors": [
+              "abrasivi",
+              "fibre",
+              "lubrificanti"
+            ],
+            "effective_from": "2027-07-01"
+          },
+          "remediation": "Read the tables of July 2027 of the three sectors when the parties publish them: the minimi of every level and of the apprentices, and the EDR of each sector, with page and hash.",
+          "status": "awaiting_publication",
+          "awaited": {
+            "publication": "Tables of 1 July 2027 (minimi, IPO and EDR) of the sectors Fibre, Abrasivi, Lubrificanti and GPL of the CCNL B011, by Federchimica, Farmindustria, Filctem CGIL, Femca CISL and Uiltec UIL",
+            "expected_by": "2027-06-30"
+          }
+        }
       }
     ]
   },
@@ -1070,7 +1094,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1793.46",
               "provenance": {
                 "status": "verified",
@@ -1098,11 +1122,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -1203,7 +1222,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1712.78",
               "provenance": {
                 "status": "verified",
@@ -1231,11 +1250,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -1336,7 +1350,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2123.00",
               "provenance": {
                 "status": "verified",
@@ -1364,11 +1378,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -1828,7 +1837,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1858.04",
               "provenance": {
                 "status": "verified",
@@ -1856,11 +1865,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -2324,7 +2328,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1894.29",
               "provenance": {
                 "status": "verified",
@@ -2352,11 +2356,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -2457,7 +2456,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1757.12",
               "provenance": {
                 "status": "verified",
@@ -2485,11 +2484,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -2952,7 +2946,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1939.14",
               "provenance": {
                 "status": "verified",
@@ -2980,11 +2974,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -3085,7 +3074,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1799.26",
               "provenance": {
                 "status": "verified",
@@ -3113,11 +3102,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -3580,7 +3564,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2087.28",
               "provenance": {
                 "status": "verified",
@@ -3608,11 +3592,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -3713,7 +3692,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1911.21",
               "provenance": {
                 "status": "verified",
@@ -3741,11 +3720,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -4208,7 +4182,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2148.76",
               "provenance": {
                 "status": "verified",
@@ -4236,11 +4210,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -4341,7 +4310,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1967.59",
               "provenance": {
                 "status": "verified",
@@ -4369,11 +4338,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -4836,7 +4800,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2191.77",
               "provenance": {
                 "status": "verified",
@@ -4864,11 +4828,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -4969,7 +4928,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2014.47",
               "provenance": {
                 "status": "verified",
@@ -4997,11 +4956,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -5464,7 +5418,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2356.26",
               "provenance": {
                 "status": "verified",
@@ -5492,11 +5446,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -5597,7 +5546,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2166.50",
               "provenance": {
                 "status": "verified",
@@ -5625,11 +5574,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -6092,7 +6036,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2424.86",
               "provenance": {
                 "status": "verified",
@@ -6120,11 +6064,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -6225,7 +6164,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2278.51",
               "provenance": {
                 "status": "verified",
@@ -6253,11 +6192,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -6720,7 +6654,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2501.65",
               "provenance": {
                 "status": "verified",
@@ -6748,11 +6682,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -6853,7 +6782,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2339.55",
               "provenance": {
                 "status": "verified",
@@ -6881,11 +6810,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -7348,7 +7272,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2606.61",
               "provenance": {
                 "status": "verified",
@@ -7376,11 +7300,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -7481,7 +7400,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2521.43",
               "provenance": {
                 "status": "verified",
@@ -7509,11 +7428,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -8018,7 +7932,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2785.98",
               "provenance": {
                 "status": "verified",
@@ -8046,11 +7960,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -8151,7 +8060,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2702.42",
               "provenance": {
                 "status": "verified",
@@ -8179,11 +8088,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -8688,7 +8592,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2883.22",
               "provenance": {
                 "status": "verified",
@@ -8716,11 +8620,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -9227,7 +9126,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2971.59",
               "provenance": {
                 "status": "verified",
@@ -9255,11 +9154,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -9766,7 +9660,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "3285.48",
               "provenance": {
                 "status": "verified",
@@ -9794,11 +9688,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -9899,7 +9788,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "3046.98",
               "provenance": {
                 "status": "verified",
@@ -9927,11 +9816,6 @@
                   "review_id": "2026-12-11-federchimica-comparti"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -10235,7 +10119,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": "2027-07-01",
+            "valid_until": null,
             "value": "2217.97",
             "provenance": {
               "status": "verified",
@@ -10263,11 +10147,6 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
-          },
-          {
-            "valid_from": "2027-07-01",
-            "valid_until": null,
-            "gap_kind": "unknown"
           }
         ]
       },
@@ -10448,7 +10327,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": "2027-07-01",
+            "valid_until": null,
             "value": "3146.00",
             "provenance": {
               "status": "verified",
@@ -10476,11 +10355,6 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
-          },
-          {
-            "valid_from": "2027-07-01",
-            "valid_until": null,
-            "gap_kind": "unknown"
           }
         ]
       },
@@ -10616,7 +10490,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": "2027-07-01",
+            "valid_until": null,
             "value": "2912.00",
             "provenance": {
               "status": "verified",
@@ -10644,11 +10518,6 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
-          },
-          {
-            "valid_from": "2027-07-01",
-            "valid_until": null,
-            "gap_kind": "unknown"
           }
         ]
       },
@@ -10784,7 +10653,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": "2027-07-01",
+            "valid_until": null,
             "value": "2649.00",
             "provenance": {
               "status": "verified",
@@ -10812,11 +10681,6 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
-          },
-          {
-            "valid_from": "2027-07-01",
-            "valid_until": null,
-            "gap_kind": "unknown"
           }
         ]
       },
@@ -10952,7 +10816,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": "2027-07-01",
+            "valid_until": null,
             "value": "2485.00",
             "provenance": {
               "status": "verified",
@@ -10980,11 +10844,6 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
-          },
-          {
-            "valid_from": "2027-07-01",
-            "valid_until": null,
-            "gap_kind": "unknown"
           }
         ]
       },
@@ -11120,7 +10979,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": "2027-07-01",
+            "valid_until": null,
             "value": "2289.00",
             "provenance": {
               "status": "verified",
@@ -11148,11 +11007,6 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
-          },
-          {
-            "valid_from": "2027-07-01",
-            "valid_until": null,
-            "gap_kind": "unknown"
           }
         ]
       },
@@ -11288,7 +11142,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": "2027-07-01",
+            "valid_until": null,
             "value": "2078.00",
             "provenance": {
               "status": "verified",
@@ -11316,11 +11170,6 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
-          },
-          {
-            "valid_from": "2027-07-01",
-            "valid_until": null,
-            "gap_kind": "unknown"
           }
         ]
       },
@@ -11456,7 +11305,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": "2027-07-01",
+            "valid_until": null,
             "value": "1964.00",
             "provenance": {
               "status": "verified",
@@ -11484,11 +11333,6 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
-          },
-          {
-            "valid_from": "2027-07-01",
-            "valid_until": null,
-            "gap_kind": "unknown"
           }
         ]
       },
@@ -11624,7 +11468,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": "2027-07-01",
+            "valid_until": null,
             "value": "1799.00",
             "provenance": {
               "status": "verified",
@@ -11652,11 +11496,6 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
-          },
-          {
-            "valid_from": "2027-07-01",
-            "valid_until": null,
-            "gap_kind": "unknown"
           }
         ]
       },
@@ -11792,7 +11631,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": "2027-07-01",
+            "valid_until": null,
             "value": "3652.00",
             "provenance": {
               "status": "verified",
@@ -11820,11 +11659,6 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
-          },
-          {
-            "valid_from": "2027-07-01",
-            "valid_until": null,
-            "gap_kind": "unknown"
           }
         ]
       },
@@ -12005,7 +11839,7 @@
           },
           {
             "valid_from": "2026-07-01",
-            "valid_until": "2027-07-01",
+            "valid_until": null,
             "value": "3302.00",
             "provenance": {
               "status": "verified",
@@ -12033,11 +11867,6 @@
                 "review_id": "2026-12-11-federchimica-comparti"
               }
             }
-          },
-          {
-            "valid_from": "2027-07-01",
-            "valid_until": null,
-            "gap_kind": "unknown"
           }
         ]
       },
@@ -13545,7 +13374,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1793.46",
               "provenance": {
                 "status": "verified",
@@ -13573,11 +13402,6 @@
                   "review_id": "2026-12-24-ai-chimica-sector-apprentices"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -13679,7 +13503,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1830.87",
               "provenance": {
                 "status": "verified",
@@ -13707,11 +13531,6 @@
                   "review_id": "2026-12-24-ai-chimica-sector-apprentices"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -13813,7 +13632,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1998.03",
               "provenance": {
                 "status": "verified",
@@ -13841,11 +13660,6 @@
                   "review_id": "2026-12-24-ai-chimica-sector-apprentices"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -13947,7 +13761,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2206.25",
               "provenance": {
                 "status": "verified",
@@ -13975,11 +13789,6 @@
                   "review_id": "2026-12-24-ai-chimica-sector-apprentices"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -14081,7 +13890,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2441.22",
               "provenance": {
                 "status": "verified",
@@ -14109,11 +13918,6 @@
                   "review_id": "2026-12-24-ai-chimica-sector-apprentices"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -14215,7 +14019,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2700.52",
               "provenance": {
                 "status": "verified",
@@ -14243,11 +14047,6 @@
                   "review_id": "2026-12-24-ai-chimica-sector-apprentices"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -14433,7 +14232,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1712.78",
               "provenance": {
                 "status": "verified",
@@ -14461,11 +14260,6 @@
                   "review_id": "2026-12-24-ai-chimica-sector-apprentices"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -14566,7 +14360,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1735.79",
               "provenance": {
                 "status": "verified",
@@ -14594,11 +14388,6 @@
                   "review_id": "2026-12-24-ai-chimica-sector-apprentices"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -14699,7 +14488,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "1828.44",
               "provenance": {
                 "status": "verified",
@@ -14727,11 +14516,6 @@
                   "review_id": "2026-12-24-ai-chimica-sector-apprentices"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -14832,7 +14616,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2041.05",
               "provenance": {
                 "status": "verified",
@@ -14860,11 +14644,6 @@
                   "review_id": "2026-12-24-ai-chimica-sector-apprentices"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -14965,7 +14744,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2341.38",
               "provenance": {
                 "status": "verified",
@@ -14993,11 +14772,6 @@
                   "review_id": "2026-12-24-ai-chimica-sector-apprentices"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         },
@@ -15098,7 +14872,7 @@
             },
             {
               "valid_from": "2026-07-01",
-              "valid_until": "2027-07-01",
+              "valid_until": null,
               "value": "2641.51",
               "provenance": {
                 "status": "verified",
@@ -15126,11 +14900,6 @@
                   "review_id": "2026-12-24-ai-chimica-sector-apprentices"
                 }
               }
-            },
-            {
-              "valid_from": "2027-07-01",
-              "valid_until": null,
-              "gap_kind": "unknown"
             }
           ]
         }
@@ -15193,7 +14962,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "6c97f020222ff076b89bc4477c57380d07bc8e77bba283de1931247ca3c70871",
+    "source_hash": "4efe0e2cb23d56d8fab6b70f619dd933f5450fcfabf48a1076dd224985447cb8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -27749,7 +27518,7 @@
           "The Abrasivi had the elemento perequativo of the chemical sector: a D1 31.00 EUR a month in place of 28.00.",
           "The category B of the Abrasivi had the EAR of 100.00 EUR a month, which the sector gives to the category A alone.",
           "The GPL had no elemento perequativo but at level F, 21.00 EUR in place of 22.00; the Lubrificanti had it at level F, which art. 50 does not owe them.",
-          "From July 2027 the three sectors were paid the minimi of July 2026, with the EDR of the chemical sector in the Fibre, the Abrasivi and the level F of the Lubrificanti e GPL. The renewal of 15 April 2025 leaves their tables to a later publication (PDF p. 47): the minimi end on 30 June 2027 and those runs now stop.",
+          "From July 2027 the three sectors were paid the minimi of July 2026, with the EDR of the chemical sector in the Fibre, the Abrasivi and the level F of the Lubrificanti e GPL. The renewal of 15 April 2025 leaves their tables to a later publication (PDF p. 47): those runs keep the minimi of July 2026, without the EDR, and are not payable until the tables are published.",
           "The Abrasivi on 3x5 and 3x6 had 8 hours of permits too many; their day of ferie left at the end was the pay over 21.875 in place of 21.625.",
           "The level F of the Lubrificanti e GPL had the leave of the chemical sector: 25 days past ten years in place of 23, and 27 past eighteen."
         ]
