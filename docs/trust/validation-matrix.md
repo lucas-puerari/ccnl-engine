@@ -35,7 +35,8 @@ output, or list what it still misses at each level in
 | `autoscuole-unasca` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
 | `aziende-termali-federterme` | 3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | tax, net, tfr | base_salary, gross, employee_contributions, employer_contributions, employer_cost |
 | `aziende-termali-federterme` | 1 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
-| `commercio-confcommercio` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | base_salary |
+| `commercio-confcommercio` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tfr | employee_contributions, employer_contributions, tax, net | base_salary, gross, employer_cost |
+| `commercio-confcommercio` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary | gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
 | `cooperative-sociali` | C1 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 | `edilizia-ance-impiegati` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross | employee_contributions, employer_contributions, tax, net, tfr, employer_cost | — |
 | `industria-turistica-federturismo` | C3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
@@ -43,26 +44,27 @@ output, or list what it still misses at each level in
 | `lavoro-domestico-convivente-orario-ridotto` | BS | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions, employer_contributions, tax, net | tfr, employer_cost | — |
 | `lavoro-domestico-convivente` | CS | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions, employer_contributions, tax, net | tfr, employer_cost | — |
 | `lavoro-domestico-non-convivente` | BS | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions, employer_contributions, tax, net, tfr, employer_cost | — | — |
-| `logistica-trasporto-confetra-viaggiante` | C3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | employee_contributions | employer_contributions, tax, net, tfr, employer_cost | base_salary, gross |
+| `logistica-trasporto-confetra-viaggiante` | C3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | employee_contributions | employer_contributions, tax, net, tfr | base_salary, gross, employer_cost |
 | `logistica-trasporto-confetra-viaggiante` | C3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary | gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
-| `logistica-trasporto-confetra` | 3S | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | employee_contributions | employer_contributions, tax, net, tfr, employer_cost | base_salary, gross |
+| `logistica-trasporto-confetra` | 3S | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | employee_contributions | employer_contributions, tax, net, tfr | base_salary, gross, employer_cost |
 | `logistica-trasporto-confetra` | 3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary | gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
 | `metalmeccanico-confapi` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary | gross, employee_contributions, employer_contributions, tax, net, tfr, employer_cost | — |
 | `metalmeccanico-federmeccanica` | C3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | base_salary, gross, employee_contributions, tax, net, tfr | — | employer_contributions, employer_cost |
 | `metalmeccanico-federmeccanica` | C3 | termination, 2026-04, synthetic inputs | PagheOpen 02.80.34 | base_salary | gross, employee_contributions, employer_contributions, tax, net, tfr, employer_cost | — |
 | `pubblici-esercizi-fipe-angem-ristorazione-collettiva` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 | `pubblici-esercizi-fipe-angem-ristorazione-collettiva` | 4 | ordinary month, 2026-10, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary | gross, employee_contributions, employer_contributions, tax, net, tfr, employer_cost | — |
-| `pubblici-esercizi-fipe-angem` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tfr | employee_contributions, employer_contributions, tax, net, employer_cost | base_salary, gross |
+| `pubblici-esercizi-fipe-angem` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tfr | employee_contributions, employer_contributions, tax, net | base_salary, gross, employer_cost |
 | `pubblici-esercizi-fipe-angem` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
 | `pulizia-artigianato-confartigianato` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 | `studi-professionali-confprofessioni` | 3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 | `terziario-confesercenti` | IV | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tfr | employee_contributions, employer_contributions, tax, net | base_salary, gross, employer_cost |
-| `turismo-federalberghi` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | base_salary |
+| `turismo-federalberghi` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | tfr | employee_contributions, employer_contributions, tax, net | base_salary, gross, employer_cost |
+| `turismo-federalberghi` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
 
 Totals matched against any independent output (provider packets, real or generated payslips, official worked examples), per CCNL:
 
 - `autoscuole-unasca`: tax, tfr
-- `commercio-confcommercio`: base_salary, gross, tfr
+- `commercio-confcommercio`: base_salary, tfr
 - `cooperative-sociali`: base_salary, gross, tfr
 - `edilizia-ance-impiegati`: base_salary, gross
 - `edilizia-ance`: base_salary, gross, employee_contributions
@@ -80,7 +82,7 @@ Totals matched against any independent output (provider packets, real or generat
 - `pulizia-artigianato-confartigianato`: base_salary, gross, tfr
 - `studi-professionali-confprofessioni`: base_salary, gross, tfr
 - `terziario-confesercenti`: tfr
-- `turismo-federalberghi`: base_salary, gross, tfr
+- `turismo-federalberghi`: base_salary, tfr
 
 Employer cost has an independent comparison for every `production` CCNL.
 
@@ -90,7 +92,7 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 |---|---|---|---|---|---|---|---|---|
 | `autoscuole-unasca` | explained | explained | explained | explained | independent | explained | independent | explained |
 | `aziende-termali-federterme` | explained | explained | explained | explained | explained | explained | explained | explained |
-| `commercio-confcommercio` | independent | independent | explained | explained | explained | explained | independent | explained |
+| `commercio-confcommercio` | independent | explained | explained | explained | explained | explained | independent | explained |
 | `cooperative-sociali` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `edilizia-ance-impiegati` | independent | independent | explained | explained | explained | explained | explained | explained |
 | `industria-turistica-federturismo` | independent | independent | explained | explained | explained | explained | independent | explained |
@@ -105,9 +107,9 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `pubblici-esercizi-fipe-angem-ristorazione-collettiva` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `pulizia-artigianato-confartigianato` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `studi-professionali-confprofessioni` | independent | independent | explained | explained | explained | explained | independent | explained |
-| `turismo-federalberghi` | independent | independent | explained | explained | explained | explained | independent | explained |
+| `turismo-federalberghi` | independent | explained | explained | explained | explained | explained | independent | explained |
 
-Totals with an independent match: 58 of 144; net 4 of 18; employer cost 1 of 18.
+Totals with an independent match: 56 of 144; net 4 of 18; employer cost 1 of 18.
 
 What the output of the provider does not prove, and the text that does:
 

@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 102 (CNEL H052), level 5, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-23",
-    "independence": "Independent software with its own INPS and tax tables, not derived from ccnl-engine; INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. Its pay table of this CCNL stops at 2015, so the pay of the month, 1557.44, is entered by hand: the gross proves the sum of the elements, not the minimum. Also entered by hand as facts of the case: the element of the employer outside the EBNT, 9.34, the element of the employer outside the health fund, 14.00, and the 5% substitute tax on the renewal increment of 103.20.",
+    "independence": "Independent software with its own INPS and tax tables, not derived from ccnl-engine; INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. Its pay table of this CCNL stops at 2015, so the pay of the month, 1557.44, was entered by us, with the element of the employer outside the EBNT, 9.34, and the element of the employer outside the health fund, 14.00. So the base salary, the gross and the employer cost are not counted; the INPS, the tax, the net and the TFR compare the rates and the calculation of the program over a pay entered by us. Entered by hand too: the renewal increment of 103.20 taxed at 5%.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
@@ -60,8 +60,8 @@
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "match",
-      "explanation": "Single daily line 60.79923 x 26 = 1580.78: pay of the month 1557.44, EBNT element 9.34 and health fund element 14.00, each entered by hand."
+      "result": "pending",
+      "explanation": "Provider 1580.78, one daily line 60.79923 x 26. It is the sum of the pay entered by us, 1557.44 + 9.34 of the EBNT element + 14.00 of the health fund element: not independent."
     },
     {
       "output": "employee_contributions",
@@ -114,13 +114,13 @@
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "explained_difference",
-      "explanation": "Provider total by components 2154.94 = gross 1580.78 + INPS 464.97 + TFR 109.19, no funds. Engine 2166.05 = 1580.78 + 476.09 + 109.18: 11.11 is the 11.12 of the later INPS rates less the 0.01 of the TFR."
+      "result": "pending",
+      "explanation": "The provider stores no employer cost; by components it is 2154.94 = 1580.78 + 464.97 + 109.19, and the gross in it was entered by us: not independent. The engine is 11.11 higher, the 11.12 of the later INPS rates less 0.01 of the TFR."
     }
   ],
   "review": {
     "reviewer": "claude-opus-5-6",
-    "date": "2026-12-23",
+    "date": "2026-12-25",
     "owner": "maintainer",
     "review_by": "2027-06-23"
   },
@@ -136,7 +136,9 @@
       "tfr": "109.19"
     },
     "pending": [
-      "base_salary"
+      "base_salary",
+      "gross",
+      "employer_cost"
     ],
     "progressivi": {
       "opening": "zero_balances_at_january",
@@ -144,7 +146,8 @@
       "march": "compared run"
     },
     "excluded_items": [
-      "no INAIL in the provider payslip"
+      "every element of the pay was entered by us: no evidence for the base salary, the gross and the employer cost that holds it",
+      "no INAIL and no employer cost total in the provider"
     ],
     "perimeter": {
       "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
@@ -156,7 +159,7 @@
     },
     "date": "2026-12-23",
     "reason": "Same synthetic inputs computed by an independent payroll program",
-    "closure_evidence": "Gross equal, TFR within 0.01; INPS differs by the FIS and CIGS rates later than the 2019 row of the provider; tax and net by the renewal increment taxed at 5%, which the provider counts in the presumed income (AdE circ. 2/E/2026 p. 7 excludes it)",
+    "closure_evidence": "TFR within 0.01; INPS differs by the FIS and CIGS rates later than the 2019 row of the provider; tax and net by the renewal increment taxed at 5%, which the provider counts in the presumed income (AdE circ. 2/E/2026 p. 7 excludes it)",
     "artifact_sha256": "2402924e884f6cc5b08fed6c2c4b5a92ff46032a24b376aec04b0ede41972f8e",
     "provider_version": "PagheOpen 02.80.34"
   }

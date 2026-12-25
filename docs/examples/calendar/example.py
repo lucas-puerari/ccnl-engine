@@ -1,11 +1,14 @@
-"""Full-year run: standard calendar derived from the CCNL, then an override.
+"""Full-year run: standard calendar derived from the CCNL, then its changes.
 
 Without ``calendar_override`` the engine runs the calendar the CCNL grants.  A custom
 calendar is accepted only as a ``CalendarOverride`` with a domain reason; an
 override that drops or lowers a CCNL extra month raises ``InvalidInputError``.
+``payment_dates`` moves the day a run is paid on, and leaves the run as it is.
 ``plan_payments`` lists the payments of a plan before computing them, and
 ``calculate_next_period`` computes them one at a time from the last state.
 """
+
+from datetime import date
 
 from ccnl_engine import (
     CompetenceYearPlan,
@@ -21,11 +24,15 @@ from ccnl_engine.inputs import Permanent
 engine = PayrollEngine.bundled()
 
 
-def year_request(calendar: CalendarOverride | None = None) -> CompetenceYearPlan:
+def year_request(
+    calendar: CalendarOverride | None = None,
+    payment_dates: dict[str, date] | None = None,
+) -> CompetenceYearPlan:
     """Build a Commercio level 4 input for 2026.
 
     Returns:
-        The year input, with ``calendar`` as the optional override.
+        The year input, with ``calendar`` as the optional override and the
+        days of ``payment_dates``, by run id.
     """
     return CompetenceYearPlan(
         year=2026,
@@ -36,6 +43,7 @@ def year_request(calendar: CalendarOverride | None = None) -> CompetenceYearPlan
         ),
         employer=EmployerProfile(headcount=Headcount(50)),
         calendar_override=calendar,
+        payment_dates=payment_dates or {},
     )
 
 
@@ -51,14 +59,12 @@ for r in result.period_results:
     run_label = r.run.run_id if r.run else str(r.period_id)
     print(f"  {run_label:30s}  gross={r.period_gross}")
 
-# Same entitlement, quattordicesima paid with the July salary.
-july = CalendarOverride(
-    calendar=WorkCalendar.from_additional_months(2026, 14, fourteenth_payment_month=7),
-    reason=CalendarOverrideReason.PAYMENT_MONTH,
-    note="quattordicesima paid with the July salary",
-)
-moved = engine.calculate_competence_year(year_request(july))
-print(f"Runs with July quattordicesima: {len(moved.period_results)}")
+# Quattordicesima paid with the July salary: Commercio accrues it from July to
+# June, so the run stays the one of June and only its day moves.
+july = {"2026-06-fourteenth": date(2026, 7, 27)}
+moved = engine.calculate_competence_year(year_request(payment_dates=july))
+assert moved.annual_gross == result.annual_gross
+print(f"Runs with the quattordicesima paid in July: {len(moved.period_results)}")
 
 # Dropping the quattordicesima is rejected whatever the reason.
 only_thirteenth = CalendarOverride(
