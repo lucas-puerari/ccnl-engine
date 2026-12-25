@@ -730,7 +730,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "8 training/exam days, 3 bereavement, 3 personal, 15 marriage at full pay including coordination but excluding attendance/overtime; test."
+      "remediation": "Art. 18 (PDF p. 24). The fifteen days of marriage are paid by work_rules.insured_absence.employer_paid. Missing: the eight days of exams and training, three of bereavement and three of personal reasons, with their limits."
     },
     {
       "id": "parental_leave_first_30_days",
