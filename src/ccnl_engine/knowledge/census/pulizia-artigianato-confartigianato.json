@@ -11,11 +11,36 @@
         "section": "Art. 23"
       },
       "discriminant": "ex_festivity_32_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.leave_rules.permits",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_leave_of_a_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_first_month[16-22-32]",
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_first_month[17-22-32]",
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_first_month[18-0-0]",
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_abolished_holidays_are_paid_in_september"
+      ],
+      "remediation": "Recheck Art. 23 (2014, PDF p. 13) when the text changes. The 4 days of rest of Rome are the same 32 hours."
+    },
+    {
+      "id": "annual_leave_first_year_twelfths",
+      "institute": "annual_leave",
+      "variant": "first_year_twelfths",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 24"
+      },
+      "discriminant": "first_year_twelfths",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_first_month[16-22-32]",
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_first_month[17-22-32]",
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_first_month[18-0-0]"
+      ],
+      "remediation": "Recheck Art. 24 (2014, PDF p. 13) when the text changes."
     },
     {
       "id": "annual_leave_five_days",
@@ -30,9 +55,9 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_week_days.py::test_the_ferie_accrue_by_the_days_of_the_week[5-22-pulizia-artigianato-confartigianato-3]"
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_leave_of_a_year[five-days]"
       ],
-      "remediation": "Recheck the linked test against the signed text."
+      "remediation": "Recheck Art. 24 (2014, PDF p. 13) when the text changes."
     },
     {
       "id": "annual_leave_flex_16_hours",
@@ -43,11 +68,14 @@
         "section": "Art. 21"
       },
       "discriminant": "flex_16_hours",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.leave_rules.permits",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_permits_of_the_year_are_paid_in_december",
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_permits_taken_are_not_paid"
+      ],
+      "remediation": "Recheck Art. 21 (2014, PDF p. 12) when the text changes."
     },
     {
       "id": "annual_leave_flex_extra_8_hours",
@@ -58,11 +86,45 @@
         "section": "Art. 21"
       },
       "discriminant": "flex_extra_8_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.leave_rules.permits",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_leave_of_a_year[flexible-year]"
+      ],
+      "remediation": "Recheck Art. 21 (2014, PDF p. 12) when the text changes."
+    },
+    {
+      "id": "annual_leave_holidays_in_ferie",
+      "institute": "annual_leave",
+      "variant": "holidays_in_ferie",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 24"
+      },
+      "discriminant": "holidays_in_ferie",
       "rule": "ccnl/pulizia-artigianato-confartigianato:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "remediation": "Art. 24 (2014, PDF p. 13): 'sarà prolungato tale periodo per il numero delle suddette festività': the caller counts no day of ferie on a holiday; the month's pay runs on unchanged."
+    },
+    {
+      "id": "annual_leave_left_at_the_end",
+      "institute": "annual_leave",
+      "variant": "left_at_the_end",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 24"
+      },
+      "discriminant": "left_at_the_end",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.leave_rules.termination",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_leave_left_at_the_end"
+      ],
+      "remediation": "Recheck Art. 24 (2014, PDF p. 13) when the text changes."
     },
     {
       "id": "annual_leave_six_days",
@@ -77,9 +139,150 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_week_days.py::test_the_ferie_accrue_by_the_days_of_the_week[6-26-pulizia-artigianato-confartigianato-3]"
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_leave_of_a_year[six-days]"
       ],
-      "remediation": "Recheck the linked test against the signed text."
+      "remediation": "Recheck Art. 24 (2014, PDF p. 13) when the text changes."
+    },
+    {
+      "id": "apprenticeship_end_of_the_training",
+      "institute": "apprenticeship",
+      "variant": "end_of_the_training",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 58 punto 6"
+      },
+      "discriminant": "end_of_the_training",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_pay_of_the_worker_kept_on[last-month]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_pay_of_the_worker_kept_on[kept-on]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_pay_of_the_worker_kept_on[after-a-year]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_pay_of_the_worker_kept_on[from-unemployment]"
+      ],
+      "remediation": "Recheck Art. 58 punto 6 (2022, PDF p. 19) when the text changes. A shorter training for a school title: Apprentice.training_ends_on."
+    },
+    {
+      "id": "apprenticeship_former_periods",
+      "institute": "apprenticeship",
+      "variant": "former_periods",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 58 punto 5"
+      },
+      "discriminant": "former_periods",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 58 punto 5 (2022, PDF p. 19): 'La retribuzione iniziale dell'apprendista che abbia già prestato altri periodi di tirocinio': the caller counts those months in Apprentice.months_elapsed, which chooses the share; no amount of its own."
+    },
+    {
+      "id": "apprenticeship_months_with_the_former_firm",
+      "institute": "apprenticeship",
+      "variant": "months_with_the_former_firm",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 43 c. 13"
+      },
+      "discriminant": "months_with_the_former_firm",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 43 c. 13 (2014, PDF p. 24): 'il periodo di apprendistato già svolto': the caller counts those months in Apprentice.months_elapsed, which chooses the share; no amount of its own."
+    },
+    {
+      "id": "apprenticeship_net_pay_cap",
+      "institute": "apprenticeship",
+      "variant": "net_pay_cap",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 58 punto 7"
+      },
+      "discriminant": "net_pay_cap",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.apprentice_net_cap",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[5-1-gruppo-4anni-L5-36-1255.41-1343.58]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_pay_of_the_worker_kept_on[last-month]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_pay_of_the_worker_kept_on[kept-on]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_pay_of_the_worker_kept_on[after-a-year]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_pay_of_the_worker_kept_on[from-unemployment]",
+        "tests/mutation/ccnl_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[in-training]",
+        "tests/mutation/ccnl_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[ends-inside]",
+        "tests/mutation/ccnl_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[after]",
+        "tests/mutation/ccnl_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[last-month-of-the-year]",
+        "tests/mutation/ccnl_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[after-the-year]"
+      ],
+      "remediation": "Recheck Art. 58 punto 7 (2022, PDF p. 21) when the text changes."
+    },
+    {
+      "id": "apprenticeship_probation_hours_worked",
+      "institute": "apprenticeship",
+      "variant": "probation_hours_worked",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 58 punto 4"
+      },
+      "discriminant": "probation_hours_worked",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.probation_exit",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_a_dismissal_in_the_probation_pays_the_days"
+      ],
+      "remediation": "Recheck Art. 58 punto 4 (2022, PDF p. 18) when the text changes."
+    },
+    {
+      "id": "apprenticeship_same_rules_as_the_others",
+      "institute": "apprenticeship",
+      "variant": "same_rules_as_the_others",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 58 punti 13 e 14"
+      },
+      "discriminant": "same_rules_as_the_others",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 58 punti 13 e 14 (2022, PDF p. 24): 'agli apprendisti trova applicazione quanto previsto in materia dal presente C.C.N.L. per i lavoratori qualificati': no rule of its own: the sickness and the ferie of the rows of arts. 24 and 44 are paid to an apprentice too."
+    },
+    {
+      "id": "apprenticeship_suspension_moves_the_end",
+      "institute": "apprenticeship",
+      "variant": "suspension_moves_the_end",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 58 punto 12"
+      },
+      "discriminant": "suspension_moves_the_end",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 58 punto 12 (2022, PDF p. 24): 'è possibile prolungare la durata del periodo di apprendistato': an option of the employer, who tells the new end: the caller states it (Apprentice.training_ends_on). The suspension counts for the share of the pay."
+    },
+    {
+      "id": "base_salary_advances_absorbed",
+      "institute": "base_salary",
+      "variant": "advances_absorbed",
+      "source": {
+        "document_id": "pulizia-artigianato-rinnovo-2025",
+        "section": "Art. 35"
+      },
+      "discriminant": "advances_absorbed",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#levels",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_unpaid_text.py::test_an_advance_on_the_increases[60-20]",
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_unpaid_text.py::test_an_advance_on_the_increases[40-0]"
+      ],
+      "remediation": "Recheck Art. 35 (2025, PDF p. 6) when the text changes. The caller states the advance as an absorbable IndividualElement."
     },
     {
       "id": "base_salary_apprentice_group_one",
@@ -92,9 +295,17 @@
       "discriminant": "apprentice_group_one",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[5-1-gruppo-4anni-L5-11-913.48-1001.65]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[5-1-gruppo-4anni-L5-12-1043.98-1132.15]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[5-1-gruppo-4anni-L5-24-1174.47-1262.64]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[5-1-gruppo-4anni-L5-36-1255.41-1343.58]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_levels_a_group_leaves_out[6-3-gruppo-18mesi-L4-L5]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_levels_a_group_leaves_out[1-4-gruppo-impiegati-30mesi-L4-L2]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_levels_a_group_leaves_out[2-2-gruppo-3anni-L3S-L3]"
+      ],
+      "remediation": "Recheck Art. 58 punto 7 (2022, PDF p. 21) when the text changes. The group names pool maintenance and no level: level 5 is read from the declaratorie."
     },
     {
       "id": "base_salary_apprentice_group_three",
@@ -107,9 +318,14 @@
       "discriminant": "apprentice_group_three",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[5-3-gruppo-18mesi-L4-L5-5-848.23-936.40]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[5-3-gruppo-18mesi-L4-L5-6-1043.98-1132.15]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[5-3-gruppo-18mesi-L4-L5-12-1174.47-1262.64]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[4-3-gruppo-18mesi-L4-L5-12-1213.29-1307.02]"
+      ],
+      "remediation": "Recheck Art. 58 punto 7 (2022, PDF p. 21) when the text changes. Eighteen months and three 'anni' in the table: read as three half-years."
     },
     {
       "id": "base_salary_apprentice_group_two",
@@ -122,9 +338,14 @@
       "discriminant": "apprentice_group_two",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[3S-2-gruppo-3anni-L3S-L3-0-1033.67-1143.53]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[3S-2-gruppo-3anni-L3S-L3-12-1181.34-1291.20]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[3S-2-gruppo-3anni-L3S-L3-24-1329.00-1438.86]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_pay_of_the_worker_kept_on[last-month]"
+      ],
+      "remediation": "Recheck Art. 58 punto 7 (2022, PDF p. 21) when the text changes."
     },
     {
       "id": "base_salary_apprentice_impiegati",
@@ -137,9 +358,78 @@
       "discriminant": "apprentice_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[2-4-gruppo-impiegati-30mesi-L4-L2-0-1066.46-1180.04]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[2-4-gruppo-impiegati-30mesi-L4-L2-12-1218.82-1332.40]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_share_of_the_tabellare[2-4-gruppo-impiegati-30mesi-L4-L2-24-1371.17-1484.75]"
+      ],
+      "remediation": "Recheck Art. 58 punto 7 (2022, PDF p. 21) when the text changes."
+    },
+    {
+      "id": "base_salary_entry_level_nine_months",
+      "institute": "base_salary",
+      "variant": "entry_level_nine_months",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 16"
+      },
+      "discriminant": "entry_level_nine_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#levels",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_nine_months_at_level_six[ninth-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_nine_months_at_level_six[after-nine-months]"
+      ],
+      "remediation": "Recheck Art. 16 (2014, PDF p. 10) when the text changes."
+    },
+    {
+      "id": "base_salary_former_firm_better_terms",
+      "institute": "base_salary",
+      "variant": "former_firm_better_terms",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 43 c. 16"
+      },
+      "discriminant": "former_firm_better_terms",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:base_salary",
+      "calculation": "base_salary",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "remediation": "Art. 43 c. 16 (2014, PDF p. 25): 'garantirà al lavoratore il trattamento economico e normativo precedentemente riconosciuto': it keeps a pay above the contract, whose amount the clause does not set; the caller states an IndividualElement."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 41"
+      },
+      "discriminant": "higher_duties",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#levels",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_unpaid_text.py::test_ten_days_of_higher_duties"
+      ],
+      "remediation": "Recheck Art. 41 (2014, PDF p. 23) when the text changes."
+    },
+    {
+      "id": "base_salary_late_payment_interest",
+      "institute": "base_salary",
+      "variant": "late_payment_interest",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 31"
+      },
+      "discriminant": "late_payment_interest",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:base_salary",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 31 (2014, PDF p. 18): 'decorreranno di pieno diritto gli interessi': it follows from the day the employer pays, after the run, which computes the pay due. The resignation it allows is a TerminationCause of the caller."
     },
     {
       "id": "base_salary_part_time",
@@ -152,9 +442,32 @@
       "discriminant": "part_time",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.hourly_divisor",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_a_part_timer",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tredicesima[half-time]"
+      ],
+      "remediation": "Recheck Art. 25 lett. h (2022, PDF p. 10) when the text changes."
+    },
+    {
+      "id": "base_salary_probation_pay",
+      "institute": "base_salary",
+      "variant": "probation_pay",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 15"
+      },
+      "discriminant": "probation_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.probation_exit",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_a_dismissal_in_the_probation[third-month]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_a_dismissal_in_the_probation[second-month]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_a_dismissal_in_the_probation[level-two]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_a_dismissal_in_the_probation[operaio]"
+      ],
+      "remediation": "Recheck Art. 15 (2014, PDF p. 8) when the text changes. DECLARED READING: the half month is owed at levels 1 and 2 alone, the only ones the clause gives a term."
     },
     {
       "id": "base_salary_quadri_allowance",
@@ -167,9 +480,43 @@
       "discriminant": "quadri_allowance",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#levels",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_pay_text.py::test_the_function_allowance_of_the_quadri[quadro]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_pay_text.py::test_the_function_allowance_of_the_quadri[impiegato]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tredicesima[quadro]"
+      ],
+      "remediation": "Recheck Art. 16, normativa quadri, punto 6 (2014, PDF p. 10) when the text changes."
+    },
+    {
+      "id": "base_salary_regional_agreements",
+      "institute": "base_salary",
+      "variant": "regional_agreements",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 6"
+      },
+      "discriminant": "regional_agreements",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:base_salary",
+      "calculation": "base_salary",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "remediation": "Art. 6 (2014, PDF p. 5): 'applicare anche il contratto collettivo di lavoro regionale': the clause only sends to a regional agreement, so it owes no amount by itself; the caller states an IndividualElement."
+    },
+    {
+      "id": "base_salary_sent_home",
+      "institute": "base_salary",
+      "variant": "sent_home",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 20"
+      },
+      "discriminant": "sent_home",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:base_salary",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 20 (2014, PDF p. 11): 'diritto al trattamento retributivo che gli sarebbe spettato come se avesse lavorato': the month's pay runs on unchanged, so the run needs no event."
     },
     {
       "id": "base_salary_special_allowance_level_five",
@@ -184,9 +531,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_pulizia_artigianato_indennita.py::test_tabellare_and_special_allowance[5-day5-1264.97-88.17]"
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_pay_text.py::test_the_special_allowance_of_each_level[5-83.17-88.17]"
       ],
-      "remediation": "Recheck the linked test against the signed text."
+      "remediation": "Recheck Art. 37 (2022, PDF p. 28) when the text changes."
     },
     {
       "id": "base_salary_special_allowance_other_levels",
@@ -197,11 +544,20 @@
         "section": "Art. 37"
       },
       "discriminant": "special_allowance_other_levels",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 2022 signed table leaves all non-level-5 cells blank; negotiate/locate signed level amounts; current bundle extrapolates other levels without signed values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_pay_text.py::test_the_special_allowance_of_each_level[1-126.55-131.55]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_pay_text.py::test_the_special_allowance_of_each_level[2-108.58-113.58]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_pay_text.py::test_the_special_allowance_of_each_level[3S-104.86-109.86]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_pay_text.py::test_the_special_allowance_of_each_level[3-96.81-101.81]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_pay_text.py::test_the_special_allowance_of_each_level[4-88.73-93.73]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_pay_text.py::test_the_special_allowance_of_each_level[6-76.97-81.97]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_pay_text.py::test_the_function_allowance_of_the_quadri[quadro]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_pay_text.py::test_the_function_allowance_of_the_quadri[impiegato]"
+      ],
+      "remediation": "Recheck Art. 37 (2022, PDF p. 28) when the text changes. The amounts are on p. 4 of the verbale integrativo of 2 November 2022."
     },
     {
       "id": "base_salary_tabellare_2026_2027",
@@ -214,9 +570,54 @@
       "discriminant": "tabellare_2026_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#levels",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tabellare_of_the_renewal[1-1611.06-273.82-tranches0]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tabellare_of_the_renewal[2-1476.82-251.01-tranches1]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tabellare_of_the_renewal[3S-1431.41-243.29-tranches2]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tabellare_of_the_renewal[3-1382.38-234.95-tranches3]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tabellare_of_the_renewal[4-1306.78-222.11-tranches4]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tabellare_of_the_renewal[5-1264.97-215.00-tranches5]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tabellare_of_the_renewal[6-1218.54-207.10-tranches6]",
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_the_month_is_the_week_of_forty_hours"
+      ],
+      "remediation": "Recheck Art. 35 tabelle (2025, PDF p. 7) when the text changes."
+    },
+    {
+      "id": "bilateral_funds_ebna_contribution",
+      "institute": "bilateral_funds",
+      "variant": "ebna_contribution",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 7"
+      },
+      "discriminant": "ebna_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.employer_funds",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[both]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[no-sanarti]"
+      ],
+      "remediation": "Recheck Art. 7 (2014, PDF p. 6) when the text changes. 11.65 a month, whole for part-timers and apprentices, by the agreement of 17 December 2021."
+    },
+    {
+      "id": "bilateral_funds_fsba_contribution",
+      "institute": "bilateral_funds",
+      "variant": "fsba_contribution",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 7"
+      },
+      "discriminant": "fsba_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.solidarity_fund",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_wage_integration_fund[15-6.80-2.27]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_wage_integration_fund[16-11.33-3.78]"
+      ],
+      "remediation": "Recheck Art. 7 (2014, PDF p. 5) when the text changes. The rates are those of the regulation of 11 September 2024."
     },
     {
       "id": "bilateral_funds_non_contributing_ear",
@@ -227,11 +628,32 @@
         "section": "Art. 7 punto 4"
       },
       "discriminant": "non_contributing_ear",
-      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.health_funds",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#levels",
       "calculation": "bilateral_funds",
-      "state": "unverified",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[both]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[no-sanarti]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[no-ebna]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[neither]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_tredicesima_of_a_firm_outside"
+      ],
+      "remediation": "Recheck Art. 7 punto 4 (2014, PDF p. 5) when the text changes. 30.00 from the renewal of 2022 and the agreement of 17 December 2021."
+    },
+    {
+      "id": "board_lodging_canteen",
+      "institute": "board_lodging",
+      "variant": "canteen",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 42"
+      },
+      "discriminant": "canteen",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:board_lodging",
+      "calculation": "board_lodging",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "remediation": "Art. 42 (2014, PDF p. 23): 'servizi di mensa che possono essere fruiti dai propri dipendenti': a service asked of the client, with no amount for the worker."
     },
     {
       "id": "board_lodging_free_on_call",
@@ -244,9 +666,39 @@
       "discriminant": "free_on_call",
       "rule": "ccnl/pulizia-artigianato-confartigianato:board_lodging",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "remediation": "Art. 53 (2014, PDF p. 30): 'la concessione dell'alloggio sarà gratuita': nothing is charged and nothing is paid. The taxable value of a lodging given in kind is a FringeEvent the caller states."
+    },
+    {
+      "id": "board_lodging_work_clothes",
+      "institute": "board_lodging",
+      "variant": "work_clothes",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 54"
+      },
+      "discriminant": "work_clothes",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:board_lodging",
+      "calculation": "board_lodging",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 54 (2014, PDF p. 30): 'Le imprese forniranno ogni anno gratuitamente a tutto il personale operaio due tute': goods the firm gives for the work, not pay: no run posts them."
+    },
+    {
+      "id": "bonus_one_off_advances_deducted",
+      "institute": "bonus_one_off",
+      "variant": "advances_deducted",
+      "source": {
+        "document_id": "pulizia-artigianato-rinnovo-2025",
+        "section": "Art. 35 Una Tantum"
+      },
+      "discriminant": "advances_deducted",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:bonus_one_off",
+      "calculation": "bonus_one_off",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 35 Una Tantum (2025, PDF p. 7): 'tali importi potranno essere detratti dalla stessa \"una tantum\" fino a concorrenza': an option of the employer ('potranno'), not modelled: no input states the sums already paid, and the run pays the una tantum whole, the reading better for the worker. An employer who uses it owes up to 104.00 less over February and June 2026 and takes it off the result. PersonalWithholding (employer_advance) is not the same: it comes off the net pay, not off the gross una tantum."
     },
     {
       "id": "bonus_one_off_apprentice_2026",
@@ -257,13 +709,13 @@
         "section": "Art. 35 Una Tantum"
       },
       "discriminant": "apprentice_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.una_tantum[0].apprentice_share",
-      "calculation": "src/ccnl_engine/compensation/una_tantum/rules.py",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.una_tantum",
+      "calculation": "bonus_one_off",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_an_apprentice_70_percent"
       ],
-      "remediation": "The engine reads the contract of the run, not that of 17 December 2025."
+      "remediation": "Recheck Art. 35 Una Tantum (2025, PDF p. 6) when the text changes. The run reads the contract of the month, not that of 17 December 2025."
     },
     {
       "id": "bonus_one_off_february_june_2026",
@@ -275,7 +727,7 @@
       },
       "discriminant": "february_june_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.una_tantum",
-      "calculation": "src/ccnl_engine/compensation/una_tantum/rules.py",
+      "calculation": "bonus_one_off",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[1-2]",
@@ -291,17 +743,130 @@
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[5-2]",
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[5-6]",
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[6-2]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[6-6]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_counts_the_months_of_2025",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_a_leaver_what_is_left[before]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_a_leaver_what_is_left[december]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_a_leaver_what_is_left[january]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_a_leaver_what_is_left[february]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_a_leaver_what_is_left[march]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_a_leaver_what_is_left[july]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_is_taxed_apart_and_asks_for_the_months_lost"
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[6-6]"
       ],
-      "remediation": "The advances already paid (p. 7) are not deducted."
+      "remediation": "Recheck Art. 35 Una Tantum (2025, PDF p. 6) when the text changes. The advances already paid (p. 7) are not deducted."
+    },
+    {
+      "id": "child_sickness_unpaid_three_to_eight",
+      "institute": "child_sickness",
+      "variant": "unpaid_three_to_eight",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 45"
+      },
+      "discriminant": "unpaid_three_to_eight",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:child_sickness",
+      "calculation": "child_sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_unpaid_text.py::test_a_month_of_the_leave_after_the_illness"
+      ],
+      "remediation": "Recheck Art. 45 (2022, PDF p. 16) when the text changes. An unpaid absence, as that under three years: the same AbsenceEvent; the caller keeps the five days."
+    },
+    {
+      "id": "child_sickness_unpaid_under_three",
+      "institute": "child_sickness",
+      "variant": "unpaid_under_three",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 45"
+      },
+      "discriminant": "unpaid_under_three",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:child_sickness",
+      "calculation": "child_sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_unpaid_text.py::test_a_month_of_the_leave_after_the_illness"
+      ],
+      "remediation": "Recheck Art. 45 (2014, PDF p. 28) when the text changes. An unpaid absence that accrues neither ferie nor tredicesima, as the leave after an illness: the same AbsenceEvent, with suspends_accrual."
+    },
+    {
+      "id": "disciplinary_deduction_damages_by_instalments",
+      "institute": "disciplinary_deduction",
+      "variant": "damages_by_instalments",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 52"
+      },
+      "discriminant": "damages_by_instalments",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_damages_by_instalments[a-month]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_damages_by_instalments[the-end]"
+      ],
+      "remediation": "Recheck Art. 52 (2014, PDF p. 30) when the text changes. The caller states the instalment."
+    },
+    {
+      "id": "disciplinary_deduction_fine_three_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_three_hours",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 47"
+      },
+      "discriminant": "fine_three_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.fine_caps",
+      "calculation": "disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_sickness_text.py::test_the_most_of_a_fine[whole]",
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_sickness_text.py::test_the_most_of_a_fine[cut]"
+      ],
+      "remediation": "Recheck Art. 47 (2022, PDF p. 25) when the text changes."
+    },
+    {
+      "id": "disciplinary_deduction_suspension_five_days",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension_five_days",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 47"
+      },
+      "discriminant": "suspension_five_days",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_unpaid_text.py::test_a_suspension_of_five_days"
+      ],
+      "remediation": "Recheck Art. 47 (2022, PDF p. 25) when the text changes."
+    },
+    {
+      "id": "domestic_violence_by_the_hour",
+      "institute": "domestic_violence",
+      "variant": "by_the_hour",
+      "source": {
+        "document_id": "pulizia-artigianato-rinnovo-2025",
+        "section": "Art. 12 bis"
+      },
+      "discriminant": "by_the_hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.insured_absence",
+      "calculation": "domestic_violence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_leave_after_violence_by_the_hour"
+      ],
+      "remediation": "Recheck Art. 12 bis (2025, PDF p. 3) when the text changes."
+    },
+    {
+      "id": "domestic_violence_statutory_90_days",
+      "institute": "domestic_violence",
+      "variant": "statutory_90_days",
+      "source": {
+        "document_id": "pulizia-artigianato-rinnovo-2025",
+        "section": "Art. 12 bis"
+      },
+      "discriminant": "statutory_90_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.insured_absence",
+      "calculation": "domestic_violence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_twenty_days_of_the_law_after_violence"
+      ],
+      "remediation": "Recheck Art. 12 bis (2025, PDF p. 2) when the text changes."
     },
     {
       "id": "hardship_allowance_airport_territorial",
@@ -314,9 +879,9 @@
       "discriminant": "airport_territorial",
       "rule": "ccnl/pulizia-artigianato-confartigianato:hardship_allowance",
       "calculation": "hardship_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "remediation": "Art. 62 (2014, PDF p. 37): 'In sede territoriale le parti stipulanti potranno concordare': the clause only lets a territorial agreement set the pay, so it owes no amount by itself; the caller states an IndividualElement."
     },
     {
       "id": "hardship_allowance_cash_handling_three_percent",
@@ -329,9 +894,11 @@
       "discriminant": "cash_handling_three_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#levels",
       "calculation": "hardship_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_allowances_on_the_tabellare[cash]"
+      ],
+      "remediation": "Recheck Art. 62 (2014, PDF p. 36) when the text changes."
     },
     {
       "id": "hardship_allowance_collections_five_percent",
@@ -344,9 +911,11 @@
       "discriminant": "collections_five_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#levels",
       "calculation": "hardship_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_allowances_on_the_tabellare[collection]"
+      ],
+      "remediation": "Recheck Art. 62 (2014, PDF p. 36) when the text changes. The caller gives the role riscossione only above the average of 9,000 lire a day."
     },
     {
       "id": "hardship_allowance_industrial_cleaning",
@@ -357,11 +926,13 @@
         "section": "Art. 62"
       },
       "discriminant": "industrial_cleaning",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:hardship_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_a_hundred_hours_of_an_allowance_in_lire[industrial]"
+      ],
+      "remediation": "Recheck Art. 62 (2014, PDF p. 36) when the text changes. The lire of the text at 1,936.27 for a euro, by the hour."
     },
     {
       "id": "hardship_allowance_metro_work",
@@ -372,11 +943,13 @@
         "section": "Art. 62"
       },
       "discriminant": "metro_work",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:hardship_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_a_hundred_hours_of_an_allowance_in_lire[metro]"
+      ],
+      "remediation": "Recheck Art. 62 (2014, PDF p. 37) when the text changes. The lire of the text at 1,936.27 for a euro, by the hour."
     },
     {
       "id": "hardship_allowance_radioactive_cleaning",
@@ -387,11 +960,45 @@
         "section": "Art. 62"
       },
       "discriminant": "radioactive_cleaning",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "hardship_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_a_hundred_hours_of_an_allowance_in_lire[radioactive]"
+      ],
+      "remediation": "Recheck Art. 62 (2014, PDF p. 37) when the text changes. The lire of the text at 1,936.27 for a euro, by the hour."
+    },
+    {
+      "id": "hardship_allowance_raised_platform_regional",
+      "institute": "hardship_allowance",
+      "variant": "raised_platform_regional",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 62"
+      },
+      "discriminant": "raised_platform_regional",
       "rule": "ccnl/pulizia-artigianato-confartigianato:hardship_allowance",
       "calculation": "hardship_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "remediation": "Art. 62 (2014, PDF p. 36): 'nella misura che verrà concordata tra le parti a livello regionale': the clause only lets a regional agreement set the pay, so it owes no amount by itself; the caller states an IndividualElement."
+    },
+    {
+      "id": "hardship_allowance_slag_removal",
+      "institute": "hardship_allowance",
+      "variant": "slag_removal",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 62"
+      },
+      "discriminant": "slag_removal",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "hardship_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_a_hundred_hours_of_an_allowance_in_lire[slag]"
+      ],
+      "remediation": "Recheck Art. 62 (2014, PDF p. 36) when the text changes. The lire of the text at 1,936.27 for a euro, by the hour."
     },
     {
       "id": "hardship_allowance_underground_work",
@@ -402,11 +1009,32 @@
         "section": "Art. 62"
       },
       "discriminant": "underground_work",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:hardship_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_a_hundred_hours_of_an_allowance_in_lire[underground]"
+      ],
+      "remediation": "Recheck Art. 62 (2014, PDF p. 37) when the text changes. The lire of the text at 1,936.27 for a euro, by the hour."
+    },
+    {
+      "id": "health_fund_not_enrolled_ear_25",
+      "institute": "health_fund",
+      "variant": "not_enrolled_ear_25",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 18"
+      },
+      "discriminant": "not_enrolled_ear_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[no-sanarti]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[neither]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_tredicesima_of_a_firm_outside"
+      ],
+      "remediation": "Recheck Art. 18 (2014, PDF p. 11) when the text changes. DECLARED READING: 25.00, art. 18 being untouched by the renewals; the 30.00 of the agreement of 17 December 2021 is for EBNA."
     },
     {
       "id": "health_fund_sanarti_employer",
@@ -419,9 +1047,16 @@
       "discriminant": "sanarti_employer",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[both]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[no-sanarti]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[no-ebna]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_funds_or_the_pay_in_their_place[neither]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_fixed_terms_of_twelve_months[ends0-22.07]",
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_the_fixed_terms_of_twelve_months[ends1-11.65]"
+      ],
+      "remediation": "Recheck Art. 18 (2014, PDF p. 11) when the text changes."
     },
     {
       "id": "maternity_leave_inps_eighty_percent",
@@ -432,11 +1067,50 @@
         "section": "Art. 45"
       },
       "discriminant": "inps_eighty_percent",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:maternity_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.insured_absence",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_month_of_maternity[no-named-holiday]"
+      ],
+      "remediation": "Recheck Art. 45 (2022, PDF p. 13) when the text changes."
+    },
+    {
+      "id": "maternity_leave_named_holidays",
+      "institute": "maternity_leave",
+      "variant": "named_holidays",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 45"
+      },
+      "discriminant": "named_holidays",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.insured_absence",
+      "calculation": "maternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_month_of_maternity[25-april]",
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_month_of_maternity[4-november]",
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_month_of_parental_leave[25-april]",
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_five_days_of_the_father[4-november]"
+      ],
+      "remediation": "Recheck Art. 45 (2022, PDF p. 16) when the text changes. DECLARED READING: also in the ten days of the father, and on a Sunday."
+    },
+    {
+      "id": "military_service_recall",
+      "institute": "military_service",
+      "variant": "recall",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 55"
+      },
+      "discriminant": "recall",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:military_service",
+      "calculation": "military_service",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_sickness_text.py::test_a_month_of_recall_to_arms"
+      ],
+      "remediation": "Recheck Art. 55 (2014, PDF p. 31) when the text changes."
     },
     {
       "id": "night_work_non_rotating_30",
@@ -447,11 +1121,13 @@
         "section": "Art. 22"
       },
       "discriminant": "non_rotating_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_eight_ordinary_hours[night]"
+      ],
+      "remediation": "Recheck Art. 22 (2014, PDF p. 12) when the text changes."
     },
     {
       "id": "night_work_rotating_20",
@@ -462,11 +1138,47 @@
         "section": "Art. 22"
       },
       "discriminant": "rotating_20",
-      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_eight_ordinary_hours[rotating-night]"
+      ],
+      "remediation": "Recheck Art. 22 (2014, PDF p. 12) when the text changes."
+    },
+    {
+      "id": "nursing_break_two_hours",
+      "institute": "nursing_break",
+      "variant": "two_hours",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 45"
+      },
+      "discriminant": "two_hours",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:nursing_break",
+      "calculation": "nursing_break",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_unpaid_text.py::test_the_two_hours_of_rest_of_a_parent"
+      ],
+      "remediation": "Recheck Art. 45 (2022, PDF p. 15) when the text changes."
+    },
+    {
+      "id": "overtime_bank_left_paid",
+      "institute": "overtime",
+      "variant": "bank_left_paid",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 28"
+      },
+      "discriminant": "bank_left_paid",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.leave_rules",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_the_bank_left_is_paid_in_december"
+      ],
+      "remediation": "Recheck Art. 28 (2014, PDF p. 18) when the text changes. DECLARED READING: the bank of a calendar year, paid in December."
     },
     {
       "id": "overtime_holiday_65",
@@ -477,11 +1189,13 @@
         "section": "Art. 22"
       },
       "discriminant": "holiday_65",
-      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_eight_hours_over_the_week[holiday]"
+      ],
+      "remediation": "Recheck Art. 22 (2014, PDF p. 12) when the text changes."
     },
     {
       "id": "overtime_night_50",
@@ -492,11 +1206,13 @@
         "section": "Art. 22"
       },
       "discriminant": "night_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_eight_hours_over_the_week[night]"
+      ],
+      "remediation": "Recheck Art. 22 (2014, PDF p. 12) when the text changes."
     },
     {
       "id": "overtime_night_holiday_75",
@@ -507,11 +1223,13 @@
         "section": "Art. 22"
       },
       "discriminant": "night_holiday_75",
-      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_eight_hours_over_the_week[holiday-night]"
+      ],
+      "remediation": "Recheck Art. 22 (2014, PDF p. 12) when the text changes."
     },
     {
       "id": "overtime_supplementary_part_time_25",
@@ -522,11 +1240,16 @@
         "section": "Art. 26"
       },
       "discriminant": "supplementary_part_time_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_extra_hours_text.py::test_ten_extra_hours[supplementary]",
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_extra_hours_text.py::test_the_supplementary_hours_count_for_the_tfr",
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_extra_hours_text.py::test_the_supplementary_rate_grows_with_the_renewal[day0-0.22]",
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_extra_hours_text.py::test_the_supplementary_rate_grows_with_the_renewal[day1-0.25]"
+      ],
+      "remediation": "Recheck Art. 26 (2025, PDF p. 4) when the text changes. 22% to 16 December 2025, 25% from the signature."
     },
     {
       "id": "overtime_time_bank_extra_five_percent",
@@ -537,11 +1260,16 @@
         "section": "Art. 28"
       },
       "discriminant": "time_bank_extra_five_percent",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.leave_rules",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_eight_hours_in_the_bank[weekday]",
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_eight_hours_in_the_bank[night]",
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_eight_hours_in_the_bank[holiday]",
+        "tests/knowledge/ccnl_engine/leave/test_pulizia_artigianato_leave_text.py::test_eight_hours_in_the_bank[holiday-night]"
+      ],
+      "remediation": "Recheck Art. 28 (2014, PDF p. 17) when the text changes."
     },
     {
       "id": "overtime_weekday_25",
@@ -552,11 +1280,14 @@
         "section": "Art. 22"
       },
       "discriminant": "weekday_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_eight_hours_over_the_week[weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_the_overtime_is_out_of_the_tfr"
+      ],
+      "remediation": "Recheck Art. 22 (2014, PDF p. 12) when the text changes."
     },
     {
       "id": "paid_leave_bereavement",
@@ -569,9 +1300,24 @@
       "discriminant": "bereavement",
       "rule": "ccnl/pulizia-artigianato-confartigianato:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "remediation": "Art. 56 (2014, PDF p. 31): 'sarà concesso di assentarsi immediatamente dal posto di lavoro': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The two unpaid days of an event out of the province are an AbsenceEvent."
+    },
+    {
+      "id": "paid_leave_birth_one_day",
+      "institute": "paid_leave",
+      "variant": "birth_one_day",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 56"
+      },
+      "discriminant": "birth_one_day",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 56 (2014, PDF p. 31): 'una giornata di permesso retribuita': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "paid_leave_marriage_civil_union",
@@ -582,11 +1328,14 @@
         "section": "Art. 57"
       },
       "discriminant": "marriage_civil_union",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.insured_absence",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_marriage_leave[operaio]",
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_marriage_leave[impiegato]"
+      ],
+      "remediation": "Recheck Art. 57 (2022, PDF p. 16) when the text changes."
     },
     {
       "id": "paid_leave_study_150_hours",
@@ -597,11 +1346,13 @@
         "section": "Art. 14"
       },
       "discriminant": "study_150_hours",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.study_permits",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_sickness_text.py::test_the_hours_of_study"
+      ],
+      "remediation": "Recheck Art. 14 (2014, PDF p. 7) when the text changes. The quota of the firm is the employer's to check."
     },
     {
       "id": "paid_leave_union_assembly_10_hours",
@@ -614,9 +1365,42 @@
       "discriminant": "union_assembly_10_hours",
       "rule": "ccnl/pulizia-artigianato-confartigianato:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "remediation": "Art. 10 (2014, PDF p. 6): '10 ore annue di permessi retribuiti per ogni lavoratore': union time paid as normal hours, which the run pays as worked hours: no amount or rate of its own."
+    },
+    {
+      "id": "paid_leave_union_officers_5_hours",
+      "institute": "paid_leave",
+      "variant": "union_officers_5_hours",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 9"
+      },
+      "discriminant": "union_officers_5_hours",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 9 (2014, PDF p. 6): 'verranno concessi permessi nella misura di 5 ore mensili': union time paid as normal hours, which the run pays as worked hours: no amount or rate of its own."
+    },
+    {
+      "id": "paid_leave_unpaid_short_permits",
+      "institute": "paid_leave",
+      "variant": "unpaid_short_permits",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 56"
+      },
+      "discriminant": "unpaid_short_permits",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.absence_rules",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_day_of_the_month[five-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_day_of_the_month[six-days]"
+      ],
+      "remediation": "Recheck Art. 56 (2014, PDF p. 31) when the text changes."
     },
     {
       "id": "paid_leave_violence_extra_70",
@@ -627,11 +1411,48 @@
         "section": "Art. 12 bis"
       },
       "discriminant": "violence_extra_70",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.insured_absence",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_twenty_days_more_at_seventy_per_cent"
+      ],
+      "remediation": "Recheck Art. 12 bis (2025, PDF p. 2) when the text changes. '3 mesi' are read as 90 working days."
+    },
+    {
+      "id": "parental_leave_beyond_nine_months",
+      "institute": "parental_leave",
+      "variant": "beyond_nine_months",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 45"
+      },
+      "discriminant": "beyond_nine_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.insured_absence",
+      "calculation": "parental_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_other_months_of_parental_leave[past-nine-months]",
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_other_months_of_parental_leave[past-them-with-more-income]"
+      ],
+      "remediation": "Recheck Art. 45 (2022, PDF p. 15) when the text changes."
+    },
+    {
+      "id": "parental_leave_by_the_hour",
+      "institute": "parental_leave",
+      "variant": "by_the_hour",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 45"
+      },
+      "discriminant": "by_the_hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_parental_leave_by_the_hour"
+      ],
+      "remediation": "Recheck Art. 45 (2022, PDF p. 15) when the text changes."
     },
     {
       "id": "parental_leave_inps_thirty_percent",
@@ -642,11 +1463,31 @@
         "section": "Art. 45"
       },
       "discriminant": "inps_thirty_percent",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.insured_absence",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_month_of_parental_leave[no-named-holiday]",
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_other_months_of_parental_leave[first-month-80]"
+      ],
+      "remediation": "Recheck Art. 45 (2022, PDF p. 15) when the text changes. The 80% of the first months is of the law."
+    },
+    {
+      "id": "part_time_change_of_hours_ratei",
+      "institute": "part_time",
+      "variant": "change_of_hours_ratei",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 25"
+      },
+      "discriminant": "change_of_hours_ratei",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.accrual_rule",
+      "calculation": "part_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tredicesima_of_two_schedules"
+      ],
+      "remediation": "Recheck Art. 25 (2022, PDF p. 11) when the text changes."
     },
     {
       "id": "part_time_elastic_10",
@@ -657,11 +1498,14 @@
         "section": "Art. 25 lett. d"
       },
       "discriminant": "elastic_10",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_extra_hours_text.py::test_ten_extra_hours[moved]",
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_extra_hours_text.py::test_ten_extra_hours[added]"
+      ],
+      "remediation": "Recheck Art. 25 lett. d (2022, PDF p. 9) when the text changes."
     },
     {
       "id": "part_time_elastic_emergency_15",
@@ -672,11 +1516,46 @@
         "section": "Art. 25 lett. d"
       },
       "discriminant": "elastic_emergency_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "part_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_extra_hours_text.py::test_ten_extra_hours[moved-soon]",
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_extra_hours_text.py::test_ten_extra_hours[added-soon]"
+      ],
+      "remediation": "Recheck Art. 25 lett. d (2022, PDF p. 9) when the text changes."
+    },
+    {
+      "id": "part_time_supplementary_consolidation",
+      "institute": "part_time",
+      "variant": "supplementary_consolidation",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 26"
+      },
+      "discriminant": "supplementary_consolidation",
       "rule": "ccnl/pulizia-artigianato-confartigianato:part_time",
       "calculation": "part_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "remediation": "Art. 26 (2014, PDF p. 16): 'l'impresa trasformerà automaticamente in orario normale di lavoro il 30% delle ore supplementari': it changes the contract hours, which the caller states (Employment.weekly_hours); it owes no amount."
+    },
+    {
+      "id": "part_time_vertical_extra_hours",
+      "institute": "part_time",
+      "variant": "vertical_extra_hours",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 25 lett. e"
+      },
+      "discriminant": "vertical_extra_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "part_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_the_overtime_of_a_vertical_part_time"
+      ],
+      "remediation": "Recheck Art. 25 lett. e (2022, PDF p. 10) when the text changes."
     },
     {
       "id": "paternity_leave_ten_days_full_pay",
@@ -687,11 +1566,14 @@
         "section": "Art. 45"
       },
       "discriminant": "ten_days_full_pay",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:paternity_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.insured_absence",
       "calculation": "paternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_five_days_of_the_father[march]",
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_five_days_of_the_father[4-november]"
+      ],
+      "remediation": "Recheck Art. 45 (2022, PDF p. 13) when the text changes."
     },
     {
       "id": "pension_fund_fonte_employer_one_percent",
@@ -702,11 +1584,13 @@
         "section": "Art. 32"
       },
       "discriminant": "fonte_employer_one_percent",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:pension_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.employer_funds",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pulizia_artigianato_funds_text.py::test_one_percent_a_side_to_the_pension_fund"
+      ],
+      "remediation": "Recheck Art. 32 (2014, PDF p. 19) when the text changes."
     },
     {
       "id": "seniority_apprentice_2026",
@@ -719,9 +1603,16 @@
       "discriminant": "apprentice_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_increments_of_the_apprentice[two-years]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_increments_of_the_apprentice[past-them]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_increments_of_the_apprentice[four-years]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_increments_and_the_training_before_2026[in-training]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_increments_and_the_training_before_2026[kept-on]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_increments_and_the_training_before_2026[kept-on-two-years-ago]"
+      ],
+      "remediation": "Recheck Art. 58 punto 7-bis (2025, PDF p. 5) when the text changes."
     },
     {
       "id": "seniority_incoming_contractor",
@@ -732,11 +1623,32 @@
         "section": "Art. 39"
       },
       "discriminant": "incoming_contractor",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increment_of_a_worker_taken_over[at-once]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increment_of_a_worker_taken_over[two-years-later]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increment_of_a_worker_taken_over[ten-years-later]"
+      ],
+      "remediation": "Recheck Art. 39 (2014, PDF p. 23) when the text changes. The caller states 24 months on the day of the new hire (SeniorityFact)."
+    },
+    {
+      "id": "seniority_promotion_revaluation",
+      "institute": "seniority",
+      "variant": "promotion_revaluation",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 39"
+      },
+      "discriminant": "promotion_revaluation",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increments_after_a_promotion"
+      ],
+      "remediation": "Recheck Art. 39 (2014, PDF p. 22) when the text changes."
     },
     {
       "id": "seniority_qualified",
@@ -749,9 +1661,54 @@
       "discriminant": "qualified",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increments_of_the_service[1-hired0-91.41]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increments_of_the_service[2-hired1-80.55]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increments_of_the_service[3S-hired2-71.28]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increments_of_the_service[3-hired3-63.51]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increments_of_the_service[4-hired4-55.77]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increments_of_the_service[5-hired5-51.12]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increments_of_the_service[6-hired6-46.47]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increments_of_the_service[5-hired7-85.20]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increments_of_the_service[5-hired8-17.04]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_increments_of_the_service[5-hired9-None]"
+      ],
+      "remediation": "Recheck Art. 39 (2014, PDF p. 22) when the text changes."
+    },
+    {
+      "id": "sickness_comporto_9_and_10_months",
+      "institute": "sickness",
+      "variant": "comporto_9_and_10_months",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 44"
+      },
+      "discriminant": "comporto_9_and_10_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_sickness_text.py::test_the_months_the_place_is_kept"
+      ],
+      "remediation": "Recheck Art. 44 (2014, PDF p. 26) when the text changes."
+    },
+    {
+      "id": "sickness_missed_visits",
+      "institute": "sickness",
+      "variant": "missed_visits",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 44"
+      },
+      "discriminant": "missed_visits",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.sickness_rules.owed",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_sickness_text.py::test_a_check_that_does_not_find_the_worker"
+      ],
+      "remediation": "Recheck Art. 44 (2014, PDF p. 25) when the text changes. The run takes away the part of the firm for the first ten days of the illness; the INPS part of those days is still shown, as for every CCNL."
     },
     {
       "id": "sickness_net_100_day_one",
@@ -764,9 +1721,62 @@
       "discriminant": "net_100_day_one",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_sickness_text.py::test_an_illness_from_the_first_day"
+      ],
+      "remediation": "Recheck Art. 44 (2014, PDF p. 26) when the text changes."
+    },
+    {
+      "id": "sickness_unpaid_leave_four_months",
+      "institute": "sickness",
+      "variant": "unpaid_leave_four_months",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 44"
+      },
+      "discriminant": "unpaid_leave_four_months",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:sickness",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_unpaid_text.py::test_a_month_of_the_leave_after_the_illness"
+      ],
+      "remediation": "Recheck Art. 44 (2014, PDF p. 26) when the text changes."
+    },
+    {
+      "id": "sickness_year_cap_180_days",
+      "institute": "sickness",
+      "variant": "year_cap_180_days",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 44"
+      },
+      "discriminant": "year_cap_180_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_sickness_text.py::test_the_hundred_and_eightieth_day_of_the_year"
+      ],
+      "remediation": "Recheck Art. 44 (2014, PDF p. 26) when the text changes."
+    },
+    {
+      "id": "sunday_holiday_fourth_november",
+      "institute": "sunday_holiday",
+      "variant": "fourth_november",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 23"
+      },
+      "discriminant": "fourth_november",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_holidays_that_fall_on_a_sunday"
+      ],
+      "remediation": "Recheck Art. 23 (2014, PDF p. 13) when the text changes."
     },
     {
       "id": "sunday_holiday_holiday_work_50",
@@ -779,9 +1789,30 @@
       "discriminant": "holiday_work_50",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_eight_ordinary_hours[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_eight_ordinary_hours[holiday-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_eight_ordinary_hours[rest-day]"
+      ],
+      "remediation": "Recheck Art. 22 (2014, PDF p. 12) when the text changes."
+    },
+    {
+      "id": "sunday_holiday_patron_saint",
+      "institute": "sunday_holiday",
+      "variant": "patron_saint",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 23"
+      },
+      "discriminant": "patron_saint",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_holidays_that_fall_on_a_sunday"
+      ],
+      "remediation": "Recheck Art. 23 (2014, PDF p. 13) when the text changes. EmployerProfile.patron_saint_day; for Rome 29 June."
     },
     {
       "id": "sunday_holiday_rest_day_coincidence",
@@ -796,9 +1827,9 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_week_days.py::test_a_holiday_on_the_rest_day_divides_by_the_days_of_the_week[pulizia-artigianato-confartigianato-3-5-22]"
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_holidays_that_fall_on_a_sunday"
       ],
-      "remediation": "Recheck the linked test against the signed text."
+      "remediation": "Recheck Art. 23 (2014, PDF p. 13) when the text changes."
     },
     {
       "id": "sunday_holiday_rest_shift_7",
@@ -809,11 +1840,83 @@
         "section": "Art. 30"
       },
       "discriminant": "rest_shift_7",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_a_rest_day_moved_late[five-days]",
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_a_rest_day_moved_late[six-days]"
+      ],
+      "remediation": "Recheck Art. 30 (2014, PDF p. 18) when the text changes."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 58 punto 15"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_notice_at_the_end_of_the_apprenticeship[dismissal-operaio-12-days]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_notice_at_the_end_of_the_apprenticeship[dismissal-impiegato-one-month]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_notice_at_the_end_of_the_apprenticeship[resignation-operaio-12-days]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_notice_at_the_end_of_the_apprenticeship[resignation-impiegato-one-month]"
+      ],
+      "remediation": "Recheck Art. 58 punto 15 (2022, PDF p. 24) when the text changes. The length is that of arts. 49 and 50, the point setting none; the pay is that of the apprentice (p. 25: 'Durante il periodo di preavviso continua a trovare applicazione la disciplina del contratto di apprendistato')."
+    },
+    {
+      "id": "termination_notice_closure_and_transfer",
+      "institute": "termination_notice",
+      "variant": "closure_and_transfer",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 60"
+      },
+      "discriminant": "closure_and_transfer",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_ends_that_owe_the_notice[closure]"
+      ],
+      "remediation": "Recheck Art. 60 (2014, PDF p. 36) when the text changes."
+    },
+    {
+      "id": "termination_notice_contract_change_exempt",
+      "institute": "termination_notice",
+      "variant": "contract_change_exempt",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 43 c. 15"
+      },
+      "discriminant": "contract_change_exempt",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:termination_notice",
+      "calculation": "termination_notice",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "remediation": "Art. 43 c. 15 (2014, PDF p. 25): 'dover corrispondere l'indennità sostitutiva del preavviso': the caller sends no NoticeIndemnityEvent, and the run posts none."
+    },
+    {
+      "id": "termination_notice_death",
+      "institute": "termination_notice",
+      "variant": "death",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 61"
+      },
+      "discriminant": "death",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_ends_that_owe_the_notice[death]"
+      ],
+      "remediation": "Recheck Art. 61 (2014, PDF p. 36) when the text changes."
     },
     {
       "id": "termination_notice_impiegati",
@@ -826,9 +1929,16 @@
       "discriminant": "impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_length_of_the_notice[1-impiegato-terms0]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_length_of_the_notice[2-impiegato-terms1]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_length_of_the_notice[3S-operaio-terms2]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_length_of_the_notice[3-impiegato-terms3]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_length_of_the_notice[4-impiegato-terms4]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_notice_of_an_impiegato_counts_for_the_tfr"
+      ],
+      "remediation": "Recheck Art. 49 (2014, PDF p. 29) when the text changes."
     },
     {
       "id": "termination_notice_operai_feb_2026",
@@ -843,9 +1953,45 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_act_dates.py::test_the_operai_days_double_for_acts_from_february_2026[received2-amount2-12]"
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_length_of_the_notice[4-operaio-terms5]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_length_of_the_notice[5-operaio-terms6]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_what_an_operaio_leaves_with"
       ],
-      "remediation": "Recheck the linked test against the signed text."
+      "remediation": "Recheck Art. 50 (2025, PDF p. 5) when the text changes. 6, 8 and 10 days for the acts to 31 January 2026: tests/mutation/ccnl_engine/termination/notice/test_act_dates.py."
+    },
+    {
+      "id": "termination_notice_protected_resignation",
+      "institute": "termination_notice",
+      "variant": "protected_resignation",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 45"
+      },
+      "discriminant": "protected_resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_protected_period_resignation_text.py::test_the_other_ccnls_pay_the_notice_of_a_dismissal[pulizia-artigianato-confartigianato]"
+      ],
+      "remediation": "Recheck Art. 45 (2014, PDF p. 28) when the text changes."
+    },
+    {
+      "id": "termination_notice_unjustified_absence_ten_days",
+      "institute": "termination_notice",
+      "variant": "unjustified_absence_ten_days",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 47"
+      },
+      "discriminant": "unjustified_absence_ten_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_ten_days_of_absence_without_reason"
+      ],
+      "remediation": "Recheck Art. 47 (2022, PDF p. 25) when the text changes."
     },
     {
       "id": "termination_tfr_included_pay_components",
@@ -856,11 +2002,15 @@
         "section": "Art. 51"
       },
       "discriminant": "included_pay_components",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_what_an_operaio_leaves_with",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_notice_of_an_impiegato_counts_for_the_tfr",
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_the_overtime_is_out_of_the_tfr"
+      ],
+      "remediation": "Recheck Art. 51 (2014, PDF p. 30) when the text changes."
     },
     {
       "id": "thirteenth_month_excluding_special_allowance",
@@ -871,11 +2021,49 @@
         "section": "Art. 37-38"
       },
       "discriminant": "excluding_special_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.additional_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#levels",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tredicesima[level-5]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tredicesima[superminimo]"
+      ],
+      "remediation": "Recheck Art. 37-38 (2014, PDF p. 22) when the text changes."
+    },
+    {
+      "id": "thirteenth_month_payment_day_20_december",
+      "institute": "thirteenth_month",
+      "variant": "payment_day_20_december",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 38"
+      },
+      "discriminant": "payment_day_20_december",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.thirteenth_payment_day",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_tredicesima_paid_after_the_twentieth"
+      ],
+      "remediation": "Recheck Art. 38 (2014, PDF p. 22) when the text changes."
+    },
+    {
+      "id": "thirteenth_month_twelfths_and_fractions",
+      "institute": "thirteenth_month",
+      "variant": "twelfths_and_fractions",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 38"
+      },
+      "discriminant": "twelfths_and_fractions",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_first_twelfth[hired0-1]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_first_twelfth[hired1-0]"
+      ],
+      "remediation": "Recheck Art. 38 (2014, PDF p. 22) when the text changes."
     },
     {
       "id": "travel_expenses_actual_costs",
@@ -888,9 +2076,39 @@
       "discriminant": "actual_costs",
       "rule": "ccnl/pulizia-artigianato-confartigianato:travel_expenses",
       "calculation": "travel_expenses",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "remediation": "Art. 40 (2014, PDF p. 23): 'al rimborso delle spese effettive di viaggio': a refund of a cost the worker bore, not pay, with no amount in the contract: no run posts it."
+    },
+    {
+      "id": "travel_expenses_site_travel",
+      "institute": "travel_expenses",
+      "variant": "site_travel",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 20"
+      },
+      "discriminant": "site_travel",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 20 (2014, PDF p. 12): 'anche se rientranti fra quelli abituali - sono rimborsate dall'impresa': a refund of a cost the worker bore, not pay, with no amount in the contract: no run posts it."
+    },
+    {
+      "id": "travel_expenses_witness",
+      "institute": "travel_expenses",
+      "variant": "witness",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 40"
+      },
+      "discriminant": "witness",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 40 (2014, PDF p. 23): 'Lo stesso trattamento compete al lavoratore chiamato come teste': a refund of a cost the worker bore, not pay, with no amount in the contract: no run posts it."
     },
     {
       "id": "working_time_daily_divisor",
@@ -903,9 +2121,12 @@
       "discriminant": "daily_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.absence_rules",
       "calculation": "working_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_day_of_the_month[five-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_pulizia_artigianato_month_text.py::test_the_day_of_the_month[six-days]"
+      ],
+      "remediation": "Recheck Art. 34 (2014, PDF p. 19) when the text changes."
     },
     {
       "id": "working_time_flex_10_percent",
@@ -916,11 +2137,13 @@
         "section": "Art. 21"
       },
       "discriminant": "flex_10_percent",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_eight_hours_over_the_week[flexible-week]"
+      ],
+      "remediation": "Recheck Art. 21 (2014, PDF p. 12) when the text changes."
     },
     {
       "id": "working_time_forty_weekly",
@@ -931,11 +2154,13 @@
         "section": "Art. 20"
       },
       "discriminant": "forty_weekly",
-      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.hourly_divisor",
       "calculation": "working_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_the_month_is_the_week_of_forty_hours"
+      ],
+      "remediation": "Recheck Art. 20 (2014, PDF p. 11) when the text changes."
     },
     {
       "id": "working_time_hourly_divisor",
@@ -948,9 +2173,27 @@
       "discriminant": "hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.hourly_divisor",
       "calculation": "working_time",
-      "state": "unverified",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_the_month_is_the_week_of_forty_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_eight_hours_over_the_week[weekday]"
+      ],
+      "remediation": "Recheck Art. 34 (2014, PDF p. 19) when the text changes."
+    },
+    {
+      "id": "working_time_moving_time",
+      "institute": "working_time",
+      "variant": "moving_time",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 20"
+      },
+      "discriminant": "moving_time",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:working_time",
+      "calculation": "working_time",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Recheck signed value and collect a specific test."
+      "remediation": "Art. 20 (2014, PDF p. 11): 'è computato nell'orario effettivo di lavoro come prestazione lavorativa e come tale retribuita': hours worked, which the caller counts with the others: no rate of its own."
     },
     {
       "id": "working_time_sixth_day_20_percent",
@@ -961,11 +2204,30 @@
         "section": "Art. 20"
       },
       "discriminant": "sixth_day_20_percent",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_eight_ordinary_hours[sixth-day]"
+      ],
+      "remediation": "Recheck Art. 20 (2014, PDF p. 11) when the text changes."
+    },
+    {
+      "id": "workplace_injury_inail_over_the_pay",
+      "institute": "workplace_injury",
+      "variant": "inail_over_the_pay",
+      "source": {
+        "document_id": "pulizia-artigianato-confartigianato-src-3b954950",
+        "section": "Art. 44"
+      },
+      "discriminant": "inail_over_the_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.insured_absence",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_injury_text.py::test_the_injury_reaches_the_whole_net_pay[june-past-day-90]"
+      ],
+      "remediation": "Recheck Art. 44 (2014, PDF p. 27) when the text changes."
     },
     {
       "id": "workplace_injury_net_100",
@@ -976,11 +2238,14 @@
         "section": "Art. 44"
       },
       "discriminant": "net_100",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.insured_absence",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_injury_text.py::test_the_injury_reaches_the_whole_net_pay[march]",
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_injury_text.py::test_the_injury_reaches_the_whole_net_pay[april]"
+      ],
+      "remediation": "Recheck Art. 44 (2014, PDF p. 27) when the text changes."
     }
   ]
 }

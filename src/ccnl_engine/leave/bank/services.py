@@ -34,6 +34,7 @@ if TYPE_CHECKING:
 
 __all__ = ["BANKED_OVERTIME_LATE", "accrue_banked", "bank_payout"]
 
+_ONE = Decimal(1)
 _TWELVE = Decimal(12)
 
 #: Notice of a run that pays hours their month of payment left open.
@@ -70,7 +71,7 @@ def accrue_banked(
             account = account.credited(
                 bank.bucket,
                 event.event_date.year,
-                event.hours * _TWELVE,
+                event.hours * _TWELVE * bank.hours_credited.get(event.kind, _ONE),
                 exact=True,
             )
     return account

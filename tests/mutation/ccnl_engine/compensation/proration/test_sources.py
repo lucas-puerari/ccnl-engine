@@ -20,7 +20,8 @@ from ccnl_engine.compensation.proration.results import RULE_MISSING
 from ccnl_engine.compensation.proration.services import run_proration
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fact.inputs import ContributableHours
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.employment.inputs import Apprentice, Permanent
+from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
 from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.event.facade import AbsenceEvent
@@ -285,3 +286,27 @@ def test_a_rate_by_role_cites_its_period_and_the_minimum() -> None:
         Decimal(4),
         period.value,
     )
+
+
+@pytest.mark.parametrize(
+    ("contract", "until"),
+    [(Permanent(), date(2026, 3, 15)), (Apprentice(months_elapsed=1), None)],
+    ids=["permanent", "apprentice"],
+)
+def test_a_clause_that_leaves_the_apprentices_out(
+    contract: Permanent | Apprentice, until: date | None
+) -> None:
+    """Pulizia artigianato art. 58 point 4: the hours worked, up to 10 March."""
+    period = EmploymentPeriod(
+        date(2026, 2, 2),
+        date(2026, 3, 10),
+        TerminationCause.DISMISSAL,
+        probation_until=date(2026, 3, 31),
+    )
+    ccnl = load_ccnl("pulizia-artigianato-confartigianato")
+
+    proration = _prorate(
+        ccnl, period, (2026, 3), level_code="2", contract_type=contract
+    )
+
+    assert proration.paid_until == until

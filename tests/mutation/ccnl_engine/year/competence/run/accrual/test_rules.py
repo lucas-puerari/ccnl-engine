@@ -1,0 +1,78 @@
+"""The days without pay of a plan, with the hours of the worker in each run."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date, timedelta
+from decimal import Decimal
+
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.events import AbsenceEvent
+from ccnl_engine.inputs import EmploymentChange, WeeklyHours
+from ccnl_engine.run.models import PayrollRun
+from ccnl_engine.year.competence.run.accrual.rules import plan_unpaid_days
+from tests.knowledge.ccnl_engine.builders_configuration import (
+    RESIDENT_ALGHERO,
+    commercio_l4,
+    year,
+)
+
+_COMMERCIO = load_ccnl("commercio-confcommercio")
+_RUNS = [PayrollRun.regular(2026, month) for month in (2, 3, 4)]
+_HALF_TIME = EmploymentChange(date(2026, 3, 1), weekly_hours=WeeklyHours(Decimal(20)))
+
+
+def _absent(first: date, last: date, hours: int) -> AbsenceEvent:
+    return AbsenceEvent(first, Decimal(hours), end_date=last, hourly_rate=Decimal(10))
+
+
+#: A week of five days of eight hours, and one of five days of four.
+_FEBRUARY = _absent(date(2026, 2, 9), date(2026, 2, 13), 40)
+_APRIL = _absent(date(2026, 4, 13), date(2026, 4, 17), 20)
+
+
+def _week(first: date) -> set[date]:
+    return {first + timedelta(days=n) for n in range(5)}
+
+
+def test_each_absence_is_read_on_the_hours_of_its_run() -> None:
+    """Twenty hours are a whole week at half time, from March."""
+    plan = year(
+        commercio_l4(),
+        periods={
+            2: replace(RESIDENT_ALGHERO, events=(_FEBRUARY,)),
+            4: replace(RESIDENT_ALGHERO, events=(_APRIL,)),
+        },
+        changes=(_HALF_TIME,),
+    )
+
+    unpaid, unknown = plan_unpaid_days(plan, _RUNS, _COMMERCIO)
+
+    assert unpaid == _week(date(2026, 2, 9)) | _week(date(2026, 4, 13))
+    assert unknown == frozenset()
+
+
+def test_the_same_hours_at_full_time_are_half_a_week() -> None:
+    """The days absent whole are not known: they are asked."""
+    plan = year(
+        commercio_l4(),
+        periods={4: replace(RESIDENT_ALGHERO, events=(_APRIL,))},
+    )
+
+    unpaid, unknown = plan_unpaid_days(plan, _RUNS, _COMMERCIO)
+
+    assert unpaid == frozenset()
+    assert unknown == _week(date(2026, 4, 13))
+
+
+def test_without_a_contract_the_suspension_is_asked() -> None:
+    """No clause to read: the days of the absence are unknown."""
+    plan = year(
+        commercio_l4(),
+        periods={4: replace(RESIDENT_ALGHERO, events=(_APRIL,))},
+    )
+
+    unpaid, unknown = plan_unpaid_days(plan, _RUNS, None)
+
+    assert unpaid == frozenset()
+    assert unknown == _week(date(2026, 4, 13))

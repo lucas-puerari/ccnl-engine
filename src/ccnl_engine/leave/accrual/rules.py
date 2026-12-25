@@ -96,12 +96,16 @@ def _ferie(
     """Return the twelfths of ferie the month accrues, whether exact, days summed.
 
     Returns:
-        ``None`` when the CCNL states no accrual of the ferie.
+        The twelfths of the days served, each day that suspends the accrual a
+        twenty-sixth under that rule; ``None`` when the CCNL states no accrual
+        of the ferie.
     """
     accrual = rules.ferie_accrual
     if accrual is None:
         return None
-    credited, exact, summed = month_credit(accrual.month_credit, facts.service, before)
+    credited, exact, summed = paid_month_credit(
+        accrual.month_credit, facts.employment or facts.service, facts.service, before
+    )
     day = facts.last_day
     days = rules.annual_days(facts.seniority_months, day, facts.roles)
     known = facts.seniority_months is not None or not rules.days_depend_on_seniority(
