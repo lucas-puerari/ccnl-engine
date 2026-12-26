@@ -980,11 +980,17 @@
         "section": "Art.22 B"
       },
       "discriminant": "night_watchman_10_percent",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 22 B (p. 78): 10% on the hour of a night watchman. Engine work, a role with a premium on its ordinary hours: D1 1.38 an hour, about 242 a month of nights."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_night_of_the_watchman[watchman]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_night_of_the_watchman[another-worker]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_night_of_the_watchman[fibre]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_night_of_the_watchman[abrasivi]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_night_of_the_watchman[lubrificanti]"
+      ],
+      "remediation": "Recheck art. 22 B (PDF pp. 78-79). The 10% is in place of the 50%."
     },
     {
       "id": "night_work_shift_34_46_day_4",
@@ -1088,11 +1094,31 @@
         "section": "Art.9 F"
       },
       "discriminant": "continuous_cycle_10_25_35",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.role_overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 9 F (p. 50): 10% for the first four hours of the week, 25% for the next four, 35% past eight. Engine work, a band by role: eight hours past 37h45 take today 5, 10 and 25%, D1 13.14 of premium in place of 19.36."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[a-day-10-25-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[whatever-the-week-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[past-8-35-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[night-50-60-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[night-75-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-50-70-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-night-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[day-and-night-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[another-week-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[a-day-10-25-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[whatever-the-week-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[past-8-35-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[night-50-60-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[night-75-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-50-70-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-night-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[day-and-night-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[another-week-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_continuous_cycle_of_the_fibre"
+      ],
+      "remediation": "Recheck art. 9 F and the scheme of p. 53 (PDF pp. 50 and 53). Not for the Abrasivi nor the Lubrificanti e GPL, whose chapters replace art. 9."
     },
     {
       "id": "overtime_continuous_cycle_extra_day",
@@ -1103,11 +1129,16 @@
         "section": "Art.8 B(3)"
       },
       "discriminant": "continuous_cycle_extra_day",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.role_overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 8 B 3 (p. 43): a day past the 232.5 of the programme is overtime: the caller states it, and the rates are those of the row on art. 9 F."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[a-day-10-25-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[a-day-10-25-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[another-week-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_a_week_begun_in_the_month_before_asks_for_its_hours"
+      ],
+      "remediation": "Art. 8 B 3 (PDF p. 43): the caller states the hours of the day past the 232.5 of the programme; the rates are those of art. 9 F."
     },
     {
       "id": "overtime_discontinuous_10_35_percent",
@@ -1118,11 +1149,20 @@
         "section": "Art.22 B"
       },
       "discriminant": "discontinuous_10_35_percent",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.role_week",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 22 B (p. 78): plain hours to the 48th, 10% to the 60th, 35% past 60 or ten a day. Engine work, a role with its own bands: today the hours past 40 take 10% and those past 44 take 25%, D1 1.38 and 3.46 an hour too much up to the 48th; from there 35% in place of 10%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_month_of_a_discontinuo[chimica-48]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_month_of_a_discontinuo[chimica-40]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_month_of_a_discontinuo[abrasivi-48]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_thirteenth_of_a_discontinuo_follows_the_week",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo[to-48-plain]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo[past-48-10]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo[past-60-35]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo[past-10-a-day-35]"
+      ],
+      "remediation": "Recheck art. 22 B (PDF p. 78). The week of the others is 37h45, 38 in the Abrasivi: our reading."
     },
     {
       "id": "overtime_excess_hours_payment_rest_options",
@@ -1194,11 +1234,14 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 261"
       },
       "discriminant": "lub_gpl_multiperiod_extra_10",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, artt. 9-10 E (p. 261): 10% for the hours beyond the programme from 37h45 to 40. Engine work, a band for the multi-period hours: today 5%, D 0.71 an hour too little."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_a_multi_period_programme[lubrificanti]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_a_multi_period_programme[lubrificanti-past-40]"
+      ],
+      "remediation": "Recheck chapter XVII, artt. 9-10 E (PDF p. 261)."
     },
     {
       "id": "overtime_lubricants_gpl_discontinuous_30_percent",
@@ -1209,11 +1252,17 @@
         "section": "Art.22, settori Lubrificanti/GPL"
       },
       "discriminant": "lubricants_gpl_discontinuous_30_percent",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 22, Lubrificanti e GPL (p. 79): 30% past 45 hours, 44 for the drivers. Same engine work as the row on art. 22 B: D 4.26 an hour, paid today from the 41st."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_month_of_a_discontinuo[lubrificanti-45]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo_of_the_lubrificanti[to-45-plain]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo_of_the_lubrificanti[past-45-30]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo_of_the_lubrificanti[driver-to-44]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo_of_the_lubrificanti[driver-past-44]"
+      ],
+      "remediation": "Recheck art. 22, Lubrificanti e GPL (PDF p. 79)."
     },
     {
       "id": "overtime_managers_night_rest_day_half_full_day",
@@ -1224,11 +1273,16 @@
         "section": "Art.21(9)"
       },
       "discriminant": "managers_night_rest_day_half_full_day",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 21 point 9 (pp. 77-78): 1/50 or 1/25 of minimo and IPO for half a day or a day at night or in a day of rest. Engine work, an event in days: A1 66.77 or 133.54."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_extra_service_of_a_manager[a-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_extra_service_of_a_manager[half-a-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_extra_service_of_a_manager[less]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_extra_service_of_a_manager[abrasivi]"
+      ],
+      "remediation": "Recheck art. 21 point 9 (PDF pp. 77-78). Half a day is four hours: our reading."
     },
     {
       "id": "overtime_night_50_60_75",
@@ -1929,11 +1983,17 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 263"
       },
       "discriminant": "lub_gpl_dec_24_31_after_four_hours",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, art. 11 (p. 263): the hours after the first four of 24 and 31 December paid once more. Engine work, two half festivita by sub-sector: D 56.80 a day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_afternoon_of_24_and_31_december[24-december]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_afternoon_of_24_and_31_december[31-december]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_afternoon_of_24_and_31_december[3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_afternoon_of_24_and_31_december[2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_afternoon_of_24_and_31_december[a-holiday]"
+      ],
+      "remediation": "Recheck chapter XVII, art. 11 (PDF p. 263)."
     },
     {
       "id": "sunday_holiday_lub_gpl_sunday_holiday_daily_pay",
