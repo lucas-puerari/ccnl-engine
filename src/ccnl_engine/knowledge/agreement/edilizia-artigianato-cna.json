@@ -88,21 +88,21 @@
       },
       {
         "kind": "info",
-        "text": "Level 7Q is the quadro of Art. 78 (PDF p. 121): the pay of level 7 and an indennità di funzione of 140.00 a month, of which the individual superminimo takes off at most half."
+        "text": "Level 7Q is the quadro of Art. 78 (PDF p. 121): the pay of level 7 and an indennità di funzione of 140.00 a month, which absorbs the individual superminimo up to half of it. No table prints a row of the quadro: that he is of level 7 is written in the CCNL of 15 June 2000 ('Quadro inquadrato al 7° livello', CNEL 4845), and the text in force sends him to the rules of the impiegati for the rest."
       },
       {
         "kind": "info",
-        "text": "SENIORITY (Art. 56, testo integrale 20 maggio 2025, pp. 87-88): one scatto per biennio, at most five, for the impiegato only: level 7 16.73, 6 15.42, 5 12.55, 4 11.54, 3 10.78, 2 9.86 (7Q takes level 7). The operai accrue the Anzianità professionale edile of Art. 31 (p. 59) through the Fondo Unico APE, out of a territorial employer contribution: the engine pays them no scatti (excluded_categories operaio); a run that does not state the category is paid the scatti of the level."
+        "text": "SENIORITY (Art. 56, testo integrale 20 maggio 2025, pp. 87-88): one scatto per biennio, at most five, for the impiegato only: level 7 16.73, 6 15.42, 5 12.55, 4 11.54, 3 10.78, 2 9.86 (7Q takes level 7). The increment starts from the first of the month after the two years; the service in firms of the same group counts, and the caller states the date it starts from. After a passage to a higher category the increments accrued keep their amount: he states them as an individual element. The operai accrue the Anzianità professionale edile of Art. 31 (p. 59) through the Fondo Unico APE, out of a territorial employer contribution: the engine pays them no scatti (excluded_categories operaio); a run that does not state the category is paid the scatti of the level."
       },
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "CASSA EDILE: the operai are paid by the hour (Art. 25 point 1 and Art. 14: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.20% of the base withheld from the net pay (Allegato B); both on the Art. 25 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 20 point 3. The impiegati are paid 14 months (Art. 63 and 64), the operai 12. The run pays the contributions the national text fixes (parameters.health_funds): 2.25% of Art. 43 (1.875% of the firm, 0.375% of the operaio), the quota nazionale of Allegato E, formazione e sicurezza 1%, qualificazione del settore 0.20%, prepensionamenti 0.20%, FIO 0.10% (nothing in 2026 and 2027, accord of 8 October 2025 point 10), FAQS 2.00 a month, Sanedil, and the A.P.E. of Art. 31 at the rate of the region of PeriodFacts.work_province (territorial tables edilizia-artigianato, on 160 hours at least). An employer that names its funds in EmployerProfile.contractual_funds pays those alone. The RLST, the territorial quota di adesione and the lower rates of the virtuous firms are of each territory: the caller states them with a BilateralFundEvent that names the fund."
+        "text": "CASSA EDILE: the operai are paid by the hour (Art. 25 point 1 and Art. 14: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.20% of the base withheld from the net pay (Allegato B); both on the Art. 25 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 20 point 3. The impiegati are paid 14 months (Art. 63 and 64), the operai 12. The run pays the contributions the national text fixes (parameters.health_funds): 2.25% of Art. 43 (1.875% of the firm, 0.375% of the operaio), the quota nazionale of Allegato E, formazione e sicurezza 1%, qualificazione del settore 0.20%, prepensionamenti 0.20%, FIO 0.10% (nothing in 2026 and 2027, accord of 8 October 2025 point 10), FAQS 2.00 a month, Sanedil, and the A.P.E. of Art. 31 at the rate of the region of PeriodFacts.work_province (territorial tables edilizia-artigianato, on 160 hours at least). For a trasferta to a site opened after 1 October 2025 (Allegato C-2025, pp. 240-242) the A.P.E. is that of the home Cassa for the first three pay periods and that of the place of the works from the fourth: the caller states as work_province the province of the Cassa that takes it, and the RLST of the same Cassa. The other contributions stay with the home Cassa. An employer that names its funds in EmployerProfile.contractual_funds pays those alone. The RLST, the territorial quota di adesione and the lower rates of the virtuous firms are of each territory: the caller states them with a BilateralFundEvent that names the fund."
       },
       {
         "kind": "info",
         "capability": "apprenticeship",
-        "text": "APPRENTICES (Allegato D, PDF pp. 167-170): each group has its months, its percentages and the level they apply to, 3 for the groups 1 and 2 and 2 for the others, whatever the level reached. Employment.category tells apart the operai and the impiegati of a level. Paid only when Apprentice.track names them: the 3rd group of the operai, which ends at level 2 like the 4th, and the three specialist groups of Art. 9. A prolongation for suspensions of 60 days (Art. 17) is a choice of the employer: he states the months that pass, the suspensions counting for the progression of the pay. The contracts signed before 1 October 2023 pay the same percentages since their first semester after 1 January 2024 (Art. 18)."
+        "text": "APPRENTICES (Allegato D, PDF pp. 167-170): each group has its months, its percentages and the level they apply to, 3 for the groups 1 and 2 and 2 for the others, whatever the level reached. The groups of Art. 9 have their own percentages and no level named: level 3 for the three of them is our reading, for 3 Sp too (on level 2 it would have 116.34 a month less at 78% in 2026). For an impiegato that ends at level 2 or 3 the text gives the duration of group 3 alone; its percentages are our reading. The EDR, the mensa, the trasporto and the indennità di funzione, which the list of Art. 7 does not name, are paid whole: a reading too, 10.33 x 22% = 2.27 a month for the EDR at 78%. After the last semester the pay is that of the level reached; in the notice at the end the rules of the apprentice go on (Art. 16): the caller keeps the apprentice contract. An apprentice that comes from another firm starts from the semester he had reached (Art. 5): the caller states the months passed. Employment.category tells apart the operai and the impiegati of a level. Paid only when Apprentice.track names them: the 3rd group of the operai, which ends at level 2 like the 4th, and the three specialist groups of Art. 9. A prolongation for suspensions of 60 days (Art. 17) is a choice of the employer: he states the months that pass, the suspensions counting for the progression of the pay. The contracts signed before 1 October 2023 keep their old groups and months; only the percentage is brought to the new one, from the semester after the one that was running on 1 January 2024 (Art. 18): the caller states the months, and an old group that is longer than the new one is not modelled."
       },
       {
         "kind": "info",
@@ -110,7 +110,7 @@
       },
       {
         "kind": "info",
-        "text": "Layer 3: overtime is modelled by category (Art. 22 operai, Art. 57 impiegati), with the premiums on ordinary night, shift and holiday hours (work_rules.time_supplements); the operai Cassa Edile accrual is parameters.hourly_pay."
+        "text": "Layer 3: overtime is modelled by category (Art. 22 operai, Art. 57 impiegati), with the premiums on ordinary night, shift and holiday hours (work_rules.time_supplements). SHIFTS OF AN OPERAIO (signed text, p. 33): the premiums nn. 1, 2, 3, 4, 9 and 11 hold in the shifts too and absorb the 14% of n. 6: for overtime, a holiday or a night out of his turn the caller states that event alone, not the night shift one with it. The 12% of n. 5 is not named among the absorbed and n. 10 (50%) is not named among those of the shifts. DECLARED READING: the 12% adds to them, 10.79 for eight hours at level 3; the 28% of n. 4 is for the nights out of the turn, as otherwise the 14% would never be paid (12.59 more for eight hours). A rest day moved without notice has the 45% beside the 8% of the Sunday worked ('anche', Art. 10): two events; the operai Cassa Edile accrual is parameters.hourly_pay."
       },
       {
         "kind": "source",
@@ -118,11 +118,11 @@
       },
       {
         "kind": "source",
-        "text": "INPS RATES (artigianato, contribution/2026/artigianato.json): sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2, ARTIGIANATO and ARTIGIANATO EDILE) and 2013 (Tabella 4.1), whose continuity to 2026 is the maintainer decision of 2026-12-05, and derived item by item from the statutes by maintainer decision of 2026-12-06: IVS 33.00 (23.81 employer, 9.19 worker), NASpI 1.31 + 0.30 less the 0.91 exemption = 0.40 + 0.30 (L. 92/2012 art. 2 c. 25-26, INPS circ. 140/2012 'Artigianato'), Fondo di garanzia TFR 0.20 (D.Lgs. 80/1992 art. 4, INPS circ. 70/2023), CUAF 0.43 and maternità 0.46 taken to zero by the exemptions of L. 388/2000 art. 120 and L. 266/2005 art. 1 c. 361-362, malattia 2.22 for the operai: employer 26.93 operai, 24.71 impiegati. The CIGO of the edili (4.70 operai, 1.70 impiegati, INPS circ. 76/2022) is added through meta.cigo_activities. Resting only on the derivation: the IVS split, the gross CUAF 0.43, the maternità 0.46 and the malattia 2.22."
+        "text": "INPS RATES (artigianato, contribution/2026/artigianato.json): sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2, ARTIGIANATO and ARTIGIANATO EDILE) and 2013 (Tabella 4.1), whose continuity to 2026 is the maintainer decision of 2026-12-05, and derived item by item from the statutes by maintainer decision of 2026-12-06: IVS 33.00 (23.81 employer, 9.19 worker), NASpI 1.31 + 0.30 less the 0.91 exemption = 0.40 + 0.30 (L. 92/2012 art. 2 c. 25-26, INPS circ. 140/2012 'Artigianato'), Fondo di garanzia TFR 0.20 (D.Lgs. 80/1992 art. 4, INPS circ. 70/2023), CUAF 0.43 and maternità 0.46 taken to zero by the exemptions of L. 388/2000 art. 120 and L. 266/2005 art. 1 c. 361-362, malattia 2.22 for the operai: employer 26.93 operai, 24.71 impiegati. The CIGO of the edili (4.70 operai, 1.70 impiegati, 2.00 above 50 employees, INPS circ. 76/2022) is added through meta.cigo_activities. The table of 2007 prints all these items, the IVS 33.00 with 9.19 of the worker, the CUAF 0.43, the maternità 0.46 and the malattia 2.22 among them; that they hold in 2026 rests on the derivation. The table of the crafts building firms had 0.80 more, the DS speciale, the old special building unemployment contribution. INPS circ. 140/2012 says that the ASpI takes the place of that indemnity from 2013, not in so many words that the contribution ended: we leave it out because the table of the building firms of January 2026 (Assimpredil ANCE) no longer prints it and an independent payroll program has 9.19 and 26.41 for the clerks of these firms, the same as ours (24.71 and 1.70 of CIGO). With it the firm would pay 0.80 more on each 100.00 of pay."
       },
       {
         "kind": "info",
-        "text": "APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of a firm of the building activity is the CIGO (D.Lgs. 148/2015 art. 10 c. 1 lett. m: 'imprese industriali e artigiane dell'edilizia e affini'), charged also when EmployerProfile.activity is not stated, with the notice cigo_activity_unknown (meta.cigo_activity_default); an employer that states another activity is charged the FSBA of the other crafts (paid outside INPS, F24, code EBNA)."
+        "text": "APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of a firm of the building activity is the CIGO (D.Lgs. 148/2015 art. 10 c. 1 lett. m: 'imprese industriali e artigiane dell'edilizia e affini'), charged also when EmployerProfile.activity is not stated, with the notice cigo_activity_unknown (meta.cigo_activity_default); an employer that states another activity is charged the FSBA of the other crafts (paid outside INPS, F24, code EBNA). A crafts firm of the 'indotto' (more than 15 employees, INPS code 3X) that had the CIGS is under the FSBA too: it states its own activity."
       },
       {
         "kind": "info",
@@ -132,7 +132,7 @@
       {
         "kind": "info",
         "capability": "sickness",
-        "text": "SICKNESS OF THE OPERAI (Art. 27, PDF pp. 55-56): the employer integration by the hour of edilizia-ance (coefficients 0.5495, 1.0495, 0.3795, 0.1565, 0.5495 on one sixth of the weekly hours, six days a week), the job kept 274 days within 20 months, 365 within 24 above 42 months of seniority (sickness_rules_by_category.operaio). The 4.95% on the waiting days of an illness of at most 6 days and the Cassa Edile accrual on the sick days are the absence rules of RIPOSI_ANNUI and CASSA_EDILE (parameters.hourly_pay.percentages)."
+        "text": "SICKNESS OF THE OPERAI (Art. 27, PDF pp. 55-56): the employer integration by the hour of edilizia-ance (coefficients 0.5495, 1.0495, 0.3795, 0.1565, 0.5495 on one sixth of the weekly hours, six days a week), nothing in the probation, the job kept 274 days within 20 months, 365 within 24 above 42 months of seniority (sickness_rules_by_category.operaio). The 4.95% on the waiting days of an illness of at most 6 days and the Cassa Edile accrual on the sick days are the absence rules of RIPOSI_ANNUI and CASSA_EDILE (parameters.hourly_pay.percentages)."
       },
       {
         "kind": "info",
@@ -146,12 +146,12 @@
       },
       {
         "kind": "info",
-        "text": "STATED BY THE EMPLOYER: the hours of union bodies and of assembly of an operaio (Art. 91, PDF pp. 134-135: eight a month and ten a year), counted in PeriodFacts.ordinary_hours_worked; the damages withheld (Arts. 32, 60 and 88 F, pp. 61, 90 and 133; at most a tenth of the stipendio minimo a month for an impiegato) and an advance of the wage guarantee refused by INPS (Art. 12, p. 35), as a PersonalWithholding of kind EMPLOYER_ADVANCE; the EVR and the allowances of the local agreement (Art. 42, pp. 72-75), as second-level elements; the integration up to the pay of the province of the works (Art. 24 A, p. 48), as the ITS of that province. The resignation after a suspension of more than two weeks (Art. 12, p. 35) has the notice indemnity with EmploymentPeriod.just_cause true; the run then charges the firm the NASpI contribution, which follows from the INPS rule on the resignations for just cause (L. 92/2012 art. 2 c. 31, INPS circ. 44/2013 par. 1), not from the CCNL. The contribution for the union representatives: Art. 91 B (pp. 135-137) and the accord of 23 November 2016 it recalls (Allegato G, pp. 180-185) set no amount, so the engine posts none; a firm that owes one states it with a BilateralFundEvent. 4.65 a year for each employee (7,500 and 1,500 lire) is the last amount found, point 5 of the accord of 21 July 1988 printed in the CCNL of 15 June 2000 (CNEL 4845); the text in force does not point to that accord any more. The engine checks none of these limits."
+        "text": "STATED BY THE EMPLOYER: the hours of union bodies and of assembly of an operaio (Art. 91, PDF pp. 134-135: eight a month and ten a year), counted in PeriodFacts.ordinary_hours_worked. DECLARED READING: they so take the 4.95% too, while Art. 91 names the elements of Art. 25 point 3 and the 18.5% alone: 0.56 an hour, 4.45 on eight hours at level 3, for the worker; the damages withheld (Arts. 32, 60 and 88 F, pp. 61, 90 and 133; at most a tenth of the stipendio minimo a month for an impiegato, unless the parties agree otherwise or the employment ends) and an advance of the wage guarantee refused by INPS (Art. 12, p. 35), as a PersonalWithholding of kind EMPLOYER_ADVANCE; the EVR and the allowances of the local agreement (Art. 42, pp. 72-75), as second-level elements; the integration up to the pay of the province of the works (Art. 24 A, p. 48), as the ITS of that province. The resignation after a suspension of more than two weeks out of the wage guarantee (Art. 12, p. 35) has the notice indemnity with EmploymentPeriod.just_cause true; the run then charges the firm the NASpI contribution, which follows from the INPS rule on the resignations for just cause (L. 92/2012 art. 2 c. 31, INPS circ. 44/2013 par. 1), not from the CCNL. The contribution for the union representatives: Art. 91 B (pp. 135-137) and the accord of 23 November 2016 it recalls (Allegato G, pp. 180-185) set no amount, so the engine posts none; a firm that owes one states it with a BilateralFundEvent. 4.65 a year for each employee (7,500 and 1,500 lire) is the last amount found, point 5 of the accord of 21 July 1988 printed in the CCNL of 15 June 2000 (CNEL 4845) and still in that of 1 October 2004 (CNEL 656); the text in force does not point to that accord any more. A holiday of the Church is not paid when the site has been suspended for more than two weeks, and the patron saint is paid once a year (Art. 20, pp. 41-42): the caller leaves it out of PeriodFacts.paid_holiday_days. The engine checks none of these limits."
       },
       {
         "kind": "simplification",
         "capability": "base_salary",
-        "text": "CUSTODI, GUARDIANI, PORTINAI, FATTORINI, USCIERI, INSERVIENTI (Art. 8 A, PDF p. 33: 'per i quali valgono i minimi di paga base oraria di cui alla lettera b) della medesima tabella'): no signed text after the one of 1 October 2004 prints those minimi. Employment.roles names them (custode, guardiano, portinaio, fattorino, usciere, inserviente) and the run is then not payable. The amounts shown are those of the level stated: at level 1 9.31 an hour in 2026, about 1.13 more than the 8.17 that the measure of 2004 (90% on 208 hours) would give, about 235 a month on 208 hours; neither is a signed minimo of theirs. A custodian given as a plain level 1, without the role, is paid as level 1. The guardiano is one of them in the words of Art. 8 A, so the role that has the 8% of the night (Art. 22 n. 7) stops the run too.",
+        "text": "CUSTODI, GUARDIANI, PORTINAI, FATTORINI, USCIERI, INSERVIENTI (Art. 8 A, PDF p. 33: 'per i quali valgono i minimi di paga base oraria di cui alla lettera b) della medesima tabella'): no signed text after the one of 1 October 2004 prints those minimi. Employment.roles names them (custode, guardiano, portinaio, fattorino, usciere, inserviente) and the run is then not payable. The amounts shown are those of the level stated: at level 1 9.31 an hour in 2026, about 1.13 more than the 8.17 that the measure of 2004 (90% of the minimo, with the ex contingenza over 208 hours, both without the EDR) would give, about 235 a month on 208 hours; neither is a signed minimo of theirs. A custodian given as a plain level 1, without the role, is paid as level 1. The guardiano is one of them in the words of Art. 8 A, so the role that has the 8% of the night (Art. 22 n. 7) stops the run too.",
         "monetary_impact": "unknown",
         "limitation": {
           "variant": "minimi_letter_b_custodians",
@@ -222,7 +222,7 @@
       },
       {
         "kind": "info",
-        "text": "THE NUMBERS OF ART. 48: the text signed on 15 October 2025 (CNEL 224212, sha256 2f0ed6307013..., PDF p. 68) numbers the list of Art. 48 1 to 4 and then from 6 (6 indennità speciale, 7 scatti, 8 continuous premiums, 9 provvigioni, 10 cassa, 11 mensa, 12 gallery, 13 any other allowance); the print (PDF pp. 84-85) numbers it 1 to 15, and the clauses recall the same numbers in both. The overtime, night and holiday premiums (Art. 57) and the Saturday (Art. 47) follow the signed text: the scatti are in. The part time (Art. 97) follows the print, and the elements 1 to 12 of the extra months, the holidays and the premio di fedeltà (Arts. 62 to 65) keep any other allowance as in the print: the readings that favour the worker."
+        "text": "THE NUMBERS OF ART. 48: the text signed on 15 October 2025 (CNEL 224212, sha256 2f0ed6307013..., PDF p. 68) numbers the list of Art. 48 1 to 4 and then from 6 (6 indennità speciale, 7 scatti, 8 continuous premiums, 9 provvigioni, 10 cassa, 11 mensa, 12 gallery, 13 any other allowance); the print (PDF pp. 84-85) numbers it 1 to 15, and the clauses recall the same numbers in both. The overtime, night and holiday premiums (Art. 57) and the Saturday (Art. 47) follow the signed text: the scatti are in. The part time (Art. 97) follows the print, and the elements 1 to 12 of the extra months, the holidays and the premio di fedeltà (Arts. 62 to 65) keep any other allowance as in the print: readings chosen for the worker with scatti or a cassa allowance; a part-time worker with a continuous premium (n. 7 of the print, n. 8 of the signed text) has less under the print, by his hourly share of that premium."
       }
     ]
   },
@@ -1212,16 +1212,16 @@
           "section": "Art. 25 point 1; Art. 14",
           "quote": "1) Minimi di paga base oraria. Si intendono i minimi di paga previsti dalla tabella allegata al presente contratto. [...] A. per gli operai di produzione: a 1/173 della contingenza mensile;"
         },
-        "transformation": "The operai are paid by the hour: the monthly elements (minimo, ex contingenza, EDR) over the hourly divisor 173 times PeriodFacts.ordinary_hours_worked. The ferie and the riposi permits are not paid as days of the month: the 18.5% of Art. 21 and the 4.95% of Art. 7 cover them. The discontinuous workers on 1/208 (Art. 14 B) are not modelled apart.",
+        "transformation": "The operai are paid by the hour: the monthly elements (minimo, ex contingenza, EDR) over the hourly divisor 173 times PeriodFacts.ordinary_hours_worked. The ferie and the riposi permits are not paid as days of the month: the 18.5% of Art. 21 and the 4.95% of Art. 7 cover them. The hour of 1/208 (Art. 14 B) is of the discontinuous workers on the minimi of the lettera b), whose runs are not payable (roles custode, guardiano, portinaio, fattorino, usciere, inserviente); a discontinuous worker on the minimi of the lettera a) is paid on 1/173 (Art. 14 C, p. 36), as here. The EDR is out of the 18.5% and of the 4.95%, which Art. 25 point 3 does not name. DECLARED READING: a Cassa Edile shows a payslip with the EDR in (Vicenza, March 2026): 1.91 a month more in the 18.5% and 0.51 in the 4.95%.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T18:19:22Z",
           "effective_from": "2025-05-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T12:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T18:19:22Z",
           "verification_status": "verified",
-          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
         }
       },
       "supplementary_factor": "1.20",
@@ -2442,16 +2442,16 @@
               "section": "Art. 77 Caposquadra; Art. 25 point 4",
               "quote": "è riconosciuta per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del dieci per cento da computarsi sugli elementi della retribuzione di cui al punto 3 dell’Art. 26 [...] Al predetto lavoratore deve essere riconosciuta in ogni caso una retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento di cui sopra sugli elementi, della retribuzione di cui al punto 3 dell’Art. 25"
             },
-            "transformation": "10% of the minimo with the superminimo, the ex contingenza, the indennità territoriale di settore (premio di produzione for an impiegato), for the months of the assignment (role caposquadra: five or more operai led, taking part in the work). Below level 2, the operaio qualificato, the shortfall is a separate integration. 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70). Declared: the integration up to the operaio qualificato (185.54 a month at level 1 from January 2026) is not in the 4.95% and in the 18.5%, whose point 4 of Art. 25 adds only the maggiorazione, as in edilizia-ance (with it 43.51 more a month), and the 10% stays on the worker's own elements (on those of level 2, 18.55 more).",
+            "transformation": "10% of the elements of Art. 25 point 3: the minimo with the superminimo and the utile di cottimo the caller states, the ex contingenza, the indennità territoriale di settore, for the months of the assignment (role caposquadra: expressly charged by the firm with five or more operai led, taking part in the work). Point 3 does not name the premio di produzione, which is of the impiegati: DECLARED READING, for an impiegato with this role the premio stated takes the place of the indennità territoriale; an operaio has none. Below level 2 the pay is lifted to that of the operaio qualificato, as a separate integration: 'retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento' (p. 120). 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70). Declared: the integration up to the operaio qualificato (185.54 a month at level 1 from January 2026) is not in the 4.95% and in the 18.5%, whose point 4 of Art. 25 adds only the maggiorazione, as in edilizia-ance (with it 43.51 more a month), and the 10% stays on the worker's own elements (on those of level 2, 18.55 more).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         }
@@ -2725,16 +2725,16 @@
               "section": "Art. 77 Caposquadra; Art. 25 point 4",
               "quote": "è riconosciuta per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del dieci per cento da computarsi sugli elementi della retribuzione di cui al punto 3 dell’Art. 26 [...] Al predetto lavoratore deve essere riconosciuta in ogni caso una retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento di cui sopra sugli elementi, della retribuzione di cui al punto 3 dell’Art. 25"
             },
-            "transformation": "10% of the minimo with the superminimo, the ex contingenza, the indennità territoriale di settore (premio di produzione for an impiegato), for the months of the assignment (role caposquadra: five or more operai led, taking part in the work). Below level 2, the operaio qualificato, the shortfall is a separate integration. 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70).",
+            "transformation": "10% of the elements of Art. 25 point 3: the minimo with the superminimo and the utile di cottimo the caller states, the ex contingenza, the indennità territoriale di settore, for the months of the assignment (role caposquadra: expressly charged by the firm with five or more operai led, taking part in the work). Point 3 does not name the premio di produzione, which is of the impiegati: DECLARED READING, for an impiegato with this role the premio stated takes the place of the indennità territoriale; an operaio has none. Below level 2 the pay is lifted to that of the operaio qualificato, as a separate integration: 'retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento' (p. 120). 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         },
@@ -2862,16 +2862,16 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable: not by one given for merit or for a reason of its own (p. 87). In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         }
@@ -3145,16 +3145,16 @@
               "section": "Art. 77 Caposquadra; Art. 25 point 4",
               "quote": "è riconosciuta per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del dieci per cento da computarsi sugli elementi della retribuzione di cui al punto 3 dell’Art. 26 [...] Al predetto lavoratore deve essere riconosciuta in ogni caso una retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento di cui sopra sugli elementi, della retribuzione di cui al punto 3 dell’Art. 25"
             },
-            "transformation": "10% of the minimo with the superminimo, the ex contingenza, the indennità territoriale di settore (premio di produzione for an impiegato), for the months of the assignment (role caposquadra: five or more operai led, taking part in the work). Below level 2, the operaio qualificato, the shortfall is a separate integration. 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70).",
+            "transformation": "10% of the elements of Art. 25 point 3: the minimo with the superminimo and the utile di cottimo the caller states, the ex contingenza, the indennità territoriale di settore, for the months of the assignment (role caposquadra: expressly charged by the firm with five or more operai led, taking part in the work). Point 3 does not name the premio di produzione, which is of the impiegati: DECLARED READING, for an impiegato with this role the premio stated takes the place of the indennità territoriale; an operaio has none. Below level 2 the pay is lifted to that of the operaio qualificato, as a separate integration: 'retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento' (p. 120). 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         },
@@ -3193,16 +3193,16 @@
               "section": "Art. 77, operai specializzati",
               "quote": "si conviene di riconoscergli una maggiorazione del 10% (dieci per cento) sugli elementi della retribuzione di cui al punto 3 dell’Art. 25 spettante all’operaio specializzato [...] Quando la mansione di caposquadra si eserciti su più gruppi di operai la maggiorazione è riconosciuta nella misura del 14% (quattordici per cento)."
             },
-            "transformation": "14% of the elements of Art. 25 point 3 of the operaio specializzato, level 3. It takes the place of the 10% of the role caposquadra, for the leader of one group: state one of the two.",
+            "transformation": "14% of the elements of Art. 25 point 3 of the operaio specializzato, level 3, on the works of armamento, elettrificazione and segnalamento of the railway lines (p. 120). It takes the place of the 10% of the role caposquadra, for the leader of one group: state one of the two.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         },
@@ -3330,16 +3330,16 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable: not by one given for merit or for a reason of its own (p. 87). In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         },
@@ -3375,16 +3375,16 @@
               "section": "Art. 77 Laureati e diplomati; Art. 56",
               "quote": "agli impiegati laureati, se mantenuti in seconda categoria, è dovuta una maggiorazione del cinque per cento sullo stipendio minimo mensile di cui all’Art. 49; agli impiegati diplomati, se mantenuti in terza categoria, è dovuta una maggiorazione dell’otto per cento sullo stipendio minimo mensile di cui all’Art. 49."
             },
-            "transformation": "8% of the monthly minimo, after the probation (role diplomato_tecnico_amministrativo). DECLARED READING: it raises 'lo stipendio minimo mensile', so it is pay of the minimo, in the hour, the extra months and the TFR. DECLARED READING: due at level 3, the 'Impiegato 3ª' of Art. 56, and at level 4 too, since the same page says 'Terza (IV Livello)'; at level 3 alone, a level 4 would lose 122.71 a month in 2026.",
+            "transformation": "8% of the monthly minimo, after the probation, for a diploma in the subjects the article lists, declared in writing, with duties that match it: the caller states so with the role diplomato_tecnico_amministrativo. DECLARED READING: it raises 'lo stipendio minimo mensile', so it is pay of the minimo, in the hour, the extra months and the TFR. DECLARED READING: due at level 3, the 'Impiegato 3ª' of Art. 56, and at level 4 too, since the same page says 'Terza (IV Livello)'; at level 3 alone, a level 4 would lose 122.71 a month in 2026.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         }
@@ -3658,16 +3658,16 @@
               "section": "Art. 77 Caposquadra; Art. 25 point 4",
               "quote": "è riconosciuta per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del dieci per cento da computarsi sugli elementi della retribuzione di cui al punto 3 dell’Art. 26 [...] Al predetto lavoratore deve essere riconosciuta in ogni caso una retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento di cui sopra sugli elementi, della retribuzione di cui al punto 3 dell’Art. 25"
             },
-            "transformation": "10% of the minimo with the superminimo, the ex contingenza, the indennità territoriale di settore (premio di produzione for an impiegato), for the months of the assignment (role caposquadra: five or more operai led, taking part in the work). Below level 2, the operaio qualificato, the shortfall is a separate integration. 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70).",
+            "transformation": "10% of the elements of Art. 25 point 3: the minimo with the superminimo and the utile di cottimo the caller states, the ex contingenza, the indennità territoriale di settore, for the months of the assignment (role caposquadra: expressly charged by the firm with five or more operai led, taking part in the work). Point 3 does not name the premio di produzione, which is of the impiegati: DECLARED READING, for an impiegato with this role the premio stated takes the place of the indennità territoriale; an operaio has none. Below level 2 the pay is lifted to that of the operaio qualificato, as a separate integration: 'retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento' (p. 120). 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         },
@@ -3795,16 +3795,16 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable: not by one given for merit or for a reason of its own (p. 87). In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         },
@@ -3840,16 +3840,16 @@
               "section": "Art. 77 Laureati e diplomati; Art. 56",
               "quote": "agli impiegati laureati, se mantenuti in seconda categoria, è dovuta una maggiorazione del cinque per cento sullo stipendio minimo mensile di cui all’Art. 49; agli impiegati diplomati, se mantenuti in terza categoria, è dovuta una maggiorazione dell’otto per cento sullo stipendio minimo mensile di cui all’Art. 49."
             },
-            "transformation": "8% of the monthly minimo, after the probation (role diplomato_tecnico_amministrativo). DECLARED READING: it raises 'lo stipendio minimo mensile', so it is pay of the minimo, in the hour, the extra months and the TFR. DECLARED READING: due at level 3, the 'Impiegato 3ª' of Art. 56, and at level 4 too, since the same page says 'Terza (IV Livello)'; at level 3 alone, a level 4 would lose 122.71 a month in 2026.",
+            "transformation": "8% of the monthly minimo, after the probation, for a diploma in the subjects the article lists, declared in writing, with duties that match it: the caller states so with the role diplomato_tecnico_amministrativo. DECLARED READING: it raises 'lo stipendio minimo mensile', so it is pay of the minimo, in the hour, the extra months and the TFR. DECLARED READING: due at level 3, the 'Impiegato 3ª' of Art. 56, and at level 4 too, since the same page says 'Terza (IV Livello)'; at level 3 alone, a level 4 would lose 122.71 a month in 2026.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         }
@@ -4123,16 +4123,16 @@
               "section": "Art. 77 Caposquadra; Art. 25 point 4",
               "quote": "è riconosciuta per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del dieci per cento da computarsi sugli elementi della retribuzione di cui al punto 3 dell’Art. 26 [...] Al predetto lavoratore deve essere riconosciuta in ogni caso una retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento di cui sopra sugli elementi, della retribuzione di cui al punto 3 dell’Art. 25"
             },
-            "transformation": "10% of the minimo with the superminimo, the ex contingenza, the indennità territoriale di settore (premio di produzione for an impiegato), for the months of the assignment (role caposquadra: five or more operai led, taking part in the work). Below level 2, the operaio qualificato, the shortfall is a separate integration. 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70).",
+            "transformation": "10% of the elements of Art. 25 point 3: the minimo with the superminimo and the utile di cottimo the caller states, the ex contingenza, the indennità territoriale di settore, for the months of the assignment (role caposquadra: expressly charged by the firm with five or more operai led, taking part in the work). Point 3 does not name the premio di produzione, which is of the impiegati: DECLARED READING, for an impiegato with this role the premio stated takes the place of the indennità territoriale; an operaio has none. Below level 2 the pay is lifted to that of the operaio qualificato, as a separate integration: 'retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento' (p. 120). 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         },
@@ -4260,16 +4260,16 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable: not by one given for merit or for a reason of its own (p. 87). In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         },
@@ -4305,16 +4305,16 @@
               "section": "Art. 77 Laureati e diplomati",
               "quote": "agli impiegati laureati, se mantenuti in seconda categoria, è dovuta una maggiorazione del cinque per cento sullo stipendio minimo mensile di cui all’Art. 49; agli impiegati diplomati, se mantenuti in terza categoria, è dovuta una maggiorazione dell’otto per cento sullo stipendio minimo mensile di cui all’Art. 49."
             },
-            "transformation": "5% of the monthly minimo of level 5 ('Seconda (V Livello)'), after the probation (role laureato_tecnico_amministrativo). DECLARED READING: it raises 'lo stipendio minimo mensile', so it is pay of the minimo, in the hour, the extra months and the TFR.",
+            "transformation": "5% of the monthly minimo of level 5 ('Seconda (V Livello)'), after the probation, for a degree in the subjects the article lists, declared in writing: the caller states so with the role laureato_tecnico_amministrativo. DECLARED READING: it raises 'lo stipendio minimo mensile', so it is pay of the minimo, in the hour, the extra months and the TFR.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:00:46Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:00:46Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         }
@@ -4588,16 +4588,16 @@
               "section": "Art. 77 Caposquadra; Art. 25 point 4",
               "quote": "è riconosciuta per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del dieci per cento da computarsi sugli elementi della retribuzione di cui al punto 3 dell’Art. 26 [...] Al predetto lavoratore deve essere riconosciuta in ogni caso una retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento di cui sopra sugli elementi, della retribuzione di cui al punto 3 dell’Art. 25"
             },
-            "transformation": "10% of the minimo with the superminimo, the ex contingenza, the indennità territoriale di settore (premio di produzione for an impiegato), for the months of the assignment (role caposquadra: five or more operai led, taking part in the work). Below level 2, the operaio qualificato, the shortfall is a separate integration. 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70).",
+            "transformation": "10% of the elements of Art. 25 point 3: the minimo with the superminimo and the utile di cottimo the caller states, the ex contingenza, the indennità territoriale di settore, for the months of the assignment (role caposquadra: expressly charged by the firm with five or more operai led, taking part in the work). Point 3 does not name the premio di produzione, which is of the impiegati: DECLARED READING, for an impiegato with this role the premio stated takes the place of the indennità territoriale; an operaio has none. Below level 2 the pay is lifted to that of the operaio qualificato, as a separate integration: 'retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento' (p. 120). 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         },
@@ -4725,16 +4725,16 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable: not by one given for merit or for a reason of its own (p. 87). In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:00:46Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:00:46Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         }
@@ -5007,16 +5007,16 @@
               "section": "Art. 77 Caposquadra; Art. 25 point 4",
               "quote": "è riconosciuta per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del dieci per cento da computarsi sugli elementi della retribuzione di cui al punto 3 dell’Art. 26 [...] Al predetto lavoratore deve essere riconosciuta in ogni caso una retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento di cui sopra sugli elementi, della retribuzione di cui al punto 3 dell’Art. 25"
             },
-            "transformation": "10% of the minimo with the superminimo, the ex contingenza, the indennità territoriale di settore (premio di produzione for an impiegato), for the months of the assignment (role caposquadra: five or more operai led, taking part in the work). Below level 2, the operaio qualificato, the shortfall is a separate integration. 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70).",
+            "transformation": "10% of the elements of Art. 25 point 3: the minimo with the superminimo and the utile di cottimo the caller states, the ex contingenza, the indennità territoriale di settore, for the months of the assignment (role caposquadra: expressly charged by the firm with five or more operai led, taking part in the work). Point 3 does not name the premio di produzione, which is of the impiegati: DECLARED READING, for an impiegato with this role the premio stated takes the place of the indennità territoriale; an operaio has none. Below level 2 the pay is lifted to that of the operaio qualificato, as a separate integration: 'retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del dieci per cento' (p. 120). 'Art. 26' is read as Art. 25, which the second paragraph names. In the bases of the 18.5%, of the 4.95% and of the premiums of Art. 22 (Art. 25 point 4: 'Ai fini dell’applicazione degli artt. 21 e 22'; Art. 7 names point 4). DECLARED READING: Art. 22 itself names point 3; point 4, the special rule for the capisquadra, prevails: 0.39 an hour of overtime at level 3. In neither closed list of the TFR (Arts. 38 and 70).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         },
@@ -5144,16 +5144,16 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable: not by one given for merit or for a reason of its own (p. 87). In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:00:46Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:00:46Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         }
@@ -5415,16 +5415,16 @@
               "section": "Art. 78 Quadri, Indennità di funzione",
               "quote": "A far data dal 1º ottobre 2008, al personale con qualifica di quadro verrà corrisposta una indennità di funzione di importo pari a 140 euro mensili con assorbimento dell’eventuale superminimo individuale fino a concorrenza del 50% dell’importo predetto. Tale indennità è utile ai fini degli artt. 53, 62, 63, 64, 65, 66, 67, 68, 70 e 72."
             },
-            "transformation": "140.00 a month. The superminimo of the worker takes off at most half of it, 70.00.",
+            "transformation": "140.00 a month, which absorbs the superminimo of the worker up to half of it, 70.00 (p. 121). The engine takes the 70.00 off the allowance, not off the superminimo: the month is the same, and the hour of the overtime, whose list has the superminimo and not this allowance, keeps the whole superminimo. DECLARED READING, for the worker: taken off the superminimo, an hour of overtime by day would be about 0.55 less.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:00:46Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:00:46Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           },
           "apprenticeship_pct_relevant": false,
@@ -5555,16 +5555,16 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable: not by one given for merit or for a reason of its own (p. 87). In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         }
@@ -6523,7 +6523,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "bfd3edc6a207a29d868295906438fa3aeba7c8ae2d3a340c35c92daa34db629f",
+    "source_hash": "43c16c65bf30f5b5bddd6cbabc590b298a4ebd6f04a211a603ef8e2ea85dd4af",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7674,16 +7674,16 @@
             "section": "Art. 22; Art. 97",
             "quote": "Il lavoro straordinario è ammesso nei limiti di 250 ore annuali. [...] La variazione in aumento della prestazione è comunque consentita per una quantità annua di ore non superiore al 30% della normale prestazione a tempo parziale."
           },
-          "transformation": "At most 250 overtime hours in a year and elastic hours up to 30% of the part time. The hours are paid as worked: a limit passed is a final notice.",
+          "transformation": "At most 250 overtime hours in a year (Art. 22, of the operai; Art. 57 sets none for the impiegati, whose run gets the notice of the law) and elastic hours up to 30% of the part time. The hours are paid as worked: a limit passed is a final notice.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T14:25:57Z",
+            "extraction_timestamp": "2026-12-26T18:19:22Z",
             "effective_from": "2025-05-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T14:25:57Z",
+            "verified_at": "2026-12-26T18:19:22Z",
             "verification_status": "verified",
-            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-hours-and-absences"
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
           }
         }
       }
@@ -7956,7 +7956,7 @@
             "section": "Art. 27 Trattamento in caso di malattia (operai)",
             "quote": "In caso di malattia l’operaio non in prova ha diritto alla conservazione del posto per un periodo di nove mesi consecutivi, senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo di dodici mesi consecutivi, senza interruzione dell’anzianità. [...] a) per il 1°, 2°, 3° giorno nel caso la malattia superi 6 giorni:............................ 0,5495; b) per il 1°, 2°, 3° giorno nel caso la malattia superi 12 giorni:.......................... 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate, dall’I.N.P.S.:................... 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall’I.N.P.S.:................ 0,1565; e) dal 181° al 365° giorno, per le sole giornate non indennizzate dall’I.N.P.S.:.......0,5495; [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per sei giorni la settimana escluse le festività."
           },
-          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo, ex contingenza and indennità territoriale di settore times one sixth of the weekly hours, times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365; the INPS indemnity is apart. Job kept 9 consecutive months (274 days), 12 above three and a half years; several illnesses 274 days in 20 months, 365 in 24 (comporto_windows). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode). The indennità territoriale di settore is among the elements the article names. An unjustified absence in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). A missed medical check loses the treatment whole for the first ten days and by half after them (Art. 87, PDF p. 132). In the probation the CCNL pays nothing: the treatment is of 'all’operaio e all’apprendista non in prova', the 18.5% runs within a job kept to the operaio 'non in prova', and the illness 'sospende il rapporto di lavoro' (p. 56). DECLARED READING: the 4.95% of the waiting days of a short illness stops too; paid, it would be about 4.45 for a day of eight hours at level 3.",
+          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo, ex contingenza and indennità territoriale di settore times one sixth of the weekly hours, times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365; the INPS indemnity is apart. A regional agreement may set other coefficients for the first three days (p. 56): not held. Job kept 9 consecutive months (274 days, our count of the months in days, as 365 of twelve), 12 above three and a half years; several illnesses 274 days in 20 months, 365 in 24 (comporto_windows). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode). The indennità territoriale di settore is among the elements the article names. An unjustified absence that calls for a disciplinary measure, in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). A medical check missed without a justified reason loses the treatment whole for the first ten days and by half after them (Art. 87, PDF p. 132). In the probation the CCNL pays nothing: the treatment is of 'all’operaio e all’apprendista non in prova', the 18.5% runs within a job kept to the operaio 'non in prova', and the illness 'sospende il rapporto di lavoro' (p. 56). DECLARED READING: the 4.95% of the waiting days of a short illness stops too; paid, it would be about 4.45 for a day of eight hours at level 3.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -8232,10 +8232,10 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf, sha256 0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94; https://www.filcacisl.it/sindacato/wp-content/uploads/2026/01/20251222_CCNL_web.pdf, sha256 df6317b0b0054363ea554d724fb49a291b8079128f83bd8ca5904434d1b3d664)."
+        "transformation": "The CCNL texts read set no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies, half of the average daily hours, neither more nor less, unless a collective agreement of any level rules it (documents read: https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf, sha256 0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94; https://www.filcacisl.it/sindacato/wp-content/uploads/2026/01/20251222_CCNL_web.pdf, sha256 df6317b0b0054363ea554d724fb49a291b8079128f83bd8ca5904434d1b3d664)."
       }
     },
     "sunday_holidays": {
@@ -8355,16 +8355,16 @@
               "section": "Art. 24 lett. A Trasferta (operai); Art. 38",
               "quote": "L’operaio in servizio comandato a prestare la propria opera in cantiere diverso da [...] quello per il quale è stato assunto e situato oltre i limiti territoriali stabiliti dall’accordo locale di cui all’Art. 42 ha diritto a percepire una diaria del 10% da calcolarsi sugli elementi della retribuzione di cui al punto 3) dell’Art. 25, oltre al rimborso delle spese di viaggio. [...] In caso di pernottamento in luogo, l’operaio non ha diritto alla diaria di cui al secondo comma. [...] Dal 1° luglio 1983, con riferimento al sopra citato comma dell’Art. 2120 del codice civile la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi:"
             },
-            "transformation": "Operai: 10% of the Art. 25 point 3 elements (minimo, ex contingenza, indennità territoriale; not the EDR) over 173 for each hour worked on a day of trasferta without an overnight stay (TravelAllowanceEvent.worked_hours), nothing on a day with one, the board and lodging refunded. The text says 'diaria del 10%' of hourly elements without the unit: each hour worked, the practice of the edili and the reading more favourable to the worker (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). The caller states the trasferta only past the territorial limits of the local agreement and away from the comune of residence. Not in the TFR base, which Art. 38 lists 'esclusivamente'. The 15% indennità di cantiere ferroviario (lett. B) and the calcestruzzo rule are not modelled apart.",
+            "transformation": "Operai: 10% of the Art. 25 point 3 elements (minimo, ex contingenza, indennità territoriale; not the EDR) over 173 for each hour worked on a day of trasferta without an overnight stay (TravelAllowanceEvent.worked_hours), nothing on a day with one, the board and lodging refunded. The text says 'diaria del 10%' of hourly elements without the unit: each hour worked, the practice of the edili and the reading more favourable to the worker (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). The caller states the trasferta only past the territorial limits of the local agreement, on a day worked, not in the comune where the operaio lives and not when the site is nearer to his home (pp. 48 and 50); a higher percentage set locally is an amount he states. Not in the TFR base, which Art. 38 lists 'esclusivamente'. The 15% of the railway sites (lett. B) is the percentage of the role armamento_ferroviario.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T16:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T18:19:22Z",
               "effective_from": "2025-05-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T16:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T18:19:22Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-edilizia-artigianato-cna-travel"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           },
           "absorbing_roles": [
@@ -8468,7 +8468,7 @@
             "section": "Art. 28 Trattamento in caso di infortunio sul lavoro o malattia professionale",
             "quote": "Durante l’assenza dal lavoro per infortunio o malattia professionale, l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sotto indicate della retribuzione costituita dal minimo di paga base, dalla indennità territoriale di settore e dall’indennità di contingenza, per il numero di ore corrispondente alla divisione per sette dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per infortunio o malattia professionale. A partire dal 1° novembre 2004 è introdotta una prestazione collaterale, integrativa di quanto dovuto per legge dal datore di lavoro. [...] a) dal 1° giorno successivo al giorno di infortunio o dalla data di inizio della malattia professionale e fino al 90° giorno di assenza: 0,2538 b) dal 91° giorno in poi: 0,0574 [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per tutte le giornate indennizzate dall’I.N. A.I.L. comprese le domeniche. In caso di contratto di lavoro a tempo parziale, il trattamento economico giornaliero si ottiene moltiplicando le quote orarie di cui al settimo comma per il numero delle ore di lavoro giornaliere risultanti dalla divisione per sette dell’orario settimanale convenuto."
           },
-          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial and the bundle holds no table of it for this CCNL: the base takes the minimo and the contingenza. The impiegati and the quadri have their own treatment (injury_rules_by_category). The indennità territoriale di settore is among the elements the article names. An unjustified absence in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). An occupational disease (WorkInjuryEvent.disease_days_before) keeps the job, and the treatment and the accrual of the percentages with it (Art. 21, p. 42: 'nei limiti della conservazione del posto'), nine months, also in all within twelve (pp. 56-57): 274 days as for the sickness, the days stated before taken off. Without that fact an absence is paid as an injury, with a notice past the 274th day. In the probation (p. 58) the coefficients are not due, being of the 'operaio non in prova'; the percentage of Art. 21 is, 'sempre che, superato il periodo di prova medesimo, l’operaio sia confermato in servizio'. DECLARED READING: that percentage is paid in the month, as the confirmation comes later; an employer that does not confirm the operaio takes it back, about 16.60 for a day of eight hours at level 3 while the firm owes the whole 18.5%.",
+          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40; the text takes the week in force in the place during the absence, which the caller states when it is another. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial and no table of it is held for this CCNL: it is in the base when the caller states it. The impiegati and the quadri have their own treatment (injury_rules_by_category). An unjustified absence that calls for a disciplinary measure, in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). An occupational disease (WorkInjuryEvent.disease_days_before) keeps the job, and the treatment and the accrual of the percentages with it (Art. 21, p. 42: 'nei limiti della conservazione del posto'), nine months, also in all within twelve (pp. 56-57): 274 days as for the sickness, the days stated before taken off. Without that fact an absence is paid as an injury, with a notice past the 274th day. In the probation (p. 58) the coefficients are not due, being of the 'operaio non in prova'; the percentage of Art. 21 is, 'sempre che, superato il periodo di prova medesimo, l’operaio sia confermato in servizio'. DECLARED READING: that percentage is paid in the month, as the confirmation comes later; an employer that does not confirm the operaio takes it back, about 16.60 for a day of eight hours at level 3 while the firm owes the whole 18.5%.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -9533,16 +9533,16 @@
           "section": "Art. 16 Lavoro a cottimo; Art. 21",
           "quote": "un utile non inferiore all’8% dei minimi di paga base ed ai concottimisti una maggiore retribuzione non inferiore al 5% dei minimi di paga base. [...] Detta percentuale va computata anche sull’utile effettivo di cottimo"
         },
-        "transformation": "8% of the minimo, 5% with the role 'concottimista'. The profit is an element of the hours, in the 4.95%, the 18.5% and the TFR: the caller states it as the IndividualElement 'utile_cottimo' at a full month.",
+        "transformation": "8% of the minimo di paga base alone, 5% with the role 'concottimista': a helper tied to the rhythm of the pieceworkers, who works above the output of the time work, not any helper. The guarantee of the single worker holds when the shortfall does not come from his capacity or will. The profit is an element of the hours, in the 4.95%, the 18.5% and the TFR: the caller states it as the IndividualElement 'utile_cottimo' at a full month.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T14:25:57Z",
+          "extraction_timestamp": "2026-12-26T18:19:22Z",
           "effective_from": "2025-05-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T14:25:57Z",
+          "verified_at": "2026-12-26T18:19:22Z",
           "verification_status": "verified",
-          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
         }
       }
     },
@@ -9562,16 +9562,16 @@
           "section": "Allegato S, Formazione",
           "quote": "potranno essere effettuati anche nella giornata di sabato, esonerando l’impresa dalla corresponsione dello straordinario e dal versamento in Cassa Edile/Edilcassa, fermo restando il riconoscimento della retribuzione."
         },
-        "transformation": "The hours of a course on a Saturday are paid at the hourly quota (TrainingHoursEvent), with no overtime rate and none of the percentages of the Cassa Edile.",
+        "transformation": "Only the 'corsi di formazione professionalizzante non obbligatori per legge, svolti attraverso il sistema bilaterale edile' (p. 229): their hours on a Saturday are paid at the hourly quota (TrainingHoursEvent), with no overtime rate and none of the percentages of the Cassa Edile. The courses the law asks for, those on safety first, are hours of work: the caller states them in the ordinary hours or as overtime.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T14:25:57Z",
+          "extraction_timestamp": "2026-12-26T18:19:22Z",
           "effective_from": "2025-05-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T14:25:57Z",
+          "verified_at": "2026-12-26T18:19:22Z",
           "verification_status": "verified",
-          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
         }
       }
     },
