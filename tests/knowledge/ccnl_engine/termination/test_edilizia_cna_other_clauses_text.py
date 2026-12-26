@@ -182,6 +182,22 @@ def test_the_safety_representative_costs_the_firm_alone() -> None:
     assert paid.period_net == plain.period_net
 
 
+def test_the_territorial_dues_are_half_of_the_worker() -> None:
+    """Allegato E (p. 175): 3.60 withheld from the net, 3.60 of the firm."""
+    dues = BilateralFundEvent(
+        date(2026, 3, 31),
+        Decimal("3.60"),
+        Decimal("3.60"),
+        in_cassa_edile_share=False,
+        fund="adesione_territoriale",
+    )
+    plain = building_payslip(_THIRD, hours=173)
+    paid = building_payslip(_THIRD, hours=173, events=(dues,))
+    assert paid.period_gross == plain.period_gross
+    assert plain.period_net - paid.period_net == Decimal("3.60")
+    assert paid.period_employer_cost - plain.period_employer_cost == Decimal("3.60")
+
+
 def test_the_union_contribution_the_firm_states() -> None:
     """4.65 for one employee, 7,500 and 1,500 lire: firm cost, the net is the same.
 

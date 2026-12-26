@@ -6523,7 +6523,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "43c16c65bf30f5b5bddd6cbabc590b298a4ebd6f04a211a603ef8e2ea85dd4af",
+    "source_hash": "e4605406b4f6ab66ce45d1b0d3206bb15b2e85c3071a33763391f55531d4efd0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11229,10 +11229,49 @@
         "date": "2026-12-26",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "x",
+        "scope": "The rows a second reading of 26 December 2026 did not find supported, each settled on its page: the hardship table of Art. 23 on the scan of the signed text, the probation of the operai, the study hours of a part time, and the notes and provenance of the rules named below. Written at 2026-12-26T18:23:09Z.",
         "independence": "same_process",
         "checked": [
-          "work_rules.insured_absence.injury"
+          "parameters.hourly_pay.hardship",
+          "parameters.hourly_pay.provenance",
+          "work_rules.sickness_rules_by_category.operaio",
+          "work_rules.insured_absence.injury",
+          "work_rules.study_permits.right_to_study",
+          "work_rules.paid_training",
+          "work_rules.parental_hourly",
+          "work_rules.piecework",
+          "work_rules.time_supplements.annual_limits",
+          "work_rules.travel_allowance.by_category.operaio",
+          "levels.0.fixed_allowances.2",
+          "levels.1.fixed_allowances.2",
+          "levels.1.fixed_allowances.5",
+          "levels.2.fixed_allowances.2",
+          "levels.2.fixed_allowances.3",
+          "levels.2.fixed_allowances.6",
+          "levels.2.fixed_allowances.7",
+          "levels.3.fixed_allowances.2",
+          "levels.3.fixed_allowances.5",
+          "levels.3.fixed_allowances.6",
+          "levels.4.fixed_allowances.2",
+          "levels.4.fixed_allowances.5",
+          "levels.4.fixed_allowances.6",
+          "levels.5.fixed_allowances.2",
+          "levels.5.fixed_allowances.5",
+          "levels.6.fixed_allowances.2",
+          "levels.6.fixed_allowances.5",
+          "levels.7.fixed_allowances.2",
+          "levels.7.fixed_allowances.5",
+          "coverage.notes.1.text",
+          "coverage.notes.2.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.6.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "coverage.notes.11.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text"
         ],
         "outcome": "corrected",
         "sources": [
@@ -11243,10 +11282,22 @@
           {
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212",
             "sha256": "2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/656",
+            "sha256": "23376fa653cb048e50226ede92079d17cd9bc8417ba6bc809a0e4e7151d1dc5c"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           }
         ],
         "findings": [
-          "x"
+          "Art. 23 A n. 14, water or mud above 12 cm: 17% and 35% before, 16% and 28% now, as in the signed text (CNEL 224212, PDF p. 35, page image). Eight hours at level 3: 15.29 before and 14.39 now; 31.47 before and 25.18 now in the ten provinces of the extra column. Every other figure of the table is the same on the images of pp. 34-36, nn. 6 and 8 included, which the print leaves blank.",
+          "Arts. 27 and 28: an operaio in the probation got the coefficients of the sickness and of the injury, which are of who is 'non in prova'. Ill from 2 to 11 March 2026 at level 3: 294.16 of the firm before, nothing now, nor the 18.5% and the 4.95% of those days; injured from 9 to 29 March: 326.03 before, nothing now, the percentage of Art. 21 kept (p. 58).",
+          "Arts. 86 and 97: the 150 hours of study of a part time are in proportion: 75 on half the week.",
+          "Art. 46: the probation of an impiegato was right already; the sickness and the injury get no pay of the CCNL, and the 60% of the waiting days is of the law.",
+          "The readings that move money, with the size of the other one, are in the notes 1, 2, 3, 4, 6, 8, 9, 11, 14, 15 and 16 and in the provenance of the rules checked."
         ]
       }
     ]

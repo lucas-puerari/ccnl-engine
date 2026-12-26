@@ -161,6 +161,7 @@ def test_a_sick_month_accrues_the_gross_less_its_real_withholdings(
     assert "cassa_edile_net_without_work" not in {x.id for x in result.limitations}
 
 
+@pytest.mark.census("edilizia-artigianato-cna")
 def test_the_worker_keeps_what_the_accrual_does_not_bear() -> None:
     """Net and accrual together are the gross less contributions and IRPEF."""
     result = _january(_CNA, _sick_month())

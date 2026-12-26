@@ -2072,6 +2072,248 @@
       "requirement_ids": [
         "workplace_injury_part_time_operai"
       ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "operai",
+      "clause": "Art. 22 nn. 5 e 6",
+      "text": 0,
+      "page": 44,
+      "quote": "Lavoro diurno compreso in turni regolari avvicendati",
+      "requirement_ids": [
+        "shift_work_operai"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "probation_operai",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 55,
+      "quote": "all’o-\nperaio e all’apprendista non in prova un trattamento economico giornaliero",
+      "requirement_ids": [
+        "sickness_probation_operai"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "probation_operai",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 58,
+      "quote": "sempre che, superato il periodo di prova medesimo, l’operaio sia confermato in\nservizio",
+      "requirement_ids": [
+        "workplace_injury_probation_operai"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "probation_impiegati",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 83,
+      "quote": "per malattia o infortunio non è dovuto alcun trattamento economico",
+      "requirement_ids": [
+        "workplace_injury_probation_impiegati"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "evr_impiegati",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 85,
+      "quote": "Agli impiegati è corrisposto mensilmente un Elemento Variabile della Retribuzione",
+      "requirement_ids": [
+        "bonus_pdr_evr_impiegati"
+      ]
+    },
+    {
+      "id": "cassa_edile_accrual",
+      "variant": "month_without_pay",
+      "clause": "Allegato B §4",
+      "text": 0,
+      "page": 158,
+      "quote": "Il sistema convenzionale previsto dai punti precedenti non si applica per i periodi di\npaga",
+      "requirement_ids": [
+        "cassa_edile_accrual_month_without_pay"
+      ]
+    },
+    {
+      "id": "contractual_dues",
+      "variant": "territorial",
+      "clause": "Allegato E",
+      "text": 0,
+      "page": 175,
+      "quote": "possono prevedere l’istituzione di quote territoriali di adesione",
+      "requirement_ids": [
+        "contractual_dues_territorial"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "cassa_edile_refund_operai",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 58,
+      "quote": "ai fini del rimborso o conguaglio da parte delle\nCasse Edili all’impresa",
+      "requirement_ids": [
+        "workplace_injury_cassa_edile_refund_operai"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "lower_category_settlement_impiegati",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 95,
+      "quote": "limitatamente alla sola differenza fra il precedente ed il nuovo trattamento\neconomico",
+      "requirement_ids": [
+        "workplace_injury_lower_category_settlement_impiegati"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "social_security_deduction_impiegati",
+      "clause": "Art. 70",
+      "text": 0,
+      "page": 96,
+      "quote": "in conseguenza della ri-\nsoluzione del rapporto di lavoro per eventuali atti di previdenza",
+      "requirement_ids": [
+        "termination_tfr_social_security_deduction_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "job_search_permits_impiegati",
+      "clause": "Art. 72",
+      "text": 0,
+      "page": 98,
+      "quote": "l’impresa concederà all’impiegato dei permessi per\nla ricerca di una nuova occupazione",
+      "requirement_ids": [
+        "termination_notice_job_search_permits_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "absence_as_resignation_operai",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 61,
+      "quote": "potrà essere valutato dal datore di lavoro come volontà di dimettersi",
+      "requirement_ids": [
+        "termination_notice_absence_as_resignation_operai"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "deposit_interest_impiegati",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 87,
+      "quote": "Gli interessi derivanti da even-\ntuali cauzioni vanno a beneficio dell’impiegato",
+      "requirement_ids": [
+        "cash_handling_deposit_interest_impiegati"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "quadro_after_six_months",
+      "clause": "Art. 78",
+      "text": 0,
+      "page": 121,
+      "quote": "l’attribuzione di tale qualifica sarà effettuata trascorso un periodo di\n6 mesi",
+      "requirement_ids": [
+        "base_salary_quadro_after_six_months"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "call_to_arms",
+      "clause": "Art. 80",
+      "text": 0,
+      "page": 122,
+      "quote": "con decorrenza dell’anzianità di servizio",
+      "requirement_ids": [
+        "unpaid_leave_call_to_arms"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "over_the_quota",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 144,
+      "quote": "si considerano a tempo pieno\nsin dal momento della loro stipulazione",
+      "requirement_ids": [
+        "part_time_over_the_quota"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "probation_six_weeks",
+      "clause": "Allegato D Art. 3",
+      "text": 0,
+      "page": 166,
+      "quote": "con il solo pagamento all’appren-\ndista delle ore di lavoro effettivamente prestate",
+      "requirement_ids": [
+        "apprenticeship_probation_six_weeks"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "earlier_firm_semester",
+      "clause": "Allegato D Art. 5",
+      "text": 0,
+      "page": 167,
+      "quote": "è quella relativa al semestre\nnel quale il precedente periodo è stato interrotto",
+      "requirement_ids": [
+        "apprenticeship_earlier_firm_semester"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "notice_at_the_end",
+      "clause": "Allegato D Art. 16",
+      "text": 0,
+      "page": 173,
+      "quote": "Durante il periodo di preavviso continua a trovare applicazione la disciplina del contratto\ndi apprendistato",
+      "requirement_ids": [
+        "apprenticeship_notice_at_the_end"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "training_80_hours",
+      "clause": "Allegato D Art. 11",
+      "text": 0,
+      "page": 171,
+      "quote": "di 80 ore medie annue di formazione",
+      "requirement_ids": [
+        "apprenticeship_training_80_hours"
+      ]
+    },
+    {
+      "id": "training_safety_fund",
+      "variant": "mastro_local_reduction",
+      "clause": "Allegato S, Mastro Formatore",
+      "text": 0,
+      "page": 231,
+      "quote": "La definizione di tale riduzione è demandata alla contrat-\ntazione territoriale di secondo livello",
+      "requirement_ids": [
+        "training_safety_fund_mastro_local_reduction"
+      ]
+    },
+    {
+      "id": "training_safety_fund",
+      "variant": "level_1_share_reduction",
+      "clause": "Allegato S, premialità",
+      "text": 0,
+      "page": 232,
+      "quote": "La premialità, che sarà determinata a livello territoriale, avverrà mediante una ri-\nduzione della percentuale di contribuzione",
+      "requirement_ids": [
+        "training_safety_fund_level_1_share_reduction"
+      ]
     }
   ],
   "exclusions": [
@@ -2356,6 +2598,6 @@
       "reason": "Blank pages and the address of the CNCE."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "The 259 pages of the print of the CCNL gone through article by article; the 223 pages of the signed text compared with it by a word by word diff of the extracted text, with Art. 48, the premiums of Art. 57, the minimi, the apprentices and the A.P.E. read on the page images: only the numbers of the elements of Art. 48 differ. Of the coordinated text of the industry only Allegato 49 (PDF pp. 330-336) counts, the accord of 8 October 2025 that the crafts associations signed too. MISSING: the accords of 18 February 2002 and of 2 October 2003 on the temporary agency work, which Art. 95 (PDF p. 140) keeps in force; they are attached to no text of the CNEL archive for this CCNL and were not found on the web, so what they set is not known first hand. The accord of 14 March 2016 of the crafts associations with the industry (ance.it, 24064-Accordo 14 marzo 2016.pdf, sha256 46a5e6cbfb7208dc3ddf245aa23cfdde09c317cb3955ee234b859f00f0fbcbb4), read, recalls one of 2 October 2003, signed by ANIEM, on the training contribution the agencies pay to the Casse Edili, 3.868%: it touches the agencies alone. Territorial agreements and sibling CCNLs are outside this survey."
+  "perimeter_verified": true,
+  "perimeter_reason": "The 259 pages of the print of the CCNL gone through article by article; the 223 pages of the signed text compared with it by a word by word diff of the extracted text, with Art. 48, the premiums of Art. 57, the minimi, the apprentices and the A.P.E. read on the page images: only the numbers of the elements of Art. 48 differ. Of the coordinated text of the industry only Allegato 49 (PDF pp. 330-336) counts, the accord of 8 October 2025 that the crafts associations signed too. NOT FOUND AND NOT READ: the accords of 18 February 2002 and of 2 October 2003 on the temporary agency work, which Art. 95 (PDF p. 140) confirms and which are attached to no text of the CNEL archive for this CCNL. They are outside the perimeter because Art. 95 says whom they are for: 'le cui pattuizioni sono automaticamente applicabili per i lavoratori in somministrazione', workers employed and paid by the agency, not by the firms whose payslips are computed here. The accord of 14 March 2016 of the crafts associations with the industry (ance.it, 24064-Accordo 14 marzo 2016.pdf, sha256 46a5e6cbfb7208dc3ddf245aa23cfdde09c317cb3955ee234b859f00f0fbcbb4), read, recalls one of 2 October 2003, signed by ANIEM, on the training contribution the agencies pay to the Casse Edili, 3.868%: an agency cost. If one of the two set a charge on the firm that uses the worker, it would be missing here. Territorial agreements and sibling CCNLs are outside this survey."
 }

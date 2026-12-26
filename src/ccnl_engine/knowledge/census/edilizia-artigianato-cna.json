@@ -73,7 +73,7 @@
         "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_ape_text.py::test_the_least_of_160_hours[whole_month]",
         "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_ape_text.py::test_no_least_contribution_with_sixty_hours_away"
       ],
-      "remediation": "Recheck Art. 31 (PDF pp. 59-60) and the accord of 8 October 2025 (ANCE coordinated text, PDF pp. 332-336) when the parties set new rates (a meeting is due by July 2026). 160 hours at 10.00 euro (accord of 31 January 2018, points 4 and 5)."
+      "remediation": "Recheck Art. 31 (PDF pp. 59-60) and the accord of 8 October 2025 (ANCE coordinated text, PDF pp. 332-336) when the parties set new rates (a meeting is due by July 2026). 160 hours at 10.00 euro (accord of 31 January 2018, points 4 and 5). The 35 euro under 100 hours of Allegato F point 5 (PDF p. 177) is the older measure, replaced by the hours of Art. 31 (p. 60): a reading; at the lowest rate, 1.66%, the least is 27 and not 35 a month."
     },
     {
       "id": "ape_operai",
@@ -117,6 +117,51 @@
         "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_ape_text.py::test_every_province_has_its_region"
       ],
       "remediation": "Recheck Art. 31 (PDF pp. 59-60) and the accord of 8 October 2025 (ANCE coordinated text, PDF pp. 332-336) when the parties set new rates (a meeting is due by July 2026)."
+    },
+    {
+      "id": "apprenticeship_earlier_firm_semester",
+      "institute": "apprenticeship",
+      "variant": "earlier_firm_semester",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Allegato D Art. 5"
+      },
+      "discriminant": "earlier_firm_semester",
+      "rule": "ccnl/edilizia-artigianato-cna:apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The pay starts from the semester already reached: the caller states the months passed, the earlier firm's counted. The percentages are the row apprenticeship_standard_group_semester_percentages."
+    },
+    {
+      "id": "apprenticeship_notice_at_the_end",
+      "institute": "apprenticeship",
+      "variant": "notice_at_the_end",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Allegato D Art. 16"
+      },
+      "discriminant": "notice_at_the_end",
+      "rule": "ccnl/edilizia-artigianato-cna:apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "In the notice the pay is still that of the apprentice: the caller keeps the apprentice contract to its last day."
+    },
+    {
+      "id": "apprenticeship_probation_six_weeks",
+      "institute": "apprenticeship",
+      "variant": "probation_six_weeks",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Allegato D Art. 3"
+      },
+      "discriminant": "probation_six_weeks",
+      "rule": "ccnl/edilizia-artigianato-cna:apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The caller states the end of the probation, six weeks at most: an operaio is paid by the hour worked and no notice is owed, as in the row termination_notice_operai_probation. No amount of its own."
     },
     {
       "id": "apprenticeship_specialist_percentages",
@@ -175,6 +220,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Allegato D art. 17 (PDF p. 173): 'I periodi di sospensione sono ritenuti utili ai fini della determinazione della progressione retributiva': the semesters run on the calendar from the start, which is what the engine does. A longer end is the date the caller states."
+    },
+    {
+      "id": "apprenticeship_training_80_hours",
+      "institute": "apprenticeship",
+      "variant": "training_80_hours",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Allegato D Art. 11"
+      },
+      "discriminant": "training_80_hours",
+      "rule": "ccnl/edilizia-artigianato-cna:apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The training is in the hours of work and is paid as they are: the text sets no pay apart."
     },
     {
       "id": "artisan_development_fund_employer_2_per_head",
@@ -349,7 +409,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_hours_at_a_higher_level"
       ],
-      "remediation": "No remediation for the tested clause."
+      "remediation": "Recheck Art. 4 (PDF p. 30) when the text changes. The higher category is acquired after two months in a row, not in place of an absent worker, and after a time as long as the probation by who already had it: the caller states the new level from that day."
     },
     {
       "id": "base_salary_hourly_impiegati",
@@ -494,6 +554,21 @@
       "remediation": "Recheck Art. 25 (PDF pp. 53-54) when the text changes."
     },
     {
+      "id": "base_salary_quadro_after_six_months",
+      "institute": "base_salary",
+      "variant": "quadro_after_six_months",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 78"
+      },
+      "discriminant": "quadro_after_six_months",
+      "rule": "ccnl/edilizia-artigianato-cna:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "A term to acquire the grade: the caller states level 7Q from the day it is due. No amount of its own."
+    },
+    {
       "id": "base_salary_qualified_graduates_level_floor",
       "institute": "base_salary",
       "variant": "qualified_graduates_level_floor",
@@ -521,7 +596,7 @@
       "calculation": "src/ccnl_engine: base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 40 (PDF p. 69) and Allegato S (pp. 229-230): 'l’inquadramento di operaio qualificato entro 60 giorni', after 36 or 48 months certified by the Casse Edili and a course: the level the caller states. The clause sets no amount."
+      "remediation": "Art. 40 (PDF p. 69) and Allegato S (pp. 229-230): 'l’inquadramento di operaio qualificato entro 60 giorni', after 36 or 48 months certified by the Casse Edili and a course: the level the caller states. The clause sets no amount. With the course of the Mastro Formatore the term is 90 days (Allegato S, p. 231)."
     },
     {
       "id": "bilateral_funds_cassa_edile_225_split_5_6_1_6",
@@ -659,7 +734,7 @@
       "calculation": "src/ccnl_engine: bilateral_funds",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato C-2025 (PDF pp. 241-242): 'La Cassa Edile/Edilcassa di appartenenza resta l’unica referente per l’impresa': the firm pays its own Cassa the same contributions, which two Casse then share: no amount of the payslip or of the cost changes."
+      "remediation": "Allegato C-2025 (PDF pp. 240-242), for the sites opened after 1 October 2025: the firm deals with its own Cassa alone, and from the fourth pay period the A.P.E. and the RLST are those of the place of the works, so the cost changes with the region: 59.11 against 41.03 a month at level 3 between Verona and Potenza. No rule apart: the caller states as PeriodFacts.work_province the province of the Cassa that takes the A.P.E., the home one for three periods, and the RLST with a BilateralFundEvent."
     },
     {
       "id": "bilateral_funds_travel_from_fourth_month_allocation",
@@ -674,7 +749,7 @@
       "calculation": "src/ccnl_engine: bilateral_funds",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato C-2025, table (PDF p. 242): who receives each contribution from the fourth month, 'Imputazione dal quarto mese': a share between two Casse Edili, no amount of the firm changes. A reduced APE rate of the place of the works, if any, is stated with a BilateralFundEvent."
+      "remediation": "Allegato C-2025, table (PDF p. 242): from the fourth month the 0.75% of the Cassa Edile goes to the place of the works at the same rate, the A.P.E. and the RLST at the rate of that place, as the row bilateral_funds_transfer_contributions says; the other lines stay with the home Cassa. A reduced A.P.E. of a territory is stated with EmployerProfile.contractual_funds."
     },
     {
       "id": "bilateral_funds_virtuous_employer_40_percent",
@@ -743,6 +818,24 @@
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_local_amounts_text.py::test_the_evr_has_no_incidence[operaio_half]"
       ],
       "remediation": "Recheck Art. 42 (PDF pp. 74-75) when the text changes. The two indicators are of the firm: the employer states the half, or no element with both negative."
+    },
+    {
+      "id": "bonus_pdr_evr_impiegati",
+      "institute": "bonus_pdr",
+      "variant": "evr_impiegati",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 50"
+      },
+      "discriminant": "evr_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: bonus_pdr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_local_amounts_text.py::test_the_evr_has_no_incidence[impiegato]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_local_amounts_text.py::test_the_evr_has_no_incidence[impiegato_half]"
+      ],
+      "remediation": "Recheck Arts. 15 and 50 (PDF pp. 36-37 and 85) when the text changes. The local agreement sets the amount, which the employer states as a second-level element of code evr."
     },
     {
       "id": "bonus_pdr_evr_operai",
@@ -817,6 +910,21 @@
       "remediation": "Art. 42 (PDF pp. 73-74): the five indicators and their steps, from 20% to the whole, are weighed once a year by the regional parties, who publish the amount: no run computes them. The amount they reach is the row bonus_pdr_evr_operai."
     },
     {
+      "id": "cash_handling_deposit_interest_impiegati",
+      "institute": "cash_handling",
+      "variant": "deposit_interest_impiegati",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 54"
+      },
+      "discriminant": "deposit_interest_impiegati",
+      "rule": "ccnl/edilizia-artigianato-cna:cash_handling",
+      "calculation": "src/ccnl_engine: cash_handling",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The interest is of the bank that holds the deposit, not pay of the month."
+    },
+    {
       "id": "cash_handling_impiegati",
       "institute": "cash_handling",
       "variant": "impiegati",
@@ -833,6 +941,23 @@
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_tredicesima_is_on_the_elements_1_to_12[cash]"
       ],
       "remediation": "No remediation for the tested clause."
+    },
+    {
+      "id": "cassa_edile_accrual_month_without_pay",
+      "institute": "cassa_edile_accrual",
+      "variant": "month_without_pay",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Allegato B §4"
+      },
+      "discriminant": "month_without_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.hourly_pay.percentages[1].absence",
+      "calculation": "src/ccnl_engine: cassa_edile_accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/hourly/test_accrual_without_work.py::test_the_worker_keeps_what_the_accrual_does_not_bear"
+      ],
+      "remediation": "Recheck Allegato B point 4 (PDF p. 158) when the text changes."
     },
     {
       "id": "cassa_edile_accrual_net_1420",
@@ -884,7 +1009,7 @@
         "tests/mutation/ccnl_engine/compensation/hourly/test_absence_accrual.py::test_cna_sickness_accrues_the_cassa_on_the_sick_days",
         "tests/mutation/ccnl_engine/compensation/hourly/test_absence_accrual.py::test_cna_injury_bands_and_no_deduction"
       ],
-      "remediation": "No remediation for the tested sickness/injury accrual."
+      "remediation": "Recheck Art. 21 (PDF pp. 42-43) and Allegato B (p. 157) when the text changes: 18.5% to the injury day and the three after it, 7.4% to day 90, 4.6% from day 91; net 14.2%, 5.7% and 3.6%. DECLARED READING: the table names no day for the first band; the bands from day 4 leave it those."
     },
     {
       "id": "complementary_pension_prevedi_by_level",
@@ -1024,6 +1149,23 @@
         "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_six"
       ],
       "remediation": "No remediation for the tested clause."
+    },
+    {
+      "id": "contractual_dues_territorial",
+      "institute": "contractual_dues",
+      "variant": "territorial",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Allegato E"
+      },
+      "discriminant": "territorial",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: contractual_dues",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_other_clauses_text.py::test_the_territorial_dues_are_half_of_the_worker"
+      ],
+      "remediation": "Recheck Allegato E (PDF p. 175) when the text changes. The share is set in each territory, half of the firm and half of the worker, on the elements of Art. 25 point 3 with the 23.45%: the caller states the two amounts with a BilateralFundEvent out of the 15% (in_cassa_edile_share false)."
     },
     {
       "id": "death_benefit_impiegati",
@@ -1336,7 +1478,7 @@
       "calculation": "hardship_allowance",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The CCNL sets no percentage for the high mountain, left to the local agreements (Art. 42 c, PDF p. 72), and none for the caissons: the employer states the amount agreed as an element of the worker."
+      "remediation": "The CCNL sets no percentage for the high mountain, left to the local agreements (Art. 42 c, PDF p. 72), and none for the caissons: the employer states the amount agreed as an element of the worker. The board and lodging of the operai on those sites are due to the impiegato too (Art. 53, p. 86): the expense is stated with a TravelAllowanceEvent. The amount is absorbed by a superminimo not given for merit (p. 87)."
     },
     {
       "id": "hardship_allowance_former_group_c_ad_personam",
@@ -1428,7 +1570,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_allowance_of_the_role[5 impiegato lavori_galleria-GALLERIA-7.75]",
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_a_superminimo_absorbs_the_tunnel"
       ],
-      "remediation": "No remediation for the tested clause."
+      "remediation": "Recheck Art. 53 (PDF p. 87) when the text changes. Absorbed by a superminimo not given for merit, which the caller states absorbable."
     },
     {
       "id": "hardship_allowance_tunnel_operai",
@@ -1899,6 +2041,21 @@
       "remediation": "No remediation for the tested clause."
     },
     {
+      "id": "part_time_over_the_quota",
+      "institute": "part_time",
+      "variant": "over_the_quota",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 97"
+      },
+      "discriminant": "over_the_quota",
+      "rule": "ccnl/edilizia-artigianato-cna:part_time",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "A part-time operaio over the quota of the firm is owed the pay and the contributions of the full time from the start: the caller, who alone knows the quota, states a full-time contract. No rule of pay of its own."
+    },
+    {
       "id": "part_time_proportional_pay",
       "institute": "part_time",
       "variant": "proportional_pay",
@@ -2011,6 +2168,24 @@
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_first_increment_waits_for_the_month_after"
       ],
       "remediation": "Recheck the linked tests when the text changes."
+    },
+    {
+      "id": "shift_work_operai",
+      "institute": "shift_work",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 22 nn. 5 e 6"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_shifts[3 operaio-day-10.79]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_shifts[3 operaio-night-12.59]"
+      ],
+      "remediation": "Recheck Art. 22 (PDF pp. 44-45, signed text p. 33) when the text changes. The 14% of the night shift is absorbed by the premiums nn. 1, 2, 3, 4, 9 and 11: the caller states one event for those hours. The 12% of the day shift adds to them, a declared reading."
     },
     {
       "id": "sickness_cut_for_unjustified_absence_operai",
@@ -2159,6 +2334,26 @@
       "remediation": "Recheck art. 66 at the next renewal."
     },
     {
+      "id": "sickness_probation_operai",
+      "institute": "sickness",
+      "variant": "probation_operai",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "probation_operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.sickness_rules_by_category.operaio",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_illness_in_the_probation_is_not_paid[whole]",
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_illness_in_the_probation_is_not_paid[ends_in_the_illness]",
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_illness_in_the_probation_is_not_paid[over]",
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_the_percentages_of_an_illness_in_the_probation"
+      ],
+      "remediation": "Recheck Art. 27 (PDF pp. 55-56) when the text changes. Neither the coefficients nor the percentages in the probation."
+    },
+    {
       "id": "sickness_unjustified_control_absence",
       "institute": "sickness",
       "variant": "unjustified_control_absence",
@@ -2189,9 +2384,10 @@
       "calculation": "src/ccnl_engine: study_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_hours_of_study_are_150"
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_hours_of_study_are_150",
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_hours_of_study_of_a_part_time_are_in_proportion"
       ],
-      "remediation": "No remediation for the tested clause."
+      "remediation": "Recheck Arts. 86 and 97 (PDF pp. 131 and 144) when the text changes. For who is past the probation in a firm of at least eight employees; in proportion for a part time."
     },
     {
       "id": "sunday_holiday_holidays_operai",
@@ -2210,7 +2406,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_rights_text.py::test_the_hours_of_a_holiday[ten_of_48]",
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_rights_text.py::test_the_fourth_of_november_is_eight_hours_for_all"
       ],
-      "remediation": "Recheck Art. 20 (PDF pp. 41-42) when the text changes. Eight hours, ten on a week of 48."
+      "remediation": "Recheck Art. 20 (PDF pp. 41-42) when the text changes. Eight hours, ten on a week of 48. A holiday of the Church is not paid when the site has been suspended for more than two weeks, and the patron saint once a year: the caller states the holidays paid (PeriodFacts.paid_holiday_days)."
     },
     {
       "id": "sunday_holiday_impiegati",
@@ -2332,7 +2528,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_allowance_of_the_role[5 impiegato direttivo_senza_limitazione_orario-DIRETTIVO-542.24]"
       ],
-      "remediation": "No remediation for the tested clause."
+      "remediation": "Recheck Art. 51 (PDF p. 86) when the text changes. An employer that takes it out of a superminimo fixed for those duties states the superminimo net of it."
     },
     {
       "id": "team_leader_operai",
@@ -2385,7 +2581,22 @@
       "calculation": "termination_indemnity",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "A sum that 'potrà essere proposta' in a conciliation after a dismissal: nothing is due before the parties sign, and the amount is the one of their agreement, which the caller states."
+      "remediation": "A sum that 'potrà essere proposta' in a conciliation after a dismissal: nothing is due before the parties sign, and the amount is the one of their agreement, which the caller states. Only in a firm of at least eight employees, after three months of service (a year for an apprentice), not for a fixed term nor a dismissal for cause (PDF p. 136)."
+    },
+    {
+      "id": "termination_notice_absence_as_resignation_operai",
+      "institute": "termination_notice",
+      "variant": "absence_as_resignation_operai",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 33"
+      },
+      "discriminant": "absence_as_resignation_operai",
+      "rule": "ccnl/edilizia-artigianato-cna:termination_notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The hours of absence are not paid and the caller states the end as a resignation. No amount of its own."
     },
     {
       "id": "termination_notice_impiegati",
@@ -2424,6 +2635,21 @@
         "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_end_in_the_probation[resignation]"
       ],
       "remediation": "No remediation for the tested clause."
+    },
+    {
+      "id": "termination_notice_job_search_permits_impiegati",
+      "institute": "termination_notice",
+      "variant": "job_search_permits_impiegati",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 72"
+      },
+      "discriminant": "job_search_permits_impiegati",
+      "rule": "ccnl/edilizia-artigianato-cna:termination_notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The firm sets their length and the text no pay apart. DECLARED READING: they are paid with the month; the caller that does not pay them states an unpaid absence, 12.54 an hour at level 5."
     },
     {
       "id": "termination_notice_long_suspension_operai",
@@ -2496,7 +2722,7 @@
         "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_notice_to_the_heirs_and_for_a_late_pay[operaio-death]",
         "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_notice_to_the_heirs_and_for_a_late_pay[operaio-late_pay]"
       ],
-      "remediation": "No remediation for the tested clause."
+      "remediation": "Recheck Arts. 26 and 60 (PDF pp. 55 and 90) when the text changes: the operaio and the impiegato alike."
     },
     {
       "id": "termination_notice_resignation_impiegati",
@@ -2596,6 +2822,21 @@
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_rights_text.py::test_the_tfr_of_the_list_of_art_38[rain]"
       ],
       "remediation": "Recheck Art. 38 (PDF p. 64) when the text changes. The revaluation is that of the law."
+    },
+    {
+      "id": "termination_tfr_social_security_deduction_impiegati",
+      "institute": "termination_tfr",
+      "variant": "social_security_deduction_impiegati",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 70"
+      },
+      "discriminant": "social_security_deduction_impiegati",
+      "rule": "ccnl/edilizia-artigianato-cna:termination_tfr",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "A faculty of the firm on what the impiegato gets from a pension or an insurance it paid for: the TFR of the run is the whole one, for the worker, and the firm that uses the faculty states the sum it holds."
     },
     {
       "id": "territorial_allowances_operai",
@@ -2781,7 +3022,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_a_course_on_a_saturday"
       ],
-      "remediation": "No remediation for the tested clause."
+      "remediation": "Recheck Allegato S (PDF p. 229) when the text changes. Only the courses the law does not ask for, held through the building schools; a compulsory safety course is work, ordinary or overtime."
     },
     {
       "id": "training_safety_fund_employer_1_percent",
@@ -2799,6 +3040,36 @@
         "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_six"
       ],
       "remediation": "No remediation for the tested clause."
+    },
+    {
+      "id": "training_safety_fund_level_1_share_reduction",
+      "institute": "training_safety_fund",
+      "variant": "level_1_share_reduction",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Allegato S, premialità"
+      },
+      "discriminant": "level_1_share_reduction",
+      "rule": "ccnl/edilizia-artigianato-cna:training_safety_fund",
+      "calculation": "src/ccnl_engine: training_safety_fund",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "No national measure, for the firms with at most a third of their operai at level 1: a territory that sets one has the firm state its own funds in EmployerProfile.contractual_funds."
+    },
+    {
+      "id": "training_safety_fund_mastro_local_reduction",
+      "institute": "training_safety_fund",
+      "variant": "mastro_local_reduction",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Allegato S, Mastro Formatore"
+      },
+      "discriminant": "mastro_local_reduction",
+      "rule": "ccnl/edilizia-artigianato-cna:training_safety_fund",
+      "calculation": "src/ccnl_engine: training_safety_fund",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "No national measure: a territory that sets one has the firm state its own funds in EmployerProfile.contractual_funds."
     },
     {
       "id": "training_safety_fund_migrant_course_local_discount",
@@ -2895,7 +3166,7 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/compensation/hourly/test_cna.py::test_trasferta[operaio_day_trip]"
       ],
-      "remediation": "No remediation for the tested clause."
+      "remediation": "Recheck Art. 24 (PDF pp. 47-50) when the text changes. Not due in the comune of residence, on a day not worked, nor with the night away: the caller states no trasferta, or one with overnight true."
     },
     {
       "id": "travel_allowance_railway_operai",
@@ -3077,7 +3348,22 @@
       "calculation": "unpaid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Unpaid, and nothing accrues (Arts. 30, 69 and 85, PDF pp. 59, 95, 130 and 131; Art. 81, p. 123, for handicap and drug treatment; Art. 80, p. 122, for the call to arms): the caller leaves the hours of an operaio out and states the unpaid absence of an impiegato. No amount of the CCNL."
+      "remediation": "Unpaid, and nothing accrues (Arts. 30 and 69, PDF pp. 59 and 95; Art. 81, pp. 123-124, for handicap and drug treatment): the caller leaves the hours of an operaio out and states the unpaid absence of an impiegato. For the leave of Art. 85 (pp. 130-131) the pay is at the choice of the firm, which states what it gives. The call to arms, where the seniority runs, is the row unpaid_leave_call_to_arms. No amount of the CCNL."
+    },
+    {
+      "id": "unpaid_leave_call_to_arms",
+      "institute": "unpaid_leave",
+      "variant": "call_to_arms",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 80"
+      },
+      "discriminant": "call_to_arms",
+      "rule": "ccnl/edilizia-artigianato-cna:unpaid_leave",
+      "calculation": "src/ccnl_engine: unpaid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The job is kept and the seniority runs, with no pay of the firm in the text: the caller leaves the hours of an operaio out, states the unpaid absence of an impiegato and leaves the date of the seniority as it is."
     },
     {
       "id": "unpaid_leave_permits_40_hours_a_year",
@@ -3235,6 +3521,21 @@
       "remediation": "Recheck Art. 13 (PDF p. 36) when the text changes. The caller counts the recovered hours in the ordinary ones; the hour a day and the fifteen days are limits of the employer."
     },
     {
+      "id": "workplace_injury_cassa_edile_refund_operai",
+      "institute": "workplace_injury",
+      "variant": "cassa_edile_refund_operai",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "cassa_edile_refund_operai",
+      "rule": "ccnl/edilizia-artigianato-cna:workplace_injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The Cassa Edile gives the firm back 0.234, then 0.045, of the hour it paid at 0.2538 and 0.0574: a claim of the firm settled in its return to the Cassa, outside the payslip. The cost shown is the one before the refund, about 15.03 a day less at level 3 with it."
+    },
+    {
       "id": "workplace_injury_impiegati",
       "institute": "workplace_injury",
       "variant": "impiegati",
@@ -3251,6 +3552,21 @@
         "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_past_six_months_the_rate_goes_down[cna]"
       ],
       "remediation": "Recheck arts. 66 and 67 at the next renewal."
+    },
+    {
+      "id": "workplace_injury_lower_category_settlement_impiegati",
+      "institute": "workplace_injury",
+      "variant": "lower_category_settlement_impiegati",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 67"
+      },
+      "discriminant": "lower_category_settlement_impiegati",
+      "rule": "ccnl/edilizia-artigianato-cna:workplace_injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "An impiegato moved to a lower category after an injury is paid at once the difference between the two treatments for the seniority of the years before: the text gives no formula, and the caller states the sum. The rate of the new level is the one stated."
     },
     {
       "id": "workplace_injury_occupational_disease_operai",
@@ -3326,6 +3642,40 @@
         "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_the_injury[half_time]"
       ],
       "remediation": "No remediation for the tested clause."
+    },
+    {
+      "id": "workplace_injury_probation_impiegati",
+      "institute": "workplace_injury",
+      "variant": "probation_impiegati",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 46"
+      },
+      "discriminant": "probation_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.insured_absence.injury_rules_by_category",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_an_injury_in_the_probation_keeps_the_pay_of_the_law[edilizia-artigianato-cna]"
+      ],
+      "remediation": "Recheck Art. 46 (PDF p. 83) when the text changes. The CCNL pays nothing; the 60% of the waiting days is the law's (D.P.R. 1124/1965 art. 73)."
+    },
+    {
+      "id": "workplace_injury_probation_operai",
+      "institute": "workplace_injury",
+      "variant": "probation_operai",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "probation_operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_injury_in_the_probation_keeps_the_percentage_alone"
+      ],
+      "remediation": "Recheck Art. 28 (PDF p. 58) when the text changes. No coefficient in the probation; the percentage of Art. 21 is paid in the month, a declared reading, and an employer that does not confirm the operaio takes it back."
     }
   ]
 }
