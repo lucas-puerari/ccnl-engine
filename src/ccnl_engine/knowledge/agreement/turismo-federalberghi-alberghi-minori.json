@@ -5051,7 +5051,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "8893e7706867f8ffba6102168196c8ac47aeda79ee12cc5c4567f83e531e62cc",
+    "source_hash": "f437f679ad65019c5bf8d79dc53564e78342377e5acce6ef6f5a32d18f875a92",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -8126,13 +8126,11 @@
         "scope": "Recheck by a separate model in nine parts, each with its pages of the texts of 2010, 2012, 2014 and 2024 and the paths of this file: perimeter and pay; funds; hours; leave and fines; sickness, injury and maternity; notice and end; the pay tables of the small hotels; the laws on absences and holidays; the laws on the end, the TFR and the fines. The model read the texts first and the file after. Each difference was then read again on the page image by the process that keeps this file. It covers the paths checked as they stood before the corrections of 2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck, and not the values that entry wrote.",
         "independence": "separate_model",
         "checked": [
-          "coverage.notes.hires_2016_ramp",
           "entry_pay",
           "levels.A.fixed_allowances.IND_FUNZIONE_QUADRI",
           "levels.B.fixed_allowances.IND_FUNZIONE_QUADRI",
           "levels.base_salary",
           "levels.fixed_allowances",
-          "meta.other_subsectors",
           "parameters.employer_funds",
           "parameters.employer_options",
           "parameters.fourteenth_payment_day",
@@ -8234,14 +8232,12 @@
           "2026-11-07-ai-turismo-federalberghi-alberghi-minori-tables",
           "2026-11-10-ai-turismo-federalberghi-alberghi-minori-extra-hourly",
           "2026-11-13-ai-turismo-federalberghi-alberghi-minori-quadri-absorption",
-          "2026-11-13-ai-turismo-federalberghi-alberghi-minori-2016-ramp",
           "2026-12-18-ai-turismo-federalberghi-alberghi-minori-fast-enrolment-fee",
           "2026-12-18-ai-turismo-federalberghi-alberghi-minori-part-time-clauses",
           "2026-12-18-ai-turismo-federalberghi-alberghi-minori-leave-twenty-sixths",
           "2026-12-22-ai-turismo-federalberghi-alberghi-minori-gender-violence-leave",
           "2026-12-22-ai-turismo-federalberghi-alberghi-minori-commission-fee-permits",
           "2026-12-22-ai-turismo-federalberghi-alberghi-minori-seasonal-quadrifor",
-          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps",
           "2026-12-23-ai-turismo-federalberghi-alberghi-minori-supplement-tfr",
           "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end",
           "2026-12-23-ai-turismo-federalberghi-alberghi-minori-inps-indemnity",
@@ -8254,7 +8250,8 @@
           "Corrected after it, no amount: the elements in place of the bilateral fee and of FAST start on 1 July 2024; art. 23 c. 1 of 2010 is legible on p. 66, against the note on EBNT; the note on the permits of a partial month.",
           "Not taken, declared in the file with their amounts: art. 114 bis still in force; the twelve months of FAST counted on the fund's year; the four hours of an extra as a rate and not a minimum; the 20% of the annexed beaches; the elastic allowance out of the TFR; the indemnity for a fixed term ended early out of the INPS base.",
           "4 October left out of the holidays in an absence: a difference only for staff paid by the hour (L. 90/1954 art. 3). The staff under the rule is paid by the month (arts. 150 and 151 of 2010) and the extras have a rate that takes in every institute (art. 155 c. 3).",
-          "Not verifiable by the model: the start of Quadrifor, the regulation of FAST, the agreement of art. 23 c. 5 on the joint commissions. The verbale on the hires of November 2016 was not given to it."
+          "Not verifiable by the model: the start of Quadrifor, the regulation of FAST, the agreement of art. 23 c. 5 on the joint commissions. The verbale on the hires of November 2016 was not given to it.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 35 to 33, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes.hires_2016_ramp, meta.other_subsectors). With them go 2 of the 17 ids of rechecks, whose list the entry no longer covers: 2026-11-13-ai-turismo-federalberghi-alberghi-minori-2016-ramp, 2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps."
         ]
       },
       {

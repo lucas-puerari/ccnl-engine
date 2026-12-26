@@ -5911,7 +5911,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "48c4edd58ca8daf38c7abf1e3ebcaca583a73a3eb18af9d9ff49da887ff8cd58",
+    "source_hash": "720e80efdc8cff9e808c9ec73ff626e48bef552466ac5e0fcd083da861769e96",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11707,7 +11707,8 @@
         ],
         "findings": [
           "- R1 — MATCH: 5% base-pay cash allowances; OV absence not proof of disqualification. - R2 — MATCH: 42h/182 and 45h/195. - R3 — UNVERIFIABLE in part: apprentice-level payment and promotion interpretation not explicit; other seniority values MATCH. - R4 — MATCH for 100% less INPS; weekday/Sunday and comporto restrictions UNVERIFIABLE. - R5 — MATCH for 100% less INAIL/ordinary payment; weekday/Sunday and 4 October extension UNVERIFIABLE. - R6 — MATCH for 60/90/100 and day offsets; injury-day pay and INAIL condition not encoded in checked fields. - R7 — MATCH: apprentice 80% from day 5, 90% from day 21. - R8 — MATCH: workplace patron is an art. 154 holiday under art. 191. - R9 — MATCH for patron; 4 October statutory and Sunday restrictions UNVERIFIABLE here. - R10 — MATCH for express apprentice sickness amounts, duration/probation; INPS stacking, year interpretation, holiday exclusion UNVERIFIABLE. - R11 — MATCH: both operator pay series and €15.50/€14.46 increments; model start not original effective date. - R12 — MATCH for provincial/national third-element rules; actual provincial figures UNVERIFIABLE. - R13 — MATCH: beyond weekly hour 48 → 20%, hours 41–48 → 15%. - R14 — MATCH for renewal's table/installments, contractual reductions and diaria; apprentice timing and separate-taxation legal claim UNVERIFIABLE. - R15 — MATCH for corrected provenance of renewal and sickness; INPS-l",
-          "Corrected: note 18 said the 182 and 195 divisors were not derived; they are (week_divisors). Unverifiable items concern statute details outside the CCNL, not its values."
+          "Corrected: note 18 said the 182 and 195 divisors were not derived; they are (week_divisors). Unverifiable items concern statute details outside the CCNL, not its values.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 19 to 14, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, coverage.notes.21.text, meta.sources.1.title, work_rules.notice.provenance.note, work_rules.sickness_rules.provenance.transformation). With them go 4 of the 15 ids of rechecks, whose list the entry no longer covers: 2026-11-08-ai-terziario-confesercenti-injury-integration, 2026-11-14-ai-provincial-elements, 2026-11-28-ai-confesercenti-close, 2026-12-10-ai-terziario-confesercenti-stale-notes."
         ],
         "independence": "separate_model",
         "checked": [
@@ -11717,7 +11718,6 @@
           "work_rules.sickness_rules.holiday",
           "work_rules.insured_absence.injury.holiday",
           "work_rules.insured_absence.injury",
-          "coverage.notes",
           "work_rules.insured_absence.injury.apprentice_bands",
           "work_rules.apprentice_sickness_rules",
           "levels.OV1",
@@ -11725,11 +11725,7 @@
           "parameters.seniority_increments.amount_by_level",
           "work_rules.time_supplements.overtime_bands",
           "parameters.una_tantum",
-          "work_rules.travel_allowance",
-          "coverage.notes.21.text",
-          "meta.sources.1.title",
-          "work_rules.notice.provenance.note",
-          "work_rules.sickness_rules.provenance.transformation"
+          "work_rules.travel_allowance"
         ],
         "rechecks": [
           "2026-11-01-ai-cashier-allowance",
@@ -11737,16 +11733,12 @@
           "2026-11-06-ai-terziario-confesercenti-apprentice-seniority",
           "2026-11-08-ai-terziario-confesercenti-holiday-in-sickness",
           "2026-11-08-ai-terziario-confesercenti-injury-holiday",
-          "2026-11-08-ai-terziario-confesercenti-injury-integration",
           "2026-11-08-ai-terziario-confesercenti-injury-apprentice-bands",
           "2026-11-08-ai-terziario-confesercenti-patron-holiday",
           "2026-11-09-ai-commerce-local-absence",
           "2026-11-13-ai-terziario-confesercenti-apprentice-sickness",
           "2026-11-13-ai-terziario-confesercenti-sales-operators",
-          "2026-11-14-ai-provincial-elements",
-          "2026-11-14-ai-48th-hour",
-          "2026-11-28-ai-confesercenti-close",
-          "2026-12-10-ai-terziario-confesercenti-stale-notes"
+          "2026-11-14-ai-48th-hour"
         ]
       },
       {
@@ -12346,14 +12338,11 @@
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
-          "coverage.notes",
-          "dual_apprenticeship",
           "levels",
           "levels.fixed_allowances",
           "parameters",
           "parameters.employer_funds",
           "parameters.fourteenth_prior_extra_offset",
-          "parameters.health_funds",
           "parameters.una_tantum",
           "work_rules",
           "work_rules.absence_rules",
@@ -12391,23 +12380,17 @@
           "2026-12-23-ai-month-of-leave",
           "2026-12-23-ai-terziario-confesercenti-sickness-holiday-gross",
           "2026-12-23-ai-fourth-of-october",
-          "2026-12-23-ai-terziario-confesercenti-2026-text",
           "2026-12-23-ai-terziario-confesercenti-quota-per-absent-day",
           "2026-12-23-ai-terziario-confesercenti-categories",
-          "2026-12-23-ai-terziario-confesercenti-operators-tfr",
-          "2026-12-23-ai-terziario-confesercenti-paga-base",
           "2026-12-23-ai-terziario-confesercenti-sector-protocols",
           "2026-12-23-ai-terziario-confesercenti-commission-pay",
           "2026-12-23-ai-terziario-confesercenti-travel",
           "2026-12-23-ai-terziario-confesercenti-absences",
-          "2026-12-23-ai-terziario-confesercenti-frequent-events",
           "2026-12-23-ai-terziario-confesercenti-managers-overtime",
           "2026-12-23-ai-terziario-confesercenti-union-dues",
           "2026-12-23-ai-terziario-confesercenti-end-of-employment",
           "2026-12-23-ai-terziario-confesercenti-trieste-gorizia",
-          "2026-12-23-ai-terziario-confesercenti-annexed-apprentices",
-          "2026-12-24-ai-terziario-confesercenti-sickness-year",
-          "2026-12-24-ai-terziario-confesercenti-whole-text"
+          "2026-12-23-ai-terziario-confesercenti-annexed-apprentices"
         ],
         "outcome": "corrected",
         "sources": [
@@ -12433,7 +12416,8 @@
           "Corrected, no amount moves: two notes of the coverage still said that the base salary is the 'Totale mensile' column and that the second half of an apprenticeship to level VI is paid at level VII; the data already had the 'Paga base' column and level VI.",
           "A quote of the first reading, art. 106 'o con contratto a tempo determinato', is not on the page (p. 69, image): the enrolment in ASTER is of the permanent workers.",
           "The text is silent or ambiguous where the file declares its reading: the 180 days of 'un anno solare' (art. 190), the top-up when INPS pays nothing in the carenza (art. 191), the workers of Trieste and Gorizia hired again (Allegato 4), the use of the value of the board and lodging (art. 233), the commissions in the day of pay of a fine (protocol 1 arts. 7, 15 and 22), the overtime of an estate agent on a Sunday, which art. 8 of protocol 4 does not name (30% as a festivo, L. 260/1949).",
-          "Not in the text: the amount of the contribution of the quadri due once at the enrolment (art. 108 only raises it by 38 euro), the rate of the employer for CO.RE.SI. (art. 46)."
+          "Not in the text: the amount of the contribution of the quadri due once at the enrolment (art. 108 only raises it by 38 euro), the rate of the employer for CO.RE.SI. (art. 46).",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 39 to 36, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, dual_apprenticeship, parameters.health_funds). With them go 6 of the 22 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-terziario-confesercenti-2026-text, 2026-12-23-ai-terziario-confesercenti-operators-tfr, 2026-12-23-ai-terziario-confesercenti-paga-base, 2026-12-23-ai-terziario-confesercenti-frequent-events, 2026-12-24-ai-terziario-confesercenti-sickness-year, 2026-12-24-ai-terziario-confesercenti-whole-text."
         ]
       },
       {

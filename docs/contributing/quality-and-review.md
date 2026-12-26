@@ -345,6 +345,12 @@ fields:
 | `findings` | The differences the review found, or notes on its scope |
 | `divergences` | Each difference from an independent output (a payslip, an official cost table), closed by a decision |
 
+`checked` is written from the questions and the answers of the reading, never
+from the lists of earlier entries. One exception to the append-only rule: on 26
+December 2026 the `checked` and `rechecks` lists that had been copied from
+earlier entries were cut to what was read, and each entry says so in a dated
+finding.
+
 A divergence never stays open. Its `decision` is one of:
 
 | Decision | Meaning | Required |

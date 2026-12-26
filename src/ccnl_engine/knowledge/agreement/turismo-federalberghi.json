@@ -5336,7 +5336,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "7648bb893e72f4249cd81bfb19bf06882d48385d2063f85ac921ae9c1b505a71",
+    "source_hash": "376eadb72f1b4d9d2e4dcc4396d5530e45fba8b05fd44166b45ac9046ac3bdea",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8485,12 +8485,9 @@
         "independence": "separate_model",
         "checked": [
           "entry_pay",
-          "meta.other_subsectors",
           "parameters.employer_funds",
           "parameters.employer_options.seasonal_business",
           "parameters.health_funds",
-          "parameters.health_funds.fast.apprentices_permanent",
-          "parameters.health_funds.fast.fixed_term_opt_in",
           "parameters.hourly_pay",
           "parameters.seasonal_supplement",
           "work_rules.absence_fine_cap",
@@ -8591,13 +8588,11 @@
           "2026-12-18-ai-turismo-federalberghi-apprentice-end-notice",
           "2026-12-19-ai-turismo-federalberghi-fixed-term-end",
           "2026-12-19-ai-turismo-federalberghi-entry-pay",
-          "2026-12-19-ai-turismo-federalberghi-fast-fixed-term-apprentices",
           "2026-12-19-ai-turismo-federalberghi-elastic-allowance",
           "2026-12-19-ai-turismo-federalberghi-paid-training",
           "2026-12-22-ai-turismo-federalberghi-gender-violence-leave",
           "2026-12-22-ai-turismo-federalberghi-commission-fee-permits",
           "2026-12-22-ai-turismo-federalberghi-seasonal-quadrifor",
-          "2026-12-23-ai-turismo-federalberghi-perimeter-and-gaps",
           "2026-12-23-ai-turismo-federalberghi-supplement-tfr",
           "2026-12-23-ai-turismo-federalberghi-absences-and-early-end",
           "2026-12-23-ai-turismo-federalberghi-inps-indemnity",
@@ -8610,7 +8605,8 @@
           "Corrected after it, no amount: the elements in place of the bilateral fee and of FAST start on 1 July 2024; art. 23 c. 1 of 2010 is legible on p. 66, against the note on EBNT; the note on the permits of a partial month.",
           "Not taken, declared in the file with their amounts: art. 114 bis still in force; the twelve months of FAST counted on the fund's year; the four hours of an extra as a rate and not a minimum; the 20% of the annexed beaches; the elastic allowance out of the TFR; the indemnity for a fixed term ended early out of the INPS base.",
           "4 October left out of the holidays in an absence: a difference only for staff paid by the hour (L. 90/1954 art. 3). The staff under the rule is paid by the month (arts. 150 and 151 of 2010) and the extras have a rate that takes in every institute (art. 155 c. 3).",
-          "Not verifiable by the model: the start of Quadrifor, the regulation of FAST, the agreement of art. 23 c. 5 on the joint commissions."
+          "Not verifiable by the model: the start of Quadrifor, the regulation of FAST, the agreement of art. 23 c. 5 on the joint commissions.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 30 to 27, out go what the packets of this file read in part or not at all and what is no value of a source (meta.other_subsectors, parameters.health_funds.fast.apprentices_permanent, parameters.health_funds.fast.fixed_term_opt_in). With them go 2 of the 20 ids of rechecks, whose list the entry no longer covers: 2026-12-19-ai-turismo-federalberghi-fast-fixed-term-apprentices, 2026-12-23-ai-turismo-federalberghi-perimeter-and-gaps."
         ]
       },
       {

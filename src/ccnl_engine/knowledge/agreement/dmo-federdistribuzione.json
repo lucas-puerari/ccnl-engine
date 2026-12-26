@@ -5338,7 +5338,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "c8175bd14e297251ed52a42080cc5f51a268af7e75ad8587e9f48d071730ce41",
+    "source_hash": "caccbe9f74f41165f82c08c4469f1bc99a5999373ddc00b037ce1f8bf04799fe",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10041,7 +10041,8 @@
         ],
         "findings": [
           "R1 — MATCH ferie / UNVERIFIABLE express hourly termination rule for permits. R2 — MISMATCH ferie part-month ≥15 days (missing 26/12 days); MATCH ex-festività/ROL figures and ramp. R3 — MISMATCH literal IV April 2023 printed base (+€0.50/month); source-internal arithmetic supports JSON; other rows MATCH. R4 — MATCH 42/182 and 45/195. R5 — MATCH 24 notice bands, start dates and TFR exclusion. R6 — MISMATCH ordinary-night 15% premium base for individual elements; other checked premiums/base MATCH. R7 — MATCH seniority values/count; UNVERIFIABLE express apprentice-level amount provision. R8 — MATCH apprentice sickness percentages, event cap and probation. R9 — MATCH OV1/OV2 tables and increments. R10 — MATCH provincial-elements note; provincial amounts not in national source. R11 — MATCH June optional carry limit; year-end payout is alternative. R12 — MATCH 48-hour threshold, 15%/20% weekday tiers. R13 — MATCH support-contract 1.05% and 24-month continuation. R14 — MATCH source-grounded corrected wording; runtime completeness UNVERIFIABLE from PDF.",
-          "Corrected: a fraction of month of 15 days or more accrues a twelfth of the ferie (art. 187: half_or_more); the night 15% is on the retribuzione di fatto, individual elements included (art. 134: premium_on_actual_pay). Kept: the IV base of April 2023 follows the total of the same row of Allegato 11 (1,646.68 less 524.22 = 1,122.46), the printed 1,112.46 being a misprint; it is before the window."
+          "Corrected: a fraction of month of 15 days or more accrues a twelfth of the ferie (art. 187: half_or_more); the night 15% is on the retribuzione di fatto, individual elements included (art. 134: premium_on_actual_pay). Kept: the IV base of April 2023 follows the total of the same row of Allegato 11 (1,646.68 less 524.22 = 1,122.46), the printed 1,112.46 being a misprint; it is before the window.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 24 to 19, out go what the packets of this file read in part or not at all and what is no value of a source (work_rules.time_supplements.hourly_base_provenance, coverage.notes, levels.8.provenance.transformation, levels.9.provenance.transformation, work_rules.sickness_rules.provenance.transformation). With them go 3 of the 14 ids of rechecks, whose list the entry no longer covers: 2026-11-02-ai-ordinary-premiums, 2026-11-14-ai-provincial-elements, 2026-12-10-ai-dmo-federdistribuzione-stale-notes."
         ],
         "independence": "separate_model",
         "checked": [
@@ -10055,20 +10056,15 @@
           "work_rules.time_supplements.week_divisors",
           "work_rules.notice",
           "work_rules.time_supplements.supplement_bands",
-          "work_rules.time_supplements.hourly_base_provenance",
           "work_rules.time_supplements.individual_elements",
           "parameters.seniority_increments",
           "work_rules.apprentice_sickness_rules",
           "levels.OV1",
           "levels.OV2",
           "parameters.seniority_increments.amount_by_level",
-          "coverage.notes",
           "work_rules.leave_rules.permit_deadline",
           "work_rules.time_supplements.overtime_bands",
-          "parameters.employer_funds",
-          "levels.8.provenance.transformation",
-          "levels.9.provenance.transformation",
-          "work_rules.sickness_rules.provenance.transformation"
+          "parameters.employer_funds"
         ],
         "rechecks": [
           "2026-10-31-ai-leave-termination",
@@ -10076,15 +10072,12 @@
           "2026-11-01-ai-cashier-allowance",
           "2026-11-01-ai-week-divisors",
           "2026-11-01-ai-notice",
-          "2026-11-02-ai-ordinary-premiums",
           "2026-11-06-ai-dmo-federdistribuzione-apprentice-seniority",
           "2026-11-13-ai-dmo-federdistribuzione-apprentice-sickness",
           "2026-11-13-ai-dmo-federdistribuzione-sales-operators",
-          "2026-11-14-ai-provincial-elements",
           "2026-11-14-ai-permit-deadline",
           "2026-11-14-ai-48th-hour",
-          "2026-11-29-ai-dmo-federdistribuzione-support-contract",
-          "2026-12-10-ai-dmo-federdistribuzione-stale-notes"
+          "2026-11-29-ai-dmo-federdistribuzione-support-contract"
         ]
       },
       {
@@ -10537,11 +10530,9 @@
           "work_rules.sickness_rules",
           "work_rules.apprentice_sickness_rules",
           "work_rules.insured_absence",
-          "coverage.notes",
           "work_rules.leave_rules",
           "work_rules.supplement_tfr",
           "apprenticeship",
-          "parameters.health_funds",
           "work_rules.sickness_rules_by_level",
           "work_rules.injury_rules_by_level",
           "work_rules.leave_rules_by_level",
@@ -10567,10 +10558,7 @@
           "2026-12-23-ai-dmo-federdistribuzione-managers-overtime",
           "2026-12-23-ai-dmo-federdistribuzione-union-dues",
           "2026-12-23-ai-dmo-federdistribuzione-end-of-employment",
-          "2026-12-23-ai-dmo-federdistribuzione-cash-role",
-          "2026-12-24-ai-dmo-federdistribuzione-sickness-year",
-          "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices",
-          "2026-12-24-ai-dmo-federdistribuzione-census"
+          "2026-12-23-ai-dmo-federdistribuzione-cash-role"
         ],
         "outcome": "corrected",
         "sources": [
@@ -10620,7 +10608,8 @@
           "DIFFERENT, kept: the 'anno solare' of art. 169 is the calendar year for the reader and 365 rolling days in the file (Cass. 5288/2023); a patron saint of 4 October on a Sunday is better read as one quota for the reader, 68.61 at level IV, and is two in the file, 137.21 (general criterion, note of the rule).",
           "AMBIGUOUS in the text, our reading declared in each rule: Sunday 1 November 2026 with the 4 November, two quotas (137.21, the reading the first answer preferred) or one (68.61); the premiums of ordinary night and Sunday work in the TFR when regular, which art. 233 does not name; a day of notice at 1/30 or 1/26 (1,387.36 or 1,600.80 for 20 days at level IV); the function allowance in the base of the premiums of the quadri (5.33 or 4.87 a Sunday hour: the first reading left it out, the second, asked on art. 189 item by item, preferred it in); union dues on 12 or 14 payments.",
           "NOT CONFIRMED: the 11.00 a month of Sanimpresa, and that every firm in Rome owes it. The text and the circular do not state it for this agreement; it stays a declared reading.",
-          "OPEN: in the first year of a quadro the regulation of QuAS (art. 3 and its table) splits by month the employer's share alone, the 56.00 of the worker being due whole; the run takes a twelfth a month, 28.00 for a quadro named on 1 July."
+          "OPEN: in the first year of a quadro the regulation of QuAS (art. 3 and its table) splits by month the employer's share alone, the 56.00 of the worker being due whole; the run takes a twelfth a month, 28.00 for a quadro named on 1 July.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 33 to 31, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, parameters.health_funds). With them go 3 of the 14 ids of rechecks, whose list the entry no longer covers: 2026-12-24-ai-dmo-federdistribuzione-sickness-year, 2026-12-24-ai-dmo-federdistribuzione-absences-apprentices, 2026-12-24-ai-dmo-federdistribuzione-census."
         ]
       },
       {

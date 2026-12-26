@@ -7388,7 +7388,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "545730a8d151e5deff9ba962256b8107b1d0d0cce22532f7bbbaca3ff6ffb22c",
+    "source_hash": "d50823d74710e9c529debbce0a5b8150028064622b897a1ccd9b7b51de58e906",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9531,19 +9531,18 @@
         "findings": [
           "Art. 87 (p. 114): EUR 5 a month from 1 May 2013, EUR 10 from 1 January 2025, employer, permanent staff: match. Apprentices are permanent staff by D.Lgs. 81/2015 art. 41 c. 1 ('contratto di lavoro a tempo indeterminato'); the 10% solidarity contribution on the fund is statutory (D.L. 103/1991 art. 9-bis, L. 166/1991).",
           "Fixed allowances: rates and roles of R, C, A, the professional indemnities and the ETDR match; the quadro levels lacked the role allowances of their position, corrected in 2026-12-13-gpt-cooperative-sociali-quadri-allowances.",
-          "Coverage notes: the quadro and role notes match; the events note did not state the conditions of the shift allowance (Art. 56, at least 5 nights a month) and of the reperibilità in struttura (Art. 57), now stated."
+          "Coverage notes: the quadro and role notes match; the events note did not state the conditions of the shift allowance (Art. 56, at least 5 nights a month) and of the reperibilità in struttura (Art. 57), now stated.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 4 to 3, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes). With them go 1 of the 3 ids of rechecks, whose list the entry no longer covers: 2026-11-08-ai-fixed-elements-audit."
         ],
         "independence": "separate_model",
         "checked": [
           "parameters.health_funds",
           "levels[].fixed_allowances",
-          "coverage.notes",
           "levels[E2Q,F1Q,F2Q].fixed_allowances"
         ],
         "rechecks": [
           "2026-11-06-ai-coop-sociali-art87",
-          "2026-11-08-ai-coop-sociali-allowances",
-          "2026-11-08-ai-fixed-elements-audit"
+          "2026-11-08-ai-coop-sociali-allowances"
         ]
       },
       {

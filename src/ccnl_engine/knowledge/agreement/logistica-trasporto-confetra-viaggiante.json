@@ -10882,7 +10882,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "fc5735a2fc6c9590f8c37d6ffaab761f3cf740a0a567835b358d33662b924aee",
+    "source_hash": "0e948158d5fb286d025d43dd495f311082120f41370c9307ebb4125220c491ba",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14729,7 +14729,8 @@
         ],
         "findings": [
           "R1 — MATCH: global pay/168, individual increases, 50% Sunday/holiday and 0% ordinary night. R2 — MATCH: apprentice increments at level amounts, biennial up to five (historical eight-increment exception outside apprentice scope). R3 — MATCH: conditional section-two reduced-paid-sickness holiday top-up. R4 — MATCH: legacy-section eligibility and conditional sickness holiday. R5 — MISMATCH: unconditional 100%-net injury to recovery incorrectly applies section-two art. 77 to section-one travelling staff; art. 63 gives 3/5 months full then 5/7 months half. R6 — MATCH for section-one art. 60; MISMATCH if unconditional rule is applied to section-two employers (Saturday/1⁄22 not in art. 71). R7 — MATCH: 2021 EDR level amounts and 13-month non-incidence on contractual institutes.",
-          "Corrected: the work injury of the travelling staff of section one is the total treatment of art. 63 A 12 (100% then 50% of the gross retribuzione globale, 3+5 or 5+7 months), not the 100% net of art. 77 of section two, which stays for an employer of the legacy section (legacy_section_injury). Kept: the Saturday coincidence and 1/22 of art. 60 (section one) for every employer; section two's art. 71, a day on a Sunday only, is not modelled apart."
+          "Corrected: the work injury of the travelling staff of section one is the total treatment of art. 63 A 12 (100% then 50% of the gross retribuzione globale, 3+5 or 5+7 months), not the 100% net of art. 77 of section two, which stays for an employer of the legacy section (legacy_section_injury). Kept: the Saturday coincidence and 1/22 of art. 60 (section one) for every employer; section two's art. 71, a day on a Sunday only, is not modelled apart.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 11 to 8, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, coverage.notes.holiday_during_injury, coverage.notes.coincident_holiday_payment). With them go 4 of the 7 ids of rechecks, whose list the entry no longer covers: 2026-11-09-ai-legacy-holiday, 2026-11-10-ai-travelling-injury-holiday, 2026-11-10-ai-coincident-holiday-travelling, 2026-11-15-ai-logistica-trasporto-confetra-viaggiante-edr-2021."
         ],
         "independence": "separate_model",
         "checked": [
@@ -14738,21 +14739,14 @@
           "work_rules.time_supplements.supplement_bands",
           "parameters.seniority_increments",
           "work_rules.sickness_rules.holiday",
-          "coverage.notes",
           "work_rules.insured_absence.injury",
-          "coverage.notes.holiday_during_injury",
           "work_rules.sunday_holidays",
-          "coverage.notes.coincident_holiday_payment",
           "levels.fixed_allowances.EDR_2021"
         ],
         "rechecks": [
           "2026-11-01-ai-hourly-base",
           "2026-11-06-ai-logistica-trasporto-confetra-viaggiante-apprentice-seniority",
-          "2026-11-08-ai-logistica-confetra-viaggiante-holiday",
-          "2026-11-09-ai-legacy-holiday",
-          "2026-11-10-ai-travelling-injury-holiday",
-          "2026-11-10-ai-coincident-holiday-travelling",
-          "2026-11-15-ai-logistica-trasporto-confetra-viaggiante-edr-2021"
+          "2026-11-08-ai-logistica-confetra-viaggiante-holiday"
         ]
       },
       {
@@ -15966,7 +15960,6 @@
           "levels[*].fixed_allowances[EDR_2011_SEZIONE_SECONDA]",
           "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
           "levels[*].fixed_allowances[INDENNITA_TRASPORTI_SPECIALI]",
-          "meta.inps_sectors",
           "parameters.employer_funds",
           "parameters.employer_options.equalisation_element",
           "parameters.employer_options.patron_permits",
@@ -15977,16 +15970,12 @@
           "parameters.solidarity_funds",
           "work_rules.insured_absence.gender_violence",
           "work_rules.insured_absence.injury",
-          "work_rules.insured_absence.injury.holiday.provenance",
-          "work_rules.insured_absence.legacy_section_injury.holiday.provenance",
           "work_rules.insured_absence.marriage_leave",
           "work_rules.leave_rules.period_hours",
           "work_rules.leave_rules.permits",
           "work_rules.leave_rules.termination",
-          "work_rules.leave_rules.termination.provenance",
           "work_rules.legacy_section_absence_rules",
           "work_rules.sickness_rules.cumulation.fixed_term_whole",
-          "work_rules.sickness_rules.holiday.provenance",
           "work_rules.study_permits",
           "work_rules.subsector_rules.artigianato.notice",
           "work_rules.subsector_rules.artigianato.other_entry_pay",
@@ -16000,9 +15989,6 @@
           "2026-12-23-ai-logistica-viaggiante-section-elements",
           "2026-12-23-ai-logistica-viaggiante-section-holidays",
           "2026-12-23-ai-logistica-viaggiante-section-leave-options",
-          "2026-12-23-ai-logistica-viaggiante-fsba",
-          "2026-12-23-ai-logistica-viaggiante-section-day",
-          "2026-12-23-ai-logistica-viaggiante-holiday-law",
           "2026-12-23-ai-logistica-viaggiante-common-part",
           "2026-12-23-ai-logistica-viaggiante-special-transport",
           "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-month-without-pay",
@@ -16027,7 +16013,8 @@
           "Now seen, and in agreement: art. 55 c. 11 (20% to the tenth day, 40% to the twentieth, no rate after it), art. 32 B c. 1 (a fine of at most three hours to INPS, suspensions of 1 to 5 and of 6 to 10 days), art. 48 cc. 1-4 (no sum and no paid time), art. 56 c. 22 (22 days of a year half at 40 and half at 20 hours are worth 16.5 whole days at both ends).",
           "Wrong answers, settled on the page image: a holiday of art. 60 c. 2 is worth 1/22 and not 1/26, and art. 71 names the Sunday alone, as two other answers of the model on the same pages say; art. 5 of the craft section is for the workers over 29, 'più di 29 anni', as its last answer says, where two earlier ones had them under it; the incentives of art. 4 bis bring the whole ROL and ex festività from the third year, 'avverranno dal terzo anno dall’assunzione', and not from their start; the E.A.R. of the craft section is out of the TFR, 'escluso il TFR', as another answer says.",
           "Open on the pages, with our reading declared in the data: the base and the period of the 1.5% of art. 38; the payments a year and the TFR of the 9.80% of art. 45; the EDR of 2021 in a month without pay; the days of ferie of an earlier year; the days before the first paid one in the second, third and fourth sickness of a cooperative member; the scale of art. 55 c. 15; the split of the further 0.40% of the FSBA above 15 employees.",
-          "Art. 20 c. 8 pays the fifteen days of the marriage leave and does not say what INPS owes: that is national data with a source of its own. The two months of the leave for gender violence on the employer are the five of art. 48 c. 5 less the three of the law."
+          "Art. 20 c. 8 pays the fifteen days of the marriage leave and does not say what INPS owes: that is national data with a source of its own. The two months of the leave for gender violence on the employer are the five of art. 48 c. 5 less the three of the law.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 35 to 30, out go what the packets of this file read in part or not at all and what is no value of a source (meta.inps_sectors, work_rules.insured_absence.injury.holiday.provenance, work_rules.insured_absence.legacy_section_injury.holiday.provenance, work_rules.leave_rules.termination.provenance, work_rules.sickness_rules.holiday.provenance). With them go 3 of the 13 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-logistica-viaggiante-fsba, 2026-12-23-ai-logistica-viaggiante-section-day, 2026-12-23-ai-logistica-viaggiante-holiday-law."
         ]
       },
       {

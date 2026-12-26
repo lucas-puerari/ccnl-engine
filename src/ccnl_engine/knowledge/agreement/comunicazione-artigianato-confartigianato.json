@@ -5447,7 +5447,7 @@
     "effective_until": null,
     "source": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
     "verification_status": "unverified",
-    "source_hash": "84db93183e8e5be9a6b1457a879affad9b8bbe837988a3a9274a3900070bf939",
+    "source_hash": "11ad336988b9744ee0a0bbca2dfeaf4884f6cd3356b4c45121066ef7e1091235",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9305,32 +9305,24 @@
         "rechecks": [
           "2026-11-08-ai-comunicazione-artigianato-confartigianato-fsba",
           "2026-11-08-ai-comunicazione-artigianato-apprenticeship",
-          "2026-11-14-ai-apprenticeship-percentages",
           "2026-11-14-ai-function-allowance",
-          "2026-11-14-ai-artigianato-apprentice-inps",
           "2026-11-15-ai-comunicazione-artigianato-confartigianato-comporto-window",
           "2026-11-15-ai-comunicazione-artigianato-confartigianato-previgente-apprenticeship",
           "2026-11-29-ai-comunicazione-artigianato-sunday-holidays",
           "2026-12-16-ai-comunicazione-notice",
           "2026-12-23-ai-overtime-rates",
-          "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift",
           "2026-12-25-ai-comunicazione-artigianato-absence-part-time",
-          "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other",
           "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows",
-          "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence",
-          "2026-12-25-ai-comunicazione-artigianato-after-recheck"
+          "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence"
         ],
         "checked": [
           "apprenticeship",
-          "coverage.notes",
           "fixed_term_entry_pay",
           "levels",
           "levels.1A.fixed_allowances",
           "parameters.apprentice_net_cap",
-          "parameters.employer_funds",
           "parameters.health_funds",
           "parameters.home_work",
-          "parameters.renewals",
           "parameters.seniority_increments",
           "parameters.solidarity_funds",
           "work_rules.absence_rules",
@@ -9345,15 +9337,13 @@
           "work_rules.sickness_rules",
           "work_rules.sickness_rules.comporto_windows",
           "work_rules.sickness_rules_by_category",
-          "work_rules.study_permits",
           "work_rules.subsector_rules",
           "work_rules.subsector_rules.ict.notice",
           "work_rules.sunday_holidays",
           "work_rules.time_supplements",
           "work_rules.time_supplements.individual_elements",
           "work_rules.time_supplements.overtime_bands",
-          "work_rules.time_supplements.week_divisors",
-          "work_rules.union_dues"
+          "work_rules.time_supplements.week_divisors"
         ],
         "outcome": "flagged",
         "sources": [
@@ -9402,7 +9392,8 @@
           "FOUND and not modelled: the impiegati in service on 1 January 1979 reach twelve increments (art. 67). The INPS rates of the qualified workers and the agreement of 17 December 2021 were not asked.",
           "The payslip of March 2026 at level 4 was computed by another payroll program from its own table: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet.",
           "FSBA: the same amounts, 8.14 and 2.71 on 1,808.56 up to fifteen employees, 13.56 and 4.52 above. Over fifteen the CCNL (p. 16) still writes 0.45% and 0.15%, 8.14 and 2.71: the reader finds the regulation of the fund (art. 3) better grounded, as the file does. It leaves open whether 'il semestre precedente' of the headcount is the calendar one.",
-          "OPEN, injury at work in the trial period: art. 21 (p. 19) binds the firm to 'l'integrazione economica' for operai and impiegati, with no amount and no duration. The reader finds the figures of art. 69 less grounded there, since they are of the impiegato 'non in prova'. The file takes them as the reading more favourable to the worker: 561.17 for 2 to 31 March 2026 against 125.21 of the law alone."
+          "OPEN, injury at work in the trial period: art. 21 (p. 19) binds the firm to 'l'integrazione economica' for operai and impiegati, with no amount and no duration. The reader finds the figures of art. 69 less grounded there, since they are of the impiegato 'non in prova'. The file takes them as the reading more favourable to the worker: 561.17 for 2 to 31 March 2026 against 125.21 of the law alone.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 33 to 28, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, parameters.employer_funds, parameters.renewals, work_rules.study_permits, work_rules.union_dues). With them go 5 of the 16 ids of rechecks, whose list the entry no longer covers: 2026-11-14-ai-apprenticeship-percentages, 2026-11-14-ai-artigianato-apprentice-inps, 2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift, 2026-12-25-ai-comunicazione-artigianato-funds-seniority-other, 2026-12-25-ai-comunicazione-artigianato-after-recheck."
         ]
       }
     ]

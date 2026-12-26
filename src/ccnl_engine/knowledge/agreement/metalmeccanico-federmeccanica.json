@@ -4563,7 +4563,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "a2efd7569c698c7d3a2f9cdb8f11b2a51ad5694f70223c6b203cbc95fe9dbb7d",
+    "source_hash": "422dafdbf61acf530973e0df75eded12de939ca144d6ae2a29ada85ccfaeeb98",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -10762,34 +10762,26 @@
           "2026-12-23-ai-metalmeccanico-federmeccanica-holiday-overtime-rest",
           "2026-12-23-ai-metalmeccanico-federmeccanica-fixed-term-sickness",
           "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-quotas",
-          "2026-12-23-ai-metalmeccanico-federmeccanica-disability-violence-bank",
           "2026-12-23-ai-metalmeccanico-federmeccanica-dual-apprentices",
           "2026-12-23-ai-metalmeccanico-federmeccanica-child-sickness",
-          "2026-12-23-ai-metalmeccanico-federmeccanica-military-recall",
           "2026-12-23-ai-metalmeccanico-federmeccanica-first-level-permits",
           "2026-12-23-ai-metalmeccanico-federmeccanica-union-dues",
           "2026-12-23-ai-metalmeccanico-federmeccanica-standby-calls",
           "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-element",
           "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling",
-          "2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits",
           "2026-12-23-ai-metalmeccanico-federmeccanica-travel",
-          "2026-12-23-ai-metalmeccanico-federmeccanica-piecework",
-          "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages"
+          "2026-12-23-ai-metalmeccanico-federmeccanica-piecework"
         ],
         "checked": [
           "dual_apprenticeship[*]",
-          "levels",
           "levels[*].fixed_allowances[MANEGGIO_DENARO]",
           "parameters.health_funds",
           "parameters.holiday_bonus",
           "work_rules.absence_rules.reasons",
           "work_rules.fine_caps",
-          "work_rules.insured_absence.gender_violence",
           "work_rules.insured_absence.injury",
           "work_rules.insured_absence.marriage_leave",
           "work_rules.insured_absence.maternity.holiday",
-          "work_rules.insured_absence.medical_permit",
-          "work_rules.insured_absence.military_recall",
           "work_rules.leave_rules.banked_overtime",
           "work_rules.leave_rules.entitlement_tiers",
           "work_rules.leave_rules.permits",
@@ -10828,7 +10820,8 @@
           "Flagged, gender violence (p. 183): the text says three months and not 90 days at the cost of the employer. 90 days kept and declared.",
           "Flagged, permits for a sick child (pp. 163-164): the reader takes three days for each parent. The file keeps three for each child and declares the other reading: 206.88 for a second child.",
           "Flagged, managers in the standby (pp. 64-67, 118): the reader leaves B2, B3 and A1 out. The file pays who does not state the role and asks for it: 59.27 for a whole week.",
-          "The comparison did not settle on the pages given: whether a top-up to a holiday is gross or net, the start dates before 2025, and the premiums of the regular hours in the TFR, for which the reader of the law points to art. 2120 c.c. The file declares its reading of each."
+          "The comparison did not settle on the pages given: whether a top-up to a holiday is gross or net, the start dates before 2025, and the premiums of the regular hours in the TFR, for which the reader of the law points to art. 2120 c.c. The file declares its reading of each.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 34 to 30, out go what the packets of this file read in part or not at all and what is no value of a source (levels, work_rules.insured_absence.gender_violence, work_rules.insured_absence.medical_permit, work_rules.insured_absence.military_recall). With them go 4 of the 25 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-metalmeccanico-federmeccanica-disability-violence-bank, 2026-12-23-ai-metalmeccanico-federmeccanica-military-recall, 2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits, 2026-12-23-ai-metalmeccanico-federmeccanica-level-passages."
         ]
       },
       {

@@ -9181,7 +9181,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
     "verification_status": "unverified",
-    "source_hash": "821684778710ebcab9c7d329f055f39e4389410fd96e0a0078830b06e0ce8efe",
+    "source_hash": "4a253cb09898a00a11a68f9ca5ffe5fe4a2e5eca536347ef662e9e1553c7c5f3",
     "published_at": "2026-12-23",
     "source_type": "official_primary"
   },
@@ -11870,7 +11870,6 @@
           "levels[*].base_salary",
           "notice",
           "overtime_bands",
-          "parameters.employer_funds[*].enrolment_fee",
           "parameters.health_funds[asim]",
           "parameters.seniority_increments.on_promotion",
           "renewals",
@@ -11883,7 +11882,6 @@
           "work_rules.injury_rules_by_category",
           "work_rules.insured_absence.injury",
           "work_rules.insured_absence.maternity",
-          "work_rules.insured_absence.military_recall",
           "work_rules.leave_rules.banked_overtime",
           "work_rules.leave_rules.permits",
           "work_rules.paid_training",
@@ -11905,9 +11903,7 @@
           "2026-12-23-ai-multiservizi-cooperative-confapi-impiegati-injury-maternity",
           "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text",
           "2026-12-24-ai-multiservizi-cooperative-confapi-events",
-          "2026-12-24-ai-multiservizi-cooperative-confapi-leaves",
-          "2026-12-25-ai-multiservizi-cooperative-confapi-bank-comporto",
-          "2026-12-25-ai-multiservizi-cooperative-confapi-whole-perimeter"
+          "2026-12-25-ai-multiservizi-cooperative-confapi-bank-comporto"
         ],
         "outcome": "confirmed",
         "sources": [
@@ -11951,7 +11947,8 @@
           "Parameters 115 and 125: no table of 2025 prints them. The data add the printed increases; the union's text of 2021 has a cent more on 115 and a cent less on 125 for July 2025.",
           "Length of the apprenticeship: the reader preferred the table of art. 12 (p. 38: 24, 24, 36, 36, 48, 48 months). Art. 12 opens (p. 37) with 'Per i lavoratori assunti con contratto di apprendistato a partire dal 19 luglio 2012, troverà applicazione l’accordo allegato', and Allegato 8 has 24, 30, 30, 36, 36, 36: the data hold these.",
           "Other clauses open to two readings, declared in the data with the one that favours the worker: the pay of the impiegati in an illness ('stipendio e contingenza', without the EDR to the letter), the top-up of the apprentices, ASIM from the hire, the EDR in the TFR, the month of the 45 hours.",
-          "Art. 42, the 40 hours in a month worked in part: silent. By the ferie rule of the same article, by the days worked and by any part of a month are all open to it, and it finds the words nearest to a yearly reduction with no monthly count. The file takes the ferie rule, a declared reading."
+          "Art. 42, the 40 hours in a month worked in part: silent. By the ferie rule of the same article, by the days worked and by any part of a month are all open to it, and it finds the words nearest to a yearly reduction with no monthly count. The file takes the ferie rule, a declared reading.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 38 to 36, out go what the packets of this file read in part or not at all and what is no value of a source (parameters.employer_funds[*].enrolment_fee, work_rules.insured_absence.military_recall). With them go 2 of the 7 ids of rechecks, whose list the entry no longer covers: 2026-12-24-ai-multiservizi-cooperative-confapi-leaves, 2026-12-25-ai-multiservizi-cooperative-confapi-whole-perimeter."
         ]
       },
       {
@@ -12056,7 +12053,6 @@
         "scope": "The same records on the plain text of the pages, without the data nor our reading: the list of p. 15, classification (pp. 19-31), arts. 12, 19, 22, 41 and 42 of the text of 2011, the increases and the tables of 2021 (pp. 32-34), INPS circ. 152/2015 (pp. 1-2).",
         "independence": "separate_model",
         "checked": [
-          "levels[*].provenance",
           "levels[2par115].base_salary 2025-06-01",
           "levels[4par125].base_salary 2025-06-01",
           "levels[2par115].fixed_allowances[CONTINGENZA]",
@@ -12064,9 +12060,6 @@
           "parameters.seniority_increments.apprentice_amount",
           "work_rules.leave_rules.termination",
           "work_rules.parental_hourly"
-        ],
-        "rechecks": [
-          "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
         ],
         "outcome": "confirmed",
         "sources": [
@@ -12085,7 +12078,8 @@
         ],
         "findings": [
           "Same categories, 811.56 and 882.13 in June 2025, 22 and 26 days and 173 hours, half the average day for the parental leave by the hour. It too finds the text silent on the contingenza of the two parameters, on the seniority of the apprentices and on the pay of the permits left at the end, and prefers the readings of the file on the first two; on the permits it gives 173 as the divisor and does not find in the pages that they are owed, page 15 included.",
-          "Art. 42 gives no rule for the 40 hours in a month worked in part: by the ferie rule of the same article, by the days worked and by any part of a month are all open. The file takes the ferie rule, a declared reading."
+          "Art. 42 gives no rule for the 40 hours in a month worked in part: by the ferie rule of the same article, by the days worked and by any part of a month are all open. The file takes the ferie rule, a declared reading.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 8 to 7, out go what the packets of this file read in part or not at all and what is no value of a source (levels[*].provenance). With them go 1 of the 1 ids of rechecks, whose list the entry no longer covers: 2026-12-25-ai-multiservizi-cooperative-confapi-derived-records."
         ]
       }
     ],

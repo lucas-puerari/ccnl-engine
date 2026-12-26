@@ -7437,7 +7437,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "bdaecfbca6d4fb38dc48fbd2355b3ee4b4f49144f033cbd5e536ffa85caba980",
+    "source_hash": "888bf8001acad46654157da78070cb05518fceda7cf46f542028412c1fa41aa4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11142,9 +11142,7 @@
         "independence": "separate_model",
         "checked": [
           "apprenticeship.professionalizzante_stagionale",
-          "coverage.notes",
           "dual_apprenticeship",
-          "levels.base_salary_by_subsector.stabilimenti_balneari_terza_quarta_categoria",
           "parameters.employer_funds",
           "parameters.employer_options.guarantee_element",
           "parameters.employer_options.seasonal_business",
@@ -11211,7 +11209,6 @@
           "2026-12-22-ai-pubblici-esercizi-fipe-angem-fonte-enrolment-fee",
           "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras",
           "2026-12-22-ai-pubblici-esercizi-fipe-angem-seasonal-rest-scope",
-          "2026-12-22-ai-pubblici-esercizi-fipe-angem-seaside-day-hotels",
           "2026-12-22-ai-pubblici-esercizi-fipe-angem-fondo-est-quadrifor",
           "2026-12-23-ai-pubblici-esercizi-fipe-angem-last-rows",
           "2026-12-23-ai-patron-saint-holiday",
@@ -11227,7 +11224,6 @@
           "2026-12-23-ai-pubblici-esercizi-fipe-angem-rest-day-overtime-superminimo",
           "2026-12-23-ai-pubblici-esercizi-fipe-angem-subsector-inps-rate",
           "2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay",
-          "2026-12-24-ai-pubblici-esercizi-fipe-angem-low-category-staff",
           "2026-12-24-ai-pubblici-esercizi-fipe-angem-extra-absences",
           "2026-12-24-ai-pubblici-esercizi-fipe-angem-maternity-months"
         ],
@@ -11267,7 +11263,8 @@
           "SILENT, declared in the file: the premium of the overtime done on the weekly rest day or on a holiday (arts. 126-132); who pays a holiday in a sickness INPS denies.",
           "AMBIGUOUS, declared in the file: whether the superminimo of one worker is in the hourly pay (arts. 157, 159 and 160); whether the hour of the extra staff holds the waiting days and the top-up of a sickness (arts. 164 and 190); whether art. 190 or art. 266 rules the day hotels; the enrolment fee of Fondo Est for a full-time fixed term, charged as for a permanent worker.",
           "Not settled by the text and not in the file: what accrues in the extension of the leave for gender violence. The passage from level 6 to 6S of a later hire is silent: it concerns the staff of the canteens, which the other CCNL of the collective catering covers (census).",
-          "Not read: art. 2120 c.c., to which art. 217 sends the TFR base through L. 297/1982; art. 104 (PDF p. 90), the three days of a hiring of the extra staff, cited after the reading."
+          "Not read: art. 2120 c.c., to which art. 217 sends the TFR base through L. 297/1982; art. 104 (PDF p. 90), the three days of a hiring of the extra staff, cited after the reading.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 52 to 50, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, levels.base_salary_by_subsector.stabilimenti_balneari_terza_quarta_categoria). With them go 2 of the 34 ids of rechecks, whose list the entry no longer covers: 2026-12-22-ai-pubblici-esercizi-fipe-angem-seaside-day-hotels, 2026-12-24-ai-pubblici-esercizi-fipe-angem-low-category-staff."
         ]
       },
       {

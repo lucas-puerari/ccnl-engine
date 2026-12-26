@@ -2744,7 +2744,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "d65631f09ddeeb44525f3667e3b1b605e102d4558e24130933ba821163a0e767",
+    "source_hash": "2362ced6e3b576c9bd4a06c9904e15132ab0fdbb9671cd3bb92735f45de03bfb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5491,13 +5491,12 @@
         ],
         "findings": [
           "- R1 — **MISMATCH**: checked `permits_hourly=false` versus current JSON `true`; daily ex-festività and ferie /26 otherwise supported. - R2 — **MATCH**: 40h five-day ROL, ramp, 32h/4 days ex-festività, hourly ROL; month boundaries inferred. - R3 — **MATCH**: both notice tables, calendar starts, TFR exclusion. - R4 — **MATCH**: six-day 66h ROL and 26-day ferie. - R5 — **MATCH**: 100% sickness-holiday target. - R6 — **MATCH**: compulsory maternity/paternity holiday 100%; Sunday/patron inferred. - R7 — **MATCH**: injury-holiday 100% net of INAIL/ordinary integration; Sunday detail uncertain. - R8 — **MATCH**: ordinary/serious sickness bands and exclusions; conditional INPS entitlement matters. - R9 — **MATCH**: patron day is a covered holiday for sickness and injury. - R10 — **MATCH**: €15/€30 brackets and single 10% reduction. - R11 — **MATCH**: historical extra-month offset and merit exemption. - R12 — **MATCH** for patron top-ups; **UNVERIFIABLE** for separate Sunday maternity stacking. - R13 — **MATCH**: exact rolling 365-day lookback. - R14 — **MATCH**: ROL/ex-festività deadline 31 July following year. - R15 — **MATCH** against contract holiday clauses; full 2026 statutory calendar not established by CCNL. - R16 — **MATCH**: 44/48-hour bands, six-month deadline, 15% premium. - R17 — **UNVERIFIABLE** for rest-day 30% (no percentage in Art. 97(F)); festive 30% matches.",
-          "Corrected: STUDI_RIPOSO is a derived reading (art. 97 F gives no rate; read as the 30% of art. 95), no longer verified. permits_hourly is true in the data, as the hourly ROL needs; the label of the earlier entry was stale."
+          "Corrected: STUDI_RIPOSO is a derived reading (art. 97 F gives no rate; read as the 30% of art. 95), no longer verified. permits_hourly is true in the data, as the hourly ROL needs; the label of the earlier entry was stale.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 22 to 19, out go what the packets of this file read in part or not at all and what is no value of a source (work_rules.leave_rules.termination.permits_hourly false, coverage.notes[LEAVE AT TERMINATION], coverage.notes). With them go 3 of the 17 ids of rechecks, whose list the entry no longer covers: 2026-10-31-ai-leave-termination, 2026-10-31-ai-leave-accrual, 2026-11-10-ai-studi-comporto-365-days."
         ],
         "independence": "separate_model",
         "checked": [
           "work_rules.leave_rules.termination.ferie_divisor 26",
-          "work_rules.leave_rules.termination.permits_hourly false",
-          "coverage.notes[LEAVE AT TERMINATION]",
           "work_rules.leave_rules.permits[rol] 40",
           "work_rules.leave_rules.permits[rol].ramp",
           "work_rules.leave_rules.permits[ex_festivita].day_hours 8",
@@ -5512,15 +5511,12 @@
           "work_rules.travel_allowance",
           "parameters.fourteenth_prior_extra_offset",
           "work_rules.sickness_rules.comporto_windows",
-          "coverage.notes",
           "work_rules.leave_rules.permit_deadline",
           "work_rules.sunday_holidays",
           "work_rules.leave_rules.flexibility",
           "work_rules.time_supplements.supplement_bands"
         ],
         "rechecks": [
-          "2026-10-31-ai-leave-termination",
-          "2026-10-31-ai-leave-accrual",
           "2026-11-01-ai-notice",
           "2026-11-05-ai-six-day-rol",
           "2026-11-08-ai-studi-professionali-confprofessioni-holiday-in-sickness",
@@ -5531,7 +5527,6 @@
           "2026-11-08-ai-studi-travel",
           "2026-11-08-ai-fourteenth-offset",
           "2026-11-09-ai-studios-local-absence",
-          "2026-11-10-ai-studi-comporto-365-days",
           "2026-11-14-ai-ex-festivita-deadline",
           "2026-11-14-ai-sunday-holidays",
           "2026-11-14-ai-flexibility",
@@ -5806,7 +5801,6 @@
           "parameters.health_funds",
           "levels[4,4S].passages",
           "work_rules.insured_absence.maternity",
-          "parameters.intermittent_pay",
           "work_rules.parental_hourly"
         ],
         "outcome": "corrected",
@@ -5815,8 +5809,7 @@
           "2026-12-23-ai-month-of-leave",
           "2026-12-24-ai-studi-injury-average",
           "2026-12-24-ai-studi-testo-ufficiale-second-reading",
-          "2026-12-24-ai-studi-maternity-ninety",
-          "2026-12-24-ai-studi-pay-by-the-hour"
+          "2026-12-24-ai-studi-maternity-ninety"
         ],
         "sources": [
           {
@@ -5833,7 +5826,8 @@
           "The study hours of a part-time worker: it proportions them by arts. 36 and 43. Art. 48 keeps the permits of Titolo XIX whole, art. 109 among them: the file stays at 40 hours and now cites the clause.",
           "Silent or ambiguous for it, and declared readings of the file: the premium of the work on the weekly rest day (30%, art. 97 F), the ratei inside the INPS indemnity of maternity (art. 113), the payslips that withhold the union dues (art. 10), the scatti in the hour of the intermittent worker (art. 58), a month of permits served in part (arts. 91 and 130), the day the ramp of the permits moves (art. 91).",
           "It finds no allowance for who handles cash: the CCNL has none.",
-          "The printed totals for the staff of Confedertecnica are above the sum of their parts by 0.06 at level 2 and 0.10 at level 3S from March 2024 to November 2026, and equal to it from December 2026: the file pays the parts."
+          "The printed totals for the staff of Confedertecnica are above the sum of their parts by 0.06 at level 2 and 0.10 at level 3S from March 2024 to November 2026, and equal to it from December 2026: the file pays the parts.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 24 to 23, out go what the packets of this file read in part or not at all and what is no value of a source (parameters.intermittent_pay). With them go 1 of the 6 ids of rechecks, whose list the entry no longer covers: 2026-12-24-ai-studi-pay-by-the-hour."
         ]
       },
       {

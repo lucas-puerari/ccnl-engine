@@ -5647,7 +5647,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "a46841ac2ba0d7ac45466938d605648e442e6f3d82b676ccf756bc49543debab",
+    "source_hash": "e91b061a7bee1b52fcbe4849a3d5304ba0df8a324db2a16f43f723700d53829e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8762,7 +8762,6 @@
           "levels[7].fixed_allowances[CASSONE_16_22]",
           "levels[7].fixed_allowances[CASSONE_OLTRE_22]",
           "parameters.accrual_rule",
-          "parameters.contractual_fund_contribution",
           "parameters.seniority_increments",
           "work_rules.absence_rules",
           "work_rules.call_back",
@@ -8807,7 +8806,6 @@
           "2026-12-23-ai-edilizia-ance-impiegati-injury-top-up",
           "2026-12-23-ai-edilizia-ance-impiegati-maternity",
           "2026-12-24-ai-edilizia-ance-impiegati-leave",
-          "2026-12-24-ai-edilizia-ance-impiegati-prevedi",
           "2026-12-24-ai-edilizia-ance-impiegati-hours",
           "2026-12-24-ai-edilizia-ance-impiegati-tfr-elements",
           "2026-12-24-ai-edilizia-ance-impiegati-probation-roles",
@@ -8821,7 +8819,8 @@
           "OPEN in the text, kept as declared readings: the ten days of a missed check run from the first day of the illness; a 'giornata' of a transfer is 8 hours over 173; the elements of a normal hour of a call after the working time; the 50% of art. 67 is half of the whole pay.",
           "OPEN: the EDR inside the tredicesima and the premio annuo stays in the TFR, as art. 72 lists the two payments whole. The 'superminimi ad personam di merito' of art. 72 are read as every individual superminimo: art. 44 n. 3 names no other.",
           "An employment of exactly three months, left open by the accord of 4 July 2025, takes table A by the addendum of 15 July 2025 (allegato 48, PDF p. 329): as the file has it.",
-          "OPEN: no clause gives a daily divisor nor the deduction of an unpaid day; 8 hours over 173 is the value the text supports. Not shown to the model: the CNCE rules of the Prevedi contribution and the provincial tables of the other provinces, which rest on the earlier reviews."
+          "OPEN: no clause gives a daily divisor nor the deduction of an unpaid day; 8 hours over 173 is the value the text supports. Not shown to the model: the CNCE rules of the Prevedi contribution and the provincial tables of the other provinces, which rest on the earlier reviews.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 24 to 23, out go what the packets of this file read in part or not at all and what is no value of a source (parameters.contractual_fund_contribution). With them go 1 of the 14 ids of rechecks, whose list the entry no longer covers: 2026-12-24-ai-edilizia-ance-impiegati-prevedi."
         ]
       },
       {

@@ -4499,7 +4499,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "aff5483aa78d4097d94dc4c0808bb936292ffac649d3e503ef25360f6c3b8b84",
+    "source_hash": "e273c18fd9ea99295cfc08ed8237ad7d7e0d835d57f9af0d64f7bf5751501e7a",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -7910,7 +7910,6 @@
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
-          "coverage.notes",
           "levels.*.fixed_allowances.EDR",
           "levels.1SA.category",
           "levels.1SB.category",
@@ -7928,9 +7927,7 @@
           "parameters.parental_leave_accrual",
           "parameters.season_end_bonus",
           "parameters.seniority_increments",
-          "parameters.seniority_increments.frozen_cohort",
           "work_rules.fine_caps",
-          "work_rules.insured_absence.gender_violence",
           "work_rules.insured_absence.injury",
           "work_rules.insured_absence.maternity",
           "work_rules.leave_rules",
@@ -7942,7 +7939,6 @@
           "work_rules.study_permits",
           "work_rules.supplement_tfr",
           "work_rules.time_supplements.annual_limits",
-          "work_rules.time_supplements.hourly_base_provenance",
           "work_rules.time_supplements.individual_elements",
           "work_rules.time_supplements.overtime_bands",
           "work_rules.time_supplements.overtime_bands[OT_FESTIVO_OLTRE_8_IMPIEGATI]",
@@ -7955,7 +7951,6 @@
         "outcome": "corrected",
         "rechecks": [
           "2026-11-07-ai-aziende-termali-federterme-corrections",
-          "2026-11-10-ai-terme-funds",
           "2026-11-13-ai-aziende-termali-federterme-edr",
           "2026-12-11-ai-terme-injury",
           "2026-12-11-federterme-sickness",
@@ -7967,13 +7962,9 @@
           "2026-12-22-ai-aziende-termali-federterme-daily-hours-worked",
           "2026-12-22-ai-termali-night-overtime-turnisti",
           "2026-12-23-ai-aziende-termali-federterme-mixed-levels",
-          "2026-12-23-ai-aziende-termali-federterme-legacy-and-patron-saint",
-          "2026-12-23-ai-aziende-termali-federterme-premium-bases",
           "2026-12-23-ai-aziende-termali-federterme-leave-part-time",
           "2026-12-23-ai-aziende-termali-federterme-tfr-list",
           "2026-12-23-ai-aziende-termali-federterme-pay-items",
-          "2026-12-23-ai-aziende-termali-federterme-monthly-pay-and-leaves",
-          "2026-12-23-ai-aziende-termali-federterme-fixed-term-ratei",
           "2026-12-23-ai-terme-generated-payslip"
         ],
         "sources": [
@@ -7992,7 +7983,8 @@
           "Declared after it with the other reading and its amount: the EDR in the 14th pay and in the TFR, the half gap between levels 5 and 6, the notice.",
           "The payslip of another program was not given to the reader. The two values that review names were read on the page: the fixed allowances and the number of monthly pays.",
           "The file had no renewal when the reader saw it. It copied the first column of art. 82, the minimo before the renewal: the nine amounts are the ones added after it. This entry does not cover the rate of 5% nor the day of the signature: 2026-12-23-ai-aziende-termali-federterme-renewal-2024 came after it.",
-          "It pointed out the 15 euro of the first enrolment in Fontur, a cost of the employer. The file did not hold them: 2026-12-23-ai-termali-fontur-enrolment-fee added them after this entry, which does not cover them."
+          "It pointed out the 15 euro of the first enrolment in Fontur, a cost of the employer. The file did not hold them: 2026-12-23-ai-termali-fontur-enrolment-fee added them after this entry, which does not cover them.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 42 to 38, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, parameters.seniority_increments.frozen_cohort, work_rules.insured_absence.gender_violence, work_rules.time_supplements.hourly_base_provenance). With them go 5 of the 21 ids of rechecks, whose list the entry no longer covers: 2026-11-10-ai-terme-funds, 2026-12-23-ai-aziende-termali-federterme-legacy-and-patron-saint, 2026-12-23-ai-aziende-termali-federterme-premium-bases, 2026-12-23-ai-aziende-termali-federterme-monthly-pay-and-leaves, 2026-12-23-ai-aziende-termali-federterme-fixed-term-ratei."
         ]
       },
       {
@@ -8011,15 +8003,9 @@
           "work_rules.supplement_tfr",
           "parameters.health_funds",
           "parameters.hourly_pay",
-          "coverage.notes",
-          "parameters.accrual_rule_fixed_term",
-          "work_rules.time_supplements.hourly_base_provenance"
+          "parameters.accrual_rule_fixed_term"
         ],
         "outcome": "flagged",
-        "rechecks": [
-          "2026-12-23-ai-aziende-termali-federterme-recheck-corrections",
-          "2026-12-23-ai-aziende-termali-federterme-fixed-term-ratei"
-        ],
         "sources": [
           {
             "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
@@ -8034,7 +8020,8 @@
           "MATCH: the overtime and supplement bands, their hourly base, the levels of the apprentices, the health fund and the ratei of a fixed term. No value changes.",
           "Not taken: the reader puts the EDR in the base of the premiums, 0.24 more for ten hours at 40%. Art. 24 XII (PDF p. 41) lists the elements of that base and does not name it.",
           "Declared after it with the other reading and its amount: night overtime on a holiday that is not the rest day, the ratei of a fixed term by whole months, the days counted over 26, the 16.00 of a month wholly without pay for a firm that never joined the fund.",
-          "In the sickness rules, the notice, the elements of the TFR and the hourly pay the corrections changed notes alone. The reader did not read those articles again; their values were read in the first recheck."
+          "In the sickness rules, the notice, the elements of the TFR and the hourly pay the corrections changed notes alone. The reader did not read those articles again; their values were read in the first recheck.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 11 to 9, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, work_rules.time_supplements.hourly_base_provenance). With them go 2 of the 2 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-aziende-termali-federterme-recheck-corrections, 2026-12-23-ai-aziende-termali-federterme-fixed-term-ratei."
         ]
       },
       {
@@ -8047,13 +8034,9 @@
         "checked": [
           "work_rules.sickness_rules",
           "work_rules.sickness_rules_by_category",
-          "work_rules.insured_absence",
-          "coverage.notes"
+          "work_rules.insured_absence"
         ],
         "outcome": "confirmed",
-        "rechecks": [
-          "2026-12-23-ai-aziende-termali-federterme-six-months-and-injury-holiday"
-        ],
         "sources": [
           {
             "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
@@ -8064,7 +8047,8 @@
           "MATCH: the top-up is written in months; from 9 January 2026 it ends on 8 July, from 31 March on 30 September.",
           "MATCH: art. 30 III names sickness, injury, pregnancy and puerperium, and the operaio alone.",
           "The reader holds the gross for the stronger reading of 'retribuzione normale', since arts. 44 and 46 say net, and adds that the text does not settle it. The net reading is declared with its amounts.",
-          "Not certain in the text, declared: how a relapse adds up to months, and the pay of the days past the 180 of INPS."
+          "Not certain in the text, declared: how a relapse adds up to months, and the pay of the days past the 180 of INPS.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 4 to 3, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes). With them go 1 of the 1 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-aziende-termali-federterme-six-months-and-injury-holiday."
         ]
       },
       {

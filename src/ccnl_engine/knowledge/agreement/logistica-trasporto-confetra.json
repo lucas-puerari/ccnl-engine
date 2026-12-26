@@ -9745,7 +9745,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "b4c899464e3af56614c158f5997eedf07ec0a37cfea438d5f23825e8bd7587e4",
+    "source_hash": "b7371b7259a0c3ec225766646296213fac35899df89694be62cb52fbc77b9d98",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15414,7 +15414,8 @@
         ],
         "findings": [
           "R1 — MISMATCH: ordinary Sunday 20%/50% bands absent; hourly base and present bands match. R2 — MATCH: six-day nontravelling daily pay = monthly / 26. R3 — MATCH for apprentice full level increments; historical pre-2000 exceptions to five-step maximum. R4 — MATCH for eligible legacy reduced-paid sickness; Oct 4 exclusion not independently evidenced. R5 — MATCH monthly targets 100% × 5 and 50% × 1; exact 150/30 calendar days UNVERIFIABLE. R6 — MATCH actual 2025 6J pay/EDR/step and cutoff; MISMATCH literal post-cutoff 6J salary mirrors. R7 — MATCH 2018–2020 cohorts and cutoff; MISMATCH omitted historic nonapprentice 30-month cohort. R8 — UNVERIFIABLE: sixth-month parental-leave eligibility not explicit in art. 64. R9 — MISMATCH stale “40% not modelled” description; 18%/40% and 30% threshold match. R10 — MATCH legacy 100% sickness/injury holiday top-up; Oct 4 exclusion unverified. R11 — MATCH legacy injury holiday top-up; Oct 4 exclusion unverified. R12 — MATCH 1/22 coincident-holiday quota; Oct 4 2026 statutory inclusion UNVERIFIABLE from supplied sources. R13 — MATCH EDR amounts, 13 months, absence exclusion; TFR expressly includes EDR. R14 — MATCH night/travel/apprentice rates; MISMATCH unconditional `above_exempt` TFR on occasional travel.",
-          "Corrected: the Sunday work with compensatory rest of art. 12 c. 4 (20% by day, 50% at night) was missing, now DOMENICALE and DOMENICALE_NOTTURNO; the OT_SUPPLEMENTARE description no longer says the 40% is not modelled; the trasferta TFR share is a worker-favourable reading of art. 62 c. 7. Kept: the 6J salaries after 31 December 2025 mirror level 6 and are never paid (every 6J moves to 6 on 1 January 2026), and the 30-month cohort of the 6J hired by 2017 ends before the window."
+          "Corrected: the Sunday work with compensatory rest of art. 12 c. 4 (20% by day, 50% at night) was missing, now DOMENICALE and DOMENICALE_NOTTURNO; the OT_SUPPLEMENTARE description no longer says the 40% is not modelled; the trasferta TFR share is a worker-favourable reading of art. 62 c. 7. Kept: the 6J salaries after 31 December 2025 mirror level 6 and are never paid (every 6J moves to 6 on 1 January 2026), and the 30-month cohort of the 6J hired by 2017 ends before the window.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 20 to 17, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, coverage.notes.holiday_during_injury, coverage.notes.coincident_holiday_payment). With them go 6 of the 14 ids of rechecks, whose list the entry no longer covers: 2026-11-09-ai-supplementary-boundary, 2026-11-09-ai-legacy-holiday, 2026-11-10-ai-legacy-injury-holiday-check, 2026-11-10-ai-coincident-holiday-staff, 2026-11-15-ai-logistica-trasporto-confetra-edr-2021, 2026-11-28-ai-logistica-close."
         ],
         "independence": "separate_model",
         "checked": [
@@ -15428,12 +15429,9 @@
           "levels[6J]",
           "parameters.seniority_increments.amount_by_level[6J]",
           "work_rules.insured_absence.maternity.parental_sixth_month",
-          "coverage.notes",
           "work_rules.time_supplements.overtime_bands",
           "work_rules.insured_absence.injury.holiday",
-          "coverage.notes.holiday_during_injury",
           "work_rules.sunday_holidays",
-          "coverage.notes.coincident_holiday_payment",
           "levels.fixed_allowances.EDR_2021",
           "work_rules.travel_allowance",
           "levels[6J].transition_apprentice_months",
@@ -15447,13 +15445,7 @@
           "2026-11-08-ai-confetra-maternity-second-period",
           "2026-11-08-ai-level-6j",
           "2026-11-08-ai-level-6j-cohorts",
-          "2026-11-08-ai-confetra-parental-sixth-month",
-          "2026-11-09-ai-supplementary-boundary",
-          "2026-11-09-ai-legacy-holiday",
-          "2026-11-10-ai-legacy-injury-holiday-check",
-          "2026-11-10-ai-coincident-holiday-staff",
-          "2026-11-15-ai-logistica-trasporto-confetra-edr-2021",
-          "2026-11-28-ai-logistica-close"
+          "2026-11-08-ai-confetra-parental-sixth-month"
         ]
       },
       {
@@ -16889,7 +16881,6 @@
           "levels[*].fixed_allowances[EDR_2011_SEZIONE_SECONDA]",
           "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
           "levels[*].fixed_allowances[INDENNITA_TRASPORTI_SPECIALI]",
-          "meta.inps_sectors",
           "parameters.employer_funds",
           "parameters.employer_options.equalisation_element",
           "parameters.health_funds",
@@ -16901,18 +16892,13 @@
           "work_rules.hire_cohorts",
           "work_rules.insured_absence",
           "work_rules.insured_absence.injury",
-          "work_rules.insured_absence.injury.holiday.provenance",
-          "work_rules.insured_absence.legacy_section_injury.holiday.provenance",
           "work_rules.insured_absence.marriage_leave",
           "work_rules.leave_rules.period_hours",
           "work_rules.leave_rules.permits",
           "work_rules.leave_rules.termination",
-          "work_rules.leave_rules.termination.provenance",
           "work_rules.legacy_section_absence_rules",
-          "work_rules.legacy_section_sickness_rules.holiday.provenance",
           "work_rules.probation_exit",
           "work_rules.sickness_rules.cumulation.fixed_term_whole",
-          "work_rules.sickness_rules.holiday.provenance",
           "work_rules.study_permits",
           "work_rules.subsector_rules.artigianato.notice",
           "work_rules.subsector_rules.cooperazione_soci.injury_rules",
@@ -16926,9 +16912,6 @@
           "2026-12-23-ai-logistica-section-elements",
           "2026-12-23-ai-logistica-section-holidays",
           "2026-12-23-ai-logistica-section-leave-options",
-          "2026-12-23-ai-logistica-fsba",
-          "2026-12-23-ai-logistica-section-day",
-          "2026-12-23-ai-logistica-holiday-law",
           "2026-12-23-ai-logistica-probation-exit",
           "2026-12-23-ai-logistica-special-transport",
           "2026-12-23-ai-logistica-trasporto-confetra-month-without-pay",
@@ -16981,7 +16964,8 @@
           "Open on the pages, with our reading declared in the data: the base and the period of the 1.5% of art. 38; the payments a year and the TFR of the 9.80% of art. 45; the EDR of 2021 in a month without pay; the days of ferie of an earlier year; the days before the first paid one in the second, third and fourth sickness of a cooperative member; the scale of art. 55 c. 15; the split of the further 0.40% of the FSBA above 15 employees.",
           "Art. 20 c. 8 pays the fifteen days of the marriage leave and does not say what INPS owes: that is national data with a source of its own. The two months of the leave for gender violence on the employer are the five of art. 48 c. 5 less the three of the law.",
           "The FASC is confirmed on art. 66 and on six public pages of the fund: who is in and out, the rates, the tax, the INPS treatment, and the solidarity contribution INPS asks for against the Ministry of Labour.",
-          "Art. 5 names the impiegato alone for the pay to the half or the end of the month: the quadri are our reading, declared."
+          "Art. 5 names the impiegato alone for the pay to the half or the end of the month: the quadri are our reading, declared.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 36 to 30, out go what the packets of this file read in part or not at all and what is no value of a source (meta.inps_sectors, work_rules.insured_absence.injury.holiday.provenance, work_rules.insured_absence.legacy_section_injury.holiday.provenance, work_rules.leave_rules.termination.provenance, work_rules.legacy_section_sickness_rules.holiday.provenance, work_rules.sickness_rules.holiday.provenance). With them go 3 of the 16 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-logistica-fsba, 2026-12-23-ai-logistica-section-day, 2026-12-23-ai-logistica-holiday-law."
         ]
       },
       {

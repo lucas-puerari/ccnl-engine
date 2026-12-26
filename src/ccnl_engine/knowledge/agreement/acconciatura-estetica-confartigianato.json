@@ -1794,7 +1794,7 @@
     "effective_until": null,
     "source": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
     "verification_status": "unverified",
-    "source_hash": "efa22a151f9c7a0340f9b0ae630f71cdef89d2fcf6275fb222f3fbadd9723e09",
+    "source_hash": "900dec3ec63e22443969dfaedc889c3aa38ee5a2dfd2978ff26927e36fece702",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4209,18 +4209,15 @@
         "independence": "separate_model",
         "rechecks": [
           "2026-11-08-ai-acconciatura-estetica-confartigianato-fsba",
-          "2026-11-14-ai-artigianato-apprentice-inps",
           "2026-12-11-ai-acconciatura-notice",
           "2026-12-23-ai-overtime-rates",
           "2026-12-23-ai-acconciatura-estetica-confartigianato-renewal-increase",
           "2026-12-23-ai-acconciatura-estetica-categories",
           "2026-12-25-ai-acconciatura-other-clauses",
-          "2026-12-25-ai-acconciatura-whole-text",
           "2026-12-25-ai-acconciatura-elastic-hours"
         ],
         "checked": [
           "apprenticeship",
-          "coverage.notes",
           "levels",
           "parameters.accrual_rule",
           "parameters.additional_months",
@@ -4291,7 +4288,8 @@
           "THE READER LEANS THE OTHER WAY, against the worker; the file keeps the reading for the worker. (1) Three days of cures of a disability: 0.00, the waiting days of the sickness (medium); the file 207.43. (2) Four hours of overtime at night alone, or on a holiday alone: 46.67 at 35% in one packet (low), 51.86 at 50% in another (medium); the file 51.86. (3) Eight ordinary hours on a holiday: 24.20, the premium alone (medium); the file 93.34, the hours again, which L. 260/1949 art. 5 owes to who has a fixed pay. (4) The ferie of who is hired on 14 January: the months run from the day of hire (medium) or are calendar months served whole (low); the file counts January, 1.67 days. (5) The hours of a bank whose agreement is silent on the premium: eight hours and 17.29 (medium); the file ten hours.",
           "THE READER LEANS THE OTHER WAY, with no side: the comporto of a vertical part time by the calendar year (high); the file counts the 365 days that end on the day, its reading of 'anno solare' in every CCNL. A day of a part time of three days a week: eight hours at the hour of the full time, 69.14 (medium); the engine divides the reduced pay, less taken off.",
           "OPEN for the reader and declared in the file: the months of the violence leave run on from the first day, with no accrual (low); the special illnesses and the tuberculosis out of the common comporto (medium); the seniority in an unpaid personal leave; the day the sum of the hours of one date stops at; the indemnity of a notice not worked, 1,495.25 or 1,380.23 on 260 days a year, 1,472.59 in the file for the notice of 31 March 2026, on the working days of the period. Not asked to the reader: the INPS minimum on the months of the violence leave, 142.64 withheld of 441.60.",
-          "The payslip of March 2026 at level 3 was computed by another payroll program from its own table: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet."
+          "The payslip of March 2026 at level 3 was computed by another payroll program from its own table: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 23 to 22, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes). With them go 2 of the 9 ids of rechecks, whose list the entry no longer covers: 2026-11-14-ai-artigianato-apprentice-inps, 2026-12-25-ai-acconciatura-whole-text."
         ]
       }
     ]

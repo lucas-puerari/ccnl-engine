@@ -5148,7 +5148,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "22158e569e6f232c280b58e6d69220aad93c4d85316e77f8ec56c66be8676e34",
+    "source_hash": "31e1a6887ed07c0e6017bde1f08c69010f0da99ba94322584c80f517548d5455",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12579,7 +12579,6 @@
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
-          "coverage.notes",
           "parameters.employer_funds",
           "parameters.fourteenth_prior_extra_offset",
           "parameters.health_funds",
@@ -12624,7 +12623,6 @@
           "2026-12-23-ai-commercio-confcommercio-quota-per-absent-day",
           "2026-12-23-ai-commercio-operators-renewal",
           "2026-12-23-ai-commercio-fondo-est-joining-fee",
-          "2026-12-23-ai-commercio-reduced-week",
           "2026-12-23-ai-commercio-end-of-employment",
           "2026-12-23-ai-commercio-flexibility",
           "2026-12-24-ai-commercio-denied-sickness-suspension",
@@ -12667,7 +12665,8 @@
           "Part 7: no value differs. The parking protocol prints the two amounts of a day of availability and no weekly one: the weekly amounts of the file are their sums. The estate agents have 15%, 30%, 30% and 50% on the hour with the superminimi, no step past 48 hours and no premium of their own for ordinary night work. Fon.Te. asks 15.50 once, 11.88 of the firm and 3.62 of the worker.",
           "Part 7 finds ambiguous whether every Sunday is a 'giorno festivo' for the overtime of the estate agents: 30%, or 15% if not. The file takes 30%, because L. 260/1949 art. 2 counts the Sundays among the giorni festivi.",
           "Part 8: 'in un anno solare' of art. 190 is 365 days and not the year from 1 January; an illness from 1 September 2025 reaches the 180th day on 27 February 2026, and after 180 days from 16 June 2025 a sick day on 15 June 2026 is the 181st. It leaves open how a later year opens, and whether the ruling reaches art. 89: both declared in the note.",
-          "The holiday in a suspension: confirms nothing is owed in an unjustified absence or in another absence imputable to the worker; leans against the exclusion of the 4 November, declared in the note with 71.46."
+          "The holiday in a suspension: confirms nothing is owed in an unjustified absence or in another absence imputable to the worker; leans against the exclusion of the 4 November, declared in the note with 71.46.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 31 to 30, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes). With them go 1 of the 21 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-commercio-reduced-week."
         ]
       },
       {
