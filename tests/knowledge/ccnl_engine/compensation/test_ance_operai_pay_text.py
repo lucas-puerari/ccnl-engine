@@ -88,9 +88,9 @@ def test_the_minimi_of_annex_a(level: str, monthly: tuple[str, ...]) -> None:
 
 
 def test_the_evr_of_napoli_has_no_incidence() -> None:
-    """Art. 12: paid for the hours, out of the 4.95% and of the 18.5%."""
+    """Art. 12: out of the 4.95% and of the 18.5%; Art. 38: on 173 hours at most."""
     items = _items(building_payslip(_LEVEL_3, 10, hours=176, province="IT-NA"))
-    assert items["allowance_evr"] == Decimal("56.32")
+    assert items["allowance_evr"] == Decimal("55.36")
     assert items["riposi_annui"] == Decimal("111.86")
 
 

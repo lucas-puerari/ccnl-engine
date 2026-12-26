@@ -5647,7 +5647,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "98980dd5c841cd97807a9ed23f0455f5bfe91a0229b16fc8159911ba6a82ba39",
+    "source_hash": "1e7f57cc8df752e28beeaccf35113490c3f21996ec2f4eac308ff2d188563277",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9396,7 +9396,9 @@
           }
         ],
         "findings": [
-          "The amounts of the seven provinces equal those of the tables of the bundle."
+          "Equal to the tables of the bundle: the premio di produzione of Aosta, Teramo, Campobasso with Isernia, Matera, Potenza and Cosenza, the EVR of Aosta, Campobasso with Isernia, Matera and Potenza, the mensa of Aosta and Campobasso with Isernia.",
+          "Not on the pages, and with no amount in the bundle, where the employer states them: every element of Trento, the EVR of Teramo and Cosenza, the mensa of the four other provinces, the trasporto of all.",
+          "Not on the pages: the first day of the premio of Teramo and Cosenza (the bundle has it from February 2025, the start of the engine) and the last day of the EVR."
         ]
       }
     ],

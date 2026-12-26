@@ -102,7 +102,8 @@ def test_the_row_b_pays_208ths_and_96_holiday_hours() -> None:
     assert items["allowance_EDR_"] == Decimal("10.08")
     assert items["pension_fund_employer_"] == Decimal(11)
     assert items["allowance_its_"] == Decimal("199.68")
-    assert items["allowance_evr_"] == Decimal("42.24")
+    # Art. 38: "per un massimo di 173": 0.22 x 173
+    assert items["allowance_evr_"] == Decimal("38.06")
     assert "territorial_value_missing" not in issues
 
 
