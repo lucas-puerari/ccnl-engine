@@ -68,8 +68,17 @@ def _paid(event: OvertimeEvent | HolidayWorkEvent, **worker: Any) -> Decimal:  #
         (_EASTER_MONDAY, OvertimeKind.HOLIDAY, 40, "56.43", "61.19"),
         (_TUESDAY, OvertimeKind.NIGHT, 40, "65.11", "69.87"),
         (_EASTER_MONDAY, OvertimeKind.NIGHT_HOLIDAY, 40, "65.11", "69.87"),
+        (_SUNDAY, OvertimeKind.NIGHT_SUNDAY, 40, "65.11", "69.87"),
     ],
-    ids=["41-48", "past-48", "sunday", "holiday", "night", "night-holiday"],
+    ids=[
+        "41-48",
+        "past-48",
+        "sunday",
+        "holiday",
+        "night",
+        "night-holiday",
+        "night-sunday",
+    ],
 )
 def test_the_overtime_of_art_152(
     day: date, kind: OvertimeKind, before: int, plain: str, superminimo: str

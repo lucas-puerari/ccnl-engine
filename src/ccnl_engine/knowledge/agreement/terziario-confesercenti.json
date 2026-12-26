@@ -5911,7 +5911,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "6ec29709b58a4ab39d2b1398223e752707d0e6567fb827741c443de3b0030829",
+    "source_hash": "32204d065f8db6d842697885ac6adbbc7a22e81e6990c29996dd075be84c3ef8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12635,7 +12635,7 @@
         "findings": [
           "The cash allowance is 5% of the paga base (art. 222, p. 152), so the renewal raises it with the minimo: its share joins the increment taxed at 5% (Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5). Level IV, cashier, prior-year income of 25,000 EUR: net of January 2026 from 1,604.35 to 1,606.29, of November from 1,726.36 to 1,728.77, of the thirteenth from 1,337.89 to 1,339.42.",
           "Declared, with no change of the pay: in a vertical part time by the week a waiting day of sickness or injury without work due is neither taken off nor paid.",
-          "Overtime at night on a holiday was refused. Art. 152 (p. 117): the 30% and the 50% 'non sono cumulabili tra loro'; the higher is taken, 16.28 an hour at level IV with two increments, a declared reading.",
+          "Overtime at night on a holiday was refused. Art. 152 (p. 117): the 30% and the 50% 'non sono cumulabili tra loro'; the higher is taken, 16.28 an hour at level IV with two increments, a declared reading. At night on a Sunday the file already paid the 50%: the amount is the same, and now has the band it cites.",
           "The holiday in an injury is on the gross pay as in a sickness (art. 195, p. 139): the file now says it, the amounts were already so."
         ]
       },
@@ -12671,10 +12671,10 @@
           "MATCH: the cash allowance, 5% of the paga base alone, without contingenza, third element and increments; 1.75 more at level IV with each increase of 35.00, 8.50 from before 1 April 2024 to 1 November 2026; no exclusion from the thirteenth and the fourteenth is printed. High confidence.",
           "MATCH: an hour late is 1/168 of the month, a day of absence 1/26: 10.24 and 66.15 on 1,720.00. That three or eight hours of absence follow the hour is our reading (medium), and that they stop at the price of the day too: no clause caps them, eight hours are 81.90 or 66.15. Both are declared in the file.",
           "MATCH: a holiday in a sickness or in an injury reaches 100% of the retribuzione di fatto, the same words for the two causes and no 'netta', which the integration of the injury has instead. High confidence.",
-          "MATCH: sickness at 100%, 66% and 50% by the event for the first three days, 75% to the 20th, 100% from the 21st, of the net daily pay, the apprentices left out. High confidence. OPEN for the reader: the waiting days with no work due of a vertical part-timer: held by the monthly pay (the file), taken off, or paid at the 66% on top of the month, which favours the worker more; a day with no work due has no pay to lose.",
+          "MATCH: sickness at 100%, 66% and 50% by the event for the first three days, 75% to the 20th, 100% from the 21st, of the net daily pay, the apprentices left out. High confidence. NOT STATED for the reader: the waiting days with no work due of a vertical part-timer. It leaves open 66% of a day for each, which it calls the reading for the worker; nothing for a day with no work due; a share by the schedule. The file keeps the monthly pay whole and pays nothing more: at the 66% on top a third illness of a level V, Thursday to Sunday, would have three days more.",
           "MATCH: injury at 60%, 90% from the 5th to the 20th day, 100% from the 21st, 80% and 90% for the apprentices, nothing matured after the 180th. OPEN for the reader: the 60% of the apprentices in the first three days, which the file pays (art. 73 D.P.R. 1124/1965 owes it to every worker), and which of the three days count for who works some days of the week, declared in the file.",
           "MATCH: the sums out of the TFR base, and the pay of the normal work in place of the indemnities of INPS and INAIL. OPEN for the reader (medium): that the commissions of the days away are in it; the file takes them in, the reading for the worker, since they are part of the pay the worker 'avrebbe avuto diritto' to.",
-          "OPEN for the reader (moderate): which premium is due at night on a holiday, the two not being cumulable; 13.15 or 15.18 an hour on 1,700.00. The file takes the 50%, the reading for the worker.",
+          "OPEN for the reader (moderate): which premium is due at night on a holiday, the two not being cumulable; 13.15 or 15.18 an hour on 1,700.00. The file takes the 50%, the reading for the worker. It was asked about a holiday that is not a Sunday; the clause names the two together ('nei giorni festivi o la domenica').",
           "The payslip of March 2026 at level VI was computed by another payroll program on its Commercio Confcommercio table, equal to this agreement at that level and date: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet."
         ]
       }

@@ -1605,6 +1605,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[night-sunday]",
         "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[night]"
       ],
       "remediation": "Recheck the linked tests against art. 152 when the text changes."
