@@ -51,7 +51,6 @@ from ccnl_engine.sickness.issue.handlers import (
     episode_issues,
     episode_limitations,
 )
-from ccnl_engine.sickness.issue.rules import therapy_path
 from ccnl_engine.sickness.notice.rules import episode_terms
 from ccnl_engine.sickness.owed.rules import kept_share
 from ccnl_engine.sickness.pay.guarantee.rules import within_wage_guarantee
@@ -257,10 +256,7 @@ def _handle_sickness_episode(
         decisions=[episode_decision(event, span, pay, terms, issues)],
         issues=list(issues),
         sickness_episode=None if event.thermal_cure else event.through(span[1]),
-        limitations=(
-            *episode_limitations(event, pay, terms),
-            *therapy_path(ctx.hourly.ccnl, event, pay, terms.history.episodes),
-        ),
+        limitations=episode_limitations(event, pay, terms),
     )
     if pay is None:
         return effect

@@ -16,6 +16,11 @@ earliest first, each day once.
 Autoscuole art. 23 A c. 8: "si sommano tutti i periodi di assenza per
 malattia, ad esclusione di quelli per T.B.C.": the stated days alone, no
 serious illness.
+
+Comparto Sanità art. 41 c. 1: the days of the therapies and of their stays
+"sono esclusi dal computo [...] In tali giornate il dipendente ha diritto
+all'intero trattamento economico": each such day is paid in full too, past
+the months of full pay and past the comporto (``therapy_in_full``).
 """
 
 from __future__ import annotations
@@ -32,7 +37,7 @@ if TYPE_CHECKING:
 
     from ccnl_engine.sickness.models import SicknessEpisode
 
-__all__ = ["CountExclusions", "excluded_days"]
+__all__ = ["CountExclusions", "excluded_days", "therapy_in_full"]
 
 
 class CountExclusions(BaseModel):
@@ -40,6 +45,8 @@ class CountExclusions(BaseModel):
 
     Attributes:
         therapy_days: Whether the stated days (therapies, T.B.C.) are left out.
+        therapy_in_full: Whether each of them is paid in full, whatever the
+            count of the other days has reached.
         serious_after_days: Days an episode of a serious illness must last
             for its days to be left out ("superiori ad un mese": 30);
             ``None`` leaves none out.
@@ -54,6 +61,7 @@ class CountExclusions(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     therapy_days: bool = False
+    therapy_in_full: bool = False
     serious_after_days: int | None = Field(default=None, ge=1)
     any_illness: bool = False
     serious_max_days: int = Field(default=0, ge=0)
@@ -61,10 +69,26 @@ class CountExclusions(BaseModel):
 
     @model_validator(mode="after")
     def _check_serious(self) -> Self:
+        if self.therapy_in_full and not self.therapy_days:
+            msg = "therapy_in_full needs therapy_days"
+            raise ValueError(msg)
         if (self.serious_after_days is None) != (self.serious_max_days == 0):
             msg = "serious_after_days and serious_max_days go together"
             raise ValueError(msg)
         return self
+
+
+def therapy_in_full(
+    other: CountExclusions | None, episode: SicknessEpisode, day: date
+) -> bool:
+    """Whether ``day`` is a therapy day the CCNL pays in full.
+
+    Returns:
+        ``True`` for a stated day of ``episode`` under ``therapy_in_full``.
+    """
+    if other is None or not other.therapy_in_full:
+        return False
+    return day in (episode.excluded_comporto_days or ())
 
 
 def excluded_days(

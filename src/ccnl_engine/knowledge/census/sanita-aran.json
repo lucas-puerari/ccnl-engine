@@ -588,22 +588,6 @@
       "remediation": "Recheck art. 68 c. 2 (PDF p. 93). The caller states the days of presence as shifts of the service unita_disagiata."
     },
     {
-      "id": "life_saving_therapy_counted",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = path",
-      "rule": "LIFE-SAVING THERAPY. The days of the therapies, of the hospital stays and of their side effects are out of the comporto and have the whole pay (CCNL 27.10.2025 art. 41 cc. 1 and 3, PDF pp. 61-62). The run counts them as sickness: past the ninth month a nurse has 229.82 a month less, past the twelfth 1,149.10 less. In the first nine months, when every day is paid in full, the pay is right.",
-      "calculation": "ccnl/sanita-aran:coverage.notes",
-      "state": "absent",
-      "remediation": "Pay in full the days stated as treatment days, and leave them out of the count.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sanita-aran/life_saving_therapy_counted"
-        ]
-      }
-    },
-    {
       "id": "meal_voucher_smart_work",
       "institute": "meal_voucher",
       "variant": "smart_work",
@@ -1689,11 +1673,16 @@
         "section": "Art. 41 c. 1"
       },
       "discriminant": "lifesaving_therapy",
-      "rule": "ccnl/sanita-aran:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules.cumulation.excluded_from_counts",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs the full pay of the days out of the comporto: past the ninth month a nurse has 90% (229.82 a month less), past the twelfth 50% (1,149.10 less). Such a run is blocked."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_sanita_life_saving_text.py::test_a_month_of_therapies_is_paid_whole[270]",
+        "tests/knowledge/ccnl_engine/absence/test_sanita_life_saving_text.py::test_a_month_of_therapies_is_paid_whole[540]",
+        "tests/knowledge/ccnl_engine/absence/test_sanita_life_saving_text.py::test_earlier_therapies_put_off_the_reduction",
+        "tests/knowledge/ccnl_engine/absence/test_sanita_life_saving_text.py::test_the_other_sick_days_stay_reduced"
+      ],
+      "remediation": "Recheck art. 41 on a renewal. The caller states the days in SicknessEpisode.excluded_comporto_days."
     },
     {
       "id": "sickness_nine_three_six",
