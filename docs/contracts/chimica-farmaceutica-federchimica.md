@@ -482,7 +482,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     PART TIME, PAY IN PLACE OF THE HOURS OF REDUCTION (I.P.T., art. 3 D 20, p. 25): a part-time worker accrues no ROL and is paid them, hs x ROL x Rh / 40 a year in twelve shares: 20 hours of a D1 39.19 a month in 2026. Out of the 13th and of the TFR. With the role rol_in_riposi, for a written agreement, the hours accrue and no allowance is paid.
     
-    PART TIME OF THE SATURDAY AND THE SUNDAY (role part_time_fine_settimana, art. 3 D 17, pp. 24-25): 35% on the monthly pay, 30% more on the hours past 20 a week, 50% at night, 35% or 100% more on a public holiday of a Saturday or a Sunday; 16 hours of a D1 338.84 a month in 2026. Our reading: the 35% stands for the premiums of the Saturday, the Sunday and the night. The extra hours of a festive Sunday are priced as those of a festive Saturday, with a notice.
+    PART TIME OF THE SATURDAY AND THE SUNDAY (role part_time_fine_settimana, art. 3 D 17, pp. 24-25): 35% on the monthly pay, 30% more on the hours past 20 a week, 50% at night, 35% or 100% more on a public holiday of a Saturday or a Sunday; 16 hours of a D1 338.84 a month in 2026. Our reading: the 35% stands for the premiums of the Saturday, the Sunday and the night. The extra hours of a public holiday: 70% of a Saturday, 135% of a Sunday, 15 points more at night, 30 more past 20 a week.
     
     PART TIME, SUPPLEMENTARY HOURS (art. 3 D 10-11, pp. 23-24): 10%, then 50% past the share of the agreed yearly hours: 50% up to 4 hours a day, 30% up to 5, 20% up to 6, 10% beyond. The caller states the supplementary hours before the event and the agreed yearly hours. A vertical part time has the overtime of the full time (point 12).
     

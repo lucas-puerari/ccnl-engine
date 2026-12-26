@@ -136,6 +136,6 @@ def test_the_bands_of_the_weekend_replace_those_of_their_work() -> None:
     assert "CHIM_FESTIVO" not in codes
     assert supplements.supplement_bands[-6:] == clause.supplement_bands
     overtime = [b.code for b in supplements.overtime_bands]
-    assert overtime[-6:] == [b.code for b in clause.overtime_bands]
-    assert "OT_DIURNO" not in overtime
+    assert overtime[-8:] == [b.code for b in clause.overtime_bands]
+    assert not {"OT_DIURNO", "OT_FESTIVO", "OT_NOTTURNO_FESTIVO"} & set(overtime)
     assert "OT_SUPPLEMENTARE" in overtime

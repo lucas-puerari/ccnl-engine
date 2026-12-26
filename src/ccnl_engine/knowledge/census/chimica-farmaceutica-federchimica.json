@@ -1742,7 +1742,11 @@
         "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[past-20]",
         "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[night]",
         "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[night-past-20]",
-        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[holiday]"
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[holiday]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[holiday-sunday]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[holiday-night]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[holiday-sunday-night]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[holiday-sunday-past-20]"
       ],
       "remediation": "Recheck art. 3 D 17 (PDF pp. 24-25). The role is part_time_fine_settimana."
     },

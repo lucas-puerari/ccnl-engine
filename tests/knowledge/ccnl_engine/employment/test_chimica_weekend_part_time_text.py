@@ -103,22 +103,42 @@ def test_the_ordinary_hours(
 
 
 @pytest.mark.parametrize(
-    ("kind", "before", "amount"),
+    ("day", "kind", "before", "amount"),
     [
-        (OvertimeKind.WEEKDAY, 16, "74.68"),
-        (OvertimeKind.WEEKDAY, 20, "91.28"),
-        (OvertimeKind.NIGHT, 16, "82.98"),
-        (OvertimeKind.NIGHT, 20, "99.58"),
-        (OvertimeKind.HOLIDAY, 16, "94.04"),
+        (date(2026, 9, 5), OvertimeKind.WEEKDAY, 16, "74.68"),
+        (date(2026, 9, 5), OvertimeKind.WEEKDAY, 20, "91.28"),
+        (date(2026, 9, 5), OvertimeKind.NIGHT, 16, "82.98"),
+        (date(2026, 9, 5), OvertimeKind.NIGHT, 20, "99.58"),
+        (date(2026, 8, 15), OvertimeKind.HOLIDAY, 16, "94.04"),
+        (date(2026, 11, 1), OvertimeKind.HOLIDAY, 16, "130.00"),
+        (date(2026, 8, 15), OvertimeKind.NIGHT_HOLIDAY, 16, "102.34"),
+        (date(2026, 11, 1), OvertimeKind.NIGHT_HOLIDAY, 16, "138.30"),
+        (date(2026, 11, 1), OvertimeKind.HOLIDAY, 20, "146.60"),
     ],
-    ids=["to-20", "past-20", "night", "night-past-20", "holiday"],
+    ids=[
+        "to-20",
+        "past-20",
+        "night",
+        "night-past-20",
+        "holiday",
+        "holiday-sunday",
+        "holiday-night",
+        "holiday-sunday-night",
+        "holiday-sunday-past-20",
+    ],
 )
-def test_the_extra_hours(kind: OvertimeKind, before: int, amount: str) -> None:
-    """Four hours, 55.3202: 35%, 65%, 50%, 80%, and 70% on a festive Saturday."""
+def test_the_extra_hours(
+    day: date, kind: OvertimeKind, before: int, amount: str
+) -> None:
+    """Four hours, 55.3202: 35%, 65%, 50%, 80%; on a holiday 35 or 100 points more.
+
+    The Saturday 15 August is at 70%, by night 85%; the Sunday 1 November at
+    135%, by night 150%, past the 20 hours 165%.
+    """
     event = OvertimeEvent(
-        date(2026, 9, 5), Decimal(4), kind=kind, weekly_hours_before=Decimal(before)
+        day, Decimal(4), kind=kind, weekly_hours_before=Decimal(before)
     )
-    result = month(9, events=(event,), employment=_facts(16))
+    result = month(day.month, events=(event,), employment=_facts(16))
     (paid,) = (i.amount for i in result.pay_items if i.item_id.endswith("_evt0"))
 
     assert paid == Decimal(amount)
