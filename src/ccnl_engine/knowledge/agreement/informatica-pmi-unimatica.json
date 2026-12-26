@@ -11,6 +11,11 @@
       "related": []
     },
     "tax_sector": "industria",
+    "inps_sectors": [
+      "industria",
+      "terziario"
+    ],
+    "inps_sector_default": true,
     "signatories": [
       "Unigec Confapi",
       "Unimatica Confapi",
@@ -95,7 +100,7 @@
       },
       {
         "kind": "info",
-        "text": "CONGLOBATED CHECK: level 5 at 1 January 2026: 1529.38 + 525.47 + 10.33 = 2065.18; level 10: 903.38 + 512.87 + 10.33 = 1426.58; Q: 2242.26 + 541.65 + 10.33 = 2794.24. The table of a private site (kitech, April 2025) agrees on every level but Q, to which it adds the 51.65."
+        "text": "CONGLOBATED CHECK: level 5 at 1 January 2026: 1529.38 + 525.47 + 10.33 = 2065.18; level 10: 903.38 + 512.87 + 10.33 = 1426.58; Q: 2242.26 + 541.65 + 10.33 = 2794.24."
       },
       {
         "kind": "info",
@@ -103,11 +108,11 @@
       },
       {
         "kind": "info",
-        "text": "PAR COEFFICIENTS from Art. 116 G029 CCNL 2021 PDF (Settori Grafico-Editoriale, Informatico-Servizi Innovativi): Q=248, 1=247, 2=209, 3=195, 4=182, 5=169, 7=133, 8=125, 9=114, 10=100. CORRECTION: level 6 PAR was changed from 156 (2021 CCNL) to 150 in the April 14 2025 verbale integrativo corrected tables. This is confirmed by cdltorino.it rettifica article (PAR=150 shown explicitly) and is consistent with the kitech Jan 2026 total for level 6 (1407.71 + 523.01 + 10.33 = 1941.05). All base_salary values are computed from official paga_base (cdltorino April 2025) + frozen contingenza (Allegato 24 CCNL PDF) + EDR 10.33."
+        "text": "PAR COEFFICIENTS from Art. 116 G029 CCNL 2021 PDF (Settori Grafico-Editoriale, Informatico-Servizi Innovativi): Q=248, 1=247, 2=209, 3=195, 4=182, 5=169, 7=133, 8=125, 9=114, 10=100. Level 6 was changed from 156 (2021 CCNL) to 150 in the April 14 2025 verbale integrativo corrected tables. Level 6 in January 2026 is 1407.71 + 523.01 + 10.33 = 1941.05."
       },
       {
         "kind": "info",
-        "text": "TRANCHE DATES: 01/01/2025 (first, effective retroactively from April 2025 per verbale); 01/01/2026 (second); 01/01/2027 (third). Reference level 5 increases: +60, +60, +30 EUR paga base. Confirmed by search results (bollettinoadapt.it, fiscoetasse.com)."
+        "text": "TRANCHE DATES: 01/01/2025 (first, effective retroactively from April 2025 per verbale); 01/01/2026 (second); 01/01/2027 (third). Reference level 5 increases: +60, +60, +30 EUR paga base."
       },
       {
         "kind": "info",
@@ -119,7 +124,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS: reuses 2026-industria.json (Confapi/industria sector). Unimatica-Confapi belongs to industria. CIGO applies (D.Lgs. 148/2015). No Cassa Edile or bilateral fund substituting INPS contributions."
+        "text": "INPS CLASSIFICATION: INPS classifies an employer by the activity it carries out (art. 49 L. 88/1989), not by the CCNL. The Manuale di classificazione of 2021 gives the production of software (ATECO 2007 62.01.00, PDF p. 218) and the processing of data (63.11.11, 63.11.19, p. 219) CSC 10635, industria; the IT consultancy (62.02.00), the management of computer facilities (62.03.00), the other IT services (62.09) and the databases (63.11.20), all on p. 219, CSC 70708, terziario. The rates are those of EmployerProfile.inps_sector; an employer that states none has those of the industria, with a notice that does not stop the run. In the terziario, at level 5 in 2026 with ten employees, the worker pays 5.51 a month more and the firm 21.75 more. A LIMIT: the manual gives the artisan firms of the first group CSC 40635, which is not modelled: an artisan firm that applies this CCNL has other rates."
       },
       {
         "kind": "info",
@@ -131,7 +136,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP — QUADRO (Q) NOT MODELLED AS DESTINATION: Art. 52 and Art. 64 contain no affirmative listing of Q as an apprendistato professionalizzante destination. Following repo precedent (telecomunicazioni-asstel, gomma-plastica) where Quadri are excluded from apprenticeship destinations when no explicit contractual text lists them, Q is omitted from destination_levels of the general track.",
+        "text": "APPRENTICESHIP — QUADRO (Q) NOT MODELLED AS DESTINATION: Art. 52 and Art. 64 contain no affirmative listing of Q as an apprendistato professionalizzante destination. A reading: Q is omitted from destination_levels of the general track.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -142,10 +147,6 @@
       {
         "kind": "info",
         "text": "EDR ROLL-UP: rolling EDR (EUR 10.33) into base_salary is safe for G029 because G029 uses under_classification apprenticeship, meaning the apprentice pay is determined by the classified level's base_salary directly. The EDR percentage-of-base exemption (Art. 3 L. 537/1993) does not apply to under_classification."
-      },
-      {
-        "kind": "info",
-        "text": "REVIEWED READINGS: the clauses the independent reader finds silent or open are listed, with the amounts, in the findings marked OPEN of the review 2026-12-25-gpt-unimatica-whole-recheck."
       }
     ]
   },
@@ -807,6 +808,121 @@
           "OPEN, pay: level 1 before 2025, 2,052.95 in the print and 2,057.95 in the signed table of 2025, followed here; the ferie, 173 hours and 15 minutes in the print and 175 hours and 30 minutes in the signed text of 2018, followed here; the apprentice on the whole pay of the level (1,752.42 for level 7) or on its minimo alone (1,222.46); the thirteenth of an impiegato who leaves in probation; two holidays on one day, one 26th (79.43) or two; an unpaid day by the hours (95.32 at level 5) or by the 26th (79.43); the cash allowance in the TFR, 127.86 a year at level 5.",
           "OPEN, absences: the days past the 180th of an apprentice; the 90 days on the quarter of a fixed term; the worker without INPS on a fixed term; how a fraction of a day of a vertical part time is rounded; the notice while the worker is ill; the indemnity in lieu of notice and the overtime of every month in the TFR; the group of the quadri and of the levels 8 and 10 in the notice.",
           "OPEN, hours: the base of the premiums and of the standby, the hour of the month or that of the minimo and the contingenza; the 10% of a short notice added to the premium or in its place; the supplementary hours within the full time; the minimum of a call; the day of the travel allowance, which no text divides; the permits left at the end; the base of FONDAPI and of the union dues; the study hours of a part-timer."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-unimatica-inps-sector",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The INPS sector of the firms that apply the CCNL, against the classification manual of 2021 and art. 49 L. 88/1989 (26 December 2026, 09:54).",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "checked": [
+          "meta.tax_sector",
+          "meta.inps_sectors",
+          "coverage.notes.9.text"
+        ],
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf",
+            "sha256": "ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678"
+          }
+        ],
+        "findings": [
+          "Corrected: the file read the industria for every firm. The manual gives the production of software CSC 10635 (PDF p. 218) and the IT consultancy CSC 70708 (p. 219): meta.inps_sectors industria and terziario, with inps_sector_default. For a consultancy firm of ten employees, level 5 in 2026 (2,065.18 a month), the worker paid 5.51 a month less than due and the firm 21.75 less, and no notice said so.",
+          "The funds of the CCNL (ENFEA Salute, the bilateral funds of the Confapi system, Fondapi, the flex benefits) are fixed amounts or rates that do not follow the sector. The CIGO or the FIS is in the rates of each sector."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-informatica-pmi-unimatica-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: unimatica blind (hours, open, pay, travel) (4 packets, 33 questions; blind); unimatica full (absence, hours, pay) (3 packets, 35 questions; blind); INPS sector of the software firms (1 packet, 8 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the note on the INPS sector alone, as a statement, with our words in view: the other notes were not given to it. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes.9.text",
+          "levels",
+          "levels[].base_salary",
+          "levels[].fixed_allowances[MANEGGIO_DENARO]",
+          "meta.inps_sectors",
+          "meta.tax_sector",
+          "parameters.accrual_rule",
+          "parameters.additional_months",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.health_funds[flexible_benefits]",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "parameters.seniority_increments.apprentice_amount",
+          "work_rules.absence_rules",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.fine_caps",
+          "work_rules.higher_duties",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.injury",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.permits",
+          "work_rules.notice",
+          "work_rules.notice.training_extensions",
+          "work_rules.notice_sickness",
+          "work_rules.regular_shift_premiums",
+          "work_rules.separate_work",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.cumulation.disability",
+          "work_rules.standby_rules",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.travel_allowance",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-10-31-ai-sickness-comporto",
+          "2026-11-14-ai-informatica-pmi-unimatica-apprenticeship",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-24-ai-unimatica-pay-clauses",
+          "2026-12-24-ai-unimatica-sickness",
+          "2026-12-24-ai-unimatica-funds",
+          "2026-12-24-ai-unimatica-hours",
+          "2026-12-24-ai-unimatica-general-part",
+          "2026-12-25-ai-unimatica-open-rows",
+          "2026-12-25-ai-unimatica-pay-rows",
+          "2026-12-25-ai-unimatica-comporto-leave-and-shifts",
+          "2026-12-26-ai-unimatica-inps-sector"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/Comunicazione-Ccnl-Piccole-Medie-Imprese-S.02-07.2013.pdf",
+            "sha256": "f1dc093027c4eb8e7dbf931a12b1813ed40b7e0738e3a3eea6e85764a1fa9f27"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+            "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          }
+        ],
+        "findings": [
+          "Notes not given to the second model, not listed: every one but note 9."
         ]
       }
     ]
@@ -3793,7 +3909,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
     "verification_status": "unverified",
-    "source_hash": "e1773deb4c44e59ebdc85a655dbad6075c15ec1f06948d6b4afd5aac8d55735e",
+    "source_hash": "fa5e2e0d0f69465bff886f0f3d37f789fcad172703182a8f02cb4e6db02d9295",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

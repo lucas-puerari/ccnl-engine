@@ -11,6 +11,11 @@
       "related": []
     },
     "tax_sector": "terziario",
+    "inps_sectors": [
+      "artigianato",
+      "terziario"
+    ],
+    "inps_sector_default": true,
     "agreement_date": "2026-11-18",
     "signatories": [
       "UNASCA — Unione Nazionale Autoscuole Studi Consulenza Automobilistica",
@@ -62,11 +67,11 @@
       },
       {
         "kind": "info",
-        "text": "Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 4 tranches (2021-01-01, 2021-09-01, 2022-02-01, 2026-11-01). Contingenza (frozen) and EDR (10.33) are fixed_allowances per level. Q level additionally carries indennità di funzione 25.82 EUR (Art. 6). Source of the first three: verbale di rettifica 14/03/2023 (authoritative; annuls salary table in main CCNL); of the fourth: art. 52 of the renewal of 18 November 2026."
+        "text": "Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 4 tranches (2021-01-01, 2021-09-01, 2022-02-01, 2026-11-01). Contingenza (frozen) and EDR (10.33) are fixed_allowances per level. Q level additionally carries indennità di funzione 25.82 EUR (Art. 6). Source of the first three: verbale di rettifica 14/03/2023 (authoritative; it corrects the tables of the CCNL); of the fourth: art. 52 of the renewal of 18 November 2026."
       },
       {
         "kind": "info",
-        "text": "Verbale di rettifica 14/03/2023: level 5 increment per tranche = 34.67 EUR (not 32.67 as printed in first table of both main CCNL and verbale). The second table of the verbale prints derived totals: 1158.53+34.67+34.67+445.84+10.33=1684.04 confirming 34.67. lavoro-economia.it propagated the typo and shows 1680.04 for a-regime; the correct value is 1684.04."
+        "text": "Verbale di rettifica 14/03/2023: level 5 increment per tranche = 34.67 EUR (not 32.67 as printed in first table of both main CCNL and verbale). The second table of the verbale prints derived totals: 1158.53+34.67+34.67+445.84+10.33=1684.04 confirming 34.67."
       },
       {
         "kind": "info",
@@ -86,7 +91,7 @@
       },
       {
         "kind": "info",
-        "text": "EDR: 10.33 EUR/month, uniform all levels. Elemento Distinto della Retribuzione from 1992 interconfederale CGIL/CISL/UIL/Confindustria (ITL 20,000 converted). The Art. 12 element (EDR_4_NOVEMBRE) is another one, paid only to the workers in service on 3 July 2013 and so out of the table — verbale derived totals match paga base + contingenza + 10.33 + (Q: 25.82) exactly."
+        "text": "EDR: 10.33 EUR/month, uniform all levels. Elemento Distinto della Retribuzione from 1992 interconfederale CGIL/CISL/UIL/Confindustria (ITL 20,000 converted). The Art. 12 element (EDR_4_NOVEMBRE) is another one, paid only to the workers in service on 3 July 2013 and so out of the table — the totals the verbale prints are paga base + contingenza + 10.33. That of Q, 2,040.34, is 1,577.20 + 452.81 + 10.33: it leaves out the 25.82 of the function allowance, which is paid on top."
       },
       {
         "kind": "info",
@@ -98,7 +103,7 @@
       },
       {
         "kind": "info",
-        "text": "tax_sector: terziario. Following IC35 (autorimesse) precedent for transport/services CCNL with UNASCA/CONFARCA. Sector uses standard terziario INPS rates."
+        "text": "INPS CLASSIFICATION: INPS classifies an employer by the activity it carries out and by the artisan status (art. 49 L. 88/1989), not by the CCNL. The Manuale di classificazione of 2021 (PDF p. 260) gives the driving schools (ATECO 2007 85.53.00) CSC 70706, terziario, and 41601, artigianato. The rates are those of EmployerProfile.inps_sector; an employer that states none has those of the terziario, with a notice that does not stop the run. An artisan school pays the FSBA in place of the FIS."
       },
       {
         "kind": "info",
@@ -965,7 +970,6 @@
           "work_rules.sickness_rules.after_probation",
           "work_rules.sickness_rules.counted_indemnity",
           "work_rules.sickness_rules.cumulation",
-          "work_rules.study_permits",
           "work_rules.sunday_holidays",
           "work_rules.supplement_tfr",
           "work_rules.time_supplements",
@@ -981,7 +985,6 @@
           "2026-12-23-ai-autoscuole-renewal-2026",
           "2026-12-23-ai-autoscuole-2023-clauses",
           "2026-12-23-ai-autoscuole-pay-elements",
-          "2026-12-23-ai-autoscuole-leave",
           "2026-12-23-ai-autoscuole-elements",
           "2026-12-23-ai-autoscuole-sickness",
           "2026-12-23-ai-autoscuole-tables",
@@ -1014,7 +1017,8 @@
         "findings": [
           "Corrected after it: the month and the TFR of the banked overtime left at the end of the year; the first day of the 15 euro to Fondo Est; the pay of a work injury in the probation.",
           "Declared after it with the other reading and its amount: the cash allowance, the element for the 4 November, the parental top-up over six years and to the father, the length of a fixed-term probation.",
-          "Not taken: a third increase of the minimi in March 2023. Points 1, 2 and 4 of the verbale and the renewal give 1509.81 and then 1649.81 at level 4."
+          "Not taken: a third increase of the minimi in March 2023. Points 1, 2 and 4 of the verbale and the renewal give 1509.81 and then 1649.81 at level 4.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 36 to 35, out go what the packets of this file read in part or not at all and what is no value of a source (work_rules.study_permits). With them go 1 of the 21 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-autoscuole-leave."
         ]
       },
       {
@@ -1046,13 +1050,11 @@
           "work_rules.supplement_tfr",
           "work_rules.time_supplements",
           "work_rules.time_supplements.overtime_bands",
-          "work_rules.time_supplements.overtime_bank_provenance",
           "work_rules.time_supplements.supplement_bands"
         ],
         "outcome": "corrected",
         "rechecks": [
-          "2026-12-23-ai-autoscuole-march-2023",
-          "2026-12-23-ai-autoscuole-recheck-fixes"
+          "2026-12-23-ai-autoscuole-march-2023"
         ],
         "sources": [
           {
@@ -1071,7 +1073,8 @@
         "findings": [
           "Corrected after it: the maternity top-up stopped after 150 days; art. 24 c. 2 pays it for the whole compulsory leave.",
           "MATCH: the 24 minimi of the file, with no further increase in March 2023, and the pay of an injury in the probation.",
-          "Declared after it with the other reading and its amount: the pay the banked hours are paid on and their TFR, the first supplementary hour, the night of a holiday, the EDR in the extra months, the quadri and Fondo Est, the una tantum, the base of the fine."
+          "Declared after it with the other reading and its amount: the pay the banked hours are paid on and their TFR, the first supplementary hour, the night of a holiday, the EDR in the extra months, the quadri and Fondo Est, the una tantum, the base of the fine.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 23 to 22, out go what the packets of this file read in part or not at all and what is no value of a source (work_rules.time_supplements.overtime_bank_provenance). With them go 1 of the 2 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-autoscuole-recheck-fixes."
         ]
       },
       {
@@ -1764,6 +1767,183 @@
           "Confirmed, arts. 13 and 16: a superminimo of 100 is in the hour and in the 15%, 21.41 for two hours. Art. 16 names art. 12 for the pay, a wrong number of article.",
           "OPEN: art. 13 (p. 16) lists the retribuzione globale mensile and does not name the 16.00: on that list alone they are out of the sickness and of the notice. Nor does it name the EDR of 10.33; without it two hours are 0.14 less."
         ]
+      },
+      {
+        "id": "2026-12-26-ai-autoscuole-inps-sector",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The INPS sector of the driving schools, against the classification manual of 2021 and art. 49 L. 88/1989, and the FSBA of the artisan ones, against arts. 1 and 3 of the Regolamento of the fund (26 December 2026, 10:00).",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "checked": [
+          "meta.tax_sector",
+          "meta.inps_sectors",
+          "parameters.solidarity_funds",
+          "coverage.notes.10.text"
+        ],
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf",
+            "sha256": "ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          }
+        ],
+        "findings": [
+          "Corrected: the file read the terziario for every school. The manual gives the driving schools CSC 70706 and 41601 (PDF p. 260): meta.inps_sectors artigianato and terziario, with inps_sector_default. An artisan school of up to five employees was charged 29.31% on an impiegato against 25.16% with the FSBA, about 72 a month at level 4 from November 2026, and no notice said so.",
+          "Added: the FSBA for the sector artigianato, 0.45% and 0.15% up to 15 workers, 0.75% and 0.25% above.",
+          "Open: the manual does not print the code 7B, by which the Regolamento binds a firm, beside CSC 41601."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-autoscuole-unasca-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: autoscuole-recheck and its rounds 2 to 8 (17 packets, 100 questions; questions first); autoscuole pages a to d (4 packets, 37 questions; blind). Blind: the pages and the questions, without our values. Questions first: the answers were written before the values of the file were opened. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries. Added at 11:29: a blind reading of the rates of the FSBA.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes.0.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "levels",
+          "levels.fixed_allowances",
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances",
+          "levels[*].fixed_allowances IND_CASSA",
+          "levels[*].fixed_allowances[IND_CASSA]",
+          "meta.inps_sectors",
+          "meta.tax_sector",
+          "parameters.additional_months",
+          "parameters.employer_funds",
+          "parameters.fourteenth_accrual",
+          "parameters.fourteenth_payment_day",
+          "parameters.health_funds",
+          "parameters.health_funds fondo_est",
+          "parameters.renewals",
+          "parameters.renewals[*].allowances",
+          "parameters.seniority_increments",
+          "parameters.solidarity_funds",
+          "parameters.una_tantum",
+          "parameters.welfare_credit",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.hours",
+          "work_rules.absence_rules.reasons",
+          "work_rules.fine_caps",
+          "work_rules.fixed_term_probation",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.extra_months_withheld",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.parental",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules.termination",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
+          "work_rules.probation_exit",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.after_probation",
+          "work_rules.sickness_rules.counted_indemnity",
+          "work_rules.sickness_rules.cumulation",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.annual_limits",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bank_provenance",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-12-11-ai-autoscuole-sickness",
+          "2026-12-16-ai-autoscuole-notice",
+          "2026-12-22-ai-autoscuole-unasca-seniority-threshold",
+          "2026-12-23-ai-autoscuole-renewal-2026",
+          "2026-12-23-ai-autoscuole-2023-clauses",
+          "2026-12-23-ai-autoscuole-pay-elements",
+          "2026-12-23-ai-autoscuole-leave",
+          "2026-12-23-ai-autoscuole-elements",
+          "2026-12-23-ai-autoscuole-sickness",
+          "2026-12-23-ai-autoscuole-tables",
+          "2026-12-23-ai-autoscuole-una-tantum",
+          "2026-12-23-ai-autoscuole-supplementary-hours",
+          "2026-12-23-ai-autoscuole-fixed-term",
+          "2026-12-23-ai-autoscuole-fine-meetings",
+          "2026-12-23-ai-autoscuole-welfare-limits",
+          "2026-12-23-ai-autoscuole-leaves",
+          "2026-12-23-ai-autoscuole-tfr-element",
+          "2026-12-23-ai-autoscuole-unasca-month-without-pay",
+          "2026-12-23-ai-autoscuole-ratei",
+          "2026-12-23-ai-autoscuole-inail-ferie",
+          "2026-12-23-ai-autoscuole-supplement-tfr",
+          "2026-12-23-ai-autoscuole-generated-payslip",
+          "2026-12-23-ai-autoscuole-march-2023",
+          "2026-12-23-ai-autoscuole-recheck-fixes",
+          "2026-12-23-ai-autoscuole-unasca-fondo-est-unpaid-leave",
+          "2026-12-23-ai-autoscuole-calendar-months",
+          "2026-12-23-ai-autoscuole-tuberculosis-months",
+          "2026-12-23-ai-autoscuole-added-months",
+          "2026-12-23-ai-autoscuole-injury-first-day",
+          "2026-12-23-ai-autoscuole-fondo-est-enrolment-fee",
+          "2026-12-23-ai-autoscuole-unasca-cash-role",
+          "2026-12-24-ai-autoscuole-unasca-renewal-allowances",
+          "2026-12-24-ai-autoscuole-unasca-part-time-day",
+          "2026-12-24-ai-autoscuole-unasca-permits-month-fraction",
+          "2026-12-24-ai-autoscuole-unasca-fourteenth-accrual",
+          "2026-12-24-ai-autoscuole-unasca-absence-hour",
+          "2026-12-25-ai-autoscuole-unasca-element-in-pay",
+          "2026-12-26-ai-autoscuole-inps-sector"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+            "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          }
+        ],
+        "findings": [
+          "work_rules.sickness_rules and work_rules.insured_absence.injury: the reader calls the net basis a mismatch, as the clause names the gross 'retribuzione globale mensile'. The file keeps the net; the reader gave no amount. OPEN.",
+          "work_rules.study_permits, not settled: 30 hours a year (art. 21 c. 2), and art. 42 c. 14 applies the clauses in proportion to a part-timer 'compatibilmente con le particolari caratteristiche del rapporto'. The file reduces them; whole, a half-time worker of level 4 has 15 hours more a year, 145.84 at the pay of November 2026. OPEN.",
+          "The second model contradicts these notes; read again on the page, the file is right: note 0: the note declares a limit of the program; the clause is not denied.",
+          "Words corrected on 26 December 2026, no value changed: note 7: note wrong: the total of the verbale for Q (2,040.34) leaves the 25.82 out; the pay is right.",
+          "Notes with a part that no page given to the second model confirms, not listed: 1 (Salary model), 2 (Verbale di rettifica 14/03/2023), 3 (hourly_divisor), 7 (EDR), 13 (TERMINATION NOTICE).",
+          "parameters.solidarity_funds: 0.60% up to 15 workers and 1.00% above, a quarter of the worker, read blind: the same as the file. A firm above 15 that asks for the ACIGS also pays 4% on the pay lost (halved from 2025 in some cases), all its own: the file does not have it."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -2145,6 +2325,53 @@
           }
         },
         "excludes_probation": true
+      }
+    ],
+    "solidarity_funds": [
+      {
+        "code": "FSBA",
+        "covers_fixed_term": true,
+        "sectors": [
+          "artigianato"
+        ],
+        "top_up_tiers": [
+          {
+            "max_employees": 15,
+            "employer_rate": "0.0045",
+            "employee_rate": "0.0015"
+          },
+          {
+            "max_employees": null,
+            "employer_rate": "0.0075",
+            "employee_rate": "0.0025"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fsba-regolamento-2024",
+              "title": "Regolamento FSBA 11 settembre 2024",
+              "kind": "associazione",
+              "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+              "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+            },
+            "page": "2",
+            "section": "Art. 3 Aliquote contributive",
+            "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
+          },
+          "transformation": "Not a clause of the CCNL: the fund of the law for the artisan firms. Art. 1 c. 1 of the Regolamento binds the employers with at least one worker that are artisan (L. 443/1985) and classified by INPS 'CSC settore 4/Codice autorizzativo 7B', whatever the trade and the CCNL: so a driving school of CSC 41601, for EmployerProfile.inps_sector artigianato alone. A READING: the manual of 2021 does not print the code 7B beside 41601. The size counts for the rate, not for the field: 0.60% up to 15 workers and 1.00% above, three quarters to the employer and one quarter to the worker, fixed terms included. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T09:00:46Z",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T09:00:46Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-autoscuole-inps-sector"
+          }
+        }
       }
     ],
     "renewals": [
@@ -4795,7 +5022,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "827ee484e8013b67e6b9c3d56598a781d31296dda2f5e6a49ca3cc2c82ec4f2e",
+    "source_hash": "0d533e9f3cc2c4c5266d03dd5bbe3551a58fc86a7573581df25e8249db074810",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

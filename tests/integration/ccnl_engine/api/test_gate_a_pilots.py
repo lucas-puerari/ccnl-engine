@@ -43,6 +43,7 @@ from ccnl_engine.inputs import (
     InailCoverage,
     IncomeEstimateQuality,
     NoPensionFund,
+    PaidHolidayDays,
     Permanent,
     PriorYearTaxFacts,
     SeniorityFact,
@@ -331,6 +332,11 @@ def _base_case(
                 # The operai of the building sites are paid by the hour.
                 ordinary_hours_worked=(
                     ContributableHours(Decimal(173)) if ccnl_id == _SITE else None
+                ),
+                presence_days=22 if ccnl_id == _SITE else None,
+                paid_holiday_days=PaidHolidayDays(0) if ccnl_id == _SITE else None,
+                earlier_ordinary_hours=(
+                    (Decimal(173),) * 3 if ccnl_id == _SITE else None
                 ),
             ),
         )
