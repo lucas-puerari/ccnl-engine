@@ -239,7 +239,7 @@ class RunContext:
         return (
             self.monthly_gross
             + self.chain.in_kind_total
-            - inclusive_tfr_excluded(self.chain, self.proration)
+            - inclusive_tfr_excluded(self.chain, self.proration, self.regular_chain)
         )
 
     @property

@@ -211,6 +211,18 @@ employment dates and never from the runs already closed:
   to come, and the
   `base_salary` decision has reason `pay_chain_paid_by_the_hour`. Unstated
   hours pay nothing, with a `missing_fact` blocker `hourly_pay_hours_unknown`.
+- an `hourly_pay` with a `month` (the levels B, D2 and D4 of the porters)
+  counts the hours when they are not stated: the week of the worker
+  (`weekly_hours`, `work_pattern`, `full_time_week_days`,
+  `weekly_rest_day`; five days when none is stated) on the days of the month,
+  less the holidays and the time the absences of the run take, permits paid
+  by INPS included. The notice `hourly_pay_hours_counted`, which does not
+  block, states the hours and the week. A stated `ordinary_hours_worked` takes
+  their place: it holds the hours of the ferie and of the paid permits, and
+  not those of the holidays. A holiday is a sixth of the week. The absences
+  deduct nothing, since their hours are not there, and the TFR keeps the pay
+  of a sickness, an injury or a maternity (art. 2120 c. 3 c.c.). A change of
+  level or of hours inside the month is refused.
 
 The work deduction (art. 13 TUIR), the ulteriore detrazione (L. 207/2024
 art. 1 c. 6) and the trattamento integrativo are proportioned to the days of

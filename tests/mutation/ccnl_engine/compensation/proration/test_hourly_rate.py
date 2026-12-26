@@ -8,7 +8,8 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.compensation.hourly.models import HourlyPay, SubsectorRise
+from ccnl_engine.compensation.hourly.models import HourlyPay
+from ccnl_engine.compensation.hourly.rate.models import SubsectorRise
 from ccnl_engine.compensation.proration.hourly_rules import paid_hourly_rate
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance

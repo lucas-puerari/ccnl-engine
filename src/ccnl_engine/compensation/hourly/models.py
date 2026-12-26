@@ -9,6 +9,7 @@ Cassa Edile net of the withholdings, Allegato D).
 
 from __future__ import annotations
 
+from collections.abc import Set as AbstractSet
 from decimal import Decimal
 from enum import StrEnum
 from typing import Self
@@ -18,15 +19,15 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.compensation.hardship.models import HardshipAllowances
 from ccnl_engine.compensation.hourly.absence.models import AbsencePercentage
+from ccnl_engine.compensation.hourly.month.models import MonthHours
+from ccnl_engine.compensation.hourly.rate.models import HourlyRate, SubsectorRise
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
     "HourlyPay",
     "HourlyPercentage",
-    "HourlyRate",
     "PercentageSettlement",
-    "SubsectorRise",
 ]
 
 _ZERO = Decimal(0)
@@ -142,41 +143,6 @@ class HourlyPercentage(BaseModel):
         return self
 
 
-class HourlyRate(BaseModel):
-    """All-inclusive hourly rate for a caller-selected role and level.
-
-    The rate is used only when the caller states ``role`` in the worker's
-    roles. The rate series carries the validity and source of each amount.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    role: str
-    level: str
-    rate: TimeSeries
-
-
-class SubsectorRise(BaseModel):
-    """A rise of the selected hourly rates in some sub-sectors.
-
-    Pubblici esercizi art. 164 c. 4: "Il personale extra assunto negli
-    stabilimenti balneari [...] ha diritto alla retribuzione maggiorata del
-    20 per cento".
-
-    Attributes:
-        subsectors: Codes of the sub-sectors (``EmployerProfile.subsector``).
-        rate: Share of the hourly rate added to it, the elements the caller
-            states on top included.
-        provenance: Source of the clause.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    subsectors: tuple[str, ...] = Field(min_length=1)
-    rate: Decimal = Field(gt=_ZERO, le=_ONE)
-    provenance: RuleProvenance
-
-
 class HourlyPay(BaseModel):
     """Worker categories the CCNL pays by the hour.
 
@@ -188,6 +154,10 @@ class HourlyPay(BaseModel):
 
     Attributes:
         categories: Worker categories paid by the hour without a stated role.
+        levels: Levels paid by the hour whatever the category (Portieri arts.
+            122 and 124 c. 3: the profiles B, D2 and D4).
+        month: How the hours of a month are counted when the run does not state
+            them (:class:`~.month.models.MonthHours`); ``None`` asks for them.
         every_worker: Whether the pay is by the hour whatever the category:
             the CCNL of an intermittent worker
             (:mod:`~ccnl_engine.compensation.intermittent.rules`).
@@ -229,6 +199,8 @@ class HourlyPay(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     categories: tuple[WorkerCategory, ...] = ()
+    levels: tuple[str, ...] = ()
+    month: MonthHours | None = None
     every_worker: bool = False
     rates: tuple[HourlyRate, ...] = ()
     subsector_rise: SubsectorRise | None = None
@@ -263,8 +235,8 @@ class HourlyPay(BaseModel):
         if self.subsector_rise is not None and not self.rates:
             msg = "a sub-sector rise needs rates to raise"
             raise ValueError(msg)
-        if not (self.categories or self.every_worker or self.rates):
-            msg = "hourly_pay needs categories, every_worker or rates"
+        if not (self.categories or self.levels or self.every_worker or self.rates):
+            msg = "hourly_pay needs categories, levels, every_worker or rates"
             raise ValueError(msg)
         keys = [(r.role, r.level) for r in self.rates]
         if len(set(keys)) != len(keys):
@@ -275,6 +247,35 @@ class HourlyPay(BaseModel):
             msg = f"hourly_pay percentages repeat a code: {codes}"
             raise ValueError(msg)
         return self
+
+    def pays_by_hour(self, category: WorkerCategory | None, level: str) -> bool:
+        """Return whether a worker is paid by the hour without a selected rate.
+
+        Returns:
+            True for a category or a level of the clause, or for every worker.
+        """
+        return self.every_worker or category in self.categories or level in self.levels
+
+    def check_names(
+        self, levels: AbstractSet[str], allowances: AbstractSet[str]
+    ) -> None:
+        """Check that the CCNL has the levels and the allowances named here.
+
+        Raises:
+            ValueError: When one is not among ``levels`` or ``allowances``.
+        """
+        unknown = sorted(set(self.levels) - levels)
+        if unknown:
+            msg = f"hourly_pay names unknown levels {unknown}"
+            raise ValueError(msg)
+        for percentage in self.percentages:
+            unknown = sorted(set(percentage.base_allowances) - allowances)
+            if unknown:
+                msg = (
+                    f"hourly_pay percentage {percentage.code!r} names unknown "
+                    f"allowances {unknown}"
+                )
+                raise ValueError(msg)
 
     def holiday_hours_of(self, level_code: str | None) -> Decimal | None:
         """Return the hours of a holiday for ``level_code``.

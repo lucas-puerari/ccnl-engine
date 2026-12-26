@@ -162,6 +162,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "logistica-trasporto-confetra": frozenset(),
     "logistica-trasporto-confetra-viaggiante": frozenset(),
     "edilizia-ance-impiegati": frozenset(),
+    "portieri-fabbricati-confedilizia": frozenset(),
 }
 #: Pilots whose renewal increment cannot be measured at the middle level:
 #: the CCNL does not list its renewal (``parameters.renewals``) or the
@@ -190,6 +191,7 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "pubblici-esercizi-fipe-angem",
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "studi-professionali-confprofessioni",
+    "portieri-fabbricati-confedilizia",
     "pulizia-artigianato-confartigianato",
     "acconciatura-estetica-confartigianato",
     "multiservizi-cooperative-confapi",

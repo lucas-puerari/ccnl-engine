@@ -106,7 +106,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 173 h/month (40 h/week x 52/12). Applicable to profiles B (B1-B5), C3, C4, D (D1-D4) per Art. 60 (B profiles), Art. 62 comma 1 (C3/C4), Art. 69 commi 1-2 (D profiles) — all 40 h/week standard schedule."
+        "text": "HOURLY DIVISOR: 173 h/month (40 h/week x 52/12). Applicable to profiles B (B1-B5), C3, C4, D (D1-D4) per Art. 60 (B profiles), Art. 62 comma 1 (C3/C4), Art. 69 commi 1-2 (D profiles) — all 40 h/week standard schedule. It is also the divisor of the pay by the hour of B, D2 and D4: see HOURLY PAY."
       },
       {
         "kind": "source",
@@ -124,7 +124,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY INCREMENTS (arts. 125 to 129, PDF pp. 75-78): one every 36 months, 12 at most, each at the amount of the day it matured: EUR 7.75 up to 31 December 2003 and 10.00 later for the profiles A, the two columns of arts. 126 and 127 for B and C, 10.00 for D. The service counts from the first day of art. 129 for the profile at the earliest, so a seniority stated from the hire is enough (SeniorityFact.since); what the payslip shows as matured is SeniorityFact.earned, and prevails. A porter A1 to A4 hired before 1980 states it: the eight increments that were the maximum up to 2003, the 40% of the service after the eighth (art. 125 c. 10) and the EUR 1.03 of before 1974 are not computed, and the run does not say so. The increments of a B5 below 8 hours a week take the 15% of art. 122 c. 2 (art. 126 c. 4)."
+        "text": "SENIORITY INCREMENTS (arts. 125 to 129, PDF pp. 75-78): one every 36 months, 12 at most, each at the amount of the day it matured: EUR 7.75 up to 31 December 2003 and 10.00 later for the profiles A, the two columns of arts. 126 and 127 for B and C, 10.00 for D. The service counts from the first day of art. 129 for the profile at the earliest, so a seniority stated from the hire is enough (SeniorityFact.since); what the payslip shows as matured is SeniorityFact.earned, and prevails. A porter A1 to A4 hired before 1980 had the eight increments that were the maximum up to 2003: the four later ones are at 10.00 (art. 125 c. 10), and those matured before 1974 at 1.03. Hired in 1975: 8 x 7.75 + 4 x 10.00 = 102.00. The increments of a B5 below 8 hours a week take the 15% of art. 122 c. 2 (art. 126 c. 4)."
       },
       {
         "kind": "info",
@@ -149,7 +149,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS: the rates of the terziario (CSC 7.06.01), less what the porters and the office staff do not pay: the levels are meta.insured_groups, the shares inps.insured_groups of the contribution file. An apprentice pays the rates of the law, whatever the group. CARRIED OVER FROM 2014: the IVS of the porters (A1 to A9 and D1), 32.30% and 8.84% of it the worker's, is that of INPS circ. 194/2014, allegato 1, Tabella 7.20; no later INPS table of the CSC was found. To be confirmed on an independent payroll or on a real F24 of a condominium with a porter. A first comparison takes a profile B, whose rates are those of the sector table of the year."
+        "text": "INPS: the rates of the terziario (CSC 7.06.01), less what the porters and the office staff do not pay: the levels are meta.insured_groups, the shares inps.insured_groups of the contribution file. An apprentice pays the rates of the law, whatever the group. CARRIED OVER FROM 2014: the IVS of the porters (A1 to A9 and D1), 32.30% and 8.84% of it the worker's, is that of INPS circ. 194/2014, allegato 1, Tabella 7.20; no later INPS table of the CSC was found. The 0.70 less is the ex GESCAL contribution, which the porters never owed: L. 335/1995 art. 3 c. 24 made it IVS only for who owed it, and INPS circ. 9/1996 names the porters among who does not. The table of an independent payroll program, PagheOpen 02.80.34, has the same 26.19 and 8.84. Reading not taken: the sector rates, 4.76 a month more for the worker and as much for the employer on an A3. An F24 of a condominium with a porter has not been seen."
       },
       {
         "kind": "info",
@@ -208,6 +208,25 @@
         "kind": "info",
         "capability": "base_salary",
         "text": "THIRD ELEMENT (art. 116, PDF p. 72): a third element of the provincial agreements still in payment is personal and stays, less EUR 5.16: the caller states it, already lowered, as an Employment.individual_elements entry that is not absorbable."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "HOURLY PAY (arts. 122 and 124, PDF pp. 74-75; tables B and D, pp. 10 and 12): the profiles B, D2 and D4 are paid by the hour, at the hourly values printed under the tables (B4 7,759 in 2026: 1,342.34 / 173 cut to the third decimal); the scatti and the other monthly elements at 1/173 without a cut, so that the 15% of a B5 below 8 hours a week can be a cent or two above the printed 8,405. The engine counts the hours to pay from the calendar: the week of the worker (Employment.weekly_hours, work_pattern, full_time_week_days, weekly_rest_day; five days when not stated) on the days of the month, less the holidays and the absences the run holds, with the notice hourly_pay_hours_counted, which does not block; PeriodFacts.ordinary_hours_worked takes its place, with the ferie and the paid permits in it and the holidays left out. Full time in 2026: a B4 has 1,241.44 in February (160 hours) and 1,365.58 in March (176), not 1,342.34. A holiday is a sixth of the hours of the week (art. 79 c. 3 b), on a free Saturday too: declared reading, 51.73 a B4 for 25 April 2026. The ferie, the marriage leave, the bereavement, the prenatal visits and the day of prevention stay in the hours. The time a sickness, an injury, a maternity or an unpaid absence takes leaves them, and the TFR keeps the pay of the first three (art. 2120 c. 3 c.c.). The allowances of the tasks on the building are \"indennità minime mensili\" (art. 118): whole in a whole month. The thirteenth is a month of 173 hours (art. 130). A holiday in an INAIL leave is still 1/26 of the month: 0.10 less than the sixth on a B4. A change of level or of hours inside the month is refused. PagheOpen 02.80.34, an independent payroll program, holds 1,342.48 for a B4 and 1,518.94 for a B1, 173 times the hourly value rounded to the cent (7.76 and 8.78): 0.18 more than here on a B4 in March; the printed tables decide."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "OUT OF THE PAYSLIP: who lived for at least six months with a porter who died, and leaves the lodging within four months, is owed EUR 1,600.00 gross by the employer, in equal parts (art. 142 c. 3, PDF p. 83); the Cassa refunds the employer in order with its contributions (art. 106 c. 8). It is not pay of the worker: no run posts it."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "RENEWAL TAX (L. 199/2025 art. 1 c. 7): the 5% is on the difference between the salario conglobato and the table of 24 January 2022, in force up to December 2025 (art. 147 c. 4, PDF p. 85). NOT UNDER IT, taxed as ordinary income: the allowance for the keys of the let flats (EUR 15.00 a flat), which the renewal created, and what it added to the one for the mail and the parcels (0.10 a unit), because the engine compares the minimums alone. For five flats and for 24 units the worker's net is lower by about EUR 13.50 and 0.43 a month: the caller sees them as ordinary pay."
+      },
+      {
+        "kind": "info",
+        "text": "DISCIPLINE (art. 144, PDF p. 84): the fine stops at four hours of the salario conglobato over the divisor of the profile, without the scatti, the reading that takes less from the worker; the employer owes it to the Croce Rossa Italiana, which is out of the run. A suspension is an unpaid absence; the five days at most are not checked."
       }
     ]
   },
@@ -253,6 +272,38 @@
       "amount_by_level": {
         "A1": {
           "periods": [
+            {
+              "valid_from": "1961-07-01",
+              "valid_until": "1974-01-01",
+              "value": "1.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "portieri-ipotesi-2025",
+                    "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                    "kind": "altro",
+                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                    "published_on": "2025-10-30",
+                    "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                  },
+                  "page": "75-76",
+                  "section": "Art. 125 cc. 2-3 - Scatti di anzianità",
+                  "quote": "Resta ferma la data del 1° luglio 1961, di cui all'accordo aggiuntivo 26 luglio 1963, per l'applicazione degli scatti ai lavoratori con profili professionali da A1) ad A4) [...] 3. [...] a) per gli scatti maturati a tutto il 31 dicembre 1973: € 1,03 (L. 2.000) cadauno;"
+                },
+                "transformation": "EUR 1.03 for each increment matured up to 31 December 1973; cc. 5-7 revalue to 7.75 only the later ones.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T02:14:20Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T02:14:20Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+                  "effective_from": "2025-11-01"
+                }
+              }
+            },
             {
               "valid_from": "1974-01-01",
               "valid_until": "2004-01-01",
@@ -321,6 +372,38 @@
         "A2": {
           "periods": [
             {
+              "valid_from": "1961-07-01",
+              "valid_until": "1974-01-01",
+              "value": "1.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "portieri-ipotesi-2025",
+                    "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                    "kind": "altro",
+                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                    "published_on": "2025-10-30",
+                    "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                  },
+                  "page": "75-76",
+                  "section": "Art. 125 cc. 2-3 - Scatti di anzianità",
+                  "quote": "Resta ferma la data del 1° luglio 1961, di cui all'accordo aggiuntivo 26 luglio 1963, per l'applicazione degli scatti ai lavoratori con profili professionali da A1) ad A4) [...] 3. [...] a) per gli scatti maturati a tutto il 31 dicembre 1973: € 1,03 (L. 2.000) cadauno;"
+                },
+                "transformation": "EUR 1.03 for each increment matured up to 31 December 1973; cc. 5-7 revalue to 7.75 only the later ones.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T02:14:20Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T02:14:20Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+                  "effective_from": "2025-11-01"
+                }
+              }
+            },
+            {
               "valid_from": "1974-01-01",
               "valid_until": "2004-01-01",
               "value": "7.75",
@@ -388,6 +471,38 @@
         "A3": {
           "periods": [
             {
+              "valid_from": "1961-07-01",
+              "valid_until": "1974-01-01",
+              "value": "1.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "portieri-ipotesi-2025",
+                    "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                    "kind": "altro",
+                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                    "published_on": "2025-10-30",
+                    "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                  },
+                  "page": "75-76",
+                  "section": "Art. 125 cc. 2-3 - Scatti di anzianità",
+                  "quote": "Resta ferma la data del 1° luglio 1961, di cui all'accordo aggiuntivo 26 luglio 1963, per l'applicazione degli scatti ai lavoratori con profili professionali da A1) ad A4) [...] 3. [...] a) per gli scatti maturati a tutto il 31 dicembre 1973: € 1,03 (L. 2.000) cadauno;"
+                },
+                "transformation": "EUR 1.03 for each increment matured up to 31 December 1973; cc. 5-7 revalue to 7.75 only the later ones.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T02:14:20Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T02:14:20Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+                  "effective_from": "2025-11-01"
+                }
+              }
+            },
+            {
               "valid_from": "1974-01-01",
               "valid_until": "2004-01-01",
               "value": "7.75",
@@ -454,6 +569,38 @@
         },
         "A4": {
           "periods": [
+            {
+              "valid_from": "1961-07-01",
+              "valid_until": "1974-01-01",
+              "value": "1.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "portieri-ipotesi-2025",
+                    "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                    "kind": "altro",
+                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                    "published_on": "2025-10-30",
+                    "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                  },
+                  "page": "75-76",
+                  "section": "Art. 125 cc. 2-3 - Scatti di anzianità",
+                  "quote": "Resta ferma la data del 1° luglio 1961, di cui all'accordo aggiuntivo 26 luglio 1963, per l'applicazione degli scatti ai lavoratori con profili professionali da A1) ad A4) [...] 3. [...] a) per gli scatti maturati a tutto il 31 dicembre 1973: € 1,03 (L. 2.000) cadauno;"
+                },
+                "transformation": "EUR 1.03 for each increment matured up to 31 December 1973; cc. 5-7 revalue to 7.75 only the later ones.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T02:14:20Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T02:14:20Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+                  "effective_from": "2025-11-01"
+                }
+              }
+            },
             {
               "valid_from": "1974-01-01",
               "valid_until": "2004-01-01",
@@ -1325,17 +1472,17 @@
           },
           "page": "75-78",
           "section": "Artt. 125-129 - Scatti di anzianità",
-          "quote": "1. Per l'anzianità di servizio maturata presso lo stesso datore di lavoro [...] avranno diritto a n. 8 scatti triennali di anzianità. Dal 1° gennaio 2004 il numero degli scatti triennali di anzianità maturabili è elevato a 12. [...] Art. 129 [...] 1. Le anzianità utili ai fini della decorrenza della maturazione degli scatti per i vari profili professionali dei lavoratori non possono essere antecedenti alle seguenti: a) portieri con profili professionali da A1) ad A4): 1.07.1961 b) portieri con profilo professionale A5): 1.01.1984 c) lavoratori con profilo professionale B5): 1.09.1991 d) lavoratori con profili professionali B2) e B4): 1.01.1984 e) lavoratori con profili professionali C3) e C4): 1.01.1995 f) lavoratori con profili professionali B1), B3), C1) e C2): 1.01.2000 g) lavoratori con profili professionali A6), A7), A8) e A9): 1.12.2003 h) lavoratori con profilo professionale D1): 1.12.2003 i) lavoratori con profili professionali D2) ex C.C.N.L. 21.4.2008 e D3): 1.04.2008 j) lavoratori con profili professionali D2 ex C.C.N.L. 12.11.2012 e D4): 1.01.2013"
+          "quote": "1. Per l'anzianità di servizio maturata presso lo stesso datore di lavoro [...] avranno diritto a n. 8 scatti triennali di anzianità. Dal 1° gennaio 2004 il numero degli scatti triennali di anzianità maturabili è elevato a 12. [...] 10. Ai lavoratori che al 31 dicembre 2003 abbiano già ultimato la maturazione della serie di 8 scatti, in vigore fino a tale data, verrà ricostruita l'anzianità utile per la maturazione del 9° scatto valutando al 40% l'anzianità decorsa dopo la maturazione dell'8° scatto, con arrotondamento matematico della frazione di mese. In ogni caso la decorrenza del 9° scatto non potrà essere antecedente il 1° gennaio 2004. [...] Art. 129 [...] 1. Le anzianità utili ai fini della decorrenza della maturazione degli scatti per i vari profili professionali dei lavoratori non possono essere antecedenti alle seguenti: a) portieri con profili professionali da A1) ad A4): 1.07.1961 b) portieri con profilo professionale A5): 1.01.1984 c) lavoratori con profilo professionale B5): 1.09.1991 d) lavoratori con profili professionali B2) e B4): 1.01.1984 e) lavoratori con profili professionali C3) e C4): 1.01.1995 f) lavoratori con profili professionali B1), B3), C1) e C2): 1.01.2000 g) lavoratori con profili professionali A6), A7), A8) e A9): 1.12.2003 h) lavoratori con profilo professionale D1): 1.12.2003 i) lavoratori con profili professionali D2) ex C.C.N.L. 21.4.2008 e D3): 1.04.2008 j) lavoratori con profili professionali D2 ex C.C.N.L. 12.11.2012 e D4): 1.01.2013"
         },
-        "transformation": "Twelve increments of three years, each at the amount of the day it matured, on the service from the day of art. 129 at the earliest. READING: a D2 counts from 1 April 2008, the older of its two dates. NOT COMPUTED: the increments matured before 1974 (EUR 1.03) and the ninth of who had eight by the end of 2003 (art. 125 c. 10): a porter hired before 1980 states SeniorityFact.earned.",
+        "transformation": "Twelve increments of three years, each at the amount of the day it matured, on the service from the day of art. 129 at the earliest. READING: a D2 counts from 1 April 2008, the older of its two dates. RAISED MAXIMUM: the increments past the eighth start on 1 January 2004 at the earliest and take EUR 10.00 (arts. 125 c. 1 and c. 10). Art. 125 c. 10 counts at 40% the months between the eighth increment and the end of 2003: that moves the ninth between January 2004 and January 2007 and the twelfth between 2013 and January 2016 at the latest, so who had eight by then has all twelve in every month of this file, and the dates are not computed.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T01:38:27Z",
+          "extraction_timestamp": "2026-12-26T02:14:20Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T01:38:27Z",
+          "verified_at": "2026-12-26T02:14:20Z",
           "verification_status": "verified",
-          "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-leave-and-absences",
+          "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
           "effective_from": "2025-11-01"
         }
       },
@@ -1401,6 +1548,10 @@
         "D2": "2008-04-01",
         "D3": "2008-04-01",
         "D4": "2013-01-01"
+      },
+      "raised_maximum": {
+        "previous_count": 8,
+        "raised_on": "2004-01-01"
       }
     },
     "accrual_rule": {
@@ -2741,6 +2892,157 @@
               "effective_from": "2025-11-01"
             }
           }
+        }
+      }
+    ],
+    "hourly_pay": {
+      "levels": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "D2",
+        "D4"
+      ],
+      "month": {
+        "holiday_week_days": 6,
+        "base_places": 3,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "10, 12, 74-75",
+            "section": "Artt. 122 cc. 1 e 3, 124 cc. 3-4 e note alle tabelle B e D",
+            "quote": "1. Ai lavoratori con profili professionali B), di cui all'art. 18, è dovuta una retribuzione oraria proporzionata alle ore di lavoro effettivo. [...] 3. Per il calcolo della retribuzione gli importi di cui sopra saranno riportati al valore orario, utilizzando il coefficiente 173, di cui all'art. 117, comma 3, e moltiplicati per le ore da retribuire. [...] 3. Ai lavoratori con profili professionali D2) e D4), di cui all'art. 18, è dovuta una retribuzione oraria proporzionata alle ore di lavoro effettivo. [...] I valori orari sono quelli indicati nella tabella sottostante."
+          },
+          "transformation": "The profiles B, D2 and D4 are paid by the hour. The salario conglobato takes the hourly values printed under tables B and D, which are the monthly amount over 173 cut to the third decimal (1342.34 / 173 = 7.7592, printed 7,759); the scatti and the other monthly elements, of which no hourly value is printed, the exact quotient. \"Le ore da retribuire\" are the hours of the week of the worker on the days of the month, the ferie and the paid permits included (art. 81 c. 3: \"una retribuzione corrispondente a quella che percepirebbe se prestasse servizio\"), less the holidays and the time without pay; the hours the caller states win.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T02:14:20Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T02:14:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+            "effective_from": "2025-11-01"
+          }
+        },
+        "holiday_provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "56",
+            "section": "Art. 79 c. 3 b - Festività",
+            "quote": "b) per i lavoratori retribuiti in misura oraria (profili professionali B), D2) e D4), dell'art. 18, verrà corrisposto un compenso pari ad 1/6 della normale retribuzione settimanale, rapportata all'orario medio effettuato."
+          },
+          "transformation": "A holiday pays a sixth of the hours of the week, 6.67 of 40, in place of the hours of its day. DECLARED READING: also a holiday on the free Saturday of a week of five days. The comma speaks of the \"riposo festivo\" and not of the day; L. 260/1949 art. 5 c. 1, which it repeats, owes a sixth of the week to who is paid by the hour for each holiday of the law. The other reading pays no Saturday: 51.73 less for 25 April 2026 on a B4. A holiday on the weekly rest or in a sickness is paid a sixth of the week too (c. 4: \"1/26 della retribuzione mensile ovvero 1/6 di quella settimanale\").",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T02:14:20Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T02:14:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+            "effective_from": "2025-11-01"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "portieri-ipotesi-2025",
+            "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+            "kind": "altro",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "published_on": "2025-10-30",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          "page": "10, 12, 74-75",
+          "section": "Artt. 122 cc. 1 e 3, 124 cc. 3-4 e note alle tabelle B e D",
+          "quote": "1. Ai lavoratori con profili professionali B), di cui all'art. 18, è dovuta una retribuzione oraria proporzionata alle ore di lavoro effettivo. [...] 3. Per il calcolo della retribuzione gli importi di cui sopra saranno riportati al valore orario, utilizzando il coefficiente 173, di cui all'art. 117, comma 3, e moltiplicati per le ore da retribuire. [...] 3. Ai lavoratori con profili professionali D2) e D4), di cui all'art. 18, è dovuta una retribuzione oraria proporzionata alle ore di lavoro effettivo. [...] I valori orari sono quelli indicati nella tabella sottostante."
+        },
+        "transformation": "The profiles B, D2 and D4 are paid by the hour. The salario conglobato takes the hourly values printed under tables B and D, which are the monthly amount over 173 cut to the third decimal (1342.34 / 173 = 7.7592, printed 7,759); the scatti and the other monthly elements, of which no hourly value is printed, the exact quotient. \"Le ore da retribuire\" are the hours of the week of the worker on the days of the month, the ferie and the paid permits included (art. 81 c. 3: \"una retribuzione corrispondente a quella che percepirebbe se prestasse servizio\"), less the holidays and the time without pay; the hours the caller states win.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T02:14:20Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T02:14:20Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+          "effective_from": "2025-11-01"
+        }
+      }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-10-30",
+        "tables_from": "2026-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+            "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          "page": "2",
+          "section": "Tabella A, Salario conglobato (art. 114); art. 147 cc. 2 and 3, PDF p. 85",
+          "quote": "Salario conglobato (art. 114) 1359,32 1386,50 1414,23"
+        },
+        "minimum_before": {
+          "A1": "1099.64",
+          "A2": "1099.64",
+          "A3": "1205.04",
+          "A4": "1205.04",
+          "A5": "1099.64",
+          "A6": "1152.27",
+          "A7": "1152.27",
+          "A8": "1206.96",
+          "A9": "1206.96",
+          "B1": "1346.69",
+          "B2": "1280.32",
+          "B3": "1278.12",
+          "B4": "1189.98",
+          "B5": "1120.99",
+          "C1": "1982.30",
+          "C2": "1817.83",
+          "C3": "1592.10",
+          "C4": "1340.93",
+          "C4_PRIMO_IMPIEGO": "1144.05",
+          "D1": "1276.47",
+          "D2": "1275.30",
+          "D3": "1275.30",
+          "D4": "1275.30"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "portieri-tabella-2022-cnel-147902",
+            "title": "CCNL per i dipendenti da proprietari di fabbricati, aggiornamento retribuzioni anno 2022, accordo 24 gennaio 2022 (CNEL 147902)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/147902",
+            "sha256": "c442be75dd67f56a5722888f439781bfd97a8a793ca87a7207774d0a102e5651"
+          },
+          "page": "2",
+          "section": "Tabella salario conglobato (dall'1.1.2022 al 31.12.2022), still paid up to 31 December 2025: the expired CCNL 'ha prodotto i suoi effetti' in the 'periodo di vacanza contrattuale' (art. 147 c. 4 of the renewal, PDF p. 85)",
+          "quote": "Portiere con profili professionali A3) e A4) 1.205,04"
         }
       }
     ]
@@ -7876,7 +8178,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "8edffb1bb1c1c459f836f37429105558e7124e66d079de43c7e79ac861c8eae9",
+    "source_hash": "df0c9113c525329e236ab777acc795bddac3a7fe40877577f44be7c082b35363",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11944,9 +12246,71 @@
           "effective_from": "2025-11-01"
         }
       }
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "B5",
+          "C4_PRIMO_IMPIEGO",
+          "B4",
+          "D4",
+          "D3",
+          "D2",
+          "D1",
+          "B3",
+          "B2",
+          "C4",
+          "B1",
+          "C3",
+          "C2",
+          "C1"
+        ],
+        "hours": "4",
+        "of_minimum": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+              "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "84",
+            "section": "Art. 144 c. 3 - Provvedimenti disciplinari",
+            "quote": "La multa non può eccedere l'ammontare di 4 ore di salario e deve essere versata dal datore di lavoro alla Croce Rossa Italiana."
+          },
+          "transformation": "Four hours of the salario conglobato (art. 114) over the divisor of the profile, without the scatti: 'salario' is the name of that element alone in arts. 119, 120, 122 and 124.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T03:30:00Z",
+            "effective_from": "2025-11-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T03:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-renewal-and-fine"
+          }
+        }
+      }
+    ]
   },
   "verification": {
+    "confidence": "verified",
+    "readiness": "production",
+    "verified_cases": 0,
+    "owner": "maintainer",
+    "review_due": "2027-01-31",
     "reviews": [
       {
         "id": "2026-11-05-ai-apprentice-seniority",
@@ -12499,7 +12863,165 @@
           "parameters.seniority_increments",
           "parameters.employer_funds"
         ]
+      },
+      {
+        "id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 79, 81, 84, 85, 87, 92, 117, 118, 122, 124, 125, 130 and 142 and Tables B and D of the ipotesi of 30 October 2025, on its OCR; pp. 10, 12, 74 and 75 read on the page images too.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "The profiles B, D2 and D4 are paid by the hour (arts. 122 and 124): they were paid a month of 173 hours whatever the month. A full-time B4 had 1,342.34 and is due 1,241.44 in February 2026, 1,365.58 in March and 1,406.97 in April.",
+          "A holiday of who is paid by the hour is 1/6 of the week and not 1/26 of the month (art. 79 cc. 3 b and 4): 52.79 and not 52.69 on a B4 with two increments.",
+          "The allowances of the tasks are minimum monthly amounts (art. 118): whole for a whole month, whatever its hours.",
+          "The porters hired before 1980 had twelve increments at the later amounts: the eight up to 2003 are at 7.75, or 1.03 when matured before 1974, and the four later ones at 10.00 (art. 125 cc. 1 to 3 and 10).",
+          "The EUR 1,600 of art. 142 c. 3 is due to who lived with the porter who died, not to the worker: out of the runs."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_pay",
+          "parameters.seniority_increments",
+          "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-portieri-fabbricati-confedilizia-renewal-and-fine",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The salary table in force before the renewal (agreement of 24 January 2022, p. 2, on its page image) for the 5% tax of L. 199/2025 art. 1 c. 7, arts. 99, 144 and 147 c. 4 of the ipotesi of 30 October 2025 on its OCR, and its text by OCR again for the pay clauses without a row of the survey.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/147902",
+            "sha256": "c442be75dd67f56a5722888f439781bfd97a8a793ca87a7207774d0a102e5651"
+          }
+        ],
+        "findings": [
+          "The file did not list its renewal, so the increase was taxed as ordinary income: with up to EUR 33,000 of employment income in 2025 it is taxed at 5%. An A3 with two increments and 30,000 had 1,256.30 net in April 2026 and has 1,290.24.",
+          "The fine of art. 144 c. 3 had no cap in the file: four hours of the salario, 27.88 for an A3.",
+          "The suspension of art. 144 and the indemnity of a new parent who resigns (art. 99) were computed but had no row in the inventory."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals",
+          "work_rules.fine_caps",
+          "work_rules.notice",
+          "work_rules.absence_rules"
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-portieri-fabbricati-confedilizia-whole-recheck",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The clauses that move money, in five blind packets (time and holidays, pay, absences and funds, end of the employment, and the table of 2022 with the INPS rates of circ. 194/2014), read on the page images alone, without our values and without being told there were any. Names, signatures, initials and stamps were cut away. The answers were compared with the file by claude-opus-5-6. Whether the INPS rates of 2014 still hold is not a question the pages answer: see the note INPS.",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/147902",
+            "sha256": "c442be75dd67f56a5722888f439781bfd97a8a793ca87a7207774d0a102e5651"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2014/12/Circolare_3410/Allegati/1456_Circolare-numero-194-del-30-12-2014_Allegato-n-1.pdf",
+            "sha256": "f89b56c2036cb85a4a4b8e8cc9df92aec7696f069543088f3f600e0b81722184"
+          }
+        ],
+        "findings": [
+          "Every amount that both could compute is the same, but for the points below.",
+          "Increments of a B1 hired in May 1985: it has 186.84 a month, counting from 1985; the file has 134.94, because art. 129 f) (p. 78, read again on the image) has the service of this profile start on 1 January 2000 at the earliest.",
+          "Increments of an A3 hired in January 1968: it has 102.00 a month, all the eight old ones at 7.75; the file has 95.28, with the one matured before 1974 at 1.03, as art. 125 cc. 3 a), 5, 6 and 7 say (\"scatti [...] maturati a far data dal 1° gennaio 1974\").",
+          "The table of 2022 and the INPS rates by group are the same as the file. It notes that the table alone does not say that its amounts went on after 2022: the file takes that from art. 147 c. 4 (\"periodo di vacanza contrattuale, durante il quale ha prodotto i suoi effetti il CCNL scaduto\").",
+          "Yard and garden above 300 and 100 square metres: it reads the excess alone (1.94 each); the file pays the whole area (7.76 and 3.88), the maintainer's reading in favour of the worker.",
+          "Sickness longer than 14 days: art. 106 c. 1 a) contradicts itself on the first days; it prefers, with low confidence, the payment of the file from the first day past 8 days.",
+          "Holiday on 19 March: it prefers 1/26 of the pay without the increments (52.28); the file counts them (53.05), as art. 117 puts them in the pay.",
+          "Doubled notice after the sale of the building: it reads the notice of the worker as doubled too, with low confidence; the file doubles that of the employer alone."
+        ],
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-11-05-ai-apprentice-seniority",
+          "2026-11-06-ai-portieri-art36",
+          "2026-11-09-ai-portieri-b5-short-schedule",
+          "2026-11-10-ai-c4-entry",
+          "2026-11-10-ai-a-profile-monthly",
+          "2026-11-10-ai-a-profile-hourly-divisor",
+          "2026-11-15-ai-portieri-fabbricati-confedilizia-comporto-window",
+          "2026-12-06-ai-portieri-fabbricati-confedilizia-closure",
+          "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-weekly-thresholds",
+          "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-rates",
+          "2026-12-16-ai-portieri-notice",
+          "2026-12-22-ai-portieri-fabbricati-confedilizia-daily-overtime",
+          "2026-12-22-ai-portieri-fabbricati-confedilizia-daily-hours-worked",
+          "2026-12-23-ai-portieri-fabbricati-confedilizia-month-without-pay",
+          "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+          "2026-12-25-ai-portieri-fabbricati-confedilizia-funds-and-tasks",
+          "2026-12-26-ai-portieri-fabbricati-confedilizia-leave-and-absences",
+          "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+          "2026-12-26-ai-portieri-fabbricati-confedilizia-renewal-and-fine"
+        ],
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "levels",
+          "levels.A1-A9.base_salary",
+          "levels.A2.fixed_allowances",
+          "levels.A4.fixed_allowances",
+          "levels.A7.fixed_allowances",
+          "levels.A9.fixed_allowances",
+          "levels.C1",
+          "levels.C2",
+          "levels.C4_PRIMO_IMPIEGO.base_salary",
+          "levels.C4_PRIMO_IMPIEGO.transition_service_months",
+          "levels.hourly_base_method",
+          "levels.hourly_base_provenance",
+          "levels.hourly_divisor",
+          "levels[*].fixed_allowances ALLOGGIO_PROVA",
+          "levels[*].fixed_allowances ALLOGGIO_SOSTITUTO_VANO",
+          "levels[*].fixed_allowances RISCALDAMENTO_SOSTITUTIVA",
+          "levels[B5].fixed_allowances[B5_ORARIO_RIDOTTO]",
+          "meta.insured_groups",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.hourly_pay",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "parameters.seniority_increments.amount_by_level",
+          "parameters.task_allowances",
+          "parameters.una_tantum",
+          "work_rules.absence_rules",
+          "work_rules.capability_basis.travel_allowance",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_level",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_level",
+          "work_rules.sunday_holidays",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands.levels",
+          "work_rules.time_supplements.overtime_bands[OT_DIURNO_DALLA_10]",
+          "work_rules.time_supplements.supplement_bands"
+        ]
       }
-    ]
+    ],
+    "generated_cases": 1
   }
 }

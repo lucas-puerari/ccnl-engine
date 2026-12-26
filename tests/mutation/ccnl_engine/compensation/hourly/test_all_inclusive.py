@@ -152,13 +152,15 @@ def test_the_tfr_leaves_out_the_base_of_a_rate_alone() -> None:
     """The base joins the excluded pay only on a selected hourly rate."""
     chain = MonthlyPayChain(base=Decimal("74.25"), seniority=Decimal(0), allowances=())
     proration = RunProration(span=None)
-    assert inclusive_tfr_excluded(chain, proration) == 0
+    assert inclusive_tfr_excluded(chain, proration, chain) == 0
     by_hours = HourlyBasis(Decimal(5), Decimal(172))
-    assert inclusive_tfr_excluded(chain, replace(proration, hourly=by_hours)) == 0
-    by_rate = replace(by_hours, rate=Decimal("14.85"))
-    assert inclusive_tfr_excluded(chain, replace(proration, hourly=by_rate)) == Decimal(
-        "74.25"
+    assert (
+        inclusive_tfr_excluded(chain, replace(proration, hourly=by_hours), chain) == 0
     )
+    by_rate = replace(by_hours, rate=Decimal("14.85"))
+    assert inclusive_tfr_excluded(
+        chain, replace(proration, hourly=by_rate), chain
+    ) == Decimal("74.25")
 
 
 def test_an_element_beside_the_rate_keeps_its_tfr() -> None:
@@ -173,7 +175,7 @@ def test_an_element_beside_the_rate_keeps_its_tfr() -> None:
     by_rate = replace(by_hours, rate=Decimal(14))
 
     found = [
-        inclusive_tfr_excluded(chain, RunProration(span=None, hourly=basis))
+        inclusive_tfr_excluded(chain, RunProration(span=None, hourly=basis), chain)
         for basis in (None, by_hours, by_rate)
     ]
     assert found == [Decimal(7), Decimal(7), Decimal(77)]

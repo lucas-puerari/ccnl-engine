@@ -183,7 +183,7 @@ def test_a_month_without_an_employment_period_is_the_calendar_month(
         ),
         (
             "edilizia-ance",
-            "a worker paid by the hour states them as at_levels hours",
+            "a worker paid by the hour has no monthly pay to split",
         ),
     ],
 )
@@ -216,6 +216,40 @@ def test_the_rejection_names_the_promotion(ccnl: str, reason: str) -> None:
         "SeniorityFact.promotion",
         "employment_change",
     )
+
+
+@pytest.mark.parametrize(
+    ("level", "before", "refused"),
+    [("B4", "B2", True), ("D3", "B4", True), ("D3", "D1", False)],
+)
+def test_a_level_paid_by_the_hour_on_either_side(
+    level: str, before: str, *, refused: bool
+) -> None:
+    """Portieri: B4 is paid by the hour, D1 and D3 by the month."""
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            month_segments=(),
+            seniority=SeniorityFact(
+                0,
+                date(2026, 1, 1),
+                SenioritySource.PAYSLIP,
+                promotion=SeniorityPromotion(date(2026, 3, 16), before),
+            ),
+            period_id=PeriodId(year=2026, month=3),
+            employment_period=None,
+            weekly_rest_day=Weekday.SUNDAY,
+            level_code=level,
+            roles=None,
+            category=None,
+        ),
+    )
+    ccnl = load_ccnl("portieri-fabbricati-confedilizia")
+    if not refused:
+        assert month_change(request, ccnl, RunKind.REGULAR) is not None
+        return
+    with pytest.raises(InvalidInputError, match="has no monthly pay to split"):
+        month_change(request, ccnl, RunKind.REGULAR)
 
 
 def _loaded(ccnl_id: str) -> CCNL:

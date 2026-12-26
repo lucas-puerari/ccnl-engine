@@ -37,7 +37,7 @@ from ccnl_engine.compensation.sunday_holiday.posting import (
 from ccnl_engine.compensation.sunday_holiday.rules import (
     STATUTORY,
     clause_of,
-    divisor,
+    day_divisor,
     hours_divisor,
     monthly_pay,
     sundays,
@@ -256,7 +256,6 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
     """
     if no_quota(ctx):
         return SundayHoliday()
-    rules = ctx.contract.ccnl.work_rules
     clause = clause_of(ctx)
     further = further_days(ctx, clause)
     owed = owed_days(clause, sundays(ctx), ctx.request.events) + further
@@ -272,7 +271,7 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
     of_ccnl = clause_days(ctx, clause, () if clause is None else clause.ccnl_days)
     days += [d for d in of_ccnl if d not in days]
     half = clause_days(ctx, clause, () if clause is None else clause.half_days)
-    by = divisor(rules, clause)
+    by = day_divisor(ctx, clause)
     ex = _ex_november_fourth(ctx, clause).plus(_permits(ctx, permits))
     ex = ex.plus(_once_more(ctx, clause, [d for d in further if d in kept], by))
     if clause is not None and (clause.hours or clause.week_hours_divisor):
