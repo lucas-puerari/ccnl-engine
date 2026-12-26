@@ -98,6 +98,7 @@ class OvertimeBand(BaseModel):
     individual elements count in the premium of an ``hour_only`` CCNL too (Commercio
     art. 96 and FIMAA art. 8). ``exception``: a case the clause leaves out and no
     event states (notice). ``tfr``: its pay in the TFR base, over ``SupplementTfrRule``.
+    ``sunday_rate``: the rate of a date that is a Sunday (Chimica art. 3 D 17).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -106,6 +107,7 @@ class OvertimeBand(BaseModel):
     description: str
     kind: TimeSupplementKind
     rate: TimeSeries
+    sunday_rate: Decimal | None = Field(default=None, ge=0, le=2)
     hour_threshold_per_day: int | None = None
     daily_count: DailyCount = DailyCount.OVERTIME
     hour_threshold_per_week: Decimal | None = None
@@ -204,9 +206,7 @@ class TimeSupplements(BaseModel):
     overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     long_week_overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     role_overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
-    overtime_bank_share: Decimal | None = Field(
-        default=None, ge=Decimal(0), le=Decimal(1)
-    )
+    overtime_bank_share: Decimal | None = Field(default=None, ge=0, le=1)
     overtime_bank_provenance: RuleProvenance | None = None
     overtime_bank_seasonal_only: bool = False
     rest_extension_26ths: RuleProvenance | None = None

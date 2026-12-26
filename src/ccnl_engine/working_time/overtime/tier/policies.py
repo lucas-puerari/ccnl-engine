@@ -28,14 +28,12 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.working_time.event_kinds import OvertimeKind
 from ccnl_engine.working_time.models import WorkKind
+from ccnl_engine.working_time.overtime.band.rules import rate_on
 from ccnl_engine.working_time.overtime.day.rules import DailyCount, shift_known
 from ccnl_engine.working_time.overtime.week.rules import earlier_hours_unknown
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from ccnl_engine.event.facade import OvertimeEvent
-    from ccnl_engine.working_time.models import OvertimeBand
     from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
     from ccnl_engine.working_time.overtime.policies import OvertimeRate
     from ccnl_engine.working_time.overtime.tier.rules import Slice
@@ -93,11 +91,6 @@ def _whole(event: OvertimeEvent, rate: OvertimeRate) -> tuple[Slice, ...]:
     return ((band, rate.supplement, event.hours),)
 
 
-def _rate_on(band: OvertimeBand, event: OvertimeEvent) -> Decimal | None:
-    period = band.rate.period_at(event.event_date)
-    return None if period is None else period.value
-
-
 def _week_notice(
     event: OvertimeEvent, rate: OvertimeRate, bands: CCNLOvertimeBands
 ) -> tuple[CalculationIssue, ...]:
@@ -118,7 +111,7 @@ def _week_notice(
                 event.kind is OvertimeKind.SUPPLEMENTARY
                 or band.weekly_count is DailyCount.OVERTIME
             )
-            and _rate_on(band, event) is not None
+            and rate_on(band, event.event_date) is not None
         ),
         None,
     )
@@ -175,7 +168,7 @@ def _night_shift_notice(
         for band in bands.bands
         if band.after_night_shift is not None
         and kind in band.applies_to_kinds
-        and (supplement := _rate_on(band, event)) is not None
+        and (supplement := rate_on(band, event.event_date)) is not None
     )
 
 
@@ -196,11 +189,11 @@ def _shift_status_notice(
         or band.shift_workers is not False
     ):
         return ()
-    same = {None, _rate_on(band, event)}
+    same = {None, rate_on(band, event.event_date)}
     if all(
         not other.shift_workers
         or set(band.applies_to_kinds).isdisjoint(other.applies_to_kinds)
-        or _rate_on(other, event) in same
+        or rate_on(other, event.event_date) in same
         for other in bands.bands
     ):
         return ()
