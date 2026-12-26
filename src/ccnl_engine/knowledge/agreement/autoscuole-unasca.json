@@ -1803,7 +1803,7 @@
         "date": "2026-12-26",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: autoscuole-recheck and its rounds 2 to 8 (17 packets, 100 questions; questions first); autoscuole pages a to d (4 packets, 37 questions; blind). Blind: the pages and the questions, without our values. Questions first: the answers were written before the values of the file were opened. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: autoscuole-recheck and its rounds 2 to 8 (17 packets, 100 questions; questions first); autoscuole pages a to d (4 packets, 37 questions; blind). Blind: the pages and the questions, without our values. Questions first: the answers were written before the values of the file were opened. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries. Added at 11:29: a blind reading of the rates of the FSBA.",
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
@@ -1941,7 +1941,8 @@
           "work_rules.study_permits, not settled: 30 hours a year (art. 21 c. 2), and art. 42 c. 14 applies the clauses in proportion to a part-timer 'compatibilmente con le particolari caratteristiche del rapporto'. The file reduces them; whole, a half-time worker of level 4 has 15 hours more a year, 145.84 at the pay of November 2026. OPEN.",
           "The second model contradicts these notes; read again on the page, the file is right: note 0: the note declares a limit of the program; the clause is not denied.",
           "Words corrected on 26 December 2026, no value changed: note 7: note wrong: the total of the verbale for Q (2,040.34) leaves the 25.82 out; the pay is right.",
-          "Notes with a part that no page given to the second model confirms, not listed: 1 (Salary model), 2 (Verbale di rettifica 14/03/2023), 3 (hourly_divisor), 7 (EDR), 13 (TERMINATION NOTICE)."
+          "Notes with a part that no page given to the second model confirms, not listed: 1 (Salary model), 2 (Verbale di rettifica 14/03/2023), 3 (hourly_divisor), 7 (EDR), 13 (TERMINATION NOTICE).",
+          "parameters.solidarity_funds: 0.60% up to 15 workers and 1.00% above, a quarter of the worker, read blind: the same as the file. A firm above 15 that asks for the ACIGS also pays 4% on the pay lost (halved from 2025 in some cases), all its own: the file does not have it."
         ]
       }
     ],
@@ -5021,7 +5022,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "0178ad9d3b4bd4ad5a2825f50ee27934762c6b6f582acd2289526b0ae3151fcc",
+    "source_hash": "0d533e9f3cc2c4c5266d03dd5bbe3551a58fc86a7573581df25e8249db074810",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

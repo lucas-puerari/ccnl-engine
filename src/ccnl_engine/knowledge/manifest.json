@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.13",
-      "source_hash": "0178ad9d3b4bd4ad5a2825f50ee27934762c6b6f582acd2289526b0ae3151fcc",
+      "source_hash": "0d533e9f3cc2c4c5266d03dd5bbe3551a58fc86a7573581df25e8249db074810",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -1190,7 +1190,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/industria-turistica-federturismo",
       "ruleset_version": "2026.2",
-      "source_hash": "558e7918267aef94a85dcf17b1ce075b28e214cfa04357026b52d198bc5c64c8",
+      "source_hash": "254dc41b32208e4d4a951c795d8d1d3ef52d152682188c7fcb72414e3124b27e",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/industria-turistica-federturismo.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "181e84bb768bbc2085d8bbfd190dc2c46a5fb8f472a32fe28d6f4b2d88d64326",
+      "source_hash": "9c07194817a7038d5095d8d6043220a21dfb152dea3f8b9190fa89d94225b930",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"

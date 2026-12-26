@@ -5911,7 +5911,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "181e84bb768bbc2085d8bbfd190dc2c46a5fb8f472a32fe28d6f4b2d88d64326",
+    "source_hash": "9c07194817a7038d5095d8d6043220a21dfb152dea3f8b9190fa89d94225b930",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12667,7 +12667,7 @@
         "date": "2026-12-26",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: confesercenti parts 1 to 5 (5 packets, 59 questions; blind); confesercenti-recheck (8 packets, 48 questions; blind); confesercenti with dmo (overtime, sickness) (3 packets, 10 questions; blind); sickness of the tourism firms (5 packets, 32 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: confesercenti parts 1 to 5 (5 packets, 59 questions; blind); confesercenti-recheck, 23 December (8 packets, 48 questions; the pages first and the clauses written down, then our values in view, to compare); confesercenti with dmo (overtime, sickness) (3 packets, 10 questions; blind); sickness of the tourism firms (5 packets, 32 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries. Added at 11:29: a blind reading on the parental leave by the hour.",
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
@@ -12720,6 +12720,7 @@
           "work_rules.absence_rules",
           "work_rules.absence_rules.hours",
           "work_rules.apprentice_sickness_rules",
+          "work_rules.capability_basis",
           "work_rules.commission_guarantee",
           "work_rules.commission_pay",
           "work_rules.fine_caps",
@@ -12740,6 +12741,7 @@
           "work_rules.live_in_board",
           "work_rules.notice",
           "work_rules.notice.provenance.note",
+          "work_rules.parental_hourly",
           "work_rules.sickness_rules",
           "work_rules.sickness_rules.holiday",
           "work_rules.sickness_rules.provenance.transformation",
@@ -12836,7 +12838,8 @@
           "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
           "Note 21: the 60% of a hospital stay on top of the INPS indemnity is a reading; the words do not say whether 60% is the whole. OPEN: 50 points of the gross daily pay on days 4 to 20.",
           "meta.sources[1].title: the page has the base salaries under the date of 1 August 2017 and gives new totals alone from 1 January 2020; January 2020 as their first day is a choice of the file.",
-          "'parameters' and 'work_rules' are listed whole: the packets of 24 December gave the reader every encoded clause, part by part. One value was not among them, work_rules.parental_hourly: the reader had art. 202 and reports no rule by the hour in it; the half day of the law that the file takes was not given to it for this contract. Not settled."
+          "'parameters' and 'work_rules' are listed whole: on 23 December the reader compared every encoded clause with its page, part by part, and later packets read the rest.",
+          "work_rules.parental_hourly: art. 202 has no rule by the hour, and INPS circular 152/2015 gives then half of the average day, the same as the file. That circular calls the rule experimental for 2015 alone; that it is in force today is on none of the pages read."
         ]
       }
     ]
