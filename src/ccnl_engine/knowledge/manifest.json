@@ -1751,7 +1751,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/portieri-fabbricati-confedilizia",
       "ruleset_version": "2026.2",
-      "source_hash": "111bffa778a82639c2ac68cf67b8d245eda146960b960a7f21828a0b9424e064",
+      "source_hash": "f07501081155c53798be4e527ee49f354047c0881a2e436b8cdd31d4e3a6575d",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/portieri-fabbricati-confedilizia.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "5377c899a62ae3555a2bc55a6959e7e09b00d278a29afc374e622fe7c59de0fc",
+      "source_hash": "9eaf7f3f44355cc97cacf4fc6f2427a774766e06ecf98b90366e857d2d907e24",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
