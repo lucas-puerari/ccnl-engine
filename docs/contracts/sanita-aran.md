@@ -36,9 +36,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, sickness |
+| **Limits of this contract** | base_salary |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-27 |
-| **Last review** | 2026-12-25 |
+| **Last review** | 2026-12-26 |
 | **Latest salary tranche** | 2024-01-01 |
 
 ## Review history
@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-24 | claude-opus-5-6 (ai) | The pay an unpaid absence divides, apart from that of a strike: CCNL 27.10.2025 arts. 57 and 59. | corrected | An unpaid day took off the tabellare alone, the base art. 57 names for the strike: a nurse lost 79.87 in place of 88.39 a day. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL Comparto Sanità 2019-2021, 2 novembre 2022, Art. 50 cc. 2 and 4 (permessi giornalieri retribuiti); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025. | corrected | Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading. |
 | 2026-12-25 | claude-opus-5-6 (ai) | Whether the hours of an unpaid absence on one date stop at the day, and the hours of a strike: the articles on the hour, the day and the strike shorter than the day. | corrected | The hours of one date had no limit: 7 hours and 12 minutes took off 106.07 where the day is 88.39. They stop at the day, our reading.<br>The strike shorter than the day keeps the price of each hour, as its clause says. |
+| 2026-12-26 | claude-opus-5-6 (ai) | The pay and the counts of the days of life-saving therapies (art. 41), read in the signed text. | corrected | The days were counted as ordinary sickness: past the ninth month a nurse had 229.82 a month less, past the twelfth 1,149.10 less, and the run was blocked. They are now out of the counts and paid in full. |
 
 ## Salary table
 
@@ -102,13 +103,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `base_salary` applies; from 2025-01-01.
 
     **Remediation:** Model the 2025-2027 increases once the ipotesi is certified and signed.
-
-!!! warning "sanita-aran/life_saving_therapy_counted · sickness · impact yes · open"
-    LIFE-SAVING THERAPY. The days of the therapies, of the hospital stays and of their side effects are out of the comporto and have the whole pay (CCNL 27.10.2025 art. 41 cc. 1 and 3, PDF pp. 61-62). The run counts them as sickness: past the ninth month a nurse has 229.82 a month less, past the twelfth 1,149.10 less. In the first nine months, when every day is paid in full, the pay is right.
-
-    **Applies when:** `sickness` applies; the run takes the engine code path.
-
-    **Remediation:** Pay in full the days stated as treatment days, and leave them out of the count.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).

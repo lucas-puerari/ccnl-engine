@@ -29,7 +29,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.sickness.cumulation import events
 from ccnl_engine.sickness.cumulation import limits as lim
-from ccnl_engine.sickness.cumulation.exclusions import excluded_days
+from ccnl_engine.sickness.cumulation.exclusions import excluded_days, therapy_in_full
 from ccnl_engine.sickness.history import relapse_chain
 from ccnl_engine.sickness.window.rules import months_after, window_start
 
@@ -158,7 +158,7 @@ def therapy_left_out(cumulation: SicknessCumulation, days: int, limit: int) -> i
 def therapy_day(
     treatment: CumulativeTreatment, day: date, ccnl_day: CcnlDay
 ) -> CcnlDay:
-    """Return ``ccnl_day``, unpaid past the pay that only the stays prolong.
+    """Return ``ccnl_day``, in full or unpaid by the clause on the therapies.
 
     The pay runs for the comporto's days of the treatment chain, plus the
     hospital days of the chain the comporto leaves out: the days the therapy
@@ -168,9 +168,18 @@ def therapy_day(
     Returns:
         ``ccnl_day`` at no rate when the CCNL leaves those days unpaid
         (``therapy_unpaid``) and ``day`` is within the comporto but past
-        that pay; ``ccnl_day`` otherwise.
+        that pay; a day in full, within the comporto, for a therapy day the
+        CCNL pays so; ``ccnl_day`` otherwise.
     """
     cumulation = treatment.cumulation
+    if therapy_in_full(cumulation.excluded_from_counts, treatment.episode, day):
+        return replace(
+            ccnl_day,
+            beyond_comporto=False,
+            rate=Decimal(1),
+            carenza_rate=Decimal(1),
+            uncovered_only=False,
+        )
     if not cumulation.therapy_unpaid or ccnl_day.beyond_comporto:
         return ccnl_day
     stays = events.hospital_left_out(
