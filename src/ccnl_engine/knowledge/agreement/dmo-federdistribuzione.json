@@ -1166,7 +1166,26 @@
           "page": "98",
           "section": "Allegato 11, table 'Paga Base Dal 01/04/2024', row IV; 'accordo di rinnovo del 23 aprile 2024' (p. 59)",
           "quote": "PAGA BASE DAL 01/04/2024 [...] IV € 1192,46 - € 524,22 € 1716,68"
-        }
+        },
+        "allowances": [
+          {
+            "code": "IND_CASSA",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "59",
+              "section": "Art. 202 - Indennità di cassa e maneggio denaro",
+              "quote": "compete un'indennità di cassa e di maneggio di denaro nella misura del 5% (cinque per cento) della paga base nazionale conglobata di cui all'art. 195 del presente contratto"
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months, the 13th and the 14th. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level IV from November 2026 8.50 a month would not be taxed at 5%."
+          }
+        ]
       }
     ],
     "fourteenth_prior_extra_offset": {
@@ -5319,7 +5338,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "0ee7ff21f40d610a7354d4ce8789db1ca772e7b79b0b907929a6f0dc8c9559ce",
+    "source_hash": "a700e8df6f498895e288d2e350dec6b83291ba49d9acad3af54a7aca659d9626",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7042,7 +7061,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-dmo-federdistribuzione-sickness-year"
         },
-        "note": "DECLARED READING of 'anno solare' in art. 169 (PDF p. 51, printed p. 99), which the text does not define: the 365 days that end on the sick day, not the year from 1 January to 31 December. Cass. 20 February 2023 n. 5288, point 29, takes 'l'anno solare (trecentosessantacinque giorni)' from any absence for illness, on the same words of the CCNL of Confcommercio. With the calendar year an illness from 1 September 2025 would be topped up until 29 June 2026; here until 27 February."
+        "note": "DECLARED READING of 'anno solare' in art. 169 (PDF p. 51, printed p. 99), which the text does not define: the 365 days that end on the sick day, not the year from 1 January to 31 December. Cass. 20 February 2023 n. 5288, point 29, takes 'l'anno solare (trecentosessantacinque giorni)' from any absence for illness, on the same words of the CCNL of Confcommercio. With the calendar year an illness from 1 September 2025 would be topped up until 29 June 2026; here until 27 February. READING, vertical part time by the week (Employment.work_pattern): of the waiting days the CCNL does not pay whole only those agreed as days of work are taken off, at the quota of the CCNL, since a day without work due has no pay to lose. Three days a week, Monday to Wednesday, 24 hours of 40, level V, third illness of the year, from Thursday to Sunday: nothing off, against a loss of 39.98 on the days of the calendar; an apprentice in the first illness, 39.74. From the fourth day the indemnity stands on every day INPS counts, worked or not (circular INPS 182 of 4 August 1997, par. 1: a week with 'giornate di totale inattivita'' is 'equiparabile [...] al part time orizzontale'). OPEN: circular INPS 41 of 13 March 2006, par. 6-2, on the part time 'verticale e misto', pays 'in misura ridotta' an illness that starts in a pause; it does not name the week, nor the circular of 1997. Taken, the first: an illness that starts on a day off of the week has the whole rate; other reading, the lower rate of who is out of work."
       },
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
@@ -7694,7 +7713,8 @@
             "verification_status": "verified",
             "review_id": "2026-11-08-gpt-dmo-federdistribuzione-injury-top-up"
           },
-          "transformation": "Art. 172 c. 2: 60% for the three carenza days, 90% from the 5th to the 20th day and 100% from the 21st, of the net daily pay, counting the injury day as the first: bands from day 4 and day 20 after the injury. C. 5: 'Per gli apprendisti le misure previste dai punti 2) e 3) del precedente comma sono fissate rispettivamente nell’80% e nel 90%': apprentice_bands at the same offsets; the carenza stays at 60%. C. 3: 'Per il periodo successivo al 180° giorno resta esclusa la maturazione della retribuzione e di tutti gli istituti contrattuali e di Legge': the top-up ends after the 180th day of the injury, the injury day the first, so a last band from day 180 at 0 for workers and apprentices; the INAIL indemnity goes on. From the 181st day the injury accrues no rateo of the 13th and 14th (extra_months_until 180), contractual institutes; the statutory ones still accrue: the four weeks of ferie (art. 10 D.Lgs. 66/2003) and the TFR (art. 2120 c. 3 c.c.). Not modelled: the ferie of the CCNL beyond four weeks, which the clause also excludes, and the seniority, which counts when the employment goes on (c. 4). C. 6: an injury INAIL denies has no top-up and is not a WorkInjuryEvent."
+          "transformation": "Art. 172 c. 2: 60% for the three carenza days, 90% from the 5th to the 20th day and 100% from the 21st, of the net daily pay, counting the injury day as the first: bands from day 4 and day 20 after the injury. C. 5: 'Per gli apprendisti le misure previste dai punti 2) e 3) del precedente comma sono fissate rispettivamente nell’80% e nel 90%': apprentice_bands at the same offsets; the carenza stays at 60%. C. 3: 'Per il periodo successivo al 180° giorno resta esclusa la maturazione della retribuzione e di tutti gli istituti contrattuali e di Legge': the top-up ends after the 180th day of the injury, the injury day the first, so a last band from day 180 at 0 for workers and apprentices; the INAIL indemnity goes on. From the 181st day the injury accrues no rateo of the 13th and 14th (extra_months_until 180), contractual institutes; the statutory ones still accrue: the four weeks of ferie (art. 10 D.Lgs. 66/2003) and the TFR (art. 2120 c. 3 c.c.). Not modelled: the ferie of the CCNL beyond four weeks, which the clause also excludes, and the seniority, which counts when the employment goes on (c. 4). C. 6: an injury INAIL denies has no top-up and is not a WorkInjuryEvent.",
+          "note": "READING, vertical part time by the week (Employment.work_pattern): of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. Level V, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 47.04 lost with no day of work missed; the 60% on top of the whole month, 70.55 more. A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL."
         },
         "net_basis": true,
         "integration_bands": [
@@ -9392,8 +9412,11 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "verified_cases": 0,
+    "owner": "maintainer",
+    "review_due": "2027-04-01",
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-09-18-human",
@@ -10791,9 +10814,66 @@
           "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.",
           "OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say."
         ]
+      },
+      {
+        "id": "2026-12-26-ai-dmo-federdistribuzione-production",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses where the agreement differs from Commercio Confcommercio with no difference in the text, read on the page images before the agreement goes to production.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals",
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "The cash allowance is 5% of the paga base (art. 202, p. 59), so the renewal raises it with the minimo: its share joins the increment taxed at 5% (Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5). Level IV, cashier, prior-year income of 25,000 EUR: net of January 2026 from 1,604.35 to 1,606.29, of November from 1,726.36 to 1,728.77, of the thirteenth from 1,337.89 to 1,339.42.",
+          "Declared, with no change of the pay: in a vertical part time by the week a waiting day of sickness or injury without work due is neither taken off nor paid."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-dmo-federdistribuzione-production-recheck",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the clauses changed since the last recheck (cash allowance and increases, hours and days of absence, holidays in a sickness or an injury, sickness, injury, TFR base), on the page images alone, initials cut away. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-12-24-ai-dmo-federdistribuzione-absence-hour",
+          "2026-12-26-ai-dmo-federdistribuzione-production"
+        ],
+        "checked": [
+          "parameters.renewals",
+          "levels[*].fixed_allowances[IND_CASSA]",
+          "work_rules.absence_rules.hours",
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "MATCH: the cash allowance, 5% of the paga base alone, without contingenza, third element and increments; 1.75 more at level IV with each increase of 35.00, 8.50 from before 1 April 2024 to 1 November 2026; no exclusion from the thirteenth and the fourteenth is printed. High confidence.",
+          "MATCH: an hour late is 1/168 of the month, a day of absence 1/26: 10.24 and 66.15 on 1,720.00. That three or eight hours of absence follow the hour is our reading (medium), and that they stop at the price of the day too: no clause caps them, eight hours are 81.90 or 66.15. Both are declared in the file.",
+          "MATCH: a holiday in a sickness or in an injury reaches 100% of the retribuzione di fatto, the same words for the two causes and no 'netta', which the integration of the injury has instead. High confidence.",
+          "MATCH: sickness at 100%, 66% and 50% by the event for the first three days, 75% to the 20th, 100% from the 21st, of the net daily pay, the apprentices left out. High confidence. NOT STATED for the reader: the waiting days with no work due of a vertical part-timer. It leaves open 66% of a day for each, which it calls the reading for the worker; nothing for a day with no work due; a share by the schedule. The file keeps the monthly pay whole and pays nothing more: at the 66% on top a third illness of a level V, Thursday to Sunday, would have three days more.",
+          "MATCH: injury at 60%, 90% from the 5th to the 20th day, 100% from the 21st, 80% and 90% for the apprentices, nothing matured after the 180th. OPEN for the reader: the 60% of the apprentices in the first three days, which the file pays (art. 73 D.P.R. 1124/1965 owes it to every worker), and which of the three days count for who works some days of the week, declared in the file.",
+          "MATCH: the sums out of the TFR base, and the pay of the normal work in place of the indemnities of INPS and INAIL. OPEN for the reader (medium): that the commissions of the days away are in it; the file takes them in, the reading for the worker, since they are part of the pay the worker 'avrebbe avuto diritto' to.",
+          "The payslip of March 2026 at level III was computed by another payroll program on its Commercio Confcommercio table, equal to this agreement at that level and date: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet."
+        ]
       }
-    ],
-    "owner": "maintainer",
-    "review_due": "2027-04-01"
+    ]
   }
 }

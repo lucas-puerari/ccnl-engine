@@ -629,7 +629,10 @@
       "calculation": "cash_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_cash_allowance_of_art_222"
+        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_cash_allowance_of_art_222",
+        "tests/knowledge/ccnl_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[confesercenti-january]",
+        "tests/knowledge/ccnl_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[confesercenti-november]",
+        "tests/knowledge/ccnl_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[confesercenti-thirteenth]"
       ],
       "remediation": "Recheck the linked tests against art. 222 when the text changes."
     },
@@ -1601,6 +1604,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[night-sunday]",
         "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[night]"
       ],
       "remediation": "Recheck the linked tests against art. 152 when the text changes."
@@ -2167,7 +2172,12 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_sickness_of_art_55[home]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_waiting_days_stop_after_six_illnesses"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_waiting_days_stop_after_six_illnesses",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-whole-week]"
       ],
       "remediation": "Recheck the linked tests against art. 55 when the text changes."
     },
@@ -2298,7 +2308,12 @@
         "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[intg-109.91]",
         "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_top_up_grows_from_day_21",
         "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_illness_inps_denies[easter-monday]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_illness_inps_denies[march]"
+        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_illness_inps_denies[march]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-whole-week]"
       ],
       "remediation": "Recheck the linked tests against art. 191 when the text changes."
     },
@@ -4468,7 +4483,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_the_carenza_of_an_injury",
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_the_top_up_of_an_injury"
+        "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_the_top_up_of_an_injury",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[terziario-confesercenti-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[terziario-confesercenti-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[terziario-confesercenti-wednesday]"
       ],
       "remediation": "Recheck the linked tests against art. 193 when the text changes."
     }

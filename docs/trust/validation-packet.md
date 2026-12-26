@@ -92,7 +92,7 @@ verified hourly base for those CCNLs. A test keeps the packets on the
 `production` tier: a CCNL promoted to it gets its packets in the same
 change.
 
-Until a provider computes them they are `engine_provisional` (151 of the 185 today): valid, with
+Until a provider computes them they are `engine_provisional` (157 of the 193 today): valid, with
 `result` `pending`, covering nothing, and pinned to what the engine computes
 today by `tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py`.
 After a change of the engine that is meant, rewrite their values with the
@@ -132,6 +132,14 @@ whole: typed pay, own rates, so it counts for INPS, tax, net and TFR. The second
 on the program's table of October 2015 with nothing typed.
 `commercio-confcommercio` has them both at level 4: in the first the two elements of an
 employer outside the funds were typed, 16.00 and 5.35; in the second nothing was typed.
+`terziario-confesercenti` has them at level IV, on typed pay, and at level VI, on the
+pay table the program has for Commercio Confcommercio, with nothing typed. The one of
+`dmo-federdistribuzione`, level III, runs on that same table. The program has no table
+of its own for these two CCNLs; the amounts of Commercio are the same at those levels
+and dates, which was checked row by row. Two rows are not: level II (1701.07 against
+1701.04 from November 2025) and the allowance of the quadri (260.77 against 260.76).
+Such a packet proves the amounts and the rules of INPS, tax and TFR, not the clauses
+proper to the CCNL: its `limits` list where the two texts part.
 
 The three ordinary months of domestic work run on the pay table and the INPS
 rows of the program: no amount was typed. The INPS band was, and the hours of

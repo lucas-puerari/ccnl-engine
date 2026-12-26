@@ -105,6 +105,18 @@ _CASES = {
         "33.11 19.87",
         "0 0",
     ),
+    "terziario-confesercenti": (
+        _Work("terziario-confesercenti", "V"),
+        "78.39 47.03",
+        "39.20 23.52",
+        "0 0",
+    ),
+    "dmo-federdistribuzione": (
+        _Work("dmo-federdistribuzione", "V"),
+        "78.39 47.03",
+        "39.20 23.52",
+        "0 0",
+    ),
     "studi-professionali-confprofessioni": (
         _Work("studi-professionali-confprofessioni", "3S"),
         "81.51 48.91",
