@@ -11,8 +11,9 @@ March 2026.  Level 3 operaio, 173 hours: minimo 1,426.72, contingenza
 517.85; base 1,944.57, riposi 96.26, Cassa Edile 359.75, accrual 276.13;
 10 night hours at 28% (Art. 22): 1,944.57 / 173 x 0.28 x 10 = 31.47.
 Level 7 impiegato hired in January 2020: three scatti of 16.73 = 50.19; 10
-night hours at 34% (Art. 57) on Art. 48 items 1-4, 7, 8, without the scatti
-and the EDR: (2,218.96 + 534.28) / 173 x 0.34 x 10 = 54.11.
+night hours at 34% (Art. 57) on Art. 48 nn. 1-4, 7 (the scatti, in the numbers
+of the signed text, CNEL 224212 p. 68) and 8, without the EDR:
+(2,218.96 + 534.28 + 50.19) / 173 x 0.34 x 10 = 55.10.
 """
 
 from __future__ import annotations
@@ -95,12 +96,12 @@ def test_operaio_is_paid_the_riposi_and_the_cassa_edile() -> None:
     assert _item(result, "2026-03-regular_evt0") == Decimal("31.47")
 
 
-def test_impiegato_night_base_leaves_out_the_scatti() -> None:
-    """Art. 57: the scatti are paid, not in the hour of the maggiorazione."""
+def test_impiegato_night_base_counts_the_scatti() -> None:
+    """Art. 57 names n. 7 of art. 48: the scatti are in the hour."""
     result = _march("7", WorkerCategory.IMPIEGATO)
 
     assert _item(result, "seniority_") == Decimal("50.19")
-    assert _item(result, "2026-03-regular_evt0") == Decimal("54.11")
+    assert _item(result, "2026-03-regular_evt0") == Decimal("55.10")
     assert not [i for i in result.pay_items if i.item_id.startswith("cassa_edile")]
 
 
