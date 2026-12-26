@@ -122,6 +122,8 @@ class LevelPassage(BaseModel):
             ``None`` for a level closed from a day.
         from_day: The day from which the level is closed, ``None`` for a
             passage after some months.
+        subsectors: Employer sub-sectors whose classification has the
+            passage; empty for all of them.
         condition: What the passage asks beside the months and the engine
             does not know, as it completes "it is of the workers ...".
         provenance: Source of the clause.
@@ -133,6 +135,7 @@ class LevelPassage(BaseModel):
     category: WorkerCategory | None = None
     after_months: int | None = Field(default=None, gt=0)
     from_day: date | None = None
+    subsectors: tuple[str, ...] = ()
     condition: str | None = None
     provenance: RuleProvenance
 

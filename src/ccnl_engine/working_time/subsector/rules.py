@@ -33,6 +33,7 @@ from ccnl_engine.working_time.subsector.validators import check_subsector
 if TYPE_CHECKING:
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.working_time.models import OvertimeBand
     from ccnl_engine.working_time.supplement.models import SupplementBand
@@ -202,25 +203,37 @@ def _with_levels(ccnl: CCNL, subsector: str | None) -> CCNL:
     A level of other sub-sectors is dropped; a level whose
     ``base_salary_by_subsector`` names the stated sub-sector is paid that
     table (Pubblici esercizi art. 162: the paga base of the aziende minori);
-    without a stated sub-sector the levels keep their own table.
+    without a stated sub-sector the levels keep their own table.  So do the
+    months of the entry step by category (Metalmeccanica artigianato, Restauro)
+    and the category a level fixes (Odontotecnica art. 91: operai of the first).
 
     Returns:
         The CCNL, unchanged when no level depends on the sub-sector.
     """
-    if not any(
-        level.subsectors or subsector in level.base_salary_by_subsector
-        for level in ccnl.levels
-    ):
-        return ccnl
     levels = tuple(
-        level.model_copy(
-            update={"base_salary": level.base_salary_by_subsector[subsector]}
-        )
-        if subsector is not None and subsector in level.base_salary_by_subsector
-        else level
+        level if subsector is None else _sector_level(level, subsector)
         for level in levels_for(ccnl.levels, subsector)
     )
+    if levels == ccnl.levels:
+        return ccnl
     return ccnl.model_copy(update={"levels": levels})
+
+
+def _sector_level(level: Level, subsector: str) -> Level:
+    """Return the level with the pay, step and category of the sub-sector.
+
+    Returns:
+        ``level`` itself when it holds none for ``subsector``.
+    """
+    changed: dict[str, object] = {}
+    if (table := level.base_salary_by_subsector.get(subsector)) is not None:
+        changed["base_salary"] = table
+    months = level.transition_category_months_by_subsector.get(subsector)
+    if months is not None:
+        changed["transition_category_months"] = months
+    if subsector in level.category_open_in:
+        changed["category"] = None
+    return level.model_copy(update=changed) if changed else level
 
 
 def _with_sector_rules(

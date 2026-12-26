@@ -90,6 +90,32 @@ def test_the_month_of_the_passage_counts_as_completed(
     assert not category_undecided(sixth, None, as_of)
 
 
+@pytest.mark.parametrize("named", [WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO])
+def test_a_clause_of_one_category_waits_for_the_category(named: WorkerCategory) -> None:
+    """A dental operaio passes after ten months, an impiegato never does."""
+    ccnl = load_ccnl(_CRAFTS)
+    sixth = ccnl.level_by_code("6").model_copy(
+        update={"transition_category_months": {named: 10}}
+    )
+    ccnl = ccnl.model_copy(update={"levels": (sixth, *ccnl.levels[1:])})
+    unknown = category_step(ccnl, None, Permanent()).level_by_code("6")
+    assert unknown is sixth
+    assert chain_entry(ccnl, unknown)
+    assert transitioned_level(ccnl, unknown, None, date(2030, 1, 1), _START) is unknown
+    assert not category_undecided(unknown, _START, date(2025, 8, 1))
+    assert category_undecided(unknown, _START, date(2025, 9, 1))
+    assert category_undecided(unknown, _START, date(2030, 1, 1))
+    stated = category_step(ccnl, named, Permanent()).level_by_code("6")
+    assert stated.transition_after_months == 10
+
+
+def test_a_level_some_other_steps_to_opens_no_chain() -> None:
+    """The fifth is reached from the sixth, and steps to nothing."""
+    ccnl = load_ccnl(_CRAFTS)
+    assert not chain_entry(ccnl, ccnl.level_by_code("5"))
+    assert not chain_entry(ccnl, ccnl.level_by_code("4"))
+
+
 def test_other_steps_count_from_the_first_of_the_month() -> None:
     """A rider of 16 January has completed five months in July, not six."""
     rider = load_ccnl("logistica-trasporto-confetra-viaggiante").level_by_code("L110")

@@ -40,7 +40,8 @@ def passage_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
 
     Returns:
         A notice that does not block for each passage of the category of the
-        worker, or of each category when it is not known, and for a level the
+        worker, or of each category when it is not known, and of the sub-sector
+        of the employer, and for a level the
         CCNL has closed; none for an apprentice, whose level is that of the
         end of the training, nor for the months without a known start.
     """
@@ -52,7 +53,7 @@ def passage_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
     last = _last_day(ctx)
     notices = []
     for passage in level.passages:
-        if ctx.worker_category and passage.category not in {None, ctx.worker_category}:
+        if not _concerns(ctx, passage):
             continue
         if passage.from_day is not None:
             if passage.from_day <= last:
@@ -60,6 +61,19 @@ def passage_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
         elif start and months_later(start, present(passage.after_months)) <= last:
             notices.append(_notice(ctx, passage, start, stated=entered is not None))
     return tuple(notices)
+
+
+def _concerns(ctx: RunContext, passage: LevelPassage) -> bool:
+    """Whether the passage may be of the category and the sub-sector of the run.
+
+    Returns:
+        False for another known category, or for a passage of some
+        sub-sectors when the employer states none of them.
+    """
+    if ctx.worker_category and passage.category not in {None, ctx.worker_category}:
+        return False
+    sectors = passage.subsectors
+    return not sectors or ctx.request.employer.subsector in sectors
 
 
 def _last_day(ctx: RunContext) -> date:

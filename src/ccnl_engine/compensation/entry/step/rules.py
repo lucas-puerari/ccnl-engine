@@ -10,13 +10,13 @@ from calendar import monthrange
 from datetime import date
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.category.models import WorkerCategory
 
 __all__ = [
     "category_step",
@@ -122,9 +122,8 @@ def chain_entry(ccnl: CCNL, level: Level) -> bool:
     Returns:
         True for a stepping level no other level steps to.
     """
-    return steps_on_months(level) and all(
-        other.transition_to != level.code for other in ccnl.levels
-    )
+    stepping = steps_on_months(level) or bool(level.transition_category_months)
+    return stepping and all(other.transition_to != level.code for other in ccnl.levels)
 
 
 def hired_within_wait(level: Level, hired_on: date, competence: date) -> bool:
@@ -151,7 +150,9 @@ def category_step(
     after 12 months for an impiegato and 24 for an operaio.  Without the
     category the longest wait holds and :func:`category_undecided` tells the
     months in which it decides the pay.  An apprentice, and a category the
-    clause does not name, have no step.
+    clause does not name, have no step; where it leaves out the operai or the
+    impiegati (Odontotecnica: the operai alone, after 10 months), a worker of
+    unknown category keeps the level and its months, with no step applied.
 
     Returns:
         ``ccnl`` itself when no level steps by category.
@@ -176,25 +177,42 @@ def _own_step(
     """Return the level with the wait of the category, or with no step.
 
     Returns:
-        A copy of ``level``.
+        A copy of ``level``, itself when the category decides whether it steps.
     """
     months = level.transition_category_months
-    wait = max(months.values()) if category is None else months.get(category)
-    if wait is None or isinstance(contract_type, Apprentice):
+    if isinstance(contract_type, Apprentice) or (
+        category is not None and category not in months
+    ):
         return level.model_copy(
             update={"transition_to": None, "transition_category_months": {}}
         )
-    return level.model_copy(update={"transition_after_months": wait})
+    if category is not None:
+        return level.model_copy(update={"transition_after_months": months[category]})
+    if not _names_all(months):
+        return level
+    return level.model_copy(update={"transition_after_months": max(months.values())})
+
+
+def _names_all(months: dict[WorkerCategory, int]) -> bool:
+    """Return whether the clause passes the operai and the impiegati alike.
+
+    Returns:
+        False when one of the two never steps.
+    """
+    return {WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO} <= months.keys()
 
 
 def category_undecided(level: Level, started_on: date | None, competence: date) -> bool:
     """Return whether the months at the level need the category to be priced.
 
     Returns:
-        True from the shortest wait to the longest one.
+        True from the shortest wait to the longest one, and for good when a
+        category the clause leaves out never steps.
     """
     months = level.transition_category_months
     if not months or started_on is None:
         return False
     elapsed = months_on_level(level, started_on, competence)
-    return min(months.values()) <= elapsed < max(months.values())
+    if elapsed < min(months.values()):
+        return False
+    return elapsed < max(months.values()) or not _names_all(months)
