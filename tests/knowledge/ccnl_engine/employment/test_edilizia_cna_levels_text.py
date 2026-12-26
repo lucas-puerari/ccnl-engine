@@ -13,6 +13,9 @@ Hired in January 2018, March 2026:
   + 10.33 + 50.20) x 14 / 12 x 2 = 5,202.12;
 - the operaio of level 5 has ten working days (art. 33), from 1 to 13 April,
   without scatti and extra months: 2,179.28 x 10 / 26 = 838.18.
+
+Level 6 is of the impiegati alone (p. 103: "Appartengono a questo livello gli
+impiegati sia tecnici che amministrativi con funzioni direttive").
 """
 
 from __future__ import annotations
@@ -23,6 +26,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import Apprentice, WorkerCategory
 from tests.knowledge.ccnl_engine.employment.builders import (
     dismissed,
@@ -61,6 +65,14 @@ def test_a_category_not_stated_is_asked_for(level: str) -> None:
 
     assert notice_paid(result) == []
     _assert_not_payable(result)
+
+
+def test_level_6_has_no_operai() -> None:
+    """An operaio is refused, an impiegato needs no category."""
+    with pytest.raises(InvalidInputError, match="category"):
+        march_run(_CCNL, "6", _O)
+    issues = march_run(_CCNL, "6", None).issues
+    assert "category" not in {i.fact for i in issues}
 
 
 def test_the_apprentice_without_a_category_is_not_payable() -> None:
